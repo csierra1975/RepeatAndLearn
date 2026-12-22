@@ -1,0 +1,36 @@
+import { inject } from '@angular/core';
+import { CanActivateFn, Router, Routes } from '@angular/router';
+import { Session } from './api';
+
+const signedIn: CanActivateFn = async () => {
+  const router = inject(Router);
+  return (await inject(Session).load()) || router.parseUrl('/entrar');
+};
+
+const signedOut: CanActivateFn = async () => {
+  const router = inject(Router);
+  return (await inject(Session).load()) ? router.parseUrl('/') : true;
+};
+
+const editor = () => import('./pages/editor').then((m) => m.EditorPage);
+
+export const routes: Routes = [
+  {
+    path: 'entrar',
+    title: 'Entrar · RepeatAndLearn',
+    canActivate: [signedOut],
+    loadComponent: () => import('./pages/auth').then((m) => m.AuthPage),
+  },
+  {
+    path: '',
+    canActivateChild: [signedIn],
+    children: [
+      { path: '', title: 'Mis libros · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
+      { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: editor },
+      { path: 'libros/:id/anadir', title: 'Añadir frases · RepeatAndLearn', loadComponent: editor },
+      { path: 'libros/:id', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
+      { path: 'cuenta', title: 'Mi cuenta · RepeatAndLearn', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
+    ],
+  },
+  { path: '**', redirectTo: '' },
+];

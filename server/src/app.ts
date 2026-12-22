@@ -1,0 +1,59 @@
+import { existsSync } from 'node:fs';
+import cookie from '@fastify/cookie';
+import staticFiles from '@fastify/static';
+import Fastify from 'fastify';
+import { authRoutes } from './auth.js';
+import { bookRoutes } from './books.js';
+import type { Db } from './db.js';
+import { AppError } from './errors.js';
+
+declare module 'fastify' {
+  interface FastifyContextConfig {
+    public?: boolean;
+  }
+}
+
+export interface AppOptions {
+  db: Db;
+  secureCookie?: boolean;
+  /** Folder with the built Angular app; omitted while developing. */
+  webRoot?: string;
+  logger?: boolean;
+}
+
+export async function buildApp({ db, secureCookie = false, webRoot, logger = false }: AppOptions) {
+  const app = Fastify({ logger, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
+  // Only JSON is accepted, so a form on another site cannot post to the API.
+  app.removeContentTypeParser('text/plain');
+
+  app.setErrorHandler((error: Error & { statusCode?: number; validation?: unknown }, request, reply) => {
+    if (error instanceof AppError) return reply.code(error.statusCode).send({ message: error.message });
+    const status = error.statusCode ?? 500;
+    if (status >= 500) {
+      request.log.error(error);
+      return reply.code(500).send({ message: 'Algo ha fallado en el servidor.' });
+    }
+    const message = status === 413 ? 'El fichero es demasiado grande.' : 'La petición no es válida.';
+    return reply.code(status).send({ message });
+  });
+
+  app.addHook('onSend', async (request, reply) => {
+    reply.header('x-content-type-options', 'nosniff');
+    reply.header('x-frame-options', 'DENY');
+    reply.header('referrer-policy', 'same-origin');
+    if (request.url.startsWith('/api/')) reply.header('cache-control', 'no-store');
+  });
+
+  await app.register(cookie);
+  authRoutes(app, db, secureCookie);
+  bookRoutes(app, db);
+
+  if (webRoot && existsSync(webRoot)) {
+    await app.register(staticFiles, { root: webRoot });
+    app.setNotFoundHandler((request, reply) => {
+      if (request.method === 'GET' && !request.url.startsWith('/api/')) return reply.sendFile('index.html');
+      return reply.code(404).send({ message: 'No existe.' });
+    });
+  }
+  return app;
+}

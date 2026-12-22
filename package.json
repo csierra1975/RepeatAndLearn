@@ -1,0 +1,13 @@
+{
+  "name": "repeatandlearn",
+  "private": true,
+  "engines": { "node": "^22.22.3 || >=24.15.0" },
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "build": "npm run build -w server && npm run build -w web",
+    "start": "npm run start -w server",
+    "dev:server": "npm run dev -w server",
+    "dev:web": "npm run start -w web",
+    "test": "npm test -w server"
+  }
+}

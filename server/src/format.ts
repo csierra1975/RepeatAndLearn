@@ -1,0 +1,116 @@
+// The single JSON format used to import and export books.
+import { AppError } from './errors.js';
+
+export const LEVELS = ['principiante', 'medio', 'avanzado'] as const;
+export type Level = (typeof LEVELS)[number];
+
+export const LANGUAGES = [
+  { code: 'es', name: 'Español' },
+  { code: 'en', name: 'Inglés' },
+  { code: 'de', name: 'Alemán' },
+];
+
+export const DEFAULT_COLLECTION = 'General';
+export const MAX_NAME_LENGTH = 200;
+export const MAX_PHRASES = 5000;
+export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+export const MAX_PHRASE_LENGTH = 500;
+export const LANGUAGE_PATTERN = /^[a-z]{2,3}(-[A-Z]{2})?$/;
+const CODE_PATTERN = /^[A-Za-z0-9_.-]{1,64}$/;
+
+export interface Phrase {
+  id?: string;
+  text: Record<string, string>;
+  automatic?: string[];
+}
+
+export interface BookFile {
+  formatVersion: 1;
+  collection: string;
+  title?: string;
+  level: Level;
+  baseLanguage: string;
+  phrasesPerPage: number;
+  phrases: Phrase[];
+}
+
+export function cleanText(value: string): string {
+  return value.normalize('NFC').replace(/\s+/g, ' ').trim();
+}
+
+/** Two phrases are the same phrase when their original text only differs in case or spacing. */
+export function phraseKey(text: string): string {
+  return cleanText(text).toLocaleLowerCase('es');
+}
+
+function isObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function invalid(message: string): never {
+  throw new AppError(400, message);
+}
+
+export function parseBookFile(source: string): BookFile {
+  if (Buffer.byteLength(source) > MAX_FILE_BYTES) invalid('El fichero supera los 5 MB.');
+  let data: unknown;
+  try {
+    data = JSON.parse(source.replace(/^\uFEFF/, ''));
+  } catch {
+    invalid('El fichero no es un JSON válido.');
+  }
+  if (!isObject(data)) invalid('El fichero no tiene el formato de un libro.');
+  if (data['formatVersion'] !== 1) invalid('Falta "formatVersion": 1.');
+
+  const name = (key: string, label: string) => {
+    const value = data[key] ?? '';
+    if (typeof value !== 'string' || cleanText(value).length > MAX_NAME_LENGTH) {
+      invalid(`${label} no es válido (máximo ${MAX_NAME_LENGTH} caracteres).`);
+    }
+    return cleanText(value);
+  };
+  const collection = name('collection', 'El nombre de la colección') || DEFAULT_COLLECTION;
+  const title = name('title', 'El título');
+
+  const level = (data['level'] ?? 'principiante') as Level;
+  if (!LEVELS.includes(level)) invalid('El nivel debe ser principiante, medio o avanzado.');
+
+  const baseLanguage = data['baseLanguage'];
+  if (typeof baseLanguage !== 'string' || !LANGUAGE_PATTERN.test(baseLanguage)) {
+    invalid('Falta "baseLanguage", el idioma original (por ejemplo "es").');
+  }
+
+  const perPage = data['phrasesPerPage'] ?? 25;
+  if (typeof perPage !== 'number' || !Number.isInteger(perPage) || perPage < 1 || perPage > 1000) {
+    invalid('"phrasesPerPage" debe ser un número entre 1 y 1000.');
+  }
+
+  const list = data['phrases'];
+  if (!Array.isArray(list)) invalid('Falta la lista "phrases".');
+  if (list.length > MAX_PHRASES) invalid(`El máximo es de ${MAX_PHRASES} frases por fichero.`);
+
+  const phrases = list.map((item, index): Phrase => {
+    const where = `Frase ${index + 1}`;
+    if (!isObject(item) || !isObject(item['text'])) invalid(`${where}: falta "text".`);
+    const text: Record<string, string> = {};
+    for (const [lang, value] of Object.entries(item['text'] as Record<string, unknown>)) {
+      if (!LANGUAGE_PATTERN.test(lang)) invalid(`${where}: "${lang}" no es un código de idioma.`);
+      if (typeof value !== 'string') invalid(`${where}: el texto en "${lang}" no es válido.`);
+      const clean = cleanText(value);
+      if (clean.length > MAX_PHRASE_LENGTH) invalid(`${where}: supera los ${MAX_PHRASE_LENGTH} caracteres.`);
+      if (clean) text[lang] = clean;
+    }
+    if (!text[baseLanguage]) invalid(`${where}: falta el texto en el idioma original (${baseLanguage}).`);
+
+    const id = item['id'];
+    if (id !== undefined && (typeof id !== 'string' || !CODE_PATTERN.test(id))) {
+      invalid(`${where}: el "id" no es válido.`);
+    }
+    const automatic = Array.isArray(item['automatic'])
+      ? item['automatic'].filter((lang): lang is string => typeof lang === 'string' && lang !== baseLanguage && Object.hasOwn(text, lang))
+      : [];
+    return { id: id as string | undefined, text, automatic };
+  });
+
+  return { formatVersion: 1, collection, ...(title ? { title } : {}), level, baseLanguage, phrasesPerPage: perPage, phrases };
+}

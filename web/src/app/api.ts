@@ -1,0 +1,151 @@
+import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { Injectable, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { catchError, firstValueFrom, throwError } from 'rxjs';
+
+export type Level = 'principiante' | 'medio' | 'avanzado';
+export const LEVELS: Level[] = ['principiante', 'medio', 'avanzado'];
+export const PAGE_SIZES = [10, 25, 50];
+
+export interface Profile {
+  email: string;
+  speakLanguage: string;
+  learnLanguage: string;
+}
+export interface Language {
+  code: string;
+  name: string;
+}
+export interface Book {
+  id: string;
+  collection: string;
+  /** Position inside its collection, by level. */
+  number: number;
+  title: string;
+  level: Level;
+  baseLanguage: string;
+  phrasesPerPage: number;
+  phraseCount: number;
+  languages: Record<string, number>;
+}
+export interface Phrase {
+  id: string;
+  position: number;
+  text: Record<string, string>;
+  automatic: string[];
+}
+export interface PhrasePage {
+  page: number;
+  pages: number;
+  total: number;
+  phrases: Phrase[];
+}
+export interface Added {
+  bookId: string;
+  added: number;
+  duplicates: number;
+}
+export interface Review {
+  importId: string;
+  title: string;
+  level: Level;
+  baseLanguage: string;
+  phrases: number;
+  collection: string;
+  translated: number;
+  duplicates: number;
+}
+
+export function errorMessage(error: unknown): string {
+  if (error instanceof HttpErrorResponse && error.error?.message) return error.error.message;
+  return 'No se ha podido conectar con el servidor.';
+}
+
+/** Sends the person back to the login screen when the session has expired. */
+export const sessionInterceptor: HttpInterceptorFn = (request, next) => {
+  const session = inject(Session);
+  const router = inject(Router);
+  return next(request).pipe(
+    catchError((error: HttpErrorResponse) => {
+      if (error.status === 401 && !request.url.startsWith('/api/auth/') && session.profile()) {
+        session.profile.set(null);
+        router.navigateByUrl('/entrar');
+      }
+      return throwError(() => error);
+    }),
+  );
+};
+
+@Injectable({ providedIn: 'root' })
+export class Session {
+  private readonly http = inject(HttpClient);
+  readonly profile = signal<Profile | null>(null);
+  readonly languages = signal<Language[]>([]);
+
+  async load(): Promise<boolean> {
+    if (!this.profile()) {
+      try {
+        this.profile.set(await firstValueFrom(this.http.get<Profile>('/api/me')));
+      } catch {
+        return false;
+      }
+    }
+    if (!this.languages().length) {
+      this.languages.set(await firstValueFrom(this.http.get<Language[]>('/api/languages')));
+    }
+    return true;
+  }
+
+  languageName(code: string): string {
+    return this.languages().find((language) => language.code === code)?.name ?? code;
+  }
+
+  async signIn(mode: 'login' | 'register', email: string, password: string) {
+    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password })));
+  }
+
+  async signOut() {
+    await firstValueFrom(this.http.post('/api/auth/logout', {}));
+    this.profile.set(null);
+  }
+
+  /** Saves which language the person speaks and which one is being learned. */
+  async setPair(speakLanguage: string, learnLanguage: string) {
+    this.profile.update((profile) => profile && { ...profile, speakLanguage, learnLanguage });
+    await firstValueFrom(this.http.patch('/api/me', { speakLanguage, learnLanguage }));
+  }
+
+  async changePassword(currentPassword: string, password: string) {
+    await firstValueFrom(this.http.patch('/api/me', { currentPassword, password }));
+  }
+
+  async deleteAccount(password: string) {
+    await firstValueFrom(this.http.delete('/api/me', { body: { password } }));
+    this.profile.set(null);
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class Books {
+  private readonly http = inject(HttpClient);
+
+  list = () => firstValueFrom(this.http.get<Book[]>('/api/books'));
+  get = (id: string) => firstValueFrom(this.http.get<Book>(`/api/books/${encodeURIComponent(id)}`));
+  phrases = (id: string, page: number) =>
+    firstValueFrom(this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { page } }));
+  create = (book: { collection: string; title: string; level: Level; baseLanguage: string; phrases: string[] }) =>
+    firstValueFrom(this.http.post<Added>('/api/books', book));
+  addPhrases = (id: string, phrases: string[]) =>
+    firstValueFrom(this.http.post<Added>(`/api/books/${id}/phrases`, { phrases }));
+  update = (id: string, changes: Partial<Pick<Book, 'collection' | 'title' | 'level' | 'phrasesPerPage'>>) =>
+    firstValueFrom(this.http.patch<Book>(`/api/books/${id}`, changes));
+  remove = (id: string) => firstValueFrom(this.http.delete(`/api/books/${id}`));
+  setText = (id: string, phraseId: string, lang: string, text: string) =>
+    firstValueFrom(this.http.patch(`/api/books/${id}/phrases/${phraseId}`, { lang, text }));
+  removePhrase = (id: string, phraseId: string) =>
+    firstValueFrom(this.http.delete(`/api/books/${id}/phrases/${phraseId}`));
+  reviewImport = (content: string, bookId?: string) =>
+    firstValueFrom(this.http.post<Review>('/api/imports', { content, bookId }));
+  confirmImport = (importId: string) =>
+    firstValueFrom(this.http.post<Added>(`/api/imports/${importId}/confirm`, {}));
+}

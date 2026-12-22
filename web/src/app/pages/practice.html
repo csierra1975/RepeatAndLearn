@@ -1,0 +1,152 @@
+<div class="page">
+  <nav class="row between">
+    <a class="link" routerLink="/">Volver a los libros</a>
+    @if (book(); as current) {
+      <div class="row">
+        <a class="link" [routerLink]="['/libros', current.id, 'anadir']">Añadir frases</a>
+        <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar</a>
+        <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
+        <button type="button" class="link" (click)="open({ kind: 'delete-book' })">Borrar el libro</button>
+      </div>
+    }
+  </nav>
+
+  @if (!dialog()) {
+    <p role="alert" class="error">{{ error() }}</p>
+  }
+  <p role="status" class="notice-line">{{ notice() }}</p>
+
+  @if (book(); as current) {
+    <div class="row between">
+      <div>
+        <span class="hint">{{ current.collection }} · {{ current.level }}</span>
+        <h1>{{ heading() }}</h1>
+        <span class="hint">{{ range() }}</span>
+      </div>
+      <app-language-pair (changed)="hideAll()" />
+    </div>
+  }
+
+  @if (data(); as page) {
+    <div class="row between">
+      <h2>Frases</h2>
+      @if (page.phrases.length) {
+        <button type="button" class="link" (click)="toggleAll()">
+          {{ allShown() ? 'Ocultar las traducciones' : 'Ver todas las traducciones' }}
+        </button>
+      }
+    </div>
+
+    <ol class="phrases" [start]="page.phrases[0]?.position ?? 1">
+      @for (phrase of page.phrases; track phrase.id) {
+        @let source = phrase.text[speak()];
+        @let target = phrase.text[learn()];
+        <li>
+          <div class="phrase">
+            <span class="source" [lang]="source ? speak() : book()!.baseLanguage">
+              {{ source ?? phrase.text[book()!.baseLanguage] }}
+            </span>
+            @if (target) {
+              <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)">
+                @if (shown().has(phrase.id)) {
+                  <span [lang]="learn()">{{ target }}</span>
+                } @else {
+                  <span class="underline">Ver traducción</span>
+                }
+              </button>
+              @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
+                <span class="hint">traducción automática</span>
+              }
+            } @else {
+              <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
+                <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
+              </button>
+            }
+          </div>
+          <button type="button" class="round" (click)="open({ kind: 'edit', phrase })"
+            [attr.aria-label]="'Corregir: ' + (source ?? phrase.text[book()!.baseLanguage])" title="Corregir">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13.5 3.5l3 3L7 16l-4 1 1-4z" />
+            </svg>
+          </button>
+          <button type="button" class="round" (click)="open({ kind: 'delete-phrase', phrase })"
+            [attr.aria-label]="'Borrar: ' + (source ?? phrase.text[book()!.baseLanguage])" title="Borrar">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11" />
+            </svg>
+          </button>
+        </li>
+      }
+    </ol>
+
+    @if (page.pages > 1) {
+      <nav class="row center" aria-label="Páginas">
+        <button type="button" [disabled]="page.page === 1" (click)="goTo(page.page - 1)">Anterior</button>
+        <span>Página {{ page.page }} de {{ page.pages }}</span>
+        <button type="button" [disabled]="page.page === page.pages" (click)="goTo(page.page + 1)">Siguiente</button>
+      </nav>
+    }
+  }
+</div>
+
+<dialog #dialogElement closedby="any" aria-labelledby="dialog-title" (close)="dialog.set(null)">
+  @if (dialog(); as current) {
+    <form class="stack" (submit)="submit($event)" (input)="current.kind === 'settings' && preview($event)">
+      @switch (current.kind) {
+        @case ('edit') {
+          <h2 id="dialog-title">Corregir la frase</h2>
+          @for (lang of [speak(), learn()]; track lang) {
+            <label class="field">
+              <span>{{ session.languageName(lang) }}</span>
+              <textarea rows="2" maxlength="500" [name]="lang" [lang]="lang" [value]="current.phrase.text[lang] ?? ''"></textarea>
+            </label>
+          }
+        }
+        @case ('delete-phrase') {
+          <h2 id="dialog-title">¿Borrar esta frase?</h2>
+          <p>{{ current.phrase.text[book()!.baseLanguage] }}</p>
+        }
+        @case ('delete-book') {
+          <h2 id="dialog-title">¿Borrar «{{ heading() }}»?</h2>
+          <p>Se borran sus {{ book()!.phraseCount }} frases y no se puede deshacer.</p>
+        }
+        @case ('settings') {
+          <h2 id="dialog-title">Ajustes del libro</h2>
+          <label class="field">
+            <span>Colección</span>
+            <input name="collection" maxlength="200" [value]="book()!.collection" />
+          </label>
+          <label class="field">
+            <span>Nombre del libro (opcional)</span>
+            <input name="title" maxlength="200" [value]="book()!.title" />
+          </label>
+          <label class="inline">
+            <span>Nivel</span>
+            <select name="level">
+              @for (level of levels; track level) {
+                <option [value]="level" [selected]="level === book()!.level">{{ level }}</option>
+              }
+            </select>
+          </label>
+          <label class="inline">
+            <span>Frases por página</span>
+            <select name="phrasesPerPage">
+              @if (!sizes.includes(book()!.phrasesPerPage)) {
+                <option [value]="book()!.phrasesPerPage" selected>{{ book()!.phrasesPerPage }}</option>
+              }
+              @for (size of sizes; track size) {
+                <option [value]="size" [selected]="size === book()!.phrasesPerPage">{{ size }}</option>
+              }
+            </select>
+          </label>
+          <p role="status" class="notice">{{ warning() }}</p>
+        }
+      }
+      <p role="alert" class="error">{{ error() }}</p>
+      <div class="row end">
+        <button type="button" (click)="close()">Cancelar</button>
+        <button class="primary">{{ current.kind === 'edit' || current.kind === 'settings' ? 'Guardar' : 'Borrar' }}</button>
+      </div>
+    </form>
+  }
+</dialog>

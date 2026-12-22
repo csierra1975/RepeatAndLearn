@@ -1,0 +1,64 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Session, errorMessage } from '../api';
+
+@Component({
+  template: `
+    <div class="page narrow">
+      <span class="brand">RepeatAndLearn</span>
+      <h1>{{ creating() ? 'Crear cuenta' : 'Entrar' }}</h1>
+      <form (submit)="submit($event)" class="stack">
+        <label class="field">
+          <span>Correo electrónico</span>
+          <input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+        </label>
+        <label class="field">
+          <span>Contraseña</span>
+          <input name="password" type="password" required
+            [attr.minlength]="creating() ? 12 : null"
+            [autocomplete]="creating() ? 'new-password' : 'current-password'"
+            [attr.aria-describedby]="creating() ? 'password-help' : null" />
+        </label>
+        @if (creating()) {
+          <span id="password-help" class="hint">Al menos 12 caracteres.</span>
+        }
+        <p role="alert" class="error">{{ error() }}</p>
+        <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
+      </form>
+      <button type="button" class="link" (click)="swap()">
+        {{ creating() ? 'Ya tengo cuenta' : 'Crear una cuenta nueva' }}
+      </button>
+    </div>
+  `,
+})
+export class AuthPage {
+  private readonly session = inject(Session);
+  private readonly router = inject(Router);
+  protected readonly creating = signal(false);
+  protected readonly busy = signal(false);
+  protected readonly error = signal('');
+
+  protected swap() {
+    this.creating.update((value) => !value);
+    this.error.set('');
+  }
+
+  protected async submit(event: Event) {
+    event.preventDefault();
+    const data = new FormData(event.target as HTMLFormElement);
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await this.session.signIn(
+        this.creating() ? 'register' : 'login',
+        String(data.get('email')),
+        String(data.get('password')),
+      );
+      await this.router.navigateByUrl('/');
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

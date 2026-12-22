@@ -1,0 +1,73 @@
+import { Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Session, errorMessage } from '../api';
+
+@Component({
+  imports: [RouterLink],
+  template: `
+    <div class="page narrow">
+      <a class="link back" routerLink="/">Volver a los libros</a>
+      <h1>Mi cuenta</h1>
+      <p>{{ session.profile()?.email }}</p>
+
+      <form class="stack" (submit)="change($event)" aria-labelledby="password-title">
+        <h2 id="password-title">Cambiar la contraseña</h2>
+        <input type="email" autocomplete="username" [value]="session.profile()?.email" hidden />
+        <label class="field">
+          <span>Contraseña actual</span>
+          <input name="current" type="password" autocomplete="current-password" required />
+        </label>
+        <label class="field">
+          <span>Contraseña nueva, al menos 12 caracteres</span>
+          <input name="password" type="password" autocomplete="new-password" minlength="12" required />
+        </label>
+        <p role="status">{{ changed() }}</p>
+        <button class="primary">Cambiar la contraseña</button>
+      </form>
+
+      <form class="stack" (submit)="remove($event)" aria-labelledby="delete-title">
+        <h2 id="delete-title">Borrar la cuenta</h2>
+        <p>Se borran tu cuenta y todos tus libros. No se puede deshacer.</p>
+        <label class="field">
+          <span>Escribe tu contraseña para confirmarlo</span>
+          <input name="password" type="password" autocomplete="current-password" required />
+        </label>
+        <button>Borrar mi cuenta</button>
+      </form>
+      <p role="alert" class="error">{{ error() }}</p>
+    </div>
+  `,
+})
+export class AccountPage {
+  protected readonly session = inject(Session);
+  private readonly router = inject(Router);
+  protected readonly changed = signal('');
+  protected readonly error = signal('');
+
+  private async submit(event: Event, work: (data: FormData) => Promise<unknown>) {
+    event.preventDefault();
+    this.error.set('');
+    this.changed.set('');
+    try {
+      await work(new FormData(event.target as HTMLFormElement));
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
+
+  protected change(event: Event) {
+    const form = event.target as HTMLFormElement;
+    void this.submit(event, async (data) => {
+      await this.session.changePassword(String(data.get('current')), String(data.get('password')));
+      form.reset();
+      this.changed.set('Contraseña cambiada.');
+    });
+  }
+
+  protected remove(event: Event) {
+    void this.submit(event, async (data) => {
+      await this.session.deleteAccount(String(data.get('password')));
+      await this.router.navigateByUrl('/entrar');
+    });
+  }
+}
