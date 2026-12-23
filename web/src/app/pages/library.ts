@@ -26,12 +26,14 @@ import { bookName, levelName } from '../book-name';
           </div>
           <ul class="books">
             @for (course of courses(); track course.id) {
-              <li>
-                <a class="book principiante small-book" [routerLink]="['/aprendizajes', course.id]">
-                  <span>{{ session.languageName(course.language) }}</span>
+              <li class="course-card">
+                <a class="book small-book" [class]="course.level" [routerLink]="['/aprendizajes', course.id]">
+                  <span>{{ session.languageName(course.language) }} · nivel {{ levelName(course.level) }}</span>
                   <span class="book-title">{{ course.title }}</span>
                   <span>{{ course.bookIds.length === 1 ? '1 libro' : course.bookIds.length + ' libros' }}</span>
                 </a>
+                <a class="link" [routerLink]="['/aprendizajes', course.id, 'editar']"
+                  [attr.aria-label]="'Editar ' + course.title">Editar</a>
               </li>
             }
           </ul>

@@ -4,17 +4,18 @@ import type { FastifyInstance } from 'fastify';
 import { listBooks } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
-import { LANGUAGES, LANGUAGE_PATTERN, MAX_NAME_LENGTH, cleanText } from './format.js';
+import { LANGUAGES, LANGUAGE_PATTERN, LEVELS, MAX_NAME_LENGTH, cleanText, type Level } from './format.js';
 import { daySchema, localDay } from './practice.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const titleSchema = { type: 'string', maxLength: MAX_NAME_LENGTH } as const;
+const levelSchema = { type: 'string', enum: LEVELS } as const;
 const bookIdsSchema = { type: 'array', maxItems: 500, items: { type: 'string', maxLength: 36 } } as const;
 const daySchemaQuery = { type: 'object', properties: { day: daySchema } } as const;
 
 const COURSES = `
-  SELECT c.id, c.title, u.base_language AS "baseLanguage",
+  SELECT c.id, c.title, c.level, u.base_language AS "baseLanguage",
     CASE WHEN l.base_language = u.base_language THEN l.target_language ELSE l.base_language END AS language,
     coalesce((SELECT jsonb_agg(cb.book_id) FROM course_books cb WHERE cb.course_id = c.id), '[]') AS "bookIds"
   FROM courses c JOIN users u ON u.id = c.user_id JOIN learnings l ON l.id = c.learning_id
@@ -64,7 +65,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
   );
 
-  app.post<{ Body: { title: string; language: string; bookIds: string[] } }>(
+  app.post<{ Body: { title: string; level?: Level; language: string; bookIds: string[] } }>(
     '/api/courses',
     {
       schema: {
@@ -74,6 +75,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
           additionalProperties: false,
           properties: {
             title: titleSchema,
+            level: levelSchema,
             language: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             bookIds: bookIdsSchema,
           },
@@ -82,7 +84,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
     async (request, reply) => {
       const title = written(request.body.title);
-      const { language, bookIds } = request.body;
+      const { language, bookIds, level = 'principiante' } = request.body;
       if (!LANGUAGES.some((known) => known.code === language)) throw new AppError(400, 'Ese idioma todavía no está disponible.');
       const id = await transaction(db, async (tx) => {
         const { rows: me } = await tx.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
@@ -93,11 +95,11 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
           [request.userId, base, language],
         );
         const { rows } = await tx.query(
-          `INSERT INTO courses (user_id, learning_id, title)
-           SELECT user_id, id, $4 FROM learnings WHERE user_id = $1
+          `INSERT INTO courses (user_id, learning_id, title, level)
+           SELECT user_id, id, $4, $5 FROM learnings WHERE user_id = $1
              AND ((base_language = $2 AND target_language = $3) OR (base_language = $3 AND target_language = $2))
            RETURNING id`,
-          [request.userId, base, language, title],
+          [request.userId, base, language, title, level],
         );
         await chooseBooks(tx, request.userId, rows[0].id, bookIds);
         return rows[0].id as string;
@@ -107,14 +109,14 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
   );
 
-  app.patch<{ Params: { id: string }; Body: { title?: string; bookIds?: string[] } }>(
+  app.patch<{ Params: { id: string }; Body: { title?: string; level?: Level; bookIds?: string[] } }>(
     '/api/courses/:id',
     {
       schema: {
         body: {
           type: 'object',
           additionalProperties: false,
-          properties: { title: titleSchema, bookIds: bookIdsSchema },
+          properties: { title: titleSchema, level: levelSchema, bookIds: bookIdsSchema },
         },
       },
     },
@@ -122,7 +124,11 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
       await ownCourse(request.userId, request.params.id);
       const title = request.body.title === undefined ? null : written(request.body.title);
       await transaction(db, async (tx) => {
-        await tx.query('UPDATE courses SET title = coalesce($2, title) WHERE id = $1', [request.params.id, title]);
+        await tx.query('UPDATE courses SET title = coalesce($2, title), level = coalesce($3, level) WHERE id = $1', [
+          request.params.id,
+          title,
+          request.body.level ?? null,
+        ]);
         if (request.body.bookIds) await chooseBooks(tx, request.userId, request.params.id, request.body.bookIds);
       });
       return ownCourse(request.userId, request.params.id);

@@ -1,6 +1,6 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, Books, Courses, Session, errorMessage } from '../api';
+import { Book, Books, Courses, LEVELS, Level, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
 
 /** Creates an aprendizaje, or changes the title and books of the one in the address. */
@@ -15,6 +15,12 @@ import { bookName, levelName } from '../book-name';
           <span>Título</span>
           <input name="title" maxlength="200" required [value]="title()" (input)="title.set($any($event.target).value)" />
         </label>
+        <label class="inline">
+          <span>Nivel</span>
+          <select name="level" (change)="level.set($any($event.target).value)">
+            @for (option of levels; track option) { <option [value]="option" [selected]="option === level()">{{ levelName(option) }}</option> }
+          </select>
+        </label>
         @if (!id()) {
           <div class="row" role="group" aria-label="Idioma que quieres aprender">
             @for (option of targets(); track option.code) {
@@ -26,6 +32,11 @@ import { bookName, levelName } from '../book-name';
         @for (group of groups(); track group.name) {
           <fieldset class="stack">
             <legend>{{ group.name }}</legend>
+            @if (group.books.length > 1) {
+              <button type="button" class="link back" (click)="toggleAll(group.books)">
+                {{ allChosen(group.books) ? 'Quitar todos' : 'Elegir todos' }}
+              </button>
+            }
             <div class="choices">
               @for (book of group.books; track book.id) {
                 <label class="choice">
@@ -37,12 +48,35 @@ import { bookName, levelName } from '../book-name';
             </div>
           </fieldset>
         }
+        @if (unclosed().length) {
+          <div class="stack">
+            <p class="hint">Estos libros tuyos están sin cerrar. Ciérralos para poder elegirlos.</p>
+            <ul class="compact">
+              @for (book of unclosed(); track book.id) {
+                <li><a [routerLink]="['/libros', book.id, 'editar']"><strong>{{ name(book) }}</strong>
+                  <span class="hint">sin cerrar · {{ book.phraseCount }} frases</span></a></li>
+              }
+            </ul>
+          </div>
+        }
+        @if (!chosen().size) { <p class="hint">No hay ningún libro elegido.</p> }
         <p role="alert" class="error">{{ error() }}</p>
-        <button class="primary start" [disabled]="busy() || !title().trim() || !language() || !chosen().size">
+        <button class="primary start" [disabled]="busy() || !title().trim() || !language() || (!id() && !chosen().size)">
           {{ id() ? 'Guardar' : 'Crear el aprendizaje' }}
         </button>
       </form>
     </div>
+
+    <dialog #emptyDialog aria-labelledby="empty-title" closedby="any">
+      <div class="stack">
+        <h2 id="empty-title">No hay ningún libro</h2>
+        <p>Si no añades ninguno, borramos este aprendizaje. Tus libros y tu cuaderno no se borran.</p>
+        <div class="row end">
+          <button type="button" (click)="emptyDialog.close()">Elegir libros</button>
+          <button type="button" class="primary" [disabled]="busy()" (click)="remove()">Borrar el aprendizaje</button>
+        </div>
+      </div>
+    </dialog>
   `,
 })
 export class CourseFormPage implements OnInit {
@@ -50,7 +84,12 @@ export class CourseFormPage implements OnInit {
   private readonly courses = inject(Courses);
   private readonly books = inject(Books);
   private readonly router = inject(Router);
+  private readonly emptyDialog = viewChild.required<ElementRef<HTMLDialogElement>>('emptyDialog');
   readonly id = input<string>();
+  protected readonly levels: Level[] = LEVELS;
+  protected readonly level = signal<Level>('principiante');
+  /** The person's books that cannot be chosen yet. */
+  protected readonly unclosed = signal<Book[]>([]);
   protected readonly title = signal('');
   protected readonly language = signal('');
   protected readonly chosen = signal<ReadonlySet<string>>(new Set());
@@ -75,10 +114,12 @@ export class CourseFormPage implements OnInit {
     void this.run(async () => {
       const [own, situations] = await Promise.all([this.books.list(), this.books.situations()]);
       this.own.set(own.filter((book) => book.closed));
+      this.unclosed.set(own.filter((book) => !book.closed));
       this.situations.set(situations);
       if (!id) return;
       const course = await this.courses.get(id);
       this.title.set(course.title);
+      this.level.set(course.level);
       this.language.set(course.language);
       this.chosen.set(new Set(course.bookIds));
     });
@@ -89,6 +130,30 @@ export class CourseFormPage implements OnInit {
       const next = new Set(chosen);
       if (!next.delete(bookId)) next.add(bookId);
       return next;
+    });
+  }
+
+  protected allChosen(books: Book[]) {
+    return books.every((book) => this.chosen().has(book.id));
+  }
+
+  protected toggleAll(books: Book[]) {
+    const all = this.allChosen(books);
+    this.chosen.update((chosen) => {
+      const next = new Set(chosen);
+      for (const book of books) {
+        if (all) next.delete(book.id);
+        else next.add(book.id);
+      }
+      return next;
+    });
+  }
+
+  protected remove() {
+    void this.run(async () => {
+      await this.courses.remove(this.id()!);
+      this.session.course.set(null);
+      await this.router.navigateByUrl('/');
     });
   }
 
@@ -108,10 +173,12 @@ export class CourseFormPage implements OnInit {
     event.preventDefault();
     const id = this.id();
     const bookIds = [...this.chosen()];
+    if (id && !bookIds.length) return this.emptyDialog().nativeElement.showModal();
+    const level = this.level();
     void this.run(async () => {
       const course = id
-        ? await this.courses.update(id, { title: this.title(), bookIds })
-        : await this.courses.create({ title: this.title(), language: this.language(), bookIds });
+        ? await this.courses.update(id, { title: this.title(), level, bookIds })
+        : await this.courses.create({ title: this.title(), level, language: this.language(), bookIds });
       await this.router.navigate(['/aprendizajes', course.id]);
     });
   }

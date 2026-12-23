@@ -80,6 +80,17 @@
       }
     </div>
 
+    @if (!mixed()) {
+      <p class="hint">
+        @switch (order()) {
+          @case ('random') { Las frases salen mezcladas. Cada una cuenta para tu repaso, pero no como intento de una página. }
+          @case ('review') { Las frases que hoy te toca volver a decir. Las que salen mal vuelven mañana y las que salen bien, cada vez más tarde. }
+          @default { Decir la página entera cuenta como un intento en las estadísticas. }
+        }
+        @if (!session.profile()!.correction) { Con «Solo escuchar» no se guarda ninguna puntuación. }
+      </p>
+    }
+
     @if (session.profile()!.correction) {
       <p class="hint">Tu voz se envía a este servidor, se pasa a texto y no se guarda: solo quedan las notas.</p>
     }

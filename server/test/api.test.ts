@@ -785,8 +785,11 @@ describe('aprendizajes with books', () => {
     assert.deepEqual(full.books.map((b: { standard: boolean }) => b.standard), [false, true]);
     assert.equal((await call('GET', `/api/courses/${travel.id}`, other)).status, 404);
 
-    const changed = await call('PATCH', `/api/courses/${work.id}`, cookie, { title: 'Oficina', bookIds: [bookId] });
-    assert.deepEqual([changed.body.title, changed.body.bookIds], ['Oficina', [bookId]]);
+    const changed = await call('PATCH', `/api/courses/${work.id}`, cookie, { title: 'Oficina', level: 'medio', bookIds: [bookId] });
+    assert.deepEqual([changed.body.title, changed.body.level, changed.body.bookIds], ['Oficina', 'medio', [bookId]]);
+    assert.equal(travel.level, 'principiante');
+    assert.equal((await call('PATCH', `/api/courses/${work.id}`, cookie, { level: 'experto' })).status, 400);
+    assert.equal((await call('PATCH', `/api/courses/${work.id}`, cookie, { bookIds: [] })).status, 400);
     assert.equal((await call('DELETE', `/api/courses/${travel.id}`, other)).status, 404);
     assert.equal((await call('DELETE', `/api/courses/${travel.id}`, cookie)).status, 204);
     assert.equal((await call('GET', '/api/courses', cookie)).body.length, 2);
