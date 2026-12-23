@@ -63,12 +63,12 @@ La primera vez, `npm run services` construye la imagen de voz y descarga sus mod
 
 | Contenedor | Para qué | Dirección |
 | --- | --- | --- |
-| `db` | PostgreSQL | `localhost:5432` |
-| `whisper` | Pasa tu voz a texto | `localhost:8001` |
-| `piper` | Lee las frases en voz alta | `localhost:8002` |
-| `mail` | Servidor de correo de pruebas (Mailpit) | SMTP `localhost:1025`, buzón en http://localhost:8025 |
+| `db` | PostgreSQL | `localhost:5440` |
+| `whisper` | Pasa tu voz a texto | `localhost:8101` |
+| `piper` | Lee las frases en voz alta | `localhost:8102` |
+| `mail` | Servidor de correo de pruebas (Mailpit) | SMTP `localhost:1125`, buzón en http://localhost:8125 |
 
-El correo de pruebas **no entrega nada a internet**: los mensajes, como el enlace para recuperar la contraseña, se leen en http://localhost:8025. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
+El correo de pruebas **no entrega nada a internet**: los mensajes, como el enlace para recuperar la contraseña, se leen en http://localhost:8125. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
 
 Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean solas al arrancar. `docker compose down` para los contenedores y conserva los datos.
 

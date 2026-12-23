@@ -21,7 +21,7 @@ services:
       POSTGRES_PASSWORD: repeat
       POSTGRES_DB: repeat
     ports:
-      - '127.0.0.1:5432:5432'
+      - '127.0.0.1:5440:5432'
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
@@ -32,7 +32,7 @@ services:
     <<: *voice
     command: ['whisper']
     ports:
-      - '127.0.0.1:8001:8000'
+      - '127.0.0.1:8101:8000'
     volumes:
       - whisper-models:/models
 
@@ -40,17 +40,17 @@ services:
     <<: *voice
     command: ['piper']
     ports:
-      - '127.0.0.1:8002:8000'
+      - '127.0.0.1:8102:8000'
     volumes:
       - piper-models:/models
 
-  # Test mail server: keeps every message and shows it at http://localhost:8025. Nothing is delivered.
+  # Test mail server: keeps every message and shows it at http://localhost:8125. Nothing is delivered.
   mail:
     image: axllent/mailpit:v1.30
     restart: unless-stopped
     ports:
-      - '127.0.0.1:1025:1025'
-      - '127.0.0.1:8025:8025'
+      - '127.0.0.1:1125:1025'
+      - '127.0.0.1:8125:8025'
 
 volumes:
   db:

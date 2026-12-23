@@ -12,7 +12,7 @@ const mails: { to: string; text: string }[] = [];
 let app: FastifyInstance;
 
 before(async () => {
-  db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test');
+  db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
   await db.query('DELETE FROM users');
   // A fake voice: the real one needs Piper and its models.
   const speech = { say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`) };
@@ -650,7 +650,7 @@ describe('aprendizajes', () => {
     await db.query("UPDATE users SET learn_language = 'de' WHERE id = $1", [rows[0].id]);
     await db.query('DELETE FROM learnings WHERE user_id = $1', [rows[0].id]);
     // Opening the database again runs the schema, as on starting the new version.
-    await (await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test')).end();
+    await (await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test')).end();
     assert.deepEqual((await pairs(cookie)).sort(), ['es-de', 'es-en']);
     assert.equal((await call('GET', '/api/me', cookie)).body.learnLanguage, 'de');
   });
