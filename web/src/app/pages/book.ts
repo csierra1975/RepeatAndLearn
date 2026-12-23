@@ -229,6 +229,21 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
       }
     </dialog>
 
+    <dialog #leaveElement closedby="any" aria-labelledby="leave-title" (close)="answerLeave(false)">
+      <div class="stack">
+        <h2 id="leave-title">No has cerrado el libro</h2>
+        <p>Las frases añadidas quedan guardadas, pero no podrás usar el libro en un aprendizaje hasta que lo cierres.</p>
+        <div class="row end">
+          <button type="button" (click)="answerLeave(true)">Salir sin cerrar</button>
+          @if (book()?.phraseCount) {
+            <button type="button" class="primary" (click)="answerLeave(false, true)">Cerrar el libro</button>
+          } @else {
+            <button type="button" class="primary" (click)="answerLeave(false)">Seguir en el libro</button>
+          }
+        </div>
+      </div>
+    </dialog>
+
     <dialog #waitElement aria-labelledby="wait-title" closedby="none">
       <div class="stack">
         <h2 id="wait-title">Espera, estamos creando el libro</h2>
@@ -251,6 +266,10 @@ export class BookPage implements OnInit {
   private readonly router = inject(Router);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
   private readonly waitElement = viewChild.required<ElementRef<HTMLDialogElement>>('waitElement');
+  private readonly leaveElement = viewChild.required<ElementRef<HTMLDialogElement>>('leaveElement');
+  /** Answers the navigation that is waiting for the person. */
+  private leaving?: (leave: boolean) => void;
+  private removed = false;
   readonly id = input.required<string>();
   protected readonly levels: Level[] = LEVELS;
   protected readonly name = bookName;
@@ -297,6 +316,23 @@ export class BookPage implements OnInit {
 
   ngOnInit() {
     void this.run(() => this.load(1));
+  }
+
+  /** Asked by the router: a book left without closing is easy not to notice. */
+  canLeave(): boolean | Promise<boolean> {
+    const book = this.book();
+    if (!book || book.closed || book.standard || this.removed || !this.session.profile()) return true;
+    this.leaveElement().nativeElement.showModal();
+    return new Promise((resolve) => (this.leaving = resolve));
+  }
+
+  protected answerLeave(leave: boolean, close = false) {
+    const resolve = this.leaving;
+    if (!resolve) return;
+    this.leaving = undefined;
+    this.leaveElement().nativeElement.close();
+    resolve(leave);
+    if (close) this.open({ kind: 'close' });
   }
 
   private async load(page: number) {
@@ -479,6 +515,7 @@ export class BookPage implements OnInit {
           break;
         case 'delete':
           await this.books.remove(book.id);
+          this.removed = true;
           this.closeDialog();
           await this.router.navigateByUrl('/');
           return;
