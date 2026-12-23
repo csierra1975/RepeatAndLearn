@@ -546,8 +546,16 @@ describe('grammar', () => {
     const guide = await call('GET', '/api/grammar', cookie);
     assert.equal(guide.body.blocks.length, 8);
     const topic = await call('GET', '/api/grammar/topics/cond-primero', cookie);
-    assert.equal(topic.body.block, 'Condicionales');
-    assert.ok(topic.body.related.every((other: { title: string }) => other.title));
+    assert.equal(topic.body.es.block, 'Condicionales');
+    assert.equal(topic.body.en.title, 'First conditional');
+    assert.ok(topic.body.related.every((other: { es: string; en: string }) => other.es && other.en));
+    assert.ok(!JSON.stringify(topic.body).includes('{if}'));
+    const part = (path: string) => call('GET', `/api/grammar/topics/cond-primero/speech/${path}`, cookie);
+    assert.equal((await part('es/form-0/0')).response.body, 'es:Forma:');
+    assert.equal((await part('es/form-0/1')).response.body, 'en:if');
+    assert.match((await part('en/when-0/0')).response.body, /^en:For a possible situation/);
+    assert.equal((await part('fr/when-0/0')).status, 404);
+    assert.equal((await part('es/constructor/0')).status, 404);
     assert.equal((await call('GET', '/api/grammar/phrasal-verbs', cookie)).body.length, 150);
 
     const example = await call('GET', '/api/grammar/topics/cond-primero/audio/0', cookie);

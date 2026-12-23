@@ -1,4 +1,4 @@
-// A button that says one text of the grammar guide.
+// Reads aloud the texts of the grammar guide.
 import { DestroyRef, inject, signal } from '@angular/core';
 import { webAudioSound } from './audio';
 
@@ -11,19 +11,21 @@ export function speaker() {
     playing?.abort();
     sound.close();
   });
-  return {
-    error,
-    async say(url: string) {
-      playing?.abort();
-      const current = (playing = new AbortController());
-      error.set('');
-      sound.unlock();
-      try {
+  /** Says several clips one after another. */
+  async function sayAll(urls: string[]) {
+    playing?.abort();
+    const current = (playing = new AbortController());
+    error.set('');
+    sound.unlock();
+    try {
+      for (const url of urls) {
         const clip = await sound.load(url);
+        if (current.signal.aborted) return;
         await clip.play(current.signal);
-      } catch (problem) {
-        if (!current.signal.aborted) error.set(problem instanceof Error ? problem.message : 'No se ha podido reproducir.');
       }
-    },
-  };
+    } catch (problem) {
+      if (!current.signal.aborted) error.set(problem instanceof Error ? problem.message : 'No se ha podido reproducir.');
+    }
+  }
+  return { error, sayAll, say: (url: string) => sayAll([url]) };
 }

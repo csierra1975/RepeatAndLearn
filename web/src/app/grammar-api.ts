@@ -15,18 +15,26 @@ export interface GrammarBlock {
   summary: string;
   topics: TopicCard[];
 }
-export interface Topic {
-  id: string;
+export type GuideLang = 'es' | 'en';
+export interface TopicText {
   title: string;
   block: string;
-  level: string;
   summary: string;
   when: string[];
   form: [string, string][];
+  why: string[];
   table?: { head: string[]; rows: string[][] };
+  /** How many audio pieces each paragraph has. */
+  parts: Record<string, number>;
+}
+export interface Topic {
+  id: string;
+  level: string;
   examples: [string, string][];
-  mistakes: [string, string, string][];
-  related: { id: string; title: string }[];
+  mistakes: [string, string][];
+  es: TopicText;
+  en: TopicText;
+  related: { id: string; es: string; en: string }[];
 }
 export interface Phrasal {
   id: string;
