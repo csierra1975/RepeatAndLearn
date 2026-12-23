@@ -20,6 +20,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Repaso de hoy (fallos, favoritas y palabras), objetivo diario y racha.
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
+- Gramática inglesa explicada en español: temas de A1 a B1, 150 phrasal verbs y verbos irregulares, con audio. El contenido está en `server/content/grammar` y todavía no lo ha revisado nadie más.
 
 La primera traducción de cada par de idiomas descarga su modelo (unos 110 MB) en `data/models`. En un equipo de 4 núcleos, 750 frases tardan unos 3 minutos y medio.
 
