@@ -439,3 +439,24 @@ describe('voice correction, statistics and review', () => {
     assert.equal((await call('POST', `/api/runs/${run}/finish`, cookie, { pauses: 0 })).status, 200);
   });
 });
+
+describe('grammar', () => {
+  it('serves the guide only with a session and speaks only its own texts', async () => {
+    assert.equal((await call('GET', '/api/grammar')).status, 401);
+    const cookie = await register('grammar@example.com');
+    const guide = await call('GET', '/api/grammar', cookie);
+    assert.equal(guide.body.blocks.length, 8);
+    const topic = await call('GET', '/api/grammar/topics/cond-primero', cookie);
+    assert.equal(topic.body.block, 'Condicionales');
+    assert.ok(topic.body.related.every((other: { title: string }) => other.title));
+    assert.equal((await call('GET', '/api/grammar/phrasal-verbs', cookie)).body.length, 150);
+
+    const example = await call('GET', '/api/grammar/topics/cond-primero/audio/0', cookie);
+    assert.equal(example.response.body, 'en:If it rains, I will stay at home.');
+    const verb = await call('GET', '/api/grammar/irregular-verbs/learn/audio', cookie);
+    assert.equal(verb.response.body, 'en:learn, learnt or learned, learnt or learned.');
+    assert.equal((await call('GET', '/api/grammar/phrasal-verbs/give-up/audio', cookie)).status, 200);
+    assert.equal((await call('GET', '/api/grammar/topics/cond-primero/audio/99', cookie)).status, 404);
+    assert.equal((await call('GET', '/api/grammar/topics/nope', cookie)).status, 404);
+  });
+});

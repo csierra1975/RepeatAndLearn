@@ -4,6 +4,7 @@ import staticFiles from '@fastify/static';
 import Fastify from 'fastify';
 import { authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
+import { grammarRoutes } from './grammar.js';
 import { practiceRoutes } from './practice.js';
 import type { Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
@@ -60,6 +61,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, app
   const translations = translationQueue(db, translator);
   bookRoutes(app, db, speech, translations);
   practiceRoutes(app, db, recognizer, translator);
+  grammarRoutes(app, speech);
   app.addHook('onClose', async () => {
     await translations.close();
   });

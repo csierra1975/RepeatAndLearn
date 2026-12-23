@@ -12,6 +12,7 @@ import { LanguagePair } from '../language-pair';
         <span class="brand">RepeatAndLearn</span>
         <div class="row">
           <app-language-pair />
+          <a class="link" routerLink="/gramatica">Gramática</a>
           <a class="link" routerLink="/cuenta">Mi cuenta</a>
           <button type="button" class="link" (click)="signOut()">Salir</button>
         </div>
