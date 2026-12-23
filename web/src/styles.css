@@ -368,6 +368,9 @@ input[type='number'] { width: 110px; }
 .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--soft); color: var(--link); font-size: 15px; }
 .chart { display: block; width: 100%; max-width: 420px; height: auto; }
 .table-box { overflow-x: auto; }
+.format-note h3, .format-note p, .format-note pre { margin: 0; }
+.format-note pre { padding: 10px 12px; border-radius: 8px; background: var(--card); color: var(--ink); white-space: pre-wrap; font-size: 14px; }
+.format-note table { color: var(--ink); background: var(--card); font-size: 15px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
 

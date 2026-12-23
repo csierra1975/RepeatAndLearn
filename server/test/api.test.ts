@@ -333,16 +333,40 @@ describe('translation and files', () => {
     assert.deepEqual([book.collection, book.level], ['Restauración', 'medio']);
 
     const cases: [string, object[]][] = [
-      ['Hola,Hello\n"Sí, claro","Yes, sure"\n', [{ es: 'Hola', en: 'Hello' }, { es: 'Sí, claro', en: 'Yes, sure' }]],
-      ['en;es\nHello;Hola\n;Adiós\n', [{ es: 'Hola', en: 'Hello' }, { es: 'Adiós', en: 'en: Adiós' }]],
+      ['es,en\nHola,Hello\n"Sí, claro", "Yes, sure"\n', [{ es: 'Hola', en: 'Hello' }, { es: 'Sí, claro', en: 'Yes, sure' }]],
+      ['es;en\nHola;Hello\nAdiós;\n', [{ es: 'Hola', en: 'Hello' }, { es: 'Adiós', en: 'en: Adiós' }]],
       ['La cuenta, por favor.\nHola\n', [{ es: 'La cuenta, por favor.', en: 'en: La cuenta, por favor.' }, { es: 'Hola', en: 'en: Hola' }]],
     ];
     for (const [csv, expected] of cases) {
       const { bookId } = await importFile(cookie, 'csv', Buffer.from(csv));
       assert.deepEqual(await textsOf(cookie, bookId), expected);
     }
-    const latin = await importFile(cookie, 'csv', Buffer.from('¿Qué tal?;How are you?', 'latin1'));
+    const latin = await importFile(cookie, 'csv', Buffer.from('es;en\n¿Qué tal?;How are you?', 'latin1'));
     assert.deepEqual(await textsOf(cookie, latin.bookId), [{ es: '¿Qué tal?', en: 'How are you?' }]);
+  });
+
+  it('reads one language per column, the base one first, named by a header', async () => {
+    const cookie = await register('columns@example.com');
+    const columns = Buffer.from('\nes;en;fr\nHola, amigo;Hello, friend;Salut\nAdiós;;Au revoir\n');
+    const { review, bookId } = await importFile(cookie, 'txt', columns);
+    assert.equal(review.translated, 2);
+    const texts = await textsOf(cookie, bookId);
+    assert.deepEqual(texts[0], { es: 'Hola, amigo', en: 'Hello, friend', fr: 'Salut' });
+    assert.equal((texts[1] as Record<string, string>)['fr'], 'Au revoir');
+
+    const excel = await writeXlsxFile([['es', 'fr'], ['Gracias', 'Merci']].map((row) => row.map((value) => ({ value })))).toBuffer();
+    const sheet = await importFile(cookie, 'xlsx', excel);
+    assert.equal(sheet.review.translated, 1);
+
+    for (const [content, message] of [
+      ['Hola;Hello\n', /Falta la cabecera/],
+      ['en;es\nHello;Hola\n', /primera columna/],
+      ['es,en\nHola, amigo,Hello\n', /más columnas/],
+    ] as const) {
+      const result = await call('POST', '/api/imports', cookie, { content, format: 'csv', baseLanguage: 'es' });
+      assert.equal(result.status, 400);
+      assert.match(result.body.message, message);
+    }
   });
 
   it('turns an Excel file of 750 phrases into 30 pages in English', async () => {

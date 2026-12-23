@@ -8,6 +8,13 @@ import { Draft, TranslationField } from '../translation-fields';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const EMPTY: Draft = { text: '', automatic: false };
+/** What the examples of the import note say in each language. */
+const SAMPLES: Record<string, [string, string]> = {
+  es: ['Hola', 'Gracias'],
+  en: ['Hello', 'Thank you'],
+  fr: ['Bonjour', 'Merci'],
+  de: ['Hallo', 'Danke'],
+};
 
 type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { kind: 'delete-phrase'; phrase: Phrase };
 
@@ -54,9 +61,18 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                   <span>{{ session.languageName(current.baseLanguage) }}</span>
                   <textarea rows="2" maxlength="500" [value]="source()" (input)="source.set($any($event.target).value)"></textarea>
                 </label>
-                @for (lang of languages(); track lang) {
+                @for (lang of addLanguages(); track lang) {
                   <app-translation-field [from]="current.baseLanguage" [lang]="lang" [source]="source()"
                     [draft]="draft(lang)" (draftChange)="setDraft(lang, $event)" />
+                }
+                @if (others(addLanguages()).length) {
+                  <label class="inline">
+                    <span>Añadir traducción en otro idioma</span>
+                    <select (change)="addLanguage($any($event.target))">
+                      <option value="">Elige idioma</option>
+                      @for (other of others(addLanguages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
+                    </select>
+                  </label>
                 }
                 <button class="primary start" [disabled]="busy() || !source().trim()">Añadir la frase</button>
               </form>
@@ -64,10 +80,10 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             <section class="stack side" aria-labelledby="import-title">
               <h2 id="import-title">O importa un fichero</h2>
               <label class="field">
-                <span>Texto (una frase por línea), JSON, Excel o CSV</span>
+                <span>TXT, CSV, Excel o JSON</span>
                 <input type="file" accept=".txt,.json,.csv,.xlsx" (change)="pick($event)" />
               </label>
-              <span class="hint">El texto se traduce al cerrar el libro. El JSON necesita al menos una traducción por frase y entra validado.</span>
+              <p role="alert" class="error">{{ importError() }}</p>
               @if (review(); as found) {
                 <div class="notice stack" role="status">
                   <span>Frases nuevas: {{ found.phrases }}. Con traducción: {{ found.translated }}.
@@ -77,6 +93,28 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                     (click)="confirm(found)">Importar</button>
                 </div>
               }
+              <div class="notice stack format-note" role="note" aria-labelledby="format-title">
+                <h3 id="format-title">Cómo tiene que ser el fichero</h3>
+                <p>La primera columna es siempre tu idioma ({{ session.languageName(current.baseLanguage) }}). Si traes
+                  traducciones, la primera fila es la cabecera con el idioma de cada columna:
+                  @for (language of session.languages(); track language.code) {
+                    <b>{{ language.code }}</b> {{ language.name }}{{ $last ? '.' : ', ' }}
+                  }</p>
+                <p><b>TXT o CSV:</b> separa los idiomas con punto y coma o con coma. Si un texto lleva comas, usa punto y coma
+                  o ponlo entre comillas.</p>
+                <pre>{{ example().table }}</pre>
+                <p><b>Excel:</b> un idioma en cada columna, con la cabecera en la primera fila.</p>
+                <div class="table-box">
+                  <table>
+                    @for (row of example().rows; track $index) {
+                      <tr>@for (cell of row; track $index) { <td>{{ cell }}</td> }</tr>
+                    }
+                  </table>
+                </div>
+                <p><b>JSON:</b> una lista de frases, cada una con tu idioma y al menos una traducción. Entran validadas.</p>
+                <pre>{{ example().json }}</pre>
+                <p>¿Solo tienes frases en tu idioma? Usa un TXT con una frase por línea, sin cabecera. Se traducen al cerrar el libro.</p>
+              </div>
             </section>
           }
         </div>
@@ -92,9 +130,18 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                       <span>{{ session.languageName(current.baseLanguage) }}</span>
                       <textarea name="source" rows="2" maxlength="500" [value]="phrase.text[current.baseLanguage] ?? ''"></textarea>
                     </label>
-                    @for (lang of languages(); track lang) {
+                    @for (lang of editLanguages(); track lang) {
                       <app-translation-field [from]="current.baseLanguage" [lang]="lang"
                         [source]="phrase.text[current.baseLanguage] ?? ''" [draft]="draft(lang, true)" (draftChange)="setDraft(lang, $event, true)" />
+                    }
+                    @if (others(editLanguages()).length) {
+                      <label class="inline">
+                        <span>Añadir traducción en otro idioma</span>
+                        <select (change)="addLanguage($any($event.target), true)">
+                          <option value="">Elige idioma</option>
+                          @for (other of others(editLanguages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
+                        </select>
+                      </label>
                     }
                     <div class="row">
                       <button class="primary" [disabled]="busy()">Guardar</button>
@@ -219,12 +266,28 @@ export class BookPage implements OnInit {
   protected readonly jobs = signal<{ lang: string; status: TranslationStatus }[]>([]);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  /** Why the chosen file was not read, said next to where it was chosen. */
+  protected readonly importError = signal('');
   protected readonly notice = signal('');
   /** The languages the book is translated into. */
   protected readonly languages = computed(() => {
     const book = this.book();
     if (!book) return [];
     return [...new Set([...book.targets, ...Object.keys(book.languages)])].filter((lang) => lang !== book.baseLanguage);
+  });
+  /** Languages the person asked for in a form, on top of the ones the book has. */
+  private readonly addExtra = signal<string[]>([]);
+  private readonly editExtra = signal<string[]>([]);
+  protected readonly addLanguages = computed(() => [...new Set([...this.languages(), ...this.addExtra()])]);
+  protected readonly editLanguages = computed(() => [...new Set([...this.languages(), ...this.editExtra()])]);
+  /** The examples of the import note, starting with the language of the book. */
+  protected readonly example = computed(() => {
+    const base = this.book()?.baseLanguage ?? 'es';
+    const codes = [base, ...['en', 'es', 'fr'].filter((code) => code !== base).slice(0, 2)];
+    const rows = [codes, ...[0, 1].map((line) => codes.map((code) => SAMPLES[code]?.[line] ?? ''))];
+    const entry = (line: number, count: number) =>
+      `  { ${codes.slice(0, count).map((code, i) => `"${code}": "${rows[line]![i]}"`).join(', ')} }`;
+    return { rows, table: rows.map((row) => row.join(';')).join('\n'), json: `[\n${entry(1, 2)},\n${entry(2, 3)}\n]` };
   });
   private gone = false;
 
@@ -270,10 +333,21 @@ export class BookPage implements OnInit {
     (editing ? this.edited : this.added).update((drafts) => ({ ...drafts, [lang]: draft }));
   }
 
+  protected others(shown: string[]) {
+    const base = this.book()?.baseLanguage;
+    return this.session.languages().filter((language) => language.code !== base && !shown.includes(language.code));
+  }
+
+  protected addLanguage(select: HTMLSelectElement, editing = false) {
+    const lang = select.value;
+    select.value = '';
+    if (lang) (editing ? this.editExtra : this.addExtra).update((langs) => [...langs, lang]);
+  }
+
   protected add(event: Event) {
     event.preventDefault();
     const book = this.book()!;
-    const written = this.languages().filter((lang) => this.draft(lang).text.trim());
+    const written = this.addLanguages().filter((lang) => this.draft(lang).text.trim());
     const entry = {
       text: Object.fromEntries([[book.baseLanguage, this.source()], ...written.map((lang) => [lang, this.draft(lang).text])]),
       automatic: written.filter((lang) => this.draft(lang).automatic),
@@ -290,6 +364,7 @@ export class BookPage implements OnInit {
   }
 
   protected edit(phrase: Phrase) {
+    this.editExtra.set([]);
     this.edited.set(
       Object.fromEntries(
         this.languages().map((lang) => [lang, { text: phrase.text[lang] ?? '', automatic: phrase.automatic.includes(lang) }]),
@@ -306,7 +381,7 @@ export class BookPage implements OnInit {
       // The original first: changing it throws away the machine translations of the old one.
       const rewritten = !!source && source !== phrase.text[book.baseLanguage];
       if (rewritten) await this.books.setText(book.id, phrase.id, book.baseLanguage, source);
-      for (const lang of this.languages()) {
+      for (const lang of this.editLanguages()) {
         const { text, automatic } = this.draft(lang, true);
         const changed = text.trim() && text.trim() !== phrase.text[lang];
         // What the translator proposed and nobody touched stays without validating.
@@ -328,10 +403,18 @@ export class BookPage implements OnInit {
     const field = event.target as HTMLInputElement;
     const file = field.files?.[0];
     this.review.set(null);
-    this.error.set('');
+    this.importError.set('');
     if (!file) return;
-    if (file.size > MAX_BYTES) return this.error.set('El fichero supera los 5 MB.');
-    void this.run(async () => this.review.set(await this.books.reviewImport(await this.read(file))));
+    if (file.size > MAX_BYTES) return this.importError.set('El fichero supera los 5 MB.');
+    void this.run(async () => {
+      try {
+        this.review.set(await this.books.reviewImport(await this.read(file)));
+      } catch (error) {
+        this.importError.set(errorMessage(error));
+      }
+    });
+    // The same file can be chosen again once it is corrected.
+    field.value = '';
   }
 
   /** The kind of file is told by what it holds, and by its name for spreadsheets. */

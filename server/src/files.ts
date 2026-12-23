@@ -39,7 +39,10 @@ export function parseCsv(source: string): string[][] {
       if (char !== '"') field += char;
       else if (source[i + 1] === '"') field += source[++i];
       else quoted = false;
-    } else if (char === '"' && !field) quoted = true;
+    } else if (char === '"' && !field.trim()) {
+      quoted = true;
+      field = '';
+    }
     else if (char === separator) {
       row.push(field);
       field = '';
@@ -53,29 +56,52 @@ export function parseCsv(source: string): string[][] {
   return rows;
 }
 
+const CODES = new Set(LANGUAGES.map((language) => language.code));
+
+/** A first line such as «es;en;fr»: what makes a text file one with a column per language. */
+function hasLanguageHeader(source: string): boolean {
+  const first = source.split(/\r?\n/).find((line) => line.trim()) ?? '';
+  const cells = first.split(/[;,\t]/).map((cell) => cell.trim().toLowerCase());
+  return cells.length > 1 && cells.every((cell) => CODES.has(cell));
+}
+
 /**
- * Turns rows into phrases. A first row with language codes (es, en) names the columns; without it the
- * first column is the original language and the second, the one being learned.
+ * Turns rows into phrases. The first column is always the base language. A file with translations
+ * starts with a header of language codes (es, en, fr) that names the columns.
  */
-function phrasesFromRows(rows: string[][], baseLanguage: string, learnLanguage: string): Phrase[] {
-  const codes = new Set(LANGUAGES.map((language) => language.code));
-  const first = (rows[0] ?? []).map((cell) => cell.trim().toLowerCase());
-  const hasHeader = first.includes(baseLanguage) && first.every((cell) => !cell || codes.has(cell));
-  const columns = hasHeader ? first : [baseLanguage, learnLanguage];
+function phrasesFromRows(rows: string[][], baseLanguage: string): Phrase[] {
+  const filled = rows.map((row, index) => ({ row, number: index + 1 })).filter(({ row }) => row.some((cell) => cell.trim()));
+  const first = (filled[0]?.row ?? []).map((cell) => cell.trim().toLowerCase());
+  const named = first.filter(Boolean);
+  const hasHeader = named.every((cell) => CODES.has(cell)) && (named.length > 1 || named[0] === baseLanguage);
+  const example = [baseLanguage, ...['en', 'es', 'fr'].filter((code) => code !== baseLanguage).slice(0, 2)].join(';');
+  if (hasHeader && first[0] !== baseLanguage) {
+    throw new AppError(400, `La primera columna tiene que ser tu idioma (${baseLanguage}). Por ejemplo: ${example}`);
+  }
+  if (new Set(named).size < named.length && hasHeader) throw new AppError(400, 'La cabecera repite un idioma.');
+  const columns = hasHeader ? first : [baseLanguage];
 
   const phrases: Phrase[] = [];
-  rows.slice(hasHeader ? 1 : 0).forEach((row, index) => {
+  for (const { row, number } of filled.slice(hasHeader ? 1 : 0)) {
+    if (row.slice(columns.length).some((cell) => cell.trim())) {
+      throw new AppError(
+        400,
+        hasHeader
+          ? `Fila ${number}: tiene más columnas que la cabecera. Si un texto lleva comas, ponlo entre comillas.`
+          : `Falta la cabecera: con traducciones, la primera fila dice el idioma de cada columna. Por ejemplo: ${example}`,
+      );
+    }
     const text: Record<string, string> = {};
     columns.forEach((lang, column) => {
       const value = cleanText(row[column] ?? '');
       if (!lang || !value) return;
       if (value.length > MAX_PHRASE_LENGTH) {
-        throw new AppError(400, `Fila ${index + 1}: supera los ${MAX_PHRASE_LENGTH} caracteres.`);
+        throw new AppError(400, `Fila ${number}: supera los ${MAX_PHRASE_LENGTH} caracteres.`);
       }
       text[lang] = value;
     });
     if (text[baseLanguage]) phrases.push({ text });
-  });
+  }
   if (phrases.length > MAX_PHRASES) throw new AppError(400, `El máximo es de ${MAX_PHRASES} frases por fichero.`);
   if (!phrases.length) throw new AppError(400, 'No se ha encontrado ninguna frase en el fichero.');
   return phrases;
@@ -85,7 +111,6 @@ export async function readPhraseFile(
   bytes: Buffer,
   format: TableFormat,
   baseLanguage: string,
-  learnLanguage: string,
 ): Promise<Phrase[]> {
   if (bytes.length > MAX_FILE_BYTES) throw new AppError(400, 'El fichero supera los 5 MB.');
   let rows: string[][];
@@ -97,7 +122,8 @@ export async function readPhraseFile(
     }
   } else {
     const text = decode(bytes).replace(/^\uFEFF/, '');
-    rows = format === 'csv' ? parseCsv(text) : text.split(/\r?\n/).map((line) => [line]);
+    // Without the header, every line of a text file is one phrase, commas and semicolons included.
+    rows = format === 'csv' || hasLanguageHeader(text) ? parseCsv(text) : text.split(/\r?\n/).map((line) => [line]);
   }
-  return phrasesFromRows(rows, baseLanguage, learnLanguage);
+  return phrasesFromRows(rows, baseLanguage);
 }
