@@ -1,0 +1,426 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Aeropuerto y avión",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Dónde está el mostrador de facturación?",
+        "en": "Where's the check-in desk?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Facturación",
+      "text": {
+        "es": "Quiero facturar esta maleta.",
+        "en": "I'd like to check in this suitcase."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Facturación",
+      "text": {
+        "es": "Solo llevo equipaje de mano.",
+        "en": "I've only got hand luggage."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Su pasaporte y su billete, por favor?",
+        "en": "Your passport and ticket, please."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Cuántas maletas va a facturar?",
+        "en": "How many bags are you checking in?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Ha hecho usted mismo la maleta?",
+        "en": "Did you pack the bag yourself?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Facturación",
+      "text": {
+        "es": "La maleta pesa demasiado.",
+        "en": "Your suitcase is too heavy."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Cuánto cuesta el exceso de equipaje?",
+        "en": "How much is the excess baggage fee?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Prefiere ventanilla o pasillo?",
+        "en": "Would you like a window or an aisle seat?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Facturación",
+      "text": {
+        "es": "Pasillo, por favor.",
+        "en": "Aisle, please."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Facturación",
+      "text": {
+        "es": "¿Podemos sentarnos juntos?",
+        "en": "Can we sit together?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Facturación",
+      "text": {
+        "es": "Aquí tiene su tarjeta de embarque.",
+        "en": "Here's your boarding pass."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "Ponga sus cosas en la bandeja.",
+        "en": "Put your things in the tray."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "¿Lleva líquidos?",
+        "en": "Are you carrying any liquids?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "Saque el ordenador, por favor.",
+        "en": "Take your laptop out, please."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "Quítese el cinturón y los zapatos.",
+        "en": "Take off your belt and shoes."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "¿Puede abrir la bolsa?",
+        "en": "Could you open your bag?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "¿Cuál es el motivo de su viaje?",
+        "en": "What's the purpose of your visit?"
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "Vengo de vacaciones.",
+        "en": "I'm here on holiday."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "Es un viaje de trabajo.",
+        "en": "It's a business trip."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "¿Cuánto tiempo va a quedarse?",
+        "en": "How long are you staying?"
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "Me quedo una semana.",
+        "en": "I'm staying for a week."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "¿Tiene algo que declarar?",
+        "en": "Do you have anything to declare?"
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Control de seguridad y pasaportes",
+      "text": {
+        "es": "No, nada que declarar.",
+        "en": "No, nothing to declare."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "¿Cuál es la puerta de embarque?",
+        "en": "Which gate is it?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "¿A qué hora empieza el embarque?",
+        "en": "What time does boarding start?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "¿Sale el vuelo a su hora?",
+        "en": "Is the flight on time?"
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "El vuelo lleva dos horas de retraso.",
+        "en": "The flight is delayed by two hours."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "Han cambiado la puerta.",
+        "en": "The gate has changed."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "Han cancelado mi vuelo.",
+        "en": "My flight has been cancelled."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "¿Cuándo sale el próximo vuelo?",
+        "en": "When is the next flight?"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "He perdido la conexión.",
+        "en": "I've missed my connection."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "¿Me pueden cambiar a otro vuelo?",
+        "en": "Can you put me on another flight?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Puerta de embarque y retrasos",
+      "text": {
+        "es": "¿Tengo derecho a una compensación?",
+        "en": "Am I entitled to compensation?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "A bordo",
+      "text": {
+        "es": "Creo que este es mi asiento.",
+        "en": "I think this is my seat."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "A bordo",
+      "text": {
+        "es": "¿Me deja pasar, por favor?",
+        "en": "Could I get past, please?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "A bordo",
+      "text": {
+        "es": "¿Puede ayudarme a subir la maleta?",
+        "en": "Could you help me put my bag up?"
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "A bordo",
+      "text": {
+        "es": "Abróchense los cinturones.",
+        "en": "Please fasten your seat belts."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "A bordo",
+      "text": {
+        "es": "Pongan el móvil en modo avión.",
+        "en": "Switch your phone to flight mode."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "A bordo",
+      "text": {
+        "es": "¿Qué quiere tomar?",
+        "en": "What would you like to drink?"
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "A bordo",
+      "text": {
+        "es": "¿Me puede dar una manta?",
+        "en": "Could I have a blanket?"
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "A bordo",
+      "text": {
+        "es": "Me estoy mareando.",
+        "en": "I feel sick."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "A bordo",
+      "text": {
+        "es": "¿A qué hora aterrizamos?",
+        "en": "What time do we land?"
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "¿Dónde se recogen las maletas?",
+        "en": "Where's the baggage reclaim?"
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "¿En qué cinta salen las de este vuelo?",
+        "en": "Which belt are the bags from this flight on?"
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "Mi maleta no ha llegado.",
+        "en": "My suitcase hasn't arrived."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "Mi maleta está rota.",
+        "en": "My suitcase is damaged."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "Es una maleta azul, de tamaño mediano.",
+        "en": "It's a medium-sized blue suitcase."
+      }
+    },
+    {
+      "id": "p0049",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "¿Dónde puedo reclamar?",
+        "en": "Where can I make a complaint?"
+      }
+    },
+    {
+      "id": "p0050",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "Rellene este formulario.",
+        "en": "Please fill in this form."
+      }
+    },
+    {
+      "id": "p0051",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "La enviaremos a su hotel.",
+        "en": "We'll send it to your hotel."
+      }
+    },
+    {
+      "id": "p0052",
+      "section": "Llegada y equipaje",
+      "text": {
+        "es": "¿Cómo se va al centro desde aquí?",
+        "en": "How do I get into town from here?"
+      }
+    }
+  ]
+}

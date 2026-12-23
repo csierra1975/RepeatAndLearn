@@ -1,0 +1,394 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Supermercado y mercado",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "¿Dónde está la leche?",
+        "en": "Where can I find the milk?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "¿En qué pasillo está el arroz?",
+        "en": "Which aisle is the rice in?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "Está al fondo, a la izquierda.",
+        "en": "It's at the back, on the left."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "¿Venden pan sin gluten?",
+        "en": "Do you sell gluten-free bread?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "No encuentro los huevos.",
+        "en": "I can't find the eggs."
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "Se nos ha acabado.",
+        "en": "We've run out."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "¿Cuándo van a traer más?",
+        "en": "When will you get more in?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "¿Dónde están los carros?",
+        "en": "Where are the trolleys?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Encontrar cosas",
+      "text": {
+        "es": "Necesito una cesta.",
+        "en": "I need a basket."
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Quién es el último?",
+        "en": "Who's last in the queue?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Ahora me toca a mí.",
+        "en": "It's my turn now."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Qué le pongo?",
+        "en": "What can I get you?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Póngame un kilo de tomates.",
+        "en": "A kilo of tomatoes, please."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Medio kilo de carne picada.",
+        "en": "Half a kilo of minced meat."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Cien gramos de jamón, en lonchas finas.",
+        "en": "A hundred grams of ham, thinly sliced."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Un cuarto de kilo de queso.",
+        "en": "A quarter of a kilo of cheese."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Una docena de huevos.",
+        "en": "A dozen eggs."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Me lo puede cortar en filetes?",
+        "en": "Could you slice it into fillets?"
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Me limpia el pescado?",
+        "en": "Could you clean the fish for me?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Quíteme las espinas, por favor.",
+        "en": "Could you take the bones out, please?"
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Está fresco?",
+        "en": "Is it fresh?"
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Están maduros los aguacates?",
+        "en": "Are the avocados ripe?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Los quiero para hoy.",
+        "en": "I want them to eat today."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Un poco más, por favor.",
+        "en": "A bit more, please."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "Así está bien.",
+        "en": "That's fine."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Puedo probarlo?",
+        "en": "Can I taste it?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿Es de aquí?",
+        "en": "Is it local?"
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "En los mostradores y el mercado",
+      "text": {
+        "es": "¿A cuánto está el kilo?",
+        "en": "How much is it a kilo?"
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Una barra de pan.",
+        "en": "A loaf of bread."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Una botella de aceite de oliva.",
+        "en": "A bottle of olive oil."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Un paquete de café.",
+        "en": "A packet of coffee."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Una lata de atún.",
+        "en": "A tin of tuna."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Un bote de mermelada.",
+        "en": "A jar of jam."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Un cartón de zumo.",
+        "en": "A carton of juice."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Una bolsa de patatas fritas.",
+        "en": "A bag of crisps."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Comida y envases",
+      "text": {
+        "es": "¿Cuándo caduca?",
+        "en": "When does it expire?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Comida y envases",
+      "text": {
+        "es": "Este yogur está caducado.",
+        "en": "This yoghurt is out of date."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "En la caja",
+      "text": {
+        "es": "¿Tiene tarjeta de cliente?",
+        "en": "Do you have a loyalty card?"
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "En la caja",
+      "text": {
+        "es": "¿Necesita bolsas?",
+        "en": "Do you need any bags?"
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "En la caja",
+      "text": {
+        "es": "Traigo mis propias bolsas.",
+        "en": "I've brought my own bags."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "En la caja",
+      "text": {
+        "es": "Son veintitrés euros con cincuenta.",
+        "en": "That's twenty-three euros fifty."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "En la caja",
+      "text": {
+        "es": "¿Tiene suelto?",
+        "en": "Do you have any change?"
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "En la caja",
+      "text": {
+        "es": "Lo siento, solo tengo un billete de cincuenta.",
+        "en": "Sorry, I only have a fifty note."
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "En la caja",
+      "text": {
+        "es": "Aquí tiene su cambio.",
+        "en": "Here's your change."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "En la caja",
+      "text": {
+        "es": "Me ha cobrado dos veces.",
+        "en": "You've charged me twice."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "En la caja",
+      "text": {
+        "es": "El precio del cartel era otro.",
+        "en": "The price on the label was different."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "En la caja",
+      "text": {
+        "es": "¿Hacen envíos a domicilio?",
+        "en": "Do you deliver?"
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "En la caja",
+      "text": {
+        "es": "La caja automática no funciona.",
+        "en": "The self-checkout isn't working."
+      }
+    }
+  ]
+}

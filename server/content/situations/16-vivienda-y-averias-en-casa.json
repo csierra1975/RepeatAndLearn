@@ -1,0 +1,386 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Vivienda y averías en casa",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Buscar piso",
+      "text": {
+        "es": "Llamo por el piso que anuncian.",
+        "en": "I'm calling about the flat you advertised."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Sigue disponible?",
+        "en": "Is it still available?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Cuándo puedo ir a verlo?",
+        "en": "When can I come and see it?"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Cuánto es el alquiler al mes?",
+        "en": "How much is the rent per month?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Están incluidos los gastos?",
+        "en": "Are bills included?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Hay que dejar fianza?",
+        "en": "Is there a deposit?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Cuántas habitaciones tiene?",
+        "en": "How many bedrooms does it have?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Está amueblado?",
+        "en": "Is it furnished?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Tiene calefacción y ascensor?",
+        "en": "Is there heating and a lift?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Buscar piso",
+      "text": {
+        "es": "¿Es un barrio tranquilo?",
+        "en": "Is it a quiet area?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Buscar piso",
+      "text": {
+        "es": "Busco una habitación en un piso compartido.",
+        "en": "I'm looking for a room in a shared flat."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "Me lo quedo.",
+        "en": "I'll take it."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "¿Cuánto dura el contrato?",
+        "en": "How long is the contract?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "Quiero leer el contrato antes de firmar.",
+        "en": "I'd like to read the contract before signing."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "¿Cuándo me dan las llaves?",
+        "en": "When do I get the keys?"
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "Nos mudamos el mes que viene.",
+        "en": "We're moving next month."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "Hay que dar de alta la luz y el agua.",
+        "en": "We need to set up the electricity and water."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "Voy a dejar el piso.",
+        "en": "I'm moving out."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Contrato y mudanza",
+      "text": {
+        "es": "¿Cuándo me devolverán la fianza?",
+        "en": "When will I get my deposit back?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Averías",
+      "text": {
+        "es": "Hay una fuga de agua.",
+        "en": "There's a water leak."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Averías",
+      "text": {
+        "es": "El grifo gotea.",
+        "en": "The tap is dripping."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Averías",
+      "text": {
+        "es": "El váter está atascado.",
+        "en": "The toilet is blocked."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Averías",
+      "text": {
+        "es": "La caldera no enciende.",
+        "en": "The boiler won't come on."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Averías",
+      "text": {
+        "es": "La nevera no enfría.",
+        "en": "The fridge isn't cooling."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Averías",
+      "text": {
+        "es": "La lavadora no desagua.",
+        "en": "The washing machine won't drain."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Averías",
+      "text": {
+        "es": "Ha saltado el diferencial.",
+        "en": "The fuse has tripped."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Averías",
+      "text": {
+        "es": "Este enchufe no funciona.",
+        "en": "This socket doesn't work."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Averías",
+      "text": {
+        "es": "Se ha fundido la bombilla.",
+        "en": "The light bulb has gone."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Averías",
+      "text": {
+        "es": "Se ha roto un cristal.",
+        "en": "A window's broken."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Averías",
+      "text": {
+        "es": "Hay humedad en la pared.",
+        "en": "There's damp on the wall."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Averías",
+      "text": {
+        "es": "No puedo abrir la puerta de casa.",
+        "en": "I can't open my front door."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "Necesito un fontanero.",
+        "en": "I need a plumber."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "¿Puede venir un electricista hoy?",
+        "en": "Can an electrician come today?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "¿A qué hora pasará?",
+        "en": "What time will you come?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "¿Cuánto cobra por venir?",
+        "en": "How much is the call-out charge?"
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "¿Me puede hacer un presupuesto?",
+        "en": "Could you give me a quote?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "¿Tiene arreglo?",
+        "en": "Can it be fixed?"
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "Hay que cambiar la pieza.",
+        "en": "The part needs replacing."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Llamar al técnico",
+      "text": {
+        "es": "Ya está arreglado.",
+        "en": "It's all fixed now."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "Somos los nuevos vecinos.",
+        "en": "We're your new neighbours."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "¿Podría bajar un poco la música?",
+        "en": "Could you turn the music down a bit?"
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "Perdone las molestias.",
+        "en": "Sorry for the disturbance."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "¿Me puede recoger un paquete?",
+        "en": "Could you take in a parcel for me?"
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "¿Cuándo pasan a recoger la basura?",
+        "en": "When do they collect the rubbish?"
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "Se me ha caído ropa en su patio.",
+        "en": "Some of my washing has fallen into your yard."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "¿Me riega las plantas estos días?",
+        "en": "Could you water my plants while I'm away?"
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Con los vecinos",
+      "text": {
+        "es": "Si necesita algo, avíseme.",
+        "en": "If you need anything, let me know."
+      }
+    }
+  ]
+}

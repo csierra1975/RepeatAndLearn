@@ -1,0 +1,402 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Trabajo y entrevistas",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "Estoy buscando trabajo.",
+        "en": "I'm looking for a job."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "He visto su oferta en internet.",
+        "en": "I saw your advert online."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "¿Sigue libre el puesto?",
+        "en": "Is the position still open?"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "Le envío mi currículum.",
+        "en": "I'm sending you my CV."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "¿Es a jornada completa o parcial?",
+        "en": "Is it full-time or part-time?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "¿Cuál es el horario?",
+        "en": "What are the working hours?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Buscar trabajo",
+      "text": {
+        "es": "¿Cuándo sería la entrevista?",
+        "en": "When would the interview be?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "La entrevista",
+      "text": {
+        "es": "Hábleme de usted.",
+        "en": "Tell me about yourself."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Qué experiencia tiene?",
+        "en": "What experience do you have?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "La entrevista",
+      "text": {
+        "es": "He trabajado cinco años de camarero.",
+        "en": "I worked as a waiter for five years."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "La entrevista",
+      "text": {
+        "es": "Estudié administración de empresas.",
+        "en": "I studied business administration."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Por qué quiere trabajar aquí?",
+        "en": "Why do you want to work here?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "La entrevista",
+      "text": {
+        "es": "Me interesa mucho este sector.",
+        "en": "I'm very interested in this field."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Cuáles son sus puntos fuertes?",
+        "en": "What are your strengths?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "La entrevista",
+      "text": {
+        "es": "Soy una persona organizada y puntual.",
+        "en": "I'm organised and punctual."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "La entrevista",
+      "text": {
+        "es": "Se me da bien trabajar en equipo.",
+        "en": "I'm good at working in a team."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "La entrevista",
+      "text": {
+        "es": "Aprendo rápido.",
+        "en": "I'm a quick learner."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Por qué dejó su último trabajo?",
+        "en": "Why did you leave your last job?"
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Cuándo puede empezar?",
+        "en": "When can you start?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "La entrevista",
+      "text": {
+        "es": "Puedo empezar el lunes.",
+        "en": "I can start on Monday."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Cuál es el sueldo?",
+        "en": "What's the salary?"
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "La entrevista",
+      "text": {
+        "es": "¿Tiene alguna pregunta?",
+        "en": "Do you have any questions?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "La entrevista",
+      "text": {
+        "es": "Ya le llamaremos.",
+        "en": "We'll be in touch."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "En la oficina",
+      "text": {
+        "es": "Es mi primer día.",
+        "en": "It's my first day."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "En la oficina",
+      "text": {
+        "es": "¿Dónde me siento?",
+        "en": "Where shall I sit?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "En la oficina",
+      "text": {
+        "es": "¿Me puede explicar cómo funciona esto?",
+        "en": "Could you show me how this works?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "En la oficina",
+      "text": {
+        "es": "¿Para cuándo lo necesita?",
+        "en": "When do you need it by?"
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "En la oficina",
+      "text": {
+        "es": "Lo tendré listo mañana.",
+        "en": "I'll have it ready tomorrow."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "En la oficina",
+      "text": {
+        "es": "Voy un poco retrasado con el informe.",
+        "en": "I'm a bit behind with the report."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "En la oficina",
+      "text": {
+        "es": "¿Me puedes echar una mano?",
+        "en": "Can you give me a hand?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "En la oficina",
+      "text": {
+        "es": "La impresora no funciona.",
+        "en": "The printer isn't working."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "En la oficina",
+      "text": {
+        "es": "Voy a hacer una pausa.",
+        "en": "I'm going to take a break."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "En la oficina",
+      "text": {
+        "es": "Hoy no puedo ir, estoy enfermo.",
+        "en": "I can't come in today, I'm ill."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "En la oficina",
+      "text": {
+        "es": "¿Puedo salir antes hoy?",
+        "en": "Can I leave early today?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "En la oficina",
+      "text": {
+        "es": "Quisiera pedir unos días de vacaciones.",
+        "en": "I'd like to book some time off."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Tenemos una reunión a las once.",
+        "en": "We have a meeting at eleven."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "¿Podemos aplazar la reunión?",
+        "en": "Can we put the meeting off?"
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "¿Empezamos?",
+        "en": "Shall we start?"
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "¿Me oís bien?",
+        "en": "Can you all hear me?"
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Voy a compartir la pantalla.",
+        "en": "I'm going to share my screen."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Perdona que te interrumpa.",
+        "en": "Sorry to interrupt."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "¿Puedes ampliar ese punto?",
+        "en": "Could you expand on that point?"
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Me parece una buena idea.",
+        "en": "I think that's a good idea."
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Yo lo haría de otra manera.",
+        "en": "I'd do it differently."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Quedamos en eso.",
+        "en": "That's agreed, then."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Te envío un resumen por correo.",
+        "en": "I'll email you a summary."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Adjunto el documento.",
+        "en": "Please find the document attached."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Quedo a la espera de su respuesta.",
+        "en": "I look forward to hearing from you."
+      }
+    },
+    {
+      "id": "p0049",
+      "section": "Reuniones y correos",
+      "text": {
+        "es": "Un saludo.",
+        "en": "Kind regards."
+      }
+    }
+  ]
+}
