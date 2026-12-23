@@ -67,6 +67,10 @@ export class Notebook {
         ? this.http.put(`/api/favorites/phrases/${phraseId}`, {})
         : this.http.delete(`/api/favorites/phrases/${phraseId}`),
     );
+  setItem = (item: string, favorite: boolean) => {
+    const url = `/api/favorites/items/${encodeURIComponent(item)}`;
+    return firstValueFrom(favorite ? this.http.put(url, {}) : this.http.delete(url));
+  };
   removeItem = (item: string) => firstValueFrom(this.http.delete(`/api/favorites/items/${encodeURIComponent(item)}`));
   setNote = (phraseId: string, content: string) =>
     firstValueFrom(this.http.put(`/api/notes/phrases/${phraseId}`, { content }));
