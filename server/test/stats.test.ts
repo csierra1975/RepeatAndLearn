@@ -84,10 +84,10 @@ describe('book statistics', () => {
     const before = [1, 2].map((day) => ({ day, page: 1, said: { 1: noMilk, 2: fine } }));
     const mastered = { day: 3, page: 1, said: { 1: fine, 2: fine } };
     const clean = stats([...before, mastered]);
-    assert.deepEqual([clean.pages[0]!.state, clean.pages[0]!.phrases[0]!.hard], ['superada', false]);
+    assert.deepEqual([clean.pages[0]!.state, clean.pages[0]!.tip, clean.pages[0]!.phrases[0]!.hard], ['superada', 'superada', false]);
     assert.deepEqual(clean.next, { kind: 'new', page: 2 });
     const again = stats([...before, mastered, ...[4, 5].map((day) => ({ day, said: { 1: noMilk } }))]);
-    assert.equal(again.pages[0]!.phrases[0]!.hard, true);
+    assert.deepEqual([again.pages[0]!.tip, again.pages[0]!.phrases[0]!.hard], ['vuelven', true]);
     assert.deepEqual(again.next, { kind: 'review', page: 1 });
   });
 

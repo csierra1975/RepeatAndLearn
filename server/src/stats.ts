@@ -38,7 +38,7 @@ export interface AttemptRow {
 }
 
 export type PageState = 'superada' | 'empezando' | 'bien' | 'cuesta';
-export type Tip = 'superada' | 'pocos' | 'palabras' | 'pausas' | 'ayudas';
+export type Tip = 'superada' | 'vuelven' | 'pocos' | 'palabras' | 'pausas' | 'ayudas';
 
 const isGood = (mark: { score: number }) => gradeOf(mark.score) === 'bien';
 
@@ -120,7 +120,8 @@ function pageStats(page: number, phrases: PhraseRow[], attempts: AttemptRow[], m
   return {
     page,
     state: stateOf(attempts),
-    tip: tipOf(attempts, own),
+    // A mastered page can start failing again in a mixed practice or a review.
+    tip: last.mastered && list.some((phrase) => phrase.hard) ? ('vuelven' as const) : tipOf(attempts, own),
     attempts: attempts.map(({ date, score, good, total }) => ({ date, score, good, total })),
     words: wordsToPractise(recent, byId),
     phrases: list,

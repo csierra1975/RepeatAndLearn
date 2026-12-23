@@ -82,7 +82,7 @@ export interface RunSummary {
 }
 export type PageState = 'superada' | 'empezando' | 'bien' | 'cuesta';
 /** What takes most points on a page. */
-export type Tip = 'superada' | 'pocos' | 'palabras' | 'pausas' | 'ayudas';
+export type Tip = 'superada' | 'vuelven' | 'pocos' | 'palabras' | 'pausas' | 'ayudas';
 export interface PhraseStats {
   id: string;
   source: string | null;

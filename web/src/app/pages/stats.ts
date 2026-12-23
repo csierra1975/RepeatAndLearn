@@ -12,6 +12,7 @@ const STATES: Record<PageState, string> = {
 };
 const TIPS: Record<Tip, [string, string]> = {
   superada: ['¡Página superada!', 'Todas las frases bien y sin pausas. Vuelve a ella cuando te toque el repaso.'],
+  vuelven: ['Repasa las que se te han olvidado', 'Superaste la página, pero después han vuelto a fallar algunas frases.'],
   pocos: ['Hazla un par de veces más', 'Con 2 o 3 intentos ya se verá qué frases te cuestan de verdad.'],
   palabras: ['Lo que falla son algunas palabras', 'Lo que más puntos te quita son palabras que no se oyen, no las pausas ni las ayudas.'],
   pausas: ['Lo que te resta son las pausas', 'Sabes las frases, pero necesitas parar. Prueba un ritmo más lento y no pulses pausa.'],
