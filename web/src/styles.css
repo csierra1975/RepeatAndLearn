@@ -486,6 +486,8 @@ app-line-chart { display: block; }
 .tile small { font-size: 14px; color: var(--muted); }
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 button.round.star[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+button.round.note-button.has-note { background: var(--brand); color: var(--on-brand); }
+.phrase-note .link { display: flex; min-height: 36px; }
 .phrase-note { align-self: stretch; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: var(--now); font-size: 15px; white-space: pre-line; }
 .entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .entries li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--card); }
@@ -530,6 +532,7 @@ dialog.word-card button:not(.primary, .round) { color: var(--ink); }
   .wide-only { display: none; }
   button.narrow-only { display: inline-flex; }
   .menu:has(> div > button) { display: block; }
+  .menu:not(:has(> div > button)) { display: none; }
   .phrases li { gap: 8px; }
   .entries li { padding: 12px; gap: 8px; }
   .tiles { gap: 8px; }

@@ -66,12 +66,17 @@
                   <span class="hint"><app-words [text]="target" [lang]="learn()" (pick)="words_.open($event, phrase.phraseId)" /></span>
                 }
                 <span class="hint small">{{ where(phrase) }}</span>
-                @if (phrase.note) { <span class="phrase-note">{{ phrase.note }}</span> }
+                @if (phrase.note && openNotes().has(phrase.phraseId)) {
+                  <span class="phrase-note">{{ phrase.note }}
+                    <button type="button" class="link" (click)="open({ kind: 'phrase-note', phrase })">Editar la nota</button></span>
+                }
               </div>
               <button type="button" class="round star" aria-pressed="true" (click)="removeFavorite(phrase)"
                 [attr.aria-label]="'Quitar de favoritas: ' + original(phrase)" title="Quitar de favoritas">★</button>
-              <button type="button" class="round" (click)="open({ kind: 'phrase-note', phrase })"
-                [attr.aria-label]="'Nota: ' + original(phrase)" title="Nota">✎</button>
+              <button type="button" class="round note-button" [class.has-note]="phrase.note" (click)="pressNote(phrase)"
+                [attr.aria-expanded]="phrase.note ? openNotes().has(phrase.phraseId) : null"
+                [attr.aria-label]="(phrase.note ? 'Ver la nota: ' : 'Escribir una nota: ') + original(phrase)"
+                [title]="phrase.note ? 'Ver la nota' : 'Nota'">✎</button>
             </li>
           }
           @for (item of items(); track item.item) {

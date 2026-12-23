@@ -162,6 +162,18 @@ export class NotebookPage {
     this.answering = false;
   }
 
+  /** Favourite phrases whose note is unfolded. */
+  protected readonly openNotes = signal(new Set<number | string>());
+
+  protected pressNote(phrase: SavedPhrase) {
+    if (!phrase.note) return this.open({ kind: 'phrase-note', phrase });
+    this.openNotes.update((open) => {
+      const next = new Set(open);
+      if (!next.delete(phrase.phraseId)) next.add(phrase.phraseId);
+      return next;
+    });
+  }
+
   protected open(dialog: Dialog) {
     this.error.set('');
     this.dialog.set(dialog);

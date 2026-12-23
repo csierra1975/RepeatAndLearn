@@ -78,6 +78,8 @@ export class PracticePage implements OnInit {
   );
   protected readonly data = signal<PhrasePage | null>(null);
   protected readonly shown = signal<ReadonlySet<string>>(new Set());
+  /** Phrases whose note is unfolded. */
+  protected readonly notes = signal(new Set<string>());
   protected readonly dialog = signal<Dialog | null>(null);
   protected readonly error = signal('');
   protected readonly notice = signal('');
@@ -528,6 +530,15 @@ export class PracticePage implements OnInit {
   protected async lookInGrammar(phrase: Phrase) {
     const text = phrase.text['en']!;
     await this.attempt(async () => this.open({ kind: 'grammar', text, match: await this.grammar.match(text) }));
+  }
+
+  protected pressNote(phrase: Phrase) {
+    if (!phrase.note) return this.open({ kind: 'note', phrase });
+    this.notes.update((open) => {
+      const next = new Set(open);
+      if (!next.delete(phrase.id)) next.add(phrase.id);
+      return next;
+    });
   }
 
   protected open(dialog: Dialog) {

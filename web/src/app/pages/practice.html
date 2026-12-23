@@ -130,7 +130,10 @@
                 <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
               </button>
             }
-            @if (phrase.note) { <span class="phrase-note">{{ phrase.note }}</span> }
+            @if (phrase.note && notes().has(phrase.id)) {
+              <span class="phrase-note" [id]="'nota-' + phrase.id">{{ phrase.note }}
+                <button type="button" class="link" (click)="open({ kind: 'note', phrase })">Editar la nota</button></span>
+            }
           </div>
           @if (result(phrase.id); as mark) {
             <strong class="score" [class]="mark.grade" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
@@ -142,8 +145,11 @@
               <path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" />
             </svg>
           </button>
-          <button type="button" class="round wide-only" (click)="open({ kind: 'note', phrase })"
-            [attr.aria-label]="'Nota: ' + (source ?? original(phrase))" title="Nota">
+          <!-- With a note the button stands out, also on a narrow screen, and shows or hides it. -->
+          <button type="button" class="round note-button" [class.wide-only]="!phrase.note" [class.has-note]="phrase.note"
+            (click)="pressNote(phrase)" [attr.aria-expanded]="phrase.note ? notes().has(phrase.id) : null"
+            [attr.aria-label]="(phrase.note ? 'Ver la nota: ' : 'Escribir una nota: ') + (source ?? original(phrase))"
+            [title]="phrase.note ? 'Ver la nota' : 'Nota'">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" />
             </svg>
@@ -151,7 +157,7 @@
           <details class="menu" (focusout)="closeMenu($event)">
             <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" title="Más">⋯</summary>
             <div (click)="closeMenu($event, true)">
-              <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button>
+              @if (!phrase.note) { <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button> }
               @if (session.hasGrammar() && phrase.text['en']) {
                 <button type="button" (click)="lookInGrammar(phrase)">Ver en la gramática</button>
               }
