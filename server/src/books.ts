@@ -4,6 +4,7 @@ import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
+import { markPhrases } from './notebook.js';
 import type { TranslationQueue } from './translations.js';
 import {
   DEFAULT_COLLECTION,
@@ -330,17 +331,17 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         );
         const ids = new Set(due.map((row) => String(row.phrase_id)));
         const phrases = (await readPhrases(db, book, null)).filter((phrase) => ids.has(phrase.key));
-        return { page: 1, pages: 1, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+        return { page: 1, pages: 1, total, phrases: await markPhrases(db, request.userId, phrases) };
       }
       // A random session mixes the whole book, without repeating, and is not paginated.
       if (request.query.order === 'random') {
         const phrases = await readPhrases(db, book, request.query.limit ?? null, 0, true);
-        return { page: 1, pages: 1, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+        return { page: 1, pages: 1, total, phrases: await markPhrases(db, request.userId, phrases) };
       }
       const pages = Math.max(1, Math.ceil(total / book.phrasesPerPage));
       const page = Math.min(request.query.page, pages);
       const phrases = await readPhrases(db, book, book.phrasesPerPage, (page - 1) * book.phrasesPerPage);
-      return { page, pages, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+      return { page, pages, total, phrases: await markPhrases(db, request.userId, phrases) };
     },
   );
 

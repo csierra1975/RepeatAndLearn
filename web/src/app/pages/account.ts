@@ -27,6 +27,15 @@ import { Look, MODES, THEMES } from '../look';
         </div>
       </section>
 
+      <label class="inline">
+        <span>Objetivo diario (frases y palabras)</span>
+        <select (change)="setGoal($event)">
+          @for (goal of goals; track goal) {
+            <option [value]="goal" [selected]="session.profile()?.dailyGoal === goal">{{ goal }}</option>
+          }
+        </select>
+      </label>
+
       <form class="stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>
         <input type="email" autocomplete="username" [value]="session.profile()?.email" hidden />
@@ -62,6 +71,16 @@ export class AccountPage {
   protected readonly error = signal('');
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
+  protected readonly goals = [10, 20, 30, 50, 100];
+
+  protected async setGoal(event: Event) {
+    this.error.set('');
+    try {
+      await this.session.setDailyGoal(Number((event.target as HTMLSelectElement).value));
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
 
   protected async setLook(changes: Partial<Look>) {
     this.error.set('');

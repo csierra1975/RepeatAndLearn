@@ -1,0 +1,223 @@
+<div class="page notebook">
+  <nav class="row between">
+    <a class="link" routerLink="/">Volver al inicio</a>
+    <app-language-pair />
+  </nav>
+
+  <div class="row between">
+    <div>
+      <h1>Mi cuaderno</h1>
+      <span class="hint">
+        @switch (current()) {
+          @case ('favoritas') { Tus frases marcadas, de todos los libros }
+          @case ('vocabulario') { {{ due().length === 1 ? '1 palabra te toca hoy' : due().length + ' palabras te tocan hoy' }} }
+          @default { Ordenadas en las secciones que tú quieras }
+        }
+      </span>
+    </div>
+    @switch (current()) {
+      @case ('favoritas') {
+        @if (favorites()?.length) {
+          <a class="button primary" routerLink="/cuaderno/practicar/favoritas">Practicar mis favoritas</a>
+        }
+      }
+      @case ('vocabulario') {
+        @if (due().length) {
+          <button type="button" class="primary" (click)="startCards()">Repasar con tarjetas</button>
+        }
+      }
+      @default {
+        <button type="button" class="primary" (click)="open({ kind: 'section', id: null, name: '' })">Nueva sección</button>
+      }
+    }
+  </div>
+
+  <div class="tabs" role="group" aria-label="Partes del cuaderno">
+    @for (item of tabs; track item.id) {
+      <button type="button" class="chip" [attr.aria-pressed]="current() === item.id" (click)="show(item.id)">{{ item.name }}</button>
+    }
+  </div>
+
+  @if (!dialog()) {
+    <p role="alert" class="error">{{ error() }}</p>
+  }
+
+  @switch (current()) {
+    @case ('favoritas') {
+      @if (favorites(); as all) {
+        @if (!all.length && !items().length) {
+          <p>Todavía no tienes favoritas. Márcalas con la estrella al practicar un libro.</p>
+        } @else {
+          <p class="hint"><span class="mouse">Ctrl + clic en una palabra</span><span class="touch">Mantén pulsada una palabra</span> para ver qué significa.</p>
+        }
+        <ul class="entries">
+          @for (phrase of all; track phrase.phraseId) {
+            <li>
+              <button type="button" class="round" (click)="playPhrase(phrase)" [attr.aria-label]="'Escuchar: ' + original(phrase)">▶</button>
+              <div class="phrase">
+                <span class="source">
+                  <app-words [text]="original(phrase)" [lang]="speak()" (pick)="words_.open($event, phrase.phraseId)" />
+                </span>
+                @if (phrase.text[learn()]; as target) {
+                  <span class="hint"><app-words [text]="target" [lang]="learn()" (pick)="words_.open($event, phrase.phraseId)" /></span>
+                }
+                <span class="hint small">{{ where(phrase) }}</span>
+                @if (phrase.note) { <span class="phrase-note">{{ phrase.note }}</span> }
+              </div>
+              <button type="button" class="round star" aria-pressed="true" (click)="removeFavorite(phrase)"
+                [attr.aria-label]="'Quitar de favoritas: ' + original(phrase)" title="Quitar de favoritas">★</button>
+              <button type="button" class="round" (click)="open({ kind: 'phrase-note', phrase })"
+                [attr.aria-label]="'Nota: ' + original(phrase)" title="Nota">✎</button>
+            </li>
+          }
+          @for (item of items(); track item.item) {
+            <li>
+              @if (item.text && item.lang) {
+                <button type="button" class="round" (click)="say(item.lang, item.text)" [attr.aria-label]="'Escuchar: ' + item.text">▶</button>
+              }
+              <div class="phrase">
+                <span class="source" [lang]="item.lang">{{ item.text ?? item.item }}</span>
+                <span class="hint">{{ item.translation }}</span>
+                <span class="hint small">{{ item.origin }}</span>
+              </div>
+              <button type="button" class="round star" aria-pressed="true" (click)="removeItem(item)"
+                [attr.aria-label]="'Quitar de favoritas: ' + (item.text ?? item.item)" title="Quitar de favoritas">★</button>
+            </li>
+          }
+        </ul>
+      }
+    }
+    @case ('vocabulario') {
+      @if (words(); as all) {
+        @if (!all.length) {
+          <p>Todavía no tienes palabras. Al practicar, haz Ctrl + clic en una palabra (en el móvil, mantenla pulsada) y añádela.</p>
+        }
+        <div class="notebook-columns">
+          <ul class="entries">
+            @for (word of all; track word.id) {
+              <li>
+                <button type="button" class="round" (click)="say(word.lang, word.word)" [attr.aria-label]="'Escuchar: ' + word.word">▶</button>
+                <div class="phrase">
+                  <span class="source" [lang]="word.lang">{{ word.word }}</span>
+                  <span class="hint">{{ word.meaning }}</span>
+                </div>
+                <span class="state" [class]="state(word).css">{{ state(word).name }}</span>
+                <button type="button" class="round" (click)="removeWord(word)" [attr.aria-label]="'Borrar: ' + word.word" title="Borrar">✕</button>
+              </li>
+            }
+          </ul>
+          @if (cards(); as round) {
+            <section class="flash" aria-label="Tarjetas" aria-live="polite">
+              @if (round[card()]; as word) {
+                <span>Tarjeta {{ card() + 1 }} de {{ round.length }}</span>
+                <p class="big" [lang]="word.lang">{{ word.word }}</p>
+                @if (gap(word)) { <p [lang]="word.lang">{{ gap(word) }}</p> }
+                <button type="button" (click)="say(word.lang, word.word)">▶ Escuchar</button>
+                @if (revealed()) {
+                  <p class="answer">{{ word.meaning }}</p>
+                  <div class="row center">
+                    <button type="button" (click)="answer(false)">No me la sabía</button>
+                    <button type="button" class="yes" (click)="answer(true)">Me la sabía</button>
+                  </div>
+                } @else {
+                  <button type="button" class="yes" (click)="revealed.set(true)">Ver el significado</button>
+                }
+              } @else {
+                <p class="big">Ya has repasado las de hoy</p>
+                <button type="button" (click)="cards.set(null)">Cerrar</button>
+              }
+            </section>
+          }
+        </div>
+      }
+    }
+    @default {
+      @if (notes(); as data) {
+        @if (!data.sections.length && !data.phrases.length) {
+          <p>Crea una sección, por ejemplo «Apuntes de gramática» o «Cosas a tener en cuenta», y escribe en ella.</p>
+        }
+        <div class="notebook-columns even">
+          <div class="stack">
+            @for (section of data.sections; track section.id) {
+              <section class="note-section">
+                <div class="row between">
+                  <h2>{{ section.name }}</h2>
+                  <div class="row">
+                    <button type="button" class="link" (click)="open({ kind: 'note', sectionId: section.id, id: null, content: '' })">Añadir</button>
+                    <button type="button" class="link" (click)="open({ kind: 'section', id: section.id, name: section.name })">Renombrar</button>
+                    <button type="button" class="link" (click)="removeSection(section)">Borrar</button>
+                  </div>
+                </div>
+                @for (note of section.notes; track note.id) {
+                  <div class="note">
+                    <p>{{ note.content }}</p>
+                    <div class="row">
+                      <button type="button" class="link" (click)="open({ kind: 'note', sectionId: section.id, id: note.id, content: note.content })">Editar</button>
+                      <button type="button" class="link" (click)="removeNote(note)">Borrar</button>
+                    </div>
+                  </div>
+                }
+              </section>
+            }
+          </div>
+          @if (data.phrases.length) {
+            <section class="note-section">
+              <h2>Notas en frases</h2>
+              @for (phrase of data.phrases; track phrase.phraseId) {
+                <div class="note">
+                  <span class="hint">{{ original(phrase) }}</span>
+                  <p>{{ phrase.note }}</p>
+                  <div class="row">
+                    <button type="button" class="link" (click)="open({ kind: 'phrase-note', phrase })">Editar</button>
+                  </div>
+                </div>
+              }
+            </section>
+          }
+        </div>
+      }
+    }
+  }
+</div>
+
+<dialog #dialogElement closedby="any" aria-labelledby="dialog-title" (close)="dialog.set(null)">
+  @if (dialog(); as current) {
+    <form class="stack" (submit)="submit($event)">
+      @switch (current.kind) {
+        @case ('phrase-note') {
+          <h2 id="dialog-title">Nota sobre la frase</h2>
+          <p class="hint">{{ original(current.phrase) }}</p>
+          <label class="field">
+            <span>Tu nota (vacía, se borra)</span>
+            <textarea name="value" rows="4" maxlength="2000" [value]="current.phrase.note"></textarea>
+          </label>
+        }
+        @case ('section') {
+          <h2 id="dialog-title">{{ current.id ? 'Renombrar la sección' : 'Nueva sección' }}</h2>
+          <label class="field">
+            <span>Nombre</span>
+            <input name="value" maxlength="80" required [value]="current.name" />
+          </label>
+        }
+        @case ('note') {
+          <h2 id="dialog-title">{{ current.id ? 'Editar la nota' : 'Nueva nota' }}</h2>
+          <label class="field">
+            <span>Nota</span>
+            <textarea name="value" rows="5" maxlength="2000" required [value]="current.content"></textarea>
+          </label>
+        }
+        @case ('delete') {
+          <h2 id="dialog-title">{{ current.title }}</h2>
+          <p>{{ current.detail }}</p>
+        }
+      }
+      <p role="alert" class="error">{{ error() }}</p>
+      <div class="row end">
+        <button type="button" (click)="close()">Cancelar</button>
+        <button class="primary">{{ current.kind === 'delete' ? 'Borrar' : 'Guardar' }}</button>
+      </div>
+    </form>
+  }
+</dialog>
+
+<app-word-card #words_ />

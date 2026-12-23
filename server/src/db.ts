@@ -18,6 +18,8 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS correction boolean NOT NULL DEFAULT f
 -- How the app looks.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS theme text NOT NULL DEFAULT 'entrenador';
 ALTER TABLE users ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'dia';
+-- Phrases and words to practise each day.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS daily_goal int NOT NULL DEFAULT 30;
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
@@ -102,6 +104,56 @@ CREATE TABLE IF NOT EXISTS imports (
   owner_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   payload jsonb NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
+);
+-- A practice of phrases from several books (favourites, today's review) has no book.
+ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
+-- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).
+CREATE TABLE IF NOT EXISTS favorites (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  phrase_id bigint REFERENCES phrases ON DELETE CASCADE,
+  item text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  CHECK ((phrase_id IS NULL) <> (item IS NULL)),
+  UNIQUE (user_id, phrase_id),
+  UNIQUE (user_id, item)
+);
+CREATE TABLE IF NOT EXISTS phrase_notes (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  phrase_id bigint NOT NULL REFERENCES phrases ON DELETE CASCADE,
+  content text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, phrase_id)
+);
+CREATE TABLE IF NOT EXISTS note_sections (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  name text NOT NULL
+);
+CREATE TABLE IF NOT EXISTS notes (
+  id bigserial PRIMARY KEY,
+  section_id bigint NOT NULL REFERENCES note_sections ON DELETE CASCADE,
+  content text NOT NULL
+);
+-- Vocabulary. «lang» is the language of the word; the step and dates work as in phrase_reviews.
+CREATE TABLE IF NOT EXISTS words (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  word text NOT NULL,
+  lang text NOT NULL,
+  meaning text NOT NULL,
+  phrase_id bigint REFERENCES phrases ON DELETE SET NULL,
+  step int NOT NULL DEFAULT 0,
+  due date,
+  graded date,
+  lapsed boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS words_once ON words (user_id, lang, lower(word));
+CREATE TABLE IF NOT EXISTS practice_days (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  day date NOT NULL,
+  count int NOT NULL,
+  PRIMARY KEY (user_id, day)
 );
 `;
 

@@ -455,3 +455,75 @@ app-line-chart { display: block; }
   .bar span { animation: none; }
   button:active:not(:disabled), a.button:active { transform: none; }
 }
+
+/* Mi cuaderno: today's review, its tiles, favourites, notes, words and cards. */
+.today { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; padding: 22px 24px; border-radius: 24px; background: var(--panel); color: var(--on-panel); }
+.today progress { display: block; width: min(260px, 100%); height: 8px; margin: 8px 0 6px; border: 0; border-radius: 4px; overflow: hidden; appearance: none; background: var(--panel-chip); }
+.today progress::-webkit-progress-bar { background: var(--panel-chip); }
+.today progress::-webkit-progress-value { background: var(--accent); }
+.today progress::-moz-progress-bar { background: var(--accent); }
+.today a.button { min-height: 52px; border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.today :focus-visible, .flash :focus-visible { outline-color: var(--on-panel); }
+.small { font-size: 14px; }
+.tiles { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tile { display: flex; flex-direction: column; gap: 4px; padding: 18px 20px; border-radius: 20px; background: var(--card); color: var(--ink); text-decoration: none; }
+.tile b { font: 800 34px/1.1 var(--display); }
+.tile span { font-weight: 700; }
+.tile small { font-size: 14px; color: var(--muted); }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+button.round.star[aria-pressed='true'] { background: var(--accent); color: var(--on-accent); }
+.phrase-note { align-self: stretch; margin-top: 8px; padding: 8px 12px; border-radius: 12px; background: var(--now); font-size: 15px; white-space: pre-line; }
+.entries { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.entries li { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; background: var(--card); }
+.notebook-columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.notebook-columns > * { flex: 1 1 340px; min-width: 0; }
+.notebook-columns > .entries { flex-grow: 1.4; }
+.flash { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; border-radius: 24px; background: var(--panel); color: var(--on-panel); text-align: center; }
+.flash button { border-color: var(--panel-line); color: var(--on-panel); }
+.flash button.yes { border: 0; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.note-section { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px; border-radius: 20px; background: var(--card); }
+.note { padding-top: 10px; border-top: 1px solid var(--hairline); }
+.note p { white-space: pre-line; }
+.note .row { gap: 0 16px; }
+.note button.link { min-height: 36px; font-size: 14px; }
+
+/* A word that can be asked about. Holding it must not select text or open the browser's menu. */
+.touch { display: none; }
+@media (pointer: coarse) {
+  .touch { display: inline; }
+  .mouse { display: none; }
+  .w { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+}
+dialog.word-card { width: min(360px, calc(100vw - 32px)); margin: 0; position: fixed; inset: var(--y) auto auto var(--x); max-height: calc(100vh - 32px); overflow: auto; background: var(--card); color: var(--ink); box-shadow: 0 18px 40px -10px rgb(0 0 0 / 0.4), 0 0 0 1px var(--line); font: 16px/1.4 var(--text); text-align: left; }
+dialog.word-card[open] { display: flex; flex-direction: column; gap: 12px; }
+dialog.word-card::backdrop { background: rgb(0 0 0 / 0.15); }
+dialog.word-card input { width: 100%; }
+dialog.word-card button:not(.primary, .round) { color: var(--ink); }
+
+/* The menu of a phrase row. */
+.menu { position: relative; flex: none; }
+.menu summary { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--soft); color: var(--link); font-weight: 800; list-style: none; cursor: pointer; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu > div { position: absolute; right: 0; top: 48px; z-index: 3; min-width: 160px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 16px; background: var(--card); box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.4), 0 0 0 1px var(--line); }
+.narrow-only { display: none; }
+.menu:not(:has(> div > button:not(.narrow-only))) { display: none; }
+:root[data-theme='pista'] :is(.today, .tile, .entries li, .flash, .note-section, .phrase-note, .menu > div) { border-radius: 4px; }
+:root[data-theme='cuaderno'] :is(.tile, .flash, .note-section) { box-shadow: 0 0 0 1px var(--line), 0 14px 28px -16px rgb(0 0 0 / 0.3); }
+:root[data-theme='cuaderno'] .today a.button { background: var(--accent); color: var(--on-accent); }
+:root[data-theme='cuaderno'] .flash button.yes { background: var(--accent); color: var(--on-accent); }
+
+@media (max-width: 700px) {
+  .wide-only { display: none; }
+  button.narrow-only { display: inline-flex; }
+  .menu:has(> div > button) { display: block; }
+  .phrases li { gap: 8px; }
+  .entries li { padding: 12px; gap: 8px; }
+  .tiles { gap: 8px; }
+  .tile { padding: 12px; }
+  .tile b { font-size: 28px; }
+  .tile span { font-size: 14px; }
+  .tile small { font-size: 12px; }
+  dialog.word-card { width: 100%; max-width: 100%; inset: auto 0 0 0; border-radius: 24px 24px 0 0; max-height: 85vh; }
+  .today a.button { width: 100%; }
+}
+.w.held { border-radius: 4px; background: var(--accent); color: var(--on-accent); }

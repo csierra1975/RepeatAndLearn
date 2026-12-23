@@ -36,6 +36,8 @@ export const routes: Routes = [
     canActivateChild: [signedIn],
     children: [
       { path: '', title: 'Mis libros · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
+      { path: 'cuaderno', title: 'Mi cuaderno · RepeatAndLearn', loadComponent: () => import('./pages/notebook').then((m) => m.NotebookPage) },
+      { path: 'cuaderno/practicar/:mezcla', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
       { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: editor },
       { path: 'libros/:id/anadir', title: 'Añadir frases · RepeatAndLearn', loadComponent: editor },
       { path: 'libros/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/stats').then((m) => m.StatsPage) },

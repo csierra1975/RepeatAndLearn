@@ -1,8 +1,9 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, LEVELS, Level, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
+import { Notebook, Summary } from '../notebook';
 
 @Component({
   imports: [LanguagePair, RouterLink],
@@ -26,8 +27,34 @@ import { LanguagePair } from '../language-pair';
             Las repartimos en páginas de 25.</p>
           <a class="button primary start" routerLink="/libros/nuevo">Crear un libro</a>
         } @else {
+          @if (notebook(); as mine) {
+            @if (mine.review.failed || mine.review.favorites || mine.review.words || mine.today) {
+              <section class="today" aria-label="Repaso de hoy">
+                <div>
+                  <h2>Repaso de hoy</h2>
+                  <p>{{ reviewText(mine) }}</p>
+                  <progress [value]="mine.today" [max]="mine.goal">{{ mine.today }}</progress>
+                  <p class="small">Objetivo diario: {{ mine.today }} de {{ mine.goal }}@if (mine.streak) { · racha de {{ mine.streak === 1 ? '1 día' : mine.streak + ' días' }} }</p>
+                </div>
+                @if (mine.review.failed || mine.review.favorites) {
+                  <a class="button" routerLink="/cuaderno/practicar/repaso">Empezar el repaso</a>
+                } @else if (mine.review.words) {
+                  <a class="button" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', tarjetas: 1 }">Repasar las palabras</a>
+                }
+              </section>
+            }
+            <div class="row between">
+              <h2>Mi cuaderno</h2>
+              <a class="link" routerLink="/cuaderno">Abrir</a>
+            </div>
+            <div class="tiles">
+              <a class="tile" routerLink="/cuaderno"><b>{{ mine.favorites }}</b><span>Favoritas</span><small>Frases que has marcado</small></a>
+              <a class="tile" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario' }"><b>{{ mine.words }}</b><span>Vocabulario</span><small>{{ mine.wordsDue === 1 ? '1 palabra' : mine.wordsDue + ' palabras' }} para repasar</small></a>
+              <a class="tile" routerLink="/cuaderno" [queryParams]="{ tab: 'notas' }"><b>{{ mine.notes }}</b><span>Notas</span><small>Apuntes y cosas a recordar</small></a>
+            </div>
+          }
           <div class="row between">
-            <h1 class="hero">Elige un libro y empieza a repetir</h1>
+            <h1>Mis libros</h1>
             <div class="row">
               <a class="button" [routerLink]="['/libros', all[0].id]">Empezar por el primero</a>
               <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a>
@@ -69,6 +96,7 @@ export class LibraryPage {
   private readonly session = inject(Session);
   private readonly router = inject(Router);
   protected readonly books = signal<Book[] | null>(null);
+  protected readonly notebook = signal<Summary | null>(null);
   protected readonly level = signal<Level | null>(null);
   protected readonly error = signal('');
   protected readonly filters = [null, ...LEVELS];
@@ -84,12 +112,33 @@ export class LibraryPage {
   protected readonly name = bookName;
 
   constructor() {
+    const notebook = inject(Notebook);
+    // It is read again when the languages change: words belong to the one being learned.
+    effect(() => {
+      this.session.pairSaved();
+      untracked(() =>
+        notebook.summary().then(
+          (summary) => this.notebook.set(summary),
+          (error) => this.error.set(errorMessage(error)),
+        ),
+      );
+    });
     inject(Books)
       .list()
       .then(
         (books) => this.books.set(books),
         (error) => this.error.set(errorMessage(error)),
       );
+  }
+
+  protected reviewText({ review }: Summary) {
+    const count = (total: number, one: string, many: string) => (total ? [`${total} ${total === 1 ? one : many}`] : []);
+    const parts = [
+      ...count(review.failed, 'frase que toca repasar', 'frases que toca repasar'),
+      ...count(review.favorites, 'favorita', 'favoritas'),
+      ...count(review.words, 'palabra', 'palabras'),
+    ];
+    return parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' y $1') : 'Hoy no te queda nada pendiente.';
   }
 
   protected summary(book: Book) {

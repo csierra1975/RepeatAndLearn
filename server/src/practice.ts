@@ -12,7 +12,7 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 const PENALTY = 10;
 /** Days until a phrase comes back after each good answer. */
-const INTERVALS = [1, 3, 7, 14, 30];
+export const INTERVALS = [1, 3, 7, 14, 30];
 export const daySchema = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } as const;
 
 /** The person's local date, accepted only if it is close to the server's. */
@@ -79,7 +79,8 @@ async function schedule(db: Db, userId: string, phraseId: number, speak: string,
 
 interface Run {
   id: string;
-  bookId: string;
+  /** Null when the phrases come from several books; then each one is named by its own id. */
+  bookId: string | null;
   page: number | null;
   perPage: number;
   speak: string;
@@ -115,7 +116,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     throw new AppError(404, 'Ese libro no existe.');
   }
 
-  app.post<{ Body: { bookId: string; page: number | null } }>(
+  app.post<{ Body: { bookId: string | null; page: number | null } }>(
     '/api/runs',
     {
       schema: {
@@ -124,18 +125,18 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
           required: ['bookId', 'page'],
           additionalProperties: false,
           // "null" goes first so that type coercion does not turn null into 0.
-          properties: { bookId: { type: 'string' }, page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] } },
+          properties: { bookId: { anyOf: [{ type: 'null' }, { type: 'string' }] }, page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] } },
         },
       },
     },
     async (request, reply) => {
-      const book = await ownedBook(request.userId, request.body.bookId);
-      const { page } = request.body;
-      const ids = page ? await pageIds(db, book.id, page, book.perPage) : null;
+      const book = request.body.bookId === null ? null : await ownedBook(request.userId, request.body.bookId);
+      const page = book ? request.body.page : null;
+      const ids = book && page ? await pageIds(db, book.id, page, book.perPage) : null;
       const { rows } = await db.query(
         `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, speak, learn, rhythm)
          SELECT id, $2, $3, $4, $5, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
-        [request.userId, book.id, page, book.perPage, ids && signature(ids)],
+        [request.userId, book?.id ?? null, page, book?.perPage ?? 0, ids && signature(ids)],
       );
       reply.code(201);
       return { runId: rows[0].id as string };
@@ -169,8 +170,9 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
         `SELECT p.id, s.content AS source, t.content AS target FROM phrases p
          JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = $3
          JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $4
-         WHERE p.book_id = $1 AND p.code = $2`,
-        [run.bookId, request.params.code, run.speak, run.learn],
+         JOIN books b ON b.id = p.book_id AND b.owner_id = $5
+         WHERE CASE WHEN $1::uuid IS NULL THEN p.id::text = $2 ELSE p.book_id = $1 AND p.code = $2 END`,
+        [run.bookId, request.params.code, run.speak, run.learn, request.userId],
       );
       const phrase = rows[0];
       if (!phrase) throw new AppError(404, 'Esa frase no existe.');
@@ -237,16 +239,16 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     async (request) => {
       const run = await ownRun(request.userId, request.params.id);
       const { rows } = await db.query(
-        `SELECT p.code AS id, r.phrase_id AS "phraseId", r.score, r.missing FROM phrase_results r
-         JOIN phrases p ON p.id = r.phrase_id WHERE r.run_id = $1 ORDER BY p.position`,
-        [run.id],
+        `SELECT CASE WHEN $2 THEN p.id::text ELSE p.code END AS id, r.phrase_id AS "phraseId", r.score, r.missing
+         FROM phrase_results r JOIN phrases p ON p.id = r.phrase_id WHERE r.run_id = $1 ORDER BY p.position, p.id`,
+        [run.id, run.bookId === null],
       );
       const total = rows.length;
       const good = rows.filter((row) => gradeOf(row.score) === 'bien').length;
       const score = total ? Math.round(rows.reduce((sum, row) => sum + row.score, 0) / total) : null;
       // It counts as an attempt at the page only when every phrase that was on it has a mark.
       let completed = false;
-      if (run.page && total) {
+      if (run.bookId && run.page && total) {
         const ids = await pageIds(db, run.bookId, run.page, run.perPage);
         const graded = new Set(rows.map((row) => Number(row.phraseId)));
         completed = signature(ids) === run.signature && ids.every((id) => graded.has(id));

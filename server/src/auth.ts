@@ -67,7 +67,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   async function profile(userId: string) {
     const { rows } = await db.query(
       `SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage", rhythm, correction,
-              theme, mode,
+              theme, mode, daily_goal AS "dailyGoal",
               think_seconds AS think, calm_seconds AS calm, rest_seconds AS rest
        FROM users WHERE id = $1`,
       [userId],
@@ -231,6 +231,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       correction?: boolean;
       theme?: string;
       mode?: string;
+      dailyGoal?: number;
       think?: number;
       calm?: number;
       rest?: number;
@@ -251,6 +252,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
             correction: { type: 'boolean' },
             theme: { type: 'string', enum: THEMES },
             mode: { type: 'string', enum: MODES },
+            dailyGoal: { type: 'integer', minimum: 5, maximum: 500 },
             think: { type: 'number', minimum: 0, maximum: 20 },
             calm: { type: 'number', minimum: 0.5, maximum: 20 },
             rest: { type: 'number', minimum: 0, maximum: 20 },
@@ -261,7 +263,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, think, calm, rest, password, currentPassword } =
+      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword } =
         request.body;
       if (password !== undefined) {
         checkNewPassword(password);
@@ -281,8 +283,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
                           rest_seconds = coalesce($7, rest_seconds),
                           correction = coalesce($8, correction),
                           theme = coalesce($9, theme),
-                          mode = coalesce($10, mode) WHERE id = $1`,
-        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest, correction, theme, mode].map((value) => value ?? null),
+                          mode = coalesce($10, mode), daily_goal = coalesce($11, daily_goal) WHERE id = $1`,
+        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest, correction, theme, mode, dailyGoal].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

@@ -18,6 +18,9 @@ import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, orderWarning } from '../book-name';
 import { LanguagePair } from '../language-pair';
+import { Notebook } from '../notebook';
+import { WordCard } from '../word-card';
+import { Words } from '../words';
 
 const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
   { id: 'lento', name: 'Lento', timing: { think: 4, calm: 1, rest: 1.5 } },
@@ -36,20 +39,27 @@ const CUSTOM = [
 type Dialog =
   | { kind: 'edit'; phrase: Phrase }
   | { kind: 'delete-phrase'; phrase: Phrase }
+  | { kind: 'note'; phrase: Phrase }
   | { kind: 'delete-book' }
   | { kind: 'settings' };
 
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [LanguagePair, RouterLink, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {
   protected readonly session = inject(Session);
   private readonly books = inject(Books);
   private readonly router = inject(Router);
+  private readonly notebook = inject(Notebook);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
 
-  readonly id = input.required<string>();
+  readonly id = input('');
+  /** «favoritas» or «repaso»: phrases of several books instead of one book. */
+  readonly mezcla = input<string>();
+  protected readonly mixed = computed(() => !!this.mezcla());
+  /** Words left to go over after today's phrases. */
+  protected readonly wordsLeft = signal(0);
   /** The statistics open the practice on a page, with only some of its phrases, or mixed. */
   readonly pagina = input<string>();
   readonly frases = input<string>();
@@ -58,7 +68,9 @@ export class PracticePage implements OnInit {
   protected readonly sizes = PAGE_SIZES;
   protected readonly book = signal<Book | null>(null);
   private readonly allBooks = signal<Book[]>([]);
-  protected readonly heading = computed(() => (this.book() ? bookName(this.book()!) : ''));
+  protected readonly heading = computed(() =>
+    this.mezcla() === 'repaso' ? 'Repaso de hoy' : this.mixed() ? 'Mis favoritas' : this.book() ? bookName(this.book()!) : '',
+  );
   protected readonly warning = signal('');
   protected readonly data = signal<PhrasePage | null>(null);
   protected readonly shown = signal<ReadonlySet<string>>(new Set());
@@ -73,6 +85,10 @@ export class PracticePage implements OnInit {
   });
   protected readonly range = computed(() => {
     const data = this.data();
+    if (this.mixed()) {
+      const total = data?.phrases.length ?? 0;
+      return total === 1 ? '1 frase' : total ? `${total} frases` : 'No hay ninguna frase';
+    }
     if (this.order() === 'review') {
       const due = data?.phrases.length ?? 0;
       return due === 1 ? '1 frase para repasar hoy' : due ? `${due} frases para repasar hoy` : 'Hoy no te toca repasar ninguna frase';
@@ -102,6 +118,7 @@ export class PracticePage implements OnInit {
       turn: (track, seconds, answer, signal) =>
         this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
       finished: () => void this.finishRun(),
+      practised: () => void this.notebook.practised(1).catch(() => {}),
     },
   );
   private readonly mic = microphone();
@@ -118,14 +135,15 @@ export class PracticePage implements OnInit {
   private readonly tracks = computed<Track[]>(() => {
     const speak = this.speak();
     const learn = this.learn();
-    const base = `/api/books/${this.id()}/phrases`;
+    const audio = (phrase: Phrase, lang: string) =>
+      `/api/books/${phrase.bookId ?? this.id()}/phrases/${phrase.code ?? phrase.id}/audio/${lang}`;
     const only = this.only();
     return (this.data()?.phrases ?? [])
       .filter((phrase) => phrase.text[speak] && phrase.text[learn] && (!only || only.has(phrase.id)))
       .map((phrase) => ({
         id: phrase.id,
-        source: `${base}/${phrase.id}/audio/${speak}`,
-        target: `${base}/${phrase.id}/audio/${learn}`,
+        source: audio(phrase, speak),
+        target: audio(phrase, learn),
       }));
   });
   protected readonly playable = computed(() => new Set(this.tracks().map((track) => track.id)));
@@ -289,7 +307,7 @@ export class PracticePage implements OnInit {
     }
     this.run ??= {
       id: this.books
-        .startRun(this.id(), this.order() === 'ordered' ? this.data()!.page : null)
+        .startRun(this.mixed() ? null : this.id(), !this.mixed() && this.order() === 'ordered' ? this.data()!.page : null)
         .then((run) => run.runId),
       pauses: 0,
       uploads: [],
@@ -404,7 +422,33 @@ export class PracticePage implements OnInit {
     }
   }
 
+  /** The text to show when a phrase has none in the language spoken. */
+  protected original(phrase: Phrase): string {
+    return phrase.text[this.book()?.baseLanguage ?? ''] ?? Object.values(phrase.text)[0] ?? '';
+  }
+
+  protected async toggleFavorite(phrase: Phrase) {
+    const favorite = !phrase.favorite;
+    await this.attempt(async () => {
+      await this.notebook.setFavorite(phrase.phraseId, favorite);
+      this.change(phrase.id, { favorite });
+    });
+  }
+
+  private change(id: string, changes: Partial<Phrase>) {
+    this.data.update(
+      (data) => data && { ...data, phrases: data.phrases.map((phrase) => (phrase.id === id ? { ...phrase, ...changes } : phrase)) },
+    );
+  }
+
   private async load(page: number) {
+    if (this.mixed()) {
+      const review = this.mezcla() === 'repaso';
+      const phrases = review ? await this.notebook.review() : (await this.notebook.favorites()).phrases;
+      this.data.set({ page: 1, pages: 1, total: phrases.length, phrases: phrases.map((phrase) => ({ ...phrase, id: phrase.phraseId })) });
+      if (review) this.wordsLeft.set((await this.notebook.summary()).review.words);
+      return;
+    }
     const book = await this.books.get(this.id());
     this.book.set(book);
     this.data.set(
@@ -460,6 +504,13 @@ export class PracticePage implements OnInit {
     this.warning.set(moved ? orderWarning(others, collection, level) : '');
   }
 
+  /** The row menu closes when something in it is chosen or the focus leaves it. */
+  protected closeMenu(event: Event, chosen = false) {
+    const menu = (event.currentTarget as HTMLElement).closest('details')!;
+    const next = (event as FocusEvent).relatedTarget as Node | null;
+    if (chosen || !next || !menu.contains(next)) menu.open = false;
+  }
+
   protected close() {
     this.dialogElement().nativeElement.close();
   }
@@ -495,6 +546,15 @@ export class PracticePage implements OnInit {
     event.preventDefault();
     const form = new FormData(event.target as HTMLFormElement);
     const dialog = this.dialog()!;
+    if (dialog.kind === 'note') {
+      const note = String(form.get('note') ?? '').trim();
+      await this.attempt(async () => {
+        await this.notebook.setNote(dialog.phrase.phraseId, note);
+        this.change(dialog.phrase.id, { note });
+        this.close();
+      });
+      return;
+    }
     const book = this.book()!;
     const page = this.data()!.page;
     await this.attempt(async () => {

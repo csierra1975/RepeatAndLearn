@@ -22,6 +22,8 @@ export interface Profile extends RhythmSettings, Look {
   email: string;
   speakLanguage: string;
   learnLanguage: string;
+  /** Phrases and words to practise each day. */
+  dailyGoal: number;
 }
 export interface Language {
   code: string;
@@ -46,6 +48,13 @@ export interface Phrase {
   position: number;
   text: Record<string, string>;
   automatic: string[];
+  /** The phrase's own number, whatever book it is in. */
+  phraseId: string;
+  favorite: boolean;
+  note: string;
+  /** Set when phrases of several books are together; then `id` is `phraseId`. */
+  bookId?: string;
+  code?: string;
 }
 export interface PhrasePage {
   page: number;
@@ -170,6 +179,8 @@ export class Session {
   private readonly http = inject(HttpClient);
   readonly profile = signal<Profile | null>(null);
   readonly languages = signal<Language[]>([]);
+  /** Grows when a change of languages has reached the server, so what depends on them is read again. */
+  readonly pairSaved = signal(0);
 
   constructor() {
     effect(() => {
@@ -209,11 +220,17 @@ export class Session {
   async setPair(speakLanguage: string, learnLanguage: string) {
     this.profile.update((profile) => profile && { ...profile, speakLanguage, learnLanguage });
     await firstValueFrom(this.http.patch('/api/me', { speakLanguage, learnLanguage }));
+    this.pairSaved.update((saved) => saved + 1);
   }
 
   async setLook(changes: Partial<Look>) {
     this.profile.update((profile) => profile && { ...profile, ...changes });
     await firstValueFrom(this.http.patch('/api/me', changes));
+  }
+
+  async setDailyGoal(dailyGoal: number) {
+    this.profile.update((profile) => profile && { ...profile, dailyGoal });
+    await firstValueFrom(this.http.patch('/api/me', { dailyGoal }));
   }
 
   async setRhythm(changes: Partial<RhythmSettings>) {
@@ -251,7 +268,7 @@ export class Books {
     firstValueFrom(
       this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { order: 'review', day: localDay() } }),
     );
-  startRun = (bookId: string, page: number | null) =>
+  startRun = (bookId: string | null, page: number | null) =>
     firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page }));
   sendVoice = (runId: string, phraseId: string, audio: Blob | null, penalties: { paused: boolean; peeked: boolean }) =>
     firstValueFrom(

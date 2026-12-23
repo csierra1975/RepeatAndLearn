@@ -15,6 +15,9 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Voz gratuita con Piper. Los audios se guardan en `data/audio`.
 - Corrección de voz opcional con Whisper: nota por frase, lo que se ha oído y las palabras que faltan. Las grabaciones no se guardan.
 - Estadísticas de cada libro y de cada página: cómo vas, qué frases se te resisten y qué practicar. Páginas superadas y repaso de cada día.
+- «Mi cuaderno»: frases favoritas (con su estrella en cada frase), notas en las frases y por secciones, y vocabulario que se repasa con tarjetas.
+- Significado de una palabra: Ctrl + clic en ordenador o mantenerla pulsada en el móvil. Se escucha, también despacio, y se guarda en el vocabulario.
+- Repaso de hoy (fallos, favoritas y palabras), objetivo diario y racha.
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
 

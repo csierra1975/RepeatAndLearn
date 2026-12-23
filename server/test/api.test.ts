@@ -30,7 +30,7 @@ after(async () => {
   await db.end();
 });
 
-type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 async function call(method: Method, url: string, cookie?: string, payload?: object) {
   const response = await app.inject({ method, url, payload, headers: cookie ? { cookie } : {} });
@@ -437,5 +437,102 @@ describe('voice correction, statistics and review', () => {
     assert.equal((await call('POST', '/api/runs', other, { bookId, page: 1 })).status, 404);
     assert.equal((await call('GET', `/api/books/${bookId}/stats`, other)).status, 404);
     assert.equal((await call('POST', `/api/runs/${run}/finish`, cookie, { pauses: 0 })).status, 200);
+  });
+});
+
+describe('notebook', () => {
+  const today = new Date().toISOString().slice(0, 10);
+
+  async function withBook(email: string) {
+    const cookie = await register(email);
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola', 'Adiós', 'Gracias'], 2))).body;
+    await translated(cookie, bookId, 'en');
+    const phrases = (await call('GET', `/api/books/${bookId}/phrases?page=2`, cookie)).body.phrases;
+    return { cookie, bookId: bookId as string, phraseId: phrases[0].phraseId as string };
+  }
+
+  it('keeps favourites and notes on phrases, each person their own', async () => {
+    const { cookie, bookId, phraseId } = await withBook('nb-favorites@example.com');
+    const other = await register('nb-stranger@example.com');
+    for (const [method, url, payload] of [
+      ['PUT', `/api/favorites/phrases/${phraseId}`],
+      ['PUT', `/api/notes/phrases/${phraseId}`, { content: 'x' }],
+      ['POST', '/api/words', { word: 'bye', lang: 'en', meaning: 'adiós', phraseId: Number(phraseId) }],
+    ] as [Method, string, object?][]) {
+      assert.equal((await call(method, url, other, payload)).status, 404, `${method} ${url}`);
+    }
+
+    assert.equal((await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie)).status, 204);
+    assert.equal((await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: 'Ojo' })).status, 204);
+    const { phrases } = (await call('GET', '/api/favorites', cookie)).body;
+    assert.deepEqual(
+      phrases.map((p: { phraseId: string; page: number; note: string }) => [p.phraseId, p.page, p.note]),
+      [[phraseId, 2, 'Ojo']],
+    );
+    const page = (await call('GET', `/api/books/${bookId}/phrases?page=2`, cookie)).body.phrases[0];
+    assert.deepEqual([page.favorite, page.note], [true, 'Ojo']);
+    assert.equal((await call('GET', '/api/notes', cookie)).body.phrases.length, 1);
+
+    await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: '  ' });
+    await call('DELETE', `/api/favorites/phrases/${phraseId}`, cookie);
+    assert.equal((await call('GET', '/api/notes', cookie)).body.phrases.length, 0);
+    assert.equal((await call('GET', '/api/favorites', cookie)).body.phrases.length, 0);
+  });
+
+  it('keeps notes in sections', async () => {
+    const cookie = await register('sections@example.com');
+    const other = await register('sections-other@example.com');
+    const { id } = (await call('POST', '/api/note-sections', cookie, { name: ' Gramática ' })).body;
+    assert.equal((await call('POST', `/api/note-sections/${id}/notes`, other, { content: 'x' })).status, 404);
+    const note = (await call('POST', `/api/note-sections/${id}/notes`, cookie, { content: 'some / any' })).body;
+    assert.equal((await call('PATCH', `/api/notes/${note.id}`, other, { content: 'x' })).status, 404);
+    await call('PATCH', `/api/notes/${note.id}`, cookie, { content: 'some y any' });
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body.sections, [
+      { id, name: 'Gramática', notes: [{ id: note.id, content: 'some y any' }] },
+    ]);
+    await call('DELETE', `/api/note-sections/${id}`, cookie);
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body.sections, []);
+  });
+
+  it('saves words, brings them back with cards and counts the daily goal', async () => {
+    const { cookie, phraseId } = await withBook('words@example.com');
+    const add = (meaning: string) =>
+      call('POST', '/api/words', cookie, { word: 'thanks', lang: 'en', meaning, phraseId: Number(phraseId) });
+    assert.equal((await add('gracias')).status, 204);
+    assert.equal((await add('gracias, gratitud')).status, 204);
+    let words = (await call('GET', '/api/words', cookie)).body;
+    assert.equal(words.length, 1);
+    assert.deepEqual([words[0].meaning, words[0].due, words[0].fresh], ['gracias, gratitud', true, true]);
+
+    await call('POST', `/api/words/${words[0].id}/review`, cookie, { knew: true, day: today });
+    words = (await call('GET', '/api/words', cookie)).body;
+    assert.deepEqual([words[0].due, words[0].fresh, words[0].step], [false, false, 0]);
+
+    await call('POST', '/api/activity', cookie, { count: 3, day: today });
+    const summary = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
+    assert.deepEqual([summary.words, summary.today, summary.goal, summary.streak], [1, 4, 30, 1]);
+    assert.equal((await call('PATCH', '/api/me', cookie, { dailyGoal: 50 })).body.dailyGoal, 50);
+  });
+
+  it('looks up a word the dictionary lacks with the translator', async () => {
+    const cookie = await register('lookup@example.com');
+    const { body } = await call('GET', '/api/lookup?word=book&lang=en', cookie);
+    assert.deepEqual([body.source, body.to, body.meanings[0].translations[0]], ['traductor', 'es', 'es: book']);
+  });
+
+  it('practises favourites from several books with voice correction', async () => {
+    const { cookie, phraseId } = await withBook('mixed@example.com');
+    await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie);
+    assert.equal((await call('GET', `/api/review?day=${today}`, cookie)).body.length, 1);
+    const { runId } = (await call('POST', '/api/runs', cookie, { bookId: null, page: null })).body;
+    const heard = await app.inject({
+      method: 'POST',
+      url: `/api/runs/${runId}/voice/${phraseId}`,
+      headers: { cookie, 'content-type': 'audio/wav' },
+      payload: Buffer.from('mal'),
+    });
+    assert.equal(heard.statusCode, 200);
+    const done = (await call('POST', `/api/runs/${runId}/finish`, cookie, { pauses: 0 })).body;
+    assert.deepEqual([done.total, done.retry], [1, [phraseId]]);
   });
 });
