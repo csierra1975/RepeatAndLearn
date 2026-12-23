@@ -4,7 +4,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build"
+    "build": "ng build",
+    "test": "tsx --test test/*.test.ts"
   },
   "private": true,
   "dependencies": {
@@ -23,6 +24,7 @@
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2"
+    "typescript": "~6.0.2",
+    "tsx": "^4"
   }
 }

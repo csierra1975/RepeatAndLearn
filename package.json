@@ -1,13 +1,19 @@
 {
   "name": "repeatandlearn",
   "private": true,
-  "engines": { "node": "^22.22.3 || >=24.15.0" },
-  "workspaces": ["server", "web"],
+  "engines": {
+    "node": "^22.22.3 || >=24.15.0"
+  },
+  "workspaces": [
+    "server",
+    "web"
+  ],
   "scripts": {
     "build": "npm run build -w server && npm run build -w web",
     "start": "npm run start -w server",
     "dev:server": "npm run dev -w server",
     "dev:web": "npm run start -w web",
-    "test": "npm test -w server"
+    "test": "npm test -w server && npm test -w web",
+    "voices": "python3 -m venv server/tts/.venv && server/tts/.venv/bin/pip install -r server/tts/requirements.txt && server/tts/.venv/bin/python -m piper.download_voices --download-dir server/tts/voices es_ES-davefx-medium en_GB-cori-medium de_DE-thorsten-medium"
   }
 }

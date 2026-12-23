@@ -1,8 +1,36 @@
-import { Component, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  ElementRef,
+  OnInit,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Session, errorMessage } from '../api';
+import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Rhythm, Session, errorMessage } from '../api';
+import { browserClock, webAudioSound } from '../audio';
+import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, orderWarning } from '../book-name';
 import { LanguagePair } from '../language-pair';
+
+const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
+  { id: 'lento', name: 'Lento', timing: { think: 4, calm: 1, rest: 1.5 } },
+  { id: 'normal', name: 'Normal', timing: { think: 2, calm: 0.8, rest: 1 } },
+  { id: 'rapido', name: 'Rápido', timing: { think: 1.2, calm: 0.7, rest: 0.5 } },
+  { id: 'muy-rapido', name: 'Muy rápido', timing: { think: 0.6, calm: 0.6, rest: 0.3 } },
+  { id: 'ultrarrapido', name: 'Ultrarrápido', timing: { think: 0.2, calm: 0.5, rest: 0 } },
+  { id: 'personalizado', name: 'Personalizado' },
+];
+const CUSTOM = [
+  { key: 'think', label: 'Segundos para pensar', min: 0 },
+  { key: 'calm', label: 'Segundos antes de la respuesta', min: 0.5 },
+  { key: 'rest', label: 'Segundos entre frases', min: 0 },
+] as const;
 
 type Dialog =
   | { kind: 'edit'; phrase: Phrase }
@@ -41,15 +69,142 @@ export class PracticePage implements OnInit {
   protected readonly range = computed(() => {
     const data = this.data();
     if (!data?.phrases.length) return 'Este libro no tiene frases';
+    if (this.random()) return `${data.phrases.length} de ${data.total} frases, mezcladas`;
     const first = (data.page - 1) * this.book()!.phrasesPerPage + 1;
     return `Frases ${first} a ${first + data.phrases.length - 1} de ${data.total}`;
   });
 
+  protected readonly rhythms = RHYTHMS;
+  protected readonly custom = CUSTOM;
+  protected readonly random = signal(false);
+  protected readonly count = signal<number | null>(null);
+  private readonly sound = webAudioSound();
+  protected readonly playback = signal<PlayerState>({
+    playing: false, index: -1, step: null, length: 0, single: false, seq: 0,
+  });
+  private readonly player = new Player(
+    this.sound,
+    browserClock,
+    () => this.timing(),
+    (state) => this.onPlayback(state),
+    (error) => this.error.set(error instanceof Error ? error.message : 'No se ha podido reproducir.'),
+  );
+  /** Phrases that can be practised: they have a text in both languages. */
+  private readonly tracks = computed<Track[]>(() => {
+    const speak = this.speak();
+    const learn = this.learn();
+    const base = `/api/books/${this.id()}/phrases`;
+    return (this.data()?.phrases ?? [])
+      .filter((phrase) => phrase.text[speak] && phrase.text[learn])
+      .map((phrase) => ({
+        id: phrase.id,
+        source: `${base}/${phrase.id}/audio/${speak}`,
+        target: `${base}/${phrase.id}/audio/${learn}`,
+      }));
+  });
+  protected readonly playable = computed(() => new Set(this.tracks().map((track) => track.id)));
+  protected readonly missing = computed(() => (this.data()?.phrases.length ?? 0) - this.tracks().length);
+  /** The phrase shown in the trainer panel. */
+  protected readonly current = computed(() => {
+    const id = this.tracks()[Math.max(this.playback().index, 0)]?.id;
+    return this.data()?.phrases.find((phrase) => phrase.id === id) ?? null;
+  });
+  private wakeLock: WakeLockSentinel | null = null;
+
   constructor() {
+    // A new page, order, language or a correction stops the playback.
+    effect(() => {
+      const tracks = this.tracks();
+      untracked(() => {
+        this.sound.clear();
+        this.player.setTracks(tracks);
+      });
+    });
+    const keepAwake = () => void this.keepAwake(this.playback().playing);
+    document.addEventListener('visibilitychange', keepAwake);
+    inject(DestroyRef).onDestroy(() => {
+      document.removeEventListener('visibilitychange', keepAwake);
+      this.player.reset();
+      this.sound.close();
+    });
     const state = this.router.currentNavigation()?.extras.state;
     if (state?.['added'] !== undefined) {
       this.notice.set(`Frases añadidas: ${state['added']}. Repetidas, que no se han añadido: ${state['duplicates']}.`);
     }
+  }
+
+  private timing(): Timing {
+    const me = this.session.profile()!;
+    return RHYTHMS.find((rhythm) => rhythm.id === me.rhythm)?.timing ?? me;
+  }
+
+  private onPlayback(state: PlayerState) {
+    const before = this.playback();
+    this.playback.set(state);
+    if (state.playing !== before.playing) void this.keepAwake(state.playing);
+    if (state.playing && state.index !== before.index && matchMedia('(min-width: 800px)').matches) {
+      const id = this.tracks()[state.index]?.id;
+      document.getElementById(`phrase-${id}`)?.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  /** Keeps the screen on while a page sounds; phones stop the audio when it goes off. */
+  private async keepAwake(on: boolean) {
+    try {
+      if (on && (!this.wakeLock || this.wakeLock.released)) {
+        this.wakeLock = (await navigator.wakeLock?.request('screen')) ?? null;
+        if (!this.playback().playing) await this.wakeLock?.release();
+      } else if (!on) {
+        await this.wakeLock?.release();
+        this.wakeLock = null;
+      }
+    } catch {
+      // Not supported or refused: practice works the same.
+    }
+  }
+
+  // Browsers only let audio start from a press, so every play handler unlocks it first.
+  protected togglePage() {
+    this.sound.unlock();
+    this.error.set('');
+    this.player.togglePage();
+  }
+
+  protected toggleRow(phraseId: string) {
+    this.sound.unlock();
+    this.error.set('');
+    this.player.toggleRow(this.tracks().findIndex((track) => track.id === phraseId));
+  }
+
+  protected repeat() {
+    this.sound.unlock();
+    this.error.set('');
+    this.player.repeat();
+  }
+
+  protected isSounding(phraseId: string) {
+    return this.playback().playing && this.current()?.id === phraseId;
+  }
+
+  protected setRhythm(event: Event) {
+    void this.run(() => this.session.setRhythm({ rhythm: (event.target as HTMLSelectElement).value as Rhythm }));
+  }
+
+  protected setSeconds(key: 'think' | 'calm' | 'rest', event: Event) {
+    const field = event.target as HTMLInputElement;
+    if (field.value === '' || !field.checkValidity()) return;
+    void this.run(() => this.session.setRhythm({ [key]: field.valueAsNumber }));
+  }
+
+  protected setOrder(random: boolean) {
+    this.random.set(random);
+    this.goTo(1);
+  }
+
+  protected setCount(event: Event) {
+    const value = (event.target as HTMLInputElement).valueAsNumber;
+    this.count.set(Number.isInteger(value) && value > 0 ? value : null);
+    this.goTo(1);
   }
 
   ngOnInit() {
@@ -68,7 +223,11 @@ export class PracticePage implements OnInit {
   private async load(page: number) {
     const book = await this.books.get(this.id());
     this.book.set(book);
-    this.data.set(await this.books.phrases(book.id, page));
+    this.data.set(
+      this.random()
+        ? await this.books.randomPhrases(book.id, this.count())
+        : await this.books.phrases(book.id, page),
+    );
   }
 
   protected goTo(page: number) {
@@ -115,6 +274,33 @@ export class PracticePage implements OnInit {
     this.dialogElement().nativeElement.close();
   }
 
+  /** Changes one phrase of a random session without mixing it again. */
+  private async updateInPlace(phraseId: string, edit: FormData | null) {
+    this.book.set(await this.books.get(this.id()));
+    this.data.update((data) => {
+      if (!data) return data;
+      if (!edit) {
+        return { ...data, total: data.total - 1, phrases: data.phrases.filter((phrase) => phrase.id !== phraseId) };
+      }
+      const changes = Object.fromEntries(
+        [this.speak(), this.learn()].flatMap((lang) => {
+          const text = String(edit.get(lang) ?? '').trim();
+          return text ? [[lang, text]] : [];
+        }),
+      );
+      const phrases = data.phrases.map((phrase) =>
+        phrase.id === phraseId
+          ? {
+              ...phrase,
+              text: { ...phrase.text, ...changes },
+              automatic: phrase.automatic.filter((lang) => !changes[lang] || changes[lang] === phrase.text[lang]),
+            }
+          : phrase,
+      );
+      return { ...data, phrases };
+    });
+  }
+
   protected async submit(event: Event) {
     event.preventDefault();
     const form = new FormData(event.target as HTMLFormElement);
@@ -148,7 +334,11 @@ export class PracticePage implements OnInit {
           break;
       }
       this.close();
-      await this.load(page);
+      if (this.random() && (dialog.kind === 'edit' || dialog.kind === 'delete-phrase')) {
+        await this.updateInPlace(dialog.phrase.id, dialog.kind === 'edit' ? form : null);
+      } else {
+        await this.load(page);
+      }
     });
   }
 }

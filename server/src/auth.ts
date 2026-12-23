@@ -9,6 +9,7 @@ const COOKIE = 'session';
 const SESSION_DAYS = 30;
 const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60 * 1000;
+const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
 
 declare module 'fastify' {
   interface FastifyRequest {
@@ -52,7 +53,9 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      'SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage" FROM users WHERE id = $1',
+      `SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage", rhythm,
+              think_seconds AS think, calm_seconds AS calm, rest_seconds AS rest
+       FROM users WHERE id = $1`,
       [userId],
     );
     return rows[0];
@@ -138,7 +141,18 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
 
   app.get('/api/me', async (request) => profile(request.userId));
 
-  app.patch<{ Body: { speakLanguage?: string; learnLanguage?: string; password?: string; currentPassword?: string } }>(
+  app.patch<{
+    Body: {
+      speakLanguage?: string;
+      learnLanguage?: string;
+      rhythm?: string;
+      think?: number;
+      calm?: number;
+      rest?: number;
+      password?: string;
+      currentPassword?: string;
+    };
+  }>(
     '/api/me',
     {
       schema: {
@@ -148,6 +162,10 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
           properties: {
             speakLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             learnLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+            rhythm: { type: 'string', enum: RHYTHMS },
+            think: { type: 'number', minimum: 0, maximum: 20 },
+            calm: { type: 'number', minimum: 0.5, maximum: 20 },
+            rest: { type: 'number', minimum: 0, maximum: 20 },
             password: { type: 'string', maxLength: 200 },
             currentPassword: { type: 'string', maxLength: 200 },
           },
@@ -155,7 +173,7 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, password, currentPassword } = request.body;
+      const { speakLanguage, learnLanguage, rhythm, think, calm, rest, password, currentPassword } = request.body;
       if (password !== undefined) {
         checkNewPassword(password);
         await checkPassword(request.userId, currentPassword ?? '');
@@ -166,8 +184,12 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
       }
       await db.query(
         `UPDATE users SET speak_language = coalesce($2, speak_language),
-                          learn_language = coalesce($3, learn_language) WHERE id = $1`,
-        [request.userId, speakLanguage ?? null, learnLanguage ?? null],
+                          learn_language = coalesce($3, learn_language),
+                          rhythm = coalesce($4, rhythm),
+                          think_seconds = coalesce($5, think_seconds),
+                          calm_seconds = coalesce($6, calm_seconds),
+                          rest_seconds = coalesce($7, rest_seconds) WHERE id = $1`,
+        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

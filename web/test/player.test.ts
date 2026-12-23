@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { Player, type Clock, type Sound } from '../src/app/player.ts';
+
+/** Time only advances when the test says so. */
+function setup(rows = 3) {
+  let now = 0;
+  const pending: { at: number; done: () => void }[] = [];
+  const sleep = (seconds: number, signal: AbortSignal) =>
+    new Promise<void>((resolve, reject) => {
+      const item = { at: now + seconds, done: resolve };
+      pending.push(item);
+      signal.addEventListener('abort', () => {
+        pending.splice(pending.indexOf(item), 1);
+        reject(new Error('aborted'));
+      });
+    });
+  const heard: string[] = [];
+  const sound: Sound = {
+    load: async (url) => ({
+      duration: 1,
+      play: (signal) => {
+        heard.push(url);
+        return sleep(1, signal);
+      },
+    }),
+  };
+  const clock: Clock = { now: () => now, sleep };
+  const failures: unknown[] = [];
+  const player = new Player(sound, clock, () => ({ think: 2, calm: 1, rest: 1 }), () => {}, (e) => failures.push(e));
+  player.setTracks(Array.from({ length: rows }, (_, i) => ({ id: `${i}`, source: `es${i}`, target: `en${i}` })));
+
+  async function advance(seconds: number) {
+    const end = now + seconds;
+    for (;;) {
+      await new Promise((resolve) => setImmediate(resolve));
+      pending.sort((a, b) => a.at - b.at);
+      const next = pending[0];
+      if (!next || next.at > end) break;
+      now = next.at;
+      pending.shift();
+      next.done();
+    }
+    now = end;
+  }
+  return { player, heard, advance, failures };
+}
+
+// listen 1 + turn (2 + 1) + calm 1 + compare 1 + rest 1
+const ROW = 8;
+
+describe('player', () => {
+  it('plays the whole page in order and stops at the end', async () => {
+    const { player, heard, advance, failures } = setup();
+    player.togglePage();
+    await advance(ROW * 3);
+    assert.deepEqual(heard, ['es0', 'en0', 'es1', 'en1', 'es2', 'en2']);
+    assert.equal(player.state.playing, false);
+    assert.deepEqual(failures, []);
+  });
+
+  it('keeps the seconds left of your turn when paused', async () => {
+    const { player, heard, advance } = setup();
+    player.togglePage();
+    await advance(2); // one second into the turn of three
+    player.togglePage();
+    await advance(100);
+    player.togglePage();
+    await advance(2.9); // 2 left of the turn, then calm
+    assert.deepEqual(heard, ['es0']);
+    await advance(0.2);
+    assert.deepEqual(heard, ['es0', 'en0']);
+  });
+
+  it('repeats a phrase from the start when paused while it sounds', async () => {
+    const { player, heard, advance } = setup();
+    player.togglePage();
+    await advance(0.5);
+    player.togglePage();
+    player.togglePage();
+    await advance(0.5);
+    assert.deepEqual(heard, ['es0', 'es0']);
+  });
+
+  it('plays one row alone and then goes back to where the page was', async () => {
+    const { player, heard, advance } = setup();
+    player.togglePage();
+    await advance(ROW + 0.5); // inside row 1
+    player.toggleRow(2);
+    await advance(ROW * 2);
+    assert.deepEqual(heard, ['es0', 'en0', 'es1', 'es2', 'en2']);
+    assert.equal(player.state.playing, false);
+    player.togglePage();
+    await advance(0.5);
+    assert.equal(heard.at(-1), 'es1');
+    assert.equal(player.state.single, false);
+  });
+
+  it('stops when the page or the language changes', async () => {
+    const { player, heard, advance } = setup();
+    player.togglePage();
+    await advance(1);
+    player.setTracks([]);
+    await advance(100);
+    assert.deepEqual(heard, ['es0']);
+    assert.deepEqual([player.state.playing, player.state.index], [false, -1]);
+  });
+});

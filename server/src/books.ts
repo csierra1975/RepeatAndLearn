@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import {
@@ -142,13 +143,13 @@ async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
   return { added: added.length, duplicates };
 }
 
-async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0) {
+async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0, random = false) {
   const { rows } = await db.query(
     `SELECT p.code AS id, p.position,
        jsonb_object_agg(t.lang, t.content) AS text,
        coalesce(jsonb_agg(t.lang ORDER BY t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
      FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
-     WHERE p.book_id = $1 GROUP BY p.id ORDER BY p.position LIMIT $2 OFFSET $3`,
+     WHERE p.book_id = $1 GROUP BY p.id ORDER BY ${random ? 'random()' : 'p.position'} LIMIT $2 OFFSET $3`,
     [book.id, limit, offset],
   );
   return rows as { id: string; position: number; text: Record<string, string>; automatic: string[] }[];
@@ -181,7 +182,7 @@ const asPhrases = (lines: string[], baseLanguage: string): Phrase[] =>
     .filter(Boolean)
     .map((line) => ({ text: { [baseLanguage]: line } }));
 
-export function bookRoutes(app: FastifyInstance, db: Db) {
+export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech) {
   app.get('/api/languages', async () => LANGUAGES);
 
   app.get('/api/books', async (request) => listBooks(db, request.userId));
@@ -260,17 +261,29 @@ export function bookRoutes(app: FastifyInstance, db: Db) {
     reply.code(204);
   });
 
-  app.get<{ Params: { id: string }; Querystring: { page: number } }>(
+  app.get<{ Params: { id: string }; Querystring: { page: number; order?: 'random'; limit?: number } }>(
     '/api/books/:id/phrases',
     {
       schema: {
-        querystring: { type: 'object', properties: { page: { type: 'integer', minimum: 1, default: 1 } } },
+        querystring: {
+          type: 'object',
+          properties: {
+            page: { type: 'integer', minimum: 1, default: 1 },
+            order: { type: 'string', enum: ['random'] },
+            limit: { type: 'integer', minimum: 1, maximum: MAX_PHRASES },
+          },
+        },
       },
     },
     async (request) => {
       const book = await ownBook(db, request.userId, request.params.id);
       const { rows } = await db.query('SELECT count(*)::int AS total FROM phrases WHERE book_id = $1', [book.id]);
       const total: number = rows[0].total;
+      // A random session mixes the whole book, without repeating, and is not paginated.
+      if (request.query.order === 'random') {
+        const phrases = await readPhrases(db, book, request.query.limit ?? null, 0, true);
+        return { page: 1, pages: 1, total, phrases };
+      }
       const pages = Math.max(1, Math.ceil(total / book.phrasesPerPage));
       const page = Math.min(request.query.page, pages);
       const phrases = await readPhrases(db, book, book.phrasesPerPage, (page - 1) * book.phrasesPerPage);
@@ -358,6 +371,22 @@ export function bookRoutes(app: FastifyInstance, db: Db) {
     });
     reply.code(204);
   });
+
+  app.get<{ Params: { id: string; code: string; lang: string } }>(
+    '/api/books/:id/phrases/:code/audio/:lang',
+    async (request, reply) => {
+      const book = await ownBook(db, request.userId, request.params.id);
+      const { rows } = await db.query(
+        `SELECT t.content FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
+         WHERE p.book_id = $1 AND p.code = $2 AND t.lang = $3`,
+        [book.id, request.params.code, request.params.lang],
+      );
+      if (!rows[0]) throw new AppError(404, 'Esa frase no tiene texto en ese idioma.');
+      const audio = await speech.say(request.params.lang, rows[0].content);
+      reply.type('audio/wav');
+      return audio;
+    },
+  );
 
   app.get<{ Params: { id: string } }>('/api/books/:id/export', async (request, reply) => {
     const book = await ownBook(db, request.userId, request.params.id);

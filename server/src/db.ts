@@ -9,6 +9,11 @@ CREATE TABLE IF NOT EXISTS users (
   learn_language text NOT NULL DEFAULT 'en',
   created_at timestamptz NOT NULL DEFAULT now()
 );
+-- Playback rhythm (added after the first version of the table).
+ALTER TABLE users ADD COLUMN IF NOT EXISTS rhythm text NOT NULL DEFAULT 'normal';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS think_seconds real NOT NULL DEFAULT 2;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS calm_seconds real NOT NULL DEFAULT 0.8;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS rest_seconds real NOT NULL DEFAULT 1;
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,

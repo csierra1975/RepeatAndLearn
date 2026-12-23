@@ -1,0 +1,106 @@
+{
+  "formatVersion": 1,
+  "collection": "General",
+  "title": "El día a día",
+  "level": "principiante",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "text": {
+        "es": "¿Qué hora es?",
+        "en": "What time is it?",
+        "de": "Wie spät ist es?"
+      }
+    },
+    {
+      "id": "p0002",
+      "text": {
+        "es": "Tengo hambre.",
+        "en": "I'm hungry.",
+        "de": "Ich habe Hunger."
+      }
+    },
+    {
+      "id": "p0003",
+      "text": {
+        "es": "Me llamo Ana.",
+        "en": "My name is Ana.",
+        "de": "Ich heiße Ana."
+      }
+    },
+    {
+      "id": "p0004",
+      "text": {
+        "es": "¿Dónde está la estación?",
+        "en": "Where is the station?",
+        "de": "Wo ist der Bahnhof?"
+      }
+    },
+    {
+      "id": "p0005",
+      "text": {
+        "es": "Este es mi hermano.",
+        "en": "This is my brother.",
+        "de": "Das ist mein Bruder."
+      }
+    },
+    {
+      "id": "p0006",
+      "text": {
+        "es": "Hoy hace mucho frío.",
+        "en": "It's very cold today.",
+        "de": "Heute ist es sehr kalt."
+      }
+    },
+    {
+      "id": "p0007",
+      "text": {
+        "es": "¿Cuánto cuesta esto?",
+        "en": "How much is this?",
+        "de": "Wie viel kostet das?"
+      }
+    },
+    {
+      "id": "p0008",
+      "text": {
+        "es": "La cuenta, por favor.",
+        "en": "The bill, please.",
+        "de": "Die Rechnung, bitte."
+      }
+    },
+    {
+      "id": "p0009",
+      "text": {
+        "es": "No lo entiendo.",
+        "en": "I don't understand.",
+        "de": "Ich verstehe das nicht."
+      }
+    },
+    {
+      "id": "p0010",
+      "text": {
+        "es": "¿Puedes repetirlo?",
+        "en": "Can you say that again?",
+        "de": "Kannst du das wiederholen?"
+      }
+    },
+    {
+      "id": "p0011",
+      "text": {
+        "es": "Vivo cerca de aquí.",
+        "en": "I live near here.",
+        "de": "Ich wohne hier in der Nähe."
+      }
+    },
+    {
+      "id": "p0012",
+      "text": {
+        "es": "Nos vemos mañana.",
+        "en": "See you tomorrow.",
+        "de": "Bis morgen."
+      }
+    }
+  ]
+}

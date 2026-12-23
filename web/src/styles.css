@@ -97,3 +97,28 @@ button.translation { min-height: 32px; padding: 2px 0; border: 0; border-radius:
 
 dialog { width: min(480px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 24px; background: var(--bg); color: var(--ink); }
 dialog::backdrop { background: rgb(16 35 31 / 0.55); }
+
+.practice { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.list { flex: 1 1 340px; min-width: 0; }
+.trainer {
+  order: -1; flex: 1.7 1 340px; min-width: 0; padding: 24px; border-radius: 24px;
+  display: flex; flex-direction: column; gap: 20px; background: var(--green); color: var(--white);
+}
+@media (min-width: 800px) { .trainer { order: 1; position: sticky; top: 16px; } }
+.steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; font-size: 15px; }
+.steps li { flex: 1; }
+.steps li[aria-current] { font-weight: 800; }
+.bar { display: block; height: 8px; margin-bottom: 6px; border-radius: 4px; overflow: hidden; background: #2f6b5f; }
+.bar span { display: block; height: 100%; background: var(--yellow); transform-origin: left; animation: fill linear both; }
+.bar span.full { animation: none; }
+@keyframes fill { from { transform: scaleX(0); } }
+.status { min-height: 25px; font-size: 18px; }
+.big { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.answer { min-height: 44px; font-size: 24px; font-weight: 600; color: var(--yellow); }
+.trainer button.link { align-self: flex-start; color: var(--white); font-size: 17px; }
+.trainer button { border-color: #7fa79c; color: var(--white); }
+.trainer button.play { min-height: 56px; border: 0; background: var(--yellow); color: var(--ink); font-size: 18px; font-weight: 700; }
+.trainer :focus-visible { outline-color: var(--yellow); }
+.trainer select, .trainer input { color: var(--ink); }
+.phrases li.current { background: #ffebc7; box-shadow: inset 0 0 0 2px var(--yellow); }
+input[type='number'] { width: 110px; }

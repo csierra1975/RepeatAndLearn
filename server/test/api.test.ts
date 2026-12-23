@@ -11,7 +11,9 @@ let app: FastifyInstance;
 before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test');
   await db.query('DELETE FROM users');
-  app = await buildApp({ db });
+  // A fake voice: the real one needs Piper and its models.
+  const speech = { say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`), close: () => {} };
+  app = await buildApp({ db, speech });
 });
 after(async () => {
   await app.close();
@@ -148,6 +150,39 @@ describe('books', () => {
     assert.equal((await call('PATCH', url, cookie, { lang: 'es', text: 'adiós' })).status, 409);
     const page = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body;
     assert.deepEqual(page.phrases[0].text, { es: 'Hola', en: 'Hello' });
+  });
+
+  it('gives the audio of a phrase only to its owner', async () => {
+    const cookie = await register('audio@example.com');
+    const other = await register('audio2@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    const url = `/api/books/${bookId}/phrases/p0001/audio`;
+    const audio = await call('GET', `${url}/es`, cookie);
+    assert.equal(audio.response.headers['content-type'], 'audio/wav');
+    assert.equal(audio.response.body, 'es:Hola');
+    assert.equal((await call('GET', `${url}/en`, cookie)).status, 404);
+    assert.equal((await call('GET', `${url}/es`, other)).status, 404);
+  });
+
+  it('mixes a random session without repeating phrases', async () => {
+    const cookie = await register('random@example.com');
+    const lines = Array.from({ length: 40 }, (_, i) => `Frase ${i + 1}`);
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(lines, 10))).body;
+    const get = async (query: string) =>
+      (await call('GET', `/api/books/${bookId}/phrases?order=random${query}`, cookie)).body.phrases.map(
+        (p: { id: string }) => p.id,
+      );
+    assert.equal(new Set(await get('')).size, 40);
+    assert.equal(new Set(await get('&limit=15')).size, 15);
+    assert.equal((await get('&limit=500')).length, 40);
+  });
+
+  it('saves the rhythm of each person', async () => {
+    const cookie = await register('rhythm@example.com');
+    assert.equal((await call('GET', '/api/me', cookie)).body.rhythm, 'normal');
+    const saved = await call('PATCH', '/api/me', cookie, { rhythm: 'personalizado', think: 3.5, calm: 0.5, rest: 0 });
+    assert.deepEqual([saved.body.think, saved.body.calm, saved.body.rest], [3.5, 0.5, 0]);
+    assert.equal((await call('PATCH', '/api/me', cookie, { calm: 0.1 })).status, 400);
   });
 
   it('exports a book that imports back identical', async () => {

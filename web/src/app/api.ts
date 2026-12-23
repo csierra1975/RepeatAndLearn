@@ -7,7 +7,15 @@ export type Level = 'principiante' | 'medio' | 'avanzado';
 export const LEVELS: Level[] = ['principiante', 'medio', 'avanzado'];
 export const PAGE_SIZES = [10, 25, 50];
 
-export interface Profile {
+export type Rhythm = 'lento' | 'normal' | 'rapido' | 'muy-rapido' | 'ultrarrapido' | 'personalizado';
+export interface RhythmSettings {
+  rhythm: Rhythm;
+  /** Seconds used by the custom rhythm. */
+  think: number;
+  calm: number;
+  rest: number;
+}
+export interface Profile extends RhythmSettings {
   email: string;
   speakLanguage: string;
   learnLanguage: string;
@@ -115,6 +123,11 @@ export class Session {
     await firstValueFrom(this.http.patch('/api/me', { speakLanguage, learnLanguage }));
   }
 
+  async setRhythm(changes: Partial<RhythmSettings>) {
+    this.profile.update((profile) => profile && { ...profile, ...changes });
+    await firstValueFrom(this.http.patch('/api/me', changes));
+  }
+
   async changePassword(currentPassword: string, password: string) {
     await firstValueFrom(this.http.patch('/api/me', { currentPassword, password }));
   }
@@ -133,6 +146,13 @@ export class Books {
   get = (id: string) => firstValueFrom(this.http.get<Book>(`/api/books/${encodeURIComponent(id)}`));
   phrases = (id: string, page: number) =>
     firstValueFrom(this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { page } }));
+  /** A mix of the whole book; without `limit`, all of it. */
+  randomPhrases = (id: string, limit: number | null) =>
+    firstValueFrom(
+      this.http.get<PhrasePage>(`/api/books/${id}/phrases`, {
+        params: limit ? { order: 'random', limit } : { order: 'random' },
+      }),
+    );
   create = (book: { collection: string; title: string; level: Level; baseLanguage: string; phrases: string[] }) =>
     firstValueFrom(this.http.post<Added>('/api/books', book));
   addPhrases = (id: string, phrases: string[]) =>

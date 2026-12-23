@@ -28,6 +28,22 @@
   }
 
   @if (data(); as page) {
+    <div class="row">
+      <div class="row" role="group" aria-label="Orden de las frases">
+        <button type="button" class="chip" [attr.aria-pressed]="!random()" (click)="setOrder(false)">En orden</button>
+        <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder(true)">Al azar</button>
+      </div>
+      @if (random()) {
+        <label class="inline">
+          <span>Cuántas frases</span>
+          <input type="number" min="1" [max]="page.total" placeholder="todas" [value]="count() ?? ''" (change)="setCount($event)" />
+        </label>
+        <button type="button" (click)="goTo(1)">Mezclar otra vez</button>
+      }
+    </div>
+
+    <div class="practice">
+    <div class="list stack">
     <div class="row between">
       <h2>Frases</h2>
       @if (page.phrases.length) {
@@ -37,11 +53,17 @@
       }
     </div>
 
-    <ol class="phrases" [start]="page.phrases[0]?.position ?? 1">
+    <ol class="phrases">
       @for (phrase of page.phrases; track phrase.id) {
         @let source = phrase.text[speak()];
         @let target = phrase.text[learn()];
-        <li>
+        <li [id]="'phrase-' + phrase.id" [class.current]="playback().step && current()?.id === phrase.id">
+          <button type="button" class="round" [disabled]="!playable().has(phrase.id)" (click)="toggleRow(phrase.id)"
+            [attr.aria-label]="(isSounding(phrase.id) ? 'Pausar: ' : 'Reproducir: ') + (source ?? phrase.text[book()!.baseLanguage])">
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+              <path [attr.d]="isSounding(phrase.id) ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 3l12 7-12 7z'" fill="currentColor" />
+            </svg>
+          </button>
           <div class="phrase">
             <span class="source" [lang]="source ? speak() : book()!.baseLanguage">
               {{ source ?? phrase.text[book()!.baseLanguage] }}
@@ -86,6 +108,76 @@
         <button type="button" [disabled]="page.page === page.pages" (click)="goTo(page.page + 1)">Siguiente</button>
       </nav>
     }
+    </div>
+
+    <section class="trainer" aria-label="Entrenador">
+      @let state = playback();
+      @let phrase = current();
+      <ol class="steps">
+        @for (name of ['Escucha', 'Tu turno', 'Compara']; track name; let number = $index) {
+          @let active = state.step
+            && number === (state.step === 'listen' ? 0 : state.step === 'turn' || state.step === 'calm' ? 1 : 2);
+          <li [attr.aria-current]="active ? 'step' : null">
+            <span class="bar">
+              @if (active) {
+                @for (key of [state.seq]; track key) {
+                  <span [class.full]="state.step === 'calm' || state.step === 'rest'"
+                    [style.animation-duration.s]="state.length"
+                    [style.animation-play-state]="state.playing ? 'running' : 'paused'"></span>
+                }
+              }
+            </span>
+            {{ name }}
+          </li>
+        }
+      </ol>
+      @if (phrase) {
+        <p class="status" aria-live="polite">
+          @switch (state.step) {
+            @case ('turn') { <strong>Tu turno:</strong> dilo en {{ session.languageName(learn()).toLowerCase() }} }
+            @case ('compare') { <strong>Compara</strong> con la respuesta }
+            @case ('listen') { <strong>Escucha</strong> }
+          }
+        </p>
+        <p class="big" [lang]="speak()">{{ phrase.text[speak()] }}</p>
+        @if (state.step === 'compare' || state.step === 'rest' || shown().has(phrase.id)) {
+          <p class="answer" [lang]="learn()">{{ phrase.text[learn()] }}</p>
+        } @else {
+          <button type="button" class="link answer" (click)="reveal(phrase.id)">Ver la traducción</button>
+        }
+      } @else {
+        <p class="big">No hay frases con traducción en {{ session.languageName(learn()).toLowerCase() }}.</p>
+      }
+      <div class="row">
+        <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()">
+          {{ state.playing ? 'Pausa' : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
+        </button>
+        <button type="button" [disabled]="!phrase" (click)="repeat()">Repetir frase</button>
+        <label class="inline">
+          <span>Ritmo</span>
+          <select (change)="setRhythm($event)">
+            @for (rhythm of rhythms; track rhythm.id) {
+              <option [value]="rhythm.id" [selected]="rhythm.id === session.profile()!.rhythm">{{ rhythm.name }}</option>
+            }
+          </select>
+        </label>
+      </div>
+      @if (session.profile()!.rhythm === 'personalizado') {
+        <div class="row">
+          @for (field of custom; track field.key) {
+            <label class="field">
+              <span>{{ field.label }}</span>
+              <input type="number" [min]="field.min" max="20" step="0.1" [value]="session.profile()![field.key]"
+                (change)="setSeconds(field.key, $event)" />
+            </label>
+          }
+        </div>
+      }
+      @if (phrase && missing()) {
+        <p>{{ missing() === 1 ? '1 frase sin traducción no suena.' : missing() + ' frases sin traducción no suenan.' }}</p>
+      }
+    </section>
+    </div>
   }
 </div>
 
