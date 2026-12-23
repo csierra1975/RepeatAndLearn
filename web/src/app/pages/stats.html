@@ -1,0 +1,120 @@
+<div class="page stats">
+  @let page = this.page();
+  @if (page) {
+    <a class="link back" [routerLink]="['/libros', id(), 'estadisticas']">Volver a las estadísticas del libro</a>
+  } @else {
+    <a class="link back" [routerLink]="['/libros', id()]">Volver al libro</a>
+  }
+  <p role="alert" class="error">{{ error() }}</p>
+
+  @if (stats(); as data) {
+    <div>
+      <h1>{{ page ? 'Página ' + page.page : 'Estadísticas de ' + heading() }}</h1>
+      <span class="hint">{{ page ? heading() + ', ' + pair() : 'Practicando ' + pair() }}</span>
+    </div>
+
+    @if (!data.line.length) {
+      <section class="summary stack">
+        <h2>Aún no hay nada que contar</h2>
+        <p>Practica una página con «Corregir mi voz» y aquí verás cómo vas. Con «Solo escuchar» no hay notas.</p>
+        <a class="button primary start" [routerLink]="['/libros', id()]">Practicar el libro</a>
+      </section>
+    } @else {
+      <div class="stats-top">
+        <section class="summary stack" aria-label="Cómo vas">
+          @if (page) {
+            <p class="headline"><strong>{{ page.attempts.at(-1)!.score }}</strong>
+              {{ page.attempts.length === 1 ? 'puntos en tu primer intento' : 'puntos la última vez' }}</p>
+            <p>{{ pageText() }}</p>
+            @if (page.attempts.length > 1) {
+              <app-line-chart name="Nota de cada intento" [points]="pageLine()" [max]="100" [goal]="80" />
+            }
+          } @else {
+            <p class="headline"><strong>{{ data.good }}</strong> de {{ data.total }} frases ya te salen bien</p>
+            <p>{{ bookText() }}</p>
+            @if (data.line.length > 1) {
+              <app-line-chart name="Frases que te salen bien, día a día" [points]="bookLine()" [max]="data.total" />
+            } @else {
+              <p class="hint">Cuando practiques otro día, aquí verás la línea de tu progreso.</p>
+            }
+          }
+        </section>
+
+        @let next = advice();
+        <section class="advice" [attr.aria-label]="next.kind">
+          <span>{{ next.kind }}</span>
+          <h2>{{ next.title }}</h2>
+          <p>{{ next.text }}</p>
+          @if (next.words.length) {
+            <p>{{ next.wordsTitle }}</p>
+            <ul [lang]="session.profile()!.learnLanguage">
+              @for (word of next.words; track word) { <li>{{ word }}</li> }
+            </ul>
+          }
+          <a class="button" [routerLink]="['/libros', id()]" [queryParams]="next.query">{{ next.action }}</a>
+        </section>
+      </div>
+
+      @if (page) {
+        <section class="summary">
+          <div class="row between">
+            <h2>{{ all() ? 'Todas las frases' : 'Las frases que se te resisten' }}</h2>
+            <button type="button" class="link" (click)="all.set(!all())">
+              {{ all() ? 'Ver solo las que se resisten' : 'Ver todas las frases' }}
+            </button>
+          </div>
+          @if (listed().length) {
+            <p class="hint">Las últimas veces que has dicho cada una, de la más antigua a la más reciente.</p>
+            <ol class="stat-list">
+              @for (phrase of listed(); track phrase.id) {
+                <li class="stat-phrase">
+                  <div>
+                    <strong [lang]="session.profile()!.speakLanguage">{{ phrase.source }}</strong>
+                    <span class="hint" [lang]="session.profile()!.learnLanguage">{{ phrase.target }}</span>
+                  </div>
+                  <span class="why">{{ why(phrase) }}</span>
+                  <span class="marks" role="img" [attr.aria-label]="summary(phrase)">
+                    @for (mark of phrase.marks; track $index) {
+                      @let name = grade(mark);
+                      <span [class]="name" [title]="mark + ' puntos'">{{ name === 'bien' ? '✓' : name === 'casi' ? '~' : '✕' }}</span>
+                    }
+                  </span>
+                </li>
+              }
+            </ol>
+          } @else {
+            <p>{{ page.attempts.length === 1
+              ? 'Aún es pronto para saberlo. Hazla otra vez y aquí saldrán.'
+              : 'Ninguna, ahora mismo te salen bien.' }}</p>
+          }
+        </section>
+      } @else {
+        <section class="summary">
+          <h2>Página a página</h2>
+          @if (data.pages.length) {
+            <ul class="stat-list">
+              @for (item of data.pages; track item.page) {
+                <li>
+                  <a class="stat-page" [routerLink]="[]" [queryParams]="{ pagina: item.page }">
+                    <span class="name">
+                      <strong>Página {{ item.page }}</strong>
+                      <span class="hint">Hecha {{ times(item.attempts.length) }}</span>
+                    </span>
+                    @let line = spark(item);
+                    <svg class="spark" width="160" height="40" viewBox="0 0 160 40" aria-hidden="true">
+                      <path [attr.d]="line.line" /><circle cx="154" [attr.cy]="line.y" r="4" />
+                    </svg>
+                    <strong class="last">{{ item.attempts.at(-1)!.score }}<span class="unseen"> puntos</span></strong>
+                    <span class="state" [class]="item.state">{{ states[item.state] }}</span>
+                    <svg class="chevron" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 3l7 7-7 7" /></svg>
+                  </a>
+                </li>
+              }
+            </ul>
+          }
+          @if (pending()) { <p class="hint">{{ pending() }}</p> }
+        </section>
+      }
+    }
+  }
+</div>

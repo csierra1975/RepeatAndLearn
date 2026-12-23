@@ -3,7 +3,6 @@
     <a class="link" routerLink="/">Volver a los libros</a>
     @if (book(); as current) {
       <div class="row">
-        <a class="link" [routerLink]="['/libros', current.id, 'progreso']">Mi progreso</a>
         <a class="link" [routerLink]="['/libros', current.id, 'anadir']">Añadir frases</a>
         <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar</a>
         <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
@@ -24,7 +23,10 @@
         <h1>{{ heading() }}</h1>
         <span class="hint">{{ range() }}</span>
       </div>
-      <app-language-pair (changed)="hideAll()" />
+      <div class="row">
+        <app-language-pair (changed)="hideAll()" />
+        <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']">Ver estadísticas</a>
+      </div>
     </div>
   }
 
@@ -195,7 +197,7 @@
       }
       <div class="row">
         <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()">
-          {{ state.playing ? 'Pausa' : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
+          {{ state.playing ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
         </button>
         <button type="button" [disabled]="!phrase" (click)="repeat()">Repetir frase</button>
         <label class="inline">
@@ -239,7 +241,7 @@
           @if (done.retry.length) {
             <button type="button" class="primary" (click)="repeatMissing(done.retry)">Repetir las que faltan ({{ done.retry.length }})</button>
           }
-          <a class="link" [routerLink]="['/libros', id(), 'progreso']">Ver mi progreso</a>
+          <a class="button" [routerLink]="['/libros', id(), 'estadisticas']">Ver estadísticas</a>
         </div>
       </section>
     }

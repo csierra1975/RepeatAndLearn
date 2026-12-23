@@ -50,6 +50,10 @@ export class PracticePage implements OnInit {
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
 
   readonly id = input.required<string>();
+  /** The statistics open the practice on a page, with only some of its phrases, or mixed. */
+  readonly pagina = input<string>();
+  readonly frases = input<string>();
+  readonly orden = input<string>();
   protected readonly levels = LEVELS;
   protected readonly sizes = PAGE_SIZES;
   protected readonly book = signal<Book | null>(null);
@@ -385,7 +389,10 @@ export class PracticePage implements OnInit {
   }
 
   ngOnInit() {
-    void this.attempt(() => this.load(1));
+    if (this.orden() === 'azar') this.order.set('random');
+    if (this.frases()) this.only.set(new Set(this.frases()!.split(',')));
+    const page = Number(this.pagina());
+    void this.attempt(() => this.load(Number.isInteger(page) && page > 0 ? page : 1));
   }
 
   private async attempt(work: () => Promise<unknown>) {

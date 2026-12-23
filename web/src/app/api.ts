@@ -80,16 +80,40 @@ export interface RunSummary {
   words: string[];
   retry: string[];
 }
-export interface Attempt {
-  date: string;
-  score: number;
-  good: number;
-  total: number;
-  pauses: number;
+export type PageState = 'superada' | 'empezando' | 'bien' | 'cuesta';
+/** What takes most points on a page. */
+export type Tip = 'superada' | 'pocos' | 'palabras' | 'pausas' | 'ayudas';
+export interface PhraseStats {
+  id: string;
+  source: string | null;
+  target: string | null;
+  /** The last five scores, the oldest first. */
+  marks: number[];
+  /** Keeps failing. */
+  hard: boolean;
+  missed: string[];
+  /** The missed words are missed again and again, not only the last time. */
+  often: boolean;
 }
-export interface Progress {
-  pages: { page: number; mastered: string | null; attempts: Attempt[] }[];
-  words: { word: string; count: number }[];
+export interface PageStats {
+  page: number;
+  state: PageState;
+  tip: Tip;
+  attempts: { date: string; score: number; good: number; total: number }[];
+  words: string[];
+  phrases: PhraseStats[];
+}
+export interface Stats {
+  total: number;
+  /** Phrases whose last mark is good: now, a week ago and at the end of each day. */
+  good: number;
+  weekAgo: number | null;
+  line: { day: string; good: number }[];
+  pageCount: number;
+  words: string[];
+  next: { kind: 'review' | 'new'; page: number } | { kind: 'done'; page: null };
+  /** Only pages with a complete attempt. */
+  pages: PageStats[];
 }
 
 /** Today in the person's time zone, as YYYY-MM-DD. */
@@ -225,7 +249,12 @@ export class Books {
     );
   finishRun = (runId: string, pauses: number) =>
     firstValueFrom(this.http.post<RunSummary>(`/api/runs/${runId}/finish`, { pauses }));
-  progress = (id: string) => firstValueFrom(this.http.get<Progress>(`/api/books/${id}/progress`));
+  stats = (id: string) =>
+    firstValueFrom(
+      this.http.get<Stats>(`/api/books/${id}/stats`, {
+        params: { day: localDay(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+      }),
+    );
   /** A mix of the whole book; without `limit`, all of it. */
   randomPhrases = (id: string, limit: number | null) =>
     firstValueFrom(

@@ -1,10 +1,11 @@
-// Voice correction, saved results, progress and the daily review.
+// Voice correction, saved results, statistics and the daily review.
 import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { transaction, type Db } from './db.js';
 import { AppError } from './errors.js';
 import type { Recognizer } from './recognizer.js';
 import { compare, gradeOf } from './scoring.js';
+import { bookStats } from './stats.js';
 import type { Translator } from './translator.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -21,6 +22,16 @@ export function localDay(day: string | undefined): string {
   const apart = Math.abs(Date.parse(day) - Date.parse(today));
   if (!(apart <= 2 * 86400000)) throw new AppError(400, 'La fecha de tu equipo no es correcta.');
   return day;
+}
+
+/** Turns a moment into the day it was in the person's time zone. */
+function dayFormat(zone: string): (date: Date) => string {
+  try {
+    const format = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
+    return (date) => format.format(date);
+  } catch {
+    throw new AppError(400, 'La zona horaria de tu equipo no es correcta.');
+  }
 }
 
 /** Identifies which phrases a page had, so attempts on a page that changed are kept apart. */
@@ -258,36 +269,51 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     },
   );
 
-  app.get<{ Params: { id: string } }>('/api/books/:id/progress', async (request) => {
-    const book = await ownedBook(request.userId, request.params.id);
-    const { rows: ids } = await db.query('SELECT id FROM phrases WHERE book_id = $1 ORDER BY position', [book.id]);
-    const current = new Map<number, string>();
-    for (let start = 0; start < ids.length; start += book.perPage) {
-      current.set(start / book.perPage + 1, signature(ids.slice(start, start + book.perPage).map((row) => Number(row.id))));
-    }
-    // Each language pair and direction has its own progress.
-    const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
-                  WHERE r.user_id = $1 AND r.book_id = $2`;
-    const { rows: runs } = await db.query(
-      `SELECT r.page, r.signature, r.finished_at AS date, r.score, r.good, r.total, r.pauses, r.mastered
-       FROM practice_runs r ${pair} AND r.completed ORDER BY r.finished_at`,
-      [request.userId, book.id],
-    );
-    const { rows: words } = await db.query(
-      `SELECT lower(w.word) AS word, count(*)::int AS count FROM practice_runs r
-       JOIN phrase_results x ON x.run_id = r.id CROSS JOIN jsonb_array_elements_text(x.missing) AS w(word)
-       ${pair} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 20`,
-      [request.userId, book.id],
-    );
-    const pages = [...current].flatMap(([page, sign]) => {
-      const attempts = runs.filter((run) => run.page === page && run.signature === sign);
-      if (!attempts.length) return [];
-      return [{
-        page,
-        mastered: attempts.find((run) => run.mastered)?.date ?? null,
-        attempts: attempts.map(({ date, score, good, total, pauses }) => ({ date, score, good, total, pauses })),
-      }];
-    });
-    return { pages, words };
-  });
+  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string } }>(
+    '/api/books/:id/stats',
+    {
+      schema: {
+        querystring: { type: 'object', properties: { day: daySchema, zone: { type: 'string', maxLength: 64 } } },
+      },
+    },
+    async (request) => {
+      const book = await ownedBook(request.userId, request.params.id);
+      const today = localDay(request.query.day);
+      const dayOf = dayFormat(request.query.zone ?? 'UTC');
+      const { rows: phrases } = await db.query(
+        `SELECT p.id::int AS id, p.code, s.content AS source, t.content AS target FROM phrases p
+         JOIN users u ON u.id = $2
+         LEFT JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
+         LEFT JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
+         WHERE p.book_id = $1 ORDER BY p.position`,
+        [book.id, request.userId],
+      );
+      const signatures: string[] = [];
+      for (let start = 0; start < phrases.length; start += book.perPage) {
+        signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
+      }
+      // Each language pair and direction has its own statistics.
+      const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
+                    WHERE r.user_id = $1 AND r.book_id = $2`;
+      const { rows: attempts } = await db.query(
+        `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
+           r.score, r.good, r.total, r.pauses, r.mastered
+         FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
+        [request.userId, book.id],
+      );
+      const { rows: marks } = await db.query(
+        `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
+         FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
+        [request.userId, book.id],
+      );
+      return bookStats({
+        phrases,
+        perPage: book.perPage,
+        today,
+        marks: marks.map((mark) => ({ ...mark, day: dayOf(mark.date) })),
+        // Attempts at a page that has changed since then are left out.
+        attempts: attempts.filter((attempt) => signatures[attempt.page - 1] === attempt.signature),
+      });
+    },
+  );
 }

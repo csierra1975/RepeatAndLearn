@@ -343,7 +343,7 @@ describe('translation and files', () => {
   });
 });
 
-describe('voice correction, progress and review', () => {
+describe('voice correction, statistics and review', () => {
   const today = new Date().toISOString().slice(0, 10);
   const later = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
 
@@ -396,10 +396,20 @@ describe('voice correction, progress and review', () => {
     await say(perfect, 'p0002', 'I am hungry');
     assert.equal((await finish(perfect)).mastered, true);
 
-    const progress = (await call('GET', `/api/books/${bookId}/progress`, cookie)).body;
-    assert.equal(progress.pages[0].attempts.length, 2);
-    assert.ok(progress.pages[0].mastered);
-    assert.ok(progress.words.some((w: { word: string }) => w.word === 'hungry.'));
+    const stats = (await call('GET', `/api/books/${bookId}/stats?day=${today}&zone=Europe/Madrid`, cookie)).body;
+    assert.deepEqual([stats.good, stats.total, stats.next.kind], [2, 2, 'done']);
+    assert.equal(stats.pages[0].attempts.length, 2);
+    assert.equal(stats.pages[0].state, 'superada');
+    // The unfinished attempt also left a mark on the first phrase.
+    assert.deepEqual(stats.pages[0].phrases.map((p: { marks: number[] }) => p.marks), [[100, 100, 100], [0, 100]]);
+    assert.deepEqual(stats.pages[0].phrases[1].missed, ['hungry', 'am']);
+    assert.equal((await call('GET', `/api/books/${bookId}/stats?zone=Marte`, cookie)).status, 400);
+
+    // The other direction starts from zero.
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'en', learnLanguage: 'es' });
+    const other = (await call('GET', `/api/books/${bookId}/stats`, cookie)).body;
+    assert.deepEqual([other.good, other.line, other.pages], [0, [], []]);
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'en' });
 
     // Due tomorrow: nothing today.
     const due = async (day: string) =>
@@ -415,7 +425,7 @@ describe('voice correction, progress and review', () => {
     const other = await register('intruder@example.com');
     assert.equal((await call('POST', `/api/runs/${run}/finish`, other, { pauses: 0 })).status, 404);
     assert.equal((await call('POST', '/api/runs', other, { bookId, page: 1 })).status, 404);
-    assert.equal((await call('GET', `/api/books/${bookId}/progress`, other)).status, 404);
+    assert.equal((await call('GET', `/api/books/${bookId}/stats`, other)).status, 404);
     assert.equal((await call('POST', `/api/runs/${run}/finish`, cookie, { pauses: 0 })).status, 200);
   });
 });
