@@ -25,7 +25,8 @@ services:
     volumes:
       - db:/var/lib/postgresql/data
     healthcheck:
-      test: ['CMD', 'pg_isready', '-U', 'repeat']
+      # Over TCP: while the database is being set up for the first time, PostgreSQL only answers on its socket.
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'repeat']
       interval: 5s
 
   whisper:
