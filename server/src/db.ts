@@ -228,7 +228,35 @@ CREATE TABLE IF NOT EXISTS practice_days (
 export type Db = pg.Pool;
 export type Tx = pg.PoolClient;
 
+/**
+ * PostgreSQL in Docker only creates its database the first time it starts with an empty volume. If that
+ * start is cut short, or the volume comes from somewhere else, the database is never made, so make it here.
+ */
+async function createDatabaseIfMissing(connectionString: string): Promise<void> {
+  const client = new pg.Client({ connectionString });
+  try {
+    await client.connect();
+    await client.end();
+    return;
+  } catch (error) {
+    if ((error as { code?: string }).code !== '3D000') throw error; // 3D000: the database does not exist
+  }
+  const url = new URL(connectionString);
+  const name = decodeURIComponent(url.pathname.slice(1));
+  url.pathname = '/postgres';
+  const server = new pg.Client({ connectionString: url.href });
+  await server.connect();
+  try {
+    await server.query(`CREATE DATABASE ${pg.escapeIdentifier(name)}`);
+  } catch (error) {
+    if ((error as { code?: string }).code !== '42P04') throw error; // 42P04: somebody else just created it
+  } finally {
+    await server.end();
+  }
+}
+
 export async function openDb(connectionString: string): Promise<Db> {
+  await createDatabaseIfMissing(connectionString);
   const db = new pg.Pool({ connectionString });
   await db.query(SCHEMA);
   return db;
