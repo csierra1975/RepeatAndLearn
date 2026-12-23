@@ -446,6 +446,10 @@ app-line-chart { display: block; }
   .pair { width: 100%; flex-wrap: nowrap; gap: 6px; }
   .pair label { flex: 1; min-width: 0; flex-direction: column; align-items: stretch; gap: 2px; font-size: 13px; }
   .pair .round { align-self: flex-end; }
+  /* Starting an aprendizaje: the two languages on one line and the buttons below. */
+  .pair:has(.primary) { flex-wrap: wrap; }
+  .pair:has(.primary) label { flex-basis: 40%; }
+  .pair:has(.primary) button { flex: 1 1 40%; }
   .row[role='group'] { width: 100%; gap: 6px; }
   .row[role='group'] .chip { flex: 1 1 auto; padding: 0 8px; font-size: 14px; white-space: nowrap; }
   .trainer { padding: 18px; gap: 14px; }

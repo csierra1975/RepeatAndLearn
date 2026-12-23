@@ -5,6 +5,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 ## Qué hay hecho
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros.
+- Aprendizajes: uno por cada par de idiomas (por ejemplo español → inglés). Los libros son comunes; las favoritas, notas, vocabulario, progreso y objetivo diario son de cada aprendizaje.
 - Colecciones de libros (General, Restauración, Arte…). Cada libro tiene un nivel y un número que se calcula solo: primero los principiantes, luego medio y avanzado.
 - Crear libros escribiendo frases, añadir más, corregirlas, escribir su traducción y borrarlas.
 - Importar Excel, CSV, texto o JSON, y exportar en JSON.
