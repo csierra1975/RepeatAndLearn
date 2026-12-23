@@ -22,7 +22,7 @@ const LEARNED_STEP = 3;
   templateUrl: './notebook.html',
 })
 export class NotebookPage {
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   private readonly notebook = inject(Notebook);
   private readonly router = inject(Router);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');

@@ -1,14 +1,16 @@
 <div class="page">
   <nav class="row between">
-    <a class="link" routerLink="/">Volver al inicio</a>
-    @if (book(); as current) {
-      <div class="row">
-        <a class="link" [routerLink]="['/libros', current.id, 'anadir']">Añadir frases</a>
-        <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar</a>
-        <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
-        <button type="button" class="link" (click)="open({ kind: 'delete-book' })">Borrar el libro</button>
-      </div>
+    @if (session.course(); as course) {
+      <a class="link" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+    } @else {
+      <a class="link" routerLink="/">Volver al inicio</a>
     }
+    <div class="row">
+      <a class="link" routerLink="/cuaderno">Mi cuaderno</a>
+      @if (book(); as current) {
+        @if (!current.standard) { <a class="link" [routerLink]="['/libros', current.id, 'editar']">Editar el libro</a> }
+      }
+    </div>
   </nav>
 
   @if (!dialog()) {
@@ -31,8 +33,8 @@
   @if (book(); as current) {
     <div class="row between">
       <div>
-        <span class="hint">{{ current.collection }} · {{ current.level }}</span>
-        <h1>{{ heading() }}</h1>
+        <span class="hint">{{ current.standard ? 'Libro de situaciones' : current.collection + ' · ' + levelName(current.level) }}</span>
+        <h1>{{ book()!.standard ? book()!.title : heading() }}</h1>
         <span class="hint">{{ range() }}</span>
       </div>
       <div class="row">
@@ -122,7 +124,7 @@
               @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
                 <span class="hint">traducción automática</span>
               }
-            } @else if (!mixed()) {
+            } @else if (!mixed() && !book()?.standard) {
               <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
                 <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
               </button>
@@ -149,7 +151,7 @@
             <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" title="Más">⋯</summary>
             <div (click)="closeMenu($event, true)">
               <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button>
-              @if (!mixed()) {
+              @if (!mixed() && !book()?.standard) {
                 <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>
                 <button type="button" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
               }
@@ -226,7 +228,7 @@
       }
       <div class="row">
         <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()">
-          {{ state.playing ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
+          {{ state.playing && !state.single ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
         </button>
         <button type="button" [disabled]="!phrase" (click)="repeat()">Repetir frase</button>
         <label class="inline">
@@ -279,11 +281,11 @@
 
 <dialog #dialogElement closedby="any" aria-labelledby="dialog-title" (close)="dialog.set(null)">
   @if (dialog(); as current) {
-    <form class="stack" (submit)="submit($event)" (input)="current.kind === 'settings' && preview($event)">
+    <form class="stack" (submit)="submit($event)">
       @switch (current.kind) {
         @case ('edit') {
           <h2 id="dialog-title">Corregir la frase</h2>
-          @if (session.learnings().length > 1) { <p class="hint">Los libros son comunes a todos tus aprendizajes: el cambio se verá en todos.</p> }
+          <p class="hint">El cambio se verá en todos tus aprendizajes que usen este libro.</p>
           @for (lang of [speak(), learn()]; track lang) {
             <label class="field">
               <span>{{ session.languageName(lang) }}</span>
@@ -302,49 +304,19 @@
         @case ('delete-phrase') {
           <h2 id="dialog-title">¿Borrar esta frase?</h2>
           <p>{{ original(current.phrase) }}</p>
-          @if (session.learnings().length > 1) { <p class="hint">Los libros son comunes a todos tus aprendizajes: el cambio se verá en todos.</p> }
         }
-        @case ('delete-book') {
-          <h2 id="dialog-title">¿Borrar «{{ heading() }}»?</h2>
-          <p>Se borran sus {{ book()!.phraseCount }} frases y no se puede deshacer.</p>
-          @if (session.learnings().length > 1) { <p class="hint">Los libros son comunes a todos tus aprendizajes: el cambio se verá en todos.</p> }
-        }
-        @case ('settings') {
-          <h2 id="dialog-title">Ajustes del libro</h2>
-          <label class="field">
-            <span>Colección</span>
-            <input name="collection" maxlength="200" [value]="book()!.collection" />
-          </label>
-          <label class="field">
-            <span>Nombre del libro (opcional)</span>
-            <input name="title" maxlength="200" [value]="book()!.title" />
-          </label>
-          <label class="inline">
-            <span>Nivel</span>
-            <select name="level">
-              @for (level of levels; track level) {
-                <option [value]="level" [selected]="level === book()!.level">{{ level }}</option>
-              }
-            </select>
-          </label>
-          <label class="inline">
-            <span>Frases por página</span>
-            <select name="phrasesPerPage">
-              @if (!sizes.includes(book()!.phrasesPerPage)) {
-                <option [value]="book()!.phrasesPerPage" selected>{{ book()!.phrasesPerPage }}</option>
-              }
-              @for (size of sizes; track size) {
-                <option [value]="size" [selected]="size === book()!.phrasesPerPage">{{ size }}</option>
-              }
-            </select>
-          </label>
-          <p role="status" class="notice">{{ warning() }}</p>
+        @case ('resume') {
+          <h2 id="dialog-title">¿Por dónde sigo?</h2>
+          <button type="button" class="primary" (click)="resume(current.next)">Desde la frase {{ numberOf(current.next) }}</button>
+          <button type="button" (click)="resume(0)">Desde el principio</button>
         }
       }
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
         <button type="button" (click)="close()">Cancelar</button>
-        <button class="primary">{{ current.kind === 'delete-book' || current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
+        @if (current.kind !== 'resume') {
+          <button class="primary">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
+        }
       </div>
     </form>
   }

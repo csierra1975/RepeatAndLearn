@@ -23,21 +23,14 @@ import { Session, errorMessage } from '../api';
         @if (creating()) {
           <span id="password-help" class="hint">Al menos 12 caracteres.</span>
           <label class="field">
-            <span>Hablo</span>
-            <select name="speak">
+            <span>Mi idioma (el que ya hablas)</span>
+            <select name="base">
               @for (language of session.languages(); track language.code) {
                 <option [value]="language.code" [selected]="language.code === 'es'">{{ language.name }}</option>
               }
             </select>
           </label>
-          <label class="field">
-            <span>Quiero aprender</span>
-            <select name="learn">
-              @for (language of session.languages(); track language.code) {
-                <option [value]="language.code" [selected]="language.code === 'en'">{{ language.name }}</option>
-              }
-            </select>
-          </label>
+          <span class="hint">No se puede cambiar después.</span>
         }
         <p role="alert" class="error">{{ error() }}</p>
         <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
@@ -77,7 +70,7 @@ export class AuthPage {
         this.creating() ? 'register' : 'login',
         String(data.get('email')),
         String(data.get('password')),
-        this.creating() ? { speakLanguage: String(data.get('speak')), learnLanguage: String(data.get('learn')) } : undefined,
+        this.creating() ? { baseLanguage: String(data.get('base')) } : undefined,
       );
       await this.router.navigateByUrl('/');
     } catch (error) {

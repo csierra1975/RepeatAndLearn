@@ -582,7 +582,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
   );
 
   // Writes or corrects one text of a phrase, in the original language or in a translation.
-  app.patch<{ Params: { id: string; code: string }; Body: { lang: string; text: string } }>(
+  app.patch<{ Params: { id: string; code: string }; Body: { lang: string; text: string; automatic?: boolean } }>(
     '/api/books/:id/phrases/:code',
     {
       schema: {
@@ -593,6 +593,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           properties: {
             lang: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             text: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
+            // A translator's suggestion saved as it came, not validated.
+            automatic: { type: 'boolean' },
           },
         },
       },
@@ -625,9 +627,9 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           );
         }
         await tx.query(
-          `INSERT INTO phrase_texts (phrase_id, lang, content) VALUES ($1, $2, $3)
-           ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = false`,
-          [rows[0].id, lang, text],
+          `INSERT INTO phrase_texts (phrase_id, lang, content, automatic) VALUES ($1, $2, $3, $4)
+           ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = excluded.automatic`,
+          [rows[0].id, lang, text, lang !== book.baseLanguage && (request.body.automatic ?? false)],
         );
       });
       if (lang === (await ownBook(db, request.userId, request.params.id)).baseLanguage) {
@@ -765,7 +767,9 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         // These files only have phrases; the rest comes from the form when confirming.
         const { speak, learn } = await userPair(request.userId);
         const baseLanguage = book?.baseLanguage ?? request.body.baseLanguage ?? speak;
-        const phrases = await readPhraseFile(bytes, format, baseLanguage, learn === baseLanguage ? speak : learn);
+        // A second column without a header is in the first language of the book, or the one being learned.
+        const second = book?.targets[0] ?? (learn === baseLanguage ? speak : learn);
+        const phrases = await readPhraseFile(bytes, format, baseLanguage, second);
         file = {
           formatVersion: 1,
           collection: DEFAULT_COLLECTION,

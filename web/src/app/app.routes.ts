@@ -18,7 +18,7 @@ const signedOut: CanActivateFn = async () => {
   return (await inject(Session).load()) ? router.parseUrl('/') : true;
 };
 
-const editor = () => import('./pages/editor').then((m) => m.EditorPage);
+const courseForm = () => import('./pages/course-form').then((m) => m.CourseFormPage);
 
 export const routes: Routes = [
   {
@@ -41,11 +41,15 @@ export const routes: Routes = [
     path: '',
     canActivateChild: [signedIn],
     children: [
-      { path: '', title: 'Mis libros · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
+      { path: '', title: 'Inicio · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
+      { path: 'aprendizajes/nuevo', title: 'Nuevo aprendizaje · RepeatAndLearn', loadComponent: courseForm },
+      { path: 'aprendizajes/:id/editar', title: 'Cambiar el aprendizaje · RepeatAndLearn', loadComponent: courseForm },
+      { path: 'aprendizajes/:id', title: 'Aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course').then((m) => m.CoursePage) },
       { path: 'cuaderno', title: 'Mi cuaderno · RepeatAndLearn', loadComponent: () => import('./pages/notebook').then((m) => m.NotebookPage) },
       { path: 'cuaderno/practicar/:mezcla', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
-      { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: editor },
-      { path: 'libros/:id/anadir', title: 'Añadir frases · RepeatAndLearn', loadComponent: editor },
+      { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: () => import('./pages/new-book').then((m) => m.NewBookPage) },
+      { path: 'libros/:id/editar', title: 'Libro · RepeatAndLearn', loadComponent: () => import('./pages/book').then((m) => m.BookPage) },
+      { path: 'libros/:id/anadir', redirectTo: 'libros/:id/editar' },
       { path: 'libros/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/stats').then((m) => m.StatsPage) },
       { path: 'libros/:id/progreso', redirectTo: 'libros/:id/estadisticas' },
       { path: 'libros/:id', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },

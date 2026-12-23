@@ -63,8 +63,6 @@ export class Player {
   private controller: AbortController | null = null;
   /** Where to continue the current run. */
   private cursor = { index: 0, step: 0, left: null as number | null };
-  /** Row where the page run stopped to play a single row. */
-  private pageCursor: number | null = null;
   state: PlayerState = { playing: false, index: -1, step: null, length: 0, single: false, seq: 0 };
 
   constructor(
@@ -85,7 +83,6 @@ export class Player {
 
   reset() {
     this.abort();
-    this.pageCursor = null;
     this.cursor = { index: 0, step: 0, left: null };
     this.update({ playing: false, index: -1, step: null, length: 0, single: false });
   }
@@ -94,11 +91,16 @@ export class Player {
   togglePage() {
     if (this.state.playing) return this.pause();
     if (!this.tracks.length) return;
-    if (this.state.single) {
-      // Back to the row where the list was stopped, or to the single row if it was never started.
-      this.cursor = { index: this.pageCursor ?? this.cursor.index, step: 0, left: null };
-      this.pageCursor = null;
-    }
+    // After a single row the person is asked where to go on (playFrom); without asking, from the top.
+    if (this.state.single) return this.playFrom(0);
+    this.start(false);
+  }
+
+  /** Plays the list from a given row. */
+  playFrom(index: number) {
+    if (!this.tracks.length) return;
+    this.abort();
+    this.cursor = { index: index < this.tracks.length ? index : 0, step: 0, left: null };
     this.start(false);
   }
 
@@ -107,7 +109,6 @@ export class Player {
     if (this.state.single && this.state.index === index && this.state.step) {
       return this.state.playing ? this.pause() : this.start(true);
     }
-    if (!this.state.single && this.state.step) this.pageCursor = this.cursor.index;
     this.abort();
     this.cursor = { index, step: 0, left: null };
     this.start(true);

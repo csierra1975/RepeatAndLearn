@@ -5,11 +5,14 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 ## Qué hay hecho
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros.
-- Aprendizajes: uno por cada par de idiomas (por ejemplo español → inglés). Los libros son comunes; las favoritas, notas, vocabulario, progreso y objetivo diario son de cada aprendizaje.
-- Colecciones de libros (General, Restauración, Arte…). Cada libro tiene un nivel y un número que se calcula solo: primero los principiantes, luego medio y avanzado.
-- Crear libros escribiendo frases, añadir más, corregirlas, escribir su traducción y borrarlas.
-- Importar Excel, CSV, texto o JSON, y exportar en JSON.
-- Traducción automática entre español, inglés y alemán con Opus-MT en el propio servidor. Se traduce en segundo plano y nunca pisa lo que hayas corregido.
+- Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés o alemán), y se elige al crearla.
+- Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
+- «Mi cuaderno», el progreso y el objetivo diario son de cada idioma, comunes a sus aprendizajes.
+- Libros propios: se escriben frase a frase (con la traducción a mano o con el botón «Traducir») o se importan, quedan sin cerrar hasta que se les pone nivel (inicial, medio o avanzado), y entonces se traduce lo que falte.
+- Las traducciones automáticas quedan sin validar hasta que se marcan o se corrigen.
+- 16 libros de situaciones (760 frases en español e inglés, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`; al francés y al alemán los traduce el sistema, sin validar.
+- Importar texto, JSON, Excel o CSV, y exportar en JSON.
+- Traducción automática entre español, inglés, francés y alemán con Opus-MT en el propio servidor. Se traduce en segundo plano y nunca pisa lo que hayas corregido.
 - Páginas de 10, 25 o 50 frases, con la traducción oculta.
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
 - Orden al azar, con todo el libro o una cantidad de frases.
@@ -42,8 +45,8 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 ## Ficheros que se pueden importar
 
 - `.txt`: una frase por línea.
-- `.csv` y `.xlsx` (primera hoja): la frase y, si quieres, su traducción en una segunda columna. Una primera fila con `es`, `en` o `de` indica el idioma de cada columna.
-- `.json`: el formato de abajo.
+- `.csv` y `.xlsx` (primera hoja): la frase y, si quieres, su traducción en una segunda columna. Una primera fila con `es`, `en`, `fr` o `de` indica el idioma de cada columna.
+- `.json`: el formato de abajo, o una lista de frases como `[{ "es": "Hola", "en": "Hello" }]`. Cada frase necesita al menos una traducción.
 
 ## Arrancar en tu equipo
 
@@ -82,7 +85,7 @@ La copia incluye cuentas, libros y progreso. Los audios y los modelos se vuelven
 
 ## Pruebas
 
-Las voces son es_ES-davefx, en_GB-cori y de_DE-thorsten. Revisa la licencia de cada una antes de publicar la aplicación.
+Las voces son es_ES-davefx, en_GB-cori, de_DE-thorsten y fr_FR-siwis. Revisa la licencia de cada una antes de publicar la aplicación.
 
 Las pruebas **borran los usuarios** de la base que usen, así que usa una aparte:
 
@@ -103,9 +106,9 @@ npm test
   "phrasesPerPage": 25,
   "phrases": [
     { "id": "p0001", "text": { "es": "¿Qué hora es?", "en": "What time is it?" }, "automatic": ["en"] },
-    { "text": { "es": "Tengo hambre." } }
+    { "text": { "es": "Tengo hambre.", "en": "I'm hungry." } }
   ]
 }
 ```
 
-Obligatorio: `formatVersion`, `baseLanguage` y el texto de cada frase en ese idioma. Sin `collection`, el libro va a General.
+Obligatorio: `formatVersion`, `baseLanguage`, el texto de cada frase en ese idioma y al menos una traducción. Sin `collection`, el libro va a General.

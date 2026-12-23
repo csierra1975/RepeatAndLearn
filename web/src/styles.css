@@ -532,3 +532,21 @@ dialog.word-card button:not(.primary, .round) { color: var(--ink); }
   .today a.button { width: 100%; }
 }
 .w.held { border-radius: 4px; background: var(--accent); color: var(--on-accent); }
+
+/* Writing books and choosing them for an aprendizaje. */
+h3 { margin: 0; font-size: 17px; }
+.panel, .choice, .compact a { background: var(--card); }
+.panel { padding: 18px 20px; border-radius: 20px; }
+.grow { flex: 1; min-width: 0; }
+.translation-line { gap: 0 8px; }
+.book.small-book { min-height: 150px; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 8px; font-size: 19px; font-weight: 700; }
+.choices, .compact { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+.choice { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 2px solid transparent; cursor: pointer; }
+.choice:has(:checked) { border-color: var(--brand); background: var(--soft); }
+.choice input { width: 22px; height: 22px; min-height: 0; flex: none; accent-color: var(--brand); }
+.choice > span { display: flex; flex-direction: column; }
+.compact a { display: flex; flex-direction: column; height: 100%; padding: 12px 14px; border-radius: 14px; color: var(--ink); text-decoration: none; }
+input[type='checkbox'] { min-height: 0; }
+@media (max-width: 700px) { .entries li { flex-wrap: wrap; } }

@@ -12,11 +12,11 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Rhythm, RunSummary, Session, TranslationStatus, VoiceResult, errorMessage } from '../api';
+import { Book, Books, Courses, Phrase, PhrasePage, Rhythm, RunSummary, Session, TranslationStatus, VoiceResult, errorMessage } from '../api';
 import { microphone } from '../mic';
 import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
-import { bookName, orderWarning } from '../book-name';
+import { bookName, levelName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
 import { WordCard } from '../word-card';
@@ -40,8 +40,8 @@ type Dialog =
   | { kind: 'edit'; phrase: Phrase }
   | { kind: 'delete-phrase'; phrase: Phrase }
   | { kind: 'note'; phrase: Phrase }
-  | { kind: 'delete-book' }
-  | { kind: 'settings' };
+  /** After one phrase alone: go on from the next one, or start again? */
+  | { kind: 'resume'; next: number };
 
 @Component({
   imports: [LanguagePair, RouterLink, WordCard, Words],
@@ -64,14 +64,14 @@ export class PracticePage implements OnInit {
   readonly pagina = input<string>();
   readonly frases = input<string>();
   readonly orden = input<string>();
-  protected readonly levels = LEVELS;
-  protected readonly sizes = PAGE_SIZES;
+  /** The aprendizaje the book was opened from. */
+  readonly aprendizaje = input<string>();
+  private readonly courses = inject(Courses);
+  protected readonly levelName = levelName;
   protected readonly book = signal<Book | null>(null);
-  private readonly allBooks = signal<Book[]>([]);
   protected readonly heading = computed(() =>
     this.mezcla() === 'repaso' ? 'Repaso de hoy' : this.mixed() ? 'Mis favoritas' : this.book() ? bookName(this.book()!) : '',
   );
-  protected readonly warning = signal('');
   protected readonly data = signal<PhrasePage | null>(null);
   protected readonly shown = signal<ReadonlySet<string>>(new Set());
   protected readonly dialog = signal<Dialog | null>(null);
@@ -374,7 +374,26 @@ export class PracticePage implements OnInit {
       if (this.run) this.run.pauses++;
     }
     if (!state.playing) this.summary.set(null);
+    if (state.single && state.index >= 0) {
+      this.player.pause();
+      const next = state.index + 1;
+      if (next < this.tracks().length) return this.open({ kind: 'resume', next });
+      return this.player.playFrom(0);
+    }
     this.player.togglePage();
+  }
+
+  protected resume(from: number) {
+    this.close();
+    this.sound.unlock();
+    this.summary.set(null);
+    this.player.playFrom(from);
+  }
+
+  /** The number on screen of a track, counting the phrases that do not sound. */
+  protected numberOf(track: number): number {
+    const id = this.tracks()[track]?.id;
+    return this.data()!.phrases.findIndex((phrase) => phrase.id === id) + 1;
   }
 
   protected toggleRow(phraseId: string) {
@@ -418,7 +437,15 @@ export class PracticePage implements OnInit {
     if (this.orden() === 'azar') this.order.set('random');
     if (this.frases()) this.only.set(new Set(this.frases()!.split(',')));
     const page = Number(this.pagina());
-    void this.attempt(() => this.load(Number.isInteger(page) && page > 0 ? page : 1));
+    void this.attempt(async () => {
+      const id = this.aprendizaje();
+      if (id && this.session.course()?.id !== id) {
+        const course = await this.courses.get(id);
+        await this.session.practise(course.baseLanguage, course.language);
+        this.session.course.set(course);
+      }
+      await this.load(Number.isInteger(page) && page > 0 ? page : 1);
+    });
   }
 
   private async attempt(work: () => Promise<unknown>) {
@@ -495,21 +522,8 @@ export class PracticePage implements OnInit {
 
   protected open(dialog: Dialog) {
     this.error.set('');
-    this.warning.set('');
     this.dialog.set(dialog);
-    if (dialog.kind === 'settings') void this.attempt(async () => this.allBooks.set(await this.books.list()));
     this.dialogElement().nativeElement.showModal();
-  }
-
-  /** Warns before saving when the new level or collection changes the numbering. */
-  protected preview(event: Event) {
-    const form = new FormData(event.currentTarget as HTMLFormElement);
-    const book = this.book()!;
-    const collection = String(form.get('collection'));
-    const level = form.get('level') as Level;
-    const moved = level !== book.level || collection !== book.collection;
-    const others = this.allBooks().filter((other) => other.id !== book.id);
-    this.warning.set(moved ? orderWarning(others, collection, level) : '');
   }
 
   /** The row menu closes when something in it is chosen or the focus leaves it. */
@@ -576,19 +590,6 @@ export class PracticePage implements OnInit {
           break;
         case 'delete-phrase':
           await this.books.removePhrase(book.id, dialog.phrase.id);
-          break;
-        case 'delete-book':
-          await this.books.remove(book.id);
-          this.close();
-          await this.router.navigateByUrl('/');
-          return;
-        case 'settings':
-          await this.books.update(book.id, {
-            collection: String(form.get('collection')),
-            title: String(form.get('title')),
-            level: form.get('level') as Level,
-            phrasesPerPage: Number(form.get('phrasesPerPage')),
-          });
           break;
       }
       this.close();

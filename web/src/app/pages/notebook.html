@@ -1,6 +1,10 @@
 <div class="page notebook">
   <nav class="row between">
-    <a class="link" routerLink="/">Volver al inicio</a>
+    @if (session.course(); as course) {
+      <a class="link" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+    } @else {
+      <a class="link" routerLink="/">Volver al inicio</a>
+    }
     <app-language-pair />
   </nav>
 
