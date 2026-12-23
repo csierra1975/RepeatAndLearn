@@ -632,9 +632,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           [rows[0].id, lang, text, lang !== book.baseLanguage && (request.body.automatic ?? false)],
         );
       });
-      if (lang === (await ownBook(db, request.userId, request.params.id)).baseLanguage) {
-        await translateMissing(request.userId, request.params.id);
-      }
+      // A changed original, or a language new to the book, leaves translations to make.
+      await translateMissing(request.userId, request.params.id);
       reply.code(204);
     },
   );
@@ -765,11 +764,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         }
       } else {
         // These files only have phrases; the rest comes from the form when confirming.
-        const { speak, learn } = await userPair(request.userId);
-        const baseLanguage = book?.baseLanguage ?? request.body.baseLanguage ?? speak;
-        // A second column without a header is in the first language of the book, or the one being learned.
-        const second = book?.targets[0] ?? (learn === baseLanguage ? speak : learn);
-        const phrases = await readPhraseFile(bytes, format, baseLanguage, second);
+        const baseLanguage = book?.baseLanguage ?? request.body.baseLanguage ?? (await userPair(request.userId)).speak;
+        const phrases = await readPhraseFile(bytes, format, baseLanguage);
         file = {
           formatVersion: 1,
           collection: DEFAULT_COLLECTION,

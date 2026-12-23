@@ -44,8 +44,8 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 
 ## Ficheros que se pueden importar
 
-- `.txt`: una frase por línea.
-- `.csv` y `.xlsx` (primera hoja): la frase y, si quieres, su traducción en una segunda columna. Una primera fila con `es`, `en`, `fr` o `de` indica el idioma de cada columna.
+- `.txt`: una frase por línea en tu idioma. Con traducciones, igual que un CSV.
+- `.csv` y `.xlsx` (primera hoja): un idioma por columna, la primera siempre la de tu idioma. Con más de una columna, la primera fila es la cabecera (`es;en;fr`). En CSV y TXT las columnas se separan con punto y coma o coma; un texto con comas va entre comillas si la coma separa.
 - `.json`: el formato de abajo, o una lista de frases como `[{ "es": "Hola", "en": "Hello" }]`. Cada frase necesita al menos una traducción.
 
 ## Arrancar en tu equipo
