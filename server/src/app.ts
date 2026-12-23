@@ -7,6 +7,8 @@ import { bookRoutes } from './books.js';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import type { Speech } from './speech.js';
+import { translationQueue } from './translations.js';
+import type { Translator } from './translator.js';
 
 declare module 'fastify' {
   interface FastifyContextConfig {
@@ -17,13 +19,14 @@ declare module 'fastify' {
 export interface AppOptions {
   db: Db;
   speech: Speech;
+  translator: Translator;
   secureCookie?: boolean;
   /** Folder with the built Angular app; omitted while developing. */
   webRoot?: string;
   logger?: boolean;
 }
 
-export async function buildApp({ db, speech, secureCookie = false, webRoot, logger = false }: AppOptions) {
+export async function buildApp({ db, speech, translator, secureCookie = false, webRoot, logger = false }: AppOptions) {
   const app = Fastify({ logger, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
@@ -48,8 +51,12 @@ export async function buildApp({ db, speech, secureCookie = false, webRoot, logg
 
   await app.register(cookie);
   authRoutes(app, db, secureCookie);
-  bookRoutes(app, db, speech);
-  app.addHook('onClose', async () => speech.close());
+  const translations = translationQueue(db, translator);
+  bookRoutes(app, db, speech, translations);
+  app.addHook('onClose', async () => {
+    speech.close();
+    await translations.close();
+  });
 
   if (webRoot && existsSync(webRoot)) {
     await app.register(staticFiles, { root: webRoot });

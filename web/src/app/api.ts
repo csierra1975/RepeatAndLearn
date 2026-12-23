@@ -53,8 +53,27 @@ export interface Added {
   added: number;
   duplicates: number;
 }
+export interface TranslationStatus {
+  status: 'running' | 'done' | 'error' | 'pending';
+  done: number;
+  total: number;
+  message?: string;
+}
+export interface ImportFile {
+  content: string;
+  encoding: 'base64';
+  format: 'json' | 'txt' | 'csv' | 'xlsx';
+  baseLanguage: string;
+  bookId?: string;
+}
+export interface BookDetails {
+  collection: string;
+  title: string;
+  level: Level;
+}
 export interface Review {
   importId: string;
+  describesBook: boolean;
   title: string;
   level: Level;
   baseLanguage: string;
@@ -164,8 +183,11 @@ export class Books {
     firstValueFrom(this.http.patch(`/api/books/${id}/phrases/${phraseId}`, { lang, text }));
   removePhrase = (id: string, phraseId: string) =>
     firstValueFrom(this.http.delete(`/api/books/${id}/phrases/${phraseId}`));
-  reviewImport = (content: string, bookId?: string) =>
-    firstValueFrom(this.http.post<Review>('/api/imports', { content, bookId }));
-  confirmImport = (importId: string) =>
-    firstValueFrom(this.http.post<Added>(`/api/imports/${importId}/confirm`, {}));
+  reviewImport = (file: ImportFile) => firstValueFrom(this.http.post<Review>('/api/imports', file));
+  confirmImport = (importId: string, details?: BookDetails) =>
+    firstValueFrom(this.http.post<Added>(`/api/imports/${importId}/confirm`, details ?? {}));
+  translate = (id: string, lang: string) =>
+    firstValueFrom(this.http.post<TranslationStatus>(`/api/books/${id}/languages`, { lang }));
+  translation = (id: string, lang: string) =>
+    firstValueFrom(this.http.get<TranslationStatus>(`/api/books/${id}/languages/${lang}`));
 }

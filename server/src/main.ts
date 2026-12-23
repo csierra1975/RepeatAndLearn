@@ -2,6 +2,7 @@ import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
 import { openDb } from './db.js';
 import { piperSpeech } from './speech.js';
+import { opusTranslator } from './translator.js';
 
 const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const speech = piperSpeech({
@@ -15,6 +16,7 @@ const db = await openDb(process.env['DATABASE_URL'] ?? 'postgres://repeat:repeat
 const app = await buildApp({
   db,
   speech,
+  translator: opusTranslator(process.env['MODELS_DIR'] ?? fromHere('../../data/models')),
   logger: true,
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
   webRoot: fromHere('../../web/dist/web/browser'),

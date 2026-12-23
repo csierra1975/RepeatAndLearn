@@ -27,6 +27,18 @@
     </div>
   }
 
+  @if (translating(); as job) {
+    <div class="notice row" role="status">
+      @if (job.status.status === 'error') {
+        <span>{{ job.status.message }}</span>
+        <button type="button" (click)="retry()">Reintentar</button>
+      } @else {
+        <span>Traduciendo al {{ session.languageName(job.lang).toLowerCase() }}: {{ job.status.done }} de {{ job.status.total }} frases.</span>
+        <progress [value]="job.status.done" [max]="job.status.total"></progress>
+      }
+    </div>
+  }
+
   @if (data(); as page) {
     <div class="row">
       <div class="row" role="group" aria-label="Orden de las frases">

@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Added, Book, Books, LEVELS, Level, Review, Session, errorMessage } from '../api';
+import { Added, Book, Books, LEVELS, Level, Review, Session, errorMessage, ImportFile } from '../api';
 import { bookName, orderWarning } from '../book-name';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -16,7 +16,7 @@ const MAX_BYTES = 5 * 1024 * 1024;
       <h1>{{ heading() }}</h1>
 
       <div class="columns">
-        <form class="stack wide" (submit)="save($event)">
+        <form #form class="stack wide" (submit)="save($event)">
           @if (!id()) {
             <label class="field">
               <span>Colección: elige una o escribe un nombre nuevo</span>
@@ -67,18 +67,20 @@ const MAX_BYTES = 5 * 1024 * 1024;
         <section class="stack side" aria-labelledby="import-title">
           <h2 id="import-title">O importa un fichero</h2>
           <label class="field">
-            <span>Fichero JSON exportado de un libro</span>
-            <input type="file" accept=".json,application/json" (change)="pick($event)" />
+            <span>Excel, CSV, texto, o el JSON exportado de un libro</span>
+            <input type="file" accept=".xlsx,.csv,.txt,.json" (change)="pick($event)" />
           </label>
+          <span class="hint">Una frase por fila. En Excel y CSV, una segunda columna opcional es su traducción.
+            @if (!id()) { Con Excel, CSV y texto, rellena antes la colección, el nivel y el idioma. }</span>
           @if (review(); as found) {
             <div class="notice stack" role="status">
-              @if (!id()) {
+              @if (!id() && found.describesBook) {
                 <strong>{{ found.collection }}{{ found.title ? ' · ' + found.title : '' }} ({{ found.level }})</strong>
                 <span>{{ importWarning(found) }}</span>
               }
               <span>Frases nuevas: {{ found.phrases }}. Con traducción: {{ found.translated }}.
                 Repetidas, que no se añaden: {{ found.duplicates }}.</span>
-              <button type="button" class="primary" [disabled]="busy() || (!!id() && !found.phrases)" (click)="confirm(found)">
+              <button type="button" class="primary" [disabled]="busy() || (!!id() && !found.phrases)" (click)="confirm(found, form)">
                 Importar
               </button>
             </div>
@@ -117,6 +119,7 @@ export class EditorPage implements OnInit {
   protected readonly review = signal<Review | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  private file: File | null = null;
 
   ngOnInit() {
     const id = this.id();
@@ -173,10 +176,41 @@ export class EditorPage implements OnInit {
     this.error.set('');
     if (!file) return;
     if (file.size > MAX_BYTES) return this.error.set('El fichero supera los 5 MB.');
-    void this.run(async () => this.review.set(await this.books.reviewImport(await file.text(), this.id())));
+    const format = file.name.split('.').pop()!.toLowerCase() as ImportFile['format'];
+    if (!['json', 'txt', 'csv', 'xlsx'].includes(format)) {
+      return this.error.set('Elige un fichero .xlsx, .csv, .txt o .json.');
+    }
+    this.file = file;
+    void this.run(async () => this.review.set(await this.books.reviewImport(await this.read(file, format))));
   }
 
-  protected confirm(found: Review) {
-    void this.run(async () => this.open(await this.books.confirmImport(found.importId)));
+  private async read(file: File, format: ImportFile['format']): Promise<ImportFile> {
+    const url = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = () => reject(reader.error);
+      reader.readAsDataURL(file);
+    });
+    const content = url.slice(url.indexOf(',') + 1);
+    return { content, encoding: 'base64', format, baseLanguage: this.baseLanguage(), bookId: this.id() };
+  }
+
+  protected confirm(found: Review, form: HTMLFormElement) {
+    const data = new FormData(form);
+    const details =
+      this.id() || found.describesBook
+        ? undefined
+        : {
+            collection: String(data.get('collection')),
+            title: String(data.get('title')),
+            level: data.get('level') as Level,
+          };
+    // The language of the columns is decided when reviewing: if it changed since, review again.
+    if (!found.describesBook && found.baseLanguage !== this.baseLanguage()) {
+      const format = this.file!.name.split('.').pop()!.toLowerCase() as ImportFile['format'];
+      void this.run(async () => this.review.set(await this.books.reviewImport(await this.read(this.file!, format))));
+      return;
+    }
+    void this.run(async () => this.open(await this.books.confirmImport(found.importId, details)));
   }
 }

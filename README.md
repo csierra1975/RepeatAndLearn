@@ -2,20 +2,33 @@
 
 Aplicación web para practicar un idioma repitiendo frases. Angular en el navegador, Node (Fastify) en el servidor y PostgreSQL.
 
-## Qué hay hecho (fases 1 y 3)
+## Qué hay hecho (fases 1, 2 y 3)
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros.
 - Colecciones de libros (General, Restauración, Arte…). Cada libro tiene un nivel y un número que se calcula solo: primero los principiantes, luego medio y avanzado.
 - Crear libros escribiendo frases, añadir más, corregirlas, escribir su traducción y borrarlas.
-- Importar y exportar libros en JSON.
+- Importar Excel, CSV, texto o JSON, y exportar en JSON.
+- Traducción automática entre español, inglés y alemán con Opus-MT en el propio servidor. Se traduce en segundo plano y nunca pisa lo que hayas corregido.
 - Páginas de 10, 25 o 50 frases, con la traducción oculta.
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
 - Orden al azar, con todo el libro o una cantidad de frases.
 - Voz gratuita con Piper en el propio servidor. Los audios se guardan en `data/audio`.
 
-Para escuchar una frase hace falta su traducción. Como todavía no hay traductor automático, escríbela a mano o importa un libro que la traiga, por ejemplo `ejemplos/el-dia-a-dia.json`.
+La primera traducción de cada par de idiomas descarga su modelo (unos 110 MB) en `data/models`. En un equipo de 4 núcleos, 750 frases tardan unos 3 minutos y medio.
 
-Todavía no hay: traductor automático, ficheros Excel, CSV y de texto, corrección de voz, progreso ni recuperación de contraseña por correo.
+Las traducciones automáticas se marcan como tales. Conviene revisarlas: con frases hechas o palabras engañosas puede fallar ("Estoy constipado" sale como "I'm constipated").
+
+Todavía no hay: corrección de voz, progreso ni recuperación de contraseña por correo.
+
+## Mejoras para el futuro
+
+- Usar DeepL, que traduce algo mejor, con una clave gratuita y un cupo por persona. El traductor está detrás de una interfaz (`server/src/translator.ts`), así que solo hay que añadir otra implementación.
+
+## Ficheros que se pueden importar
+
+- `.txt`: una frase por línea.
+- `.csv` y `.xlsx` (primera hoja): la frase y, si quieres, su traducción en una segunda columna. Una primera fila con `es`, `en` o `de` indica el idioma de cada columna.
+- `.json`: el formato de abajo.
 
 ## Arrancar en tu equipo
 

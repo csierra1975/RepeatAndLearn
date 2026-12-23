@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Rhythm, Session, errorMessage } from '../api';
+import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Rhythm, Session, TranslationStatus, errorMessage } from '../api';
 import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, orderWarning } from '../book-name';
@@ -110,6 +110,12 @@ export class PracticePage implements OnInit {
     return this.data()?.phrases.find((phrase) => phrase.id === id) ?? null;
   });
   private wakeLock: WakeLockSentinel | null = null;
+  /** Progress of the machine translation of the languages being practised. */
+  protected readonly translating = signal<{ lang: string; status: TranslationStatus } | null>(null);
+  private readonly bookId = computed(() => this.book()?.id);
+  private watch = 0;
+  /** True while the page on screen lacks phrases that have been translated since it was loaded. */
+  private stale = false;
 
   constructor() {
     // A new page, order, language or a correction stops the playback.
@@ -120,10 +126,19 @@ export class PracticePage implements OnInit {
         this.player.setTracks(tracks);
       });
     });
+    // Practising a language the book does not have yet translates it.
+    effect(() => {
+      const id = this.bookId();
+      const langs = [this.speak(), this.learn()];
+      untracked(() => {
+        if (id) void this.translate(id, langs);
+      });
+    });
     const keepAwake = () => void this.keepAwake(this.playback().playing);
     document.addEventListener('visibilitychange', keepAwake);
     inject(DestroyRef).onDestroy(() => {
       document.removeEventListener('visibilitychange', keepAwake);
+      this.watch++;
       this.player.reset();
       this.sound.close();
     });
@@ -131,6 +146,45 @@ export class PracticePage implements OnInit {
     if (state?.['added'] !== undefined) {
       this.notice.set(`Frases añadidas: ${state['added']}. Repetidas, que no se han añadido: ${state['duplicates']}.`);
     }
+  }
+
+  private async translate(id: string, langs: string[]) {
+    const watch = ++this.watch;
+    this.translating.set(null);
+    try {
+      for (const lang of langs) {
+        if (lang === this.book()!.baseLanguage) continue;
+        let status = await this.books.translation(id, lang);
+        if (status.status === 'done') continue;
+        status = await this.books.translate(id, lang);
+        let done = -1;
+        while (watch === this.watch && status.status !== 'done') {
+          this.translating.set({ lang, status });
+          if (status.status === 'error') return;
+          if (status.status === 'pending') status = await this.books.translate(id, lang);
+          await new Promise((resolve) => setTimeout(resolve, 1500));
+          this.stale ||= status.done > done;
+          done = status.done;
+          // Show new translations, but never under someone who is practising.
+          if (this.stale && this.missing() && !this.random() && !this.playback().playing) await this.refresh();
+          status = await this.books.translation(id, lang);
+        }
+        if (watch !== this.watch) return;
+        this.translating.set(null);
+        if (this.missing() && !this.playback().playing) await this.refresh();
+      }
+    } catch (error) {
+      if (watch === this.watch) this.error.set(errorMessage(error));
+    }
+  }
+
+  private async refresh() {
+    this.stale = false;
+    await this.load(this.data()?.page ?? 1);
+  }
+
+  protected retry() {
+    void this.translate(this.book()!.id, [this.speak(), this.learn()]);
   }
 
   private timing(): Timing {
