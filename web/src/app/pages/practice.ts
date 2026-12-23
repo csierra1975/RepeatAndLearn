@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   Component,
   DestroyRef,
@@ -46,7 +47,7 @@ type Dialog =
   | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
-  imports: [LanguagePair, RouterLink, WordCard, Words],
+  imports: [NgTemplateOutlet, LanguagePair, RouterLink, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {

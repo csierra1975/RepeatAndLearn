@@ -319,6 +319,9 @@ input[type='file'] { max-width: 100%; font: inherit; font-size: 16px; }
 .source { font-weight: 600; }
 button.translation { min-height: 32px; padding: 2px 0; border: 0; border-radius: 4px; color: var(--muted); font-size: 15px; font-weight: 400; text-align: left; justify-content: flex-start; }
 .underline { text-decoration: underline; text-underline-offset: 4px; }
+button.translation .eye { flex: none; }
+/* A hidden translation: the sentence keeps its size but shows as a grey bar, like content still loading. */
+.veil { color: transparent; background: color-mix(in srgb, var(--ink) 16%, transparent); border-radius: 6px; user-select: none; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 
 dialog { width: min(480px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 24px; background: var(--bg); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / 0.55); }
@@ -340,6 +343,9 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 .status { min-height: 25px; font-size: 18px; }
 .big { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 .answer { min-height: 44px; font-size: 24px; font-weight: 600; color: var(--panel-answer); }
+.trainer button.answer { align-self: flex-start; gap: 12px; color: var(--panel-answer); font-size: 24px; font-weight: 600; }
+.trainer button.answer .eye { color: var(--on-panel); }
+.trainer .veil { background: color-mix(in srgb, var(--on-panel) 22%, transparent); }
 .trainer button.link { align-self: flex-start; color: var(--on-panel); font-size: 17px; }
 .trainer button { border-color: var(--panel-line); color: var(--on-panel); }
 .trainer button.play { min-height: 56px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; }
