@@ -23,7 +23,7 @@ interface Block {
   topics: Topic[];
 }
 
-const BLOCKS = ['1-base', '2-tiempos', '3-modales', '4-preguntas', '5-condicionales', '6-estructuras', '7-enlazar', '8-errores'];
+const BLOCKS = ['1-base', '2-tiempos', '3-modales', '4-preguntas', '5-condicionales', '6-estructuras', '7-enlazar', '8-errores', '9-b2', '10-c1', '11-c2'];
 const TYPES = { s: 'separable', i: 'inseparable', n: 'sin complemento' } as const;
 export type Lang = 'es' | 'en';
 
@@ -131,6 +131,15 @@ export const phrasals = read<[string, string, keyof typeof TYPES, string, string
 export const irregulars = read<[string, string, string, string][]>('irregular-verbs').map(
   ([base, past, participle, meaning]) => ({ id: base, base, past, participle, meaning }),
 );
+export const idioms = read<[string, string, string, string, string][]>('idioms').map(([text, level, meaning, en, es]) => ({
+  id: slug(text.toLowerCase()),
+  text,
+  level,
+  meaning,
+  en,
+  es,
+}));
+const idiomById = new Map(idioms.map((idiom) => [idiom.id, idiom]));
 const phrasalById = new Map(phrasals.map((phrasal) => [phrasal.id, phrasal]));
 
 /** What a saved key ('phrasal:give-up', 'topic:to-be') stands for, to show it among the favourites. */
@@ -139,6 +148,10 @@ export function grammarItem(key: string): { text: string; translation: string; l
   if (kind === 'phrasal') {
     const phrasal = phrasalById.get(id);
     return phrasal ? { text: phrasal.verb, translation: phrasal.meaning, lang: 'en', origin: 'Gramática · phrasal verbs' } : null;
+  }
+  if (kind === 'idiom') {
+    const idiom = idiomById.get(id);
+    return idiom ? { text: idiom.text, translation: idiom.meaning, lang: 'en', origin: 'Gramática · idioms' } : null;
   }
   const topic = kind === 'topic' ? topics.get(id) : undefined;
   return topic ? { text: topic.title, translation: topic.summary, lang: 'es', origin: `Gramática · ${topic.block}` } : null;
@@ -186,6 +199,11 @@ export function grammarRoutes(app: FastifyInstance, voice: Speech) {
   );
 
   app.get('/api/grammar/phrasal-verbs', async () => phrasals);
+  app.get('/api/grammar/idioms', async () => idioms);
+  app.get<{ Params: { id: string } }>('/api/grammar/idioms/:id/audio', async (request, reply) => {
+    const idiom = idiomById.get(request.params.id);
+    return speak(idiom && `${idiom.text}. ${idiom.en}`, reply);
+  });
   app.get('/api/grammar/irregular-verbs', async () => irregulars);
 
   app.get<{ Params: { id: string; n: string } }>('/api/grammar/topics/:id/audio/:n', async (request, reply) =>

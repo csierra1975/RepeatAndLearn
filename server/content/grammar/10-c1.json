@@ -1,0 +1,377 @@
+{
+"id": "c1",
+"name": "Avanzado",
+"summary": "énfasis, inversión, participios, matices",
+"topics": [
+{
+"id": "inversion",
+"title": "Inversión para dar énfasis",
+"level": "C1",
+"summary": "Never have I seen… El auxiliar delante del sujeto.",
+"when": [
+"En estilo formal o literario, para dar fuerza a una frase que empieza con una expresión negativa o restrictiva."
+],
+"form": [
+[
+"Negativos",
+"{never, rarely, seldom, not only, no sooner} + auxiliar + sujeto"
+],
+[
+"Con {only}",
+"{Only then did I understand.}"
+],
+[
+"Encadenadas",
+"{No sooner had… than… / Hardly had… when…}"
+]
+],
+"examples": [
+[
+"Never have I seen such a mess.",
+"Nunca he visto semejante desorden."
+],
+[
+"Not only did he lie, but he also blamed me.",
+"No solo mintió, sino que además me echó la culpa."
+],
+[
+"No sooner had we sat down than the phone rang.",
+"Nada más sentarnos, sonó el teléfono."
+]
+],
+"mistakes": [
+[
+"Never I have seen this.",
+"Never have I seen this.",
+"Tras el negativo, el auxiliar va delante."
+]
+],
+"related": [
+"enfasis",
+"condicional-invertido"
+]
+},
+{
+"id": "enfasis",
+"title": "Frases hendidas: lo que… es",
+"level": "C1",
+"summary": "It was John who… / What I need is…",
+"when": [
+"Para destacar una parte de la frase frente a las demás."
+],
+"form": [
+[
+"Con {it}",
+"{It is/was} + lo destacado + {who/that}"
+],
+[
+"Con {what}",
+"{What} + sujeto + verbo + {is/was}…"
+],
+[
+"Con {all}",
+"{All I want is…} (lo único que)"
+],
+[
+"Con {do}",
+"{I do like it.} (sí que)"
+]
+],
+"examples": [
+[
+"It was Maria who paid.",
+"Fue María quien pagó."
+],
+[
+"What I need is a holiday.",
+"Lo que necesito son unas vacaciones."
+],
+[
+"All you have to do is ask.",
+"Lo único que tienes que hacer es preguntar."
+],
+[
+"I did lock the door!",
+"¡Que sí cerré la puerta!"
+]
+],
+"mistakes": [
+[
+"It was me who I called.",
+"It was me who called.",
+"{Who} ya es el sujeto."
+]
+],
+"related": [
+"inversion",
+"relativos"
+]
+},
+{
+"id": "participios",
+"title": "Oraciones de participio",
+"level": "C1",
+"summary": "Acortar frases con -ing o participio.",
+"when": [
+"Para unir dos ideas con el mismo sujeto, sobre todo al escribir."
+],
+"form": [
+[
+"A la vez o causa",
+"verbo en {-ing}: {Feeling tired, I left.}"
+],
+[
+"Antes",
+"{Having} + participio: {Having eaten, we left.}"
+],
+[
+"Sentido pasivo",
+"participio: {Built in 1900, it is still used.}"
+]
+],
+"examples": [
+[
+"Not knowing what to say, I kept quiet.",
+"Como no sabía qué decir, me callé."
+],
+[
+"Having finished the report, she went home.",
+"Tras terminar el informe, se fue a casa."
+],
+[
+"Seen from above, the town looks tiny.",
+"Visto desde arriba, el pueblo parece diminuto."
+]
+],
+"mistakes": [
+[
+"Walking down the street, the rain started.",
+"Walking down the street, I got caught in the rain.",
+"El sujeto del participio debe ser el de la frase principal."
+]
+],
+"related": [
+"relativos",
+"conectores-avanzados"
+]
+},
+{
+"id": "unreal-past",
+"title": "Pasado irreal: it's time, would rather",
+"level": "C1",
+"summary": "Formas de pasado que hablan del presente.",
+"when": [
+"Tras ciertas expresiones, el pasado no indica tiempo sino distancia: un deseo o una preferencia."
+],
+"form": [
+[
+"Ya es hora",
+"{It's time} + sujeto + pasado"
+],
+[
+"Preferir",
+"{I'd rather} + otra persona + pasado"
+],
+[
+"Como si",
+"{as if / as though} + pasado o {past perfect}"
+],
+[
+"Subjuntivo",
+"{I insist that he be there.}"
+]
+],
+"examples": [
+[
+"It's time we went.",
+"Ya es hora de que nos vayamos."
+],
+[
+"I'd rather you didn't smoke here.",
+"Preferiría que no fumaras aquí."
+],
+[
+"He talks as if he knew everything.",
+"Habla como si lo supiera todo."
+]
+],
+"mistakes": [
+[
+"I'd rather you don't go.",
+"I'd rather you didn't go.",
+"Con otro sujeto, {would rather} pide pasado."
+]
+],
+"related": [
+"wish",
+"cond-segundo"
+]
+},
+{
+"id": "elipsis",
+"title": "Elipsis y sustitución",
+"level": "C1",
+"summary": "No repetir: so do I, I think so, one.",
+"when": [
+"Para sonar natural quitando o sustituyendo lo que ya se ha dicho."
+],
+"form": [
+[
+"Yo también / tampoco",
+"{So do I. / Neither do I.}"
+],
+[
+"Creo que sí",
+"{I think so. / I hope not.}"
+],
+[
+"En lugar del nombre",
+"{one / ones}"
+],
+[
+"Tras {to}",
+"{I'd love to.}"
+]
+],
+"examples": [
+[
+"I've been to Rome. So have I.",
+"He estado en Roma. Yo también."
+],
+[
+"Are we late? I hope not.",
+"¿Llegamos tarde? Espero que no."
+],
+[
+"I'll take the blue one.",
+"Me quedo con el azul."
+],
+[
+"You can go if you want to.",
+"Puedes irte si quieres."
+]
+],
+"mistakes": [
+[
+"I think yes.",
+"I think so.",
+"Con {think} o {hope} se usa {so}."
+],
+[
+"Me too don't like it.",
+"Neither do I.",
+"En negativo se responde con {neither}."
+]
+],
+"related": [
+"do-does-did",
+"question-tags"
+]
+},
+{
+"id": "conectores-avanzados",
+"title": "Conectores formales",
+"level": "C1",
+"summary": "Nevertheless, whereas, provided that…",
+"when": [
+"Para escribir y argumentar con precisión."
+],
+"form": [
+[
+"Contraste",
+"{nevertheless, nonetheless, whereas, albeit}"
+],
+[
+"Consecuencia",
+"{therefore, hence, thus, consequently}"
+],
+[
+"Condición",
+"{provided that, as long as, unless}"
+],
+[
+"A pesar de",
+"{despite / in spite of} + nombre o {-ing}"
+]
+],
+"examples": [
+[
+"Despite the rain, the match went ahead.",
+"A pesar de la lluvia, el partido se jugó."
+],
+[
+"You can borrow it provided that you bring it back.",
+"Te lo presto siempre que lo devuelvas."
+],
+[
+"Sales rose; nevertheless, profits fell.",
+"Las ventas subieron; sin embargo, los beneficios bajaron."
+]
+],
+"mistakes": [
+[
+"Despite of the rain.",
+"Despite the rain.",
+"{Despite} no lleva {of}."
+],
+[
+"Although the rain, we went.",
+"Despite the rain, we went.",
+"{Although} necesita una oración con verbo."
+]
+],
+"related": [
+"conectores",
+"participios"
+]
+},
+{
+"id": "matices",
+"title": "Suavizar y matizar",
+"level": "C1",
+"summary": "Decir las cosas sin sonar tajante.",
+"when": [
+"Muy habitual en correos, reuniones y textos académicos."
+],
+"form": [
+[
+"Verbos",
+"{seem, appear, tend to}"
+],
+[
+"Adverbios",
+"{arguably, apparently, somewhat, rather}"
+],
+[
+"Cortesía",
+"{I was wondering if… / Would you mind…?}"
+]
+],
+"examples": [
+[
+"It would appear that there is a problem.",
+"Parece que hay un problema."
+],
+[
+"Prices tend to rise in summer.",
+"Los precios suelen subir en verano."
+],
+[
+"I was wondering if you could help me.",
+"Quería saber si podrías ayudarme."
+]
+],
+"mistakes": [
+[
+"Would you mind to wait?",
+"Would you mind waiting?",
+"Tras {mind} va {-ing}."
+]
+],
+"related": [
+"peticiones",
+"may-might"
+]
+}
+]
+}

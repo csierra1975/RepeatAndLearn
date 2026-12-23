@@ -32,6 +32,10 @@ export interface SavedItem {
 export interface Notes {
   sections: { id: number; name: string; notes: { id: number; content: string }[] }[];
   phrases: SavedPhrase[];
+  items: GrammarNote[];
+}
+export interface GrammarNote extends SavedItem {
+  content: string;
 }
 export interface Word {
   id: number;
@@ -74,6 +78,8 @@ export class Notebook {
   removeItem = (item: string) => firstValueFrom(this.http.delete(`/api/favorites/items/${encodeURIComponent(item)}`));
   setNote = (phraseId: string, content: string) =>
     firstValueFrom(this.http.put(`/api/notes/phrases/${phraseId}`, { content }));
+  setItemNote = (item: string, content: string) =>
+    firstValueFrom(this.http.put(`/api/notes/items/${encodeURIComponent(item)}`, { content }));
   notes = () => firstValueFrom(this.http.get<Notes>('/api/notes'));
   addSection = (name: string) => firstValueFrom(this.http.post('/api/note-sections', { name }));
   renameSection = (id: number, name: string) => firstValueFrom(this.http.patch(`/api/note-sections/${id}`, { name }));

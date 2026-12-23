@@ -7,6 +7,7 @@ import { bookRoutes } from './books.js';
 import { noDictionary, type Dictionary } from './dictionary.js';
 import { notebookRoutes, type DescribeItem } from './notebook.js';
 import { grammarRoutes, grammarItem } from './grammar.js';
+import { matchText } from './grammar-match.js';
 import { courseRoutes } from './courses.js';
 import { learningRoutes } from './learnings.js';
 import { loadSituations } from './situations.js';
@@ -73,6 +74,11 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   practiceRoutes(app, db, recognizer, translator);
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
+  app.get<{ Querystring: { text: string } }>(
+    '/api/grammar/match',
+    { schema: { querystring: { type: 'object', required: ['text'], properties: { text: { type: 'string', maxLength: 500 } } } } },
+    async (request) => matchText(request.query.text),
+  );
   learningRoutes(app, db);
   courseRoutes(app, db);
   if (situationsDir) await loadSituations(db, situationsDir);

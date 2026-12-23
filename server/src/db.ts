@@ -180,6 +180,15 @@ CREATE TABLE IF NOT EXISTS phrase_notes (
   updated_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (learning_id, phrase_id)
 );
+-- The person's notes on topics and expressions of the grammar guide.
+CREATE TABLE IF NOT EXISTS grammar_notes (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
+  item text NOT NULL,
+  content text NOT NULL,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (learning_id, item)
+);
 CREATE TABLE IF NOT EXISTS note_sections (
   id bigserial PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,

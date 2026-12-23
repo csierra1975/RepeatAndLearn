@@ -19,6 +19,7 @@ import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, levelName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
+import { Grammar, Match } from '../grammar-api';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
 
@@ -41,7 +42,8 @@ type Dialog =
   | { kind: 'delete-phrase'; phrase: Phrase }
   | { kind: 'note'; phrase: Phrase }
   /** After one phrase alone: go on from the next one, or start again? */
-  | { kind: 'resume'; next: number };
+  | { kind: 'resume'; next: number }
+  | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
   imports: [LanguagePair, RouterLink, WordCard, Words],
@@ -49,6 +51,7 @@ type Dialog =
 })
 export class PracticePage implements OnInit {
   protected readonly session = inject(Session);
+  private readonly grammar = inject(Grammar);
   private readonly books = inject(Books);
   private readonly router = inject(Router);
   private readonly notebook = inject(Notebook);
@@ -518,6 +521,12 @@ export class PracticePage implements OnInit {
 
   protected hideAll() {
     this.shown.set(new Set());
+  }
+
+  /** What the guide has about an English phrase. */
+  protected async lookInGrammar(phrase: Phrase) {
+    const text = phrase.text['en']!;
+    await this.attempt(async () => this.open({ kind: 'grammar', text, match: await this.grammar.match(text) }));
   }
 
   protected open(dialog: Dialog) {

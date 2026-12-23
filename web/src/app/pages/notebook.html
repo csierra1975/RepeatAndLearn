@@ -137,7 +137,7 @@
     }
     @default {
       @if (notes(); as data) {
-        @if (!data.sections.length && !data.phrases.length) {
+        @if (!data.sections.length && !data.phrases.length && !data.items.length) {
           <p>Crea una sección, por ejemplo «Apuntes de gramática» o «Cosas a tener en cuenta», y escribe en ella.</p>
         }
         <div class="notebook-columns even">
@@ -164,6 +164,20 @@
               </section>
             }
           </div>
+          @if (data.items.length) {
+            <section class="note-section">
+              <h2>Notas en la gramática</h2>
+              @for (note of data.items; track note.item) {
+                <div class="note">
+                  <span class="hint">{{ note.text ?? note.item }} · {{ note.origin }}</span>
+                  <p>{{ note.content }}</p>
+                  <div class="row">
+                    <button type="button" class="link" (click)="open({ kind: 'item-note', note })">Editar</button>
+                  </div>
+                </div>
+              }
+            </section>
+          }
           @if (data.phrases.length) {
             <section class="note-section">
               <h2>Notas en frases</h2>
@@ -194,6 +208,14 @@
           <label class="field">
             <span>Tu nota (vacía, se borra)</span>
             <textarea name="value" rows="4" maxlength="2000" [value]="current.phrase.note"></textarea>
+          </label>
+        }
+        @case ('item-note') {
+          <h2 id="dialog-title">Nota de gramática</h2>
+          <p class="hint">{{ current.note.text ?? current.note.item }}</p>
+          <label class="field">
+            <span>Tu nota (vacía, se borra)</span>
+            <textarea name="value" rows="4" maxlength="2000" [value]="current.note.content"></textarea>
           </label>
         }
         @case ('section') {

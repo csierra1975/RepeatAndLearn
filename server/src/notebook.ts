@@ -27,6 +27,7 @@ const idParams = { type: 'object', properties: { id } } as const;
 const lang = { type: 'string', pattern: LANGUAGE_PATTERN.source } as const;
 const body = (properties: object, required: string[] = Object.keys(properties)) =>
   ({ type: 'object', required, additionalProperties: false, properties }) as const;
+const itemParams = { type: 'object', properties: { item: { type: 'string', maxLength: 120 } } } as const;
 const contentBody = body({ content: { type: 'string', maxLength: MAX_NOTE } });
 const dayQuery = { type: 'object', properties: { day: daySchema } } as const;
 
@@ -157,6 +158,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
          (SELECT count(*)::int FROM words WHERE learning_id = ${ACTIVE}) AS words,
          (SELECT count(*)::int FROM words WHERE learning_id = ${ACTIVE} AND (due IS NULL OR due <= $2::date)) AS "wordsDue",
          (SELECT count(*)::int FROM notes n JOIN note_sections s ON s.id = n.section_id WHERE s.learning_id = ${ACTIVE})
+           + (SELECT count(*)::int FROM grammar_notes WHERE learning_id = ${ACTIVE})
            + (SELECT count(*)::int FROM phrase_notes WHERE learning_id = ${ACTIVE}) AS notes`,
       [request.userId, day],
     );
@@ -215,7 +217,6 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     reply.code(204);
   });
 
-  const itemParams = { type: 'object', properties: { item: { type: 'string', maxLength: 120 } } } as const;
   app.put<{ Params: { item: string } }>('/api/favorites/items/:item', { schema: { params: itemParams } }, async (request, reply) => {
     if (!describeItem?.(request.params.item)) throw new AppError(404, 'Eso no existe.');
     await db.query('INSERT INTO favorites (user_id, learning_id, item) SELECT id, learning_id, $2 FROM users WHERE id = $1 ON CONFLICT DO NOTHING', [
@@ -263,8 +264,34 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       `${PHRASES} JOIN phrase_notes own ON own.phrase_id = p.id AND own.learning_id = ${ACTIVE} ORDER BY own.updated_at DESC`,
       [request.userId],
     );
-    return { sections, phrases };
+    const { rows: items } = await db.query(
+      `SELECT item, content FROM grammar_notes WHERE learning_id = ${ACTIVE} ORDER BY updated_at DESC`,
+      [request.userId],
+    );
+    return { sections, phrases, items: items.map((row) => ({ ...row, ...describeItem?.(row.item) })) };
   });
+
+  // The note on a topic or expression of the grammar guide; writing nothing removes it.
+  app.put<{ Params: { item: string }; Body: { content: string } }>(
+    '/api/notes/items/:item',
+    { schema: { params: itemParams, body: contentBody } },
+    async (request, reply) => {
+      const { item } = request.params;
+      if (!describeItem?.(item)) throw new AppError(404, 'Eso no existe.');
+      const content = request.body.content.normalize('NFC').trim();
+      if (content) {
+        await db.query(
+          `INSERT INTO grammar_notes (user_id, learning_id, item, content)
+           SELECT id, learning_id, $2, $3 FROM users WHERE id = $1
+           ON CONFLICT (learning_id, item) DO UPDATE SET content = excluded.content, updated_at = now()`,
+          [request.userId, item, content],
+        );
+      } else {
+        await db.query(`DELETE FROM grammar_notes WHERE learning_id = ${ACTIVE} AND item = $2`, [request.userId, item]);
+      }
+      reply.code(204);
+    },
+  );
 
   const nameBody = body({ name: { type: 'string', maxLength: MAX_SECTION } });
 

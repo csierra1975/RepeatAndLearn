@@ -1,0 +1,215 @@
+{
+"id": "c2",
+"name": "Dominio",
+"summary": "registro, condicionales invertidos, modales finos",
+"topics": [
+{
+"id": "condicional-invertido",
+"title": "Condicionales sin if",
+"level": "C2",
+"summary": "Should you…, Were I…, Had I known…",
+"when": [
+"Versión formal del condicional: se quita {if} y el auxiliar pasa delante."
+],
+"form": [
+[
+"Posible",
+"{Should you} + infinitivo"
+],
+[
+"Hipotético",
+"{Were I / Were he to} + infinitivo"
+],
+[
+"Pasado",
+"{Had I} + participio"
+],
+[
+"Sin ayuda",
+"{But for / If it weren't for} (de no ser por)"
+]
+],
+"examples": [
+[
+"Should you need anything, call reception.",
+"Si necesitara algo, llame a recepción."
+],
+[
+"Were I in your position, I would refuse.",
+"Si estuviera en su lugar, me negaría."
+],
+[
+"Had we known, we would have acted sooner.",
+"De haberlo sabido, habríamos actuado antes."
+],
+[
+"But for your help, I would have failed.",
+"De no ser por tu ayuda, habría fracasado."
+]
+],
+"mistakes": [
+[
+"Hadn't I seen it, I wouldn't believe it.",
+"Had I not seen it, I wouldn't believe it.",
+"En la inversión, {not} no se contrae."
+]
+],
+"related": [
+"cond-tercero",
+"inversion"
+]
+},
+{
+"id": "anteposicion",
+"title": "Anteposición y orden marcado",
+"level": "C2",
+"summary": "Mover algo al principio para crear efecto.",
+"when": [
+"En narración y discursos, para enlazar con lo anterior o crear suspense."
+],
+"form": [
+[
+"Lugar",
+"{Down came the rain.}"
+],
+[
+"Adjetivo",
+"{Strange as it may seem, …}"
+],
+[
+"Con {so / such}",
+"{So tired was she that… / Such was his anger that…}"
+]
+],
+"examples": [
+[
+"Strange as it may seem, I enjoyed it.",
+"Por raro que parezca, me gustó."
+],
+[
+"So loud was the music that we left.",
+"Tan alta estaba la música que nos fuimos."
+],
+[
+"Here comes the bus.",
+"Ahí viene el autobús."
+]
+],
+"mistakes": [
+[
+"Here comes it.",
+"Here it comes.",
+"Con pronombre no hay inversión."
+]
+],
+"related": [
+"inversion",
+"enfasis"
+]
+},
+{
+"id": "registro",
+"title": "Registro formal e informal",
+"level": "C2",
+"summary": "La misma idea para un amigo o para una empresa.",
+"when": [
+"Para elegir el tono: en lo informal abundan los {phrasal verbs} y las contracciones; en lo formal, verbos latinos y pasiva."
+],
+"form": [
+[
+"Verbos",
+"{find out → ascertain · put up with → tolerate}"
+],
+[
+"Pedir",
+"{Can you…? → I would be grateful if you could…}"
+],
+[
+"Cierre",
+"{Cheers → Yours sincerely / Kind regards}"
+]
+],
+"examples": [
+[
+"I would be grateful if you could reply at your earliest convenience.",
+"Le agradecería que respondiera lo antes posible."
+],
+[
+"We regret to inform you that the flight has been cancelled.",
+"Lamentamos informarle de que el vuelo se ha cancelado."
+],
+[
+"Sorry, can't make it tonight.",
+"Lo siento, esta noche no puedo."
+]
+],
+"mistakes": [
+[
+"I look forward to hear from you.",
+"I look forward to hearing from you.",
+"En {look forward to}, {to} es preposición: va {-ing}."
+]
+],
+"related": [
+"matices",
+"peticiones"
+]
+},
+{
+"id": "modales-finos",
+"title": "Modales: diferencias finas",
+"level": "C2",
+"summary": "Needn't have, may as well, would sobre hábitos…",
+"when": [
+"Matices que cambian el sentido aunque la traducción se parezca."
+],
+"form": [
+[
+"Innecesario pero hecho",
+"{needn't have} + participio"
+],
+[
+"No hizo falta",
+"{didn't need to} + infinitivo"
+],
+[
+"Ya puestos",
+"{may as well / might as well}"
+],
+[
+"Carácter",
+"{He will leave the door open.} (tiene la manía)"
+]
+],
+"examples": [
+[
+"You needn't have bought flowers.",
+"No hacía falta que compraras flores."
+],
+[
+"I didn't need to queue.",
+"No tuve que hacer cola."
+],
+[
+"We might as well walk.",
+"Ya puestos, podemos ir andando."
+],
+[
+"Boys will be boys.",
+"Los chicos son así."
+]
+],
+"mistakes": [
+[
+"I mustn't have gone.",
+"I needn't have gone.",
+"{Mustn't} prohíbe; no expresa falta de necesidad."
+]
+],
+"related": [
+"modales-pasado",
+"must-have-to"
+]
+}
+]
+}

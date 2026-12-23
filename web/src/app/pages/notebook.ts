@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
-import { Notebook, Notes, SavedItem, SavedPhrase, Word, sayUrl } from '../notebook';
+import { GrammarNote, Notebook, Notes, SavedItem, SavedPhrase, Word, sayUrl } from '../notebook';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { WordCard } from '../word-card';
@@ -10,6 +10,7 @@ import { Words } from '../words';
 type Tab = 'favoritas' | 'vocabulario' | 'notas';
 type Dialog =
   | { kind: 'phrase-note'; phrase: SavedPhrase }
+  | { kind: 'item-note'; note: GrammarNote }
   | { kind: 'section'; id: number | null; name: string }
   | { kind: 'note'; sectionId: number; id: number | null; content: string }
   | { kind: 'delete'; title: string; detail: string; work: () => Promise<unknown> };
@@ -197,6 +198,8 @@ export class NotebookPage {
       switch (dialog.kind) {
         case 'phrase-note':
           return this.notebook.setNote(dialog.phrase.phraseId, value);
+        case 'item-note':
+          return this.notebook.setItemNote(dialog.note.item, value);
         case 'section':
           return dialog.id ? this.notebook.renameSection(dialog.id, value) : this.notebook.addSection(value);
         case 'note':
