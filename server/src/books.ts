@@ -4,7 +4,9 @@ import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
+import { markPhrases } from './notebook.js';
 import type { TranslationQueue } from './translations.js';
+import type { Translator } from './translator.js';
 import {
   DEFAULT_COLLECTION,
   LANGUAGES,
@@ -29,9 +31,16 @@ interface Book {
   level: Level;
   baseLanguage: string;
   phrasesPerPage: number;
+  /** Still being written: it cannot be chosen for an aprendizaje. */
+  closed: boolean;
+  /** Languages it is translated into. */
+  targets: string[];
+  /** A ready-made book of situations, which nobody can change. */
+  standard: boolean;
 }
 
-const BOOK_COLUMNS = `b.id, b.collection, b.title, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage"`;
+const BOOK_COLUMNS = `b.id, b.collection, b.title, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
+  b.closed, b.targets, b.owner_id IS NULL AS standard`;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const nameSchema = { type: 'string', maxLength: MAX_NAME_LENGTH } as const;
@@ -43,6 +52,24 @@ const phrasesSchema = {
   items: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
 } as const;
 
+const targetsSchema = {
+  type: 'array',
+  maxItems: LANGUAGES.length,
+  items: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+} as const;
+
+/** Returns the book if the person can read it: their own, or one of the books of situations. */
+async function readableBook(db: Db | Tx, userId: string, bookId: string): Promise<Book> {
+  if (UUID.test(bookId)) {
+    const { rows } = await db.query(
+      `SELECT ${BOOK_COLUMNS} FROM books b WHERE b.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL)`,
+      [bookId, userId],
+    );
+    if (rows[0]) return rows[0];
+  }
+  throw new AppError(404, 'Ese libro no existe.');
+}
+
 /** Returns the book only if it belongs to the person asking; `lock` serialises writes to it. */
 async function ownBook(db: Db | Tx, userId: string, bookId: string, lock = false): Promise<Book> {
   if (UUID.test(bookId)) {
@@ -51,6 +78,9 @@ async function ownBook(db: Db | Tx, userId: string, bookId: string, lock = false
       [bookId, userId],
     );
     if (rows[0]) return rows[0];
+    if ((await readableBook(db, userId, bookId)).standard) {
+      throw new AppError(403, 'Los libros de situaciones no se pueden cambiar.');
+    }
   }
   throw new AppError(404, 'Ese libro no existe.');
 }
@@ -65,11 +95,18 @@ async function collectionName(db: Db | Tx, userId: string, name: string): Promis
   return rows[0]?.collection ?? clean;
 }
 
-async function insertBook(tx: Tx, userId: string, book: Omit<Book, 'id'>): Promise<Book> {
+type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard'> & { closed?: boolean; targets?: string[] };
+
+async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> {
+  const targets = [...new Set(book.targets ?? [])].filter((lang) => lang !== book.baseLanguage);
+  if (targets.some((lang) => !LANGUAGES.some((language) => language.code === lang))) {
+    throw new AppError(400, 'Ese idioma todavía no está disponible.');
+  }
   const { rows } = await tx.query(
-    `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING ${BOOK_COLUMNS}`,
-    [userId, await collectionName(tx, userId, book.collection), book.title, book.level, book.baseLanguage, book.phrasesPerPage],
+    `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING ${BOOK_COLUMNS}`,
+    [userId, await collectionName(tx, userId, book.collection), book.title, book.level, book.baseLanguage,
+      book.phrasesPerPage, book.closed ?? true, targets],
   );
   return rows[0];
 }
@@ -92,19 +129,58 @@ async function newPhrases(db: Db | Tx, bookId: string | null, baseLanguage: stri
     }
   }
   const existing = keys.size;
+  const repeated: Phrase[] = [];
   const added = phrases.filter((phrase) => {
     const key = phraseKey(phrase.text[baseLanguage]!);
-    if (keys.has(key)) return false;
+    if (keys.has(key)) {
+      repeated.push(phrase);
+      return false;
+    }
     keys.add(key);
     return true;
   });
-  return { added, duplicates: phrases.length - added.length, existing, codes, position };
+  return { added, repeated, duplicates: phrases.length - added.length, existing, codes, position };
+}
+
+/**
+ * What a phrase already in the book gains from being written again: the languages it lacked, and
+ * validated translations in place of machine ones. What a person wrote is never replaced.
+ */
+async function newTexts(db: Db | Tx, bookId: string, baseLanguage: string, repeated: Phrase[]) {
+  if (!repeated.length) return [];
+  const { rows } = await db.query(
+    `SELECT p.id::text AS id, t.lang, t.content, t.automatic FROM phrases p
+     JOIN phrase_texts t ON t.phrase_id = p.id WHERE p.book_id = $1`,
+    [bookId],
+  );
+  const byKey = new Map(rows.filter((row) => row.lang === baseLanguage).map((row) => [phraseKey(row.content), row.id as string]));
+  const validated = new Map(rows.map((row) => [`${row.id} ${row.lang}`, !row.automatic as boolean]));
+  const found = new Map<string, { id: string; lang: string; content: string; automatic: boolean }>();
+  for (const phrase of repeated) {
+    const id = byKey.get(phraseKey(phrase.text[baseLanguage]!));
+    if (!id) continue;
+    for (const [lang, content] of Object.entries(phrase.text)) {
+      const automatic = phrase.automatic?.includes(lang) ?? false;
+      const before = validated.get(`${id} ${lang}`);
+      if (lang === baseLanguage || before || (before === false && automatic)) continue;
+      found.set(`${id} ${lang}`, { id, lang, content, automatic });
+    }
+  }
+  return [...found.values()];
 }
 
 /** Appends phrases at the end of the book. */
 async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
   const found = await newPhrases(tx, book.id, book.baseLanguage, phrases);
   const { added, duplicates, codes } = found;
+  const gained = await newTexts(tx, book.id, book.baseLanguage, found.repeated);
+  await tx.query(
+    `INSERT INTO phrase_texts (phrase_id, lang, content, automatic)
+     SELECT r.id::bigint, r.lang, r.content, r.automatic
+     FROM jsonb_to_recordset($1::jsonb) AS r(id text, lang text, content text, automatic boolean)
+     ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = excluded.automatic`,
+    [JSON.stringify(gained)],
+  );
   if (found.existing + added.length > MAX_PHRASES) {
     throw new AppError(400, `Un libro admite como máximo ${MAX_PHRASES} frases.`);
   }
@@ -143,7 +219,7 @@ async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
      JOIN phrases p ON p.book_id = $1 AND p.code = r.code`,
     [book.id, JSON.stringify(texts)],
   );
-  return { added: added.length, duplicates };
+  return { added: added.length, duplicates, completed: gained.length };
 }
 
 async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0, random = false) {
@@ -158,8 +234,15 @@ async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0,
   return rows as { id: string; key: string; position: number; text: Record<string, string>; automatic: string[] }[];
 }
 
-/** Books of a person, each numbered inside its collection: by level first, then by creation. */
-async function listBooks(db: Db, userId: string, bookId: string | null = null, day = localDay(undefined)) {
+/**
+ * Books of a person, each numbered inside its collection (closed ones first, by level and then by
+ * creation), or the books of situations, numbered as they come. With `bookId`, just that one.
+ */
+export async function listBooks(
+  db: Db,
+  userId: string,
+  { bookId = null as string | null, day = localDay(undefined), standard = false } = {},
+) {
   const { rows } = await db.query(
     `SELECT ${BOOK_COLUMNS}, b.number,
        (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS "phraseCount",
@@ -173,12 +256,14 @@ async function listBooks(db: Db, userId: string, bookId: string | null = null, d
      FROM (
        SELECT *, (row_number() OVER (
          PARTITION BY collection
-         ORDER BY array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
+         ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
        FROM books WHERE owner_id = $1
+       UNION ALL
+       SELECT *, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
      ) b
-     WHERE $2::uuid IS NULL OR b.id = $2
+     WHERE CASE WHEN $2::uuid IS NULL THEN (b.owner_id IS NULL) = $4 ELSE b.id = $2 END
      ORDER BY lower(b.collection), b.number`,
-    [userId, bookId, day],
+    [userId, bookId, day, standard],
   );
   return rows;
 }
@@ -197,7 +282,7 @@ const asPhrases = (lines: string[], baseLanguage: string): Phrase[] =>
     .filter(Boolean)
     .map((line) => ({ text: { [baseLanguage]: line } }));
 
-export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, translations: TranslationQueue) {
+export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, translations: TranslationQueue, translator: Translator) {
   async function userPair(userId: string) {
     const { rows } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
       userId,
@@ -205,40 +290,92 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     return rows[0] as { speak: string; learn: string };
   }
 
-  /** Translates what is missing, in the languages the book has and the ones the person practises. */
+  /** Translates what is missing once a book is closed, into its languages and the ones it already has. */
   async function translateMissing(userId: string, bookId: string) {
     const book = await ownBook(db, userId, bookId);
+    if (!book.closed) return;
     const { rows } = await db.query(
       'SELECT DISTINCT t.lang FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id WHERE p.book_id = $1',
       [book.id],
     );
     const { speak, learn } = await userPair(userId);
-    for (const lang of new Set([...rows.map((row) => row.lang as string), speak, learn])) {
+    // A book that names no languages gets the ones being practised.
+    const wanted = book.targets.length ? book.targets : [speak, learn];
+    for (const lang of new Set([...rows.map((row) => row.lang as string), ...wanted])) {
       translations.add(book.id, book.baseLanguage, lang);
     }
   }
 
-  app.get('/api/languages', async () => LANGUAGES);
+  // Public: the languages are chosen when the account is created.
+  app.get('/api/languages', { config: { public: true } }, async () => LANGUAGES);
 
   app.get<{ Querystring: { day?: string } }>(
     '/api/books',
     { schema: { querystring: { type: 'object', properties: { day: daySchema } } } },
-    async (request) => listBooks(db, request.userId, null, localDay(request.query.day)),
+    async (request) => listBooks(db, request.userId, { day: localDay(request.query.day) }),
+  );
+
+  app.get<{ Querystring: { day?: string } }>(
+    '/api/situations',
+    { schema: { querystring: { type: 'object', properties: { day: daySchema } } } },
+    async (request) => listBooks(db, request.userId, { day: localDay(request.query.day), standard: true }),
   );
 
   app.get<{ Params: { id: string } }>('/api/books/:id', async (request) => {
-    await ownBook(db, request.userId, request.params.id);
-    return (await listBooks(db, request.userId, request.params.id))[0];
+    await readableBook(db, request.userId, request.params.id);
+    return (await listBooks(db, request.userId, { bookId: request.params.id }))[0];
   });
 
-  app.post<{ Body: { collection?: string; title?: string; level: Level; baseLanguage: string; phrasesPerPage?: number; phrases: string[] } }>(
+  interface Entry {
+    text: Record<string, string>;
+    automatic?: string[];
+  }
+  const entriesSchema = {
+    type: 'array',
+    maxItems: MAX_PHRASES,
+    items: {
+      type: 'object',
+      required: ['text'],
+      additionalProperties: false,
+      properties: {
+        text: { type: 'object', additionalProperties: { type: 'string', maxLength: MAX_PHRASE_LENGTH } },
+        automatic: targetsSchema,
+      },
+    },
+  } as const;
+
+  /** Phrases typed by hand, alone or with their translations. */
+  function typed(baseLanguage: string, lines: string[] = [], entries: Entry[] = []): Phrase[] {
+    const written = entries.map(({ text, automatic = [] }, index): Phrase => {
+      const clean = Object.fromEntries(
+        Object.entries(text).map(([lang, value]) => [lang, cleanText(value)] as const).filter(([, value]) => value),
+      );
+      if (Object.keys(clean).some((lang) => !LANGUAGE_PATTERN.test(lang))) throw new AppError(400, 'Ese idioma no existe.');
+      if (!clean[baseLanguage]) throw new AppError(400, `Frase ${index + 1}: escribe la frase original.`);
+      return { text: clean, automatic: automatic.filter((lang) => lang !== baseLanguage && clean[lang]) };
+    });
+    return [...asPhrases(lines, baseLanguage), ...written];
+  }
+
+  app.post<{
+    Body: {
+      collection?: string;
+      title?: string;
+      level?: Level;
+      baseLanguage: string;
+      phrasesPerPage?: number;
+      phrases?: string[];
+      languages?: string[];
+      draft?: boolean;
+    };
+  }>(
     '/api/books',
     {
       bodyLimit: MAX_FILE_BYTES,
       schema: {
         body: {
           type: 'object',
-          required: ['level', 'baseLanguage', 'phrases'],
+          required: ['baseLanguage'],
           additionalProperties: false,
           properties: {
             collection: nameSchema,
@@ -247,23 +384,99 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
             baseLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             phrasesPerPage: perPageSchema,
             phrases: phrasesSchema,
+            languages: targetsSchema,
+            draft: { type: 'boolean' },
           },
         },
       },
     },
     async (request, reply) => {
-      const { level, baseLanguage, phrasesPerPage = 25 } = request.body;
+      const { level = 'principiante', baseLanguage, phrasesPerPage = 25, draft = false } = request.body;
       const title = cleanText(request.body.title ?? '');
       const collection = request.body.collection ?? '';
-      const phrases = asPhrases(request.body.phrases, baseLanguage);
-      if (!phrases.length) throw new AppError(400, 'Escribe al menos una frase.');
+      const phrases = typed(baseLanguage, request.body.phrases);
+      // A draft can start empty and be filled phrase by phrase.
+      if (!phrases.length && !draft) throw new AppError(400, 'Escribe al menos una frase.');
       const result = await transaction(db, async (tx) => {
-        const book = await insertBook(tx, request.userId, { collection, title, level, baseLanguage, phrasesPerPage });
+        const book = await insertBook(tx, request.userId, {
+          collection, title, level, baseLanguage, phrasesPerPage, closed: !draft, targets: request.body.languages,
+        });
         return { bookId: book.id, ...(await addPhrases(tx, book, phrases)) };
       });
       await translateMissing(request.userId, result.bookId);
       reply.code(201);
       return result;
+    },
+  );
+
+  // «¿Das por cerrado el libro?»: it gets its level and what is not translated yet is translated.
+  app.post<{ Params: { id: string }; Body: { level: Level } }>(
+    '/api/books/:id/close',
+    {
+      schema: {
+        body: { type: 'object', required: ['level'], additionalProperties: false, properties: { level: levelSchema } },
+      },
+    },
+    async (request) => {
+      await transaction(db, async (tx) => {
+        const book = await ownBook(tx, request.userId, request.params.id, true);
+        const { rows } = await tx.query('SELECT 1 FROM phrases WHERE book_id = $1 LIMIT 1', [book.id]);
+        if (!rows.length) throw new AppError(400, 'Añade alguna frase antes de cerrar el libro.');
+        await tx.query('UPDATE books SET closed = true, level = $2 WHERE id = $1', [book.id, request.body.level]);
+      });
+      await translateMissing(request.userId, request.params.id);
+      return (await listBooks(db, request.userId, { bookId: request.params.id }))[0];
+    },
+  );
+
+  // The «Traducir» button: a suggestion for what is being typed, not saved.
+  app.post<{ Body: { from: string; to: string; text: string } }>(
+    '/api/translate',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['from', 'to', 'text'],
+          additionalProperties: false,
+          properties: {
+            from: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+            to: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+            text: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
+          },
+        },
+      },
+    },
+    async (request) => {
+      const { from, to } = request.body;
+      const text = cleanText(request.body.text);
+      if (!text) throw new AppError(400, 'Escribe primero la frase.');
+      if (!translations.supports(from, to)) throw new AppError(400, 'No hay traductor para ese idioma.');
+      return { text: cleanText(await translator.translate(from, to, text)).slice(0, MAX_PHRASE_LENGTH) };
+    },
+  );
+
+  // Ticking the check of a machine translation that is right.
+  app.post<{ Params: { id: string; code: string }; Body: { lang: string } }>(
+    '/api/books/:id/phrases/:code/validate',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['lang'],
+          additionalProperties: false,
+          properties: { lang: { type: 'string', pattern: LANGUAGE_PATTERN.source } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const book = await ownBook(db, request.userId, request.params.id);
+      const result = await db.query(
+        `UPDATE phrase_texts t SET automatic = false FROM phrases p
+         WHERE p.id = t.phrase_id AND p.book_id = $1 AND p.code = $2 AND t.lang = $3`,
+        [book.id, request.params.code, request.body.lang],
+      );
+      if (!result.rowCount) throw new AppError(404, 'Esa traducción no existe.');
+      reply.code(204);
     },
   );
 
@@ -291,7 +504,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
                           collection = coalesce($5, collection) WHERE id = $1`,
         [request.params.id, title, request.body.level ?? null, request.body.phrasesPerPage ?? null, collection],
       );
-      return (await listBooks(db, request.userId, request.params.id))[0];
+      return (await listBooks(db, request.userId, { bookId: request.params.id }))[0];
     },
   );
 
@@ -317,7 +530,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       },
     },
     async (request) => {
-      const book = await ownBook(db, request.userId, request.params.id);
+      const book = await readableBook(db, request.userId, request.params.id);
       const { rows } = await db.query('SELECT count(*)::int AS total FROM phrases WHERE book_id = $1', [book.id]);
       const total: number = rows[0].total;
       // Today's review: the phrases of this book that are due for the pair being practised.
@@ -330,37 +543,36 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         );
         const ids = new Set(due.map((row) => String(row.phrase_id)));
         const phrases = (await readPhrases(db, book, null)).filter((phrase) => ids.has(phrase.key));
-        return { page: 1, pages: 1, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+        return { page: 1, pages: 1, total, phrases: await markPhrases(db, request.userId, phrases) };
       }
       // A random session mixes the whole book, without repeating, and is not paginated.
       if (request.query.order === 'random') {
         const phrases = await readPhrases(db, book, request.query.limit ?? null, 0, true);
-        return { page: 1, pages: 1, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+        return { page: 1, pages: 1, total, phrases: await markPhrases(db, request.userId, phrases) };
       }
       const pages = Math.max(1, Math.ceil(total / book.phrasesPerPage));
       const page = Math.min(request.query.page, pages);
       const phrases = await readPhrases(db, book, book.phrasesPerPage, (page - 1) * book.phrasesPerPage);
-      return { page, pages, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+      return { page, pages, total, phrases: await markPhrases(db, request.userId, phrases) };
     },
   );
 
-  app.post<{ Params: { id: string }; Body: { phrases: string[] } }>(
+  app.post<{ Params: { id: string }; Body: { phrases?: string[]; entries?: Entry[] } }>(
     '/api/books/:id/phrases',
     {
       bodyLimit: MAX_FILE_BYTES,
       schema: {
         body: {
           type: 'object',
-          required: ['phrases'],
           additionalProperties: false,
-          properties: { phrases: phrasesSchema },
+          properties: { phrases: phrasesSchema, entries: entriesSchema },
         },
       },
     },
     async (request) => {
       const result = await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
-        const phrases = asPhrases(request.body.phrases, book.baseLanguage);
+        const phrases = typed(book.baseLanguage, request.body.phrases, request.body.entries);
         if (!phrases.length) throw new AppError(400, 'Escribe al menos una frase.');
         return { bookId: book.id, ...(await addPhrases(tx, book, phrases)) };
       });
@@ -370,7 +582,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
   );
 
   // Writes or corrects one text of a phrase, in the original language or in a translation.
-  app.patch<{ Params: { id: string; code: string }; Body: { lang: string; text: string } }>(
+  app.patch<{ Params: { id: string; code: string }; Body: { lang: string; text: string; automatic?: boolean } }>(
     '/api/books/:id/phrases/:code',
     {
       schema: {
@@ -381,6 +593,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           properties: {
             lang: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             text: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
+            // A translator's suggestion saved as it came, not validated.
+            automatic: { type: 'boolean' },
           },
         },
       },
@@ -413,9 +627,9 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           );
         }
         await tx.query(
-          `INSERT INTO phrase_texts (phrase_id, lang, content) VALUES ($1, $2, $3)
-           ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = false`,
-          [rows[0].id, lang, text],
+          `INSERT INTO phrase_texts (phrase_id, lang, content, automatic) VALUES ($1, $2, $3, $4)
+           ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = excluded.automatic`,
+          [rows[0].id, lang, text, lang !== book.baseLanguage && (request.body.automatic ?? false)],
         );
       });
       if (lang === (await ownBook(db, request.userId, request.params.id)).baseLanguage) {
@@ -451,10 +665,13 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       },
     },
     async (request, reply) => {
-      const book = await ownBook(db, request.userId, request.params.id);
+      const book = await readableBook(db, request.userId, request.params.id);
       const { lang } = request.body;
       if (lang !== book.baseLanguage && !translations.supports(book.baseLanguage, lang)) {
         throw new AppError(400, 'No hay traductor para ese idioma.');
+      }
+      if (!book.standard && lang !== book.baseLanguage) {
+        await db.query('UPDATE books SET targets = targets || $2::text WHERE id = $1 AND NOT $2 = ANY(targets)', [book.id, lang]);
       }
       translations.add(book.id, book.baseLanguage, lang);
       reply.code(202);
@@ -463,14 +680,14 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
   );
 
   app.get<{ Params: { id: string; lang: string } }>('/api/books/:id/languages/:lang', async (request) => {
-    const book = await ownBook(db, request.userId, request.params.id);
+    const book = await readableBook(db, request.userId, request.params.id);
     return translations.status(book.id, request.params.lang);
   });
 
   app.get<{ Params: { id: string; code: string; lang: string } }>(
     '/api/books/:id/phrases/:code/audio/:lang',
     async (request, reply) => {
-      const book = await ownBook(db, request.userId, request.params.id);
+      const book = await readableBook(db, request.userId, request.params.id);
       const { rows } = await db.query(
         `SELECT t.content FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
          WHERE p.book_id = $1 AND p.code = $2 AND t.lang = $3`,
@@ -484,7 +701,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
   );
 
   app.get<{ Params: { id: string } }>('/api/books/:id/export', async (request, reply) => {
-    const book = await ownBook(db, request.userId, request.params.id);
+    const book = await readableBook(db, request.userId, request.params.id);
     const phrases = await readPhrases(db, book, null);
     const file: BookFile = {
       formatVersion: 1,
@@ -538,7 +755,11 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const bytes = Buffer.from(content, encoding ?? 'utf8');
       let file: BookFile;
       if (format === 'json') {
-        file = parseBookFile(bytes.toString('utf8'));
+        const { speak } = await userPair(request.userId);
+        file = parseBookFile(bytes.toString('utf8'), {
+          baseLanguage: book?.baseLanguage ?? request.body.baseLanguage ?? speak,
+          translated: true,
+        });
         if (book && book.baseLanguage !== file.baseLanguage) {
           throw new AppError(400, 'El idioma original del fichero no coincide con el del libro.');
         }
@@ -546,7 +767,9 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         // These files only have phrases; the rest comes from the form when confirming.
         const { speak, learn } = await userPair(request.userId);
         const baseLanguage = book?.baseLanguage ?? request.body.baseLanguage ?? speak;
-        const phrases = await readPhraseFile(bytes, format, baseLanguage, learn === baseLanguage ? speak : learn);
+        // A second column without a header is in the first language of the book, or the one being learned.
+        const second = book?.targets[0] ?? (learn === baseLanguage ? speak : learn);
+        const phrases = await readPhraseFile(bytes, format, baseLanguage, second);
         file = {
           formatVersion: 1,
           collection: DEFAULT_COLLECTION,
@@ -556,7 +779,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           phrases,
         };
       }
-      const { added, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
+      const { added, repeated, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
+      const gained = book ? await newTexts(db, book.id, file.baseLanguage, repeated) : [];
       await db.query(`DELETE FROM imports WHERE owner_id = $1 OR created_at < now() - interval '1 hour'`, [
         request.userId,
       ]);
@@ -575,6 +799,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         phrases: added.length,
         translated: added.filter((phrase) => Object.keys(phrase.text).length > 1).length,
         duplicates,
+        /** Translations that phrases already in the book would gain. */
+        completed: gained.length,
       };
     },
   );

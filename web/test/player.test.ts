@@ -82,18 +82,23 @@ describe('player', () => {
     assert.deepEqual(heard, ['es0', 'es0']);
   });
 
-  it('plays one row alone and then goes back to where the page was', async () => {
+  it('plays one row alone, and then goes on from the next one or from the top', async () => {
     const { player, heard, advance } = setup();
     player.togglePage();
     await advance(ROW + 0.5); // inside row 1
-    player.toggleRow(2);
+    player.toggleRow(0);
     await advance(ROW * 2);
-    assert.deepEqual(heard, ['es0', 'en0', 'es1', 'es2', 'en2']);
-    assert.equal(player.state.playing, false);
-    player.togglePage();
+    assert.deepEqual(heard, ['es0', 'en0', 'es1', 'es0', 'en0']);
+    assert.deepEqual([player.state.playing, player.state.single, player.state.index], [false, true, 0]);
+    player.playFrom(1);
     await advance(0.5);
     assert.equal(heard.at(-1), 'es1');
     assert.equal(player.state.single, false);
+    player.toggleRow(2);
+    player.togglePage(); // pauses the single row
+    player.togglePage();
+    await advance(0.5);
+    assert.equal(heard.at(-1), 'es0');
   });
 
   it('lets the microphone close your turn and reports the end of the page', async () => {

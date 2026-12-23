@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { after, before, describe, it } from 'node:test';
 import type { FastifyInstance } from 'fastify';
 import writeXlsxFile from 'write-excel-file/node';
+import { fileURLToPath } from 'node:url';
 import { buildApp } from '../src/app.js';
 import { openDb, type Db } from '../src/db.js';
 
@@ -17,20 +18,21 @@ before(async () => {
   const speech = { say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`) };
   // A fake translator too, only between Spanish, English and German.
   const translator = {
-    supports: (from: string, to: string) => [from, to].every((lang) => ['es', 'en', 'de'].includes(lang)),
+    supports: (from: string, to: string) => [from, to].every((lang) => ['es', 'en', 'de', 'fr'].includes(lang)),
     translate: async (_from: string, to: string, text: string) => `${to}: ${text}`,
   };
   // The fake recogniser "hears" the bytes that are sent as the recording.
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
-  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example' });
+  const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
+  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir });
 });
 after(async () => {
   await app.close();
   await db.end();
 });
 
-type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE';
+type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 async function call(method: Method, url: string, cookie?: string, payload?: object) {
   const response = await app.inject({ method, url, payload, headers: cookie ? { cookie } : {} });
@@ -256,8 +258,8 @@ describe('books', () => {
       phrasesPerPage: 10,
       phrases: [
         { id: 'p0002', text: { es: '¿Qué hora es?', en: 'What time is it?', de: 'Wie spät ist es?' }, automatic: ['de'] },
-        { text: { es: 'Tengo hambre.' } },
-        { text: { es: 'tengo hambre.' } },
+        { text: { es: 'Tengo hambre.', en: "I'm hungry." } },
+        { text: { es: 'tengo hambre.', en: "I'm hungry." } },
       ],
     });
     const importAndExport = async (source: string) => {
@@ -268,14 +270,14 @@ describe('books', () => {
       return { review, file: (await call('GET', `/api/books/${bookId}/export`, cookie)).response.body };
     };
     const first = await importAndExport(content);
-    assert.deepEqual([first.review.phrases, first.review.translated, first.review.duplicates], [2, 1, 1]);
+    assert.deepEqual([first.review.phrases, first.review.translated, first.review.duplicates], [2, 2, 1]);
     assert.deepEqual(JSON.parse(first.file).phrases.map((p: { id: string }) => p.id), ['p0002', 'p0001']);
     assert.equal((await importAndExport(first.file)).file, first.file);
   });
 
   it('explains why a file is rejected', async () => {
     const cookie = await register('bad@example.com');
-    for (const content of ['no es json', '{"formatVersion":2}', '{"formatVersion":1,"title":"x","baseLanguage":"es","phrases":[{"text":{"en":"Hi"}}]}']) {
+    for (const content of ['no es json', '{"formatVersion":2}', '{"formatVersion":1,"title":"x","baseLanguage":"es","phrases":[{"text":{"en":"Hi"}}]}', '[{"es":"Sin traducción"}]']) {
       const result = await call('POST', '/api/imports', cookie, { content });
       assert.equal(result.status, 400);
       assert.ok(result.body.message.length > 10);
@@ -297,7 +299,7 @@ describe('translation and files', () => {
       { es: 'Hola', en: 'Hi', de: 'de: Hola' },
       { es: 'Adiós', en: 'en: Adiós', de: 'de: Adiós' },
     ]);
-    assert.equal((await call('POST', `/api/books/${bookId}/languages`, cookie, { lang: 'fr' })).status, 400);
+    assert.equal((await call('POST', `/api/books/${bookId}/languages`, cookie, { lang: 'it' })).status, 400);
 
     // Correcting the original redoes the machine translations only.
     await call('PATCH', `/api/books/${bookId}/phrases/p0001`, cookie, { lang: 'es', text: 'Buenas' });
@@ -437,5 +439,313 @@ describe('voice correction, statistics and review', () => {
     assert.equal((await call('POST', '/api/runs', other, { bookId, page: 1 })).status, 404);
     assert.equal((await call('GET', `/api/books/${bookId}/stats`, other)).status, 404);
     assert.equal((await call('POST', `/api/runs/${run}/finish`, cookie, { pauses: 0 })).status, 200);
+  });
+});
+
+describe('notebook', () => {
+  const today = new Date().toISOString().slice(0, 10);
+
+  async function withBook(email: string) {
+    const cookie = await register(email);
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola', 'Adiós', 'Gracias'], 2))).body;
+    await translated(cookie, bookId, 'en');
+    const phrases = (await call('GET', `/api/books/${bookId}/phrases?page=2`, cookie)).body.phrases;
+    return { cookie, bookId: bookId as string, phraseId: phrases[0].phraseId as string };
+  }
+
+  it('keeps favourites and notes on phrases, each person their own', async () => {
+    const { cookie, bookId, phraseId } = await withBook('nb-favorites@example.com');
+    const other = await register('nb-stranger@example.com');
+    for (const [method, url, payload] of [
+      ['PUT', `/api/favorites/phrases/${phraseId}`],
+      ['PUT', `/api/notes/phrases/${phraseId}`, { content: 'x' }],
+      ['POST', '/api/words', { word: 'bye', lang: 'en', meaning: 'adiós', phraseId: Number(phraseId) }],
+    ] as [Method, string, object?][]) {
+      assert.equal((await call(method, url, other, payload)).status, 404, `${method} ${url}`);
+    }
+
+    assert.equal((await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie)).status, 204);
+    assert.equal((await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: 'Ojo' })).status, 204);
+    const { phrases } = (await call('GET', '/api/favorites', cookie)).body;
+    assert.deepEqual(
+      phrases.map((p: { phraseId: string; page: number; note: string }) => [p.phraseId, p.page, p.note]),
+      [[phraseId, 2, 'Ojo']],
+    );
+    const page = (await call('GET', `/api/books/${bookId}/phrases?page=2`, cookie)).body.phrases[0];
+    assert.deepEqual([page.favorite, page.note], [true, 'Ojo']);
+    assert.equal((await call('GET', '/api/notes', cookie)).body.phrases.length, 1);
+
+    await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: '  ' });
+    await call('DELETE', `/api/favorites/phrases/${phraseId}`, cookie);
+    assert.equal((await call('GET', '/api/notes', cookie)).body.phrases.length, 0);
+    assert.equal((await call('GET', '/api/favorites', cookie)).body.phrases.length, 0);
+  });
+
+  it('keeps notes in sections', async () => {
+    const cookie = await register('sections@example.com');
+    const other = await register('sections-other@example.com');
+    const { id } = (await call('POST', '/api/note-sections', cookie, { name: ' Gramática ' })).body;
+    assert.equal((await call('POST', `/api/note-sections/${id}/notes`, other, { content: 'x' })).status, 404);
+    const note = (await call('POST', `/api/note-sections/${id}/notes`, cookie, { content: 'some / any' })).body;
+    assert.equal((await call('PATCH', `/api/notes/${note.id}`, other, { content: 'x' })).status, 404);
+    await call('PATCH', `/api/notes/${note.id}`, cookie, { content: 'some y any' });
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body.sections, [
+      { id, name: 'Gramática', notes: [{ id: note.id, content: 'some y any' }] },
+    ]);
+    await call('DELETE', `/api/note-sections/${id}`, cookie);
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body.sections, []);
+  });
+
+  it('saves words, brings them back with cards and counts the daily goal', async () => {
+    const { cookie, phraseId } = await withBook('words@example.com');
+    const add = (meaning: string) =>
+      call('POST', '/api/words', cookie, { word: 'thanks', lang: 'en', meaning, phraseId: Number(phraseId) });
+    assert.equal((await add('gracias')).status, 204);
+    assert.equal((await add('gracias, gratitud')).status, 204);
+    let words = (await call('GET', '/api/words', cookie)).body;
+    assert.equal(words.length, 1);
+    assert.deepEqual([words[0].meaning, words[0].due, words[0].fresh], ['gracias, gratitud', true, true]);
+
+    await call('POST', `/api/words/${words[0].id}/review`, cookie, { knew: true, day: today });
+    words = (await call('GET', '/api/words', cookie)).body;
+    assert.deepEqual([words[0].due, words[0].fresh, words[0].step], [false, false, 0]);
+
+    await call('POST', '/api/activity', cookie, { count: 3, day: today });
+    const summary = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
+    assert.deepEqual([summary.words, summary.today, summary.goal, summary.streak], [1, 4, 30, 1]);
+    assert.equal((await call('PATCH', '/api/me', cookie, { dailyGoal: 50 })).body.dailyGoal, 50);
+  });
+
+  it('looks up a word the dictionary lacks with the translator', async () => {
+    const cookie = await register('lookup@example.com');
+    const { body } = await call('GET', '/api/lookup?word=book&lang=en', cookie);
+    assert.deepEqual([body.source, body.to, body.meanings[0].translations[0]], ['traductor', 'es', 'es: book']);
+  });
+
+  it('practises favourites from several books with voice correction', async () => {
+    const { cookie, phraseId } = await withBook('mixed@example.com');
+    await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie);
+    assert.equal((await call('GET', `/api/review?day=${today}`, cookie)).body.length, 1);
+    const { runId } = (await call('POST', '/api/runs', cookie, { bookId: null, page: null })).body;
+    const heard = await app.inject({
+      method: 'POST',
+      url: `/api/runs/${runId}/voice/${phraseId}`,
+      headers: { cookie, 'content-type': 'audio/wav' },
+      payload: Buffer.from('mal'),
+    });
+    assert.equal(heard.statusCode, 200);
+    const done = (await call('POST', `/api/runs/${runId}/finish`, cookie, { pauses: 0 })).body;
+    assert.deepEqual([done.total, done.retry], [1, [phraseId]]);
+  });
+});
+
+describe('grammar', () => {
+  it('serves the guide only with a session and speaks only its own texts', async () => {
+    assert.equal((await call('GET', '/api/grammar')).status, 401);
+    const cookie = await register('grammar@example.com');
+    const guide = await call('GET', '/api/grammar', cookie);
+    assert.equal(guide.body.blocks.length, 8);
+    const topic = await call('GET', '/api/grammar/topics/cond-primero', cookie);
+    assert.equal(topic.body.block, 'Condicionales');
+    assert.ok(topic.body.related.every((other: { title: string }) => other.title));
+    assert.equal((await call('GET', '/api/grammar/phrasal-verbs', cookie)).body.length, 150);
+
+    const example = await call('GET', '/api/grammar/topics/cond-primero/audio/0', cookie);
+    assert.equal(example.response.body, 'en:If it rains, I will stay at home.');
+    const verb = await call('GET', '/api/grammar/irregular-verbs/learn/audio', cookie);
+    assert.equal(verb.response.body, 'en:learn, learnt or learned, learnt or learned.');
+    assert.equal((await call('GET', '/api/grammar/phrasal-verbs/give-up/audio', cookie)).status, 200);
+    assert.equal((await call('GET', '/api/grammar/topics/cond-primero/audio/99', cookie)).status, 404);
+    assert.equal((await call('GET', '/api/grammar/topics/nope', cookie)).status, 404);
+  });
+});
+
+describe('aprendizajes', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const pairs = async (cookie: string) =>
+    (await call('GET', '/api/learnings', cookie)).body.map(
+      (l: { baseLanguage: string; targetLanguage: string }) => `${l.baseLanguage}-${l.targetLanguage}`,
+    );
+
+  it('keeps favourites, notes, words and the daily goal apart, with the same books', async () => {
+    const cookie = await register('learnings@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    await translated(cookie, bookId, 'en');
+    const [{ phraseId }] = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body.phrases;
+    await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie);
+    await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: 'del inglés' });
+    await call('POST', '/api/note-sections', cookie, { name: 'Inglés' });
+    await call('POST', '/api/words', cookie, { word: 'hello', lang: 'en', meaning: 'hola' });
+    await call('POST', '/api/activity', cookie, { count: 2, day: today });
+    await call('PATCH', '/api/me', cookie, { dailyGoal: 50 });
+
+    const german = (await call('PATCH', '/api/me', cookie, { learnLanguage: 'de' })).body;
+    assert.equal(german.dailyGoal, 30);
+    assert.deepEqual(await pairs(cookie), ['es-en', 'es-de']);
+    const empty = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
+    assert.deepEqual([empty.favorites, empty.words, empty.notes, empty.today], [0, 0, 0, 0]);
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body, { sections: [], phrases: [] });
+    assert.deepEqual((await call('GET', '/api/words', cookie)).body, []);
+    const [phrase] = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body.phrases;
+    assert.deepEqual([phrase.favorite, phrase.note], [false, '']);
+    await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: 'del alemán' });
+
+    // Practising the other way round stays in the same aprendizaje, with its notes.
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'en', learnLanguage: 'es' });
+    assert.deepEqual(await pairs(cookie), ['es-en', 'es-de']);
+    const back = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
+    assert.deepEqual([back.favorites, back.words, back.notes, back.today, back.goal], [1, 1, 1, 2, 50]);
+    assert.equal((await call('GET', '/api/notes', cookie)).body.phrases[0].note, 'del inglés');
+  });
+
+  it('deletes an aprendizaje that is not the active one, only its owner', async () => {
+    const cookie = await register('learnings-delete@example.com');
+    const other = await register('learnings-other@example.com');
+    const [english] = (await call('GET', '/api/learnings', cookie)).body;
+    assert.equal((await call('DELETE', `/api/learnings/${english.id}`, cookie)).status, 409);
+    await call('PATCH', '/api/me', cookie, { learnLanguage: 'de' });
+    assert.equal((await call('DELETE', `/api/learnings/${english.id}`, other)).status, 404);
+    assert.equal((await call('DELETE', `/api/learnings/${english.id}`, cookie)).status, 204);
+    assert.deepEqual(await pairs(cookie), ['es-de']);
+  });
+
+  it('starts with the languages chosen on registering and refuses impossible pairs', async () => {
+    const response = await call('POST', '/api/auth/register', undefined, {
+      email: 'learnings-new@example.com',
+      password: 'una-clave-bien-larga',
+      speakLanguage: 'de',
+      learnLanguage: 'es',
+    });
+    assert.equal(response.status, 201);
+    assert.deepEqual([response.body.speakLanguage, response.body.learnLanguage], ['de', 'es']);
+    const cookie = await register('learnings-bad@example.com');
+    for (const learnLanguage of ['es', 'it']) {
+      assert.equal((await call('PATCH', '/api/me', cookie, { learnLanguage })).status, 400, learnLanguage);
+    }
+  });
+
+  it('gives accounts from before one aprendizaje for each pair they practised', async () => {
+    const cookie = await register('learnings-old@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    await translated(cookie, bookId, 'en');
+    await call('POST', '/api/runs', cookie, { bookId, page: 1 });
+    const { rows } = await db.query("SELECT id FROM users WHERE email = 'learnings-old@example.com'");
+    await db.query("UPDATE users SET learn_language = 'de' WHERE id = $1", [rows[0].id]);
+    await db.query('DELETE FROM learnings WHERE user_id = $1', [rows[0].id]);
+    // Opening the database again runs the schema, as on starting the new version.
+    await (await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test')).end();
+    assert.deepEqual((await pairs(cookie)).sort(), ['es-de', 'es-en']);
+    assert.equal((await call('GET', '/api/me', cookie)).body.learnLanguage, 'de');
+  });
+});
+
+describe('drafts', () => {
+  it('writes a book phrase by phrase and translates it only on closing', async () => {
+    const cookie = await register('draft@example.com');
+    const made = await call('POST', '/api/books', cookie, { baseLanguage: 'es', languages: ['fr', 'de'], draft: true, title: 'Mío' });
+    assert.equal(made.status, 201);
+    const url = `/api/books/${made.body.bookId}`;
+    assert.equal((await call('POST', `${url}/close`, cookie, { level: 'medio' })).status, 400);
+
+    const suggestion = await call('POST', '/api/translate', cookie, { from: 'es', to: 'fr', text: 'Hola' });
+    assert.equal(suggestion.body.text, 'fr: Hola');
+    await call('POST', `${url}/phrases`, cookie, {
+      entries: [
+        { text: { es: 'Hola', fr: 'Salut' } },
+        { text: { es: 'Adiós', fr: 'fr: Adiós' }, automatic: ['fr'] },
+      ],
+    });
+    assert.deepEqual((await textsOf(cookie, made.body.bookId)).map((t: object) => Object.keys(t).sort()), [['es', 'fr'], ['es', 'fr']]);
+    assert.equal((await call('GET', url, cookie)).body.closed, false);
+
+    const closed = await call('POST', `${url}/close`, cookie, { level: 'avanzado' });
+    assert.deepEqual([closed.body.closed, closed.body.level], [true, 'avanzado']);
+    await translated(cookie, made.body.bookId, 'de');
+    const phrases = async () => (await call('GET', `${url}/phrases`, cookie)).body.phrases;
+    assert.deepEqual((await phrases()).map((p: { automatic: string[] }) => p.automatic), [['de'], ['de', 'fr']]);
+    // Only the languages chosen for the book.
+    assert.equal((await phrases())[0].text.en, undefined);
+    assert.equal((await call('POST', `${url}/phrases/p0002/validate`, cookie, { lang: 'fr' })).status, 204);
+    assert.deepEqual((await phrases())[1].automatic, ['de']);
+  });
+
+  it('completes the languages of phrases already in the book, without replacing what was written', async () => {
+    const cookie = await register('complete@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, { baseLanguage: 'es', draft: true })).body;
+    await call('POST', `/api/books/${bookId}/phrases`, cookie, {
+      entries: [{ text: { es: 'Hola', en: 'Hello' } }, { text: { es: 'Gracias', en: 'en: Gracias' }, automatic: ['en'] }],
+    });
+    const content = JSON.stringify([
+      { es: 'Hola', en: 'Hi', fr: 'Salut' },
+      { es: 'Gracias', en: 'Thank you' },
+    ]);
+    const review = (await call('POST', '/api/imports', cookie, { content, bookId })).body;
+    assert.deepEqual([review.phrases, review.duplicates, review.completed], [0, 2, 2]);
+    await call('POST', `/api/imports/${review.importId}/confirm`, cookie);
+    assert.deepEqual(await textsOf(cookie, bookId), [{ es: 'Hola', en: 'Hello', fr: 'Salut' }, { es: 'Gracias', en: 'Thank you' }]);
+  });
+});
+
+describe('books of situations', () => {
+  it('are there for everybody, can be practised and cannot be changed', async () => {
+    const cookie = await register('situations@example.com');
+    const [book] = (await call('GET', '/api/situations', cookie)).body;
+    assert.deepEqual([book.standard, book.number, book.title, book.phraseCount], [true, 1, 'En la prueba', 2]);
+    assert.deepEqual((await call('GET', '/api/books', cookie)).body, []);
+    const url = `/api/books/${book.id}`;
+    const [{ phraseId, text }] = (await call('GET', `${url}/phrases`, cookie)).body.phrases;
+    assert.deepEqual(text, { es: 'Una mesa para dos.', en: 'A table for two.' });
+    for (const [method, path, payload] of [
+      ['PATCH', url, { title: 'Mío' }],
+      ['DELETE', url, undefined],
+      ['POST', `${url}/phrases`, { phrases: ['Otra'] }],
+      ['PATCH', `${url}/phrases/p0001`, { lang: 'en', text: 'x' }],
+      ['DELETE', `${url}/phrases/p0001`, undefined],
+      ['POST', `${url}/phrases/p0001/validate`, { lang: 'en' }],
+    ] as [Method, string, object?][]) {
+      assert.equal((await call(method, path, cookie, payload)).status, 403, `${method} ${path}`);
+    }
+    assert.equal((await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie)).status, 204);
+    assert.equal((await call('GET', '/api/favorites', cookie)).body.phrases.length, 1);
+    assert.equal((await call('POST', '/api/runs', cookie, { bookId: book.id, page: 1 })).status, 201);
+    await call('POST', `${url}/languages`, cookie, { lang: 'fr' });
+    await translated(cookie, book.id, 'fr');
+    assert.deepEqual((await call('GET', `${url}/phrases`, cookie)).body.phrases[0].automatic, ['fr']);
+  });
+});
+
+describe('aprendizajes with books', () => {
+  it('have a title, a language and chosen books, and share the notebook of the language', async () => {
+    const cookie = await register('courses@example.com');
+    const other = await register('courses-other@example.com');
+    const [situation] = (await call('GET', '/api/situations', cookie)).body;
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    const draft = (await call('POST', '/api/books', cookie, { baseLanguage: 'es', draft: true })).body.bookId;
+    const create = (body: object, who = cookie) => call('POST', '/api/courses', who, body);
+
+    assert.equal((await create({ title: 'x', language: 'es', bookIds: [bookId] })).status, 400);
+    assert.equal((await create({ title: ' ', language: 'en', bookIds: [bookId] })).status, 400);
+    assert.equal((await create({ title: 'x', language: 'en', bookIds: [] })).status, 400);
+    assert.equal((await create({ title: 'x', language: 'en', bookIds: [draft] })).status, 400);
+    assert.equal((await create({ title: 'x', language: 'en', bookIds: [bookId] }, other)).status, 400);
+
+    const travel = (await create({ title: 'Viajes', language: 'en', bookIds: [bookId, situation.id] })).body;
+    const work = (await create({ title: 'Trabajo', language: 'en', bookIds: [situation.id] })).body;
+    await create({ title: 'Francés', language: 'fr', bookIds: [bookId] });
+    assert.deepEqual(
+      (await call('GET', '/api/courses', cookie)).body.map((c: { title: string; language: string }) => `${c.title} ${c.language}`),
+      ['Viajes en', 'Trabajo en', 'Francés fr'],
+    );
+    // Two of English and one of French: two notebooks.
+    assert.equal((await call('GET', '/api/learnings', cookie)).body.length, 2);
+    const full = (await call('GET', `/api/courses/${travel.id}`, cookie)).body;
+    assert.deepEqual(full.books.map((b: { standard: boolean }) => b.standard), [false, true]);
+    assert.equal((await call('GET', `/api/courses/${travel.id}`, other)).status, 404);
+
+    const changed = await call('PATCH', `/api/courses/${work.id}`, cookie, { title: 'Oficina', bookIds: [bookId] });
+    assert.deepEqual([changed.body.title, changed.body.bookIds], ['Oficina', [bookId]]);
+    assert.equal((await call('DELETE', `/api/courses/${travel.id}`, other)).status, 404);
+    assert.equal((await call('DELETE', `/api/courses/${travel.id}`, cookie)).status, 204);
+    assert.equal((await call('GET', '/api/courses', cookie)).body.length, 2);
   });
 });

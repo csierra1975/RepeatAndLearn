@@ -1,0 +1,354 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "La farmacia",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "¿Tiene algo para el dolor de cabeza?",
+        "en": "Do you have anything for a headache?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Necesito algo para la tos.",
+        "en": "I need something for a cough."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "¿Qué me recomienda para el resfriado?",
+        "en": "What do you recommend for a cold?"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Tengo ardor de estómago.",
+        "en": "I've got heartburn."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Algo para la alergia, por favor.",
+        "en": "Something for hay fever, please."
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Me ha picado un insecto.",
+        "en": "I've been bitten by an insect."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Me he quemado con el sol.",
+        "en": "I've got sunburn."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Tengo una ampolla en el pie.",
+        "en": "I've got a blister on my foot."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Me he cortado el dedo.",
+        "en": "I've cut my finger."
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "¿Es para usted?",
+        "en": "Is it for you?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "Es para mi hijo de seis años.",
+        "en": "It's for my six-year-old son."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Pedir algo para un síntoma",
+      "text": {
+        "es": "¿Tiene otros síntomas?",
+        "en": "Do you have any other symptoms?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Recetas",
+      "text": {
+        "es": "Vengo con esta receta.",
+        "en": "I've got a prescription."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Recetas",
+      "text": {
+        "es": "¿Necesito receta para esto?",
+        "en": "Do I need a prescription for this?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Recetas",
+      "text": {
+        "es": "Sin receta no se lo puedo vender.",
+        "en": "I can't sell it to you without a prescription."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Recetas",
+      "text": {
+        "es": "Se me han acabado las pastillas.",
+        "en": "I've run out of my tablets."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Recetas",
+      "text": {
+        "es": "¿Tienen el genérico?",
+        "en": "Do you have the generic version?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Recetas",
+      "text": {
+        "es": "No nos queda. Lo tendremos esta tarde.",
+        "en": "We're out of stock. It'll be in this afternoon."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Recetas",
+      "text": {
+        "es": "¿Me lo puede pedir?",
+        "en": "Could you order it for me?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Recetas",
+      "text": {
+        "es": "¿Dónde hay una farmacia de guardia?",
+        "en": "Where's the duty chemist?"
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "¿Cómo se toma?",
+        "en": "How do I take it?"
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "¿Cuántas veces al día?",
+        "en": "How many times a day?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "Tres veces al día, después de las comidas.",
+        "en": "Three times a day, after meals."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "En ayunas.",
+        "en": "On an empty stomach."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "Antes de acostarse.",
+        "en": "Before going to bed."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "Disuélvalo en un vaso de agua.",
+        "en": "Dissolve it in a glass of water."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "Aplíquese la crema dos veces al día.",
+        "en": "Apply the cream twice a day."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "No tome más de cuatro al día.",
+        "en": "Don't take more than four a day."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "¿Tiene efectos secundarios?",
+        "en": "Does it have any side effects?"
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "Puede darle sueño.",
+        "en": "It may make you drowsy."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "¿Puedo tomarlo con alcohol?",
+        "en": "Can I take it with alcohol?"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Cómo tomarlo",
+      "text": {
+        "es": "Si sigue igual, vaya al médico.",
+        "en": "If it doesn't clear up, see a doctor."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Otros productos",
+      "text": {
+        "es": "Una caja de tiritas.",
+        "en": "A box of plasters."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Otros productos",
+      "text": {
+        "es": "Unas vendas y gasas.",
+        "en": "Some bandages and gauze."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Otros productos",
+      "text": {
+        "es": "Un termómetro.",
+        "en": "A thermometer."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Otros productos",
+      "text": {
+        "es": "Crema solar de factor cincuenta.",
+        "en": "Factor fifty sun cream."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Otros productos",
+      "text": {
+        "es": "Un repelente de mosquitos.",
+        "en": "A mosquito repellent."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Otros productos",
+      "text": {
+        "es": "Suero para los ojos.",
+        "en": "Saline solution for the eyes."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Otros productos",
+      "text": {
+        "es": "Pasta y cepillo de dientes.",
+        "en": "Toothpaste and a toothbrush."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Otros productos",
+      "text": {
+        "es": "Pañales y toallitas.",
+        "en": "Nappies and wipes."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Otros productos",
+      "text": {
+        "es": "Compresas y tampones.",
+        "en": "Sanitary towels and tampons."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Otros productos",
+      "text": {
+        "es": "Un jarabe para niños.",
+        "en": "A syrup for children."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Otros productos",
+      "text": {
+        "es": "Pastillas para el mareo.",
+        "en": "Travel sickness tablets."
+      }
+    }
+  ]
+}

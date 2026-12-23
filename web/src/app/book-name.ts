@@ -1,5 +1,8 @@
 import { Book, LEVELS, Level } from './api';
 
+/** How the levels are called on screen. */
+export const levelName = (level: Level): string => (level === 'principiante' ? 'inicial' : level);
+
 export function bookName(book: Pick<Book, 'number' | 'title'>): string {
   return book.title ? `Libro ${book.number} · ${book.title}` : `Libro ${book.number}`;
 }
@@ -16,5 +19,5 @@ export function orderWarning(others: Book[], collection: string, level: Level): 
     .sort((a, b) => a.number - b.number);
   const index = inside.findIndex((book) => rank(book.level) > rank(level));
   if (index < 0) return '';
-  return `En esta colección ya hay un libro de nivel ${inside[index]!.level}. Los libros se ordenan por nivel, así que este será el Libro ${index + 1} y los de nivel superior se renumeran.`;
+  return `En esta colección ya hay un libro de nivel ${levelName(inside[index]!.level)}. Los libros se ordenan por nivel, así que este será el Libro ${index + 1} y los de nivel superior se renumeran.`;
 }

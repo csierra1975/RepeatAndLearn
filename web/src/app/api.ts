@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
 import { Look, applyLook } from './look';
@@ -20,8 +20,28 @@ export interface RhythmSettings {
 }
 export interface Profile extends RhythmSettings, Look {
   email: string;
+  /** The language the person speaks, the same for every aprendizaje. */
+  baseLanguage: string;
+  /** The direction being practised: the languages of the active aprendizaje, either way round. */
   speakLanguage: string;
   learnLanguage: string;
+  learningId: string;
+  /** Phrases and words to practise each day. */
+  dailyGoal: number;
+}
+/** From the language spoken to the one being learned; it has its own notes, favourites and progress. */
+export interface Learning {
+  id: string;
+  baseLanguage: string;
+  targetLanguage: string;
+}
+/** What people call an aprendizaje: a title, the language to learn and the books chosen for it. */
+export interface Course {
+  id: string;
+  title: string;
+  baseLanguage: string;
+  language: string;
+  bookIds: string[];
 }
 export interface Language {
   code: string;
@@ -40,12 +60,25 @@ export interface Book {
   /** Phrases to review today. */
   due: number;
   languages: Record<string, number>;
+  /** False while it is being written. */
+  closed: boolean;
+  /** Languages it is translated into. */
+  targets: string[];
+  /** A ready-made book of situations. */
+  standard: boolean;
 }
 export interface Phrase {
   id: string;
   position: number;
   text: Record<string, string>;
   automatic: string[];
+  /** The phrase's own number, whatever book it is in. */
+  phraseId: string;
+  favorite: boolean;
+  note: string;
+  /** Set when phrases of several books are together; then `id` is `phraseId`. */
+  bookId?: string;
+  code?: string;
 }
 export interface PhrasePage {
   page: number;
@@ -57,6 +90,13 @@ export interface Added {
   bookId: string;
   added: number;
   duplicates: number;
+  /** Translations gained by phrases that were already there. */
+  completed: number;
+}
+export interface Entry {
+  text: Record<string, string>;
+  /** Languages whose text comes from the translator and has not been checked. */
+  automatic: string[];
 }
 export interface TranslationStatus {
   status: 'running' | 'done' | 'error' | 'pending';
@@ -143,6 +183,7 @@ export interface Review {
   collection: string;
   translated: number;
   duplicates: number;
+  completed: number;
 }
 
 export function errorMessage(error: unknown): string {
@@ -170,6 +211,14 @@ export class Session {
   private readonly http = inject(HttpClient);
   readonly profile = signal<Profile | null>(null);
   readonly languages = signal<Language[]>([]);
+  /** Grows when a change of languages has reached the server, so what depends on them is read again. */
+  readonly pairSaved = signal(0);
+  readonly learnings = signal<Learning[]>([]);
+  /** The aprendizaje the person is inside, to find the way back to it. */
+  readonly course = signal<Course | null>(null);
+  readonly learning = computed(() => this.learnings().find((learning) => learning.id === this.profile()?.learningId) ?? null);
+  /** The grammar guide teaches English, explained in Spanish. */
+  readonly hasGrammar = computed(() => this.learning()?.baseLanguage === 'es' && this.learning()?.targetLanguage === 'en');
 
   constructor() {
     effect(() => {
@@ -186,18 +235,29 @@ export class Session {
         return false;
       }
     }
+    await this.loadLanguages();
+    if (!this.learning()) await this.loadLearnings();
+    return true;
+  }
+
+  async loadLanguages() {
     if (!this.languages().length) {
       this.languages.set(await firstValueFrom(this.http.get<Language[]>('/api/languages')));
     }
-    return true;
+  }
+
+  private async loadLearnings() {
+    this.learnings.set(await firstValueFrom(this.http.get<Learning[]>('/api/learnings')));
   }
 
   languageName(code: string): string {
     return this.languages().find((language) => language.code === code)?.name ?? code;
   }
 
-  async signIn(mode: 'login' | 'register', email: string, password: string) {
-    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password })));
+  async signIn(mode: 'login' | 'register', email: string, password: string, languages?: { baseLanguage: string }) {
+    this.learnings.set([]);
+    this.course.set(null);
+    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password, ...languages })));
   }
 
   async signOut() {
@@ -205,15 +265,32 @@ export class Session {
     this.profile.set(null);
   }
 
-  /** Saves which language the person speaks and which one is being learned. */
+  /** Practises a language: its notebook and progress become the active ones, keeping the direction. */
+  async practise(baseLanguage: string, language: string) {
+    const { speakLanguage, learnLanguage } = this.profile()!;
+    if ([speakLanguage, learnLanguage].includes(baseLanguage) && [speakLanguage, learnLanguage].includes(language)) {
+      if (!this.learning()) await this.loadLearnings();
+      return;
+    }
+    await this.setPair(baseLanguage, language);
+  }
+
+  /** Practises from one language to another. */
   async setPair(speakLanguage: string, learnLanguage: string) {
     this.profile.update((profile) => profile && { ...profile, speakLanguage, learnLanguage });
-    await firstValueFrom(this.http.patch('/api/me', { speakLanguage, learnLanguage }));
+    this.profile.set(await firstValueFrom(this.http.patch<Profile>('/api/me', { speakLanguage, learnLanguage })));
+    await this.loadLearnings();
+    this.pairSaved.update((saved) => saved + 1);
   }
 
   async setLook(changes: Partial<Look>) {
     this.profile.update((profile) => profile && { ...profile, ...changes });
     await firstValueFrom(this.http.patch('/api/me', changes));
+  }
+
+  async setDailyGoal(dailyGoal: number) {
+    this.profile.update((profile) => profile && { ...profile, dailyGoal });
+    await firstValueFrom(this.http.patch('/api/me', { dailyGoal }));
   }
 
   async setRhythm(changes: Partial<RhythmSettings>) {
@@ -251,7 +328,7 @@ export class Books {
     firstValueFrom(
       this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { order: 'review', day: localDay() } }),
     );
-  startRun = (bookId: string, page: number | null) =>
+  startRun = (bookId: string | null, page: number | null) =>
     firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page }));
   sendVoice = (runId: string, phraseId: string, audio: Blob | null, penalties: { paused: boolean; peeked: boolean }) =>
     firstValueFrom(
@@ -275,15 +352,22 @@ export class Books {
         params: limit ? { order: 'random', limit } : { order: 'random' },
       }),
     );
-  create = (book: { collection: string; title: string; level: Level; baseLanguage: string; phrases: string[] }) =>
-    firstValueFrom(this.http.post<Added>('/api/books', book));
-  addPhrases = (id: string, phrases: string[]) =>
-    firstValueFrom(this.http.post<Added>(`/api/books/${id}/phrases`, { phrases }));
+  situations = () => firstValueFrom(this.http.get<Book[]>('/api/situations', { params: { day: localDay() } }));
+  /** An empty book, to fill phrase by phrase or from a file and close later. */
+  draft = (book: { collection: string; title: string; baseLanguage: string; languages: string[] }) =>
+    firstValueFrom(this.http.post<Added>('/api/books', { ...book, draft: true }));
+  addEntries = (id: string, entries: Entry[]) =>
+    firstValueFrom(this.http.post<Added>(`/api/books/${id}/phrases`, { entries }));
+  close = (id: string, level: Level) => firstValueFrom(this.http.post<Book>(`/api/books/${id}/close`, { level }));
+  translateText = (from: string, to: string, text: string) =>
+    firstValueFrom(this.http.post<{ text: string }>('/api/translate', { from, to, text }));
+  validate = (id: string, phraseId: string, lang: string) =>
+    firstValueFrom(this.http.post(`/api/books/${id}/phrases/${phraseId}/validate`, { lang }));
   update = (id: string, changes: Partial<Pick<Book, 'collection' | 'title' | 'level' | 'phrasesPerPage'>>) =>
     firstValueFrom(this.http.patch<Book>(`/api/books/${id}`, changes));
   remove = (id: string) => firstValueFrom(this.http.delete(`/api/books/${id}`));
-  setText = (id: string, phraseId: string, lang: string, text: string) =>
-    firstValueFrom(this.http.patch(`/api/books/${id}/phrases/${phraseId}`, { lang, text }));
+  setText = (id: string, phraseId: string, lang: string, text: string, automatic = false) =>
+    firstValueFrom(this.http.patch(`/api/books/${id}/phrases/${phraseId}`, { lang, text, automatic }));
   removePhrase = (id: string, phraseId: string) =>
     firstValueFrom(this.http.delete(`/api/books/${id}/phrases/${phraseId}`));
   reviewImport = (file: ImportFile) => firstValueFrom(this.http.post<Review>('/api/imports', file));
@@ -293,4 +377,20 @@ export class Books {
     firstValueFrom(this.http.post<TranslationStatus>(`/api/books/${id}/languages`, { lang }));
   translation = (id: string, lang: string) =>
     firstValueFrom(this.http.get<TranslationStatus>(`/api/books/${id}/languages/${lang}`));
+}
+
+@Injectable({ providedIn: 'root' })
+export class Courses {
+  private readonly http = inject(HttpClient);
+
+  list = () => firstValueFrom(this.http.get<Course[]>('/api/courses'));
+  get = (id: string) =>
+    firstValueFrom(
+      this.http.get<Course & { books: Book[] }>(`/api/courses/${encodeURIComponent(id)}`, { params: { day: localDay() } }),
+    );
+  create = (course: { title: string; language: string; bookIds: string[] }) =>
+    firstValueFrom(this.http.post<Course>('/api/courses', course));
+  update = (id: string, changes: { title?: string; bookIds?: string[] }) =>
+    firstValueFrom(this.http.patch<Course>(`/api/courses/${id}`, changes));
+  remove = (id: string) => firstValueFrom(this.http.delete(`/api/courses/${id}`));
 }

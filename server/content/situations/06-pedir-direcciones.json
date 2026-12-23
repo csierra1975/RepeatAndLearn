@@ -1,0 +1,322 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Pedir direcciones",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Preguntar",
+      "text": {
+        "es": "Perdone, ¿me puede ayudar?",
+        "en": "Excuse me, could you help me?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Preguntar",
+      "text": {
+        "es": "Me he perdido.",
+        "en": "I'm lost."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Preguntar",
+      "text": {
+        "es": "No soy de aquí.",
+        "en": "I'm not from around here."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Cómo se va a la plaza Mayor?",
+        "en": "How do I get to the main square?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Dónde está la estación de tren?",
+        "en": "Where's the railway station?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Hay una farmacia por aquí cerca?",
+        "en": "Is there a chemist's near here?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Sabe dónde está esta calle?",
+        "en": "Do you know where this street is?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Preguntar",
+      "text": {
+        "es": "Estoy buscando el museo.",
+        "en": "I'm looking for the museum."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Está muy lejos?",
+        "en": "Is it far?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Se puede ir andando?",
+        "en": "Can I walk there?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Cuánto se tarda a pie?",
+        "en": "How long does it take on foot?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Voy bien para la catedral?",
+        "en": "Is this the right way to the cathedral?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Preguntar",
+      "text": {
+        "es": "¿Me lo puede señalar en el mapa?",
+        "en": "Could you show me on the map?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Siga todo recto.",
+        "en": "Go straight on."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Gire a la derecha.",
+        "en": "Turn right."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Gire a la izquierda en el semáforo.",
+        "en": "Turn left at the traffic lights."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Tome la segunda calle a la derecha.",
+        "en": "Take the second street on the right."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Cruce la calle por el paso de peatones.",
+        "en": "Cross the road at the zebra crossing."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Al llegar a la rotonda, siga de frente.",
+        "en": "At the roundabout, carry straight on."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Está al final de la calle.",
+        "en": "It's at the end of the street."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Está en la esquina.",
+        "en": "It's on the corner."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Está enfrente del banco.",
+        "en": "It's opposite the bank."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Está al lado del supermercado.",
+        "en": "It's next to the supermarket."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Está detrás de la iglesia.",
+        "en": "It's behind the church."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Está entre el cine y la cafetería.",
+        "en": "It's between the cinema and the café."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Suba las escaleras.",
+        "en": "Go up the stairs."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Baje hasta el río.",
+        "en": "Go down to the river."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "Son unos diez minutos andando.",
+        "en": "It's about a ten-minute walk."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Entender las indicaciones",
+      "text": {
+        "es": "No tiene pérdida.",
+        "en": "You can't miss it."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "¿Puede repetirlo, por favor?",
+        "en": "Could you say that again, please?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "¿Puede hablar más despacio?",
+        "en": "Could you speak more slowly?"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "¿A la derecha o a la izquierda?",
+        "en": "Right or left?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "Entonces, ¿primero todo recto?",
+        "en": "So, straight on first?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "Se ha equivocado de dirección.",
+        "en": "You're going the wrong way."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "Tiene que dar la vuelta.",
+        "en": "You need to turn back."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "Yo voy para allí, le acompaño.",
+        "en": "I'm going that way, I'll take you."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "Lo siento, no lo sé.",
+        "en": "Sorry, I don't know."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "Muchas gracias por su ayuda.",
+        "en": "Thank you very much for your help."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Aclarar y dar las gracias",
+      "text": {
+        "es": "De nada, que vaya bien.",
+        "en": "You're welcome, have a good one."
+      }
+    }
+  ]
+}

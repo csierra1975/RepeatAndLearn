@@ -7,7 +7,10 @@ export interface Translator {
 }
 
 /** Language pairs with an Opus-MT model that has been converted to run here. */
-export const OPUS_PAIRS = ['es-en', 'en-es', 'es-de', 'de-es', 'en-de', 'de-en'];
+export const OPUS_PAIRS = [
+  'es-en', 'en-es', 'es-de', 'de-es', 'en-de', 'de-en',
+  'es-fr', 'fr-es', 'en-fr', 'fr-en', 'de-fr', 'fr-de',
+];
 
 type Pipeline = (text: string, options: object) => Promise<{ translation_text: string }[]>;
 

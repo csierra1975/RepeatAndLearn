@@ -1,0 +1,394 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Tiendas y ropa",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "¿En qué puedo ayudarle?",
+        "en": "Can I help you?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "Solo estoy mirando, gracias.",
+        "en": "I'm just looking, thanks."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "Estoy buscando una chaqueta.",
+        "en": "I'm looking for a jacket."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "Quería ver esos zapatos.",
+        "en": "I'd like to see those shoes."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "Es para un regalo.",
+        "en": "It's for a present."
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "¿Dónde está la sección de niños?",
+        "en": "Where's the children's section?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "¿A qué hora cierran?",
+        "en": "What time do you close?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Entrar y mirar",
+      "text": {
+        "es": "¿Abren los domingos?",
+        "en": "Are you open on Sundays?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Qué talla usa?",
+        "en": "What size are you?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "Uso la talla mediana.",
+        "en": "I'm a medium."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Lo tienen en una talla más?",
+        "en": "Do you have it in a size up?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Tienen este en azul?",
+        "en": "Do you have this in blue?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Hay otros colores?",
+        "en": "Does it come in other colours?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Me lo puedo probar?",
+        "en": "Can I try it on?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Dónde están los probadores?",
+        "en": "Where are the changing rooms?"
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "Me queda grande.",
+        "en": "It's too big for me."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "Me queda un poco estrecho.",
+        "en": "It's a bit tight."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "Las mangas son demasiado largas.",
+        "en": "The sleeves are too long."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "Te queda muy bien.",
+        "en": "It really suits you."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "No me convence.",
+        "en": "I'm not sure about it."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "Gasto un cuarenta y dos de zapato.",
+        "en": "I take a size forty-two shoe."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿De qué material es?",
+        "en": "What's it made of?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Tallas, colores y probadores",
+      "text": {
+        "es": "¿Se puede lavar en la lavadora?",
+        "en": "Is it machine washable?"
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Cuánto cuesta?",
+        "en": "How much is it?"
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Qué precio tiene este?",
+        "en": "How much is this one?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Precio y pago",
+      "text": {
+        "es": "Es un poco caro para mí.",
+        "en": "It's a bit expensive for me."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Tiene algo más barato?",
+        "en": "Have you got anything cheaper?"
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Está rebajado?",
+        "en": "Is it on sale?"
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Precio y pago",
+      "text": {
+        "es": "Tiene un veinte por ciento de descuento.",
+        "en": "It's twenty per cent off."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Precio y pago",
+      "text": {
+        "es": "Me lo llevo.",
+        "en": "I'll take it."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Precio y pago",
+      "text": {
+        "es": "Me lo voy a pensar.",
+        "en": "I'll think about it."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Precio y pago",
+      "text": {
+        "es": "Pase por caja, por favor.",
+        "en": "Please pay at the till."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Con tarjeta o en efectivo?",
+        "en": "Card or cash?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Puedo pagar con el móvil?",
+        "en": "Can I pay with my phone?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Quiere una bolsa?",
+        "en": "Would you like a bag?"
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Precio y pago",
+      "text": {
+        "es": "¿Me lo envuelve para regalo?",
+        "en": "Could you gift-wrap it?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Precio y pago",
+      "text": {
+        "es": "Guarde el tique.",
+        "en": "Keep your receipt."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "Quiero devolver esto.",
+        "en": "I'd like to return this."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "¿Puedo cambiarlo por otra talla?",
+        "en": "Can I exchange it for another size?"
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "Está defectuoso.",
+        "en": "It's faulty."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "Tiene una mancha.",
+        "en": "It has a stain on it."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "La cremallera está rota.",
+        "en": "The zip is broken."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "Lo compré ayer.",
+        "en": "I bought it yesterday."
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "¿Tiene el tique de compra?",
+        "en": "Have you got the receipt?"
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "¿Me devuelven el dinero?",
+        "en": "Can I get a refund?"
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "Le damos un vale.",
+        "en": "We can give you a voucher."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "¿Cuántos días tengo para devolverlo?",
+        "en": "How long do I have to return it?"
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Cambios y devoluciones",
+      "text": {
+        "es": "¿Pueden pedirlo a otra tienda?",
+        "en": "Can you order it from another shop?"
+      }
+    }
+  ]
+}

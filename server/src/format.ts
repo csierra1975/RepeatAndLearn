@@ -7,6 +7,7 @@ export type Level = (typeof LEVELS)[number];
 export const LANGUAGES = [
   { code: 'es', name: 'Español' },
   { code: 'en', name: 'Inglés' },
+  { code: 'fr', name: 'Francés' },
   { code: 'de', name: 'Alemán' },
 ];
 
@@ -51,13 +52,24 @@ function invalid(message: string): never {
   throw new AppError(400, message);
 }
 
-export function parseBookFile(source: string): BookFile {
+/**
+ * A JSON file is either the format above or just a list of phrases, each with its texts by language:
+ * [{ "es": "Hola", "en": "Hello" }]. `translated` asks for at least one translation in every phrase.
+ */
+export function parseBookFile(source: string, { baseLanguage: assumed = 'es', translated = false } = {}): BookFile {
   if (Buffer.byteLength(source) > MAX_FILE_BYTES) invalid('El fichero supera los 5 MB.');
   let data: unknown;
   try {
     data = JSON.parse(source.replace(/^\uFEFF/, ''));
   } catch {
     invalid('El fichero no es un JSON válido.');
+  }
+  if (Array.isArray(data)) {
+    data = {
+      formatVersion: 1,
+      baseLanguage: assumed,
+      phrases: data.map((item) => (isObject(item) && !isObject(item['text']) ? { text: item } : item)),
+    };
   }
   if (!isObject(data)) invalid('El fichero no tiene el formato de un libro.');
   if (data['formatVersion'] !== 1) invalid('Falta "formatVersion": 1.');
@@ -72,7 +84,8 @@ export function parseBookFile(source: string): BookFile {
   const collection = name('collection', 'El nombre de la colección') || DEFAULT_COLLECTION;
   const title = name('title', 'El título');
 
-  const level = (data['level'] ?? 'principiante') as Level;
+  // «inicial» is what the first level is called on screen.
+  const level = (data['level'] === 'inicial' ? 'principiante' : (data['level'] ?? 'principiante')) as Level;
   if (!LEVELS.includes(level)) invalid('El nivel debe ser principiante, medio o avanzado.');
 
   const baseLanguage = data['baseLanguage'];
@@ -101,6 +114,8 @@ export function parseBookFile(source: string): BookFile {
       if (clean) text[lang] = clean;
     }
     if (!text[baseLanguage]) invalid(`${where}: falta el texto en el idioma original (${baseLanguage}).`);
+
+    if (translated && Object.keys(text).length < 2) invalid(`${where}: falta al menos una traducción.`);
 
     const id = item['id'];
     if (id !== undefined && (typeof id !== 'string' || !CODE_PATTERN.test(id))) {

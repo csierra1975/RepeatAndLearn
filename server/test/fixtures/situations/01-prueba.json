@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "En la prueba",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrases": [
+    { "id": "p0001", "text": { "es": "Una mesa para dos.", "en": "A table for two." } },
+    { "id": "p0002", "text": { "es": "La cuenta, por favor.", "en": "The bill, please." } }
+  ]
+}

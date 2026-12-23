@@ -1,0 +1,442 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "El médico",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Pedir cita",
+      "text": {
+        "es": "Quería pedir cita con el médico.",
+        "en": "I'd like to make an appointment with the doctor."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Pedir cita",
+      "text": {
+        "es": "¿Me puede dar hora para mañana?",
+        "en": "Could I get an appointment for tomorrow?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Pedir cita",
+      "text": {
+        "es": "Es bastante urgente.",
+        "en": "It's quite urgent."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Pedir cita",
+      "text": {
+        "es": "¿Tienen algo por la tarde?",
+        "en": "Do you have anything in the afternoon?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Pedir cita",
+      "text": {
+        "es": "El jueves a las diez y media me viene bien.",
+        "en": "Thursday at half past ten suits me."
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Pedir cita",
+      "text": {
+        "es": "A esa hora no puedo.",
+        "en": "I can't make that time."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Pedir cita",
+      "text": {
+        "es": "Necesito cambiar la cita.",
+        "en": "I need to change my appointment."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Pedir cita",
+      "text": {
+        "es": "Quiero anular mi cita.",
+        "en": "I'd like to cancel my appointment."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Pedir cita",
+      "text": {
+        "es": "¿Es la primera vez que viene?",
+        "en": "Is this your first visit?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Pedir cita",
+      "text": {
+        "es": "¿Tiene seguro médico?",
+        "en": "Do you have health insurance?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Pedir cita",
+      "text": {
+        "es": "Tengo cita a las cinco.",
+        "en": "I have an appointment at five."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Pedir cita",
+      "text": {
+        "es": "Siéntese en la sala de espera.",
+        "en": "Please take a seat in the waiting room."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "¿Qué le pasa?",
+        "en": "What seems to be the problem?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "No me encuentro bien.",
+        "en": "I don't feel well."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me duele la cabeza.",
+        "en": "I've got a headache."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me duele mucho el estómago.",
+        "en": "I've got a bad stomach ache."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me duele la garganta al tragar.",
+        "en": "My throat hurts when I swallow."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Tengo un dolor en la espalda.",
+        "en": "I have a pain in my back."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Tengo fiebre desde ayer.",
+        "en": "I've had a temperature since yesterday."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Tengo tos y mocos.",
+        "en": "I've got a cough and a runny nose."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Estoy muy resfriado.",
+        "en": "I've got a bad cold."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Tengo náuseas.",
+        "en": "I feel nauseous."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "He vomitado dos veces.",
+        "en": "I've been sick twice."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Tengo diarrea.",
+        "en": "I've got diarrhoea."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me mareo cuando me levanto.",
+        "en": "I feel dizzy when I stand up."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "No puedo dormir.",
+        "en": "I can't sleep."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me ha salido un sarpullido.",
+        "en": "I've come out in a rash."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me he torcido el tobillo.",
+        "en": "I've twisted my ankle."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Explicar lo que te pasa",
+      "text": {
+        "es": "Me cuesta respirar.",
+        "en": "I'm having trouble breathing."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "¿Desde cuándo le pasa?",
+        "en": "How long have you had this?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "¿Dónde le duele exactamente?",
+        "en": "Where exactly does it hurt?"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "¿Es un dolor constante o va y viene?",
+        "en": "Is the pain constant or does it come and go?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "¿Tiene alguna alergia?",
+        "en": "Do you have any allergies?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Soy alérgico a la penicilina.",
+        "en": "I'm allergic to penicillin."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "¿Toma algún medicamento?",
+        "en": "Are you taking any medication?"
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Tomo pastillas para la tensión.",
+        "en": "I take tablets for my blood pressure."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Soy diabético.",
+        "en": "I'm diabetic."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Estoy embarazada.",
+        "en": "I'm pregnant."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Respire hondo.",
+        "en": "Take a deep breath."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Abra la boca.",
+        "en": "Open your mouth."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Túmbese en la camilla.",
+        "en": "Lie down on the couch."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Preguntas del médico",
+      "text": {
+        "es": "Le voy a tomar la tensión.",
+        "en": "I'm going to take your blood pressure."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "¿Es grave?",
+        "en": "Is it serious?"
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "No es nada grave.",
+        "en": "It's nothing serious."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Tiene una infección.",
+        "en": "You have an infection."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Le voy a recetar un antibiótico.",
+        "en": "I'm going to prescribe an antibiotic."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Tome una pastilla cada ocho horas.",
+        "en": "Take one tablet every eight hours."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Tiene que guardar reposo.",
+        "en": "You need to rest."
+      }
+    },
+    {
+      "id": "p0049",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Beba mucha agua.",
+        "en": "Drink plenty of water."
+      }
+    },
+    {
+      "id": "p0050",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Hay que hacerle un análisis de sangre.",
+        "en": "You need a blood test."
+      }
+    },
+    {
+      "id": "p0051",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Le mando al especialista.",
+        "en": "I'm referring you to a specialist."
+      }
+    },
+    {
+      "id": "p0052",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "Vuelva si no mejora.",
+        "en": "Come back if you don't get any better."
+      }
+    },
+    {
+      "id": "p0053",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "¿Me puede dar un justificante?",
+        "en": "Could I have a sick note?"
+      }
+    },
+    {
+      "id": "p0054",
+      "section": "Diagnóstico y tratamiento",
+      "text": {
+        "es": "¿Cuándo tendré los resultados?",
+        "en": "When will I get the results?"
+      }
+    }
+  ]
+}

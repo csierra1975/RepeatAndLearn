@@ -1,0 +1,474 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Restaurante, bar y cafetería",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "Quería reservar una mesa para dos.",
+        "en": "I'd like to book a table for two."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Tienen mesa libre para esta noche?",
+        "en": "Do you have a table free tonight?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Se puede reservar para el sábado a las nueve?",
+        "en": "Can I book for Saturday at nine?"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "Tenemos una reserva a nombre de García.",
+        "en": "We have a booking under the name García."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "No tenemos reserva. ¿Hay sitio?",
+        "en": "We haven't booked. Is there any room?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "Somos cuatro y un bebé.",
+        "en": "There are four of us and a baby."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Cuánto hay que esperar?",
+        "en": "How long is the wait?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Podemos sentarnos en la terraza?",
+        "en": "Can we sit outside?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Nos puede dar una mesa junto a la ventana?",
+        "en": "Could we have a table by the window?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Tienen una trona?",
+        "en": "Do you have a high chair?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "¿Cuántos son?",
+        "en": "How many of you are there?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Reservar y llegar",
+      "text": {
+        "es": "Síganme, por favor.",
+        "en": "Follow me, please."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Nos trae la carta, por favor?",
+        "en": "Could we have the menu, please?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Tienen menú del día?",
+        "en": "Do you have a set menu for today?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Qué nos recomienda?",
+        "en": "What do you recommend?"
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Cuál es la especialidad de la casa?",
+        "en": "What's the house speciality?"
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Qué lleva este plato?",
+        "en": "What's in this dish?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Pica mucho?",
+        "en": "Is it very spicy?"
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Tienen platos vegetarianos?",
+        "en": "Do you have any vegetarian dishes?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "Soy alérgico a los frutos secos.",
+        "en": "I'm allergic to nuts."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "No puedo tomar gluten.",
+        "en": "I can't eat gluten."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿Esto lleva leche?",
+        "en": "Does this contain milk?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "¿La ración es para compartir?",
+        "en": "Is this portion for sharing?"
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Ver la carta y preguntar",
+      "text": {
+        "es": "Necesitamos unos minutos más.",
+        "en": "We need a few more minutes."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Ya saben lo que van a tomar?",
+        "en": "Are you ready to order?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Qué van a beber?",
+        "en": "What would you like to drink?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Pedir",
+      "text": {
+        "es": "De primero quiero la sopa.",
+        "en": "I'll have the soup to start."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Pedir",
+      "text": {
+        "es": "Para mí, el pescado.",
+        "en": "The fish for me, please."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Me pone un café con leche?",
+        "en": "Can I have a white coffee, please?"
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Pedir",
+      "text": {
+        "es": "Una caña y una copa de vino tinto.",
+        "en": "A small beer and a glass of red wine."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Pedir",
+      "text": {
+        "es": "Una botella de agua sin gas.",
+        "en": "A bottle of still water."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Nos puede traer agua del grifo?",
+        "en": "Could we have some tap water?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Pedir",
+      "text": {
+        "es": "La carne, poco hecha, por favor.",
+        "en": "I'd like the meat rare, please."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Pedir",
+      "text": {
+        "es": "Al punto.",
+        "en": "Medium, please."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Pedir",
+      "text": {
+        "es": "Muy hecha.",
+        "en": "Well done."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Puede cambiar las patatas por ensalada?",
+        "en": "Can I have salad instead of chips?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Pedir",
+      "text": {
+        "es": "Sin cebolla, por favor.",
+        "en": "No onion, please."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Algo más?",
+        "en": "Anything else?"
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Pedir",
+      "text": {
+        "es": "Nada más, gracias.",
+        "en": "That's all, thank you."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Pedir",
+      "text": {
+        "es": "¿Para tomar aquí o para llevar?",
+        "en": "Eat in or take away?"
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Durante la comida",
+      "text": {
+        "es": "¿Nos trae más pan?",
+        "en": "Could we have some more bread?"
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Durante la comida",
+      "text": {
+        "es": "Me falta un tenedor.",
+        "en": "I haven't got a fork."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Durante la comida",
+      "text": {
+        "es": "Perdone, esto no es lo que he pedido.",
+        "en": "Excuse me, this isn't what I ordered."
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Durante la comida",
+      "text": {
+        "es": "La comida está fría.",
+        "en": "The food is cold."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Durante la comida",
+      "text": {
+        "es": "Todavía estamos esperando las bebidas.",
+        "en": "We're still waiting for our drinks."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Durante la comida",
+      "text": {
+        "es": "¿Todo bien?",
+        "en": "Is everything all right?"
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Durante la comida",
+      "text": {
+        "es": "Todo está muy rico, gracias.",
+        "en": "Everything is delicious, thank you."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Durante la comida",
+      "text": {
+        "es": "¿Dónde está el baño?",
+        "en": "Where's the toilet?"
+      }
+    },
+    {
+      "id": "p0049",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "¿Qué hay de postre?",
+        "en": "What's for dessert?"
+      }
+    },
+    {
+      "id": "p0050",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "Solo un café, gracias.",
+        "en": "Just a coffee, thanks."
+      }
+    },
+    {
+      "id": "p0051",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "La cuenta, por favor.",
+        "en": "The bill, please."
+      }
+    },
+    {
+      "id": "p0052",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "¿Nos cobra cuando pueda?",
+        "en": "Could we pay when you have a moment?"
+      }
+    },
+    {
+      "id": "p0053",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "¿Se puede pagar con tarjeta?",
+        "en": "Can I pay by card?"
+      }
+    },
+    {
+      "id": "p0054",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "¿Podemos pagar por separado?",
+        "en": "Can we pay separately?"
+      }
+    },
+    {
+      "id": "p0055",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "Creo que hay un error en la cuenta.",
+        "en": "I think there's a mistake in the bill."
+      }
+    },
+    {
+      "id": "p0056",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "¿Está incluido el servicio?",
+        "en": "Is service included?"
+      }
+    },
+    {
+      "id": "p0057",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "Quédese con el cambio.",
+        "en": "Keep the change."
+      }
+    },
+    {
+      "id": "p0058",
+      "section": "Postre y cuenta",
+      "text": {
+        "es": "Invito yo.",
+        "en": "It's my treat."
+      }
+    }
+  ]
+}

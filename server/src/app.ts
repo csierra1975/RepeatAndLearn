@@ -4,6 +4,12 @@ import staticFiles from '@fastify/static';
 import Fastify from 'fastify';
 import { authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
+import { noDictionary, type Dictionary } from './dictionary.js';
+import { notebookRoutes, type DescribeItem } from './notebook.js';
+import { grammarRoutes, grammarItem } from './grammar.js';
+import { courseRoutes } from './courses.js';
+import { learningRoutes } from './learnings.js';
+import { loadSituations } from './situations.js';
 import { practiceRoutes } from './practice.js';
 import type { Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
@@ -25,14 +31,19 @@ export interface AppOptions {
   translator: Translator;
   recognizer: Recognizer;
   mailer: Mailer;
+  dictionary?: Dictionary;
+  /** Favourites that are not phrases of a book. */
+  describeItem?: DescribeItem;
   appUrl?: string;
+  /** Folder with the ready-made books of situations. */
+  situationsDir?: string;
   secureCookie?: boolean;
   /** Folder with the built Angular app; omitted while developing. */
   webRoot?: string;
   logger?: boolean;
 }
 
-export async function buildApp({ db, speech, translator, recognizer, mailer, appUrl = 'http://localhost:3000', secureCookie = false, webRoot, logger = false }: AppOptions) {
+export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, secureCookie = false, webRoot, logger = false }: AppOptions) {
   const app = Fastify({ logger, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
@@ -58,8 +69,13 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, app
   await app.register(cookie);
   authRoutes(app, db, { secureCookie, mailer, appUrl });
   const translations = translationQueue(db, translator);
-  bookRoutes(app, db, speech, translations);
+  bookRoutes(app, db, speech, translations, translator);
   practiceRoutes(app, db, recognizer, translator);
+  notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
+  grammarRoutes(app, speech);
+  learningRoutes(app, db);
+  courseRoutes(app, db);
+  if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {
     await translations.close();
   });

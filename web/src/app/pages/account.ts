@@ -7,7 +7,7 @@ import { Look, MODES, THEMES } from '../look';
   imports: [RouterLink],
   template: `
     <div class="page narrow">
-      <a class="link back" routerLink="/">Volver a los libros</a>
+      <a class="link back" routerLink="/">Volver al inicio</a>
       <h1>Mi cuenta</h1>
       <p>{{ session.profile()?.email }}</p>
 
@@ -26,6 +26,17 @@ import { Look, MODES, THEMES } from '../look';
           }
         </div>
       </section>
+
+      <p>Tu idioma: <strong>{{ session.languageName(session.profile()?.baseLanguage ?? '') }}</strong></p>
+
+      <label class="inline">
+        <span>Objetivo diario en {{ session.languageName(session.profile()?.learnLanguage ?? '').toLowerCase() }} (frases y palabras)</span>
+        <select (change)="setGoal($event)">
+          @for (goal of goals; track goal) {
+            <option [value]="goal" [selected]="session.profile()?.dailyGoal === goal">{{ goal }}</option>
+          }
+        </select>
+      </label>
 
       <form class="stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>
@@ -62,6 +73,16 @@ export class AccountPage {
   protected readonly error = signal('');
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
+  protected readonly goals = [10, 20, 30, 50, 100];
+
+  protected async setGoal(event: Event) {
+    this.error.set('');
+    try {
+      await this.session.setDailyGoal(Number((event.target as HTMLSelectElement).value));
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
 
   protected async setLook(changes: Partial<Look>) {
     this.error.set('');

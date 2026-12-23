@@ -1,14 +1,16 @@
 <div class="page">
   <nav class="row between">
-    <a class="link" routerLink="/">Volver a los libros</a>
-    @if (book(); as current) {
-      <div class="row">
-        <a class="link" [routerLink]="['/libros', current.id, 'anadir']">Añadir frases</a>
-        <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar</a>
-        <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
-        <button type="button" class="link" (click)="open({ kind: 'delete-book' })">Borrar el libro</button>
-      </div>
+    @if (session.course(); as course) {
+      <a class="link" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+    } @else {
+      <a class="link" routerLink="/">Volver al inicio</a>
     }
+    <div class="row">
+      <a class="link" routerLink="/cuaderno">Mi cuaderno</a>
+      @if (book(); as current) {
+        @if (!current.standard) { <a class="link" [routerLink]="['/libros', current.id, 'editar']">Editar el libro</a> }
+      }
+    </div>
   </nav>
 
   @if (!dialog()) {
@@ -16,11 +18,23 @@
   }
   <p role="status" class="notice-line">{{ notice() }}</p>
 
+  @if (mixed()) {
+    <div class="row between">
+      <div>
+        <h1>{{ heading() }}</h1>
+        <span class="hint">{{ range() }}</span>
+        @if (wordsLeft()) {
+          <br /><a class="link" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', tarjetas: 1 }">Repasar también {{ wordsLeft() }} {{ wordsLeft() === 1 ? 'palabra' : 'palabras' }}</a>
+        }
+      </div>
+      <app-language-pair (changed)="hideAll()" />
+    </div>
+  }
   @if (book(); as current) {
     <div class="row between">
       <div>
-        <span class="hint">{{ current.collection }} · {{ current.level }}</span>
-        <h1>{{ heading() }}</h1>
+        <span class="hint">{{ current.standard ? 'Libro de situaciones' : current.collection + ' · ' + levelName(current.level) }}</span>
+        <h1>{{ book()!.standard ? book()!.title : heading() }}</h1>
         <span class="hint">{{ range() }}</span>
       </div>
       <div class="row">
@@ -44,6 +58,7 @@
 
   @if (data(); as page) {
     <div class="row">
+      @if (!mixed()) {
       <div class="row" role="group" aria-label="Orden de las frases">
         <button type="button" class="chip" [attr.aria-pressed]="order() === 'ordered'" (click)="setOrder('ordered')">En orden</button>
         <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder('random')">Al azar</button>
@@ -51,6 +66,7 @@
           Repaso de hoy{{ book()!.due ? ' (' + book()!.due + ')' : '' }}
         </button>
       </div>
+      }
       <div class="row" role="group" aria-label="Corrección de voz">
         <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)">Solo escuchar</button>
         <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)">Corregir mi voz</button>
@@ -79,25 +95,28 @@
       }
     </div>
 
+    <p class="hint"><span class="mouse">Ctrl + clic en una palabra</span><span class="touch">Mantén pulsada una palabra</span> para ver qué significa.</p>
+
     <ol class="phrases">
       @for (phrase of page.phrases; track phrase.id) {
         @let source = phrase.text[speak()];
         @let target = phrase.text[learn()];
         <li [id]="'phrase-' + phrase.id" [class.current]="playback().step && current()?.id === phrase.id">
           <button type="button" class="round" [disabled]="!playable().has(phrase.id)" (click)="toggleRow(phrase.id)"
-            [attr.aria-label]="(isSounding(phrase.id) ? 'Pausar: ' : 'Reproducir: ') + (source ?? phrase.text[book()!.baseLanguage])">
+            [attr.aria-label]="(isSounding(phrase.id) ? 'Pausar: ' : 'Reproducir: ') + (source ?? original(phrase))">
             <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
               <path [attr.d]="isSounding(phrase.id) ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 3l12 7-12 7z'" fill="currentColor" />
             </svg>
           </button>
           <div class="phrase">
-            <span class="source" [lang]="source ? speak() : book()!.baseLanguage">
-              {{ source ?? phrase.text[book()!.baseLanguage] }}
+            <span class="source">
+              <app-words [text]="source ?? original(phrase)" [lang]="source ? speak() : (book()?.baseLanguage ?? speak())"
+                (pick)="card.open($event, phrase.phraseId)" />
             </span>
             @if (target) {
               <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)">
                 @if (shown().has(phrase.id)) {
-                  <span [lang]="learn()">{{ target }}</span>
+                  <app-words [text]="target" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" />
                 } @else {
                   <span class="underline">Ver traducción</span>
                 }
@@ -105,27 +124,39 @@
               @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
                 <span class="hint">traducción automática</span>
               }
-            } @else {
+            } @else if (!mixed() && !book()?.standard) {
               <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
                 <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
               </button>
             }
+            @if (phrase.note) { <span class="phrase-note">{{ phrase.note }}</span> }
           </div>
           @if (result(phrase.id); as mark) {
             <strong class="score" [class]="mark.grade" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
           }
-          <button type="button" class="round" (click)="open({ kind: 'edit', phrase })"
-            [attr.aria-label]="'Corregir: ' + (source ?? phrase.text[book()!.baseLanguage])" title="Corregir">
+          <button type="button" class="round star" [attr.aria-pressed]="phrase.favorite" (click)="toggleFavorite(phrase)"
+            [attr.aria-label]="(phrase.favorite ? 'Quitar de favoritas: ' : 'Añadir a favoritas: ') + (source ?? original(phrase))"
+            title="Favorita">
+            <svg width="18" height="18" viewBox="0 0 20 20" [attr.fill]="phrase.favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" />
+            </svg>
+          </button>
+          <button type="button" class="round wide-only" (click)="open({ kind: 'note', phrase })"
+            [attr.aria-label]="'Nota: ' + (source ?? original(phrase))" title="Nota">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-              <path d="M13.5 3.5l3 3L7 16l-4 1 1-4z" />
+              <path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" />
             </svg>
           </button>
-          <button type="button" class="round" (click)="open({ kind: 'delete-phrase', phrase })"
-            [attr.aria-label]="'Borrar: ' + (source ?? phrase.text[book()!.baseLanguage])" title="Borrar">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-              <path d="M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11" />
-            </svg>
-          </button>
+          <details class="menu" (focusout)="closeMenu($event)">
+            <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" title="Más">⋯</summary>
+            <div (click)="closeMenu($event, true)">
+              <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button>
+              @if (!mixed() && !book()?.standard) {
+                <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>
+                <button type="button" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
+              }
+            </div>
+          </details>
         </li>
       }
     </ol>
@@ -168,9 +199,9 @@
             @case ('listen') { <strong>Escucha</strong> }
           }
         </p>
-        <p class="big" [lang]="speak()">{{ phrase.text[speak()] }}</p>
+        <p class="big"><app-words [text]="phrase.text[speak()]!" [lang]="speak()" (pick)="card.open($event, phrase.phraseId)" /></p>
         @if (state.step === 'compare' || state.step === 'rest' || shown().has(phrase.id)) {
-          <p class="answer" [lang]="learn()">{{ phrase.text[learn()] }}</p>
+          <p class="answer"><app-words [text]="phrase.text[learn()]!" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></p>
         } @else {
           <button type="button" class="link answer" (click)="reveal(phrase.id)">Ver la traducción</button>
         }
@@ -197,7 +228,7 @@
       }
       <div class="row">
         <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()">
-          {{ state.playing ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
+          {{ state.playing && !state.single ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
         </button>
         <button type="button" [disabled]="!phrase" (click)="repeat()">Repetir frase</button>
         <label class="inline">
@@ -241,7 +272,7 @@
           @if (done.retry.length) {
             <button type="button" class="primary" (click)="repeatMissing(done.retry)">Repetir las que faltan ({{ done.retry.length }})</button>
           }
-          <a class="button" [routerLink]="['/libros', id(), 'estadisticas']">Ver estadísticas</a>
+          @if (!mixed()) { <a class="button" [routerLink]="['/libros', id(), 'estadisticas']">Ver estadísticas</a> }
         </div>
       </section>
     }
@@ -250,10 +281,11 @@
 
 <dialog #dialogElement closedby="any" aria-labelledby="dialog-title" (close)="dialog.set(null)">
   @if (dialog(); as current) {
-    <form class="stack" (submit)="submit($event)" (input)="current.kind === 'settings' && preview($event)">
+    <form class="stack" (submit)="submit($event)">
       @switch (current.kind) {
         @case ('edit') {
           <h2 id="dialog-title">Corregir la frase</h2>
+          <p class="hint">El cambio se verá en todos tus aprendizajes que usen este libro.</p>
           @for (lang of [speak(), learn()]; track lang) {
             <label class="field">
               <span>{{ session.languageName(lang) }}</span>
@@ -261,51 +293,33 @@
             </label>
           }
         }
+        @case ('note') {
+          <h2 id="dialog-title">Nota sobre la frase</h2>
+          <p class="hint">{{ current.phrase.text[speak()] ?? original(current.phrase) }}</p>
+          <label class="field">
+            <span>Tu nota (vacía, se borra)</span>
+            <textarea name="note" rows="4" maxlength="2000" [value]="current.phrase.note"></textarea>
+          </label>
+        }
         @case ('delete-phrase') {
           <h2 id="dialog-title">¿Borrar esta frase?</h2>
-          <p>{{ current.phrase.text[book()!.baseLanguage] }}</p>
+          <p>{{ original(current.phrase) }}</p>
         }
-        @case ('delete-book') {
-          <h2 id="dialog-title">¿Borrar «{{ heading() }}»?</h2>
-          <p>Se borran sus {{ book()!.phraseCount }} frases y no se puede deshacer.</p>
-        }
-        @case ('settings') {
-          <h2 id="dialog-title">Ajustes del libro</h2>
-          <label class="field">
-            <span>Colección</span>
-            <input name="collection" maxlength="200" [value]="book()!.collection" />
-          </label>
-          <label class="field">
-            <span>Nombre del libro (opcional)</span>
-            <input name="title" maxlength="200" [value]="book()!.title" />
-          </label>
-          <label class="inline">
-            <span>Nivel</span>
-            <select name="level">
-              @for (level of levels; track level) {
-                <option [value]="level" [selected]="level === book()!.level">{{ level }}</option>
-              }
-            </select>
-          </label>
-          <label class="inline">
-            <span>Frases por página</span>
-            <select name="phrasesPerPage">
-              @if (!sizes.includes(book()!.phrasesPerPage)) {
-                <option [value]="book()!.phrasesPerPage" selected>{{ book()!.phrasesPerPage }}</option>
-              }
-              @for (size of sizes; track size) {
-                <option [value]="size" [selected]="size === book()!.phrasesPerPage">{{ size }}</option>
-              }
-            </select>
-          </label>
-          <p role="status" class="notice">{{ warning() }}</p>
+        @case ('resume') {
+          <h2 id="dialog-title">¿Por dónde sigo?</h2>
+          <button type="button" class="primary" (click)="resume(current.next)">Desde la frase {{ numberOf(current.next) }}</button>
+          <button type="button" (click)="resume(0)">Desde el principio</button>
         }
       }
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
         <button type="button" (click)="close()">Cancelar</button>
-        <button class="primary">{{ current.kind === 'edit' || current.kind === 'settings' ? 'Guardar' : 'Borrar' }}</button>
+        @if (current.kind !== 'resume') {
+          <button class="primary">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
+        }
       </div>
     </form>
   }
 </dialog>
+
+<app-word-card #card />

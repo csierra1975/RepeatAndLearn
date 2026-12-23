@@ -1,7 +1,8 @@
 import { createHash, randomBytes } from 'node:crypto';
 import argon2 from 'argon2';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import type { Db } from './db.js';
+import { transaction, type Db } from './db.js';
+import { useLanguages } from './learnings.js';
 import { AppError } from './errors.js';
 import { LANGUAGE_PATTERN } from './format.js';
 import type { Mailer } from './mail.js';
@@ -32,6 +33,16 @@ const credentials = {
   properties: {
     email: { type: 'string', maxLength: 254 },
     password: { type: 'string', maxLength: 200 },
+  },
+} as const;
+
+const registration = {
+  ...credentials,
+  properties: {
+    ...credentials.properties,
+    baseLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+    speakLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+    learnLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
   },
 } as const;
 
@@ -66,10 +77,10 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage", rhythm, correction,
-              theme, mode,
-              think_seconds AS think, calm_seconds AS calm, rest_seconds AS rest
-       FROM users WHERE id = $1`,
+      `SELECT u.email, u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
+              u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
+              u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
+       FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
     return rows[0];
@@ -104,22 +115,29 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     throw new AppError(401, 'Entra en tu cuenta para continuar.');
   });
 
-  app.post<{ Body: { email: string; password: string } }>(
+  app.post<{ Body: { email: string; password: string; baseLanguage?: string; speakLanguage?: string; learnLanguage?: string } }>(
     '/api/auth/register',
-    { config: { public: true }, schema: { body: credentials } },
+    { config: { public: true }, schema: { body: registration } },
     async (request, reply) => {
       const email = normalizeEmail(request.body.email);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AppError(400, 'El correo no es válido.');
       checkNewPassword(request.body.password);
       const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
-      const { rows } = await db.query(
-        'INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id',
-        [email, hash],
-      );
-      if (!rows[0]) throw new AppError(409, 'Ya existe una cuenta con ese correo.');
-      await startSession(reply, rows[0].id);
+      const speakLanguage = request.body.baseLanguage ?? request.body.speakLanguage ?? 'es';
+      const learnLanguage = request.body.learnLanguage ?? (speakLanguage === 'en' ? 'es' : 'en');
+      const userId = await transaction(db, async (tx) => {
+        const { rows } = await tx.query(
+          'INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id',
+          [email, hash],
+        );
+        if (!rows[0]) throw new AppError(409, 'Ya existe una cuenta con ese correo.');
+        await useLanguages(tx, rows[0].id, speakLanguage, learnLanguage);
+        await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [rows[0].id, speakLanguage]);
+        return rows[0].id as string;
+      });
+      await startSession(reply, userId);
       reply.code(201);
-      return profile(rows[0].id);
+      return profile(userId);
     },
   );
 
@@ -231,6 +249,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       correction?: boolean;
       theme?: string;
       mode?: string;
+      dailyGoal?: number;
       think?: number;
       calm?: number;
       rest?: number;
@@ -251,6 +270,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
             correction: { type: 'boolean' },
             theme: { type: 'string', enum: THEMES },
             mode: { type: 'string', enum: MODES },
+            dailyGoal: { type: 'integer', minimum: 5, maximum: 500 },
             think: { type: 'number', minimum: 0, maximum: 20 },
             calm: { type: 'number', minimum: 0.5, maximum: 20 },
             rest: { type: 'number', minimum: 0, maximum: 20 },
@@ -261,7 +281,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, think, calm, rest, password, currentPassword } =
+      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword } =
         request.body;
       if (password !== undefined) {
         checkNewPassword(password);
@@ -272,17 +292,31 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         await db.query('DELETE FROM password_resets WHERE user_id = $1', [request.userId]);
         await startSession(reply, request.userId);
       }
+      // Another pair of languages is another aprendizaje; the same pair the other way round is not.
+      if (speakLanguage !== undefined || learnLanguage !== undefined) {
+        await transaction(db, async (tx) => {
+          const { rows } = await tx.query(
+            'SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1 FOR UPDATE',
+            [request.userId],
+          );
+          await useLanguages(tx, request.userId, speakLanguage ?? rows[0].speak, learnLanguage ?? rows[0].learn);
+        });
+      }
+      if (dailyGoal !== undefined) {
+        await db.query('UPDATE learnings SET daily_goal = $2 WHERE id = (SELECT learning_id FROM users WHERE id = $1)', [
+          request.userId,
+          dailyGoal,
+        ]);
+      }
       await db.query(
-        `UPDATE users SET speak_language = coalesce($2, speak_language),
-                          learn_language = coalesce($3, learn_language),
-                          rhythm = coalesce($4, rhythm),
-                          think_seconds = coalesce($5, think_seconds),
-                          calm_seconds = coalesce($6, calm_seconds),
-                          rest_seconds = coalesce($7, rest_seconds),
-                          correction = coalesce($8, correction),
-                          theme = coalesce($9, theme),
-                          mode = coalesce($10, mode) WHERE id = $1`,
-        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest, correction, theme, mode].map((value) => value ?? null),
+        `UPDATE users SET rhythm = coalesce($2, rhythm),
+                          think_seconds = coalesce($3, think_seconds),
+                          calm_seconds = coalesce($4, calm_seconds),
+                          rest_seconds = coalesce($5, rest_seconds),
+                          correction = coalesce($6, correction),
+                          theme = coalesce($7, theme),
+                          mode = coalesce($8, mode) WHERE id = $1`,
+        [request.userId, rhythm, think, calm, rest, correction, theme, mode].map((value) => value ?? null),
       );
       return profile(request.userId);
     },
