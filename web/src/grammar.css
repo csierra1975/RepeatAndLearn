@@ -18,3 +18,10 @@ a.button.tab[aria-current] { background: var(--brand); border-color: var(--brand
 .form dd { flex: 1 1 220px; margin: 0; }
 .summary table th, .summary table td { white-space: normal; overflow-wrap: normal; padding: 8px 6px; font-size: 15px; }
 :root[data-theme='pista'] :is(.block, .entries li, a.button.tab) { border-radius: 4px; }
+/* A paragraph with its two buttons. */
+.para { display: flex; align-items: flex-start; gap: 10px; }
+.para > p { flex: 1; min-width: 0; }
+.tools { display: flex; gap: 6px; margin-left: auto; }
+button.round.small { min-height: 36px; width: 36px; font-size: 13px; }
+.form > div .tools { flex: none; }
+.form dd { flex-basis: 160px; }

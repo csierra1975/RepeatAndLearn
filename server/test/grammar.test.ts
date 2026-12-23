@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { grammarItem, irregulars, phrasals, topics } from '../src/grammar.js';
+import { grammarItem, irregulars, phrasals, speech, topicView, topics } from '../src/grammar.js';
 
 describe('grammar content', () => {
   it('has complete topics whose related links exist', () => {
@@ -18,6 +18,15 @@ describe('grammar content', () => {
     assert.equal(new Set(phrasals.map((p) => p.id)).size, 150);
     assert.ok(phrasals.every((p) => p.type && p.meaning && p.en && p.es));
     assert.equal(new Set(irregulars.map((v) => v.id)).size, irregulars.length);
+  });
+
+  it('has every topic in English too, paragraph by paragraph', () => {
+    for (const id of topics.keys()) {
+      const view = topicView(id)!;
+      for (const part of ['when', 'form', 'why'] as const) assert.equal(view.en[part].length, view.es[part].length, `${id} ${part}`);
+      assert.equal(Boolean(view.en.table), Boolean(view.es.table), id);
+      for (const lang of ['es', 'en'] as const) assert.ok(Object.values(speech.get(id)![lang]).every((list) => list.length), `${id} ${lang}`);
+    }
   });
 
   it('resolves saved keys', () => {
