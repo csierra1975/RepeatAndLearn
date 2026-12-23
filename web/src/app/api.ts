@@ -1,5 +1,5 @@
 import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
 import { Look, applyLook } from './look';
@@ -20,10 +20,18 @@ export interface RhythmSettings {
 }
 export interface Profile extends RhythmSettings, Look {
   email: string;
+  /** The direction being practised: the languages of the active aprendizaje, either way round. */
   speakLanguage: string;
   learnLanguage: string;
+  learningId: string;
   /** Phrases and words to practise each day. */
   dailyGoal: number;
+}
+/** From the language spoken to the one being learned; it has its own notes, favourites and progress. */
+export interface Learning {
+  id: string;
+  baseLanguage: string;
+  targetLanguage: string;
 }
 export interface Language {
   code: string;
@@ -181,6 +189,10 @@ export class Session {
   readonly languages = signal<Language[]>([]);
   /** Grows when a change of languages has reached the server, so what depends on them is read again. */
   readonly pairSaved = signal(0);
+  readonly learnings = signal<Learning[]>([]);
+  readonly learning = computed(() => this.learnings().find((learning) => learning.id === this.profile()?.learningId) ?? null);
+  /** The grammar guide teaches English, explained in Spanish. */
+  readonly hasGrammar = computed(() => this.learning()?.baseLanguage === 'es' && this.learning()?.targetLanguage === 'en');
 
   constructor() {
     effect(() => {
@@ -197,18 +209,33 @@ export class Session {
         return false;
       }
     }
+    await this.loadLanguages();
+    if (!this.learning()) await this.loadLearnings();
+    return true;
+  }
+
+  async loadLanguages() {
     if (!this.languages().length) {
       this.languages.set(await firstValueFrom(this.http.get<Language[]>('/api/languages')));
     }
-    return true;
+  }
+
+  private async loadLearnings() {
+    this.learnings.set(await firstValueFrom(this.http.get<Learning[]>('/api/learnings')));
+  }
+
+  async deleteLearning(id: string) {
+    await firstValueFrom(this.http.delete(`/api/learnings/${id}`));
+    await this.loadLearnings();
   }
 
   languageName(code: string): string {
     return this.languages().find((language) => language.code === code)?.name ?? code;
   }
 
-  async signIn(mode: 'login' | 'register', email: string, password: string) {
-    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password })));
+  async signIn(mode: 'login' | 'register', email: string, password: string, languages?: { speakLanguage: string; learnLanguage: string }) {
+    this.learnings.set([]);
+    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password, ...languages })));
   }
 
   async signOut() {
@@ -216,10 +243,11 @@ export class Session {
     this.profile.set(null);
   }
 
-  /** Saves which language the person speaks and which one is being learned. */
+  /** Practises from one language to another; a new pair of languages starts a new aprendizaje. */
   async setPair(speakLanguage: string, learnLanguage: string) {
     this.profile.update((profile) => profile && { ...profile, speakLanguage, learnLanguage });
-    await firstValueFrom(this.http.patch('/api/me', { speakLanguage, learnLanguage }));
+    this.profile.set(await firstValueFrom(this.http.patch<Profile>('/api/me', { speakLanguage, learnLanguage })));
+    await this.loadLearnings();
     this.pairSaved.update((saved) => saved + 1);
   }
 

@@ -22,6 +22,22 @@ import { Session, errorMessage } from '../api';
         </label>
         @if (creating()) {
           <span id="password-help" class="hint">Al menos 12 caracteres.</span>
+          <label class="field">
+            <span>Hablo</span>
+            <select name="speak">
+              @for (language of session.languages(); track language.code) {
+                <option [value]="language.code" [selected]="language.code === 'es'">{{ language.name }}</option>
+              }
+            </select>
+          </label>
+          <label class="field">
+            <span>Quiero aprender</span>
+            <select name="learn">
+              @for (language of session.languages(); track language.code) {
+                <option [value]="language.code" [selected]="language.code === 'en'">{{ language.name }}</option>
+              }
+            </select>
+          </label>
         }
         <p role="alert" class="error">{{ error() }}</p>
         <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
@@ -36,11 +52,15 @@ import { Session, errorMessage } from '../api';
   `,
 })
 export class AuthPage {
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   private readonly router = inject(Router);
   protected readonly creating = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+
+  constructor() {
+    this.session.loadLanguages().catch((error) => this.error.set(errorMessage(error)));
+  }
 
   protected swap() {
     this.creating.update((value) => !value);
@@ -57,6 +77,7 @@ export class AuthPage {
         this.creating() ? 'register' : 'login',
         String(data.get('email')),
         String(data.get('password')),
+        this.creating() ? { speakLanguage: String(data.get('speak')), learnLanguage: String(data.get('learn')) } : undefined,
       );
       await this.router.navigateByUrl('/');
     } catch (error) {

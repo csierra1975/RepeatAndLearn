@@ -557,3 +557,82 @@ describe('grammar', () => {
     assert.equal((await call('GET', '/api/grammar/topics/nope', cookie)).status, 404);
   });
 });
+
+describe('aprendizajes', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const pairs = async (cookie: string) =>
+    (await call('GET', '/api/learnings', cookie)).body.map(
+      (l: { baseLanguage: string; targetLanguage: string }) => `${l.baseLanguage}-${l.targetLanguage}`,
+    );
+
+  it('keeps favourites, notes, words and the daily goal apart, with the same books', async () => {
+    const cookie = await register('learnings@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    await translated(cookie, bookId, 'en');
+    const [{ phraseId }] = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body.phrases;
+    await call('PUT', `/api/favorites/phrases/${phraseId}`, cookie);
+    await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: 'del inglés' });
+    await call('POST', '/api/note-sections', cookie, { name: 'Inglés' });
+    await call('POST', '/api/words', cookie, { word: 'hello', lang: 'en', meaning: 'hola' });
+    await call('POST', '/api/activity', cookie, { count: 2, day: today });
+    await call('PATCH', '/api/me', cookie, { dailyGoal: 50 });
+
+    const german = (await call('PATCH', '/api/me', cookie, { learnLanguage: 'de' })).body;
+    assert.equal(german.dailyGoal, 30);
+    assert.deepEqual(await pairs(cookie), ['es-en', 'es-de']);
+    const empty = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
+    assert.deepEqual([empty.favorites, empty.words, empty.notes, empty.today], [0, 0, 0, 0]);
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body, { sections: [], phrases: [] });
+    assert.deepEqual((await call('GET', '/api/words', cookie)).body, []);
+    const [phrase] = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body.phrases;
+    assert.deepEqual([phrase.favorite, phrase.note], [false, '']);
+    await call('PUT', `/api/notes/phrases/${phraseId}`, cookie, { content: 'del alemán' });
+
+    // Practising the other way round stays in the same aprendizaje, with its notes.
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'en', learnLanguage: 'es' });
+    assert.deepEqual(await pairs(cookie), ['es-en', 'es-de']);
+    const back = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
+    assert.deepEqual([back.favorites, back.words, back.notes, back.today, back.goal], [1, 1, 1, 2, 50]);
+    assert.equal((await call('GET', '/api/notes', cookie)).body.phrases[0].note, 'del inglés');
+  });
+
+  it('deletes an aprendizaje that is not the active one, only its owner', async () => {
+    const cookie = await register('learnings-delete@example.com');
+    const other = await register('learnings-other@example.com');
+    const [english] = (await call('GET', '/api/learnings', cookie)).body;
+    assert.equal((await call('DELETE', `/api/learnings/${english.id}`, cookie)).status, 409);
+    await call('PATCH', '/api/me', cookie, { learnLanguage: 'de' });
+    assert.equal((await call('DELETE', `/api/learnings/${english.id}`, other)).status, 404);
+    assert.equal((await call('DELETE', `/api/learnings/${english.id}`, cookie)).status, 204);
+    assert.deepEqual(await pairs(cookie), ['es-de']);
+  });
+
+  it('starts with the languages chosen on registering and refuses impossible pairs', async () => {
+    const response = await call('POST', '/api/auth/register', undefined, {
+      email: 'learnings-new@example.com',
+      password: 'una-clave-bien-larga',
+      speakLanguage: 'de',
+      learnLanguage: 'es',
+    });
+    assert.equal(response.status, 201);
+    assert.deepEqual([response.body.speakLanguage, response.body.learnLanguage], ['de', 'es']);
+    const cookie = await register('learnings-bad@example.com');
+    for (const learnLanguage of ['es', 'it']) {
+      assert.equal((await call('PATCH', '/api/me', cookie, { learnLanguage })).status, 400, learnLanguage);
+    }
+  });
+
+  it('gives accounts from before one aprendizaje for each pair they practised', async () => {
+    const cookie = await register('learnings-old@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    await translated(cookie, bookId, 'en');
+    await call('POST', '/api/runs', cookie, { bookId, page: 1 });
+    const { rows } = await db.query("SELECT id FROM users WHERE email = 'learnings-old@example.com'");
+    await db.query("UPDATE users SET learn_language = 'de' WHERE id = $1", [rows[0].id]);
+    await db.query('DELETE FROM learnings WHERE user_id = $1', [rows[0].id]);
+    // Opening the database again runs the schema, as on starting the new version.
+    await (await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test')).end();
+    assert.deepEqual((await pairs(cookie)).sort(), ['es-de', 'es-en']);
+    assert.equal((await call('GET', '/api/me', cookie)).body.learnLanguage, 'de');
+  });
+});

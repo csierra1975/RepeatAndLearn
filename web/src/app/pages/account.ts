@@ -27,8 +27,28 @@ import { Look, MODES, THEMES } from '../look';
         </div>
       </section>
 
+      <section class="stack" aria-labelledby="learnings-title">
+        <h2 id="learnings-title">Mis aprendizajes</h2>
+        @for (learning of session.learnings(); track learning.id) {
+          <div class="row between">
+            <span>{{ session.languageName(learning.baseLanguage) }} → {{ session.languageName(learning.targetLanguage) }}</span>
+            @if (learning.id === session.profile()?.learningId) {
+              <span class="hint">activo</span>
+            } @else if (deleting() === learning.id) {
+              <div class="row">
+                <span>Se borran sus notas, favoritas, vocabulario y progreso.</span>
+                <button type="button" (click)="deleting.set(null)">Cancelar</button>
+                <button type="button" (click)="deleteLearning(learning.id)">Borrar</button>
+              </div>
+            } @else {
+              <button type="button" class="link" (click)="deleting.set(learning.id)">Borrar</button>
+            }
+          </div>
+        }
+      </section>
+
       <label class="inline">
-        <span>Objetivo diario (frases y palabras)</span>
+        <span>Objetivo diario de este aprendizaje (frases y palabras)</span>
         <select (change)="setGoal($event)">
           @for (goal of goals; track goal) {
             <option [value]="goal" [selected]="session.profile()?.dailyGoal === goal">{{ goal }}</option>
@@ -72,6 +92,16 @@ export class AccountPage {
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
   protected readonly goals = [10, 20, 30, 50, 100];
+  protected readonly deleting = signal<string | null>(null);
+
+  protected async deleteLearning(id: string) {
+    this.error.set('');
+    try {
+      await this.session.deleteLearning(id);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
 
   protected async setGoal(event: Event) {
     this.error.set('');

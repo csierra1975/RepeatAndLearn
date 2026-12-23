@@ -7,6 +7,12 @@ const signedIn: CanActivateFn = async () => {
   return (await inject(Session).load()) || router.parseUrl('/entrar');
 };
 
+const grammar: CanActivateFn = async () => {
+  const session = inject(Session);
+  const router = inject(Router);
+  return ((await session.load()) && session.hasGrammar()) || router.parseUrl('/');
+};
+
 const signedOut: CanActivateFn = async () => {
   const router = inject(Router);
   return (await inject(Session).load()) ? router.parseUrl('/') : true;
@@ -43,9 +49,9 @@ export const routes: Routes = [
       { path: 'libros/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/stats').then((m) => m.StatsPage) },
       { path: 'libros/:id/progreso', redirectTo: 'libros/:id/estadisticas' },
       { path: 'libros/:id', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
-      { path: 'gramatica', title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar').then((m) => m.GrammarPage) },
-      { path: 'gramatica/irregulares', title: 'Verbos irregulares · RepeatAndLearn', loadComponent: () => import('./pages/grammar-verbs').then((m) => m.GrammarVerbsPage) },
-      { path: 'gramatica/:tema', title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar-topic').then((m) => m.GrammarTopicPage) },
+      { path: 'gramatica', canActivate: [grammar], title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar').then((m) => m.GrammarPage) },
+      { path: 'gramatica/irregulares', canActivate: [grammar], title: 'Verbos irregulares · RepeatAndLearn', loadComponent: () => import('./pages/grammar-verbs').then((m) => m.GrammarVerbsPage) },
+      { path: 'gramatica/:tema', canActivate: [grammar], title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar-topic').then((m) => m.GrammarTopicPage) },
       { path: 'cuenta', title: 'Mi cuenta · RepeatAndLearn', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
     ],
   },

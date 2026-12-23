@@ -283,6 +283,7 @@
       @switch (current.kind) {
         @case ('edit') {
           <h2 id="dialog-title">Corregir la frase</h2>
+          @if (session.learnings().length > 1) { <p class="hint">Los libros son comunes a todos tus aprendizajes: el cambio se verá en todos.</p> }
           @for (lang of [speak(), learn()]; track lang) {
             <label class="field">
               <span>{{ session.languageName(lang) }}</span>
@@ -301,10 +302,12 @@
         @case ('delete-phrase') {
           <h2 id="dialog-title">¿Borrar esta frase?</h2>
           <p>{{ original(current.phrase) }}</p>
+          @if (session.learnings().length > 1) { <p class="hint">Los libros son comunes a todos tus aprendizajes: el cambio se verá en todos.</p> }
         }
         @case ('delete-book') {
           <h2 id="dialog-title">¿Borrar «{{ heading() }}»?</h2>
           <p>Se borran sus {{ book()!.phraseCount }} frases y no se puede deshacer.</p>
+          @if (session.learnings().length > 1) { <p class="hint">Los libros son comunes a todos tus aprendizajes: el cambio se verá en todos.</p> }
         }
         @case ('settings') {
           <h2 id="dialog-title">Ajustes del libro</h2>

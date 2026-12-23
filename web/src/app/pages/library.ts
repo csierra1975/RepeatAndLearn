@@ -13,7 +13,7 @@ import { Notebook, Summary } from '../notebook';
         <span class="brand">RepeatAndLearn</span>
         <div class="row">
           <app-language-pair />
-          <a class="link" routerLink="/gramatica">Gramática</a>
+          @if (session.hasGrammar()) { <a class="link" routerLink="/gramatica">Gramática</a> }
           <a class="link" routerLink="/cuenta">Mi cuenta</a>
           <button type="button" class="link" (click)="signOut()">Salir</button>
         </div>
@@ -94,7 +94,7 @@ import { Notebook, Summary } from '../notebook';
   `,
 })
 export class LibraryPage {
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   private readonly router = inject(Router);
   protected readonly books = signal<Book[] | null>(null);
   protected readonly notebook = signal<Summary | null>(null);
@@ -114,22 +114,16 @@ export class LibraryPage {
 
   constructor() {
     const notebook = inject(Notebook);
-    // It is read again when the languages change: words belong to the one being learned.
+    const books = inject(Books);
+    // Read again when the aprendizaje or the direction changes: the notebook and what is due depend on it.
     effect(() => {
       this.session.pairSaved();
-      untracked(() =>
-        notebook.summary().then(
-          (summary) => this.notebook.set(summary),
-          (error) => this.error.set(errorMessage(error)),
-        ),
-      );
+      untracked(() => {
+        const failed = (error: unknown) => this.error.set(errorMessage(error));
+        notebook.summary().then((summary) => this.notebook.set(summary), failed);
+        books.list().then((all) => this.books.set(all), failed);
+      });
     });
-    inject(Books)
-      .list()
-      .then(
-        (books) => this.books.set(books),
-        (error) => this.error.set(errorMessage(error)),
-      );
   }
 
   protected reviewText({ review }: Summary) {

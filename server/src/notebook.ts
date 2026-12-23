@@ -7,6 +7,7 @@ import { cleanText, LANGUAGE_PATTERN } from './format.js';
 import { daySchema, INTERVALS, localDay } from './practice.js';
 import type { Speech } from './speech.js';
 import type { Translator } from './translator.js';
+import { ACTIVE } from './learnings.js';
 
 const MAX_NOTE = 2000;
 const MAX_SECTION = 80;
@@ -36,8 +37,8 @@ const PHRASES = `
       / b.phrases_per_page) + 1 AS page,
     (SELECT jsonb_object_agg(t.lang, t.content) FROM phrase_texts t WHERE t.phrase_id = p.id) AS text,
     (SELECT coalesce(jsonb_agg(t.lang), '[]') FROM phrase_texts t WHERE t.phrase_id = p.id AND t.automatic) AS automatic,
-    EXISTS (SELECT 1 FROM favorites f WHERE f.user_id = $1 AND f.phrase_id = p.id) AS favorite,
-    coalesce((SELECT n.content FROM phrase_notes n WHERE n.user_id = $1 AND n.phrase_id = p.id), '') AS note
+    EXISTS (SELECT 1 FROM favorites f WHERE f.learning_id = ${ACTIVE} AND f.phrase_id = p.id) AS favorite,
+    coalesce((SELECT n.content FROM phrase_notes n WHERE n.learning_id = ${ACTIVE} AND n.phrase_id = p.id), '') AS note
   FROM phrases p
   JOIN (
     SELECT *, (row_number() OVER (
@@ -50,11 +51,11 @@ const PHRASES = `
 export async function markPhrases<T extends { key: string }>(db: Db, userId: string, phrases: T[]) {
   const keys = phrases.map((phrase) => phrase.key);
   const { rows: favorites } = await db.query(
-    'SELECT phrase_id::text AS id FROM favorites WHERE user_id = $1 AND phrase_id = ANY($2::bigint[])',
+    `SELECT phrase_id::text AS id FROM favorites WHERE learning_id = ${ACTIVE} AND phrase_id = ANY($2::bigint[])`,
     [userId, keys],
   );
   const { rows: notes } = await db.query(
-    'SELECT phrase_id::text AS id, content FROM phrase_notes WHERE user_id = $1 AND phrase_id = ANY($2::bigint[])',
+    `SELECT phrase_id::text AS id, content FROM phrase_notes WHERE learning_id = ${ACTIVE} AND phrase_id = ANY($2::bigint[])`,
     [userId, keys],
   );
   const starred = new Set(favorites.map((row) => row.id));
@@ -79,8 +80,8 @@ export function streakOf(days: string[], today: string): number {
 
 async function practised(db: Db, userId: string, day: string, count: number) {
   await db.query(
-    `INSERT INTO practice_days (user_id, day, count) VALUES ($1, $2, $3)
-     ON CONFLICT (user_id, day) DO UPDATE SET count = practice_days.count + excluded.count`,
+    `INSERT INTO practice_days (user_id, learning_id, day, count) SELECT id, learning_id, $2, $3 FROM users WHERE id = $1
+     ON CONFLICT (learning_id, day) DO UPDATE SET count = practice_days.count + excluded.count`,
     [userId, day, count],
   );
 }
@@ -95,7 +96,8 @@ export interface NotebookOptions {
 export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translator, dictionary, describeItem }: NotebookOptions) {
   async function user(userId: string) {
     const { rows } = await db.query(
-      'SELECT speak_language AS speak, learn_language AS learn, daily_goal AS goal FROM users WHERE id = $1',
+      `SELECT u.speak_language AS speak, u.learn_language AS learn, l.daily_goal AS goal
+       FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
     return rows[0] as { speak: string; learn: string; goal: number };
@@ -130,15 +132,15 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     );
     const { rows: favorites } = await db.query(
       `${PHRASES}
-       WHERE EXISTS (SELECT 1 FROM favorites f WHERE f.user_id = $1 AND f.phrase_id = p.id)
+       WHERE EXISTS (SELECT 1 FROM favorites f WHERE f.learning_id = ${ACTIVE} AND f.phrase_id = p.id)
          AND NOT (p.id = ANY($2::bigint[]))
        -- A different handful every day, the same one all day.
        ORDER BY md5(p.id::text || $3) LIMIT ${REVIEW.favorites}`,
       [userId, due.map((phrase) => phrase.phraseId), day],
     );
     const { rows: words } = await db.query(
-      `SELECT count(*)::int AS total FROM words w JOIN users u ON u.id = w.user_id AND u.learn_language = w.lang
-       WHERE w.user_id = $1 AND (w.due IS NULL OR w.due <= $2::date)`,
+      `SELECT count(*)::int AS total FROM words
+       WHERE learning_id = ${ACTIVE} AND (due IS NULL OR due <= $2::date)`,
       [userId, day],
     );
     return { due, favorites, words: Math.min(words[0].total as number, REVIEW.words) };
@@ -146,18 +148,18 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
 
   app.get<{ Querystring: { day?: string } }>('/api/notebook', { schema: { querystring: dayQuery } }, async (request) => {
     const day = localDay(request.query.day);
-    const { learn, goal } = await user(request.userId);
+    const { goal } = await user(request.userId);
     const { rows } = await db.query(
       `SELECT
-         (SELECT count(*)::int FROM favorites WHERE user_id = $1) AS favorites,
-         (SELECT count(*)::int FROM words WHERE user_id = $1 AND lang = $2) AS words,
-         (SELECT count(*)::int FROM words WHERE user_id = $1 AND lang = $2 AND (due IS NULL OR due <= $3::date)) AS "wordsDue",
-         (SELECT count(*)::int FROM notes n JOIN note_sections s ON s.id = n.section_id WHERE s.user_id = $1)
-           + (SELECT count(*)::int FROM phrase_notes WHERE user_id = $1) AS notes`,
-      [request.userId, learn, day],
+         (SELECT count(*)::int FROM favorites WHERE learning_id = ${ACTIVE}) AS favorites,
+         (SELECT count(*)::int FROM words WHERE learning_id = ${ACTIVE}) AS words,
+         (SELECT count(*)::int FROM words WHERE learning_id = ${ACTIVE} AND (due IS NULL OR due <= $2::date)) AS "wordsDue",
+         (SELECT count(*)::int FROM notes n JOIN note_sections s ON s.id = n.section_id WHERE s.learning_id = ${ACTIVE})
+           + (SELECT count(*)::int FROM phrase_notes WHERE learning_id = ${ACTIVE}) AS notes`,
+      [request.userId, day],
     );
     const { rows: days } = await db.query(
-      'SELECT day::text AS day, count FROM practice_days WHERE user_id = $1 ORDER BY day DESC LIMIT 1000',
+      `SELECT day::text AS day, count FROM practice_days WHERE learning_id = ${ACTIVE} ORDER BY day DESC LIMIT 1000`,
       [request.userId],
     );
     const review = await todaysReview(request.userId, day);
@@ -187,11 +189,11 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
 
   app.get('/api/favorites', async (request) => {
     const { rows: phrases } = await db.query(
-      `${PHRASES} JOIN favorites own ON own.phrase_id = p.id AND own.user_id = $1 ORDER BY own.created_at DESC, p.id`,
+      `${PHRASES} JOIN favorites own ON own.phrase_id = p.id AND own.learning_id = ${ACTIVE} ORDER BY own.created_at DESC, p.id`,
       [request.userId],
     );
     const { rows: items } = await db.query(
-      'SELECT item FROM favorites WHERE user_id = $1 AND item IS NOT NULL ORDER BY created_at DESC',
+      `SELECT item FROM favorites WHERE learning_id = ${ACTIVE} AND item IS NOT NULL ORDER BY created_at DESC`,
       [request.userId],
     );
     return { phrases, items: items.map(({ item }) => ({ item, ...describeItem?.(item) })) };
@@ -199,7 +201,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
 
   app.put<{ Params: { id: number } }>('/api/favorites/phrases/:id', { schema: { params: idParams } }, async (request, reply) => {
     await ownPhrase(request.userId, request.params.id);
-    await db.query('INSERT INTO favorites (user_id, phrase_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [
+    await db.query('INSERT INTO favorites (user_id, learning_id, phrase_id) SELECT id, learning_id, $2 FROM users WHERE id = $1 ON CONFLICT DO NOTHING', [
       request.userId,
       request.params.id,
     ]);
@@ -207,14 +209,14 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   });
 
   app.delete<{ Params: { id: number } }>('/api/favorites/phrases/:id', { schema: { params: idParams } }, async (request, reply) => {
-    await db.query('DELETE FROM favorites WHERE user_id = $1 AND phrase_id = $2', [request.userId, request.params.id]);
+    await db.query(`DELETE FROM favorites WHERE learning_id = ${ACTIVE} AND phrase_id = $2`, [request.userId, request.params.id]);
     reply.code(204);
   });
 
   const itemParams = { type: 'object', properties: { item: { type: 'string', maxLength: 120 } } } as const;
   app.put<{ Params: { item: string } }>('/api/favorites/items/:item', { schema: { params: itemParams } }, async (request, reply) => {
     if (!describeItem?.(request.params.item)) throw new AppError(404, 'Eso no existe.');
-    await db.query('INSERT INTO favorites (user_id, item) VALUES ($1, $2) ON CONFLICT DO NOTHING', [
+    await db.query('INSERT INTO favorites (user_id, learning_id, item) SELECT id, learning_id, $2 FROM users WHERE id = $1 ON CONFLICT DO NOTHING', [
       request.userId,
       request.params.item,
     ]);
@@ -222,7 +224,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   });
 
   app.delete<{ Params: { item: string } }>('/api/favorites/items/:item', { schema: { params: itemParams } }, async (request, reply) => {
-    await db.query('DELETE FROM favorites WHERE user_id = $1 AND item = $2', [request.userId, request.params.item]);
+    await db.query(`DELETE FROM favorites WHERE learning_id = ${ACTIVE} AND item = $2`, [request.userId, request.params.item]);
     reply.code(204);
   });
 
@@ -235,12 +237,13 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       const content = request.body.content.normalize('NFC').trim();
       if (content) {
         await db.query(
-          `INSERT INTO phrase_notes (user_id, phrase_id, content) VALUES ($1, $2, $3)
-           ON CONFLICT (user_id, phrase_id) DO UPDATE SET content = excluded.content, updated_at = now()`,
+          `INSERT INTO phrase_notes (user_id, learning_id, phrase_id, content)
+           SELECT id, learning_id, $2, $3 FROM users WHERE id = $1
+           ON CONFLICT (learning_id, phrase_id) DO UPDATE SET content = excluded.content, updated_at = now()`,
           [request.userId, request.params.id, content],
         );
       } else {
-        await db.query('DELETE FROM phrase_notes WHERE user_id = $1 AND phrase_id = $2', [request.userId, request.params.id]);
+        await db.query(`DELETE FROM phrase_notes WHERE learning_id = ${ACTIVE} AND phrase_id = $2`, [request.userId, request.params.id]);
       }
       reply.code(204);
     },
@@ -251,11 +254,11 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       `SELECT s.id::int AS id, s.name,
          coalesce((SELECT jsonb_agg(jsonb_build_object('id', n.id, 'content', n.content) ORDER BY n.id)
                    FROM notes n WHERE n.section_id = s.id), '[]') AS notes
-       FROM note_sections s WHERE s.user_id = $1 ORDER BY s.id`,
+       FROM note_sections s WHERE s.learning_id = ${ACTIVE} ORDER BY s.id`,
       [request.userId],
     );
     const { rows: phrases } = await db.query(
-      `${PHRASES} JOIN phrase_notes own ON own.phrase_id = p.id AND own.user_id = $1 ORDER BY own.updated_at DESC`,
+      `${PHRASES} JOIN phrase_notes own ON own.phrase_id = p.id AND own.learning_id = ${ACTIVE} ORDER BY own.updated_at DESC`,
       [request.userId],
     );
     return { sections, phrases };
@@ -264,7 +267,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   const nameBody = body({ name: { type: 'string', maxLength: MAX_SECTION } });
 
   app.post<{ Body: { name: string } }>('/api/note-sections', { schema: { body: nameBody } }, async (request, reply) => {
-    const { rows } = await db.query('INSERT INTO note_sections (user_id, name) VALUES ($1, $2) RETURNING id::int AS id', [
+    const { rows } = await db.query('INSERT INTO note_sections (user_id, learning_id, name) SELECT id, learning_id, $2 FROM users WHERE id = $1 RETURNING id::int AS id', [
       request.userId,
       written(cleanText(request.body.name), 'Escribe el nombre de la sección.'),
     ]);
@@ -359,15 +362,15 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     },
   );
 
-  // Words saved in the language being learned, with the phrase each one came from.
+  // Words saved in the active aprendizaje, with the phrase each one came from.
   app.get<{ Querystring: { day?: string } }>('/api/words', { schema: { querystring: dayQuery } }, async (request) => {
     const day = localDay(request.query.day);
     const { rows } = await db.query(
       `SELECT w.id::int AS id, w.word, w.lang, w.meaning, w.step, w.graded IS NULL AS fresh, w.lapsed,
          (w.due IS NULL OR w.due <= $2::date) AS due,
          (SELECT t.content FROM phrase_texts t WHERE t.phrase_id = w.phrase_id AND t.lang = w.lang) AS phrase
-       FROM words w JOIN users u ON u.id = w.user_id AND u.learn_language = w.lang
-       WHERE w.user_id = $1 ORDER BY w.created_at DESC, w.id DESC`,
+       FROM words w
+       WHERE w.learning_id = ${ACTIVE} ORDER BY w.created_at DESC, w.id DESC`,
       [request.userId, day],
     );
     return rows;
@@ -395,8 +398,9 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       if (phraseId) await ownPhrase(request.userId, phraseId);
       // Saving a word again only refreshes its meaning; what is already learned stays.
       await db.query(
-        `INSERT INTO words (user_id, word, lang, meaning, phrase_id) VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (user_id, lang, lower(word)) DO UPDATE SET meaning = excluded.meaning`,
+        `INSERT INTO words (user_id, learning_id, word, lang, meaning, phrase_id)
+         SELECT id, learning_id, $2, $3, $4, $5::bigint FROM users WHERE id = $1
+         ON CONFLICT (learning_id, lang, lower(word)) DO UPDATE SET meaning = excluded.meaning`,
         [request.userId, word, request.body.lang, meaning, phraseId ?? null],
       );
       reply.code(204);

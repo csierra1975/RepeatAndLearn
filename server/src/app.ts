@@ -7,6 +7,7 @@ import { bookRoutes } from './books.js';
 import { noDictionary, type Dictionary } from './dictionary.js';
 import { notebookRoutes, type DescribeItem } from './notebook.js';
 import { grammarRoutes, grammarItem } from './grammar.js';
+import { learningRoutes } from './learnings.js';
 import { practiceRoutes } from './practice.js';
 import type { Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
@@ -68,6 +69,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   practiceRoutes(app, db, recognizer, translator);
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
+  learningRoutes(app, db);
   app.addHook('onClose', async () => {
     await translations.close();
   });

@@ -18,8 +18,6 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS correction boolean NOT NULL DEFAULT f
 -- How the app looks.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS theme text NOT NULL DEFAULT 'entrenador';
 ALTER TABLE users ADD COLUMN IF NOT EXISTS mode text NOT NULL DEFAULT 'dia';
--- Phrases and words to practise each day.
-ALTER TABLE users ADD COLUMN IF NOT EXISTS daily_goal int NOT NULL DEFAULT 30;
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
@@ -105,28 +103,62 @@ CREATE TABLE IF NOT EXISTS imports (
   payload jsonb NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+-- An aprendizaje: from the language spoken to the one being learned. One per pair of languages; users
+-- keeps which one is active and, in speak_language and learn_language, the direction being practised.
+CREATE TABLE IF NOT EXISTS learnings (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  base_language text NOT NULL,
+  target_language text NOT NULL,
+  -- Phrases and words to practise each day.
+  daily_goal int NOT NULL DEFAULT 30,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  CHECK (base_language <> target_language)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS learnings_pair
+  ON learnings (user_id, least(base_language, target_language), greatest(base_language, target_language));
+ALTER TABLE users ADD COLUMN IF NOT EXISTS learning_id uuid REFERENCES learnings ON DELETE SET NULL;
+-- Accounts from before: the pair they are practising, and one more for each other pair with results.
+UPDATE users SET learn_language = CASE WHEN speak_language = 'en' THEN 'es' ELSE 'en' END
+  WHERE speak_language = learn_language;
+INSERT INTO learnings (user_id, base_language, target_language)
+  SELECT id, speak_language, learn_language FROM users WHERE learning_id IS NULL
+  ON CONFLICT DO NOTHING;
+INSERT INTO learnings (user_id, base_language, target_language)
+  SELECT r.user_id, r.speak, r.learn
+  FROM (SELECT user_id, speak, learn FROM practice_runs UNION SELECT user_id, speak, learn FROM phrase_reviews) r
+  JOIN users u ON u.id = r.user_id AND u.learning_id IS NULL
+  WHERE r.speak <> r.learn
+  ON CONFLICT DO NOTHING;
+UPDATE users u SET learning_id = l.id FROM learnings l
+  WHERE u.learning_id IS NULL AND l.user_id = u.id
+    AND least(l.base_language, l.target_language) = least(u.speak_language, u.learn_language)
+    AND greatest(l.base_language, l.target_language) = greatest(u.speak_language, u.learn_language);
 -- A practice of phrases from several books (favourites, today's review) has no book.
 ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
 -- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).
 CREATE TABLE IF NOT EXISTS favorites (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
   phrase_id bigint REFERENCES phrases ON DELETE CASCADE,
   item text,
   created_at timestamptz NOT NULL DEFAULT now(),
   CHECK ((phrase_id IS NULL) <> (item IS NULL)),
-  UNIQUE (user_id, phrase_id),
-  UNIQUE (user_id, item)
+  UNIQUE (learning_id, phrase_id),
+  UNIQUE (learning_id, item)
 );
 CREATE TABLE IF NOT EXISTS phrase_notes (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
   phrase_id bigint NOT NULL REFERENCES phrases ON DELETE CASCADE,
   content text NOT NULL,
   updated_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (user_id, phrase_id)
+  PRIMARY KEY (learning_id, phrase_id)
 );
 CREATE TABLE IF NOT EXISTS note_sections (
   id bigserial PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
   name text NOT NULL
 );
 CREATE TABLE IF NOT EXISTS notes (
@@ -138,6 +170,7 @@ CREATE TABLE IF NOT EXISTS notes (
 CREATE TABLE IF NOT EXISTS words (
   id bigserial PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
   word text NOT NULL,
   lang text NOT NULL,
   meaning text NOT NULL,
@@ -148,12 +181,13 @@ CREATE TABLE IF NOT EXISTS words (
   lapsed boolean NOT NULL DEFAULT false,
   created_at timestamptz NOT NULL DEFAULT now()
 );
-CREATE UNIQUE INDEX IF NOT EXISTS words_once ON words (user_id, lang, lower(word));
+CREATE UNIQUE INDEX IF NOT EXISTS words_once ON words (learning_id, lang, lower(word));
 CREATE TABLE IF NOT EXISTS practice_days (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
   day date NOT NULL,
   count int NOT NULL,
-  PRIMARY KEY (user_id, day)
+  PRIMARY KEY (learning_id, day)
 );
 `;
 

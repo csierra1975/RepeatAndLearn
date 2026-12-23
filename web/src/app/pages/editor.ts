@@ -112,7 +112,7 @@ export class EditorPage implements OnInit {
   });
   protected readonly language = signal('');
   protected readonly baseLanguage = computed(
-    () => this.book()?.baseLanguage ?? (this.language() || this.session.profile()?.speakLanguage || 'es'),
+    () => this.book()?.baseLanguage ?? (this.language() || this.session.learning()?.baseLanguage || 'es'),
   );
   protected readonly text = signal('');
   protected readonly lines = computed(() => this.text().split('\n').filter((line) => line.trim()));

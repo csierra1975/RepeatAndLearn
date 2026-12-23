@@ -219,7 +219,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     }
   }
 
-  app.get('/api/languages', async () => LANGUAGES);
+  // Public: the languages are chosen when the account is created.
+  app.get('/api/languages', { config: { public: true } }, async () => LANGUAGES);
 
   app.get<{ Querystring: { day?: string } }>(
     '/api/books',

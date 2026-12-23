@@ -162,6 +162,14 @@ export class PracticePage implements OnInit {
   private stale = false;
 
   constructor() {
+    // Favourites, notes and what is due belong to the aprendizaje, so another one reads them again.
+    let saved = this.session.pairSaved();
+    effect(() => {
+      const now = this.session.pairSaved();
+      if (now === saved) return;
+      saved = now;
+      untracked(() => void this.attempt(() => this.load(this.data()?.page ?? 1)));
+    });
     // A new page, order, language or a correction stops the playback.
     effect(() => {
       const tracks = this.tracks();
