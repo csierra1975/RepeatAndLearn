@@ -23,7 +23,7 @@ export interface Dictionary {
 /** Without a dictionary every word is left to the translator. */
 export const noDictionary: Dictionary = { lookup: async () => null };
 
-const PAIRS = ['es-en', 'en-es', 'es-de', 'de-es', 'en-de', 'de-en'];
+const PAIRS = ['es-en', 'en-es', 'es-de', 'de-es', 'en-de', 'de-en', 'es-fr', 'fr-es', 'en-fr', 'fr-en', 'de-fr', 'fr-de'];
 const PARTS: Record<string, string> = {
   Noun: 'nombre',
   Verb: 'verbo',

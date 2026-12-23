@@ -24,6 +24,7 @@ VOICES = {
     "es": os.environ.get("VOICE_ES", "es_ES-davefx-medium"),
     "en": os.environ.get("VOICE_EN", "en_GB-cori-medium"),
     "de": os.environ.get("VOICE_DE", "de_DE-thorsten-medium"),
+    "fr": os.environ.get("VOICE_FR", "fr_FR-siwis-medium"),
 }
 lock = threading.Lock()  # one phrase at a time: the models use every core
 

@@ -43,8 +43,10 @@ const PHRASES = `
   JOIN (
     SELECT *, (row_number() OVER (
       PARTITION BY collection
-      ORDER BY array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
+      ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
     FROM books WHERE owner_id = $1
+    UNION ALL
+    SELECT *, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
   ) b ON b.id = p.book_id`;
 
 /** Adds to the phrases of a book whether they are favourites and the person's note on them. */
@@ -105,7 +107,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
 
   async function ownPhrase(userId: string, phraseId: number) {
     const { rows } = await db.query(
-      'SELECT 1 FROM phrases p JOIN books b ON b.id = p.book_id WHERE p.id = $1 AND b.owner_id = $2',
+      'SELECT 1 FROM phrases p JOIN books b ON b.id = p.book_id WHERE p.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL)',
       [phraseId, userId],
     );
     if (!rows.length) throw new AppError(404, 'Esa frase no existe.');

@@ -134,6 +134,31 @@ UPDATE users u SET learning_id = l.id FROM learnings l
   WHERE u.learning_id IS NULL AND l.user_id = u.id
     AND least(l.base_language, l.target_language) = least(u.speak_language, u.learn_language)
     AND greatest(l.base_language, l.target_language) = greatest(u.speak_language, u.learn_language);
+-- The language the person speaks. One for the whole account.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS base_language text;
+UPDATE users u SET base_language = coalesce((SELECT l.base_language FROM learnings l WHERE l.id = u.learning_id), u.speak_language)
+  WHERE u.base_language IS NULL;
+-- A book is a draft until it is closed; «targets» are the languages it is translated into.
+ALTER TABLE books ADD COLUMN IF NOT EXISTS closed boolean NOT NULL DEFAULT true;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS targets text[] NOT NULL DEFAULT '{}';
+-- The ready-made books of situations belong to nobody: everybody reads them and nobody changes them.
+ALTER TABLE books ALTER COLUMN owner_id DROP NOT NULL;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS situation text UNIQUE;
+-- An aprendizaje, as people see it: a title, a language and the books chosen for it. Its favourites,
+-- notes and progress are those of the language, in «learnings», shared with the others of that language.
+CREATE TABLE IF NOT EXISTS courses (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
+  title text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS courses_owner ON courses (user_id, created_at);
+CREATE TABLE IF NOT EXISTS course_books (
+  course_id uuid NOT NULL REFERENCES courses ON DELETE CASCADE,
+  book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,
+  PRIMARY KEY (course_id, book_id)
+);
 -- A practice of phrases from several books (favourites, today's review) has no book.
 ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
 -- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).

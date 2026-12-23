@@ -21,6 +21,7 @@ const app = await buildApp({
   mailer: smtpMailer(env('SMTP_URL', 'smtp://127.0.0.1:1025'), env('MAIL_FROM', 'RepeatAndLearn <no-reply@localhost>')),
   appUrl: env('APP_URL', `http://localhost:${port}`),
   logger: true,
+  situationsDir: fromHere('../content/situations'),
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
   webRoot: fromHere('../../web/dist/web/browser'),
 });

@@ -108,7 +108,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
   async function ownedBook(userId: string, bookId: string) {
     if (UUID.test(bookId)) {
       const { rows } = await db.query(
-        'SELECT id, phrases_per_page AS "perPage" FROM books WHERE id = $1 AND owner_id = $2',
+        'SELECT id, phrases_per_page AS "perPage" FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL)',
         [bookId, userId],
       );
       if (rows[0]) return rows[0] as { id: string; perPage: number };
@@ -170,7 +170,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
         `SELECT p.id, s.content AS source, t.content AS target FROM phrases p
          JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = $3
          JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $4
-         JOIN books b ON b.id = p.book_id AND b.owner_id = $5
+         JOIN books b ON b.id = p.book_id AND (b.owner_id = $5 OR b.owner_id IS NULL)
          WHERE CASE WHEN $1::uuid IS NULL THEN p.id::text = $2 ELSE p.book_id = $1 AND p.code = $2 END`,
         [run.bookId, request.params.code, run.speak, run.learn, request.userId],
       );

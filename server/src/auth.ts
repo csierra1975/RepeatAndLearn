@@ -40,6 +40,7 @@ const registration = {
   ...credentials,
   properties: {
     ...credentials.properties,
+    baseLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
     speakLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
     learnLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
   },
@@ -76,7 +77,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT u.email, u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
+      `SELECT u.email, u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
               u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
@@ -114,7 +115,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     throw new AppError(401, 'Entra en tu cuenta para continuar.');
   });
 
-  app.post<{ Body: { email: string; password: string; speakLanguage?: string; learnLanguage?: string } }>(
+  app.post<{ Body: { email: string; password: string; baseLanguage?: string; speakLanguage?: string; learnLanguage?: string } }>(
     '/api/auth/register',
     { config: { public: true }, schema: { body: registration } },
     async (request, reply) => {
@@ -122,7 +123,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AppError(400, 'El correo no es válido.');
       checkNewPassword(request.body.password);
       const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
-      const { speakLanguage = 'es', learnLanguage = speakLanguage === 'en' ? 'es' : 'en' } = request.body;
+      const speakLanguage = request.body.baseLanguage ?? request.body.speakLanguage ?? 'es';
+      const learnLanguage = request.body.learnLanguage ?? (speakLanguage === 'en' ? 'es' : 'en');
       const userId = await transaction(db, async (tx) => {
         const { rows } = await tx.query(
           'INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id',
@@ -130,6 +132,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         );
         if (!rows[0]) throw new AppError(409, 'Ya existe una cuenta con ese correo.');
         await useLanguages(tx, rows[0].id, speakLanguage, learnLanguage);
+        await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [rows[0].id, speakLanguage]);
         return rows[0].id as string;
       });
       await startSession(reply, userId);
