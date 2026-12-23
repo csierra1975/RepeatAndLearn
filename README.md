@@ -24,7 +24,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Repaso de hoy (fallos, favoritas y palabras), objetivo diario y racha.
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
-- Gramática inglesa explicada en español o en inglés, por ficha o por párrafo: temas de A1 a B1, 150 phrasal verbs y verbos irregulares, con audio. El contenido está en `server/content/grammar` y todavía no lo ha revisado nadie más.
+- Gramática inglesa explicada en español o en inglés, por ficha o por párrafo: temas de A1 a C2, 150 phrasal verbs, idioms y verbos irregulares, con audio, notas y repaso con tarjetas. Desde una frase inglesa de un libro se puede ver qué tiene que ver con la guía (por patrones, sin ningún modelo). El contenido está en `server/content/grammar` y todavía no lo ha revisado nadie más.
 
 La primera palabra que se consulta en cada par de idiomas descarga su diccionario (de 7 a 28 MB) en `data/dictionaries`.
 

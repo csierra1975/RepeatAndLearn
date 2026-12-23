@@ -45,6 +45,18 @@ export interface Phrasal {
   en: string;
   es: string;
 }
+export interface Idiom {
+  id: string;
+  text: string;
+  level: string;
+  meaning: string;
+  en: string;
+  es: string;
+}
+export interface Match {
+  topics: { id: string; title: string; level: string }[];
+  expressions: { key: string; text: string; meaning: string }[];
+}
 export interface Irregular {
   id: string;
   base: string;
@@ -60,6 +72,8 @@ export class Grammar {
   guide = () => firstValueFrom(this.http.get<{ blocks: GrammarBlock[] }>('/api/grammar'));
   topic = (id: string) => firstValueFrom(this.http.get<Topic>(`/api/grammar/topics/${encodeURIComponent(id)}`));
   phrasals = () => firstValueFrom(this.http.get<Phrasal[]>('/api/grammar/phrasal-verbs'));
+  idioms = () => firstValueFrom(this.http.get<Idiom[]>('/api/grammar/idioms'));
+  match = (text: string) => firstValueFrom(this.http.get<Match>('/api/grammar/match', { params: { text } }));
   irregulars = () => firstValueFrom(this.http.get<Irregular[]>('/api/grammar/irregular-verbs'));
 }
 

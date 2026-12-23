@@ -1,0 +1,492 @@
+{
+"id": "b2",
+"name": "Intermedio alto",
+"summary": "condicionales avanzados, wish, modales en pasado, pasiva",
+"topics": [
+{
+"id": "cond-tercero",
+"title": "Tercer condicional",
+"level": "B2",
+"summary": "Lo que habría pasado si las cosas hubieran sido distintas.",
+"when": [
+"Para imaginar un pasado que no ocurrió, y sus consecuencias.",
+"Se usa mucho para lamentar o criticar algo que ya no tiene arreglo."
+],
+"form": [
+[
+"Estructura",
+"{If} + {past perfect}, {would have} + participio"
+],
+[
+"Posibilidad",
+"{could have / might have} en lugar de {would have}"
+],
+[
+"Orden",
+"Si la parte con {if} va detrás, no lleva coma"
+]
+],
+"examples": [
+[
+"If I had known, I would have called you.",
+"Si lo hubiera sabido, te habría llamado."
+],
+[
+"We might have won if he had played.",
+"Puede que hubiéramos ganado si hubiera jugado."
+],
+[
+"She wouldn't have left if you had asked her to stay.",
+"No se habría ido si le hubieras pedido que se quedara."
+]
+],
+"mistakes": [
+[
+"If I would have known, I would have gone.",
+"If I had known, I would have gone.",
+"Detrás de {if} no va {would}."
+]
+],
+"related": [
+"cond-segundo",
+"cond-mixtos",
+"past-perfect"
+]
+},
+{
+"id": "cond-mixtos",
+"title": "Condicionales mixtos",
+"level": "B2",
+"summary": "Mezclar pasado y presente en la misma condición.",
+"when": [
+"Para un hecho pasado que tiene consecuencias ahora.",
+"Y al revés: para una forma de ser de ahora que habría cambiado algo en el pasado."
+],
+"form": [
+[
+"Pasado → presente",
+"{If} + {past perfect}, {would} + infinitivo"
+],
+[
+"Presente → pasado",
+"{If} + pasado simple, {would have} + participio"
+]
+],
+"examples": [
+[
+"If I had taken that job, I would live in London now.",
+"Si hubiera cogido aquel trabajo, ahora viviría en Londres."
+],
+[
+"If he weren't so shy, he would have spoken to her.",
+"Si no fuera tan tímido, le habría hablado."
+],
+[
+"I wouldn't be tired if I had slept last night.",
+"No estaría cansado si hubiera dormido anoche."
+]
+],
+"mistakes": [
+[
+"If I had slept, I wouldn't have been tired now.",
+"If I had slept, I wouldn't be tired now.",
+"Con {now} la consecuencia es presente: {would} + infinitivo."
+]
+],
+"related": [
+"cond-tercero",
+"cond-segundo"
+]
+},
+{
+"id": "wish",
+"title": "Wish e if only",
+"level": "B2",
+"summary": "Expresar deseos y lamentos: ojalá.",
+"when": [
+"Para desear que algo fuera distinto ahora, o lamentar algo del pasado.",
+"{If only} significa lo mismo que {I wish}, con más fuerza."
+],
+"form": [
+[
+"Sobre el presente",
+"{I wish} + pasado: {I wish I had more time.}"
+],
+[
+"Sobre el pasado",
+"{I wish} + {past perfect}: {I wish I had gone.}"
+],
+[
+"Queja",
+"{I wish} + {would}: {I wish you would listen.}"
+]
+],
+"examples": [
+[
+"I wish I could drive.",
+"Ojalá supiera conducir."
+],
+[
+"I wish I hadn't said that.",
+"Ojalá no hubiera dicho eso."
+],
+[
+"If only it would stop raining!",
+"¡Ojalá dejara de llover!"
+]
+],
+"mistakes": [
+[
+"I wish I have a car.",
+"I wish I had a car.",
+"El deseo sobre el presente va en pasado."
+],
+[
+"I wish you pass the exam.",
+"I hope you pass the exam.",
+"Para algo posible en el futuro se usa {hope}."
+]
+],
+"related": [
+"cond-segundo",
+"cond-tercero",
+"unreal-past"
+]
+},
+{
+"id": "modales-pasado",
+"title": "Modales en pasado",
+"level": "B2",
+"summary": "Deducir o criticar lo que ya pasó.",
+"when": [
+"Para deducir lo que seguramente, quizá o imposiblemente pasó.",
+"{Should have} sirve para decir que algo debió hacerse y no se hizo."
+],
+"form": [
+[
+"Casi seguro que sí",
+"{must have} + participio"
+],
+[
+"Quizá",
+"{might have / may have / could have} + participio"
+],
+[
+"Seguro que no",
+"{can't have / couldn't have} + participio"
+],
+[
+"Reproche",
+"{should have / shouldn't have} + participio"
+]
+],
+"examples": [
+[
+"You must have been exhausted.",
+"Debiste de acabar agotado."
+],
+[
+"She might have missed the bus.",
+"Puede que haya perdido el autobús."
+],
+[
+"He can't have seen us.",
+"Es imposible que nos haya visto."
+],
+[
+"I should have booked earlier.",
+"Debería haber reservado antes."
+]
+],
+"mistakes": [
+[
+"I should have went.",
+"I should have gone.",
+"Detrás de {have} va el participio."
+],
+[
+"You must of forgotten.",
+"You must have forgotten.",
+"Suena como {of}, pero es {have}."
+]
+],
+"related": [
+"may-might",
+"should",
+"must-have-to"
+]
+},
+{
+"id": "perfect-continuous",
+"title": "Perfect continuous",
+"level": "B2",
+"summary": "Actividades que duran hasta un momento.",
+"when": [
+"El {present perfect continuous} cuenta algo que empezó antes y sigue, o que acaba de parar y se nota.",
+"El {past perfect continuous} hace lo mismo respecto a un momento del pasado."
+],
+"form": [
+[
+"Presente",
+"{have/has been} + verbo en {-ing}"
+],
+[
+"Pasado",
+"{had been} + verbo en {-ing}"
+],
+[
+"Duración",
+"{for} + periodo, {since} + momento de inicio"
+]
+],
+"examples": [
+[
+"I have been waiting for an hour.",
+"Llevo una hora esperando."
+],
+[
+"Why are you wet? I've been running.",
+"¿Por qué estás mojado? He estado corriendo."
+],
+[
+"They had been living there for years when we met.",
+"Llevaban años viviendo allí cuando nos conocimos."
+]
+],
+"mistakes": [
+[
+"I am working here since May.",
+"I have been working here since May.",
+"Lo que empezó antes y sigue no va en presente."
+],
+[
+"I have been knowing him for years.",
+"I have known him for years.",
+"Los verbos de estado, como {know}, no van en continuo."
+]
+],
+"related": [
+"present-perfect",
+"past-perfect",
+"present-continuous"
+]
+},
+{
+"id": "futuro-avanzado",
+"title": "Futuro continuo y futuro perfecto",
+"level": "B2",
+"summary": "Lo que estará pasando o ya habrá terminado.",
+"when": [
+"El futuro continuo mira algo que estará en marcha en un momento futuro.",
+"El futuro perfecto mira algo que estará terminado antes de ese momento."
+],
+"form": [
+[
+"Continuo",
+"{will be} + verbo en {-ing}"
+],
+[
+"Perfecto",
+"{will have} + participio"
+],
+[
+"Plazo",
+"{by} significa «para entonces»: {by Friday}"
+]
+],
+"examples": [
+[
+"This time tomorrow I'll be flying to Dublin.",
+"Mañana a estas horas estaré volando a Dublín."
+],
+[
+"By June we will have finished the course.",
+"Para junio habremos terminado el curso."
+],
+[
+"Will you be using the car tonight?",
+"¿Vas a usar el coche esta noche?"
+]
+],
+"mistakes": [
+[
+"I will finish it until Friday.",
+"I will have finished it by Friday.",
+"Para un plazo se usa {by}, no {until}."
+]
+],
+"related": [
+"will",
+"going-to"
+]
+},
+{
+"id": "pasiva-avanzada",
+"title": "Pasiva avanzada",
+"level": "B2",
+"summary": "La pasiva en todos los tiempos y para contar lo que se dice.",
+"when": [
+"Para cambiar el foco a quien recibe la acción, en cualquier tiempo.",
+"En noticias y textos formales: «se dice que», «se cree que»."
+],
+"form": [
+[
+"Tiempos",
+"{is being done · has been done · will be done · had been done}"
+],
+[
+"Impersonal",
+"{It is said that he is rich.}"
+],
+[
+"Con sujeto",
+"{He is said to be rich. / He is said to have left.}"
+],
+[
+"Dos complementos",
+"{I was given a map.}"
+]
+],
+"examples": [
+[
+"The road is being repaired.",
+"Están arreglando la carretera."
+],
+[
+"She is thought to speak five languages.",
+"Se cree que habla cinco idiomas."
+],
+[
+"We were told to wait outside.",
+"Nos dijeron que esperáramos fuera."
+]
+],
+"mistakes": [
+[
+"It was given to me a prize.",
+"I was given a prize.",
+"La persona que recibe puede ser el sujeto."
+],
+[
+"The house is building.",
+"The house is being built.",
+"La pasiva en continuo es {being} + participio."
+]
+],
+"related": [
+"pasiva",
+"causativo"
+]
+},
+{
+"id": "causativo",
+"title": "Have something done",
+"level": "B2",
+"summary": "Encargar que otra persona haga algo.",
+"when": [
+"Cuando no lo haces tú: te cortan el pelo, te arreglan el coche.",
+"También para desgracias: {He had his wallet stolen.}"
+],
+"form": [
+[
+"Estructura",
+"{have} + cosa + participio"
+],
+[
+"Informal",
+"{get} + cosa + participio"
+],
+[
+"Pedir a alguien",
+"{have someone do / get someone to do}"
+]
+],
+"examples": [
+[
+"I had my hair cut yesterday.",
+"Ayer me corté el pelo en la peluquería."
+],
+[
+"We're getting the kitchen painted.",
+"Nos están pintando la cocina."
+],
+[
+"I'll get my brother to help.",
+"Le pediré a mi hermano que ayude."
+]
+],
+"mistakes": [
+[
+"I cut my hair at the hairdresser's.",
+"I had my hair cut at the hairdresser's.",
+"Con el verbo solo, lo haces tú."
+]
+],
+"related": [
+"pasiva",
+"pasiva-avanzada"
+]
+},
+{
+"id": "verbos-estilo-indirecto",
+"title": "Verbos para contar lo que se dijo",
+"level": "B2",
+"summary": "Alternativas a say y tell: suggest, admit, warn…",
+"when": [
+"Para resumir la intención de lo dicho sin repetir las palabras."
+],
+"form": [
+[
+"Con {to}",
+"{offer, refuse, promise, agree} + {to do}"
+],
+[
+"Persona y {to}",
+"{ask, tell, warn, remind, advise} + alguien + {to do}"
+],
+[
+"Con {-ing}",
+"{suggest, admit, deny, recommend} + {doing}"
+],
+[
+"Con preposición",
+"{apologise for, insist on, accuse someone of} + {doing}"
+]
+],
+"examples": [
+[
+"He offered to drive us home.",
+"Se ofreció a llevarnos a casa."
+],
+[
+"She reminded me to lock the door.",
+"Me recordó que cerrara la puerta."
+],
+[
+"They suggested taking the train.",
+"Propusieron coger el tren."
+],
+[
+"He apologised for being late.",
+"Pidió perdón por llegar tarde."
+]
+],
+"mistakes": [
+[
+"He suggested me to go.",
+"He suggested that I go.",
+"{Suggest} no admite persona + {to}."
+],
+[
+"She explained me the problem.",
+"She explained the problem to me.",
+"{Explain} necesita {to} delante de la persona."
+]
+],
+"related": [
+"estilo-indirecto",
+"gerundio-infinitivo"
+]
+}
+]
+}

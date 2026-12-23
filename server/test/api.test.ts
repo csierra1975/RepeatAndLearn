@@ -544,7 +544,7 @@ describe('grammar', () => {
     assert.equal((await call('GET', '/api/grammar')).status, 401);
     const cookie = await register('grammar@example.com');
     const guide = await call('GET', '/api/grammar', cookie);
-    assert.equal(guide.body.blocks.length, 8);
+    assert.equal(guide.body.blocks.length, 11);
     const topic = await call('GET', '/api/grammar/topics/cond-primero', cookie);
     assert.equal(topic.body.es.block, 'Condicionales');
     assert.equal(topic.body.en.title, 'First conditional');
@@ -562,6 +562,15 @@ describe('grammar', () => {
     assert.equal(example.response.body, 'en:If it rains, I will stay at home.');
     const verb = await call('GET', '/api/grammar/irregular-verbs/learn/audio', cookie);
     assert.equal(verb.response.body, 'en:learn, learnt or learned, learnt or learned.');
+    assert.equal((await call('GET', '/api/grammar/idioms/a-piece-of-cake/audio', cookie)).status, 200);
+    const match = await call('GET', `/api/grammar/match?text=${encodeURIComponent('I gave up.')}`, cookie);
+    assert.equal(match.body.expressions[0].key, 'phrasal:give-up');
+    assert.equal((await call('PUT', '/api/notes/items/idiom%3Aby-heart', cookie, { content: 'repasar' })).status, 204);
+    assert.equal((await call('PUT', '/api/notes/items/idiom%3Ano-such', cookie, { content: 'x' })).status, 404);
+    const [note] = (await call('GET', '/api/notes', cookie)).body.items;
+    assert.deepEqual([note.item, note.content, note.text], ['idiom:by-heart', 'repasar', 'by heart']);
+    await call('PUT', '/api/notes/items/idiom%3Aby-heart', cookie, { content: '' });
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body.items, []);
     assert.equal((await call('GET', '/api/grammar/phrasal-verbs/give-up/audio', cookie)).status, 200);
     assert.equal((await call('GET', '/api/grammar/topics/cond-primero/audio/99', cookie)).status, 404);
     assert.equal((await call('GET', '/api/grammar/topics/nope', cookie)).status, 404);
@@ -592,7 +601,7 @@ describe('aprendizajes', () => {
     assert.deepEqual(await pairs(cookie), ['es-en', 'es-de']);
     const empty = (await call('GET', `/api/notebook?day=${today}`, cookie)).body;
     assert.deepEqual([empty.favorites, empty.words, empty.notes, empty.today], [0, 0, 0, 0]);
-    assert.deepEqual((await call('GET', '/api/notes', cookie)).body, { sections: [], phrases: [] });
+    assert.deepEqual((await call('GET', '/api/notes', cookie)).body, { sections: [], phrases: [], items: [] });
     assert.deepEqual((await call('GET', '/api/words', cookie)).body, []);
     const [phrase] = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body.phrases;
     assert.deepEqual([phrase.favorite, phrase.note], [false, '']);

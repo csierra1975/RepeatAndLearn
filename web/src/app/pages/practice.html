@@ -151,6 +151,9 @@
             <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" title="Más">⋯</summary>
             <div (click)="closeMenu($event, true)">
               <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button>
+              @if (session.hasGrammar() && phrase.text['en']) {
+                <button type="button" (click)="lookInGrammar(phrase)">Ver en la gramática</button>
+              }
               @if (!mixed() && !book()?.standard) {
                 <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>
                 <button type="button" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
@@ -305,6 +308,21 @@
           <h2 id="dialog-title">¿Borrar esta frase?</h2>
           <p>{{ original(current.phrase) }}</p>
         }
+        @case ('grammar') {
+          <h2 id="dialog-title">En la gramática</h2>
+          <p class="hint" lang="en">{{ current.text }}</p>
+          @for (topic of current.match.topics; track topic.id) {
+            <a class="button" [routerLink]="['/gramatica', topic.id]">{{ topic.title }} <span class="badge">{{ topic.level }}</span></a>
+          }
+          @for (item of current.match.expressions; track item.key) {
+            <p><strong lang="en">{{ item.text }}</strong>: {{ item.meaning }}</p>
+          }
+          @if (!current.match.topics.length && !current.match.expressions.length) {
+            <p>No se ha reconocido nada de la guía en esta frase. <a routerLink="/gramatica">Abrir la gramática</a></p>
+          } @else {
+            <p class="hint">Se reconoce por patrones: puede faltar o sobrar algo.</p>
+          }
+        }
         @case ('resume') {
           <h2 id="dialog-title">¿Por dónde sigo?</h2>
           <button type="button" class="primary" (click)="resume(current.next)">Desde la frase {{ numberOf(current.next) }}</button>
@@ -313,8 +331,8 @@
       }
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
-        <button type="button" (click)="close()">Cancelar</button>
-        @if (current.kind !== 'resume') {
+        <button type="button" (click)="close()">{{ current.kind === 'grammar' ? 'Cerrar' : 'Cancelar' }}</button>
+        @if (current.kind !== 'resume' && current.kind !== 'grammar') {
           <button class="primary">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
         }
       </div>

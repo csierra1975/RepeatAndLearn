@@ -5,6 +5,8 @@ import { errorMessage } from '../api';
 import { favoriteItems } from '../favorite-items';
 import { Grammar, GuideLang, Topic } from '../grammar-api';
 import { speaker } from '../speaker';
+import { GrammarNoteBox } from '../grammar-note';
+import { grammarNotes } from '../grammar-notes';
 
 const KEY = 'grammar-lang';
 const WORDS = {
@@ -21,11 +23,11 @@ function storedLang(): GuideLang {
 }
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [NgTemplateOutlet, RouterLink, GrammarNoteBox],
   template: `
     <div class="page">
       <a class="link back" routerLink="/gramatica">Volver a Gramática</a>
-      <p role="alert" class="error">{{ error() || voice.error() || stars.error() }}</p>
+      <p role="alert" class="error">{{ error() || voice.error() || stars.error() || notes.error() }}</p>
 
       @if (topic(); as topic) {
         <header>
@@ -117,6 +119,7 @@ function storedLang(): GuideLang {
           </div>
 
           <aside class="side stack">
+            <app-grammar-note [item]="'topic:' + topic.id" [notes]="notes" />
             <h2>{{ words().related }}</h2>
             <div class="row">
               @for (other of topic.related; track other.id) {
@@ -136,6 +139,7 @@ export class GrammarTopicPage {
   protected readonly error = signal('');
   protected readonly voice = speaker();
   protected readonly stars = favoriteItems();
+  protected readonly notes = grammarNotes();
   /** The language of the whole page, remembered on this device. */
   protected readonly lang = signal<GuideLang>(storedLang());
   /** Paragraphs shown in the other language. */
