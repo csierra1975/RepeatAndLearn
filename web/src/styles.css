@@ -275,7 +275,8 @@ button, .button {
 button.primary, .button.primary { background: var(--brand); color: var(--on-brand); font-weight: 700; }
 button:active:not(:disabled), a.button:active { transform: translateY(1px); }
 .start { align-self: flex-start; }
-button:disabled { background: var(--off); border-color: var(--off); color: var(--muted); cursor: default; }
+/* Faded as well: round, pressed-key and panel buttons keep their own fill. */
+button:disabled { background: var(--off); border-color: var(--off); color: var(--muted); opacity: 0.5; cursor: default; }
 button.link, a.link {
   display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0;
   color: var(--link); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
@@ -447,6 +448,7 @@ app-line-chart { display: block; }
   .row[role='group'] { width: 100%; gap: 6px; }
   .row[role='group'] .chip { flex: 1 1 auto; padding: 0 8px; font-size: 14px; white-space: nowrap; }
   .trainer { padding: 18px; gap: 14px; }
+  .row.center { gap: 10px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
