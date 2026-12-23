@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
 import { openDb } from './db.js';
+import { wikdictDictionary } from './dictionary.js';
 import { smtpMailer } from './mail.js';
 import { whisperRecognizer } from './recognizer.js';
 import { piperSpeech } from './speech.js';
@@ -16,6 +17,7 @@ const app = await buildApp({
   speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8002'), env('AUDIO_DIR', fromHere('../../data/audio'))),
   recognizer: whisperRecognizer(env('WHISPER_URL', 'http://127.0.0.1:8001')),
   translator: opusTranslator(env('MODELS_DIR', fromHere('../../data/models'))),
+  dictionary: wikdictDictionary(env('DICTIONARY_DIR', fromHere('../../data/dictionaries'))),
   mailer: smtpMailer(env('SMTP_URL', 'smtp://127.0.0.1:1025'), env('MAIL_FROM', 'RepeatAndLearn <no-reply@localhost>')),
   appUrl: env('APP_URL', `http://localhost:${port}`),
   logger: true,
