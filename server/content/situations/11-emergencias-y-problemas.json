@@ -1,0 +1,394 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Emergencias y problemas",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¡Socorro!",
+        "en": "Help!"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¡Ayúdeme, por favor!",
+        "en": "Please help me!"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¡Cuidado!",
+        "en": "Watch out!"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¡Fuego!",
+        "en": "Fire!"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¡Al ladrón!",
+        "en": "Stop, thief!"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "Llame a una ambulancia.",
+        "en": "Call an ambulance."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "Llamen a la policía.",
+        "en": "Call the police."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "Avisen a los bomberos.",
+        "en": "Call the fire brigade."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "Necesito un médico.",
+        "en": "I need a doctor."
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¿Dónde está el hospital más cercano?",
+        "en": "Where's the nearest hospital?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Pedir ayuda",
+      "text": {
+        "es": "¿Dónde está la salida de emergencia?",
+        "en": "Where's the emergency exit?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Ha habido un accidente.",
+        "en": "There's been an accident."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Hay una persona herida.",
+        "en": "Someone's been hurt."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "No respira.",
+        "en": "They're not breathing."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Se ha desmayado.",
+        "en": "They've fainted."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Está sangrando mucho.",
+        "en": "They're bleeding heavily."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Me he caído.",
+        "en": "I've had a fall."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Creo que me he roto el brazo.",
+        "en": "I think I've broken my arm."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "No lo muevan.",
+        "en": "Don't move him."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "¿Cuál es la dirección exacta?",
+        "en": "What's the exact address?"
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "Estamos en la calle Real, número diez.",
+        "en": "We're at number ten, Real Street."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "La ambulancia está en camino.",
+        "en": "The ambulance is on its way."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Accidentes y urgencias",
+      "text": {
+        "es": "No cuelgue.",
+        "en": "Stay on the line."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Me han robado la cartera.",
+        "en": "My wallet has been stolen."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Me han quitado el bolso.",
+        "en": "Someone's snatched my bag."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Han entrado en mi coche.",
+        "en": "My car has been broken into."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "He perdido el pasaporte.",
+        "en": "I've lost my passport."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Me he dejado el móvil en un taxi.",
+        "en": "I've left my phone in a taxi."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Quiero poner una denuncia.",
+        "en": "I'd like to report a crime."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "¿Cuándo ha ocurrido?",
+        "en": "When did it happen?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Hace una media hora.",
+        "en": "About half an hour ago."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "¿Puede describir a la persona?",
+        "en": "Can you describe the person?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Era un hombre alto, con una gorra negra.",
+        "en": "He was a tall man in a black cap."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "¿Qué llevaba en el bolso?",
+        "en": "What was in your bag?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Necesito una copia de la denuncia para el seguro.",
+        "en": "I need a copy of the report for my insurance."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "¿Dónde está la oficina de objetos perdidos?",
+        "en": "Where's the lost property office?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Tengo que llamar a mi embajada.",
+        "en": "I need to contact my embassy."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Robos y pérdidas",
+      "text": {
+        "es": "Quiero anular mi tarjeta.",
+        "en": "I need to cancel my card."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Mi hijo ha desaparecido.",
+        "en": "My son is missing."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Huele a gas.",
+        "en": "I can smell gas."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Se ha ido la luz.",
+        "en": "There's been a power cut."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Me he quedado encerrado en el ascensor.",
+        "en": "I'm stuck in the lift."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Me está siguiendo una persona.",
+        "en": "Someone is following me."
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Déjeme en paz.",
+        "en": "Leave me alone."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Otros apuros",
+      "text": {
+        "es": "No he sido yo.",
+        "en": "It wasn't me."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Necesito un intérprete.",
+        "en": "I need an interpreter."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Otros apuros",
+      "text": {
+        "es": "No entiendo lo que me dice.",
+        "en": "I don't understand what you're saying."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Otros apuros",
+      "text": {
+        "es": "Quiero hablar con un abogado.",
+        "en": "I want to speak to a lawyer."
+      }
+    }
+  ]
+}

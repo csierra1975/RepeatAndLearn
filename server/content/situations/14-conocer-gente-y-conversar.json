@@ -1,0 +1,402 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Conocer gente y conversar",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Hola, ¿qué tal?",
+        "en": "Hi, how are you?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Buenos días.",
+        "en": "Good morning."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Muy bien, ¿y tú?",
+        "en": "Very well, and you?"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Me llamo Carlos.",
+        "en": "My name is Carlos."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "¿Cómo te llamas?",
+        "en": "What's your name?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Encantado de conocerte.",
+        "en": "Nice to meet you."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Igualmente.",
+        "en": "Nice to meet you too."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Te presento a mi pareja.",
+        "en": "This is my partner."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "¿De dónde eres?",
+        "en": "Where are you from?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Soy de España.",
+        "en": "I'm from Spain."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "¿Dónde vives?",
+        "en": "Where do you live?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "¿Cuánto tiempo llevas aquí?",
+        "en": "How long have you been here?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Saludar y presentarse",
+      "text": {
+        "es": "Cuánto tiempo sin verte.",
+        "en": "I haven't seen you for ages."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "¿A qué te dedicas?",
+        "en": "What do you do?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Soy profesora.",
+        "en": "I'm a teacher."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Estoy jubilado.",
+        "en": "I'm retired."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "¿Tienes hijos?",
+        "en": "Do you have any children?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Tengo dos hermanas.",
+        "en": "I've got two sisters."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Estoy aprendiendo inglés.",
+        "en": "I'm learning English."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Hablo un poco, pero no mucho.",
+        "en": "I speak a little, but not much."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "¿Qué te gusta hacer en tu tiempo libre?",
+        "en": "What do you like doing in your free time?"
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Me encanta viajar.",
+        "en": "I love travelling."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Me gusta más el mar que la montaña.",
+        "en": "I prefer the sea to the mountains."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Hablar de uno mismo",
+      "text": {
+        "es": "Juego al fútbol los sábados.",
+        "en": "I play football on Saturdays."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "Hace un día estupendo.",
+        "en": "It's a lovely day."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "Menudo frío hace.",
+        "en": "It's freezing, isn't it?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "Parece que va a llover.",
+        "en": "It looks like rain."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "¿Qué tal el fin de semana?",
+        "en": "How was your weekend?"
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "¿Tienes planes para las vacaciones?",
+        "en": "Any plans for the holidays?"
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "¿En serio?",
+        "en": "Really?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "¡Qué bien!",
+        "en": "That's great!"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "¡Qué pena!",
+        "en": "What a shame!"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "Yo pienso lo mismo.",
+        "en": "I think so too."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "No estoy de acuerdo.",
+        "en": "I don't agree."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Charla del día a día",
+      "text": {
+        "es": "Depende.",
+        "en": "It depends."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "¿Te apetece tomar algo?",
+        "en": "Do you fancy a drink?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "¿Quedamos mañana?",
+        "en": "Shall we meet tomorrow?"
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "¿A qué hora te viene bien?",
+        "en": "What time suits you?"
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Nos vemos a las ocho en la puerta.",
+        "en": "See you at eight by the door."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Me encantaría, gracias.",
+        "en": "I'd love to, thanks."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Lo siento, ya tengo planes.",
+        "en": "Sorry, I've already got plans."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Otro día será.",
+        "en": "Maybe another time."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "¿Me das tu número?",
+        "en": "Can I have your number?"
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Gracias por invitarme.",
+        "en": "Thanks for having me."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Feliz cumpleaños.",
+        "en": "Happy birthday."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Enhorabuena.",
+        "en": "Congratulations."
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Me tengo que ir.",
+        "en": "I've got to go."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Ha sido un placer.",
+        "en": "It's been a pleasure."
+      }
+    },
+    {
+      "id": "p0049",
+      "section": "Invitar, quedar y despedirse",
+      "text": {
+        "es": "Hasta luego, que tengas buen día.",
+        "en": "See you later, have a nice day."
+      }
+    }
+  ]
+}

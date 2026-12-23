@@ -1,0 +1,370 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Tren, autobús, metro y taxi",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "Un billete para Sevilla, por favor.",
+        "en": "A ticket to Seville, please."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "¿Solo ida o ida y vuelta?",
+        "en": "Single or return?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "Ida y vuelta, volviendo el domingo.",
+        "en": "A return, coming back on Sunday."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "¿Cuánto cuesta un billete sencillo?",
+        "en": "How much is a single ticket?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "¿Hay descuento para estudiantes?",
+        "en": "Is there a student discount?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "¿Hay algún abono para varios días?",
+        "en": "Is there a pass for several days?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "Quisiera reservar un asiento.",
+        "en": "I'd like to reserve a seat."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "¿Dónde puedo sacar los billetes?",
+        "en": "Where can I buy tickets?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "La máquina no me devuelve el cambio.",
+        "en": "The machine hasn't given me my change."
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Comprar el billete",
+      "text": {
+        "es": "¿Puedo pagar al conductor?",
+        "en": "Can I pay the driver?"
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿A qué hora sale el próximo tren?",
+        "en": "What time is the next train?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿De qué andén sale?",
+        "en": "Which platform does it leave from?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿Cuánto tarda en llegar?",
+        "en": "How long does it take?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿Es directo o hay que hacer transbordo?",
+        "en": "Is it direct or do I have to change?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "Tiene que cambiar en la próxima estación.",
+        "en": "You need to change at the next station."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿Qué autobús va al centro?",
+        "en": "Which bus goes to the centre?"
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿Dónde está la parada?",
+        "en": "Where's the bus stop?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿Cada cuánto pasa?",
+        "en": "How often does it run?"
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "¿Qué línea de metro tengo que coger?",
+        "en": "Which underground line do I need?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "He perdido el último autobús.",
+        "en": "I've missed the last bus."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "En la estación y la parada",
+      "text": {
+        "es": "El tren con destino a Madrid lleva retraso.",
+        "en": "The train to Madrid is running late."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "¿Está libre este asiento?",
+        "en": "Is this seat free?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "Perdone, está sentado en mi sitio.",
+        "en": "Excuse me, you're in my seat."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "¿Para este tren en Córdoba?",
+        "en": "Does this train stop at Córdoba?"
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "¿Cuál es la próxima parada?",
+        "en": "What's the next stop?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "¿Me avisa cuando lleguemos?",
+        "en": "Could you tell me when we get there?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "Me bajo en la siguiente.",
+        "en": "I'm getting off at the next one."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "Billetes, por favor.",
+        "en": "Tickets, please."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "Me he pasado de parada.",
+        "en": "I've missed my stop."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "¿Puedo abrir la ventana?",
+        "en": "Do you mind if I open the window?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Durante el trayecto",
+      "text": {
+        "es": "Siéntese usted, por favor.",
+        "en": "Please, have my seat."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Está libre?",
+        "en": "Are you free?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Adónde vamos?",
+        "en": "Where to?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "En taxi",
+      "text": {
+        "es": "A esta dirección, por favor.",
+        "en": "To this address, please."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "En taxi",
+      "text": {
+        "es": "Lléveme al aeropuerto, por favor.",
+        "en": "Take me to the airport, please."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Cuánto me costará más o menos?",
+        "en": "Roughly how much will it be?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Puede poner el taxímetro?",
+        "en": "Could you turn the meter on?"
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "En taxi",
+      "text": {
+        "es": "Tengo un poco de prisa.",
+        "en": "I'm in a bit of a hurry."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "En taxi",
+      "text": {
+        "es": "Vaya más despacio, por favor.",
+        "en": "Please slow down."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "En taxi",
+      "text": {
+        "es": "Gire a la izquierda en la esquina.",
+        "en": "Turn left at the corner."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "En taxi",
+      "text": {
+        "es": "Déjeme aquí, por favor.",
+        "en": "Drop me off here, please."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Puede esperarme cinco minutos?",
+        "en": "Can you wait for me for five minutes?"
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Me abre el maletero?",
+        "en": "Could you open the boot?"
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Cuánto le debo?",
+        "en": "How much do I owe you?"
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "En taxi",
+      "text": {
+        "es": "¿Me da un recibo?",
+        "en": "Can I have a receipt?"
+      }
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Teléfono e internet",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "¿Dígame?",
+        "en": "Hello?"
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "Buenos días, ¿en qué puedo ayudarle?",
+        "en": "Good morning, how can I help you?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "Soy Laura, de la agencia.",
+        "en": "It's Laura, from the agency."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "¿Podría hablar con el señor López?",
+        "en": "Could I speak to Mr López, please?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "¿Está Marta?",
+        "en": "Is Marta there?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "¿De parte de quién?",
+        "en": "Who's calling?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "Un momento, ahora se pone.",
+        "en": "Just a moment, I'll get them."
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "Le paso.",
+        "en": "I'll put you through."
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "No cuelgue, por favor.",
+        "en": "Hold the line, please."
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "Ahora mismo no está.",
+        "en": "They're not here at the moment."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Contestar y preguntar por alguien",
+      "text": {
+        "es": "Está comunicando.",
+        "en": "The line's engaged."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "¿Quiere dejar un recado?",
+        "en": "Would you like to leave a message?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Dígale que he llamado.",
+        "en": "Please tell them I called."
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "¿Puede pedirle que me llame?",
+        "en": "Could you ask them to call me back?"
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Volveré a llamar más tarde.",
+        "en": "I'll call back later."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Mi número es el seis, cero, cero.",
+        "en": "My number is six, double zero."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "¿Me lo puede deletrear?",
+        "en": "Could you spell that for me?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "No le oigo bien.",
+        "en": "I can't hear you very well."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Se ha cortado.",
+        "en": "We got cut off."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Tengo poca cobertura.",
+        "en": "I've got a bad signal."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Me estoy quedando sin batería.",
+        "en": "My battery's running out."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "Se ha equivocado de número.",
+        "en": "You've got the wrong number."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Recados y problemas de la llamada",
+      "text": {
+        "es": "¿Puede hablar un poco más alto?",
+        "en": "Could you speak up a bit?"
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Llamo por un problema con mi factura.",
+        "en": "I'm calling about a problem with my bill."
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Quiero hablar con una persona.",
+        "en": "I'd like to speak to a person."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Pulse uno para continuar.",
+        "en": "Press one to continue."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Todos nuestros agentes están ocupados.",
+        "en": "All our agents are busy."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "¿Me da su número de cliente?",
+        "en": "Can I have your customer number?"
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Quiero darme de baja.",
+        "en": "I'd like to cancel my subscription."
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Quisiera cambiar de tarifa.",
+        "en": "I'd like to change my plan."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Me han cobrado de más.",
+        "en": "I've been overcharged."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Atención al cliente",
+      "text": {
+        "es": "Lo vamos a revisar.",
+        "en": "We'll look into it."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Quiero una tarjeta para el móvil.",
+        "en": "I'd like a SIM card."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "¿Cuántos datos incluye?",
+        "en": "How much data does it include?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Necesito recargar el móvil.",
+        "en": "I need to top up my phone."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "¿Me deja un cargador?",
+        "en": "Can I borrow a charger?"
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "No tengo conexión a internet.",
+        "en": "I've got no internet connection."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "El wifi va muy lento.",
+        "en": "The wifi is very slow."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Reinicie el router.",
+        "en": "Restart the router."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Mándeme un correo electrónico.",
+        "en": "Send me an email."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Mi correo es ana punto ruiz arroba ejemplo punto com.",
+        "en": "My email is ana dot ruiz at example dot com."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Te mando la ubicación.",
+        "en": "I'll send you my location."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "He olvidado la contraseña.",
+        "en": "I've forgotten my password."
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "No puedo entrar en mi cuenta.",
+        "en": "I can't log into my account."
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Móvil e internet",
+      "text": {
+        "es": "Adjunte el archivo, por favor.",
+        "en": "Please attach the file."
+      }
+    }
+  ]
+}

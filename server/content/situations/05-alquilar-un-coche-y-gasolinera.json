@@ -1,0 +1,346 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Alquilar un coche y gasolinera",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "Quería alquilar un coche.",
+        "en": "I'd like to hire a car."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "Tengo una reserva hecha por internet.",
+        "en": "I've booked online."
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "Lo necesito para cinco días.",
+        "en": "I need it for five days."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Cuánto cuesta por día?",
+        "en": "How much is it per day?"
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "Uno pequeño, que gaste poco.",
+        "en": "A small one that doesn't use much fuel."
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Tienen coches automáticos?",
+        "en": "Do you have any automatic cars?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Me enseña su carné de conducir?",
+        "en": "Can I see your driving licence?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Cuántos años hace que conduce?",
+        "en": "How long have you been driving?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Qué cubre el seguro?",
+        "en": "What does the insurance cover?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "Quiero el seguro a todo riesgo.",
+        "en": "I'd like fully comprehensive insurance."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Hay que dejar un depósito?",
+        "en": "Do I need to pay a deposit?"
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿El kilometraje es ilimitado?",
+        "en": "Is the mileage unlimited?"
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "¿Puede conducirlo otra persona?",
+        "en": "Can someone else drive it?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "En el mostrador de alquiler",
+      "text": {
+        "es": "Necesito una silla para niños.",
+        "en": "I need a child seat."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "¿Dónde está aparcado el coche?",
+        "en": "Where's the car parked?"
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "Este coche tiene un arañazo.",
+        "en": "This car has a scratch."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "¿Qué combustible lleva?",
+        "en": "What fuel does it take?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "¿Cómo se pone la marcha atrás?",
+        "en": "How do I put it into reverse?"
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "Hay que devolverlo con el depósito lleno.",
+        "en": "Please return it with a full tank."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "¿Puedo devolverlo en otra ciudad?",
+        "en": "Can I drop it off in another city?"
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "¿A qué hora tengo que devolverlo?",
+        "en": "What time do I have to return it?"
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "Vengo a devolver el coche.",
+        "en": "I'm returning the car."
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Recoger y devolver",
+      "text": {
+        "es": "Todo ha ido bien.",
+        "en": "Everything was fine."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "¿Dónde hay una gasolinera?",
+        "en": "Where's the nearest petrol station?"
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "Lleno, por favor.",
+        "en": "Fill it up, please."
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "Veinte euros de gasoil.",
+        "en": "Twenty euros of diesel."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "Sin plomo noventa y cinco.",
+        "en": "Unleaded ninety-five."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "He repostado en el surtidor tres.",
+        "en": "I was at pump three."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "¿Puedo mirar aquí la presión de las ruedas?",
+        "en": "Can I check my tyre pressure here?"
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "En la gasolinera",
+      "text": {
+        "es": "¿Venden aceite para el motor?",
+        "en": "Do you sell engine oil?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "¿Se puede aparcar aquí?",
+        "en": "Can I park here?"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "¿Dónde hay un aparcamiento?",
+        "en": "Where can I find a car park?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "¿Cuánto cuesta una hora?",
+        "en": "How much is it for an hour?"
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "Me han puesto una multa.",
+        "en": "I've got a parking ticket."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "El coche no arranca.",
+        "en": "The car won't start."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "Se me ha pinchado una rueda.",
+        "en": "I've got a flat tyre."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "Me he quedado sin batería.",
+        "en": "The battery's dead."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "Se ha encendido una luz roja.",
+        "en": "A red light has come on."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "Hace un ruido raro.",
+        "en": "It's making a strange noise."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "He tenido un pequeño golpe.",
+        "en": "I've had a minor accident."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "¿Pueden enviar una grúa?",
+        "en": "Can you send a tow truck?"
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Aparcar, multas y averías",
+      "text": {
+        "es": "Estoy en la autopista, en el kilómetro treinta.",
+        "en": "I'm on the motorway, at kilometre thirty."
+      }
+    }
+  ]
+}

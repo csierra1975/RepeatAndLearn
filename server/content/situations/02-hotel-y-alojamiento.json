@@ -1,0 +1,418 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Hotel y alojamiento",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "Reservar",
+      "text": {
+        "es": "Quería reservar una habitación.",
+        "en": "I'd like to book a room."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "Reservar",
+      "text": {
+        "es": "¿Tienen habitaciones libres para este fin de semana?",
+        "en": "Do you have any rooms free this weekend?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "Reservar",
+      "text": {
+        "es": "Una habitación doble para tres noches.",
+        "en": "A double room for three nights."
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "Reservar",
+      "text": {
+        "es": "Preferimos dos camas separadas.",
+        "en": "We'd prefer twin beds."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "Reservar",
+      "text": {
+        "es": "¿Cuánto cuesta por noche?",
+        "en": "How much is it per night?"
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "Reservar",
+      "text": {
+        "es": "¿Está incluido el desayuno?",
+        "en": "Is breakfast included?"
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "Reservar",
+      "text": {
+        "es": "¿Se admiten mascotas?",
+        "en": "Are pets allowed?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "Reservar",
+      "text": {
+        "es": "¿Se puede cancelar sin coste?",
+        "en": "Can I cancel free of charge?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "Reservar",
+      "text": {
+        "es": "¿Tienen aparcamiento?",
+        "en": "Do you have a car park?"
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "Reservar",
+      "text": {
+        "es": "Lo siento, estamos completos.",
+        "en": "I'm sorry, we're fully booked."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Tengo una reserva a nombre de Martín.",
+        "en": "I have a reservation under the name Martín."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Vengo a registrarme.",
+        "en": "I'd like to check in."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "¿Me deja su pasaporte, por favor?",
+        "en": "May I see your passport, please?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Aquí tiene mi carné de identidad.",
+        "en": "Here's my identity card."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "¿Puede firmar aquí?",
+        "en": "Could you sign here?"
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "¿A qué hora es la entrada?",
+        "en": "What time is check-in?"
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Hemos llegado pronto. ¿Podemos dejar las maletas?",
+        "en": "We're early. Can we leave our bags?"
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Llegaremos muy tarde esta noche.",
+        "en": "We'll be arriving very late tonight."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Su habitación es la 214, en la segunda planta.",
+        "en": "Your room is 214, on the second floor."
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "Aquí tiene la llave.",
+        "en": "Here's your key."
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Llegada y registro",
+      "text": {
+        "es": "El ascensor está a la derecha.",
+        "en": "The lift is on the right."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Cuál es la contraseña del wifi?",
+        "en": "What's the wifi password?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿A qué hora se sirve el desayuno?",
+        "en": "What time is breakfast served?"
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Dónde está el comedor?",
+        "en": "Where's the dining room?"
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Hay piscina o gimnasio?",
+        "en": "Is there a pool or a gym?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Me pueden despertar a las siete?",
+        "en": "Could I have a wake-up call at seven?"
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Pueden llamar a un taxi?",
+        "en": "Could you call a taxi for me?"
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Nos puede dar un mapa de la ciudad?",
+        "en": "Could we have a map of the town?"
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Qué podemos visitar cerca de aquí?",
+        "en": "What can we see near here?"
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Hay servicio de lavandería?",
+        "en": "Is there a laundry service?"
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "Preguntar por servicios",
+      "text": {
+        "es": "¿Tienen una cuna?",
+        "en": "Do you have a cot?"
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "No funciona el aire acondicionado.",
+        "en": "The air conditioning isn't working."
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "La calefacción está apagada.",
+        "en": "The heating is off."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "No sale agua caliente.",
+        "en": "There's no hot water."
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "¿Me pueden traer más toallas?",
+        "en": "Could I have some more towels?"
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "Falta papel higiénico.",
+        "en": "There's no toilet paper."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "La habitación no está limpia.",
+        "en": "The room hasn't been cleaned."
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "Hay demasiado ruido.",
+        "en": "It's too noisy."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "¿Nos pueden cambiar de habitación?",
+        "en": "Could we change rooms?"
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "Me he dejado la llave dentro.",
+        "en": "I've locked myself out."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "No consigo abrir la puerta.",
+        "en": "I can't open the door."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Problemas en la habitación",
+      "text": {
+        "es": "Ahora mismo subimos a verlo.",
+        "en": "We'll send someone up right away."
+      }
+    },
+    {
+      "id": "p0043",
+      "section": "Salida y pago",
+      "text": {
+        "es": "¿A qué hora hay que dejar la habitación?",
+        "en": "What time do we have to check out?"
+      }
+    },
+    {
+      "id": "p0044",
+      "section": "Salida y pago",
+      "text": {
+        "es": "¿Podemos salir un poco más tarde?",
+        "en": "Could we have a late check-out?"
+      }
+    },
+    {
+      "id": "p0045",
+      "section": "Salida y pago",
+      "text": {
+        "es": "Quiero pagar la cuenta.",
+        "en": "I'd like to settle the bill."
+      }
+    },
+    {
+      "id": "p0046",
+      "section": "Salida y pago",
+      "text": {
+        "es": "¿Qué es este cargo?",
+        "en": "What's this charge for?"
+      }
+    },
+    {
+      "id": "p0047",
+      "section": "Salida y pago",
+      "text": {
+        "es": "No hemos tomado nada del minibar.",
+        "en": "We didn't have anything from the minibar."
+      }
+    },
+    {
+      "id": "p0048",
+      "section": "Salida y pago",
+      "text": {
+        "es": "¿Me puede dar una factura?",
+        "en": "Could I have a receipt?"
+      }
+    },
+    {
+      "id": "p0049",
+      "section": "Salida y pago",
+      "text": {
+        "es": "¿Podemos dejar el equipaje hasta la tarde?",
+        "en": "Can we leave our luggage until this afternoon?"
+      }
+    },
+    {
+      "id": "p0050",
+      "section": "Salida y pago",
+      "text": {
+        "es": "He olvidado algo en la habitación.",
+        "en": "I've left something in the room."
+      }
+    },
+    {
+      "id": "p0051",
+      "section": "Salida y pago",
+      "text": {
+        "es": "Hemos estado muy a gusto.",
+        "en": "We've had a lovely stay."
+      }
+    }
+  ]
+}

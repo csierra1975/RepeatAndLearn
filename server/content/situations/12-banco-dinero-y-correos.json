@@ -1,0 +1,346 @@
+{
+  "formatVersion": 1,
+  "collection": "Situaciones",
+  "title": "Banco, dinero y correos",
+  "level": "medio",
+  "baseLanguage": "es",
+  "phrasesPerPage": 10,
+  "phrases": [
+    {
+      "id": "p0001",
+      "section": "En el banco",
+      "text": {
+        "es": "Quiero abrir una cuenta.",
+        "en": "I'd like to open an account."
+      }
+    },
+    {
+      "id": "p0002",
+      "section": "En el banco",
+      "text": {
+        "es": "¿Qué documentos necesito?",
+        "en": "What documents do I need?"
+      }
+    },
+    {
+      "id": "p0003",
+      "section": "En el banco",
+      "text": {
+        "es": "¿Tiene comisiones?",
+        "en": "Are there any charges?"
+      }
+    },
+    {
+      "id": "p0004",
+      "section": "En el banco",
+      "text": {
+        "es": "Quisiera ingresar este dinero.",
+        "en": "I'd like to pay this money in."
+      }
+    },
+    {
+      "id": "p0005",
+      "section": "En el banco",
+      "text": {
+        "es": "Quiero sacar doscientos euros.",
+        "en": "I'd like to withdraw two hundred euros."
+      }
+    },
+    {
+      "id": "p0006",
+      "section": "En el banco",
+      "text": {
+        "es": "Necesito hacer una transferencia.",
+        "en": "I need to make a transfer."
+      }
+    },
+    {
+      "id": "p0007",
+      "section": "En el banco",
+      "text": {
+        "es": "¿Cuánto tarda en llegar?",
+        "en": "How long will it take to arrive?"
+      }
+    },
+    {
+      "id": "p0008",
+      "section": "En el banco",
+      "text": {
+        "es": "¿Cuál es mi saldo?",
+        "en": "What's my balance?"
+      }
+    },
+    {
+      "id": "p0009",
+      "section": "En el banco",
+      "text": {
+        "es": "Quería pedir un préstamo.",
+        "en": "I'd like to apply for a loan."
+      }
+    },
+    {
+      "id": "p0010",
+      "section": "En el banco",
+      "text": {
+        "es": "Hay un cargo que no reconozco.",
+        "en": "There's a charge I don't recognise."
+      }
+    },
+    {
+      "id": "p0011",
+      "section": "En el banco",
+      "text": {
+        "es": "He olvidado mi número secreto.",
+        "en": "I've forgotten my PIN."
+      }
+    },
+    {
+      "id": "p0012",
+      "section": "En el banco",
+      "text": {
+        "es": "Mi tarjeta ha caducado.",
+        "en": "My card has expired."
+      }
+    },
+    {
+      "id": "p0013",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "¿Dónde hay un cajero?",
+        "en": "Where's the nearest cash machine?"
+      }
+    },
+    {
+      "id": "p0014",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "El cajero se ha tragado mi tarjeta.",
+        "en": "The cash machine has swallowed my card."
+      }
+    },
+    {
+      "id": "p0015",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "No me ha dado el dinero.",
+        "en": "It didn't give me the money."
+      }
+    },
+    {
+      "id": "p0016",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "Introduzca su número secreto.",
+        "en": "Enter your PIN."
+      }
+    },
+    {
+      "id": "p0017",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "Operación denegada.",
+        "en": "Transaction declined."
+      }
+    },
+    {
+      "id": "p0018",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "Quería cambiar libras a euros.",
+        "en": "I'd like to change some pounds into euros."
+      }
+    },
+    {
+      "id": "p0019",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "¿A cuánto está el cambio?",
+        "en": "What's the exchange rate?"
+      }
+    },
+    {
+      "id": "p0020",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "¿Cobran comisión?",
+        "en": "Do you charge commission?"
+      }
+    },
+    {
+      "id": "p0021",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "Démelo en billetes pequeños.",
+        "en": "In small notes, please."
+      }
+    },
+    {
+      "id": "p0022",
+      "section": "Cajeros y cambio de moneda",
+      "text": {
+        "es": "¿Me puede cambiar este billete?",
+        "en": "Could you change this note for me?"
+      }
+    },
+    {
+      "id": "p0023",
+      "section": "En correos",
+      "text": {
+        "es": "Quiero enviar este paquete.",
+        "en": "I'd like to send this parcel."
+      }
+    },
+    {
+      "id": "p0024",
+      "section": "En correos",
+      "text": {
+        "es": "¿Cuánto cuesta mandarlo a Inglaterra?",
+        "en": "How much is it to send it to England?"
+      }
+    },
+    {
+      "id": "p0025",
+      "section": "En correos",
+      "text": {
+        "es": "¿Cuándo llegará?",
+        "en": "When will it get there?"
+      }
+    },
+    {
+      "id": "p0026",
+      "section": "En correos",
+      "text": {
+        "es": "Lo quiero enviar certificado.",
+        "en": "I'd like to send it by registered post."
+      }
+    },
+    {
+      "id": "p0027",
+      "section": "En correos",
+      "text": {
+        "es": "Urgente, por favor.",
+        "en": "By express delivery, please."
+      }
+    },
+    {
+      "id": "p0028",
+      "section": "En correos",
+      "text": {
+        "es": "Póngalo en la báscula.",
+        "en": "Put it on the scales."
+      }
+    },
+    {
+      "id": "p0029",
+      "section": "En correos",
+      "text": {
+        "es": "¿Qué contiene el paquete?",
+        "en": "What's in the parcel?"
+      }
+    },
+    {
+      "id": "p0030",
+      "section": "En correos",
+      "text": {
+        "es": "Es frágil.",
+        "en": "It's fragile."
+      }
+    },
+    {
+      "id": "p0031",
+      "section": "En correos",
+      "text": {
+        "es": "Dos sellos para Europa.",
+        "en": "Two stamps for Europe."
+      }
+    },
+    {
+      "id": "p0032",
+      "section": "En correos",
+      "text": {
+        "es": "¿Me da un sobre?",
+        "en": "Could I have an envelope?"
+      }
+    },
+    {
+      "id": "p0033",
+      "section": "En correos",
+      "text": {
+        "es": "Rellene la dirección y el remitente.",
+        "en": "Fill in the address and the sender's details."
+      }
+    },
+    {
+      "id": "p0034",
+      "section": "En correos",
+      "text": {
+        "es": "¿Dónde está el buzón?",
+        "en": "Where's the postbox?"
+      }
+    },
+    {
+      "id": "p0035",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "Vengo a recoger un paquete.",
+        "en": "I've come to collect a parcel."
+      }
+    },
+    {
+      "id": "p0036",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "Me han dejado este aviso.",
+        "en": "I was left this delivery card."
+      }
+    },
+    {
+      "id": "p0037",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "¿Tiene algún documento de identidad?",
+        "en": "Do you have any ID?"
+      }
+    },
+    {
+      "id": "p0038",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "Mi paquete no ha llegado.",
+        "en": "My parcel hasn't arrived."
+      }
+    },
+    {
+      "id": "p0039",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "Este es el número de seguimiento.",
+        "en": "This is the tracking number."
+      }
+    },
+    {
+      "id": "p0040",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "Ha llegado roto.",
+        "en": "It arrived damaged."
+      }
+    },
+    {
+      "id": "p0041",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "No estaba en casa cuando pasaron.",
+        "en": "I wasn't at home when they called."
+      }
+    },
+    {
+      "id": "p0042",
+      "section": "Recoger y reclamar un envío",
+      "text": {
+        "es": "¿Pueden volver a enviarlo?",
+        "en": "Can you deliver it again?"
+      }
+    }
+  ]
+}
