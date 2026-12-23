@@ -552,6 +552,9 @@ h3 { margin: 0; font-size: 17px; }
 .grow { flex: 1; min-width: 0; }
 .translation-line { gap: 0 8px; }
 .book.small-book { min-height: 150px; }
+/* The card of an aprendizaje keeps room under it for its «Editar». */
+.course-card { display: flex; flex-direction: column; }
+.course-card .book { flex: 1; height: auto; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 8px; font-size: 19px; font-weight: 700; }
 .choices, .compact { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }

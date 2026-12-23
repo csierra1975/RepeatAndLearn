@@ -16,6 +16,7 @@ import { Notebook, Summary } from '../notebook';
         <div class="row between">
           <div>
             <h1>{{ current.title }}</h1>
+            <p class="hint">Nivel {{ levelName(current.level) }} · {{ books().length === 1 ? '1 libro' : books().length + ' libros' }}</p>
             <app-language-pair />
           </div>
           <div class="row">
@@ -59,7 +60,7 @@ import { Notebook, Summary } from '../notebook';
           }
         </ul>
         <div class="row">
-          <a class="link" [routerLink]="['/aprendizajes', current.id, 'editar']">Cambiar título o libros</a>
+          <a class="link" [routerLink]="['/aprendizajes', current.id, 'editar']">Editar: título, nivel o libros</a>
           @if (deleting()) {
             <span>Los libros y el cuaderno no se borran.</span>
             <button type="button" (click)="deleting.set(false)">Cancelar</button>

@@ -154,6 +154,7 @@ CREATE TABLE IF NOT EXISTS courses (
   created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX IF NOT EXISTS courses_owner ON courses (user_id, created_at);
+ALTER TABLE courses ADD COLUMN IF NOT EXISTS level text NOT NULL DEFAULT 'principiante';
 CREATE TABLE IF NOT EXISTS course_books (
   course_id uuid NOT NULL REFERENCES courses ON DELETE CASCADE,
   book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,

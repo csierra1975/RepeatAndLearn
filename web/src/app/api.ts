@@ -39,6 +39,7 @@ export interface Learning {
 export interface Course {
   id: string;
   title: string;
+  level: Level;
   baseLanguage: string;
   language: string;
   bookIds: string[];
@@ -388,9 +389,9 @@ export class Courses {
     firstValueFrom(
       this.http.get<Course & { books: Book[] }>(`/api/courses/${encodeURIComponent(id)}`, { params: { day: localDay() } }),
     );
-  create = (course: { title: string; language: string; bookIds: string[] }) =>
+  create = (course: { title: string; level: Level; language: string; bookIds: string[] }) =>
     firstValueFrom(this.http.post<Course>('/api/courses', course));
-  update = (id: string, changes: { title?: string; bookIds?: string[] }) =>
+  update = (id: string, changes: { title?: string; level?: Level; bookIds?: string[] }) =>
     firstValueFrom(this.http.patch<Course>(`/api/courses/${id}`, changes));
   remove = (id: string) => firstValueFrom(this.http.delete(`/api/courses/${id}`));
 }
