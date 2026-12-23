@@ -13,7 +13,7 @@
       <h1>Mi cuaderno</h1>
       <span class="hint">
         @switch (current()) {
-          @case ('favoritas') { Tus frases marcadas, de todos los libros }
+          @case ('favoritas') { Lo que has marcado con estrella }
           @case ('vocabulario') { {{ due().length === 1 ? '1 palabra te toca hoy' : due().length + ' palabras te tocan hoy' }} }
           @default { Ordenadas en las secciones que tú quieras }
         }

@@ -1,6 +1,7 @@
 import { Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { errorMessage } from '../api';
+import { favoriteItems } from '../favorite-items';
 import { Grammar, Topic } from '../grammar-api';
 import { speaker } from '../speaker';
 
@@ -9,12 +10,18 @@ import { speaker } from '../speaker';
   template: `
     <div class="page">
       <a class="link back" routerLink="/gramatica">Volver a Gramática</a>
-      <p role="alert" class="error">{{ error() || voice.error() }}</p>
+      <p role="alert" class="error">{{ error() || voice.error() || stars.error() }}</p>
 
       @if (topic(); as topic) {
         <header>
           <h1>{{ topic.title }}</h1>
           <p class="hint">{{ topic.block }} · {{ topic.level }}</p>
+          @if (stars.starred(); as starred) {
+            <button type="button" class="chip" [attr.aria-pressed]="starred.has('topic:' + topic.id)"
+              (click)="stars.toggle('topic:' + topic.id)">
+              {{ starred.has('topic:' + topic.id) ? '★ En favoritas' : '☆ Guardar tema' }}
+            </button>
+          }
         </header>
         <div class="columns">
           <div class="wide stack">
@@ -82,6 +89,7 @@ export class GrammarTopicPage {
   protected readonly topic = signal<Topic | null>(null);
   protected readonly error = signal('');
   protected readonly voice = speaker();
+  protected readonly stars = favoriteItems();
 
   constructor() {
     // The same component stays when moving to a related topic.
