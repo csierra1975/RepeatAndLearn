@@ -22,6 +22,16 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/auth').then((m) => m.AuthPage),
   },
   {
+    path: 'olvidada',
+    title: 'Recuperar la contraseña · RepeatAndLearn',
+    loadComponent: () => import('./pages/forgotten').then((m) => m.ForgottenPage),
+  },
+  {
+    path: 'restablecer',
+    title: 'Contraseña nueva · RepeatAndLearn',
+    loadComponent: () => import('./pages/reset').then((m) => m.ResetPage),
+  },
+  {
     path: '',
     canActivateChild: [signedIn],
     children: [

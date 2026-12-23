@@ -184,6 +184,14 @@ export class Session {
     await firstValueFrom(this.http.patch('/api/me', changes));
   }
 
+  requestPasswordReset(email: string) {
+    return firstValueFrom(this.http.post('/api/auth/password-reset', { email }));
+  }
+
+  resetPassword(token: string, password: string) {
+    return firstValueFrom(this.http.post('/api/auth/password-reset/confirm', { token, password }));
+  }
+
   async changePassword(currentPassword: string, password: string) {
     await firstValueFrom(this.http.patch('/api/me', { currentPassword, password }));
   }

@@ -20,6 +20,12 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   last_used_at timestamptz NOT NULL DEFAULT now()
 );
+-- One link per request to set a new password; only its fingerprint is stored.
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  expires_at timestamptz NOT NULL
+);
 CREATE TABLE IF NOT EXISTS books (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,

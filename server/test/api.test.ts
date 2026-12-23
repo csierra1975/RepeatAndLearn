@@ -7,21 +7,23 @@ import { buildApp } from '../src/app.js';
 import { openDb, type Db } from '../src/db.js';
 
 let db: Db;
+const mails: { to: string; text: string }[] = [];
 let app: FastifyInstance;
 
 before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test');
   await db.query('DELETE FROM users');
   // A fake voice: the real one needs Piper and its models.
-  const speech = { say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`), close: () => {} };
+  const speech = { say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`) };
   // A fake translator too, only between Spanish, English and German.
   const translator = {
     supports: (from: string, to: string) => [from, to].every((lang) => ['es', 'en', 'de'].includes(lang)),
     translate: async (_from: string, to: string, text: string) => `${to}: ${text}`,
   };
   // The fake recogniser "hears" the bytes that are sent as the recording.
-  const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString(), close: () => {} };
-  app = await buildApp({ db, speech, translator, recognizer });
+  const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
+  const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
+  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example' });
 });
 after(async () => {
   await app.close();
@@ -101,6 +103,31 @@ describe('accounts', () => {
     assert.equal((await call('DELETE', '/api/me', fresh, { password: 'mala' })).status, 403);
     assert.equal((await call('DELETE', '/api/me', fresh, { password: 'otra-clave-bien-larga' })).status, 204);
     assert.equal((await call('GET', '/api/me', fresh)).status, 401);
+  });
+});
+
+describe('forgotten password', () => {
+  it('emails a link that works once and closes the sessions', async () => {
+    const cookie = await register('olvido@example.com');
+    const ask = (email: string) => call('POST', '/api/auth/password-reset', undefined, { email });
+    assert.equal((await ask('nadie@example.com')).status, 204);
+    assert.equal((await ask('Olvido@example.com')).status, 204);
+    assert.equal((await ask('olvido@example.com')).status, 204); // too soon: no second mail
+    for (let i = 0; i < 100 && !mails.length; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.deepEqual(mails.map((mail) => mail.to), ['olvido@example.com']);
+    const token = mails[0]!.text.match(/https:\/\/app\.example\/restablecer#(\S+)/)![1]!;
+
+    const confirm = (password: string) =>
+      call('POST', '/api/auth/password-reset/confirm', undefined, { token, password });
+    assert.equal((await confirm('corta')).status, 400);
+    assert.equal((await confirm('mi-clave-recuperada')).status, 204);
+    assert.equal((await confirm('otra-clave-distinta')).status, 400);
+    assert.equal((await call('GET', '/api/me', cookie)).status, 401);
+    const login = await call('POST', '/api/auth/login', undefined, {
+      email: 'olvido@example.com',
+      password: 'mi-clave-recuperada',
+    });
+    assert.equal(login.status, 200);
   });
 });
 

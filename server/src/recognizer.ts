@@ -1,27 +1,25 @@
-// Turns speech into text. Behind an interface so the provider can be replaced.
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+// Turns speech into text with the Whisper service. Behind an interface so the provider can be replaced.
 import { AppError } from './errors.js';
-import { pythonWorker } from './python-worker.js';
 
 export interface Recognizer {
   transcribe(lang: string, wav: Buffer): Promise<string>;
-  close(): void;
 }
 
-export function whisperRecognizer(python: string, script: string, modelDir: string): Recognizer {
-  const worker = pythonWorker(python, [script, modelDir], 'whisper');
-  const unavailable = () => new AppError(503, 'La corrección de voz no está disponible en el servidor.');
+export function whisperRecognizer(url: string): Recognizer {
   return {
     async transcribe(lang, wav) {
-      if (!existsSync(join(modelDir, 'model.bin'))) throw unavailable();
       try {
-        const reply = await worker.call({ lang, audio: wav.toString('base64') });
-        return String(reply['text'] ?? '');
-      } catch {
-        throw unavailable();
+        const response = await fetch(`${url}/transcribe?lang=${encodeURIComponent(lang)}`, {
+          method: 'POST',
+          body: new Uint8Array(wav),
+          signal: AbortSignal.timeout(60_000),
+        });
+        if (!response.ok) throw new Error(`Whisper respondió ${response.status}`);
+        return ((await response.json()) as { text: string }).text;
+      } catch (error) {
+        console.error('[whisper]', error);
+        throw new AppError(503, 'La corrección de voz no está disponible. ¿Está en marcha el contenedor "whisper"?');
       }
     },
-    close: () => worker.close(),
   };
 }

@@ -16,6 +16,8 @@ export function opusTranslator(modelsDir: string): Translator {
   const pipelines = new Map<string, Promise<Pipeline>>();
 
   async function load(pair: string): Promise<Pipeline> {
+    // Phrases are private: the model runtime must not send usage data.
+    process.env['ORT_DISABLE_TELEMETRY'] ??= '1';
     const { env, pipeline } = await import('@huggingface/transformers');
     env.cacheDir = modelsDir;
     return (await pipeline('translation', `Xenova/opus-mt-${pair}`, { dtype: 'q8' })) as unknown as Pipeline;

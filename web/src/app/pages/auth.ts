@@ -1,8 +1,9 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 
 @Component({
+  imports: [RouterLink],
   template: `
     <div class="page narrow">
       <span class="brand">RepeatAndLearn</span>
@@ -25,7 +26,10 @@ import { Session, errorMessage } from '../api';
         <p role="alert" class="error">{{ error() }}</p>
         <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
       </form>
-      <button type="button" class="link" (click)="swap()">
+      @if (!creating()) {
+        <a class="link back" routerLink="/olvidada">He olvidado la contraseña</a>
+      }
+      <button type="button" class="link back" (click)="swap()">
         {{ creating() ? 'Ya tengo cuenta' : 'Crear una cuenta nueva' }}
       </button>
     </div>

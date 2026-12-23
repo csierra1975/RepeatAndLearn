@@ -4,11 +4,14 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import { LANGUAGE_PATTERN } from './format.js';
+import type { Mailer } from './mail.js';
 
 const COOKIE = 'session';
 const SESSION_DAYS = 30;
 const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60 * 1000;
+const RESET_MINUTES = 60;
+const RESEND_MS = 60 * 1000;
 const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
 
 declare module 'fastify' {
@@ -34,7 +37,15 @@ function checkNewPassword(password: string) {
   if (password.length < 12) throw new AppError(400, 'La contraseña debe tener al menos 12 caracteres.');
 }
 
-export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) {
+export interface AuthOptions {
+  secureCookie: boolean;
+  mailer: Mailer;
+  /** Public address of the app, used in emailed links. Never taken from the request. */
+  appUrl: string;
+}
+
+export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl }: AuthOptions) {
+  const lastReset = new Map<string, number>();
   // Failed attempts per email and address, kept in memory: enough for a single server.
   const failures = new Map<string, { count: number; until: number }>();
 
@@ -133,6 +144,74 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
     },
   );
 
+  // Always answers the same, so it cannot be used to find out who has an account.
+  app.post<{ Body: { email: string } }>(
+    '/api/auth/password-reset',
+    {
+      config: { public: true },
+      schema: {
+        body: {
+          type: 'object',
+          required: ['email'],
+          additionalProperties: false,
+          properties: { email: { type: 'string', maxLength: 254 } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const email = normalizeEmail(request.body.email);
+      reply.code(204);
+      if ((lastReset.get(email) ?? 0) > Date.now() - RESEND_MS) return;
+      lastReset.set(email, Date.now());
+      const { rows } = await db.query('SELECT id FROM users WHERE email = $1', [email]);
+      if (!rows[0]) return;
+      const token = randomBytes(32).toString('base64url');
+      await db.query('DELETE FROM password_resets WHERE user_id = $1 OR expires_at < now()', [rows[0].id]);
+      await db.query(
+        `INSERT INTO password_resets (token_hash, user_id, expires_at)
+         VALUES ($1, $2, now() + make_interval(mins => $3))`,
+        [hashToken(token), rows[0].id, RESET_MINUTES],
+      );
+      // Not awaited: the answer must take as long whether or not the account exists.
+      // The token goes after "#", which browsers never send to a server, so it stays out of logs.
+      mailer
+        .send(
+          email,
+          'Cambia tu contraseña de RepeatAndLearn',
+          `Para elegir una contraseña nueva, abre este enlace antes de una hora:\n\n${appUrl}/restablecer#${token}\n\nSi no lo has pedido, no hagas nada.`,
+        )
+        .catch((error) => request.log.error(error, 'No se ha podido enviar el correo'));
+    },
+  );
+
+  app.post<{ Body: { token: string; password: string } }>(
+    '/api/auth/password-reset/confirm',
+    {
+      config: { public: true },
+      schema: {
+        body: {
+          type: 'object',
+          required: ['token', 'password'],
+          additionalProperties: false,
+          properties: { token: { type: 'string', maxLength: 100 }, password: { type: 'string', maxLength: 200 } },
+        },
+      },
+    },
+    async (request, reply) => {
+      checkNewPassword(request.body.password);
+      const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
+      // Deleting and reading in one step means a link works only once.
+      const { rows } = await db.query(
+        'DELETE FROM password_resets WHERE token_hash = $1 AND expires_at > now() RETURNING user_id',
+        [hashToken(request.body.token)],
+      );
+      if (!rows[0]) throw new AppError(400, 'El enlace ha caducado o ya se ha usado. Pide otro.');
+      await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [rows[0].user_id, hash]);
+      await db.query('DELETE FROM sessions WHERE user_id = $1', [rows[0].user_id]);
+      reply.code(204);
+    },
+  );
+
   app.post('/api/auth/logout', { config: { public: true } }, async (request, reply) => {
     const token = request.cookies[COOKIE];
     if (token) await db.query('DELETE FROM sessions WHERE token_hash = $1', [hashToken(token)]);
@@ -183,6 +262,7 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
         const hash = await argon2.hash(password, { type: argon2.argon2id });
         await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [request.userId, hash]);
         await db.query('DELETE FROM sessions WHERE user_id = $1', [request.userId]);
+        await db.query('DELETE FROM password_resets WHERE user_id = $1', [request.userId]);
         await startSession(reply, request.userId);
       }
       await db.query(

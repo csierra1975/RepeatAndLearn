@@ -1,27 +1,25 @@
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
 import { openDb } from './db.js';
+import { smtpMailer } from './mail.js';
 import { whisperRecognizer } from './recognizer.js';
 import { piperSpeech } from './speech.js';
 import { opusTranslator } from './translator.js';
 
 const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url));
-const python = process.env['PYTHON'] ?? fromHere('../tts/.venv/bin/python');
-const speech = piperSpeech({
-  python,
-  worker: fromHere('../tts/worker.py'),
-  voicesDir: process.env['VOICES_DIR'] ?? fromHere('../tts/voices'),
-  audioDir: process.env['AUDIO_DIR'] ?? fromHere('../../data/audio'),
-});
+const env = (name: string, byDefault: string) => process.env[name] || byDefault;
 
-const db = await openDb(process.env['DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat');
+const port = Number(env('PORT', '3000'));
+const db = await openDb(env('DATABASE_URL', 'postgres://repeat:repeat@localhost:5432/repeat'));
 const app = await buildApp({
   db,
-  speech,
-  recognizer: whisperRecognizer(python, fromHere('../tts/transcribe.py'), process.env['WHISPER_DIR'] ?? fromHere('../tts/whisper')),
-  translator: opusTranslator(process.env['MODELS_DIR'] ?? fromHere('../../data/models')),
+  speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8002'), env('AUDIO_DIR', fromHere('../../data/audio'))),
+  recognizer: whisperRecognizer(env('WHISPER_URL', 'http://127.0.0.1:8001')),
+  translator: opusTranslator(env('MODELS_DIR', fromHere('../../data/models'))),
+  mailer: smtpMailer(env('SMTP_URL', 'smtp://127.0.0.1:1025'), env('MAIL_FROM', 'RepeatAndLearn <no-reply@localhost>')),
+  appUrl: env('APP_URL', `http://localhost:${port}`),
   logger: true,
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
   webRoot: fromHere('../../web/dist/web/browser'),
 });
-await app.listen({ port: Number(process.env['PORT'] ?? 3000), host: process.env['HOST'] ?? '127.0.0.1' });
+await app.listen({ port, host: env('HOST', '127.0.0.1') });

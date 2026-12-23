@@ -14,6 +14,8 @@
     "dev:server": "npm run dev -w server",
     "dev:web": "npm run start -w web",
     "test": "npm test -w server && npm test -w web",
-    "voices": "python3 -m venv server/tts/.venv && server/tts/.venv/bin/pip install -r server/tts/requirements.txt && server/tts/.venv/bin/python -m piper.download_voices --download-dir server/tts/voices es_ES-davefx-medium en_GB-cori-medium de_DE-thorsten-medium && server/tts/.venv/bin/python -c \"from faster_whisper import download_model; download_model('small', output_dir='server/tts/whisper')\""
+    "services": "docker compose up -d --build --wait",
+    "backup": "sh scripts/backup.sh",
+    "restore": "sh scripts/restore.sh"
   }
 }

@@ -2,7 +2,7 @@
 
 Aplicación web para practicar un idioma repitiendo frases. Angular en el navegador, Node (Fastify) en el servidor y PostgreSQL.
 
-## Qué hay hecho (fases 1 a 4)
+## Qué hay hecho
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros.
 - Colecciones de libros (General, Restauración, Arte…). Cada libro tiene un nivel y un número que se calcula solo: primero los principiantes, luego medio y avanzado.
@@ -12,15 +12,16 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Páginas de 10, 25 o 50 frases, con la traducción oculta.
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
 - Orden al azar, con todo el libro o una cantidad de frases.
-- Voz gratuita con Piper en el propio servidor. Los audios se guardan en `data/audio`.
-- Corrección de voz opcional con Whisper en el propio servidor: nota por frase, lo que se ha oído y las palabras que faltan. Las grabaciones no se guardan.
+- Voz gratuita con Piper. Los audios se guardan en `data/audio`.
+- Corrección de voz opcional con Whisper: nota por frase, lo que se ha oído y las palabras que faltan. Las grabaciones no se guardan.
 - Progreso por página, páginas superadas y repaso de cada día.
+- Recuperar la contraseña por correo y copias de seguridad de la base de datos.
 
 La primera traducción de cada par de idiomas descarga su modelo (unos 110 MB) en `data/models`. En un equipo de 4 núcleos, 750 frases tardan unos 3 minutos y medio.
 
 Las traducciones automáticas se marcan como tales. Conviene revisarlas: con frases hechas o palabras engañosas puede fallar ("Estoy constipado" sale como "I'm constipated").
 
-Todavía no hay: recuperación de contraseña por correo, copias de seguridad ni despliegue.
+La aplicación todavía no está desplegada en ningún servidor.
 
 El micrófono solo funciona en `http://localhost` o con HTTPS, así que desde un móvil hace falta publicar la aplicación con HTTPS.
 
@@ -38,19 +39,38 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 
 ## Arrancar en tu equipo
 
-Necesitas Node 22.22.3 o posterior (recomendado Node 24), Python 3 para la voz, y Docker o un PostgreSQL propio. En Windows, usa WSL.
+Necesitas Node 22.22.3 o posterior (recomendado Node 24) y Docker con Docker Compose. Ya no hace falta instalar Python ni PostgreSQL.
 
 ```sh
-docker compose up -d     # base de datos
+npm run services         # base de datos, Whisper, Piper y correo, en contenedores
 npm install
-npm run voices           # instala la voz y Whisper y descarga sus modelos (unos 700 MB), solo una vez
 npm run build
 npm start                # http://localhost:3000
 ```
 
-El servidor lee las variables de `.env.example` del entorno; sin ellas usa los valores del ejemplo. Las tablas se crean solas al arrancar.
+La primera vez, `npm run services` construye la imagen de voz y descarga sus modelos (unos 700 MB), así que tarda varios minutos.
 
-Para desarrollar, con recarga automática, en dos terminales: `npm run dev:server` y `npm run dev:web` (http://localhost:4200).
+| Contenedor | Para qué | Dirección |
+| --- | --- | --- |
+| `db` | PostgreSQL | `localhost:5432` |
+| `whisper` | Pasa tu voz a texto | `localhost:8001` |
+| `piper` | Lee las frases en voz alta | `localhost:8002` |
+| `mail` | Servidor de correo de pruebas (Mailpit) | SMTP `localhost:1025`, buzón en http://localhost:8025 |
+
+El correo de pruebas **no entrega nada a internet**: los mensajes, como el enlace para recuperar la contraseña, se leen en http://localhost:8025. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
+
+Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean solas al arrancar. `docker compose down` para los contenedores y conserva los datos.
+
+Para desarrollar, con recarga automática, en dos terminales: `npm run dev:server` y `npm run dev:web` (http://localhost:4200, y pon `APP_URL=http://localhost:4200` en `.env`).
+
+## Copias de seguridad
+
+```sh
+npm run backup                                  # guarda la base de datos en backups/
+npm run restore -- backups/repeat-FECHA.dump    # la sustituye por una copia, con la aplicación parada
+```
+
+La copia incluye cuentas, libros y progreso. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
 
 ## Pruebas
 

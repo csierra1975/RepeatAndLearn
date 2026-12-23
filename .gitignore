@@ -3,8 +3,6 @@ dist/
 .angular/
 .env
 *.log
-server/tts/.venv/
-server/tts/voices/
 __pycache__/
 /data/
-server/tts/whisper/
+backups/

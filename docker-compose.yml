@@ -1,6 +1,21 @@
+# Services for running the application on your own computer. Every port only listens on this machine.
+name: repeatandlearn
+
+x-voice: &voice
+  build: ./voice
+  image: repeatandlearn-voice
+  restart: unless-stopped
+  healthcheck:
+    test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+    interval: 5s
+    timeout: 3s
+    # The first start downloads the models.
+    start_period: 15m
+
 services:
   db:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_USER: repeat
       POSTGRES_PASSWORD: repeat
@@ -9,5 +24,35 @@ services:
       - '127.0.0.1:5432:5432'
     volumes:
       - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'repeat']
+      interval: 5s
+
+  whisper:
+    <<: *voice
+    command: ['whisper']
+    ports:
+      - '127.0.0.1:8001:8000'
+    volumes:
+      - whisper-models:/models
+
+  piper:
+    <<: *voice
+    command: ['piper']
+    ports:
+      - '127.0.0.1:8002:8000'
+    volumes:
+      - piper-models:/models
+
+  # Test mail server: keeps every message and shows it at http://localhost:8025. Nothing is delivered.
+  mail:
+    image: axllent/mailpit:v1.30
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:1025:1025'
+      - '127.0.0.1:8025:8025'
+
 volumes:
   db:
+  whisper-models:
+  piper-models:
