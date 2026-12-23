@@ -14,6 +14,8 @@ let app: FastifyInstance;
 before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5432/repeat_test');
   await db.query('DELETE FROM users');
+  // Books of situations have no owner, and translations made for them in an earlier run would stay.
+  await db.query('DELETE FROM books WHERE owner_id IS NULL');
   // A fake voice: the real one needs Piper and its models.
   const speech = { say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`) };
   // A fake translator too, only between Spanish, English and German.
