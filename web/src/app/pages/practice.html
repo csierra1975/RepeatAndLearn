@@ -116,10 +116,11 @@
             @if (target) {
               <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)">
                 @if (shown().has(phrase.id)) {
-                  <app-words [text]="target" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" />
+                  <span><app-words [text]="target" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></span>
                 } @else {
-                  <span class="underline">Ver traducción</span>
+                  <span aria-hidden="true"><span class="veil">{{ target }}</span></span>
                 }
+                <ng-container *ngTemplateOutlet="eye; context: { open: !shown().has(phrase.id) }" />
               </button>
               @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
                 <span class="hint">traducción automática</span>
@@ -203,10 +204,17 @@
           }
         </p>
         <p class="big"><app-words [text]="phrase.text[speak()]!" [lang]="speak()" (pick)="card.open($event, phrase.phraseId)" /></p>
-        @if (state.step === 'compare' || state.step === 'rest' || shown().has(phrase.id)) {
+        @if (state.step === 'compare' || state.step === 'rest') {
           <p class="answer"><app-words [text]="phrase.text[learn()]!" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></p>
         } @else {
-          <button type="button" class="link answer" (click)="reveal(phrase.id)">Ver la traducción</button>
+          <button type="button" class="translation answer" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)">
+            @if (shown().has(phrase.id)) {
+              <span><app-words [text]="phrase.text[learn()]!" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></span>
+            } @else {
+              <span aria-hidden="true"><span class="veil">{{ phrase.text[learn()] }}</span></span>
+            }
+            <ng-container *ngTemplateOutlet="eye; context: { open: !shown().has(phrase.id) }" />
+          </button>
         }
       } @else {
         <p class="big">No hay frases con traducción en {{ session.languageName(learn()).toLowerCase() }}.</p>
@@ -341,3 +349,13 @@
 </dialog>
 
 <app-word-card #card />
+
+<!-- Open eye: press to show. Crossed out: press to hide. -->
+<ng-template #eye let-open="open">
+  <svg class="eye" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+    role="img" [attr.aria-label]="open ? 'Mostrar la traducción' : 'Ocultar la traducción'">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+    <circle cx="12" cy="12" r="3" />
+    @if (!open) { <path d="M3 3l18 18" /> }
+  </svg>
+</ng-template>
