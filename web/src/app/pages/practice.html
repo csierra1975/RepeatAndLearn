@@ -3,6 +3,7 @@
     <a class="link" routerLink="/">Volver a los libros</a>
     @if (book(); as current) {
       <div class="row">
+        <a class="link" [routerLink]="['/libros', current.id, 'progreso']">Mi progreso</a>
         <a class="link" [routerLink]="['/libros', current.id, 'anadir']">Añadir frases</a>
         <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar</a>
         <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
@@ -42,8 +43,15 @@
   @if (data(); as page) {
     <div class="row">
       <div class="row" role="group" aria-label="Orden de las frases">
-        <button type="button" class="chip" [attr.aria-pressed]="!random()" (click)="setOrder(false)">En orden</button>
-        <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder(true)">Al azar</button>
+        <button type="button" class="chip" [attr.aria-pressed]="order() === 'ordered'" (click)="setOrder('ordered')">En orden</button>
+        <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder('random')">Al azar</button>
+        <button type="button" class="chip" [attr.aria-pressed]="order() === 'review'" (click)="setOrder('review')">
+          Repaso de hoy{{ book()!.due ? ' (' + book()!.due + ')' : '' }}
+        </button>
+      </div>
+      <div class="row" role="group" aria-label="Corrección de voz">
+        <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)">Solo escuchar</button>
+        <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)">Corregir mi voz</button>
       </div>
       @if (random()) {
         <label class="inline">
@@ -53,6 +61,10 @@
         <button type="button" (click)="goTo(1)">Mezclar otra vez</button>
       }
     </div>
+
+    @if (session.profile()!.correction) {
+      <p class="hint">Tu voz se envía a este servidor, se pasa a texto y no se guarda: solo quedan las notas.</p>
+    }
 
     <div class="practice">
     <div class="list stack">
@@ -97,6 +109,9 @@
               </button>
             }
           </div>
+          @if (result(phrase.id); as mark) {
+            <strong class="score" [class]="mark.grade" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
+          }
           <button type="button" class="round" (click)="open({ kind: 'edit', phrase })"
             [attr.aria-label]="'Corregir: ' + (source ?? phrase.text[book()!.baseLanguage])" title="Corregir">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
@@ -160,6 +175,24 @@
       } @else {
         <p class="big">No hay frases con traducción en {{ session.languageName(learn()).toLowerCase() }}.</p>
       }
+      @if (phrase && session.profile()!.correction) {
+        @if (result(phrase.id); as mark) {
+          <div class="mark">
+            <p>Se oyó: <span [lang]="learn()">{{ mark.heard || 'nada' }}</span></p>
+            <p class="words" [lang]="learn()">
+              @for (word of mark.words; track $index) {
+                <span [class.missed]="!word.ok">{{ word.word }}</span>
+              }
+            </p>
+            <p><span class="total">{{ mark.score }}</span>&ngsp;<strong>{{ mark.grade }}</strong>
+              @if (mark.alternative) { · otra forma válida }</p>
+          </div>
+        } @else if (results().get(phrase.id) === 'pending') {
+          <p role="status">Corrigiendo…</p>
+        } @else if (results().get(phrase.id) === 'failed') {
+          <p role="status">Esta frase se ha quedado sin nota.</p>
+        }
+      }
       <div class="row">
         <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()">
           {{ state.playing ? 'Pausa' : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
@@ -185,11 +218,31 @@
           }
         </div>
       }
+      @if (only() && !state.playing) {
+        <button type="button" class="link" (click)="goTo(data()!.page)">Volver a todas las frases</button>
+      }
       @if (phrase && missing()) {
         <p>{{ missing() === 1 ? '1 frase sin traducción no suena.' : missing() + ' frases sin traducción no suenan.' }}</p>
       }
     </section>
     </div>
+
+    @if (summary(); as done) {
+      <section class="summary stack" aria-label="Resultado" role="status">
+        <h2>{{ done.completed ? 'Nota de la página: ' : 'Nota de la sesión: ' }}{{ done.score ?? 'sin nota' }}</h2>
+        <p>{{ done.good }} de {{ done.total }} frases bien.
+          @if (done.mastered) { <strong>Página superada.</strong> }</p>
+        @if (done.words.length) {
+          <p>Palabras para practicar: {{ done.words.join(', ') }}</p>
+        }
+        <div class="row">
+          @if (done.retry.length) {
+            <button type="button" class="primary" (click)="repeatMissing(done.retry)">Repetir las que faltan ({{ done.retry.length }})</button>
+          }
+          <a class="link" [routerLink]="['/libros', id(), 'progreso']">Ver mi progreso</a>
+        </div>
+      </section>
+    }
   }
 </div>
 

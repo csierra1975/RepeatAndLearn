@@ -14,6 +14,7 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS rhythm text NOT NULL DEFAULT 'normal'
 ALTER TABLE users ADD COLUMN IF NOT EXISTS think_seconds real NOT NULL DEFAULT 2;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS calm_seconds real NOT NULL DEFAULT 0.8;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS rest_seconds real NOT NULL DEFAULT 1;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS correction boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS sessions (
   token_hash text PRIMARY KEY,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
@@ -45,6 +46,47 @@ CREATE TABLE IF NOT EXISTS phrase_texts (
   content text NOT NULL,
   automatic boolean NOT NULL DEFAULT false,
   PRIMARY KEY (phrase_id, lang)
+);
+-- One practice with voice correction. Without a page it is a random or review session.
+CREATE TABLE IF NOT EXISTS practice_runs (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,
+  page int,
+  per_page int NOT NULL,
+  signature text,
+  speak text NOT NULL,
+  learn text NOT NULL,
+  rhythm text NOT NULL,
+  started_at timestamptz NOT NULL DEFAULT now(),
+  finished_at timestamptz,
+  pauses int,
+  score int,
+  good int,
+  total int,
+  completed boolean NOT NULL DEFAULT false,
+  mastered boolean NOT NULL DEFAULT false
+);
+CREATE INDEX IF NOT EXISTS practice_runs_book ON practice_runs (user_id, book_id);
+CREATE TABLE IF NOT EXISTS phrase_results (
+  run_id uuid NOT NULL REFERENCES practice_runs ON DELETE CASCADE,
+  phrase_id bigint NOT NULL REFERENCES phrases ON DELETE CASCADE,
+  score int NOT NULL,
+  heard text NOT NULL,
+  missing jsonb NOT NULL,
+  paused boolean NOT NULL,
+  peeked boolean NOT NULL,
+  PRIMARY KEY (run_id, phrase_id)
+);
+CREATE TABLE IF NOT EXISTS phrase_reviews (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  phrase_id bigint NOT NULL REFERENCES phrases ON DELETE CASCADE,
+  speak text NOT NULL,
+  learn text NOT NULL,
+  step int NOT NULL,
+  due date NOT NULL,
+  graded date NOT NULL,
+  PRIMARY KEY (user_id, phrase_id, speak, learn)
 );
 CREATE TABLE IF NOT EXISTS imports (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

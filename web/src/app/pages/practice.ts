@@ -12,7 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Rhythm, Session, TranslationStatus, errorMessage } from '../api';
+import { Book, Books, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Rhythm, RunSummary, Session, TranslationStatus, VoiceResult, errorMessage } from '../api';
+import { microphone } from '../mic';
 import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, orderWarning } from '../book-name';
@@ -68,15 +69,20 @@ export class PracticePage implements OnInit {
   });
   protected readonly range = computed(() => {
     const data = this.data();
+    if (this.order() === 'review') {
+      const due = data?.phrases.length ?? 0;
+      return due === 1 ? '1 frase para repasar hoy' : due ? `${due} frases para repasar hoy` : 'Hoy no te toca repasar ninguna frase';
+    }
     if (!data?.phrases.length) return 'Este libro no tiene frases';
-    if (this.random()) return `${data.phrases.length} de ${data.total} frases, mezcladas`;
+    if (this.order() === 'random') return `${data.phrases.length} de ${data.total} frases, mezcladas`;
     const first = (data.page - 1) * this.book()!.phrasesPerPage + 1;
     return `Frases ${first} a ${first + data.phrases.length - 1} de ${data.total}`;
   });
 
   protected readonly rhythms = RHYTHMS;
   protected readonly custom = CUSTOM;
-  protected readonly random = signal(false);
+  protected readonly order = signal<'ordered' | 'random' | 'review'>('ordered');
+  protected readonly random = computed(() => this.order() === 'random');
   protected readonly count = signal<number | null>(null);
   private readonly sound = webAudioSound();
   protected readonly playback = signal<PlayerState>({
@@ -88,14 +94,30 @@ export class PracticePage implements OnInit {
     () => this.timing(),
     (state) => this.onPlayback(state),
     (error) => this.error.set(error instanceof Error ? error.message : 'No se ha podido reproducir.'),
+    {
+      turn: (track, seconds, answer, signal) =>
+        this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
+      finished: () => void this.finishRun(),
+    },
   );
+  private readonly mic = microphone();
+  protected readonly results = signal<ReadonlyMap<string, VoiceResult | 'pending' | 'failed'>>(new Map());
+  protected readonly summary = signal<RunSummary | null>(null);
+  /** When repeating the phrases that are left, only these sound. */
+  protected readonly only = signal<ReadonlySet<string> | null>(null);
+  /** The voice session of what is on screen: one per page, order and language pair. */
+  private run: { id: Promise<string>; pauses: number; uploads: Promise<unknown>[] } | null = null;
+  /** Phrases paused or looked at before answering. */
+  private readonly paused = new Set<string>();
+  private readonly peeked = new Set<string>();
   /** Phrases that can be practised: they have a text in both languages. */
   private readonly tracks = computed<Track[]>(() => {
     const speak = this.speak();
     const learn = this.learn();
     const base = `/api/books/${this.id()}/phrases`;
+    const only = this.only();
     return (this.data()?.phrases ?? [])
-      .filter((phrase) => phrase.text[speak] && phrase.text[learn])
+      .filter((phrase) => phrase.text[speak] && phrase.text[learn] && (!only || only.has(phrase.id)))
       .map((phrase) => ({
         id: phrase.id,
         source: `${base}/${phrase.id}/audio/${speak}`,
@@ -124,7 +146,14 @@ export class PracticePage implements OnInit {
       untracked(() => {
         this.sound.clear();
         this.player.setTracks(tracks);
+        this.mic.close();
       });
+    });
+    // Results belong to one page, order and language pair.
+    effect(() => {
+      this.speak();
+      this.learn();
+      untracked(() => this.newSession());
     });
     // Practising a language the book does not have yet translates it.
     effect(() => {
@@ -141,6 +170,7 @@ export class PracticePage implements OnInit {
       this.watch++;
       this.player.reset();
       this.sound.close();
+      this.mic.close();
     });
     const state = this.router.currentNavigation()?.extras.state;
     if (state?.['added'] !== undefined) {
@@ -166,7 +196,7 @@ export class PracticePage implements OnInit {
           this.stale ||= status.done > done;
           done = status.done;
           // Show new translations, but never under someone who is practising.
-          if (this.stale && this.missing() && !this.random() && !this.playback().playing) await this.refresh();
+          if (this.stale && this.missing() && this.order() === 'ordered' && !this.playback().playing) await this.refresh();
           status = await this.books.translation(id, lang);
         }
         if (watch !== this.watch) return;
@@ -195,7 +225,11 @@ export class PracticePage implements OnInit {
   private onPlayback(state: PlayerState) {
     const before = this.playback();
     this.playback.set(state);
-    if (state.playing !== before.playing) void this.keepAwake(state.playing);
+    if (state.playing !== before.playing) {
+      void this.keepAwake(state.playing);
+      // The microphone is only open while a page is being practised.
+      if (!state.playing) this.mic.close();
+    }
     if (state.playing && state.index !== before.index && matchMedia('(min-width: 800px)').matches) {
       const id = this.tracks()[state.index]?.id;
       document.getElementById(`phrase-${id}`)?.scrollIntoView({ block: 'nearest' });
@@ -217,10 +251,99 @@ export class PracticePage implements OnInit {
     }
   }
 
+  private newSession() {
+    this.run = null;
+    this.results.set(new Map());
+    this.summary.set(null);
+    this.paused.clear();
+    this.peeked.clear();
+  }
+
+  private setResult(id: string, result: VoiceResult | 'pending' | 'failed') {
+    this.results.update((results) => new Map(results).set(id, result));
+  }
+
+  protected result(id: string): VoiceResult | null {
+    const result = this.results().get(id);
+    return typeof result === 'object' ? result : null;
+  }
+
+  /** Records your turn and sends it to be marked, without holding up the answer. */
+  private async listenTurn(phraseId: string, seconds: number, answer: number, signal: AbortSignal) {
+    if (this.shown().has(phraseId)) this.peeked.add(phraseId);
+    const silence = Math.min(1, Math.max(0.5, this.timing().calm));
+    let recording;
+    try {
+      recording = await this.mic.listen({ seconds, answer, silence }, signal);
+    } catch (error) {
+      if (signal.aborted) throw error;
+      // Without a microphone the practice goes on, and the phrase gets no mark.
+      this.mic.close();
+      this.error.set('No se puede usar el micrófono. Revisa el permiso del navegador.');
+      await browserClock.sleep(seconds, signal);
+      return false;
+    }
+    this.run ??= {
+      id: this.books
+        .startRun(this.id(), this.order() === 'ordered' ? this.data()!.page : null)
+        .then((run) => run.runId),
+      pauses: 0,
+      uploads: [],
+    };
+    const run = this.run;
+    const penalties = { paused: this.paused.delete(phraseId), peeked: this.peeked.delete(phraseId) };
+    this.setResult(phraseId, 'pending');
+    run.uploads.push(
+      run.id
+        .then((id) => this.books.sendVoice(id, phraseId, recording.audio, penalties))
+        .then(
+          (result) => this.run === run && this.setResult(phraseId, result),
+          (error) => {
+            if (this.run !== run) return;
+            this.setResult(phraseId, 'failed');
+            this.error.set(errorMessage(error));
+          },
+        ),
+    );
+    return recording.endedBySilence;
+  }
+
+  private async finishRun() {
+    const run = this.run;
+    if (!run) return;
+    await Promise.all(run.uploads);
+    if (this.run !== run) return;
+    this.run = null;
+    await this.attempt(async () => this.summary.set(await this.books.finishRun(await run.id, run.pauses)));
+  }
+
+  protected repeatMissing(ids: string[]) {
+    this.newSession();
+    this.only.set(new Set(ids));
+    this.sound.unlock();
+    // The effect that follows the tracks has not run yet, so set them before playing.
+    this.player.setTracks(this.tracks());
+    this.player.togglePage();
+  }
+
+  protected setCorrection(correction: boolean) {
+    this.player.pause();
+    void this.attempt(() => this.session.setRhythm({ correction }));
+    // Ask for the microphone now, from the press, so it does not interrupt the first turn.
+    if (correction) this.mic.open().then(() => this.mic.close(), () => this.error.set('No se puede usar el micrófono. Revisa el permiso del navegador.'));
+  }
+
   // Browsers only let audio start from a press, so every play handler unlocks it first.
   protected togglePage() {
     this.sound.unlock();
     this.error.set('');
+    const state = this.playback();
+    const id = this.current()?.id;
+    if (state.playing && id && this.session.profile()!.correction) {
+      if (state.step === 'listen' || state.step === 'turn') this.paused.add(id);
+      if (this.run) this.run.pauses++;
+    }
+    if (!state.playing) this.summary.set(null);
     this.player.togglePage();
   }
 
@@ -241,17 +364,17 @@ export class PracticePage implements OnInit {
   }
 
   protected setRhythm(event: Event) {
-    void this.run(() => this.session.setRhythm({ rhythm: (event.target as HTMLSelectElement).value as Rhythm }));
+    void this.attempt(() => this.session.setRhythm({ rhythm: (event.target as HTMLSelectElement).value as Rhythm }));
   }
 
   protected setSeconds(key: 'think' | 'calm' | 'rest', event: Event) {
     const field = event.target as HTMLInputElement;
     if (field.value === '' || !field.checkValidity()) return;
-    void this.run(() => this.session.setRhythm({ [key]: field.valueAsNumber }));
+    void this.attempt(() => this.session.setRhythm({ [key]: field.valueAsNumber }));
   }
 
-  protected setOrder(random: boolean) {
-    this.random.set(random);
+  protected setOrder(order: 'ordered' | 'random' | 'review') {
+    this.order.set(order);
     this.goTo(1);
   }
 
@@ -262,10 +385,10 @@ export class PracticePage implements OnInit {
   }
 
   ngOnInit() {
-    void this.run(() => this.load(1));
+    void this.attempt(() => this.load(1));
   }
 
-  private async run(work: () => Promise<unknown>) {
+  private async attempt(work: () => Promise<unknown>) {
     this.error.set('');
     try {
       await work();
@@ -278,18 +401,24 @@ export class PracticePage implements OnInit {
     const book = await this.books.get(this.id());
     this.book.set(book);
     this.data.set(
-      this.random()
+      this.order() === 'random'
         ? await this.books.randomPhrases(book.id, this.count())
-        : await this.books.phrases(book.id, page),
+        : this.order() === 'review'
+          ? await this.books.duePhrases(book.id)
+          : await this.books.phrases(book.id, page),
     );
   }
 
   protected goTo(page: number) {
     this.shown.set(new Set());
-    void this.run(() => this.load(page));
+    this.only.set(null);
+    this.newSession();
+    void this.attempt(() => this.load(page));
   }
 
   protected reveal(id: string) {
+    const step = this.playback().step;
+    if (!this.shown().has(id) && this.current()?.id === id && (step === 'listen' || step === 'turn')) this.peeked.add(id);
     this.shown.update((shown) => {
       const next = new Set(shown);
       if (!next.delete(id)) next.add(id);
@@ -309,7 +438,7 @@ export class PracticePage implements OnInit {
     this.error.set('');
     this.warning.set('');
     this.dialog.set(dialog);
-    if (dialog.kind === 'settings') void this.run(async () => this.allBooks.set(await this.books.list()));
+    if (dialog.kind === 'settings') void this.attempt(async () => this.allBooks.set(await this.books.list()));
     this.dialogElement().nativeElement.showModal();
   }
 
@@ -361,7 +490,7 @@ export class PracticePage implements OnInit {
     const dialog = this.dialog()!;
     const book = this.book()!;
     const page = this.data()!.page;
-    await this.run(async () => {
+    await this.attempt(async () => {
       switch (dialog.kind) {
         case 'edit':
           // Only the texts that changed are sent, so untouched machine translations stay marked.
@@ -388,7 +517,7 @@ export class PracticePage implements OnInit {
           break;
       }
       this.close();
-      if (this.random() && (dialog.kind === 'edit' || dialog.kind === 'delete-phrase')) {
+      if (this.order() !== 'ordered' && (dialog.kind === 'edit' || dialog.kind === 'delete-phrase')) {
         await this.updateInPlace(dialog.phrase.id, dialog.kind === 'edit' ? form : null);
       } else {
         await this.load(page);

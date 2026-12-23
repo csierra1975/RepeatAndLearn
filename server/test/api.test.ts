@@ -19,7 +19,9 @@ before(async () => {
     supports: (from: string, to: string) => [from, to].every((lang) => ['es', 'en', 'de'].includes(lang)),
     translate: async (_from: string, to: string, text: string) => `${to}: ${text}`,
   };
-  app = await buildApp({ db, speech, translator });
+  // The fake recogniser "hears" the bytes that are sent as the recording.
+  const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString(), close: () => {} };
+  app = await buildApp({ db, speech, translator, recognizer });
 });
 after(async () => {
   await app.close();
@@ -311,5 +313,82 @@ describe('translation and files', () => {
     const last = (await call('GET', `/api/books/${bookId}/phrases?page=30`, cookie)).body;
     assert.equal(last.pages, 30);
     assert.equal(last.phrases.at(-1).text.en, 'en: Frase número 750');
+  });
+});
+
+describe('voice correction, progress and review', () => {
+  const today = new Date().toISOString().slice(0, 10);
+  const later = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+  async function setup(email: string) {
+    const cookie = await register(email);
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Uno', 'Dos']))).body;
+    await translated(cookie, bookId, 'en');
+    await call('PATCH', `/api/books/${bookId}/phrases/p0001`, cookie, { lang: 'en', text: 'What time is it?' });
+    await call('PATCH', `/api/books/${bookId}/phrases/p0002`, cookie, { lang: 'en', text: 'I am hungry.' });
+    const start = async (page: number | null) => (await call('POST', '/api/runs', cookie, { bookId, page })).body.runId;
+    const say = async (runId: string, code: string, heard: string, query = '') => {
+      const response = await app.inject({
+        method: 'POST',
+        url: `/api/runs/${runId}/voice/${code}?day=${today}${query}`,
+        headers: { cookie, 'content-type': 'audio/wav' },
+        payload: Buffer.from(heard),
+      });
+      return { status: response.statusCode, ...response.json() };
+    };
+    const finish = async (runId: string, pauses = 0) =>
+      (await call('POST', `/api/runs/${runId}/finish`, cookie, { pauses })).body;
+    return { cookie, bookId, start, say, finish };
+  }
+
+  it('marks each phrase and takes points for pausing or looking', async () => {
+    const { start, say } = await setup('voice@example.com');
+    const run = await start(1);
+    const first = await say(run, 'p0001', 'what time is');
+    assert.deepEqual([first.score, first.grade], [75, 'casi']);
+    assert.deepEqual(first.words.filter((w: { ok: boolean }) => !w.ok), [{ word: 'it?', ok: false }]);
+    assert.equal((await say(run, 'p0002', "I'm hungry", '&paused=true&peeked=true')).score, 80);
+    assert.equal((await say(run, 'p0002', 'x', '&silent=true')).score, 0);
+  });
+
+  it('saves page attempts, marks pages mastered and brings phrases back', async () => {
+    const { cookie, bookId, start, say, finish } = await setup('progress@example.com');
+    const partial = await start(1);
+    await say(partial, 'p0001', 'what time is it');
+    assert.equal((await finish(partial)).completed, false);
+
+    const full = await start(1);
+    await say(full, 'p0001', 'What time is it');
+    await say(full, 'p0002', 'banana');
+    const result = await finish(full);
+    assert.deepEqual([result.completed, result.mastered, result.score, result.retry], [true, false, 50, ['p0002']]);
+    assert.equal((await say(full, 'p0001', 'x')).status, 404);
+
+    const perfect = await start(1);
+    await say(perfect, 'p0001', 'what time is it');
+    await say(perfect, 'p0002', 'I am hungry');
+    assert.equal((await finish(perfect)).mastered, true);
+
+    const progress = (await call('GET', `/api/books/${bookId}/progress`, cookie)).body;
+    assert.equal(progress.pages[0].attempts.length, 2);
+    assert.ok(progress.pages[0].mastered);
+    assert.ok(progress.words.some((w: { word: string }) => w.word === 'hungry.'));
+
+    // Due tomorrow: nothing today.
+    const due = async (day: string) =>
+      (await call('GET', `/api/books/${bookId}/phrases?order=review&day=${day}`, cookie)).body.phrases.length;
+    assert.equal(await due(today), 0);
+    assert.equal(await due(later), 2);
+    assert.equal((await call('GET', `/api/books?day=${later}`, cookie)).body[0].due, 2);
+  });
+
+  it('keeps runs private', async () => {
+    const { start, cookie, bookId } = await setup('private@example.com');
+    const run = await start(null);
+    const other = await register('intruder@example.com');
+    assert.equal((await call('POST', `/api/runs/${run}/finish`, other, { pauses: 0 })).status, 404);
+    assert.equal((await call('POST', '/api/runs', other, { bookId, page: 1 })).status, 404);
+    assert.equal((await call('GET', `/api/books/${bookId}/progress`, other)).status, 404);
+    assert.equal((await call('POST', `/api/runs/${run}/finish`, cookie, { pauses: 0 })).status, 200);
   });
 });

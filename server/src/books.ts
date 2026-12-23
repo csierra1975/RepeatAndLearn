@@ -3,6 +3,7 @@ import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { readPhraseFile, type TableFormat } from './files.js';
+import { daySchema, localDay } from './practice.js';
 import type { TranslationQueue } from './translations.js';
 import {
   DEFAULT_COLLECTION,
@@ -147,24 +148,28 @@ async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
 
 async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0, random = false) {
   const { rows } = await db.query(
-    `SELECT p.code AS id, p.position,
+    `SELECT p.code AS id, p.id AS key, p.position,
        jsonb_object_agg(t.lang, t.content) AS text,
        coalesce(jsonb_agg(t.lang ORDER BY t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
      FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
      WHERE p.book_id = $1 GROUP BY p.id ORDER BY ${random ? 'random()' : 'p.position'} LIMIT $2 OFFSET $3`,
     [book.id, limit, offset],
   );
-  return rows as { id: string; position: number; text: Record<string, string>; automatic: string[] }[];
+  return rows as { id: string; key: string; position: number; text: Record<string, string>; automatic: string[] }[];
 }
 
 /** Books of a person, each numbered inside its collection: by level first, then by creation. */
-async function listBooks(db: Db, userId: string, bookId: string | null = null) {
+async function listBooks(db: Db, userId: string, bookId: string | null = null, day = localDay(undefined)) {
   const { rows } = await db.query(
     `SELECT ${BOOK_COLUMNS}, b.number,
        (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS "phraseCount",
        (SELECT coalesce(jsonb_object_agg(x.lang, x.total), '{}') FROM (
           SELECT t.lang, count(*)::int AS total FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
           WHERE p.book_id = b.id GROUP BY t.lang) x) AS languages
+     , (SELECT count(*)::int FROM phrases p
+          JOIN phrase_reviews v ON v.phrase_id = p.id AND v.user_id = $1
+          JOIN users u ON u.id = v.user_id AND u.speak_language = v.speak AND u.learn_language = v.learn
+          WHERE p.book_id = b.id AND v.due <= $3::date) AS due
      FROM (
        SELECT *, (row_number() OVER (
          PARTITION BY collection
@@ -173,7 +178,7 @@ async function listBooks(db: Db, userId: string, bookId: string | null = null) {
      ) b
      WHERE $2::uuid IS NULL OR b.id = $2
      ORDER BY lower(b.collection), b.number`,
-    [userId, bookId],
+    [userId, bookId, day],
   );
   return rows;
 }
@@ -215,7 +220,11 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
 
   app.get('/api/languages', async () => LANGUAGES);
 
-  app.get('/api/books', async (request) => listBooks(db, request.userId));
+  app.get<{ Querystring: { day?: string } }>(
+    '/api/books',
+    { schema: { querystring: { type: 'object', properties: { day: daySchema } } } },
+    async (request) => listBooks(db, request.userId, null, localDay(request.query.day)),
+  );
 
   app.get<{ Params: { id: string } }>('/api/books/:id', async (request) => {
     await ownBook(db, request.userId, request.params.id);
@@ -292,7 +301,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     reply.code(204);
   });
 
-  app.get<{ Params: { id: string }; Querystring: { page: number; order?: 'random'; limit?: number } }>(
+  app.get<{ Params: { id: string }; Querystring: { page: number; order?: 'random' | 'review'; limit?: number; day?: string } }>(
     '/api/books/:id/phrases',
     {
       schema: {
@@ -300,7 +309,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           type: 'object',
           properties: {
             page: { type: 'integer', minimum: 1, default: 1 },
-            order: { type: 'string', enum: ['random'] },
+            order: { type: 'string', enum: ['random', 'review'] },
+            day: daySchema,
             limit: { type: 'integer', minimum: 1, maximum: MAX_PHRASES },
           },
         },
@@ -310,15 +320,27 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const book = await ownBook(db, request.userId, request.params.id);
       const { rows } = await db.query('SELECT count(*)::int AS total FROM phrases WHERE book_id = $1', [book.id]);
       const total: number = rows[0].total;
+      // Today's review: the phrases of this book that are due for the pair being practised.
+      if (request.query.order === 'review') {
+        const { rows: due } = await db.query(
+          `SELECT v.phrase_id FROM phrase_reviews v JOIN phrases p ON p.id = v.phrase_id AND p.book_id = $2
+           JOIN users u ON u.id = v.user_id AND u.speak_language = v.speak AND u.learn_language = v.learn
+           WHERE v.user_id = $1 AND v.due <= $3::date`,
+          [request.userId, book.id, localDay(request.query.day)],
+        );
+        const ids = new Set(due.map((row) => String(row.phrase_id)));
+        const phrases = (await readPhrases(db, book, null)).filter((phrase) => ids.has(phrase.key));
+        return { page: 1, pages: 1, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
+      }
       // A random session mixes the whole book, without repeating, and is not paginated.
       if (request.query.order === 'random') {
         const phrases = await readPhrases(db, book, request.query.limit ?? null, 0, true);
-        return { page: 1, pages: 1, total, phrases };
+        return { page: 1, pages: 1, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
       }
       const pages = Math.max(1, Math.ceil(total / book.phrasesPerPage));
       const page = Math.min(request.query.page, pages);
       const phrases = await readPhrases(db, book, book.phrasesPerPage, (page - 1) * book.phrasesPerPage);
-      return { page, pages, total, phrases };
+      return { page, pages, total, phrases: phrases.map(({ key: _key, ...phrase }) => phrase) };
     },
   );
 

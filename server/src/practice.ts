@@ -1,0 +1,293 @@
+// Voice correction, saved results, progress and the daily review.
+import { createHash } from 'node:crypto';
+import type { FastifyInstance } from 'fastify';
+import { transaction, type Db } from './db.js';
+import { AppError } from './errors.js';
+import type { Recognizer } from './recognizer.js';
+import { compare, gradeOf } from './scoring.js';
+import type { Translator } from './translator.js';
+
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
+const PENALTY = 10;
+/** Days until a phrase comes back after each good answer. */
+const INTERVALS = [1, 3, 7, 14, 30];
+export const daySchema = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } as const;
+
+/** The person's local date, accepted only if it is close to the server's. */
+export function localDay(day: string | undefined): string {
+  const today = new Date().toISOString().slice(0, 10);
+  if (!day) return today;
+  const apart = Math.abs(Date.parse(day) - Date.parse(today));
+  if (!(apart <= 2 * 86400000)) throw new AppError(400, 'La fecha de tu equipo no es correcta.');
+  return day;
+}
+
+/** Identifies which phrases a page had, so attempts on a page that changed are kept apart. */
+export const signature = (ids: (string | number)[]) =>
+  createHash('sha256').update(ids.join(',')).digest('hex').slice(0, 32);
+
+async function pageIds(db: Db, bookId: string, page: number, perPage: number): Promise<number[]> {
+  const { rows } = await db.query('SELECT id FROM phrases WHERE book_id = $1 ORDER BY position LIMIT $2 OFFSET $3', [
+    bookId,
+    perPage,
+    (page - 1) * perPage,
+  ]);
+  return rows.map((row) => Number(row.id));
+}
+
+async function schedule(db: Db, userId: string, phraseId: number, speak: string, learn: string, day: string, score: number) {
+  await transaction(db, async (tx) => {
+    const { rows } = await tx.query(
+      `SELECT step, due::text, graded::text FROM phrase_reviews
+       WHERE user_id = $1 AND phrase_id = $2 AND speak = $3 AND learn = $4 FOR UPDATE`,
+      [userId, phraseId, speak, learn],
+    );
+    const before = rows[0] as { step: number; due: string; graded: string } | undefined;
+    // Only the first answer of the day counts, so repeating does not mark a phrase as learned.
+    if (before && before.graded >= day) return;
+    const grade = gradeOf(score);
+    let step = before?.step ?? 0;
+    let days = 1;
+    if (grade === 'repetir') step = 0;
+    else if (grade === 'bien' && before) {
+      // Practising before it is due does not move it forward.
+      if (before.due > day) return;
+      step = Math.min(step + 1, INTERVALS.length - 1);
+      days = INTERVALS[step]!;
+    }
+    await tx.query(
+      `INSERT INTO phrase_reviews (user_id, phrase_id, speak, learn, step, due, graded)
+       VALUES ($1, $2, $3, $4, $5, $6::date + $7::int, $6)
+       ON CONFLICT (user_id, phrase_id, speak, learn)
+       DO UPDATE SET step = excluded.step, due = excluded.due, graded = excluded.graded`,
+      [userId, phraseId, speak, learn, step, day, days],
+    );
+  });
+}
+
+interface Run {
+  id: string;
+  bookId: string;
+  page: number | null;
+  perPage: number;
+  speak: string;
+  learn: string;
+  signature: string | null;
+}
+
+export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recognizer, translator: Translator) {
+  app.addContentTypeParser('audio/wav', { parseAs: 'buffer' }, (_request, body, done) => done(null, body));
+  /** Recordings of each person waiting for the recogniser, so nobody takes it over. */
+  const pending = new Map<string, number>();
+
+  async function ownRun(userId: string, runId: string): Promise<Run> {
+    if (UUID.test(runId)) {
+      const { rows } = await db.query(
+        `SELECT id, book_id AS "bookId", page, per_page AS "perPage", speak, learn, signature
+         FROM practice_runs WHERE id = $1 AND user_id = $2 AND finished_at IS NULL`,
+        [runId, userId],
+      );
+      if (rows[0]) return rows[0];
+    }
+    throw new AppError(404, 'Ese intento no existe o ya está cerrado.');
+  }
+
+  async function ownedBook(userId: string, bookId: string) {
+    if (UUID.test(bookId)) {
+      const { rows } = await db.query(
+        'SELECT id, phrases_per_page AS "perPage" FROM books WHERE id = $1 AND owner_id = $2',
+        [bookId, userId],
+      );
+      if (rows[0]) return rows[0] as { id: string; perPage: number };
+    }
+    throw new AppError(404, 'Ese libro no existe.');
+  }
+
+  app.post<{ Body: { bookId: string; page: number | null } }>(
+    '/api/runs',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['bookId', 'page'],
+          additionalProperties: false,
+          // "null" goes first so that type coercion does not turn null into 0.
+          properties: { bookId: { type: 'string' }, page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const book = await ownedBook(request.userId, request.body.bookId);
+      const { page } = request.body;
+      const ids = page ? await pageIds(db, book.id, page, book.perPage) : null;
+      const { rows } = await db.query(
+        `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, speak, learn, rhythm)
+         SELECT id, $2, $3, $4, $5, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
+        [request.userId, book.id, page, book.perPage, ids && signature(ids)],
+      );
+      reply.code(201);
+      return { runId: rows[0].id as string };
+    },
+  );
+
+  app.post<{
+    Params: { id: string; code: string };
+    Querystring: { paused?: boolean; peeked?: boolean; silent?: boolean; day?: string };
+    Body: Buffer;
+  }>(
+    '/api/runs/:id/voice/:code',
+    {
+      bodyLimit: MAX_AUDIO_BYTES,
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            paused: { type: 'boolean' },
+            peeked: { type: 'boolean' },
+            silent: { type: 'boolean' },
+            day: daySchema,
+          },
+        },
+      },
+    },
+    async (request) => {
+      const run = await ownRun(request.userId, request.params.id);
+      const day = localDay(request.query.day);
+      const { rows } = await db.query(
+        `SELECT p.id, s.content AS source, t.content AS target FROM phrases p
+         JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = $3
+         JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $4
+         WHERE p.book_id = $1 AND p.code = $2`,
+        [run.bookId, request.params.code, run.speak, run.learn],
+      );
+      const phrase = rows[0];
+      if (!phrase) throw new AppError(404, 'Esa frase no existe.');
+
+      let heard = '';
+      if (!request.query.silent) {
+        if (!Buffer.isBuffer(request.body) || !request.body.length) throw new AppError(400, 'Falta la grabación.');
+        const queued = pending.get(request.userId) ?? 0;
+        if (queued >= 3) throw new AppError(429, 'Todavía se están corrigiendo tus frases anteriores.');
+        pending.set(request.userId, queued + 1);
+        try {
+          heard = (await recognizer.transcribe(run.learn, request.body)).slice(0, 1000);
+        } finally {
+          const left = pending.get(request.userId)! - 1;
+          if (left) pending.set(request.userId, left);
+          else pending.delete(request.userId);
+        }
+      }
+
+      let { score, words } = compare(phrase.target, heard, run.learn);
+      // Another way of saying it: translate back what was heard and compare the meaning.
+      let alternative = false;
+      if (gradeOf(score) !== 'bien' && heard && translator.supports(run.learn, run.speak)) {
+        try {
+          const back = await translator.translate(run.learn, run.speak, heard);
+          if (compare(phrase.source, back, run.speak).score >= 80) {
+            alternative = true;
+            score = 100;
+            words = words.map(({ word }) => ({ word, ok: true }));
+          }
+        } catch {
+          // Without the translator the word score stands.
+        }
+      }
+      const paused = request.query.paused ?? false;
+      const peeked = request.query.peeked ?? false;
+      score = Math.max(0, score - (paused ? PENALTY : 0) - (peeked ? PENALTY : 0));
+      const missing = words.filter((word) => !word.ok).map((word) => word.word);
+
+      await db.query(
+        `INSERT INTO phrase_results (run_id, phrase_id, score, heard, missing, paused, peeked)
+         VALUES ($1, $2, $3, $4, $5, $6, $7)
+         ON CONFLICT (run_id, phrase_id) DO UPDATE SET score = excluded.score, heard = excluded.heard,
+           missing = excluded.missing, paused = excluded.paused, peeked = excluded.peeked`,
+        [run.id, phrase.id, score, heard, JSON.stringify(missing), paused, peeked],
+      );
+      await schedule(db, request.userId, phrase.id, run.speak, run.learn, day, score);
+      return { score, grade: gradeOf(score), heard, words, alternative };
+    },
+  );
+
+  app.post<{ Params: { id: string }; Body: { pauses: number } }>(
+    '/api/runs/:id/finish',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['pauses'],
+          additionalProperties: false,
+          properties: { pauses: { type: 'integer', minimum: 0, maximum: 10000 } },
+        },
+      },
+    },
+    async (request) => {
+      const run = await ownRun(request.userId, request.params.id);
+      const { rows } = await db.query(
+        `SELECT p.code AS id, r.phrase_id AS "phraseId", r.score, r.missing FROM phrase_results r
+         JOIN phrases p ON p.id = r.phrase_id WHERE r.run_id = $1 ORDER BY p.position`,
+        [run.id],
+      );
+      const total = rows.length;
+      const good = rows.filter((row) => gradeOf(row.score) === 'bien').length;
+      const score = total ? Math.round(rows.reduce((sum, row) => sum + row.score, 0) / total) : null;
+      // It counts as an attempt at the page only when every phrase that was on it has a mark.
+      let completed = false;
+      if (run.page && total) {
+        const ids = await pageIds(db, run.bookId, run.page, run.perPage);
+        const graded = new Set(rows.map((row) => Number(row.phraseId)));
+        completed = signature(ids) === run.signature && ids.every((id) => graded.has(id));
+      }
+      const mastered = completed && request.body.pauses === 0 && good === total;
+      await db.query(
+        `UPDATE practice_runs SET finished_at = now(), pauses = $2, score = $3, good = $4, total = $5,
+           completed = $6, mastered = $7 WHERE id = $1`,
+        [run.id, request.body.pauses, score, good, total, completed, mastered],
+      );
+      return {
+        score,
+        good,
+        total,
+        completed,
+        mastered,
+        words: [...new Set(rows.flatMap((row) => row.missing as string[]))],
+        retry: rows.filter((row) => gradeOf(row.score) !== 'bien').map((row) => row.id as string),
+      };
+    },
+  );
+
+  app.get<{ Params: { id: string } }>('/api/books/:id/progress', async (request) => {
+    const book = await ownedBook(request.userId, request.params.id);
+    const { rows: ids } = await db.query('SELECT id FROM phrases WHERE book_id = $1 ORDER BY position', [book.id]);
+    const current = new Map<number, string>();
+    for (let start = 0; start < ids.length; start += book.perPage) {
+      current.set(start / book.perPage + 1, signature(ids.slice(start, start + book.perPage).map((row) => Number(row.id))));
+    }
+    // Each language pair and direction has its own progress.
+    const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
+                  WHERE r.user_id = $1 AND r.book_id = $2`;
+    const { rows: runs } = await db.query(
+      `SELECT r.page, r.signature, r.finished_at AS date, r.score, r.good, r.total, r.pauses, r.mastered
+       FROM practice_runs r ${pair} AND r.completed ORDER BY r.finished_at`,
+      [request.userId, book.id],
+    );
+    const { rows: words } = await db.query(
+      `SELECT lower(w.word) AS word, count(*)::int AS count FROM practice_runs r
+       JOIN phrase_results x ON x.run_id = r.id CROSS JOIN jsonb_array_elements_text(x.missing) AS w(word)
+       ${pair} GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 20`,
+      [request.userId, book.id],
+    );
+    const pages = [...current].flatMap(([page, sign]) => {
+      const attempts = runs.filter((run) => run.page === page && run.signature === sign);
+      if (!attempts.length) return [];
+      return [{
+        page,
+        mastered: attempts.find((run) => run.mastered)?.date ?? null,
+        attempts: attempts.map(({ date, score, good, total, pauses }) => ({ date, score, good, total, pauses })),
+      }];
+    });
+    return { pages, words };
+  });
+}

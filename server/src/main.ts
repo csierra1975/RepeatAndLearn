@@ -1,12 +1,14 @@
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
 import { openDb } from './db.js';
+import { whisperRecognizer } from './recognizer.js';
 import { piperSpeech } from './speech.js';
 import { opusTranslator } from './translator.js';
 
 const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+const python = process.env['PYTHON'] ?? fromHere('../tts/.venv/bin/python');
 const speech = piperSpeech({
-  python: process.env['PIPER_PYTHON'] ?? fromHere('../tts/.venv/bin/python'),
+  python,
   worker: fromHere('../tts/worker.py'),
   voicesDir: process.env['VOICES_DIR'] ?? fromHere('../tts/voices'),
   audioDir: process.env['AUDIO_DIR'] ?? fromHere('../../data/audio'),
@@ -16,6 +18,7 @@ const db = await openDb(process.env['DATABASE_URL'] ?? 'postgres://repeat:repeat
 const app = await buildApp({
   db,
   speech,
+  recognizer: whisperRecognizer(python, fromHere('../tts/transcribe.py'), process.env['WHISPER_DIR'] ?? fromHere('../tts/whisper')),
   translator: opusTranslator(process.env['MODELS_DIR'] ?? fromHere('../../data/models')),
   logger: true,
   secureCookie: process.env['COOKIE_SECURE'] === 'true',

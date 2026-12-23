@@ -24,6 +24,16 @@ export interface Sound {
   load(url: string): Promise<Clip>;
 }
 
+export interface Hooks {
+  /**
+   * Takes over your turn, to listen to it. Returns null to just wait. Resolves true when it already
+   * let the breath before the answer go by.
+   */
+  turn?(track: Track, seconds: number, answer: number, signal: AbortSignal): Promise<boolean> | null;
+  /** The whole list has sounded to the end. */
+  finished?(): void;
+}
+
 export interface Clock {
   now(): number;
   sleep(seconds: number, signal: AbortSignal): Promise<void>;
@@ -62,6 +72,7 @@ export class Player {
     private readonly timing: () => Timing,
     private readonly changed: (state: PlayerState) => void,
     private readonly failed: (error: unknown) => void,
+    private readonly hooks: Hooks = {},
   ) {}
 
   /** A new page, book or language: everything stops and starts over. */
@@ -181,7 +192,11 @@ export class Player {
           }
           const from = this.clock.now();
           try {
-            await this.clock.sleep(seconds, signal);
+            const answer = step === 'turn' ? (await this.load(track.target, signal)).duration : 0;
+            const heard = step === 'turn' ? this.hooks.turn?.(track, seconds, answer, signal) : null;
+            if (heard) {
+              if (await heard) this.cursor.step++; // the silence that closed the turn was the breath
+            } else await this.clock.sleep(seconds, signal);
           } catch (error) {
             // Paused: remember the time that was left, unless the run was replaced.
             if (this.controller === null) this.cursor.left = Math.max(0, seconds - (this.clock.now() - from));
@@ -200,5 +215,6 @@ export class Player {
     const index = this.state.index;
     this.cursor = { index: single ? index : 0, step: 0, left: null };
     this.update({ playing: false, step: null });
+    if (!single) this.hooks.finished?.();
   }
 }

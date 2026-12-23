@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { Player, type Clock, type Sound } from '../src/app/player.ts';
+import { Player, type Clock, type Hooks, type Sound } from '../src/app/player.ts';
 
 /** Time only advances when the test says so. */
-function setup(rows = 3) {
+function setup(rows = 3, hooks: Hooks = {}) {
   let now = 0;
   const pending: { at: number; done: () => void }[] = [];
   const sleep = (seconds: number, signal: AbortSignal) =>
@@ -27,7 +27,7 @@ function setup(rows = 3) {
   };
   const clock: Clock = { now: () => now, sleep };
   const failures: unknown[] = [];
-  const player = new Player(sound, clock, () => ({ think: 2, calm: 1, rest: 1 }), () => {}, (e) => failures.push(e));
+  const player = new Player(sound, clock, () => ({ think: 2, calm: 1, rest: 1 }), () => {}, (e) => failures.push(e), hooks);
   player.setTracks(Array.from({ length: rows }, (_, i) => ({ id: `${i}`, source: `es${i}`, target: `en${i}` })));
 
   async function advance(seconds: number) {
@@ -94,6 +94,22 @@ describe('player', () => {
     await advance(0.5);
     assert.equal(heard.at(-1), 'es1');
     assert.equal(player.state.single, false);
+  });
+
+  it('lets the microphone close your turn and reports the end of the page', async () => {
+    let finished = 0;
+    const { player, heard, advance } = setup(1, {
+      turn: (_track, seconds, answer) => {
+        assert.deepEqual([seconds, answer], [3, 1]);
+        return Promise.resolve(true);
+      },
+      finished: () => finished++,
+    });
+    player.togglePage();
+    await advance(1.5); // listen 1, then straight to the answer
+    assert.deepEqual(heard, ['es0', 'en0']);
+    await advance(5);
+    assert.equal(finished, 1);
   });
 
   it('stops when the page or the language changes', async () => {

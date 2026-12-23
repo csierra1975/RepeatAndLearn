@@ -49,7 +49,9 @@ import { LanguagePair } from '../language-pair';
                     <a class="book" [class]="book.level" [routerLink]="['/libros', book.id]">
                       <span>{{ book.level }}</span>
                       <span class="book-title">{{ name(book) }}</span>
-                      <span>{{ summary(book) }}</span>
+                      <span>{{ summary(book) }}
+                        @if (book.due) { <br /><strong>{{ book.due }} para repasar hoy</strong> }
+                      </span>
                     </a>
                   </li>
                 }

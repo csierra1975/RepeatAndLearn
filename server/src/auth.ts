@@ -53,7 +53,7 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage", rhythm,
+      `SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage", rhythm, correction,
               think_seconds AS think, calm_seconds AS calm, rest_seconds AS rest
        FROM users WHERE id = $1`,
       [userId],
@@ -146,6 +146,7 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
       speakLanguage?: string;
       learnLanguage?: string;
       rhythm?: string;
+      correction?: boolean;
       think?: number;
       calm?: number;
       rest?: number;
@@ -163,6 +164,7 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
             speakLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             learnLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             rhythm: { type: 'string', enum: RHYTHMS },
+            correction: { type: 'boolean' },
             think: { type: 'number', minimum: 0, maximum: 20 },
             calm: { type: 'number', minimum: 0.5, maximum: 20 },
             rest: { type: 'number', minimum: 0, maximum: 20 },
@@ -173,7 +175,8 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, rhythm, think, calm, rest, password, currentPassword } = request.body;
+      const { speakLanguage, learnLanguage, rhythm, correction, think, calm, rest, password, currentPassword } =
+        request.body;
       if (password !== undefined) {
         checkNewPassword(password);
         await checkPassword(request.userId, currentPassword ?? '');
@@ -188,8 +191,9 @@ export function authRoutes(app: FastifyInstance, db: Db, secureCookie: boolean) 
                           rhythm = coalesce($4, rhythm),
                           think_seconds = coalesce($5, think_seconds),
                           calm_seconds = coalesce($6, calm_seconds),
-                          rest_seconds = coalesce($7, rest_seconds) WHERE id = $1`,
-        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest].map((value) => value ?? null),
+                          rest_seconds = coalesce($7, rest_seconds),
+                          correction = coalesce($8, correction) WHERE id = $1`,
+        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest, correction].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

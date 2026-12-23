@@ -2,7 +2,7 @@
 
 Aplicación web para practicar un idioma repitiendo frases. Angular en el navegador, Node (Fastify) en el servidor y PostgreSQL.
 
-## Qué hay hecho (fases 1, 2 y 3)
+## Qué hay hecho (fases 1 a 4)
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros.
 - Colecciones de libros (General, Restauración, Arte…). Cada libro tiene un nivel y un número que se calcula solo: primero los principiantes, luego medio y avanzado.
@@ -13,12 +13,18 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
 - Orden al azar, con todo el libro o una cantidad de frases.
 - Voz gratuita con Piper en el propio servidor. Los audios se guardan en `data/audio`.
+- Corrección de voz opcional con Whisper en el propio servidor: nota por frase, lo que se ha oído y las palabras que faltan. Las grabaciones no se guardan.
+- Progreso por página, páginas superadas y repaso de cada día.
 
 La primera traducción de cada par de idiomas descarga su modelo (unos 110 MB) en `data/models`. En un equipo de 4 núcleos, 750 frases tardan unos 3 minutos y medio.
 
 Las traducciones automáticas se marcan como tales. Conviene revisarlas: con frases hechas o palabras engañosas puede fallar ("Estoy constipado" sale como "I'm constipated").
 
-Todavía no hay: corrección de voz, progreso ni recuperación de contraseña por correo.
+Todavía no hay: recuperación de contraseña por correo, copias de seguridad ni despliegue.
+
+El micrófono solo funciona en `http://localhost` o con HTTPS, así que desde un móvil hace falta publicar la aplicación con HTTPS.
+
+La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse de las notas conviene probarla con unas 50 grabaciones reales y ajustar los umbrales (bien desde 80, casi desde 60).
 
 ## Mejoras para el futuro
 
@@ -37,7 +43,7 @@ Necesitas Node 22.22.3 o posterior (recomendado Node 24), Python 3 para la voz, 
 ```sh
 docker compose up -d     # base de datos
 npm install
-npm run voices           # instala Piper y descarga las voces (unos 200 MB), solo una vez
+npm run voices           # instala la voz y Whisper y descarga sus modelos (unos 700 MB), solo una vez
 npm run build
 npm start                # http://localhost:3000
 ```

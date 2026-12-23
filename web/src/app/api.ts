@@ -10,6 +10,8 @@ export const PAGE_SIZES = [10, 25, 50];
 export type Rhythm = 'lento' | 'normal' | 'rapido' | 'muy-rapido' | 'ultrarrapido' | 'personalizado';
 export interface RhythmSettings {
   rhythm: Rhythm;
+  /** Listen to the person and mark what they say. */
+  correction: boolean;
   /** Seconds used by the custom rhythm. */
   think: number;
   calm: number;
@@ -34,6 +36,8 @@ export interface Book {
   baseLanguage: string;
   phrasesPerPage: number;
   phraseCount: number;
+  /** Phrases to review today. */
+  due: number;
   languages: Record<string, number>;
 }
 export interface Phrase {
@@ -58,6 +62,39 @@ export interface TranslationStatus {
   done: number;
   total: number;
   message?: string;
+}
+export type Grade = 'bien' | 'casi' | 'repetir';
+export interface VoiceResult {
+  score: number;
+  grade: Grade;
+  heard: string;
+  words: { word: string; ok: boolean }[];
+  alternative: boolean;
+}
+export interface RunSummary {
+  score: number | null;
+  good: number;
+  total: number;
+  completed: boolean;
+  mastered: boolean;
+  words: string[];
+  retry: string[];
+}
+export interface Attempt {
+  date: string;
+  score: number;
+  good: number;
+  total: number;
+  pauses: number;
+}
+export interface Progress {
+  pages: { page: number; mastered: string | null; attempts: Attempt[] }[];
+  words: { word: string; count: number }[];
+}
+
+/** Today in the person's time zone, as YYYY-MM-DD. */
+export function localDay(date = new Date()): string {
+  return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 export interface ImportFile {
   content: string;
@@ -161,10 +198,26 @@ export class Session {
 export class Books {
   private readonly http = inject(HttpClient);
 
-  list = () => firstValueFrom(this.http.get<Book[]>('/api/books'));
+  list = () => firstValueFrom(this.http.get<Book[]>('/api/books', { params: { day: localDay() } }));
   get = (id: string) => firstValueFrom(this.http.get<Book>(`/api/books/${encodeURIComponent(id)}`));
   phrases = (id: string, page: number) =>
     firstValueFrom(this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { page } }));
+  duePhrases = (id: string) =>
+    firstValueFrom(
+      this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { order: 'review', day: localDay() } }),
+    );
+  startRun = (bookId: string, page: number | null) =>
+    firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page }));
+  sendVoice = (runId: string, phraseId: string, audio: Blob | null, penalties: { paused: boolean; peeked: boolean }) =>
+    firstValueFrom(
+      this.http.post<VoiceResult>(`/api/runs/${runId}/voice/${phraseId}`, audio, {
+        params: { ...penalties, silent: !audio, day: localDay() },
+        headers: audio ? { 'content-type': 'audio/wav' } : {},
+      }),
+    );
+  finishRun = (runId: string, pauses: number) =>
+    firstValueFrom(this.http.post<RunSummary>(`/api/runs/${runId}/finish`, { pauses }));
+  progress = (id: string) => firstValueFrom(this.http.get<Progress>(`/api/books/${id}/progress`));
   /** A mix of the whole book; without `limit`, all of it. */
   randomPhrases = (id: string, limit: number | null) =>
     firstValueFrom(

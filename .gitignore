@@ -7,3 +7,4 @@ server/tts/.venv/
 server/tts/voices/
 __pycache__/
 /data/
+server/tts/whisper/
