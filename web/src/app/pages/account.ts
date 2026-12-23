@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
+import { Look, MODES, THEMES } from '../look';
 
 @Component({
   imports: [RouterLink],
@@ -9,6 +10,22 @@ import { Session, errorMessage } from '../api';
       <a class="link back" routerLink="/">Volver a los libros</a>
       <h1>Mi cuenta</h1>
       <p>{{ session.profile()?.email }}</p>
+
+      <section class="stack" aria-labelledby="look-title">
+        <h2 id="look-title">Aspecto</h2>
+        <div class="row" role="group" aria-label="Tema">
+          @for (theme of themes; track theme.id) {
+            <button type="button" class="chip" [attr.aria-pressed]="session.profile()?.theme === theme.id"
+              (click)="setLook({ theme: theme.id })">{{ theme.name }}</button>
+          }
+        </div>
+        <div class="row" role="group" aria-label="Color de día o de noche">
+          @for (mode of modes; track mode.id) {
+            <button type="button" class="chip" [attr.aria-pressed]="session.profile()?.mode === mode.id"
+              (click)="setLook({ mode: mode.id })">{{ mode.name }}</button>
+          }
+        </div>
+      </section>
 
       <form class="stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>
@@ -43,6 +60,17 @@ export class AccountPage {
   private readonly router = inject(Router);
   protected readonly changed = signal('');
   protected readonly error = signal('');
+  protected readonly themes = THEMES;
+  protected readonly modes = MODES;
+
+  protected async setLook(changes: Partial<Look>) {
+    this.error.set('');
+    try {
+      await this.session.setLook(changes);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
 
   private async submit(event: Event, work: (data: FormData) => Promise<unknown>) {
     event.preventDefault();

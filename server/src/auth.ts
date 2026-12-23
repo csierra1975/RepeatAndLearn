@@ -12,6 +12,8 @@ const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60 * 1000;
 const RESET_MINUTES = 60;
 const RESEND_MS = 60 * 1000;
+const THEMES = ['entrenador', 'cuaderno', 'pista'];
+const MODES = ['dia', 'noche', 'auto'];
 const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
 
 declare module 'fastify' {
@@ -65,6 +67,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   async function profile(userId: string) {
     const { rows } = await db.query(
       `SELECT email, speak_language AS "speakLanguage", learn_language AS "learnLanguage", rhythm, correction,
+              theme, mode,
               think_seconds AS think, calm_seconds AS calm, rest_seconds AS rest
        FROM users WHERE id = $1`,
       [userId],
@@ -226,6 +229,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       learnLanguage?: string;
       rhythm?: string;
       correction?: boolean;
+      theme?: string;
+      mode?: string;
       think?: number;
       calm?: number;
       rest?: number;
@@ -244,6 +249,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
             learnLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             rhythm: { type: 'string', enum: RHYTHMS },
             correction: { type: 'boolean' },
+            theme: { type: 'string', enum: THEMES },
+            mode: { type: 'string', enum: MODES },
             think: { type: 'number', minimum: 0, maximum: 20 },
             calm: { type: 'number', minimum: 0.5, maximum: 20 },
             rest: { type: 'number', minimum: 0, maximum: 20 },
@@ -254,7 +261,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, rhythm, correction, think, calm, rest, password, currentPassword } =
+      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, think, calm, rest, password, currentPassword } =
         request.body;
       if (password !== undefined) {
         checkNewPassword(password);
@@ -272,8 +279,10 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
                           think_seconds = coalesce($5, think_seconds),
                           calm_seconds = coalesce($6, calm_seconds),
                           rest_seconds = coalesce($7, rest_seconds),
-                          correction = coalesce($8, correction) WHERE id = $1`,
-        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest, correction].map((value) => value ?? null),
+                          correction = coalesce($8, correction),
+                          theme = coalesce($9, theme),
+                          mode = coalesce($10, mode) WHERE id = $1`,
+        [request.userId, speakLanguage, learnLanguage, rhythm, think, calm, rest, correction, theme, mode].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

@@ -15,16 +15,19 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@fontsource-variable/albert-sans": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.2.0",
+    "@fontsource-variable/fredoka": "^5.3.1",
+    "@fontsource/saira-condensed": "^5.3.1",
     "rxjs": "~7.8.0",
-    "tslib": "^2.3.0",
-    "@fontsource-variable/figtree": "^5.2.0"
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
     "@angular/build": "^22.3.2",
     "@angular/cli": "^22.3.2",
     "@angular/compiler-cli": "^22.3.0",
     "prettier": "^3.8.1",
-    "typescript": "~6.0.2",
-    "tsx": "^4"
+    "tsx": "^4",
+    "typescript": "~6.0.2"
   }
 }

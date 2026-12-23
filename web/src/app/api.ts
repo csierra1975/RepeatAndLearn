@@ -1,7 +1,8 @@
 import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
+import { Look, applyLook } from './look';
 
 export type Level = 'principiante' | 'medio' | 'avanzado';
 export const LEVELS: Level[] = ['principiante', 'medio', 'avanzado'];
@@ -17,7 +18,7 @@ export interface RhythmSettings {
   calm: number;
   rest: number;
 }
-export interface Profile extends RhythmSettings {
+export interface Profile extends RhythmSettings, Look {
   email: string;
   speakLanguage: string;
   learnLanguage: string;
@@ -170,6 +171,13 @@ export class Session {
   readonly profile = signal<Profile | null>(null);
   readonly languages = signal<Language[]>([]);
 
+  constructor() {
+    effect(() => {
+      const profile = this.profile();
+      if (profile) applyLook(profile);
+    });
+  }
+
   async load(): Promise<boolean> {
     if (!this.profile()) {
       try {
@@ -201,6 +209,11 @@ export class Session {
   async setPair(speakLanguage: string, learnLanguage: string) {
     this.profile.update((profile) => profile && { ...profile, speakLanguage, learnLanguage });
     await firstValueFrom(this.http.patch('/api/me', { speakLanguage, learnLanguage }));
+  }
+
+  async setLook(changes: Partial<Look>) {
+    this.profile.update((profile) => profile && { ...profile, ...changes });
+    await firstValueFrom(this.http.patch('/api/me', changes));
   }
 
   async setRhythm(changes: Partial<RhythmSettings>) {

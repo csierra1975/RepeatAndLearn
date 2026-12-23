@@ -26,6 +26,9 @@
             ],
             "styles": [
               "@fontsource-variable/figtree/index.css",
+              "@fontsource-variable/fredoka/index.css",
+              "@fontsource-variable/albert-sans/index.css",
+              "@fontsource/saira-condensed/800.css",
               "src/styles.css"
             ]
           },

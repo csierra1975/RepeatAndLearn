@@ -227,6 +227,16 @@ describe('books', () => {
     assert.equal((await get('&limit=500')).length, 40);
   });
 
+  it('saves the theme and the day or night colours of each person', async () => {
+    const cookie = await register('look@example.com');
+    const before = (await call('GET', '/api/me', cookie)).body;
+    assert.deepEqual([before.theme, before.mode], ['entrenador', 'dia']);
+    const saved = (await call('PATCH', '/api/me', cookie, { theme: 'pista', mode: 'noche' })).body;
+    assert.deepEqual([saved.theme, saved.mode], ['pista', 'noche']);
+    assert.equal((await call('PATCH', '/api/me', cookie, { theme: 'rosa' })).status, 400);
+    assert.equal((await call('PATCH', '/api/me', cookie, { mode: 'tarde' })).status, 400);
+  });
+
   it('saves the rhythm of each person', async () => {
     const cookie = await register('rhythm@example.com');
     assert.equal((await call('GET', '/api/me', cookie)).body.rhythm, 'normal');
