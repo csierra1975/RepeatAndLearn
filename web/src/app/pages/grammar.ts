@@ -7,6 +7,8 @@ import { grammarNotes } from '../grammar-notes';
 import { Notebook } from '../notebook';
 import { speaker } from '../speaker';
 import { GrammarNoteBox, GrammarNoteButton } from '../grammar-note';
+import { SoundList } from '../sound-list';
+import { SoundPeek } from '../sound-peek';
 import { Tip } from '../tip';
 
 /** Seconds of silence between an expression, its translation, the example and the translation of the example. */
@@ -36,7 +38,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
 };
 
 @Component({
-  imports: [RouterLink, GrammarNoteBox, GrammarNoteButton, Tip],
+  imports: [RouterLink, GrammarNoteBox, GrammarNoteButton, SoundList, SoundPeek, Tip],
   template: `
     <div class="page">
       @if (session.course(); as course) {
@@ -49,22 +51,27 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
         <p class="hint">Para consultar y repasar</p>
       </header>
 
-      <nav class="row" aria-label="Partes de la gramática">
-        <a class="button tab" routerLink="/gramatica" [attr.aria-current]="open() ? null : 'page'">Guía</a>
+      <nav class="row parts" aria-label="Partes de la gramática">
+        <a class="button tab" routerLink="/gramatica" [attr.aria-current]="open() || sounds() ? null : 'page'">Guía</a>
         @for (tab of tabs(); track tab.kind) {
           <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: tab.kind }" [attr.aria-current]="ver() === tab.kind ? 'page' : null">{{ tab.name }}</a>
+        }
+        @if (lang === 'en') {
+          <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: 'fonetica' }" [attr.aria-current]="sounds() ? 'page' : null">Fonética</a>
         }
       </nav>
 
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" [placeholder]="open()?.search ?? guide().search"
+        <input type="search" [placeholder]="sounds() ? 'Buscar: θ, th, think…' : (open()?.search ?? guide().search)"
           [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
 
       <p role="alert" class="error">{{ error() || voice.error() || stars.error() || notes.error() }}</p>
 
-      @if (open()) {
+      @if (sounds()) {
+        <app-sound-list [query]="query()" />
+      } @else if (open()) {
         <div class="row" role="group" aria-label="Filtrar por nivel">
           @for (option of options(); track option) {
             <button type="button" class="chip" [attr.aria-pressed]="level() === option" (click)="level.set(option)">
@@ -79,10 +86,14 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
         }
         <ul class="entries">
           @for (item of expressions(); track item.key) {
-            <li>
+            <li [class.open]="opened() === item.key">
               <button type="button" class="round" [attr.aria-label]="'Escuchar ' + item.text" (click)="listen(item)">▶</button>
               <div class="entry">
                 <span><strong [lang]="lang">{{ item.text }}</strong> <span class="badge">{{ item.level }}</span></span>
+                @if (item.ipa) {
+                  <button type="button" class="link ipa" [attr.aria-expanded]="opened() === item.key"
+                    [attr.aria-label]="'Sonidos de ' + item.text" (click)="opened.set(opened() === item.key ? null : item.key)">{{ item.ipa }}</button>
+                }
                 <span>{{ item.meaning }}@if (item.type) { · <span class="hint">{{ item.type }}</span> }</span>
                 <span class="hint"><span [lang]="lang">{{ item.example }}</span> · {{ item.es }}</span>
                 <app-grammar-note [item]="item.key" [notes]="notes" />
@@ -98,6 +109,9 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
                   </button>
                 }
               </div>
+              @if (opened() === item.key) {
+                <app-sound-peek [ipa]="item.ipa!" />
+              }
             </li>
           } @empty {
             @if (all().length) { <li>No hay ninguno con esa búsqueda.</li> }
@@ -146,6 +160,10 @@ export class GrammarPage {
   protected readonly guide = computed(() => GUIDES[this.lang]);
   protected readonly tabs = computed(() => Object.entries(this.guide().tabs).map(([kind, tab]) => ({ kind, ...tab })));
   protected readonly open = computed(() => this.tabs().find((tab) => tab.kind === this.ver()));
+  /** The tab of the sounds, which only the English guide has. */
+  protected readonly sounds = computed(() => this.lang === 'en' && this.ver() === 'fonetica');
+  /** The expression whose sounds are shown one by one. */
+  protected readonly opened = signal<string | null>(null);
   protected readonly stars = favoriteItems();
   protected readonly notes = grammarNotes();
   protected readonly query = signal('');

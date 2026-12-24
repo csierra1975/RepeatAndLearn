@@ -147,8 +147,11 @@ export const guides = {
 /** The ids of the topics are different in each guide, so an id is enough to find one. */
 const guideWith = (id: string) => Object.values(guides).find((guide) => guide.topics.has(id));
 
+/** How each phrasal verb and idiom sounds, in the British accent of the English voice. */
+const pronunciation = read<Record<string, string>>('grammar/pronunciation');
+
 export const phrasals = read<[string, string, keyof typeof TYPES, string, string, string][]>('grammar/phrasal-verbs').map(
-  ([text, level, type, meaning, example, es]) => ({ id: slug(text), text, level, type: TYPES[type] as string, meaning, example, es }),
+  ([text, level, type, meaning, example, es]) => ({ id: slug(text), text, level, type: TYPES[type] as string, meaning, example, es, ipa: pronunciation[text]! }),
 );
 export const irregulars = read<[string, string, string, string][]>('grammar/irregular-verbs').map(
   ([base, past, participle, meaning]) => ({ id: base, base, past, participle, meaning }),
@@ -160,7 +163,32 @@ export const idioms = read<[string, string, string, string, string][]>('grammar/
   meaning,
   example,
   es,
+  ipa: pronunciation[text]!,
 }));
+
+export interface Sound {
+  id: string;
+  symbol: string;
+  /** What the voice is given to say the sound on its own: Piper takes phonemes between double brackets. */
+  spoken: string;
+  word: string;
+  /** The letters of the word that make the sound. */
+  mark: string;
+  tip: string;
+  hard: boolean;
+  description: string;
+  like: string;
+  steps: string[];
+  mistake: string;
+  words: [word: string, ipa: string, meaning: string][];
+  pairs: [string, string][];
+  voiced?: boolean;
+  see?: [symbol: string, why: string];
+}
+/** The 44 sounds of British English, by group. */
+export const phonetics = read<{ name: string; sounds: Sound[] }[]>('phonetics');
+const soundById = new Map(phonetics.flatMap((group) => group.sounds.map((sound) => [sound.id, sound])));
+
 /** The French counterpart of phrasal verbs: verbs that ask for a preposition of their own. */
 export const prepositionVerbs = read<[string, string, string, string, string, string][]>('grammar-fr/verbes-prepositions').map(
   ([text, level, preposition, meaning, example, es]) => ({ id: slug(text), text, level, type: `con ${preposition}`, meaning, example, es }),
@@ -177,6 +205,7 @@ export interface Expression {
   meaning: string;
   example: string;
   es: string;
+  ipa?: string;
 }
 /** The lists of expressions, by the first half of the key they are saved with ('phrasal:give-up'). */
 const LISTS: Record<string, { lang: Target; origin: string; items: Expression[] }> = {
@@ -287,6 +316,16 @@ export function grammarRoutes(app: FastifyInstance, voice: Speech) {
       : [];
     const part = parts[Number(request.params.n)];
     return speak(part?.[1], reply, part?.[0]);
+  });
+
+  app.get('/api/grammar/phonetics', async () => phonetics.map(({ name, sounds }) => ({ name, sounds: sounds.map(({ spoken: _, ...sound }) => sound) })));
+  // The sound on its own, or one of the words that its page shows.
+  app.get<{ Params: { id: string }; Querystring: { word?: string } }>('/api/grammar/phonetics/:id/audio', async (request, reply) => {
+    const sound = soundById.get(request.params.id);
+    const { word } = request.query;
+    if (word === undefined) return speak(sound?.spoken, reply);
+    const shown = sound ? [sound.word, ...sound.words.map(([text]) => text), ...sound.pairs.flat()] : [];
+    return speak(shown.includes(word) ? word : undefined, reply);
   });
 
   app.get<InLang>('/api/grammar/irregular-verbs', { schema: langQuery }, async (request) =>

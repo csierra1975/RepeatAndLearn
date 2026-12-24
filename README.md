@@ -33,6 +33,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Sin publicidad, analítica ni conexiones del navegador con terceros, así que no hace falta aviso de cookies. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
 - Gramática inglesa explicada en español o en inglés, por ficha o por párrafo: temas de A1 a C2, 150 phrasal verbs, idioms y verbos irregulares, con audio, notas y repaso con tarjetas. Desde una frase inglesa de un libro se puede ver qué tiene que ver con la guía (por patrones, sin ningún modelo). El contenido está en `server/content/grammar` y todavía no lo ha revisado nadie más.
+- Fonética inglesa: los 44 sonidos del inglés británico, con un dibujo de la boca de lado y de frente, cómo se pronuncia y audio, y la transcripción de cada phrasal verb e idiom. Están en `server/content/phonetics.json` y `server/content/grammar/pronunciation.json`; las transcripciones se han contrastado palabra por palabra con dos diccionarios británicos, y los dibujos y las explicaciones no los ha revisado nadie más.
 - Gramática francesa, explicada en español o en francés: 80 temas de A1 a C2, 65 verbos con preposición, 50 expresiones y 50 verbos irregulares conjugados, con lo mismo que la inglesa. Se muestra la del idioma del aprendizaje. El contenido está en `server/content/grammar-fr`.
 
 La primera palabra que se consulta en cada par de idiomas descarga su diccionario (de 7 a 28 MB) en `data/dictionaries`.

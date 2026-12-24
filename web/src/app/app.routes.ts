@@ -72,6 +72,7 @@ export const routes: Routes = [
       { path: 'libros/:id', data: { footer: false }, title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
       { path: 'gramatica', canActivate: [grammar], title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar').then((m) => m.GrammarPage) },
       { path: 'gramatica/irregulares', canActivate: [grammar], title: 'Verbos irregulares · RepeatAndLearn', loadComponent: () => import('./pages/grammar-verbs').then((m) => m.GrammarVerbsPage) },
+      { path: 'gramatica/fonetica/:sonido', canActivate: [grammar], title: 'Fonética · RepeatAndLearn', loadComponent: () => import('./pages/grammar-sound').then((m) => m.GrammarSoundPage) },
       { path: 'gramatica/:tema', canActivate: [grammar], title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar-topic').then((m) => m.GrammarTopicPage) },
       { path: 'cuenta', title: 'Mi cuenta · RepeatAndLearn', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
     ],
