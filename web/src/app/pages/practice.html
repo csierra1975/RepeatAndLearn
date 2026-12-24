@@ -168,7 +168,7 @@
                 } @else {
                   <span aria-hidden="true"><span class="veil">{{ target }}</span></span>
                 }
-                <ng-container *ngTemplateOutlet="eye; context: { open: !shown().has(phrase.id) }" />
+                <ng-container *ngTemplateOutlet="eye; context: { hidden: !shown().has(phrase.id) }" />
               </button>
               @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
                 <span class="hint">traducción automática</span>
@@ -271,7 +271,7 @@
             } @else {
               <span aria-hidden="true"><span class="veil">{{ phrase.text[learn()] }}</span></span>
             }
-            <ng-container *ngTemplateOutlet="eye; context: { open: !shown().has(phrase.id) }" />
+            <ng-container *ngTemplateOutlet="eye; context: { hidden: !shown().has(phrase.id) }" />
           </button>
         }
         <app-transcription [text]="phrase.text[learn()]!" [lang]="learn()" />
@@ -419,11 +419,11 @@
 
 <app-word-card #card />
 
-<!-- Open eye: press to show. Closed eye: press to hide. -->
-<ng-template #eye let-open="open">
+<!-- The eye is how the translation is: closed while it is hidden, open while it is read. -->
+<ng-template #eye let-hidden="hidden">
   <svg class="eye" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
-    role="img" [attr.aria-label]="open ? 'Mostrar la traducción' : 'Ocultar la traducción'">
-    @if (open) {
+    role="img" [attr.aria-label]="hidden ? 'Mostrar la traducción' : 'Ocultar la traducción'">
+    @if (!hidden) {
       <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
       <circle cx="12" cy="12" r="3" />
     } @else {
