@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   last_used_at timestamptz NOT NULL DEFAULT now()
 );
+-- Whether the person asked to stay signed in after closing the browser.
+ALTER TABLE sessions ADD COLUMN IF NOT EXISTS remember boolean NOT NULL DEFAULT false;
 -- One link per request to set a new password; only its fingerprint is stored.
 CREATE TABLE IF NOT EXISTS password_resets (
   token_hash text PRIMARY KEY,

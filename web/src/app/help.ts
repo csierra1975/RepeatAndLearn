@@ -41,7 +41,9 @@ export class Help implements OnInit {
   private set(open: boolean) {
     this.open.set(open);
     try {
-      localStorage.setItem(`help-${this.name()}`, open ? 'open' : 'closed');
+      // Only what the person has chosen is kept: open is how it comes.
+      if (open) localStorage.removeItem(`help-${this.name()}`);
+      else localStorage.setItem(`help-${this.name()}`, 'closed');
     } catch {
       // Nothing to remember it in.
     }

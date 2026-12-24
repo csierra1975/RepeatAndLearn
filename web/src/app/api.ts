@@ -284,10 +284,10 @@ export class Session {
     return this.languages().find((language) => language.code === code)?.name ?? code;
   }
 
-  async signIn(mode: 'login' | 'register', email: string, password: string, languages?: { baseLanguage: string }) {
+  async signIn(mode: 'login' | 'register', email: string, password: string, options: { remember: boolean; baseLanguage?: string }) {
     this.learnings.set([]);
     this.course.set(null);
-    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password, ...languages })));
+    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password, ...options })));
   }
 
   async signOut() {

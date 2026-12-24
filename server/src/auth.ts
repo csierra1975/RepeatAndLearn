@@ -20,6 +20,8 @@ const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'per
 declare module 'fastify' {
   interface FastifyRequest {
     userId: string;
+    /** Whether this session stays open after closing the browser. */
+    remember: boolean;
   }
 }
 
@@ -33,6 +35,7 @@ const credentials = {
   properties: {
     email: { type: 'string', maxLength: 254 },
     password: { type: 'string', maxLength: 200 },
+    remember: { type: 'boolean' },
   },
 } as const;
 
@@ -69,10 +72,18 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     secure: secureCookie,
   };
 
-  async function startSession(reply: FastifyReply, userId: string) {
+  /** Without «remember» the cookie has no date, so the browser drops it when it closes. */
+  function sendCookie(reply: FastifyReply, token: string, remember: boolean) {
+    reply.setCookie(COOKIE, token, remember ? { ...cookieOptions, maxAge: SESSION_DAYS * 86400 } : cookieOptions);
+  }
+
+  async function startSession(reply: FastifyReply, userId: string, remember: boolean) {
+    // Sessions and links nobody can use any more are not kept.
+    await db.query('DELETE FROM sessions WHERE last_used_at <= now() - make_interval(days => $1)', [SESSION_DAYS]);
+    await db.query('DELETE FROM password_resets WHERE expires_at <= now()');
     const token = randomBytes(32).toString('base64url');
-    await db.query('INSERT INTO sessions (token_hash, user_id) VALUES ($1, $2)', [hashToken(token), userId]);
-    reply.setCookie(COOKIE, token, { ...cookieOptions, maxAge: SESSION_DAYS * 86400 });
+    await db.query('INSERT INTO sessions (token_hash, user_id, remember) VALUES ($1, $2, $3)', [hashToken(token), userId, remember]);
+    sendCookie(reply, token, remember);
   }
 
   async function profile(userId: string) {
@@ -94,6 +105,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   }
 
   app.decorateRequest('userId', '');
+  app.decorateRequest('remember', false);
 
   // Every API route needs a session unless it is declared public.
   app.addHook('onRequest', async (request: FastifyRequest, reply) => {
@@ -103,19 +115,20 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       const { rows } = await db.query(
         `UPDATE sessions SET last_used_at = now()
          WHERE token_hash = $1 AND last_used_at > now() - make_interval(days => $2)
-         RETURNING user_id`,
+         RETURNING user_id, remember`,
         [hashToken(token), SESSION_DAYS],
       );
       if (rows[0]) {
         request.userId = rows[0].user_id;
-        reply.setCookie(COOKIE, token, { ...cookieOptions, maxAge: SESSION_DAYS * 86400 });
+        request.remember = rows[0].remember;
+        if (request.remember) sendCookie(reply, token, true); // another 30 days from today
         return;
       }
     }
     throw new AppError(401, 'Entra en tu cuenta para continuar.');
   });
 
-  app.post<{ Body: { email: string; password: string; baseLanguage?: string; speakLanguage?: string; learnLanguage?: string } }>(
+  app.post<{ Body: { email: string; password: string; remember?: boolean; baseLanguage?: string; speakLanguage?: string; learnLanguage?: string } }>(
     '/api/auth/register',
     { config: { public: true }, schema: { body: registration } },
     async (request, reply) => {
@@ -135,13 +148,13 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [rows[0].id, speakLanguage]);
         return rows[0].id as string;
       });
-      await startSession(reply, userId);
+      await startSession(reply, userId, request.body.remember ?? false);
       reply.code(201);
       return profile(userId);
     },
   );
 
-  app.post<{ Body: { email: string; password: string } }>(
+  app.post<{ Body: { email: string; password: string; remember?: boolean } }>(
     '/api/auth/login',
     { config: { public: true }, schema: { body: credentials } },
     async (request, reply) => {
@@ -160,7 +173,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         throw new AppError(401, 'El correo o la contraseña no son correctos.');
       }
       failures.delete(key);
-      await startSession(reply, rows[0].id);
+      await startSession(reply, rows[0].id, request.body.remember ?? false);
       return profile(rows[0].id);
     },
   );
@@ -290,7 +303,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [request.userId, hash]);
         await db.query('DELETE FROM sessions WHERE user_id = $1', [request.userId]);
         await db.query('DELETE FROM password_resets WHERE user_id = $1', [request.userId]);
-        await startSession(reply, request.userId);
+        await startSession(reply, request.userId, request.remember);
       }
       // Another pair of languages is another aprendizaje; the same pair the other way round is not.
       if (speakLanguage !== undefined || learnLanguage !== undefined) {

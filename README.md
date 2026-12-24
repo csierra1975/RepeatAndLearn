@@ -25,6 +25,8 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Significado de una palabra: Ctrl + clic en ordenador o mantenerla pulsada en el móvil. Se escucha, también despacio, y se guarda en el vocabulario. Los significados salen de [WikDict](https://www.wikdict.com) (datos de Wiktionary, licencia CC BY-SA), que se consulta en el propio servidor; lo que no esté se traduce automáticamente.
 - Repaso de hoy (fallos, favoritas y palabras), objetivo diario y racha.
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
+- Pie de página con ayuda, contacto, créditos y páginas legales (aviso legal, privacidad, cookies y condiciones), que se leen también sin cuenta. No sale mientras se practica.
+- Sin publicidad, analítica ni conexiones del navegador con terceros, así que no hace falta aviso de cookies. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
 - Gramática inglesa explicada en español o en inglés, por ficha o por párrafo: temas de A1 a C2, 150 phrasal verbs, idioms y verbos irregulares, con audio, notas y repaso con tarjetas. Desde una frase inglesa de un libro se puede ver qué tiene que ver con la guía (por patrones, sin ningún modelo). El contenido está en `server/content/grammar` y todavía no lo ha revisado nadie más.
 
@@ -40,7 +42,21 @@ El micrófono solo funciona en `http://localhost` o con HTTPS, así que desde un
 
 La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse de las notas conviene probarla con unas 50 grabaciones reales y ajustar los umbrales (bien desde 80, casi desde 60).
 
+## Antes de publicar
+
+- Crear el correo de la aplicación. El que sale ahora, `contacto@repeatandlearn.example`, **no existe**: se cambia en `web/src/app/owner.ts`.
+- Poner en ese mismo fichero el nombre de la persona responsable, que la ley de protección de datos obliga a indicar.
+- Hacer que un profesional revise los textos legales (`web/src/app/pages/legal.ts`).
+- Decidir cuánto tiempo se guardan las copias de seguridad y los registros del servidor, y decirlo en la página de privacidad.
+- Elegir el alojamiento y el proveedor de correo, firmar con ellos el contrato de protección de datos y nombrarlos en la página de privacidad.
+- Servir la aplicación con HTTPS y poner `COOKIE_SECURE=true`.
+
+Si algún día se cobra, se pone publicidad o se añade analítica, hay que cambiar los textos legales: el aviso legal necesitará nombre, NIF y domicilio, y las cookies que no sean necesarias, un aviso para aceptarlas o rechazarlas.
+
 ## Mejoras para el futuro
+
+- Comprobar el correo al registrarse, con un enlace, y limitar cuántas cuentas se crean desde un mismo sitio.
+- Descargar todos los datos de la cuenta de una vez; ahora se exporta libro a libro.
 
 - Usar DeepL, que traduce algo mejor, con una clave gratuita y un cupo por persona. El traductor está detrás de una interfaz (`server/src/translator.ts`), así que solo hay que añadir otra implementación.
 
@@ -91,7 +107,7 @@ La copia incluye cuentas, libros y progreso. Los audios y los modelos se vuelven
 
 ## Pruebas
 
-Las voces son es_ES-davefx, en_GB-cori, de_DE-thorsten y fr_FR-siwis. Revisa la licencia de cada una antes de publicar la aplicación.
+Las voces son es_ES-davefx, en_GB-cori, de_DE-thorsten y fr_FR-siwis. Sus licencias (CC0 o CC BY 4.0) permiten usarlas citándolas, y están en la página de créditos; si cambias de voz, cambia también esa página.
 
 Las pruebas **borran los usuarios** de la base que usen, así que usa una aparte:
 

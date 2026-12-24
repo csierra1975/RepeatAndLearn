@@ -93,6 +93,39 @@ describe('accounts', () => {
     assert.equal((await login('una-clave-bien-larga')).status, 429);
   });
 
+  it('keeps the session after closing the browser only when asked, and forgets the expired ones', async () => {
+    await register('recordar@example.com');
+    const login = async (remember?: boolean) => {
+      const { response } = await call('POST', '/api/auth/login', undefined, {
+        email: 'recordar@example.com',
+        password: 'una-clave-bien-larga',
+        remember,
+      });
+      return response.cookies.find((c) => c.name === 'session')!;
+    };
+    const brief = await login();
+    assert.equal(brief.maxAge, undefined);
+    assert.equal(brief.expires, undefined);
+    const again = await call('GET', '/api/me', `session=${brief.value}`);
+    assert.equal(again.status, 200);
+    assert.equal(again.response.cookies.length, 0);
+
+    const kept = await login(true);
+    assert.equal(kept.maxAge, 30 * 86400);
+    const renewed = await call('GET', '/api/me', `session=${kept.value}`);
+    assert.equal(renewed.response.cookies[0]!.maxAge, 30 * 86400);
+    // Changing the password keeps the choice.
+    const changed = await call('PATCH', '/api/me', `session=${kept.value}`, {
+      currentPassword: 'una-clave-bien-larga',
+      password: 'una-clave-bien-larga',
+    });
+    assert.equal(changed.response.cookies.at(-1)!.maxAge, 30 * 86400);
+
+    await db.query("UPDATE sessions SET last_used_at = now() - interval '31 days' WHERE remember");
+    await login();
+    assert.equal((await db.query('SELECT 1 FROM sessions WHERE remember')).rowCount, 0);
+  });
+
   it('changing the password closes other sessions, and deleting removes everything', async () => {
     const cookie = await register('change@example.com');
     const changed = await call('PATCH', '/api/me', cookie, {
