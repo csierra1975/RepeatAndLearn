@@ -24,7 +24,8 @@ import { Grammar, Match, Target } from '../grammar-api';
 import { Tip } from '../tip';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
-import { Transcription, Transcriptions } from '../transcriptions';
+import { CommonOptions, ICONS, Option, OptionGroup, PracticeTop, oneOf } from '../practice-top';
+import { Transcription } from '../transcriptions';
 
 const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
   { id: 'lento', name: 'Lento', timing: { think: 4, calm: 1, rest: 1.5 } },
@@ -48,46 +49,7 @@ const CUSTOM = [
   { key: 'rest', label: 'Segundos entre frases', min: 0 },
 ] as const;
 
-const ICONS = {
-  back: 'M15 5l-7 7 7 7',
-  help: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
-  stats: 'M4 20h16M7 16v-5M12 16V5M17 16V9',
-  mode: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  edit: 'M4 20h4L19 9l-4-4L4 16z',
-  listen: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',
-  voice: 'M9 4a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
-  ordered: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
-  random: 'M3 7h4l10 10h4M3 17h4L17 7h4M18 4l3 3-3 3M18 14l3 3-3 3',
-  review: 'M4 12a8 8 0 1 1 3 6M4 20v-5h5',
-  languages: 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
-  translations: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-  phonetics: 'M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6',
-  grade: 'M5 12l5 5L20 7',
-};
-
-interface Option {
-  icon: string;
-  name: string;
-  hint: string;
-  on: boolean;
-  press: () => void;
-}
-
-/** Choices that go together: one of them, or as many as wanted. */
-interface OptionGroup {
-  key: 'voice' | 'order' | 'languages' | 'extras';
-  title: string;
-  how: string;
-  icon: string;
-  /** What is chosen now. */
-  value: string;
-  note?: string;
-  options: Option[];
-}
-
 type Dialog =
-  | { kind: 'help' }
-  | { kind: 'options'; group: OptionGroup['key'] }
   | { kind: 'edit'; phrase: Phrase }
   | { kind: 'delete-phrase'; phrase: Phrase }
   | { kind: 'note'; phrase: Phrase }
@@ -96,7 +58,7 @@ type Dialog =
   | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink, Tip, Transcription, WordCard, Words],
+  imports: [NgTemplateOutlet, PracticeTop, RouterLink, Tip, Transcription, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {
@@ -122,7 +84,6 @@ export class PracticePage implements OnInit {
   /** The aprendizaje the book was opened from. */
   readonly aprendizaje = input<string>();
   private readonly courses = inject(Courses);
-  protected readonly levelName = levelName;
   protected readonly book = signal<Book | null>(null);
   protected readonly heading = computed(() =>
     this.mezcla() === 'repaso' ? 'Repaso de hoy' : this.mixed() ? 'Mis favoritas' : this.book() ? bookName(this.book()!) : '',
@@ -158,6 +119,13 @@ export class PracticePage implements OnInit {
     if (this.order() === 'random') return `${data.phrases.length} de ${data.total} frases, mezcladas`;
     const first = (data.page - 1) * this.book()!.phrasesPerPage + 1;
     return `Frases ${first} a ${first + data.phrases.length - 1} de ${data.total}`;
+  });
+
+  /** Under the title: which book it is and the phrases on screen. */
+  protected readonly detail = computed(() => {
+    const book = this.book();
+    if (this.mixed()) return this.range();
+    return book ? `${book.standard ? 'Libro de situaciones' : `${book.collection} · ${levelName(book.level)}`} · ${this.range()}` : '';
   });
 
   /** The language of the pair that a book may not have in every phrase. */
@@ -209,37 +177,15 @@ export class PracticePage implements OnInit {
   protected readonly selfGrade = signal(readFlag('self-grade'));
   /** Answers the question on screen, when there is one. */
   protected readonly verdict = signal<((grade: Grade) => void) | null>(null);
-  protected readonly transcriptions = inject(Transcriptions);
-  protected readonly icons = ICONS;
+  private readonly options = inject(CommonOptions);
   /** Every choice about how to practise, in the order they are shown. */
   protected readonly groups = computed<OptionGroup[]>(() => {
     const correction = this.session.profile()!.correction;
     const order = this.order();
     const due = this.book()?.due;
-    const pair = [this.speak(), this.learn()];
-    if (this.speak() !== this.session.profile()!.baseLanguage) pair.reverse();
-    const [own, other] = pair as [string, string];
-    const direction = (from: string, to: string): Option => ({
-      icon: ICONS.languages,
-      name: `${this.session.languageName(from)} → ${this.session.languageName(to)}`,
-      hint: `Oyes la frase en ${this.session.languageName(from).toLowerCase()} y la dices en ${this.session.languageName(to).toLowerCase()}`,
-      on: this.speak() === from,
-      press: () => this.setDirection(from, to),
-    });
-    const one = (group: Omit<OptionGroup, 'how' | 'icon' | 'value'>, how = 'elige una'): OptionGroup => {
-      const chosen = group.options.find((option) => option.on)!;
-      return { ...group, how, icon: chosen.icon, value: chosen.name };
-    };
-    const extras: Option[] = [
-      { icon: ICONS.translations, name: 'Traducciones', hint: 'Muestra el texto traducido de todas las frases', on: this.allShown(), press: () => this.toggleAll() },
-      { icon: ICONS.phonetics, name: 'Fonética', hint: 'Escribe debajo de cada traducción cómo suena', on: this.transcriptions.show(), press: () => this.transcriptions.setShow(!this.transcriptions.show()) },
-    ];
-    if (!correction) {
-      extras.push({ icon: ICONS.grade, name: 'Ponerme nota', hint: 'Tras cada frase, la práctica espera a que digas si te ha salido. Las que no, vuelven en el repaso', on: this.selfGrade(), press: () => this.toggleSelfGrade() });
-    }
+    const grade: Option = { icon: ICONS.grade, name: 'Ponerme nota', hint: 'Tras cada frase, la práctica espera a que digas si te ha salido. Las que no, vuelven en el repaso', on: this.selfGrade(), press: () => this.toggleSelfGrade() };
     const groups: OptionGroup[] = [
-      one({
-        key: 'voice',
+      oneOf({
         title: 'Tu voz',
         note: correction ? 'Tu voz se envía solo para pasarla a texto y no se guarda: quedan ese texto y tu nota.' : undefined,
         options: [
@@ -250,27 +196,23 @@ export class PracticePage implements OnInit {
     ];
     if (!this.mixed()) {
       groups.push(
-        one({
-          key: 'order',
+        oneOf({
           title: 'Qué frases',
+          amount: order === 'random' ? { count: this.count(), total: this.data()?.total ?? 0, set: (event) => this.setCount(event), again: () => this.goTo(1) } : undefined,
           options: [
             { icon: ICONS.ordered, name: 'En orden', hint: 'Las frases del libro, página a página. La página entera cuenta como un intento en las estadísticas', on: order === 'ordered', press: () => this.setOrder('ordered') },
-            { icon: ICONS.random, name: 'Al azar', hint: 'Frases de todo el libro, mezcladas. Puedes elegir cuántas. Cuentan para tu repaso, pero no como intento de una página', on: order === 'random', press: () => this.setOrder('random') },
+            { icon: ICONS.random, name: 'Al azar', hint: 'Frases de todo el libro, mezcladas. Puedes elegir cuántas. Cuentan para tu repaso, pero no como intento de una página', on: order === 'random', more: true, press: () => this.setOrder('random') },
             { icon: ICONS.review, name: 'Repaso de hoy' + (due ? ` (${due})` : ''), hint: 'Solo las que hoy te toca volver a decir. Las que salen mal vuelven mañana y las que salen bien, cada vez más tarde', on: order === 'review', press: () => this.setOrder('review') },
           ],
         }),
       );
     }
     groups.push(
-      one({ key: 'languages', title: 'Idioma', options: [direction(own, other), direction(other, own)] }, 'elige uno'),
-      {
-        key: 'extras',
-        title: 'Añadir',
-        how: 'las que quieras',
-        icon: ICONS.translations,
-        value: extras.filter((option) => option.on).map((option) => option.name).join(', ') || 'Nada',
-        options: extras,
-      },
+      this.options.languages((speak, learn) => this.setDirection(speak, learn)),
+      this.options.extras(
+        [{ icon: ICONS.translations, name: 'Traducciones', hint: 'Muestra el texto traducido de todas las frases', on: this.allShown(), press: () => this.toggleAll() }],
+        correction ? [] : [grade],
+      ),
     );
     return groups;
   });
@@ -753,15 +695,8 @@ export class PracticePage implements OnInit {
   }
 
   protected setDirection(speak: string, learn: string) {
-    if (this.speak() === speak) return;
     this.setShown([]);
     void this.attempt(() => this.session.setPair(speak, learn));
-  }
-
-  /** On phones the choices are in a dialog, which closes unless there may be more to choose in it. */
-  protected choose(group: OptionGroup, option: Option) {
-    if (group.key !== 'extras' && option.name !== 'Al azar') this.close();
-    option.press();
   }
 
   /** What the guide has about a phrase in its language. */
@@ -836,8 +771,6 @@ export class PracticePage implements OnInit {
       });
       return;
     }
-    // Enter in the number of phrases, which has already been taken.
-    if (dialog.kind === 'options' || dialog.kind === 'help') return this.close();
     const book = this.book()!;
     const page = this.data()!.page;
     await this.attempt(async () => {

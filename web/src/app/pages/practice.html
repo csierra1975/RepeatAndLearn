@@ -1,78 +1,18 @@
 <div class="page practising">
-  <div class="practice-top">
-    <div>
-      <nav>
-        @if (session.course(); as course) {
-          <a class="back-to" [routerLink]="['/aprendizajes', course.id]"><ng-container *ngTemplateOutlet="icon; context: { path: icons.back }" /><span><span class="unseen">Volver a </span>{{ course.title }}</span></a>
-        } @else if (mezcla() === 'repaso') {
-          <a class="back-to" routerLink="/repaso"><ng-container *ngTemplateOutlet="icon; context: { path: icons.back }" />Volver al repaso</a>
-        } @else {
-          <a class="back-to" routerLink="/"><ng-container *ngTemplateOutlet="icon; context: { path: icons.back }" />Volver al inicio</a>
-        }
-      </nav>
-      @if (mixed()) {
-        <h1>{{ heading() }}</h1>
-        <span class="hint">{{ range() }}</span>
-        @if (wordsLeft()) {
-          <br /><a class="link" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', tarjetas: 1 }">Repasar también {{ wordsLeft() }} {{ wordsLeft() === 1 ? 'palabra' : 'palabras' }}</a>
-        }
-      } @else if (book(); as current) {
-        <h1>{{ current.standard ? current.title : heading() }}</h1>
-        <span class="hint">{{ current.standard ? 'Libro de situaciones' : current.collection + ' · ' + levelName(current.level) }} · {{ range() }}</span>
-      }
-    </div>
-    <div class="practice-links">
-      <button type="button" class="option" (click)="open({ kind: 'help' })">
-        <ng-container *ngTemplateOutlet="icon; context: { path: icons.help }" /><span class="long">Cómo se practica</span><span class="short">Ayuda</span>
-      </button>
-      @if (book(); as current) {
-        <a class="button option" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">
-          <ng-container *ngTemplateOutlet="icon; context: { path: icons.stats }" /><span class="long">Estadísticas</span><span class="short">Progreso</span>
-        </a>
-        <a class="button option" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="{ aprendizaje: session.course()?.id }" tip="Practicar este libro de otra manera">
-          <ng-container *ngTemplateOutlet="icon; context: { path: icons.mode }" /><span class="long">Cambiar de modo</span><span class="short">Modo</span>
-        </a>
-        @if (!current.standard) {
-          <a class="button option" [routerLink]="['/libros', current.id, 'editar']" tip="Cambiar las frases y los datos del libro">
-            <ng-container *ngTemplateOutlet="icon; context: { path: icons.edit }" />Editar
-          </a>
-        }
-      }
-    </div>
-  </div>
-
-  @if (data(); as page) {
-    <!-- With room, every choice in sight. On phones, one button for each group, which opens its choices. -->
-    <div class="option-panel">
-      @for (group of groups(); track group.key) {
-        <div class="option-group" role="group" [attr.aria-label]="group.title">
-          <span class="option-title">{{ group.title }} <span class="hint">{{ group.how }}</span></span>
-          <div class="option-buttons">
-            @for (option of group.options; track option.name) {
-              <button type="button" class="option" [attr.aria-pressed]="option.on" (click)="option.press()" [tip]="option.hint">
-                <ng-container *ngTemplateOutlet="icon; context: { path: option.icon }" />{{ option.name }}
-              </button>
-            }
-          </div>
-          @if (group.key === 'order' && random()) { <ng-container *ngTemplateOutlet="amount; context: { total: page.total }" /> }
-          @if (group.note) { <p class="hint">{{ group.note }}</p> }
-        </div>
-      }
-    </div>
-    <div class="option-summary">
-      @for (group of groups(); track group.key) {
-        <button type="button" class="option" aria-haspopup="dialog" (click)="open({ kind: 'options', group: group.key })">
-          <ng-container *ngTemplateOutlet="icon; context: { path: group.icon }" />
-          <span><span class="hint">{{ group.title }}</span> {{ group.value }}</span>
-        </button>
-      }
-    </div>
-  }
-
-  @if (!dialog()) {
-    <p role="alert" class="error message">{{ error() }}</p>
-    <p role="alert" class="error message">{{ transcriptions.show() ? transcriptions.error() : '' }}</p>
-  }
+  <app-practice-top [book]="book()" [heading]="mixed() ? heading() : undefined" [detail]="detail()" [groups]="data() ? groups() : []"
+    [error]="dialog() ? '' : error()" [back]="mezcla() === 'repaso' ? { link: '/repaso', name: 'Volver al repaso' } : { link: '/', name: 'Volver al inicio' }">
+    @if (mixed() && wordsLeft()) {
+      <div under-title><a class="link" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', tarjetas: 1 }">Repasar también {{ wordsLeft() }} {{ wordsLeft() === 1 ? 'palabra' : 'palabras' }}</a></div>
+    }
+    <ol class="help-steps">
+      <li>Oyes la frase en <strong>{{ session.languageName(speak()).toLowerCase() }}</strong>.</li>
+      <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}.</li>
+      <li>Suena en <strong>{{ session.languageName(learn()).toLowerCase() }}</strong> para que compares, y aparece su texto.</li>
+    </ol>
+    <p>Con <strong>«Corregir mi voz»</strong> se graba lo que dices en la pausa y recibes una nota, que es lo que llena tus estadísticas. Con <strong>«Solo escuchar»</strong> no se graba nada: solo se cuenta cuántas veces haces cada página en orden.</p>
+    <p>Puedes reproducirlo todo seguido o una sola frase, con el botón ▶ de su fila.</p>
+    <p>Las traducciones están ocultas. El ojo muestra la de una frase y «Traducciones», las de toda la página.</p>
+  </app-practice-top>
   <p role="status" class="notice-line">{{ notice() }}</p>
 
   @if (translating(); as job) {
@@ -360,33 +300,6 @@
             <p class="hint">Se reconoce por patrones: puede faltar o sobrar algo.</p>
           }
         }
-        @case ('help') {
-          <h2 id="dialog-title">Cómo se practica</h2>
-          <ol class="help-steps">
-            <li>Oyes la frase en <strong>{{ session.languageName(speak()).toLowerCase() }}</strong>.</li>
-            <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}.</li>
-            <li>Suena en <strong>{{ session.languageName(learn()).toLowerCase() }}</strong> para que compares, y aparece su texto.</li>
-          </ol>
-          <p>Con <strong>«Corregir mi voz»</strong> se graba lo que dices en la pausa y recibes una nota, que es lo que llena tus estadísticas. Con <strong>«Solo escuchar»</strong> no se graba nada: solo se cuenta cuántas veces haces cada página en orden.</p>
-          <p>Puedes reproducirlo todo seguido o una sola frase, con el botón ▶ de su fila.</p>
-          <p>Las traducciones están ocultas. El ojo muestra la de una frase y «Traducciones», las de toda la página.</p>
-          <p class="hint"><span class="mouse">Pasa el ratón por encima de un botón</span><span class="touch">Mantén pulsado un botón</span> para ver qué hace.</p>
-        }
-        @case ('options') {
-          @for (group of groups(); track group.key) {
-            @if (group.key === current.group) {
-              <h2 id="dialog-title">{{ group.title }} <span class="hint">{{ group.how }}</span></h2>
-              @for (option of group.options; track option.name) {
-                <button type="button" class="option wide-option" [attr.aria-pressed]="option.on" (click)="choose(group, option)">
-                  <ng-container *ngTemplateOutlet="icon; context: { path: option.icon }" />
-                  <span>{{ option.name }}<span class="hint">{{ option.hint }}</span></span>
-                </button>
-              }
-              @if (group.key === 'order' && random()) { <ng-container *ngTemplateOutlet="amount; context: { total: data()?.total }" /> }
-              @if (group.note) { <p class="hint">{{ group.note }}</p> }
-            }
-          }
-        }
         @case ('resume') {
           <h2 id="dialog-title">¿Por dónde sigo?</h2>
           <button type="button" class="primary" (click)="resume(current.next)">Desde la frase {{ numberOf(current.next) }}</button>
@@ -395,13 +308,9 @@
       }
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
-        @if (current.kind === 'help' || current.kind === 'options') {
-          <button type="button" class="primary" (click)="close()">{{ current.kind === 'help' ? 'Entendido' : 'Hecho' }}</button>
-        } @else {
-          <button type="button" (click)="close()">{{ current.kind === 'grammar' ? 'Cerrar' : 'Cancelar' }}</button>
-          @if (current.kind !== 'resume' && current.kind !== 'grammar') {
-            <button class="primary">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
-          }
+        <button type="button" (click)="close()">{{ current.kind === 'grammar' ? 'Cerrar' : 'Cancelar' }}</button>
+        @if (current.kind !== 'resume' && current.kind !== 'grammar') {
+          <button class="primary">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
         }
       </div>
     </form>
@@ -422,21 +331,4 @@
       <path d="M2 9c2.6 3.800 6 5.700 10 5.700s7.400-1.900 10-5.700M12 14.700v3.800M7.200 13.600l-1.700 3.300M16.800 13.600l1.700 3.300M3.500 10.900l-2 2.400M20.500 10.900l2 2.400" />
     }
   </svg>
-</ng-template>
-
-<ng-template #icon let-path="path">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path [attr.d]="path" />
-  </svg>
-</ng-template>
-
-<!-- How many phrases of the whole book, when they come mixed. -->
-<ng-template #amount let-total="total">
-  <div class="row">
-    <label class="inline">
-      <span>Cuántas frases</span>
-      <input type="number" min="1" [max]="total" placeholder="todas" [value]="count() ?? ''" (change)="setCount($event)" />
-    </label>
-    <button type="button" class="option" (click)="goTo(1)" tip="Vuelve a barajar las frases"><ng-container *ngTemplateOutlet="icon; context: { path: icons.random }" />Mezclar otra vez</button>
-  </div>
 </ng-template>

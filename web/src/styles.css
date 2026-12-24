@@ -654,6 +654,8 @@ app-nav { order: -1; }
 
 /* «Oído» sits in the same panel as the trainer, alone on the page. */
 .trainer.ear { order: 0; flex: none; position: static; }
+.practice > .trainer.ear { flex: 1.7 1 340px; }
+@media (min-width: 800px) { .practice > .trainer.ear { position: sticky; } }
 .trainer.ear form { align-items: stretch; }
 .count { min-width: 40px; font: 800 30px/1 var(--display); }
 
