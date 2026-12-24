@@ -1,10 +1,9 @@
 import { Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, Grade, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
-import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
-import { Transcription, TranscriptionSwitch } from '../transcriptions';
+import { CommonOptions, PracticeTop } from '../practice-top';
+import { Transcription } from '../transcriptions';
 import { EarMark, Progress, Varied } from '../progress';
 
 /**
@@ -12,23 +11,21 @@ import { EarMark, Progress, Varied } from '../progress';
  * against the written answer, or the person looks at it and gives their own verdict.
  */
 @Component({
-  imports: [LanguagePair, RouterLink, Transcription, TranscriptionSwitch],
+  imports: [PracticeTop, Transcription],
   template: `
-    <div class="page narrow-page">
-      <nav class="row between">
-        <a class="link" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="query()">Cambiar de modo</a>
-        <a class="link" [routerLink]="['/libros', id(), 'variaciones', 'estadisticas']" [queryParams]="query()">Estadísticas de Variaciones</a>
-      </nav>
-      <p role="alert" class="error">{{ error() }}</p>
-      @if (book(); as current) {
-        <div>
-          <span class="hint">Variaciones</span>
-          <h1>{{ current.standard ? current.title : name(current) }}</h1>
-          <app-language-pair (changed)="changedLanguages()" />
-          <app-transcription-switch />
-        </div>
+    <div class="page">
+      <app-practice-top [book]="book()" mode="variaciones" [detail]="'Variaciones'" [groups]="book() ? groups() : []" [error]="error()">
+        <ol class="help-steps">
+          <li>Ves una frase en {{ session.languageName(speak()).toLowerCase() }} y en {{ session.languageName(learn()).toLowerCase() }}.</li>
+          <li>Te pedimos <strong>otra con una parte cambiada</strong>: dila en {{ session.languageName(learn()).toLowerCase() }} o escríbela.</li>
+          <li>Compruebas la respuesta y pasas a la siguiente.</li>
+        </ol>
+        <p>Si la has dicho en voz alta, pulsa «Ya la he dicho» y pon tú la nota. No se graba nada.</p>
+      </app-practice-top>
+      @if (book()) {
         @if (item(); as one) {
-          <section class="panel stack" aria-label="La frase de partida">
+          <div class="practice">
+          <section class="list panel stack" aria-label="La frase de partida">
             <p class="hint">Partes de esta frase</p>
             <p [lang]="speak()">{{ one.phrase.source }}</p>
             <p [lang]="learn()"><strong>{{ one.phrase.target }}</strong></p>
@@ -74,6 +71,7 @@ import { EarMark, Progress, Varied } from '../progress';
               }
             }
           </section>
+          </div>
         } @else if (items().length) {
           <section class="panel stack" role="status">
             <h2>Has terminado</h2>
@@ -97,7 +95,6 @@ export class VariationsPage implements OnInit {
   readonly aprendizaje = input<string>();
   /** The only variations to practise, as «code:n», chosen in the statistics. */
   readonly frases = input<string>();
-  protected readonly name = bookName;
   protected readonly verdicts = { bien: 'Bien', casi: 'Casi', repetir: 'Para repetir' };
   protected readonly book = signal<Book | null>(null);
   private readonly phrases = signal<Varied[]>([]);
@@ -118,15 +115,16 @@ export class VariationsPage implements OnInit {
   protected readonly mark = signal<EarMark | null>(null);
   protected readonly good = signal(0);
   protected readonly error = signal('');
+  private readonly options = inject(CommonOptions);
+  protected readonly groups = computed(() => [
+    this.options.languages((speak, learn) => void this.changeLanguages(speak, learn)),
+    this.options.extras(),
+  ]);
   private readonly audio = new Audio();
   private sending = false;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.audio.pause());
-  }
-
-  protected query() {
-    return { aprendizaje: this.session.course()?.id };
   }
 
   ngOnInit() {
@@ -145,9 +143,11 @@ export class VariationsPage implements OnInit {
     this.restart();
   }
 
-  protected changedLanguages() {
-    // The new pair is saved while this runs, so give it a moment before asking.
-    setTimeout(() => void this.attempt(() => this.load()), 500);
+  private changeLanguages(speak: string, learn: string) {
+    return this.attempt(async () => {
+      await this.session.setPair(speak, learn);
+      await this.load();
+    });
   }
 
   protected restart() {

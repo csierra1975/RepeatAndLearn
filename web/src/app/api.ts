@@ -310,6 +310,12 @@ export class Session {
     this.profile.set(null);
   }
 
+  /** The language being learned, also while practising the other way round. */
+  readonly studied = computed(() => {
+    const { speakLanguage, learnLanguage, baseLanguage } = this.profile()!;
+    return this.languageName(learnLanguage === baseLanguage ? speakLanguage : learnLanguage);
+  });
+
   /** Practises a language: its notebook and progress become the active ones, keeping the direction. */
   async practise(baseLanguage: string, language: string) {
     const { speakLanguage, learnLanguage } = this.profile()!;

@@ -3,21 +3,23 @@ import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Course, Courses, Session, errorMessage } from '../api';
 import { CourseHelp } from '../course-help';
 import { Help } from '../help';
+import { ICONS, Icon } from '../icon';
 import { LastPractice, lastPractice } from '../last-practice';
 import { Notebook, Summary } from '../notebook';
 import { CourseProgress, Progress, stateOf, sum } from '../progress';
+import { Tip } from '../tip';
 import { TodayReview } from '../today-review';
 
 /** The first screen: go on where you were, today's review and the aprendizajes with how far they are. */
 @Component({
-  imports: [CourseHelp, Help, RouterLink, TodayReview],
+  imports: [CourseHelp, Help, Icon, RouterLink, Tip, TodayReview],
   template: `
     <div class="page home">
       <header class="row between">
         <span class="brand">RepeatAndLearn</span>
-        <div class="row">
-          <a class="link" routerLink="/cuenta">Mi cuenta</a>
-          <button type="button" class="link" (click)="signOut()">Salir</button>
+        <div class="option-buttons">
+          <a class="button option" routerLink="/cuenta" aria-label="Mi cuenta" tip="Mi cuenta"><app-icon [path]="icons.account" /><span class="long">Mi cuenta</span></a>
+          <button type="button" class="option" (click)="signOut()" aria-label="Salir" tip="Cerrar la sesión"><app-icon [path]="icons.exit" /><span class="long">Salir</span></button>
         </div>
       </header>
 
@@ -52,7 +54,7 @@ import { TodayReview } from '../today-review';
           @if (courses().length) { <app-today-review [summary]="summary" /> }
         }
 
-        <section class="stack" aria-labelledby="courses-title">
+        <section class="panel stack" aria-labelledby="courses-title">
           <div class="row between">
             <h1 id="courses-title">Mis aprendizajes</h1>
             <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a>
@@ -68,13 +70,13 @@ import { TodayReview } from '../today-review';
                   <progress [value]="far.percent" max="100" [attr.aria-label]="far.percent + ' % hecho'"></progress>
                   <span>{{ far.percent }} % hecho@if (far.booksMastered) { · {{ far.booksMastered }} de {{ course.bookIds.length }} libros superados }</span>
                 </a>
-                <a class="link" [routerLink]="['/aprendizajes', course.id, 'editar']"
-                  [attr.aria-label]="'Editar ' + course.title">Editar</a>
+                <a class="button option edit-course" [routerLink]="['/aprendizajes', course.id, 'editar']" tip="Editar"
+                  [attr.aria-label]="'Editar ' + course.title"><app-icon [path]="icons.edit" /></a>
               </li>
             }
           </ul>
           @if (!courses().length) {
-            <p class="hint">Todavía no tienes ninguno. Puedes empezar uno con tus libros o con los de situaciones.</p>
+            <p class="callout">Todavía no tienes ninguno. Puedes empezar uno con tus libros o con los de situaciones.</p>
           }
         </section>
 
@@ -102,6 +104,7 @@ import { TodayReview } from '../today-review';
 })
 export class LibraryPage {
   protected readonly session = inject(Session);
+  protected readonly icons = ICONS;
   private readonly router = inject(Router);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('first');
   protected readonly books = signal<Book[] | null>(null);

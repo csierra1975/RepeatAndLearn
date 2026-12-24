@@ -7,7 +7,7 @@ import { Look, MODES, THEMES } from '../look';
   imports: [RouterLink],
   template: `
     <div class="page narrow">
-      <a class="link back" routerLink="/">Volver al inicio</a>
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
       <h1>Mi cuenta</h1>
       <p>{{ session.profile()?.email }}</p>
 

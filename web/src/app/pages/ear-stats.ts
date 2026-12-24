@@ -9,7 +9,7 @@ import { EarSummary, Progress } from '../progress';
   imports: [RouterLink],
   template: `
     <div class="page narrow-page">
-      <a class="link back" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
+      <a class="button go-back" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
       <p role="alert" class="error">{{ error() }}</p>
       @if (book(); as current) {
         <h1>Estadísticas de {{ current.standard ? current.title : name(current) }}</h1>

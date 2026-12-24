@@ -3,7 +3,6 @@ import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 import { GrammarNote, Notebook, Notes, SavedItem, SavedPhrase, Word, sayUrl } from '../notebook';
 import { bookName } from '../book-name';
-import { LanguagePair } from '../language-pair';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
 
@@ -27,7 +26,7 @@ function readReversed() {
 }
 
 @Component({
-  imports: [LanguagePair, RouterLink, WordCard, Words],
+  imports: [RouterLink, WordCard, Words],
   templateUrl: './notebook.html',
 })
 export class NotebookPage {

@@ -29,7 +29,7 @@ function storedLang(): GuideText {
   imports: [NgTemplateOutlet, RouterLink, GrammarNoteBox, GrammarNoteButton],
   template: `
     <div class="page">
-      <a class="link back" routerLink="/gramatica">Volver a Gramática</a>
+      <a class="button go-back" routerLink="/gramatica">Volver a Gramática</a>
       <p role="alert" class="error">{{ error() || voice.error() || stars.error() || notes.error() }}</p>
 
       @if (topic(); as topic) {

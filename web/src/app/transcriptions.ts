@@ -70,14 +70,14 @@ export class Transcriptions {
       });
       this.error.set('');
     } catch (error) {
-      // So that asking again, by ticking the box, tries again.
+      // So that asking again, by turning it on, tries again.
       for (const text of texts) this.asked.delete(`${lang}\n${text}`);
       this.error.set(errorMessage(error));
     }
   }
 }
 
-/** The line under a sentence: nothing unless the box is ticked. */
+/** The line under a sentence: nothing unless it is turned on. */
 @Component({
   selector: 'app-transcription',
   template: `@if (ipa(); as ipa) { <span class="ipa">{{ ipa }}</span> }`,
@@ -95,19 +95,4 @@ export class Transcription {
       if (show) untracked(() => this.all.ask(lang, text));
     });
   }
-}
-
-/** The box that shows or hides them, the same in every mode. */
-@Component({
-  selector: 'app-transcription-switch',
-  template: `
-    <label class="tick">
-      <input type="checkbox" [checked]="all.show()" (change)="all.setShow($any($event.target).checked)" />
-      <span>Mostrar fonética</span>
-    </label>
-    <p role="alert" class="error">{{ all.show() ? all.error() : '' }}</p>
-  `,
-})
-export class TranscriptionSwitch {
-  protected readonly all = inject(Transcriptions);
 }

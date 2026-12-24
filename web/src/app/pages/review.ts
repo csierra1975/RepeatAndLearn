@@ -1,16 +1,18 @@
 import { Component, effect, inject, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
-import { LanguagePair } from '../language-pair';
 import { Notebook, Summary } from '../notebook';
 
 /** Today's review of the language being practised, all together or one kind at a time. */
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [RouterLink],
   template: `
     <div class="page narrow-page">
-      <h1>Repaso de hoy</h1>
-      <app-language-pair />
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
+      <div>
+        <h1>Repaso de hoy</h1>
+        <span class="hint">{{ session.studied() }}</span>
+      </div>
       <p role="alert" class="error">{{ error() }}</p>
       @if (notebook(); as mine) {
         <ul class="entries">
@@ -34,15 +36,21 @@ import { Notebook, Summary } from '../notebook';
           <a class="button primary" routerLink="/cuaderno/practicar/repaso">Repasar todas las frases</a>
         }
         @if (!mine.review.failed) {
-          <p class="hint">Las frases falladas salen aquí cuando practicas con «Corregir mi voz».</p>
+          <p class="callout">Las frases falladas salen aquí cuando practicas con «Corregir mi voz».</p>
         }
-        <p class="hint">Objetivo diario: {{ mine.today }} de {{ mine.goal }}@if (mine.streak) { · racha de {{ mine.streak === 1 ? '1 día' : mine.streak + ' días' }} }</p>
+        <section class="panel stack" aria-label="Objetivo diario">
+          <div class="row between">
+            <strong>Objetivo diario: {{ mine.today }} de {{ mine.goal }}</strong>
+            @if (mine.streak) { <span class="badge">racha: {{ mine.streak === 1 ? '1 día' : mine.streak + ' días' }}</span> }
+          </div>
+          <progress class="bar-progress" [value]="mine.today" [max]="mine.goal">{{ mine.today }}</progress>
+        </section>
       }
     </div>
   `,
 })
 export class ReviewPage {
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
   private readonly api = inject(Notebook);
   protected readonly notebook = signal<Summary | null>(null);
   protected readonly error = signal('');

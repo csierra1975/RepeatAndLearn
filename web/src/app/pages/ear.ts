@@ -1,11 +1,10 @@
 import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, Grade, Phrase, PhrasePage, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
-import { LanguagePair } from '../language-pair';
 import { rememberPractice } from '../last-practice';
 import { Notebook } from '../notebook';
-import { Transcription, TranscriptionSwitch } from '../transcriptions';
+import { CommonOptions, PracticeTop } from '../practice-top';
+import { Transcription } from '../transcriptions';
 import { EarMark, Progress } from '../progress';
 
 /**
@@ -13,21 +12,18 @@ import { EarMark, Progress } from '../progress';
  * say what it means to yourself and give your own verdict.
  */
 @Component({
-  imports: [LanguagePair, RouterLink, Transcription, TranscriptionSwitch],
+  imports: [PracticeTop, Transcription],
   template: `
-    <div class="page narrow-page">
-      <nav class="row between">
-        <a class="link" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="query()">Cambiar de modo</a>
-        <a class="link" [routerLink]="['/libros', id(), 'oido', 'estadisticas']" [queryParams]="query()">Estadísticas de Oído</a>
-      </nav>
-      <p role="alert" class="error">{{ error() }}</p>
-      @if (book(); as current) {
-        <div>
-          <span class="hint">Oído@if (data(); as page) { · @if (only()) { las que se te resisten } @else { página {{ page.page }} de {{ page.pages }} } }</span>
-          <h1>{{ current.standard ? current.title : name(current) }}</h1>
-          <app-language-pair (changed)="restart()" />
-          <app-transcription-switch />
-        </div>
+    <div class="page">
+      <app-practice-top [book]="book()" mode="oido" [detail]="detail()" [groups]="book() ? groups() : []" [error]="error()">
+        <ol class="help-steps">
+          <li>Oyes una frase en <strong>{{ session.languageName(learn()).toLowerCase() }}</strong>, sin verla. Puedes repetirla, también más despacio.</li>
+          <li><strong>Escribe lo que has oído</strong>, o mira la respuesta y di si la habías entendido.</li>
+          <li>Ves la frase escrita y su traducción, y pasas a la siguiente.</li>
+        </ol>
+        <p>Las que no entiendas cuentan en las estadísticas de Oído, aparte de los otros modos.</p>
+      </app-practice-top>
+      @if (book()) {
         @if (phrase(); as one) {
           <section class="trainer ear" aria-label="Oído">
             <span>Frase {{ index() + 1 }} de {{ phrases().length }}</span>
@@ -106,7 +102,6 @@ export class EarPage implements OnInit {
   readonly pagina = input<string>();
   /** Codes of the only phrases to hear, chosen in the statistics. */
   readonly frases = input<string>();
-  protected readonly name = bookName;
   protected readonly verdicts = { bien: 'Bien entendida', casi: 'Casi', repetir: 'Para repetir' };
   protected readonly book = signal<Book | null>(null);
   protected readonly data = signal<PhrasePage | null>(null);
@@ -123,15 +118,20 @@ export class EarPage implements OnInit {
   protected readonly good = signal(0);
   protected readonly finished = computed(() => this.phrases().length > 0 && this.index() >= this.phrases().length);
   protected readonly error = signal('');
+  protected readonly detail = computed(() => {
+    const page = this.data();
+    return 'Oído' + (!page ? '' : this.only() ? ' · las que se te resisten' : ` · página ${page.page} de ${page.pages}`);
+  });
+  private readonly options = inject(CommonOptions);
+  protected readonly groups = computed(() => [
+    this.options.languages((speak, learn) => void this.changeLanguages(speak, learn)),
+    this.options.extras(),
+  ]);
   private readonly audio = new Audio();
   private sending = false;
 
   constructor() {
     inject(DestroyRef).onDestroy(() => this.audio.pause());
-  }
-
-  protected query() {
-    return { aprendizaje: this.session.course()?.id };
   }
 
   ngOnInit() {
@@ -143,6 +143,11 @@ export class EarPage implements OnInit {
       const page = Number(this.pagina());
       await this.load(Number.isInteger(page) && page > 0 ? page : 1);
     });
+  }
+
+  private changeLanguages(speak: string, learn: string) {
+    this.restart();
+    return this.attempt(() => this.session.setPair(speak, learn));
   }
 
   protected async load(page: number) {

@@ -11,9 +11,9 @@ import { Progress } from '../progress';
   template: `
     <div class="page narrow-page">
       @if (session.course(); as course) {
-        <a class="link back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+        <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
       } @else {
-        <a class="link back" routerLink="/libros">Volver a los libros</a>
+        <a class="button go-back" routerLink="/libros">Volver a los libros</a>
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (book(); as current) {

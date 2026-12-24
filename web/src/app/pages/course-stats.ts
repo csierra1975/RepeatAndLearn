@@ -20,7 +20,7 @@ const STATES: Record<BookState, string> = {
   imports: [LineChart, RouterLink],
   template: `
     <div class="page stats">
-      <a class="link back" [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
+      <a class="button go-back" [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
       <p role="alert" class="error">{{ error() }}</p>
 
       @if (stats(); as data) {

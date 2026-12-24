@@ -6,7 +6,7 @@ import { Session, errorMessage } from '../api';
   imports: [RouterLink],
   template: `
     <div class="page narrow">
-      <a class="link back" routerLink="/entrar">Volver</a>
+      <a class="button go-back" routerLink="/entrar">Volver</a>
       <h1>Recuperar la contraseña</h1>
       @if (sent()) {
         <p role="status">Si hay una cuenta con ese correo, te hemos enviado un enlace. Caduca en una hora.</p>

@@ -8,7 +8,7 @@ import { speaker } from '../speaker';
   imports: [RouterLink],
   template: `
     <div class="page">
-      <a class="link back" routerLink="/gramatica">Volver a Gramática</a>
+      <a class="button go-back" routerLink="/gramatica">Volver a Gramática</a>
       <header>
         <h1>Verbos irregulares</h1>
         <p class="hint">{{ lang === 'fr' ? 'Presente, participio, imperfecto, futuro y subjuntivo' : 'Infinitivo, pasado y participio' }}</p>

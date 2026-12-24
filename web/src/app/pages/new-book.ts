@@ -7,7 +7,7 @@ import { Books, Session, errorMessage } from '../api';
   imports: [RouterLink],
   template: `
     <div class="page narrow">
-      <a class="link back" routerLink="/">Volver al inicio</a>
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
       <h1>Nuevo libro</h1>
       <form class="stack" (submit)="create($event)">
         <p>Las frases van en {{ session.languageName(base()).toLowerCase() }}. ¿A qué idiomas quieres traducirlas?</p>

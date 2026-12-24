@@ -1,0 +1,33 @@
+import { Component, input } from '@angular/core';
+
+export const ICONS = {
+  help: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
+  stats: 'M4 20h16M7 16v-5M12 16V5M17 16V9',
+  mode: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  edit: 'M4 20h4L19 9l-4-4L4 16z',
+  listen: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',
+  voice: 'M9 4a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
+  ordered: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+  random: 'M3 7h4l10 10h4M3 17h4L17 7h4M18 4l3 3-3 3M18 14l3 3-3 3',
+  review: 'M4 12a8 8 0 1 1 3 6M4 20v-5h5',
+  languages: 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
+  translations: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+  phonetics: 'M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6',
+  account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
+  exit: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
+  grade: 'M5 12l5 5L20 7',
+};
+
+/** One of the drawings above, in the colour of the text beside it. */
+@Component({
+  selector: 'app-icon',
+  template: `
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path [attr.d]="path()" />
+    </svg>
+  `,
+  styles: `:host { display: contents; } svg { flex: none; }`,
+})
+export class Icon {
+  readonly path = input.required<string>();
+}

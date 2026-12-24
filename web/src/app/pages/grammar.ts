@@ -42,9 +42,9 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
   template: `
     <div class="page">
       @if (session.course(); as course) {
-        <a class="link back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+        <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
       } @else {
-        <a class="link back" routerLink="/">Volver al inicio</a>
+        <a class="button go-back" routerLink="/">Volver al inicio</a>
       }
       <header>
         <h1>{{ guide().title }}</h1>

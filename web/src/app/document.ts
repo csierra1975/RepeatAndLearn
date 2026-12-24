@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   template: `
     <div class="page document">
-      <a class="link back" routerLink="/">Volver al inicio</a>
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
       <h1>{{ heading() }}</h1>
       <ng-content />
       @if (updated(); as date) { <p class="hint">Última actualización: {{ date }}.</p> }

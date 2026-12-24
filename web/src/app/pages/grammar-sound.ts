@@ -15,7 +15,7 @@ const KINDS: Record<string, string> = { 'Vocales cortas': 'Vocal corta', 'Vocale
   imports: [RouterLink, MouthDrawing],
   template: `
     <div class="page">
-      <a class="link back" routerLink="/gramatica" [queryParams]="{ ver: 'fonetica' }">Volver a Fonética</a>
+      <a class="button go-back" routerLink="/gramatica" [queryParams]="{ ver: 'fonetica' }">Volver a Fonética</a>
       <p role="alert" class="error">{{ error() || voice.error() }}</p>
 
       @if (sound(); as sound) {

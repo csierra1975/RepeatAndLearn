@@ -1,10 +1,9 @@
 import { Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, Grade, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
-import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
-import { Transcription, TranscriptionSwitch } from '../transcriptions';
+import { CommonOptions, PracticeTop } from '../practice-top';
+import { Transcription } from '../transcriptions';
 import { Dialogue, EarMark, Progress } from '../progress';
 
 /**
@@ -12,22 +11,21 @@ import { Dialogue, EarMark, Progress } from '../progress';
  * by the app; on their turn they see what to say in their own language, say or write it and check.
  */
 @Component({
-  imports: [LanguagePair, RouterLink, Transcription, TranscriptionSwitch],
+  imports: [PracticeTop, Transcription],
   template: `
-    <div class="page narrow-page">
-      <nav class="row between">
-        <a class="link" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="query()">Cambiar de modo</a>
-        <a class="link" [routerLink]="['/libros', id(), 'conversacion', 'estadisticas']" [queryParams]="query()">Estadísticas de Conversación</a>
-      </nav>
-      <p role="alert" class="error">{{ error() }}</p>
-      @if (book(); as current) {
-        <div>
-          <span class="hint">Conversación</span>
-          <h1>{{ current.standard ? current.title : name(current) }}</h1>
-          <app-language-pair (changed)="changedLanguages()" />
-          <app-transcription-switch />
-        </div>
+    <div class="page">
+      <app-practice-top [book]="book()" mode="conversacion" [detail]="'Conversación'" [groups]="book() ? groups() : []" [error]="error()">
+        <ol class="help-steps">
+          <li>Eliges un diálogo y uno de sus dos papeles.</li>
+          <li>El otro papel lo dice la aplicación.</li>
+          <li>Cuando te toca, ves tu frase en {{ session.languageName(speak()).toLowerCase() }}: <strong>dila en {{ session.languageName(learn()).toLowerCase() }}</strong> o escríbela, y compruébala.</li>
+        </ol>
+        <p>Al terminar puedes repetirlo con el otro papel. No se graba nada.</p>
+      </app-practice-top>
+      @if (book()) {
         @if (dialogue(); as talk) {
+          <div class="practice">
+          <div class="list stack">
           <div class="row between">
             <h2>{{ talk.title }}</h2>
             <button type="button" (click)="leave()">Cambiar de diálogo</button>
@@ -45,6 +43,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
               </li>
             }
           </ol>
+          </div>
           @if (turn(); as mine) {
             <section class="trainer ear" aria-label="Tu turno">
               <p>Te toca. Di en {{ session.languageName(learn()).toLowerCase() }}:</p>
@@ -85,13 +84,14 @@ import { Dialogue, EarMark, Progress } from '../progress';
               }
             </section>
           } @else {
-            <section class="panel stack" role="status">
+            <section class="list panel stack" role="status">
               <h2>Fin del diálogo</h2>
               <p>{{ good() }} de {{ turns() }} frases tuyas bien.</p>
               <button type="button" class="start" (click)="start(talk, role() === 'a' ? 'b' : 'a')">Repetirlo con el otro papel</button>
               <button type="button" (click)="leave()">Elegir otro diálogo</button>
             </section>
           }
+          </div>
         } @else if (dialogues().length) {
           <p>Elige un diálogo y el papel que quieres hacer.</p>
           <ul class="modes">
@@ -120,7 +120,6 @@ export class ConversationPage implements OnInit {
   private readonly notebook = inject(Notebook);
   readonly id = input.required<string>();
   readonly aprendizaje = input<string>();
-  protected readonly name = bookName;
   protected readonly verdicts = { bien: 'Bien', casi: 'Casi', repetir: 'Para repetir' };
   protected readonly book = signal<Book | null>(null);
   protected readonly dialogues = signal<Dialogue[]>([]);
@@ -139,6 +138,11 @@ export class ConversationPage implements OnInit {
   protected readonly mark = signal<EarMark | null>(null);
   protected readonly good = signal(0);
   protected readonly error = signal('');
+  private readonly options = inject(CommonOptions);
+  protected readonly groups = computed(() => [
+    this.options.languages((speak, learn) => void this.changeLanguages(speak, learn)),
+    this.options.extras(),
+  ]);
   private readonly audio = new Audio();
   /** Lines of the other role waiting to be heard, one after the other. */
   private queue: number[] = [];
@@ -147,10 +151,6 @@ export class ConversationPage implements OnInit {
   constructor() {
     this.audio.onended = () => this.playQueued();
     inject(DestroyRef).onDestroy(() => this.hush());
-  }
-
-  protected query() {
-    return { aprendizaje: this.session.course()?.id };
   }
 
   ngOnInit() {
@@ -168,9 +168,11 @@ export class ConversationPage implements OnInit {
     this.loaded.set(true);
   }
 
-  protected changedLanguages() {
-    // The new pair is saved while this runs, so give it a moment before asking.
-    setTimeout(() => void this.attempt(() => this.load()), 500);
+  private changeLanguages(speak: string, learn: string) {
+    return this.attempt(async () => {
+      await this.session.setPair(speak, learn);
+      await this.load();
+    });
   }
 
   protected start(dialogue: Dialogue, role: 'a' | 'b') {
