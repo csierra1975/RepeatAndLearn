@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Book, Books, PageState, PageStats, PhraseStats, Session, Stats, Tip, errorMessage } from '../api';
+import { Book, Books, Courses, PageState, PageStats, PhraseStats, Session, Stats, Tip, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { ChartPoint, LineChart } from '../line-chart';
 
@@ -44,6 +44,9 @@ export class StatsPage implements OnInit {
   private readonly books = inject(Books);
   readonly id = input.required<string>();
   readonly pagina = input<string>();
+  /** The aprendizaje whose statistics these are. */
+  readonly aprendizaje = input<string>();
+  private readonly courses = inject(Courses);
   protected readonly states = STATES;
   protected readonly times = times;
   protected readonly book = signal<Book | null>(null);
@@ -54,7 +57,8 @@ export class StatsPage implements OnInit {
   protected readonly heading = computed(() => (this.book() ? bookName(this.book()!) : ''));
   protected readonly pair = computed(() => {
     const me = this.session.profile()!;
-    return `de ${this.session.languageName(me.speakLanguage).toLowerCase()} a ${this.session.languageName(me.learnLanguage).toLowerCase()}`;
+    const course = this.aprendizaje() ? this.session.course() : null;
+    return `${course ? `«${course.title}», ` : ''}de ${this.session.languageName(me.speakLanguage).toLowerCase()} a ${this.session.languageName(me.learnLanguage).toLowerCase()}`;
   });
   protected readonly page = computed(() => this.stats()?.pages.find(({ page }) => page === Number(this.pagina())) ?? null);
   protected readonly hard = computed(() => {
@@ -119,7 +123,8 @@ export class StatsPage implements OnInit {
   }
 
   ngOnInit() {
-    Promise.all([this.books.get(this.id()), this.books.stats(this.id())]).then(
+    const course = this.aprendizaje();
+    this.courses.enter(course).then(() => Promise.all([this.books.get(this.id()), this.books.stats(this.id(), course)])).then(
       ([book, stats]) => {
         this.book.set(book);
         this.stats.set(stats);

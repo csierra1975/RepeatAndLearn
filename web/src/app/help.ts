@@ -5,7 +5,7 @@ import { Component, ElementRef, OnInit, inject, input, signal } from '@angular/c
   selector: 'app-help',
   template: `
     <details class="help" [open]="open()" (toggle)="toggled($event)">
-      <summary>{{ title() }}</summary>
+      <summary>{{ heading() }}</summary>
       <div class="stack">
         <ng-content />
         <button type="button" class="start" (click)="close()">Entendido</button>
@@ -15,7 +15,7 @@ import { Component, ElementRef, OnInit, inject, input, signal } from '@angular/c
 })
 export class Help implements OnInit {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  readonly title = input.required<string>();
+  readonly heading = input.required<string>();
   /** Which explanation this is, to remember that it was closed. */
   readonly name = input.required<string>();
   protected readonly open = signal(true);

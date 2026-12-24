@@ -135,7 +135,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
   );
 
-  // The books and what has been practised stay.
+  // The books and what has been practised stay, but its statistics are no longer shown anywhere.
   app.delete<{ Params: { id: string } }>('/api/courses/:id', async (request, reply) => {
     await ownCourse(request.userId, request.params.id);
     await db.query('DELETE FROM courses WHERE id = $1', [request.params.id]);

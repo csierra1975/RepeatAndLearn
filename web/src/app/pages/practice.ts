@@ -373,7 +373,11 @@ export class PracticePage implements OnInit {
     }
     this.run ??= {
       id: this.books
-        .startRun(this.mixed() ? null : this.id(), !this.mixed() && this.order() === 'ordered' ? this.data()!.page : null)
+        .startRun(
+          this.mixed() ? null : this.id(),
+          !this.mixed() && this.order() === 'ordered' ? this.data()!.page : null,
+          this.session.course()?.id,
+        )
         .then((run) => run.runId),
       pauses: 0,
       uploads: [],
@@ -496,12 +500,7 @@ export class PracticePage implements OnInit {
     if (this.frases()) this.only.set(new Set(this.frases()!.split(',')));
     const page = Number(this.pagina());
     void this.attempt(async () => {
-      const id = this.aprendizaje();
-      if (id && this.session.course()?.id !== id) {
-        const course = await this.courses.get(id);
-        await this.session.practise(course.baseLanguage, course.language);
-        this.session.course.set(course);
-      }
+      await this.courses.enter(this.aprendizaje());
       await this.load(Number.isInteger(page) && page > 0 ? page : 1);
     });
   }

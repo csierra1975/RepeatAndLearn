@@ -119,7 +119,15 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     throw new AppError(404, 'Ese libro no existe.');
   }
 
-  app.post<{ Body: { bookId: string | null; page: number | null } }>(
+  async function ownCourse(userId: string, courseId: string) {
+    if (UUID.test(courseId)) {
+      const { rows } = await db.query('SELECT id FROM courses WHERE id = $1 AND user_id = $2', [courseId, userId]);
+      if (rows[0]) return rows[0].id as string;
+    }
+    throw new AppError(404, 'Ese aprendizaje no existe.');
+  }
+
+  app.post<{ Body: { bookId: string | null; page: number | null; courseId?: string } }>(
     '/api/runs',
     {
       schema: {
@@ -128,21 +136,26 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
           required: ['bookId', 'page'],
           additionalProperties: false,
           // "null" goes first so that type coercion does not turn null into 0.
-          properties: { bookId: { anyOf: [{ type: 'null' }, { type: 'string' }] }, page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] } },
+          properties: {
+            bookId: { anyOf: [{ type: 'null' }, { type: 'string' }] },
+            page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] },
+            courseId: { type: 'string' },
+          },
         },
       },
     },
     async (request, reply) => {
       const book = request.body.bookId === null ? null : await ownedBook(request.userId, request.body.bookId);
       const page = book ? request.body.page : null;
+      const course = request.body.courseId === undefined ? null : await ownCourse(request.userId, request.body.courseId);
       const { rows: me } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
         request.userId,
       ]);
       const ids = book && page ? await pageIds(db, book.id, page, book.perPage, me[0].speak, me[0].learn) : null;
       const { rows } = await db.query(
-        `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, speak, learn, rhythm)
-         SELECT id, $2, $3, $4, $5, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
-        [request.userId, book?.id ?? null, page, book?.perPage ?? 0, ids && signature(ids)],
+        `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, course_id, speak, learn, rhythm)
+         SELECT id, $2, $3, $4, $5, $6, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
+        [request.userId, book?.id ?? null, page, book?.perPage ?? 0, ids && signature(ids), course],
       );
       reply.code(201);
       return { runId: rows[0].id as string };
@@ -277,15 +290,16 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     },
   );
 
-  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string } }>(
+  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string; course?: string } }>(
     '/api/books/:id/stats',
     {
       schema: {
-        querystring: { type: 'object', properties: { day: daySchema, zone: { type: 'string', maxLength: 64 } } },
+        querystring: { type: 'object', properties: { day: daySchema, zone: { type: 'string', maxLength: 64 }, course: { type: 'string' } } },
       },
     },
     async (request) => {
       const book = await ownedBook(request.userId, request.params.id);
+      const course = request.query.course === undefined ? null : await ownCourse(request.userId, request.query.course);
       const today = localDay(request.query.day);
       const dayOf = dayFormat(request.query.zone ?? 'UTC');
       const { rows: phrases } = await db.query(
@@ -300,19 +314,21 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       for (let start = 0; start < phrases.length; start += book.perPage) {
         signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
       }
-      // Each language pair and direction has its own statistics.
+      // Each aprendizaje has its own statistics, and within it each direction. Runs from before that have no
+      // aprendizaje count in all of them.
       const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
-                    WHERE r.user_id = $1 AND r.book_id = $2`;
+                    WHERE r.user_id = $1 AND r.book_id = $2
+                      AND ($3::uuid IS NULL OR r.course_id IS NULL OR r.course_id = $3)`;
       const { rows: attempts } = await db.query(
         `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
            r.score, r.good, r.total, r.pauses, r.mastered
          FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
-        [request.userId, book.id],
+        [request.userId, book.id, course],
       );
       const { rows: marks } = await db.query(
         `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
          FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
-        [request.userId, book.id],
+        [request.userId, book.id, course],
       );
       return bookStats({
         phrases,

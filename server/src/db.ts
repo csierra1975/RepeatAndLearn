@@ -145,7 +145,7 @@ ALTER TABLE books ADD COLUMN IF NOT EXISTS targets text[] NOT NULL DEFAULT '{}';
 ALTER TABLE books ALTER COLUMN owner_id DROP NOT NULL;
 ALTER TABLE books ADD COLUMN IF NOT EXISTS situation text UNIQUE;
 -- An aprendizaje, as people see it: a title, a language and the books chosen for it. Its favourites,
--- notes and progress are those of the language, in «learnings», shared with the others of that language.
+-- notes and reviews are those of the language, in «learnings», shared with the others of that language.
 CREATE TABLE IF NOT EXISTS courses (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
@@ -160,6 +160,9 @@ CREATE TABLE IF NOT EXISTS course_books (
   book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,
   PRIMARY KEY (course_id, book_id)
 );
+-- The aprendizaje a run was practised in, for its statistics; empty in those from before, which count in
+-- all of them. Not a reference: deleting an aprendizaje keeps what was practised.
+ALTER TABLE practice_runs ADD COLUMN IF NOT EXISTS course_id uuid;
 -- A practice of phrases from several books (favourites, today's review) has no book.
 ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
 -- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).

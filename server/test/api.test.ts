@@ -488,6 +488,29 @@ describe('voice correction, statistics and review', () => {
     assert.equal((await call('GET', `/api/books?day=${later}`, cookie)).body[0].due, 2);
   });
 
+  it('keeps the statistics of each aprendizaje apart', async () => {
+    const { cookie, bookId, start, say } = await setup('apart@example.com');
+    const course = async (title: string) =>
+      (await call('POST', '/api/courses', cookie, { title, language: 'en', bookIds: [bookId] })).body.id as string;
+    const good = async (query = '') => (await call('GET', `/api/books/${bookId}/stats${query}`, cookie)).body.good;
+    const travel = await course('Viajes');
+    const work = await course('Trabajo');
+    const { runId } = (await call('POST', '/api/runs', cookie, { bookId, page: 1, courseId: travel })).body;
+    await say(runId, 'p0001', 'what time is it');
+    assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`), await good()], [1, 0, 1]);
+
+    // Practised without an aprendizaje, as before they had their own: it counts in all of them.
+    await say(await start(1), 'p0002', 'I am hungry');
+    assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`)], [2, 1]);
+
+    // Deleting one does not pass its results on to the others.
+    await call('DELETE', `/api/courses/${travel}`, cookie);
+    assert.deepEqual([await good(`?course=${work}`), (await call('GET', `/api/books/${bookId}/stats?course=${travel}`, cookie)).status], [1, 404]);
+    const other = await register('apart-other@example.com');
+    const theirs = await call('POST', '/api/runs', other, { bookId: null, page: null, courseId: work });
+    assert.equal(theirs.status, 404);
+  });
+
   it('keeps runs private', async () => {
     const { start, cookie, bookId } = await setup('private@example.com');
     const run = await start(null);

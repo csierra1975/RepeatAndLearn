@@ -7,7 +7,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros.
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés o alemán), y se elige al crearla.
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
-- «Mi cuaderno», el progreso y el objetivo diario son de cada idioma, comunes a sus aprendizajes.
+- «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.
 - Libros propios: se escriben frase a frase (con la traducción a mano o con el botón «Traducir») o se importan, quedan sin cerrar hasta que se les pone nivel (inicial, medio o avanzado), y entonces se traduce lo que falte.
 - Las traducciones automáticas quedan sin validar hasta que se marcan o se corrigen.
 - 16 libros de situaciones (760 frases en español e inglés, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`; al francés y al alemán los traduce el sistema, sin validar.

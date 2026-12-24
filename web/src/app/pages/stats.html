@@ -1,23 +1,23 @@
 <div class="page stats">
   @let page = this.page();
   @if (page) {
-    <a class="link back" [routerLink]="['/libros', id(), 'estadisticas']">Volver a las estadísticas del libro</a>
+    <a class="link back" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver a las estadísticas del libro</a>
   } @else {
-    <a class="link back" [routerLink]="['/libros', id()]">Volver al libro</a>
+    <a class="link back" [routerLink]="['/libros', id()]" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
   }
   <p role="alert" class="error">{{ error() }}</p>
 
   @if (stats(); as data) {
     <div>
       <h1>{{ page ? 'Página ' + page.page : 'Estadísticas de ' + heading() }}</h1>
-      <span class="hint">{{ page ? heading() + ', ' + pair() : 'Practicando ' + pair() }}</span>
+      <span class="hint">{{ page ? heading() + ', ' + pair() : pair() }}</span>
     </div>
 
     @if (!data.line.length) {
       <section class="summary stack">
         <h2>Aún no hay nada que contar</h2>
         <p>Practica una página con «Corregir mi voz» y aquí verás cómo vas. Con «Solo escuchar» no hay notas.</p>
-        <a class="button primary start" [routerLink]="['/libros', id()]">Practicar el libro</a>
+        <a class="button primary start" [routerLink]="['/libros', id()]" [queryParams]="{ aprendizaje: aprendizaje() }">Practicar el libro</a>
       </section>
     } @else {
       <div class="stats-top">
@@ -51,7 +51,7 @@
               @for (word of next.words; track word) { <li>{{ word }}</li> }
             </ul>
           }
-          <a class="button" [routerLink]="['/libros', id()]" [queryParams]="next.query">{{ next.action }}</a>
+          <a class="button" [routerLink]="['/libros', id()]" [queryParams]="next.query" queryParamsHandling="merge">{{ next.action }}</a>
         </section>
       </div>
 
@@ -95,7 +95,7 @@
             <ul class="stat-list">
               @for (item of data.pages; track item.page) {
                 <li>
-                  <a class="stat-page" [routerLink]="[]" [queryParams]="{ pagina: item.page }">
+                  <a class="stat-page" [routerLink]="[]" [queryParams]="{ pagina: item.page }" queryParamsHandling="merge">
                     <span class="name">
                       <strong>Página {{ item.page }}</strong>
                       <span class="hint">Hecha {{ times(item.attempts.length) }}</span>

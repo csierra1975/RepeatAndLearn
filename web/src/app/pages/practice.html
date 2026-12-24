@@ -39,12 +39,12 @@
       </div>
       <div class="row">
         <app-language-pair (changed)="hideAll()" />
-        <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" tip="Tu progreso en este libro y las frases que más te cuestan">Ver estadísticas</a>
+        <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">Ver estadísticas</a>
       </div>
     </div>
   }
 
-  <app-help name="practica" title="Cómo se practica">
+  <app-help name="practica" heading="Cómo se practica">
     <ol>
       <li>Oyes la frase en <strong>{{ session.languageName(speak()).toLowerCase() }}</strong>.</li>
       <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}. Con «Corregir mi voz», se graba y se puntúa.</li>
@@ -325,7 +325,7 @@
           @if (done.retry.length) {
             <button type="button" class="primary" (click)="repeatMissing(done.retry)">Repetir las que faltan ({{ done.retry.length }})</button>
           }
-          @if (!mixed()) { <a class="button" [routerLink]="['/libros', id(), 'estadisticas']">Ver estadísticas</a> }
+          @if (!mixed()) { <a class="button" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }">Ver estadísticas</a> }
         </div>
       </section>
     }

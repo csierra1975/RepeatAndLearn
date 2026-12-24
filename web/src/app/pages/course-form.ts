@@ -1,15 +1,17 @@
 import { Component, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Courses, LEVELS, Level, Session, errorMessage } from '../api';
+import { CourseHelp } from '../course-help';
 import { bookName, levelName } from '../book-name';
 
 /** Creates an aprendizaje, or changes the title and books of the one in the address. */
 @Component({
-  imports: [RouterLink],
+  imports: [CourseHelp, RouterLink],
   template: `
     <div class="page">
       <a class="link back" [routerLink]="id() ? ['/aprendizajes', id()] : ['/']">Volver</a>
       <h1>{{ id() ? 'Cambiar el aprendizaje' : 'Nuevo aprendizaje' }}</h1>
+      <app-course-help />
       <form class="stack" (submit)="save($event)">
         <label class="field">
           <span>Título</span>
@@ -70,7 +72,7 @@ import { bookName, levelName } from '../book-name';
     <dialog #emptyDialog aria-labelledby="empty-title" closedby="any">
       <div class="stack">
         <h2 id="empty-title">No hay ningún libro</h2>
-        <p>Si no añades ninguno, borramos este aprendizaje. Tus libros y tu cuaderno no se borran.</p>
+        <p>Si no añades ninguno, borramos este aprendizaje y dejarás de ver sus estadísticas. Tus libros y tu cuaderno no se borran.</p>
         <div class="row end">
           <button type="button" (click)="emptyDialog.close()">Elegir libros</button>
           <button type="button" class="primary" [disabled]="busy()" (click)="remove()">Borrar el aprendizaje</button>

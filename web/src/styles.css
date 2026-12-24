@@ -327,6 +327,7 @@ dialog { width: min(480px, calc(100vw - 32px)); padding: 24px; border: 0; border
 dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 
 /* The explanation at the top of a page, and the bubble that says what a control does. */
+app-help, app-course-help { display: block; }
 .help { max-width: 760px; font-size: 16px; }
 .help summary { width: fit-content; min-height: 36px; display: flex; align-items: center; gap: 8px; color: var(--link); font-weight: 700; cursor: pointer; list-style: none; }
 .help summary::-webkit-details-marker { display: none; }
