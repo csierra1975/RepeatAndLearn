@@ -4,6 +4,7 @@ import { Book, Books, Courses, Grade, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
+import { Transcription, TranscriptionSwitch } from '../transcriptions';
 import { EarMark, Progress, Varied } from '../progress';
 
 /**
@@ -11,7 +12,7 @@ import { EarMark, Progress, Varied } from '../progress';
  * against the written answer, or the person looks at it and gives their own verdict.
  */
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [LanguagePair, RouterLink, Transcription, TranscriptionSwitch],
   template: `
     <div class="page narrow-page">
       <nav class="row between">
@@ -24,12 +25,14 @@ import { EarMark, Progress, Varied } from '../progress';
           <span class="hint">Variaciones</span>
           <h1>{{ current.standard ? current.title : name(current) }}</h1>
           <app-language-pair (changed)="changedLanguages()" />
+          <app-transcription-switch />
         </div>
         @if (item(); as one) {
           <section class="panel stack" aria-label="La frase de partida">
             <p class="hint">Partes de esta frase</p>
             <p [lang]="speak()">{{ one.phrase.source }}</p>
             <p [lang]="learn()"><strong>{{ one.phrase.target }}</strong></p>
+            <app-transcription [text]="one.phrase.target" [lang]="learn()" />
             <button type="button" class="start" (click)="play(one.phrase.code)">▶ Escuchar</button>
           </section>
           <section class="trainer ear" aria-label="Variaciones">
@@ -47,6 +50,7 @@ import { EarMark, Progress, Varied } from '../progress';
               <button type="button" (click)="revealed.set(true)">Ya la he dicho: ver la respuesta</button>
             } @else {
               <p class="big" [lang]="learn()">{{ one.variant.target }}</p>
+              <app-transcription [text]="one.variant.target" [lang]="learn()" />
               <button type="button" (click)="play(one.phrase.code, one.variant.n)">▶ Escuchar la respuesta</button>
               @if (mark(); as result) {
                 <p class="words" [lang]="learn()">

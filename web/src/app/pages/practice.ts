@@ -26,6 +26,7 @@ import { Grammar, Match, Target } from '../grammar-api';
 import { Tip } from '../tip';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
+import { Transcription, TranscriptionSwitch } from '../transcriptions';
 
 const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
   { id: 'lento', name: 'Lento', timing: { think: 4, calm: 1, rest: 1.5 } },
@@ -58,7 +59,7 @@ type Dialog =
   | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
-  imports: [Help, NgTemplateOutlet, LanguagePair, RouterLink, Tip, WordCard, Words],
+  imports: [Help, NgTemplateOutlet, LanguagePair, RouterLink, Tip, Transcription, TranscriptionSwitch, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {

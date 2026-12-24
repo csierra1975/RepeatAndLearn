@@ -7,6 +7,8 @@ import { AppError } from './errors.js';
 export interface Speech {
   /** WAV audio of `text` spoken in `lang`. */
   say(lang: string, text: string): Promise<Buffer>;
+  /** How each text sounds in `lang`, as the voice reads it, in the phonetic alphabet. */
+  phonemes(lang: string, texts: string[]): Promise<string[]>;
 }
 
 const unavailable = () => new AppError(503, 'La voz no está disponible. ¿Está en marcha el contenedor "piper"?');
@@ -38,6 +40,17 @@ export function piperSpeech(url: string, audioDir: string): Speech {
   }
 
   return {
+    async phonemes(lang, texts) {
+      let response: Response;
+      try {
+        response = await fetch(`${url}/phonemize`, { method: 'POST', body: JSON.stringify({ lang, texts }), signal: AbortSignal.timeout(30_000) });
+      } catch {
+        throw unavailable();
+      }
+      // A voice container from before this existed does not know the address either.
+      if (!response.ok) throw new AppError(503, 'No se puede sacar la fonética. Hay que reconstruir el contenedor "piper".');
+      return ((await response.json()) as { ipa: string[] }).ipa;
+    },
     say(lang, text) {
       // Audio is shared by everyone with the same text, language and voice.
       const file = join(audioDir, `${createHash('sha256').update(`${VOICE_SET}\n${lang}\n${text}`).digest('hex')}.wav`);

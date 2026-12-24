@@ -139,6 +139,8 @@
       }
     </div>
 
+    <app-transcription-switch />
+
     <p class="hint"><span class="mouse">Ctrl + clic en una palabra</span><span class="touch">Mantén pulsada una palabra</span> para ver qué significa.</p>
 
     <ol class="phrases">
@@ -171,6 +173,7 @@
               @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
                 <span class="hint">traducción automática</span>
               }
+              <app-transcription [text]="target" [lang]="learn()" />
             } @else if (!mixed() && !book()?.standard) {
               <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
                 <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
@@ -271,6 +274,7 @@
             <ng-container *ngTemplateOutlet="eye; context: { open: !shown().has(phrase.id) }" />
           </button>
         }
+        <app-transcription [text]="phrase.text[learn()]!" [lang]="learn()" />
       } @else {
         <p class="big">No hay frases con traducción en {{ session.languageName(learn()).toLowerCase() }}.</p>
       }

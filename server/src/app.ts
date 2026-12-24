@@ -22,6 +22,7 @@ import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import type { Mailer } from './mail.js';
 import type { Speech } from './speech.js';
+import { transcriptionRoutes } from './transcription.js';
 import { translationQueue } from './translations.js';
 import type { Translator } from './translator.js';
 
@@ -85,6 +86,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   conversationRoutes(app, db, speech, await written<Dialogue[]>('conversations'));
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
+  transcriptionRoutes(app, speech);
   app.get<{ Querystring: { text: string; lang: Target } }>(
     '/api/grammar/match',
     { schema: { querystring: { type: 'object', required: ['text'], properties: { text: { type: 'string', maxLength: 500 }, lang: { type: 'string', enum: ['en', 'fr'], default: 'en' } } } } },
