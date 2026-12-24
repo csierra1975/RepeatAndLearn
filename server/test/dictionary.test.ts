@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { describe, it } from 'node:test';
 import { baseForms, wikdictDictionary } from '../src/dictionary.js';
+import { frenchBaseForms, verbForms } from '../src/french.js';
 
 describe('dictionary', () => {
   it('guesses the base form of an English word', () => {
@@ -12,6 +13,28 @@ describe('dictionary', () => {
     assert.ok(baseForms('stopped').includes('stop'));
     assert.ok(baseForms('leaves').includes('leave'));
     assert.ok(baseForms('cities').includes('city'));
+  });
+
+  it('guesses the base form of a French word', () => {
+    for (const [word, base] of [
+      ['voudrais', 'vouloir'], ["l'addition", 'addition'], ['chambres', 'chambre'], ['sommes', 'être'], ["J'ai", 'avoir'],
+      ['pouvez-vous', 'pouvoir'], ["qu'est-ce", 'être'], ['mangé', 'manger'], ['mangeons', 'manger'], ['achètent', 'acheter'],
+      ['journaux', 'journal'], ['vertes', 'vert'], ['heureuse', 'heureux'], ['souviens', 'souvenir'], ['choisissez', 'choisir'],
+      ['attends', 'attendre'], ['parlerons', 'parler'], ['L’hôtel', 'hôtel'], ['reconnu', 'reconnaître'], ['assois', 'asseoir'],
+    ] as const) assert.ok(frenchBaseForms(word).includes(base), `${word}: ${frenchBaseForms(word)}`);
+  });
+
+  it('conjugates French verbs that are not in the list like the ones that are', () => {
+    const has = (infinitive: string, ...forms: string[]) => {
+      for (const form of forms) assert.ok(verbForms(infinitive).includes(form), `${infinitive}: ${form}`);
+    };
+    has('revenir', 'reviens', 'revenu', 'reviendrai');
+    has('plaindre', 'plains', 'plaint', 'plaigne');
+    has('attendre', 'attends', 'attend', 'attendu', 'attendrai');
+    has('commencer', 'commence', 'commençons', 'commencerait');
+    has('essayer', 'essaie', 'essayé');
+    has('finir', 'finis', 'finissent');
+    assert.ok(!verbForms('attendre').includes('attennent'));
   });
 
   it('groups meanings by part of speech and prefers a good base form to a doubtful entry', async () => {

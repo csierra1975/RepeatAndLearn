@@ -1,0 +1,446 @@
+{
+ "id": "enlazar",
+ "name": "Enlazar y precisar",
+ "summary": "lugar, tiempo, cantidad, conectores",
+ "topics": [
+  {
+   "id": "fr-prep-lieu",
+   "title": "Lugar: à, dans, chez, sur",
+   "level": "A1–A2",
+   "summary": "Dónde está y adónde va.",
+   "when": [
+    "{À} es estar o ir a un sitio. {Dans} es dentro de. {Chez} es en casa o en el negocio de alguien."
+   ],
+   "form": [
+    [
+     "En, a",
+     "{à la gare · au bureau}"
+    ],
+    [
+     "Dentro",
+     "{dans le sac}"
+    ],
+    [
+     "Con personas",
+     "{chez Paul · chez le médecin}"
+    ],
+    [
+     "Posición",
+     "{sur · sous · devant · derrière · entre · à côté de · en face de · près de · loin de}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je suis chez mes parents.",
+     "Estoy en casa de mis padres."
+    ],
+    [
+     "Les clés sont dans le tiroir.",
+     "Las llaves están en el cajón."
+    ],
+    [
+     "La banque est en face de la poste.",
+     "El banco está enfrente de Correos."
+    ],
+    [
+     "Nous allons à la plage.",
+     "Vamos a la playa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je vais au médecin.",
+     "Je vais chez le médecin.",
+     "Con personas se usa {chez}."
+    ],
+    [
+     "près la gare",
+     "près de la gare",
+     "{Près}, {loin} y {à côté} llevan {de}."
+    ]
+   ],
+   "related": [
+    "fr-pays",
+    "fr-prep-temps"
+   ]
+  },
+  {
+   "id": "fr-pays",
+   "title": "Ciudades y países",
+   "level": "A1–A2",
+   "summary": "à Paris, en France, au Canada.",
+   "when": [
+    "Los países acabados en {e} suelen ser femeninos; el resto, masculinos. Hay excepciones, como {le Mexique}.",
+    "Para «ir a» y «estar en» se usa la misma palabra."
+   ],
+   "form": [
+    [
+     "Ciudad",
+     "{à Madrid}"
+    ],
+    [
+     "Femenino o ante vocal",
+     "{en Espagne · en Iran}"
+    ],
+    [
+     "Masculino",
+     "{au Portugal}"
+    ],
+    [
+     "Plural",
+     "{aux États-Unis}"
+    ],
+    [
+     "Origen",
+     "{de Paris · d'Espagne · du Canada · des États-Unis}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'habite en Espagne.",
+     "Vivo en España."
+    ],
+    [
+     "Nous allons au Portugal.",
+     "Vamos a Portugal."
+    ],
+    [
+     "Elle vient des États-Unis.",
+     "Viene de Estados Unidos."
+    ],
+    [
+     "Il travaille à Bruxelles.",
+     "Trabaja en Bruselas."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je vais à France.",
+     "Je vais en France.",
+     "Los países femeninos van con {en}."
+    ],
+    [
+     "J'aime Espagne.",
+     "J'aime l'Espagne.",
+     "Los países llevan artículo."
+    ]
+   ],
+   "related": [
+    "fr-prep-lieu",
+    "fr-articles"
+   ]
+  },
+  {
+   "id": "fr-prep-temps",
+   "title": "Tiempo: à, en, dans, le",
+   "level": "A1–A2",
+   "summary": "Horas, días, meses y estaciones.",
+   "when": [
+    "Los días y las fechas van sin preposición: {lundi}, {le 3 mai}. {Le lundi} significa «los lunes»."
+   ],
+   "form": [
+    [
+     "Hora",
+     "{à huit heures}"
+    ],
+    [
+     "Mes y año",
+     "{en mai · en 2020}"
+    ],
+    [
+     "Estación",
+     "{en été · en automne · en hiver · au printemps}"
+    ],
+    [
+     "Desde… hasta",
+     "{de neuf heures à midi · du lundi au vendredi}"
+    ],
+    [
+     "Dentro de / en",
+     "{dans une heure · en une heure}"
+    ]
+   ],
+   "examples": [
+    [
+     "Le magasin ouvre à neuf heures.",
+     "La tienda abre a las nueve."
+    ],
+    [
+     "Je pars lundi.",
+     "Me voy el lunes."
+    ],
+    [
+     "Il ne travaille pas le samedi.",
+     "No trabaja los sábados."
+    ],
+    [
+     "Elle est née le 3 mai.",
+     "Nació el 3 de mayo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je viens sur lundi.",
+     "Je viens lundi.",
+     "Los días van sin preposición."
+    ],
+    [
+     "en printemps",
+     "au printemps",
+     "{Printemps} es la única estación con {au}."
+    ]
+   ],
+   "related": [
+    "fr-depuis",
+    "fr-prep-lieu"
+   ]
+  },
+  {
+   "id": "fr-quantite",
+   "title": "Cantidades: beaucoup de, trop de",
+   "level": "A1–A2",
+   "summary": "Mucho, poco, demasiado, bastante.",
+   "when": [
+    "Tras una palabra de cantidad va {de}, sin artículo.",
+    "{Très} va con adjetivos y {beaucoup} con verbos. No se dice {très beaucoup}."
+   ],
+   "form": [
+    [
+     "Con nombre",
+     "{beaucoup de · peu de · trop de · assez de · un peu de}"
+    ],
+    [
+     "Medidas",
+     "{un kilo de · une bouteille de · une tranche de}"
+    ],
+    [
+     "Algunos, varios, cada",
+     "{quelques · plusieurs · chaque}"
+    ],
+    [
+     "Todo",
+     "{tout · toute · tous · toutes}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il y a beaucoup de monde.",
+     "Hay mucha gente."
+    ],
+    [
+     "Un kilo de pommes, s'il vous plaît.",
+     "Un kilo de manzanas, por favor."
+    ],
+    [
+     "J'ai trop mangé.",
+     "He comido demasiado."
+    ],
+    [
+     "Je cours tous les jours.",
+     "Corro todos los días."
+    ]
+   ],
+   "mistakes": [
+    [
+     "beaucoup des gens",
+     "beaucoup de gens",
+     "Tras {beaucoup}, solo {de}."
+    ],
+    [
+     "Merci très beaucoup.",
+     "Merci beaucoup.",
+     "{Très} no acompaña a {beaucoup}."
+    ]
+   ],
+   "related": [
+    "fr-partitif",
+    "fr-en"
+   ]
+  },
+  {
+   "id": "fr-adverbes",
+   "title": "Adverbios en -ment",
+   "level": "A2–B1",
+   "summary": "Lentamente, evidentemente.",
+   "when": [
+    "Se forman con el femenino del adjetivo más {-ment}.",
+    "En pasado, los cortos van entre el auxiliar y el participio."
+   ],
+   "form": [
+    [
+     "Regla",
+     "{lente → lentement · heureuse → heureusement}"
+    ],
+    [
+     "Acaba en vocal",
+     "{vrai → vraiment · absolu → absolument}"
+    ],
+    [
+     "{-ant, -ent}",
+     "{constant → constamment · évident → évidemment}"
+    ],
+    [
+     "Irregulares",
+     "{bien · mal · mieux · vite · gentiment}"
+    ]
+   ],
+   "examples": [
+    [
+     "Parlez lentement, s'il vous plaît.",
+     "Hable despacio, por favor."
+    ],
+    [
+     "Elle a déjà mangé.",
+     "Ya ha comido."
+    ],
+    [
+     "Heureusement, il est venu.",
+     "Por suerte, vino."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il parle bon français et il écrit bon.",
+     "Il parle bien français et il écrit bien.",
+     "Con un verbo se usa {bien}."
+    ],
+    [
+     "J'ai mangé déjà.",
+     "J'ai déjà mangé.",
+     "{Déjà} va antes del participio."
+    ]
+   ],
+   "related": [
+    "fr-comparatif",
+    "fr-passe-compose-avoir"
+   ]
+  },
+  {
+   "id": "fr-connecteurs",
+   "title": "Conectores básicos",
+   "level": "A2–B1",
+   "summary": "Porque, pero, así que, además.",
+   "when": [
+    "Sirven para ordenar y unir ideas."
+   ],
+   "form": [
+    [
+     "Causa",
+     "{parce que · car · comme · grâce à · à cause de}"
+    ],
+    [
+     "Consecuencia",
+     "{donc · alors · c'est pourquoi}"
+    ],
+    [
+     "Oposición",
+     "{mais · pourtant · par contre}"
+    ],
+    [
+     "Orden",
+     "{d'abord · ensuite · puis · enfin}"
+    ],
+    [
+     "Finalidad",
+     "{pour} + infinitivo · {pour que} + subjuntivo"
+    ]
+   ],
+   "examples": [
+    [
+     "Je reste parce que je suis fatigué.",
+     "Me quedo porque estoy cansado."
+    ],
+    [
+     "Comme il pleut, on prend le bus.",
+     "Como llueve, cogemos el autobús."
+    ],
+    [
+     "Il est tard, donc je rentre.",
+     "Es tarde, así que me voy a casa."
+    ],
+    [
+     "D'abord on mange, ensuite on sort.",
+     "Primero comemos y luego salimos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Pourquoi je suis fatigué.",
+     "Parce que je suis fatigué.",
+     "{Pourquoi} pregunta; {parce que} responde."
+    ],
+    [
+     "grâce à la pluie, je suis tombé",
+     "à cause de la pluie, je suis tombé",
+     "{Grâce à} es solo para algo bueno."
+    ]
+   ],
+   "related": [
+    "fr-concession",
+    "fr-connecteurs-avances"
+   ]
+  },
+  {
+   "id": "fr-cest-il-est",
+   "title": "C'est o il est",
+   "level": "A2",
+   "summary": "Dos formas de decir «es».",
+   "when": [
+    "{C'est} va ante un nombre con artículo; {il est}, ante un adjetivo o una profesión sin artículo.",
+    "{C'est} más adjetivo habla de algo en general."
+   ],
+   "form": [
+    [
+     "Con nombre",
+     "{C'est un médecin. · C'est mon frère.}"
+    ],
+    [
+     "Profesión",
+     "{Il est médecin.}"
+    ],
+    [
+     "Adjetivo",
+     "{Elle est gentille.}"
+    ],
+    [
+     "En general",
+     "{C'est beau, la mer !}"
+    ]
+   ],
+   "examples": [
+    [
+     "C'est une bonne idée.",
+     "Es una buena idea."
+    ],
+    [
+     "Il est professeur.",
+     "Es profesor."
+    ],
+    [
+     "C'est mon voisin. Il est sympathique.",
+     "Es mi vecino. Es simpático."
+    ],
+    [
+     "Ce sont mes enfants.",
+     "Son mis hijos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il est un médecin.",
+     "C'est un médecin.",
+     "Con artículo, {c'est}."
+    ],
+    [
+     "C'est médecin.",
+     "Il est médecin.",
+     "Sin artículo, {il est}."
+    ]
+   ],
+   "related": [
+    "fr-etre",
+    "fr-mise-en-relief"
+   ]
+  }
+ ]
+}

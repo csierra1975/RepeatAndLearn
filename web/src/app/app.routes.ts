@@ -10,7 +10,7 @@ const signedIn: CanActivateFn = async () => {
 const grammar: CanActivateFn = async () => {
   const session = inject(Session);
   const router = inject(Router);
-  return ((await session.load()) && session.hasGrammar()) || router.parseUrl('/');
+  return ((await session.load()) && !!session.grammar()) || router.parseUrl('/');
 };
 
 const signedOut: CanActivateFn = async () => {

@@ -11,7 +11,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Hola, ¿qué tal?",
-        "en": "Hi, how are you?"
+        "en": "Hi, how are you?",
+        "fr": "Salut, ça va ?"
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Buenos días.",
-        "en": "Good morning."
+        "en": "Good morning.",
+        "fr": "Bonjour."
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Muy bien, ¿y tú?",
-        "en": "Very well, and you?"
+        "en": "Very well, and you?",
+        "fr": "Très bien, et toi ?"
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Me llamo Carlos.",
-        "en": "My name is Carlos."
+        "en": "My name is Carlos.",
+        "fr": "Je m'appelle Carlos."
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "¿Cómo te llamas?",
-        "en": "What's your name?"
+        "en": "What's your name?",
+        "fr": "Comment tu t'appelles ?"
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Encantado de conocerte.",
-        "en": "Nice to meet you."
+        "en": "Nice to meet you.",
+        "fr": "Enchanté de faire ta connaissance."
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Igualmente.",
-        "en": "Nice to meet you too."
+        "en": "Nice to meet you too.",
+        "fr": "Moi aussi."
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Te presento a mi pareja.",
-        "en": "This is my partner."
+        "en": "This is my partner.",
+        "fr": "Je te présente mon compagnon."
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "¿De dónde eres?",
-        "en": "Where are you from?"
+        "en": "Where are you from?",
+        "fr": "Tu viens d'où ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Soy de España.",
-        "en": "I'm from Spain."
+        "en": "I'm from Spain.",
+        "fr": "Je viens d'Espagne."
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "¿Dónde vives?",
-        "en": "Where do you live?"
+        "en": "Where do you live?",
+        "fr": "Où est-ce que tu habites ?"
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "¿Cuánto tiempo llevas aquí?",
-        "en": "How long have you been here?"
+        "en": "How long have you been here?",
+        "fr": "Tu es ici depuis combien de temps ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Saludar y presentarse",
       "text": {
         "es": "Cuánto tiempo sin verte.",
-        "en": "I haven't seen you for ages."
+        "en": "I haven't seen you for ages.",
+        "fr": "Ça fait longtemps qu'on ne s'est pas vus."
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "¿A qué te dedicas?",
-        "en": "What do you do?"
+        "en": "What do you do?",
+        "fr": "Qu'est-ce que tu fais dans la vie ?"
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Soy profesora.",
-        "en": "I'm a teacher."
+        "en": "I'm a teacher.",
+        "fr": "Je suis professeure."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Estoy jubilado.",
-        "en": "I'm retired."
+        "en": "I'm retired.",
+        "fr": "Je suis à la retraite."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "¿Tienes hijos?",
-        "en": "Do you have any children?"
+        "en": "Do you have any children?",
+        "fr": "Tu as des enfants ?"
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Tengo dos hermanas.",
-        "en": "I've got two sisters."
+        "en": "I've got two sisters.",
+        "fr": "J'ai deux sœurs."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Estoy aprendiendo inglés.",
-        "en": "I'm learning English."
+        "en": "I'm learning English.",
+        "fr": "J'apprends l'anglais."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Hablo un poco, pero no mucho.",
-        "en": "I speak a little, but not much."
+        "en": "I speak a little, but not much.",
+        "fr": "Je parle un peu, mais pas beaucoup."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "¿Qué te gusta hacer en tu tiempo libre?",
-        "en": "What do you like doing in your free time?"
+        "en": "What do you like doing in your free time?",
+        "fr": "Qu'est-ce que tu aimes faire pendant ton temps libre ?"
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Me encanta viajar.",
-        "en": "I love travelling."
+        "en": "I love travelling.",
+        "fr": "J'adore voyager."
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Me gusta más el mar que la montaña.",
-        "en": "I prefer the sea to the mountains."
+        "en": "I prefer the sea to the mountains.",
+        "fr": "Je préfère la mer à la montagne."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Hablar de uno mismo",
       "text": {
         "es": "Juego al fútbol los sábados.",
-        "en": "I play football on Saturdays."
+        "en": "I play football on Saturdays.",
+        "fr": "Je joue au foot le samedi."
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "Hace un día estupendo.",
-        "en": "It's a lovely day."
+        "en": "It's a lovely day.",
+        "fr": "Il fait un temps magnifique."
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "Menudo frío hace.",
-        "en": "It's freezing, isn't it?"
+        "en": "It's freezing, isn't it?",
+        "fr": "Qu'est-ce qu'il fait froid !"
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "Parece que va a llover.",
-        "en": "It looks like rain."
+        "en": "It looks like rain.",
+        "fr": "On dirait qu'il va pleuvoir."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "¿Qué tal el fin de semana?",
-        "en": "How was your weekend?"
+        "en": "How was your weekend?",
+        "fr": "Comment s'est passé ton week-end ?"
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "¿Tienes planes para las vacaciones?",
-        "en": "Any plans for the holidays?"
+        "en": "Any plans for the holidays?",
+        "fr": "Tu as des projets pour les vacances ?"
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "¿En serio?",
-        "en": "Really?"
+        "en": "Really?",
+        "fr": "C'est vrai ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "¡Qué bien!",
-        "en": "That's great!"
+        "en": "That's great!",
+        "fr": "C'est super !"
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "¡Qué pena!",
-        "en": "What a shame!"
+        "en": "What a shame!",
+        "fr": "Quel dommage !"
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "Yo pienso lo mismo.",
-        "en": "I think so too."
+        "en": "I think so too.",
+        "fr": "Je pense la même chose."
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "No estoy de acuerdo.",
-        "en": "I don't agree."
+        "en": "I don't agree.",
+        "fr": "Je ne suis pas d'accord."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Charla del día a día",
       "text": {
         "es": "Depende.",
-        "en": "It depends."
+        "en": "It depends.",
+        "fr": "Ça dépend."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "¿Te apetece tomar algo?",
-        "en": "Do you fancy a drink?"
+        "en": "Do you fancy a drink?",
+        "fr": "Ça te dit de boire un verre ?"
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "¿Quedamos mañana?",
-        "en": "Shall we meet tomorrow?"
+        "en": "Shall we meet tomorrow?",
+        "fr": "On se voit demain ?"
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "¿A qué hora te viene bien?",
-        "en": "What time suits you?"
+        "en": "What time suits you?",
+        "fr": "À quelle heure ça t'arrange ?"
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Nos vemos a las ocho en la puerta.",
-        "en": "See you at eight by the door."
+        "en": "See you at eight by the door.",
+        "fr": "On se retrouve à huit heures devant la porte."
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Me encantaría, gracias.",
-        "en": "I'd love to, thanks."
+        "en": "I'd love to, thanks.",
+        "fr": "Avec grand plaisir, merci."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Lo siento, ya tengo planes.",
-        "en": "Sorry, I've already got plans."
+        "en": "Sorry, I've already got plans.",
+        "fr": "Désolé, j'ai déjà quelque chose de prévu."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Otro día será.",
-        "en": "Maybe another time."
+        "en": "Maybe another time.",
+        "fr": "Une autre fois."
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "¿Me das tu número?",
-        "en": "Can I have your number?"
+        "en": "Can I have your number?",
+        "fr": "Tu me donnes ton numéro ?"
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Gracias por invitarme.",
-        "en": "Thanks for having me."
+        "en": "Thanks for having me.",
+        "fr": "Merci de m'avoir invité."
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Feliz cumpleaños.",
-        "en": "Happy birthday."
+        "en": "Happy birthday.",
+        "fr": "Joyeux anniversaire."
       }
     },
     {
@@ -371,7 +416,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Enhorabuena.",
-        "en": "Congratulations."
+        "en": "Congratulations.",
+        "fr": "Félicitations."
       }
     },
     {
@@ -379,7 +425,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Me tengo que ir.",
-        "en": "I've got to go."
+        "en": "I've got to go.",
+        "fr": "Il faut que j'y aille."
       }
     },
     {
@@ -387,7 +434,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Ha sido un placer.",
-        "en": "It's been a pleasure."
+        "en": "It's been a pleasure.",
+        "fr": "C'était un plaisir."
       }
     },
     {
@@ -395,7 +443,8 @@
       "section": "Invitar, quedar y despedirse",
       "text": {
         "es": "Hasta luego, que tengas buen día.",
-        "en": "See you later, have a nice day."
+        "en": "See you later, have a nice day.",
+        "fr": "À plus tard, bonne journée."
       }
     }
   ]

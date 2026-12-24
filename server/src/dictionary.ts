@@ -2,6 +2,7 @@
 import { mkdir, open, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
+import { frenchBaseForms, isPlainlyForm } from './french.js';
 
 export interface Meaning {
   /** «verbo», «nombre»…, or empty when unknown. */
@@ -176,10 +177,11 @@ export function wikdictDictionary(dir: string, source = 'https://download.wikdic
       }
       const lower = word.toLocaleLowerCase(from);
       const spellings = [word, lower, lower.charAt(0).toLocaleUpperCase(from) + lower.slice(1)];
-      const forms = from === 'en' ? baseForms(word) : [];
+      const forms = from === 'en' ? baseForms(word) : from === 'fr' ? frenchBaseForms(word) : [];
+      const candidates = from === 'fr' && isPlainlyForm(word) ? [...forms, ...spellings] : [...spellings, ...forms];
       let weak: Entry | null = null;
       // A doubtful entry for the word as written («leaves») gives way to a good one for its base form.
-      for (const spelling of new Set([...spellings, ...forms])) {
+      for (const spelling of new Set(candidates)) {
         const entry = readEntry(db, spelling);
         if (!entry) continue;
         const { good, ...found } = entry;

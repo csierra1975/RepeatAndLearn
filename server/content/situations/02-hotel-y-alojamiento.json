@@ -11,7 +11,8 @@
       "section": "Reservar",
       "text": {
         "es": "Quería reservar una habitación.",
-        "en": "I'd like to book a room."
+        "en": "I'd like to book a room.",
+        "fr": "Je voudrais réserver une chambre."
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Reservar",
       "text": {
         "es": "¿Tienen habitaciones libres para este fin de semana?",
-        "en": "Do you have any rooms free this weekend?"
+        "en": "Do you have any rooms free this weekend?",
+        "fr": "Avez-vous des chambres libres pour ce week-end ?"
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Reservar",
       "text": {
         "es": "Una habitación doble para tres noches.",
-        "en": "A double room for three nights."
+        "en": "A double room for three nights.",
+        "fr": "Une chambre double pour trois nuits."
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Reservar",
       "text": {
         "es": "Preferimos dos camas separadas.",
-        "en": "We'd prefer twin beds."
+        "en": "We'd prefer twin beds.",
+        "fr": "Nous préférons deux lits séparés."
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Reservar",
       "text": {
         "es": "¿Cuánto cuesta por noche?",
-        "en": "How much is it per night?"
+        "en": "How much is it per night?",
+        "fr": "Combien coûte la nuit ?"
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Reservar",
       "text": {
         "es": "¿Está incluido el desayuno?",
-        "en": "Is breakfast included?"
+        "en": "Is breakfast included?",
+        "fr": "Est-ce que le petit-déjeuner est compris ?"
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Reservar",
       "text": {
         "es": "¿Se admiten mascotas?",
-        "en": "Are pets allowed?"
+        "en": "Are pets allowed?",
+        "fr": "Est-ce que les animaux sont acceptés ?"
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Reservar",
       "text": {
         "es": "¿Se puede cancelar sin coste?",
-        "en": "Can I cancel free of charge?"
+        "en": "Can I cancel free of charge?",
+        "fr": "Est-ce qu'on peut annuler sans frais ?"
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Reservar",
       "text": {
         "es": "¿Tienen aparcamiento?",
-        "en": "Do you have a car park?"
+        "en": "Do you have a car park?",
+        "fr": "Avez-vous un parking ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Reservar",
       "text": {
         "es": "Lo siento, estamos completos.",
-        "en": "I'm sorry, we're fully booked."
+        "en": "I'm sorry, we're fully booked.",
+        "fr": "Je suis désolé, nous sommes complets."
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Tengo una reserva a nombre de Martín.",
-        "en": "I have a reservation under the name Martín."
+        "en": "I have a reservation under the name Martín.",
+        "fr": "J'ai une réservation au nom de Martín."
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Vengo a registrarme.",
-        "en": "I'd like to check in."
+        "en": "I'd like to check in.",
+        "fr": "Je viens pour l'enregistrement."
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "¿Me deja su pasaporte, por favor?",
-        "en": "May I see your passport, please?"
+        "en": "May I see your passport, please?",
+        "fr": "Je peux voir votre passeport, s'il vous plaît ?"
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Aquí tiene mi carné de identidad.",
-        "en": "Here's my identity card."
+        "en": "Here's my identity card.",
+        "fr": "Voici ma carte d'identité."
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "¿Puede firmar aquí?",
-        "en": "Could you sign here?"
+        "en": "Could you sign here?",
+        "fr": "Pouvez-vous signer ici ?"
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "¿A qué hora es la entrada?",
-        "en": "What time is check-in?"
+        "en": "What time is check-in?",
+        "fr": "À partir de quelle heure peut-on avoir la chambre ?"
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Hemos llegado pronto. ¿Podemos dejar las maletas?",
-        "en": "We're early. Can we leave our bags?"
+        "en": "We're early. Can we leave our bags?",
+        "fr": "Nous sommes arrivés en avance. Pouvons-nous laisser les valises ?"
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Llegaremos muy tarde esta noche.",
-        "en": "We'll be arriving very late tonight."
+        "en": "We'll be arriving very late tonight.",
+        "fr": "Nous arriverons très tard ce soir."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Su habitación es la 214, en la segunda planta.",
-        "en": "Your room is 214, on the second floor."
+        "en": "Your room is 214, on the second floor.",
+        "fr": "Votre chambre est la 214, au deuxième étage."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "Aquí tiene la llave.",
-        "en": "Here's your key."
+        "en": "Here's your key.",
+        "fr": "Voici la clé."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Llegada y registro",
       "text": {
         "es": "El ascensor está a la derecha.",
-        "en": "The lift is on the right."
+        "en": "The lift is on the right.",
+        "fr": "L'ascenseur est à droite."
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Cuál es la contraseña del wifi?",
-        "en": "What's the wifi password?"
+        "en": "What's the wifi password?",
+        "fr": "Quel est le mot de passe du wifi ?"
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿A qué hora se sirve el desayuno?",
-        "en": "What time is breakfast served?"
+        "en": "What time is breakfast served?",
+        "fr": "À quelle heure est servi le petit-déjeuner ?"
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Dónde está el comedor?",
-        "en": "Where's the dining room?"
+        "en": "Where's the dining room?",
+        "fr": "Où est la salle à manger ?"
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Hay piscina o gimnasio?",
-        "en": "Is there a pool or a gym?"
+        "en": "Is there a pool or a gym?",
+        "fr": "Est-ce qu'il y a une piscine ou une salle de sport ?"
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Me pueden despertar a las siete?",
-        "en": "Could I have a wake-up call at seven?"
+        "en": "Could I have a wake-up call at seven?",
+        "fr": "Pouvez-vous me réveiller à sept heures ?"
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Pueden llamar a un taxi?",
-        "en": "Could you call a taxi for me?"
+        "en": "Could you call a taxi for me?",
+        "fr": "Pouvez-vous appeler un taxi ?"
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Nos puede dar un mapa de la ciudad?",
-        "en": "Could we have a map of the town?"
+        "en": "Could we have a map of the town?",
+        "fr": "Pouvez-vous nous donner un plan de la ville ?"
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Qué podemos visitar cerca de aquí?",
-        "en": "What can we see near here?"
+        "en": "What can we see near here?",
+        "fr": "Qu'est-ce qu'on peut visiter près d'ici ?"
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Hay servicio de lavandería?",
-        "en": "Is there a laundry service?"
+        "en": "Is there a laundry service?",
+        "fr": "Est-ce qu'il y a un service de blanchisserie ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Preguntar por servicios",
       "text": {
         "es": "¿Tienen una cuna?",
-        "en": "Do you have a cot?"
+        "en": "Do you have a cot?",
+        "fr": "Avez-vous un lit pour bébé ?"
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "No funciona el aire acondicionado.",
-        "en": "The air conditioning isn't working."
+        "en": "The air conditioning isn't working.",
+        "fr": "La climatisation ne marche pas."
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "La calefacción está apagada.",
-        "en": "The heating is off."
+        "en": "The heating is off.",
+        "fr": "Le chauffage est éteint."
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "No sale agua caliente.",
-        "en": "There's no hot water."
+        "en": "There's no hot water.",
+        "fr": "Il n'y a pas d'eau chaude."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "¿Me pueden traer más toallas?",
-        "en": "Could I have some more towels?"
+        "en": "Could I have some more towels?",
+        "fr": "Pouvez-vous m'apporter d'autres serviettes ?"
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "Falta papel higiénico.",
-        "en": "There's no toilet paper."
+        "en": "There's no toilet paper.",
+        "fr": "Il n'y a plus de papier toilette."
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "La habitación no está limpia.",
-        "en": "The room hasn't been cleaned."
+        "en": "The room hasn't been cleaned.",
+        "fr": "La chambre n'est pas propre."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "Hay demasiado ruido.",
-        "en": "It's too noisy."
+        "en": "It's too noisy.",
+        "fr": "Il y a trop de bruit."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "¿Nos pueden cambiar de habitación?",
-        "en": "Could we change rooms?"
+        "en": "Could we change rooms?",
+        "fr": "Pouvons-nous changer de chambre ?"
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "Me he dejado la llave dentro.",
-        "en": "I've locked myself out."
+        "en": "I've locked myself out.",
+        "fr": "J'ai laissé la clé à l'intérieur."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "No consigo abrir la puerta.",
-        "en": "I can't open the door."
+        "en": "I can't open the door.",
+        "fr": "Je n'arrive pas à ouvrir la porte."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Problemas en la habitación",
       "text": {
         "es": "Ahora mismo subimos a verlo.",
-        "en": "We'll send someone up right away."
+        "en": "We'll send someone up right away.",
+        "fr": "Nous montons voir tout de suite."
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "¿A qué hora hay que dejar la habitación?",
-        "en": "What time do we have to check out?"
+        "en": "What time do we have to check out?",
+        "fr": "À quelle heure faut-il libérer la chambre ?"
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "¿Podemos salir un poco más tarde?",
-        "en": "Could we have a late check-out?"
+        "en": "Could we have a late check-out?",
+        "fr": "Pouvons-nous partir un peu plus tard ?"
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "Quiero pagar la cuenta.",
-        "en": "I'd like to settle the bill."
+        "en": "I'd like to settle the bill.",
+        "fr": "Je voudrais régler la note."
       }
     },
     {
@@ -371,7 +416,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "¿Qué es este cargo?",
-        "en": "What's this charge for?"
+        "en": "What's this charge for?",
+        "fr": "À quoi correspondent ces frais ?"
       }
     },
     {
@@ -379,7 +425,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "No hemos tomado nada del minibar.",
-        "en": "We didn't have anything from the minibar."
+        "en": "We didn't have anything from the minibar.",
+        "fr": "Nous n'avons rien pris dans le minibar."
       }
     },
     {
@@ -387,7 +434,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "¿Me puede dar una factura?",
-        "en": "Could I have a receipt?"
+        "en": "Could I have a receipt?",
+        "fr": "Pouvez-vous me donner une facture ?"
       }
     },
     {
@@ -395,7 +443,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "¿Podemos dejar el equipaje hasta la tarde?",
-        "en": "Can we leave our luggage until this afternoon?"
+        "en": "Can we leave our luggage until this afternoon?",
+        "fr": "Pouvons-nous laisser les bagages jusqu'à cet après-midi ?"
       }
     },
     {
@@ -403,7 +452,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "He olvidado algo en la habitación.",
-        "en": "I've left something in the room."
+        "en": "I've left something in the room.",
+        "fr": "J'ai oublié quelque chose dans la chambre."
       }
     },
     {
@@ -411,7 +461,8 @@
       "section": "Salida y pago",
       "text": {
         "es": "Hemos estado muy a gusto.",
-        "en": "We've had a lovely stay."
+        "en": "We've had a lovely stay.",
+        "fr": "Nous avons passé un très bon séjour."
       }
     }
   ]

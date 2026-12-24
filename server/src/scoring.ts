@@ -27,17 +27,71 @@ const NUMBERS: Record<string, string> = {
   fr: 'zéro un deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize dix-sept dix-huit dix-neuf vingt',
   de: 'null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf dreizehn vierzehn fünfzehn sechzehn siebzehn achtzehn neunzehn zwanzig',
 };
-const plain = (text: string) => text.toLocaleLowerCase('es').normalize('NFD').replace(/\p{M}/gu, '');
+const plain = (text: string) =>
+  text.toLocaleLowerCase('es').normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+
+const FRENCH_UNITS = NUMBERS['fr']!.split(' ').map((word) => plain(word).split('-'));
+const FRENCH_TENS = ['', '', 'vingt', 'trente', 'quarante', 'cinquante', 'soixante', 'soixante', 'quatre vingt', 'quatre vingt'];
+
+/** A whole number as it is said in French, without the «s» of «cents» and «vingts». */
+function frenchNumber(value: number): string[] {
+  if (value >= 1000) {
+    const thousands = Math.floor(value / 1000);
+    return [...(thousands > 1 ? frenchNumber(thousands) : []), 'mille', ...(value % 1000 ? frenchNumber(value % 1000) : [])];
+  }
+  if (value >= 100) {
+    const hundreds = Math.floor(value / 100);
+    return [...(hundreds > 1 ? frenchNumber(hundreds) : []), 'cent', ...(value % 100 ? frenchNumber(value % 100) : [])];
+  }
+  if (value <= 20) return FRENCH_UNITS[value]!;
+  const ten = Math.floor(value / 10);
+  const rest = ten === 7 || ten === 9 ? value - (ten - 1) * 10 : value % 10;
+  const joined = ten < 8 && (rest === 1 || rest === 11) ? ['et'] : [];
+  return [...FRENCH_TENS[ten]!.split(' '), ...joined, ...(rest ? FRENCH_UNITS[rest]! : [])];
+}
+
+/** Other ways of writing what sounds the same, once accents are gone. */
+const FRENCH_SAME: Record<string, string> = {
+  vingts: 'vingt', cents: 'cent', h: 'heure', heures: 'heure', email: 'mail', courriel: 'mail', weekend: 'week end',
+  m: 'monsieur', mme: 'madame', km: 'kilometre', kilometres: 'kilometre', kg: 'kilo', kilos: 'kilo', g: 'gramme',
+  grammes: 'gramme', euros: 'euro', '1er': 'premier', '1re': 'premiere', '1ere': 'premiere',
+};
+
+/** Whisper writes «17», «9h30», «23,50 €» or «coeur» for what the phrase has in letters. */
+function frenchPieces(word: string): string[] {
+  const text = word
+    .replace(/€/g, ' euro ')
+    .replace(/%/g, ' pour cent ')
+    .replace(/(\d+)\s*(?:h|:)\s*(\d\d)?(?!\p{L})/gu, (_, hours, minutes) => `${hours} heure ${minutes && Number(minutes) ? minutes : ''}`)
+    // «perdu» and «perdue» differ in spelling only when the ending is mute: «trompé», «trompée», «trompés».
+    .replace(/é(?:e|s|es)(?!\p{L})/gu, 'é');
+  return (plain(text).match(/\d+(?:ere?|re)|\d+|\p{L}+/gu) ?? []).flatMap((piece) => {
+    if (/^\d+$/.test(piece)) return Number(piece) < 1_000_000 ? frenchNumber(Number(piece)).map((said) => (said === 'un' ? '1' : said)) : piece;
+    return (FRENCH_SAME[piece] ?? piece).split(' ');
+  });
+}
 
 /** The comparable pieces of one written word: "I'm" gives "i" and "am", "8" and "eight" give "8". */
 function pieces(word: string, lang: string): string[] {
   let text = word.toLocaleLowerCase('es').replace(/[’´`]/g, "'");
+  if (lang === 'fr') return frenchPieces(text);
   if (lang === 'en') for (const [pattern, full] of CONTRACTIONS) text = text.replace(pattern, full);
   const numbers = (NUMBERS[lang] ?? '').split(' ').map(plain);
   return (plain(text).match(/[\p{L}\p{N}]+/gu) ?? []).map((piece) => {
     const value = numbers.indexOf(piece);
     return value < 0 ? piece : String(value);
   });
+}
+
+/** «neuf heures et demie» and «9h30» are the same time: when one says the half in digits, so does the other. */
+function halfHours(wanted: { piece: string }[], said: string[]) {
+  for (const [name, minutes] of [['demie', 'trente'], ['quart', 'quinze']] as const) {
+    const at = wanted.findIndex(({ piece }, i) => piece === name && wanted[i - 1]?.piece === 'et' && wanted[i - 2]?.piece === 'heure');
+    const heard = said.findIndex((piece, i) => piece === minutes && said[i - 1] === 'heure');
+    if (at < 0 || heard < 0) continue;
+    wanted[at]!.piece = minutes;
+    wanted.splice(at - 1, 1);
+  }
 }
 
 const collapse = (text: string) => text.replace(/(.)\1+/g, '$1');
@@ -48,9 +102,14 @@ export function compare(target: string, heard: string, lang: string): { score: n
     // Capitalised words may be names, where "Ana" and "Anna" sound the same.
     pieces(word, lang).map((piece) => ({ piece, index, name: /^\p{Lu}/u.test(word) })),
   );
-  const said = heard.split(/\s+/).flatMap((word) => pieces(word, lang));
+  // «23,50 €» is said with the euros in the middle.
+  const spoken = lang === 'fr' ? heard.replace(/(\d+),(\d\d)\s*(?:€|euros?)/gi, '$1 euros $2') : heard;
+  const said = spoken.split(/\s+/).flatMap((word) => pieces(word, lang));
+  if (lang === 'fr') halfHours(wanted, said);
   const same = (i: number, j: number) =>
-    wanted[i]!.piece === said[j] || (wanted[i]!.name && collapse(wanted[i]!.piece) === collapse(said[j]!));
+    wanted[i]!.piece === said[j] ||
+    // The digit 1 may stand for «un» or «une».
+    ['1 un', '1 une', 'un 1', 'une 1'].includes(`${wanted[i]!.piece} ${said[j]}`) || (wanted[i]!.name && collapse(wanted[i]!.piece) === collapse(said[j]!));
 
   // Longest common subsequence: words must be there and in order.
   const table = Array.from({ length: wanted.length + 1 }, () => new Array<number>(said.length + 1).fill(0));

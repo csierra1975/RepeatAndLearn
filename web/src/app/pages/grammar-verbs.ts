@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { errorMessage } from '../api';
+import { Session, errorMessage } from '../api';
 import { Grammar, Irregular, plain } from '../grammar-api';
 import { speaker } from '../speaker';
 
@@ -11,21 +11,28 @@ import { speaker } from '../speaker';
       <a class="link back" routerLink="/gramatica">Volver a Gramática</a>
       <header>
         <h1>Verbos irregulares</h1>
-        <p class="hint">Infinitivo, pasado y participio</p>
+        <p class="hint">{{ lang === 'fr' ? 'Presente, participio, imperfecto, futuro y subjuntivo' : 'Infinitivo, pasado y participio' }}</p>
       </header>
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" placeholder="Buscar: go, gone, ir…" [value]="query()" (input)="query.set($any($event.target).value)" />
+        <input type="search" [placeholder]="lang === 'fr' ? 'Buscar: aller, vais, ir…' : 'Buscar: go, gone, ir…'" [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
       <p role="alert" class="error">{{ error() || voice.error() }}</p>
       <ul class="entries">
         @for (verb of found(); track verb.id) {
           <li>
-            <button type="button" class="round" [attr.aria-label]="'Escuchar ' + verb.base"
-              (click)="voice.say('/api/grammar/irregular-verbs/' + verb.id + '/audio')">▶</button>
+            <button type="button" class="round" [attr.aria-label]="'Escuchar ' + verb.title"
+              (click)="voice.say('/api/grammar/irregular-verbs/' + verb.id + '/audio?lang=' + lang)">▶</button>
             <div class="entry">
-              <strong lang="en">{{ verb.base }} · {{ verb.past }} · {{ verb.participle }}</strong>
+              <strong [lang]="lang">{{ verb.title }}</strong>
               <span class="hint">{{ verb.meaning }}</span>
+              @if (verb.lines.length) {
+                <dl class="form">
+                  @for (line of verb.lines; track line[0]) {
+                    <div><dt>{{ line[0] }}</dt><dd [lang]="lang">{{ line[1] }}</dd></div>
+                  }
+                </dl>
+              }
             </div>
           </li>
         } @empty {
@@ -36,18 +43,19 @@ import { speaker } from '../speaker';
   `,
 })
 export class GrammarVerbsPage {
+  protected readonly lang = inject(Session).grammar() ?? 'en';
   protected readonly query = signal('');
   protected readonly verbs = signal<Irregular[]>([]);
   protected readonly error = signal('');
   protected readonly voice = speaker();
   protected readonly found = computed(() => {
     const query = plain(this.query().trim());
-    return this.verbs().filter((v) => plain(`${v.base} ${v.past} ${v.participle} ${v.meaning}`).includes(query));
+    return this.verbs().filter((v) => plain(`${v.title} ${v.meaning} ${v.lines.flat().join(' ')}`).includes(query));
   });
 
   constructor() {
     inject(Grammar)
-      .irregulars()
+      .irregulars(this.lang)
       .then(
         (verbs) => this.verbs.set(verbs),
         (error) => this.error.set(errorMessage(error)),

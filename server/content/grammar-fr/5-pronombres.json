@@ -1,0 +1,445 @@
+{
+ "id": "pronombres",
+ "name": "Pronombres",
+ "summary": "le, lui, y, en, qui, que",
+ "topics": [
+  {
+   "id": "fr-toniques",
+   "title": "Moi, toi, lui…",
+   "level": "A1–A2",
+   "summary": "Tras preposición y para dar énfasis.",
+   "when": [
+    "Van tras preposición, tras {c'est} y para recalcar el sujeto."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{moi · toi · lui · elle · soi · nous · vous · eux · elles}"
+    ],
+    [
+     "Preposición",
+     "{avec moi · chez eux · pour lui}"
+    ],
+    [
+     "Énfasis",
+     "{Moi, je reste.}"
+    ],
+    [
+     "También, tampoco",
+     "{moi aussi · moi non plus}"
+    ]
+   ],
+   "examples": [
+    [
+     "Tu viens avec nous ?",
+     "¿Vienes con nosotros?"
+    ],
+    [
+     "C'est pour elle.",
+     "Es para ella."
+    ],
+    [
+     "Moi, je préfère le thé.",
+     "Yo prefiero el té."
+    ],
+    [
+     "Moi non plus.",
+     "Yo tampoco."
+    ]
+   ],
+   "mistakes": [
+    [
+     "avec je",
+     "avec moi",
+     "Tras preposición, {moi}."
+    ],
+    [
+     "Je non plus.",
+     "Moi non plus.",
+     "Sin verbo se usa la forma tónica."
+    ]
+   ],
+   "related": [
+    "fr-cod",
+    "fr-coi"
+   ]
+  },
+  {
+   "id": "fr-cod",
+   "title": "Lo, la, los: le, la, les",
+   "level": "A2",
+   "summary": "Sustituir a quien o a lo que recibe la acción.",
+   "when": [
+    "Van delante del verbo, también con infinitivo: {je vais le faire}."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{me · te · le · la · l' · nous · vous · les}"
+    ],
+    [
+     "Presente",
+     "{Je le connais.}"
+    ],
+    [
+     "Pasado",
+     "{Je l'ai vu.}"
+    ],
+    [
+     "Infinitivo",
+     "{Je vais l'acheter.}"
+    ],
+    [
+     "Negativa",
+     "{Je ne la connais pas.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je le prends.",
+     "Me lo llevo."
+    ],
+    [
+     "Tu les as vus ?",
+     "¿Los has visto?"
+    ],
+    [
+     "Je peux l'essayer ?",
+     "¿Me lo puedo probar?"
+    ],
+    [
+     "Je ne la trouve pas.",
+     "No la encuentro."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je vais acheter le.",
+     "Je vais l'acheter.",
+     "El pronombre va delante del infinitivo."
+    ],
+    [
+     "Je vois à Marie, je lui vois.",
+     "Je vois Marie, je la vois.",
+     "Las personas no llevan {à} si son complemento directo."
+    ]
+   ],
+   "related": [
+    "fr-coi",
+    "fr-ordre-pronoms",
+    "fr-accord-participe"
+   ]
+  },
+  {
+   "id": "fr-coi",
+   "title": "Le y les a alguien: lui, leur",
+   "level": "A2",
+   "summary": "Con verbos que llevan à.",
+   "when": [
+    "Para personas, con verbos como {parler à, téléphoner à, demander à}.",
+    "{Lui} vale para él y para ella."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{me · te · lui · nous · vous · leur}"
+    ],
+    [
+     "Verbos",
+     "{parler, dire, donner, demander, écrire, répondre, téléphoner, plaire} + {à}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je lui ai dit la vérité.",
+     "Le he dicho la verdad."
+    ],
+    [
+     "Tu leur téléphones ?",
+     "¿Los llamas?"
+    ],
+    [
+     "Ce film me plaît.",
+     "Me gusta esa película."
+    ],
+    [
+     "Demande-lui.",
+     "Pregúntale."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je le téléphone.",
+     "Je lui téléphone.",
+     "Se dice {téléphoner à}."
+    ],
+    [
+     "Je leurs parle.",
+     "Je leur parle.",
+     "El pronombre {leur} no lleva {s}."
+    ]
+   ],
+   "related": [
+    "fr-cod",
+    "fr-ordre-pronoms"
+   ]
+  },
+  {
+   "id": "fr-y",
+   "title": "El pronombre y",
+   "level": "A2–B1",
+   "summary": "Allí, a eso.",
+   "when": [
+    "Sustituye a un lugar, o a {à} más una cosa. En español muchas veces no se dice nada."
+   ],
+   "form": [
+    [
+     "Lugar",
+     "{Tu vas à Paris ? Oui, j'y vais.}"
+    ],
+    [
+     "{À} + cosa",
+     "{Je pense à mon travail. → J'y pense.}"
+    ],
+    [
+     "Pasado",
+     "{J'y suis allé.}"
+    ],
+    [
+     "Frases hechas",
+     "{Ça y est ! · Allons-y ! · Je n'y peux rien.}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'y vais demain.",
+     "Voy mañana."
+    ],
+    [
+     "Nous y sommes restés trois jours.",
+     "Nos quedamos allí tres días."
+    ],
+    [
+     "Tu y penses ?",
+     "¿Piensas en ello?"
+    ],
+    [
+     "On y va ?",
+     "¿Vamos?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Oui, je vais.",
+     "Oui, j'y vais.",
+     "{Aller} no puede ir solo: necesita un lugar o {y}."
+    ],
+    [
+     "Je pense à Paul, j'y pense.",
+     "Je pense à Paul, je pense à lui.",
+     "Para personas se usa {à lui}."
+    ]
+   ],
+   "related": [
+    "fr-en",
+    "fr-ordre-pronoms"
+   ]
+  },
+  {
+   "id": "fr-en",
+   "title": "El pronombre en",
+   "level": "A2–B1",
+   "summary": "De eso, de ello y las cantidades.",
+   "when": [
+    "Sustituye a {de} más una cosa y a lo que lleva {du, de la, des} o un número.",
+    "Con cantidades es obligatorio, aunque el español no diga nada."
+   ],
+   "form": [
+    [
+     "Cantidad",
+     "{Tu veux du pain ? J'en veux.}"
+    ],
+    [
+     "Número",
+     "{J'en ai deux.}"
+    ],
+    [
+     "{De} + cosa",
+     "{On en parle demain.}"
+    ],
+    [
+     "Negativa",
+     "{Je n'en ai pas.}"
+    ],
+    [
+     "Frases hechas",
+     "{J'en ai marre. · Je m'en vais.}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'en prends deux.",
+     "Me llevo dos."
+    ],
+    [
+     "Il n'y en a plus.",
+     "Ya no queda."
+    ],
+    [
+     "Tu en as besoin ?",
+     "¿Lo necesitas?"
+    ],
+    [
+     "Je m'en occupe.",
+     "Yo me encargo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Combien d'enfants ? J'ai trois.",
+     "Combien d'enfants ? J'en ai trois.",
+     "Con un número suelto hace falta {en}."
+    ],
+    [
+     "J'en ai besoin d'un stylo.",
+     "J'ai besoin d'un stylo.",
+     "No se repite: o {en} o el nombre."
+    ]
+   ],
+   "related": [
+    "fr-y",
+    "fr-partitif",
+    "fr-quantite"
+   ]
+  },
+  {
+   "id": "fr-ordre-pronoms",
+   "title": "Orden de los pronombres",
+   "level": "B1",
+   "summary": "Me lo, se lo, se las.",
+   "when": [
+    "Delante del verbo siguen un orden fijo.",
+    "En imperativo afirmativo van detrás, con guion."
+   ],
+   "form": [
+    [
+     "Orden",
+     "{me, te, se, nous, vous} · {le, la, les} · {lui, leur} · {y} · {en}"
+    ],
+    [
+     "Me lo",
+     "{Il me le donne.}"
+    ],
+    [
+     "Se lo",
+     "{Je le lui donne.}"
+    ],
+    [
+     "Imperativo",
+     "{Donne-le-moi !}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je te le promets.",
+     "Te lo prometo."
+    ],
+    [
+     "Je le lui ai déjà dit.",
+     "Ya se lo he dicho."
+    ],
+    [
+     "Donnez-m'en un kilo.",
+     "Póngame un kilo."
+    ],
+    [
+     "Tu me la prêtes ?",
+     "¿Me la prestas?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je lui le donne.",
+     "Je le lui donne.",
+     "{Le, la, les} van antes de {lui, leur}."
+    ],
+    [
+     "Donne-moi-le.",
+     "Donne-le-moi.",
+     "En imperativo, {le} va primero."
+    ]
+   ],
+   "related": [
+    "fr-cod",
+    "fr-coi",
+    "fr-imperatif"
+   ]
+  },
+  {
+   "id": "fr-relatifs",
+   "title": "Qui, que, où, dont",
+   "level": "A2–B1",
+   "summary": "Unir dos frases.",
+   "when": [
+    "{Qui} es el sujeto y {que}, el complemento. No depende de si es persona o cosa.",
+    "{Où} sirve para lugar y para tiempo. {Dont} sustituye a {de}."
+   ],
+   "form": [
+    [
+     "Sujeto",
+     "{l'homme qui parle}"
+    ],
+    [
+     "Complemento",
+     "{le film que j'ai vu}"
+    ],
+    [
+     "Lugar o tiempo",
+     "{la ville où je vis · le jour où il est né}"
+    ],
+    [
+     "Con {de}",
+     "{le livre dont je parle}"
+    ],
+    [
+     "Lo que",
+     "{ce qui · ce que · ce dont}"
+    ]
+   ],
+   "examples": [
+    [
+     "C'est le train qui va à Lyon.",
+     "Es el tren que va a Lyon."
+    ],
+    [
+     "La robe que tu portes est jolie.",
+     "El vestido que llevas es bonito."
+    ],
+    [
+     "Voilà l'hôtel où nous étions.",
+     "Ese es el hotel donde estábamos."
+    ],
+    [
+     "C'est ce dont j'ai besoin.",
+     "Es lo que necesito."
+    ]
+   ],
+   "mistakes": [
+    [
+     "le film qui j'ai vu",
+     "le film que j'ai vu",
+     "{Je} ya es el sujeto: toca {que}."
+    ],
+    [
+     "la chose que j'ai besoin",
+     "la chose dont j'ai besoin",
+     "Se dice {avoir besoin de}: por eso, {dont}."
+    ]
+   ],
+   "related": [
+    "fr-relatifs-composes",
+    "fr-mise-en-relief"
+   ]
+  }
+ ]
+}

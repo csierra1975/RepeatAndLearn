@@ -11,7 +11,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "¿En qué puedo ayudarle?",
-        "en": "Can I help you?"
+        "en": "Can I help you?",
+        "fr": "Je peux vous aider ?"
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "Solo estoy mirando, gracias.",
-        "en": "I'm just looking, thanks."
+        "en": "I'm just looking, thanks.",
+        "fr": "Je regarde seulement, merci."
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "Estoy buscando una chaqueta.",
-        "en": "I'm looking for a jacket."
+        "en": "I'm looking for a jacket.",
+        "fr": "Je cherche une veste."
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "Quería ver esos zapatos.",
-        "en": "I'd like to see those shoes."
+        "en": "I'd like to see those shoes.",
+        "fr": "Je voudrais voir ces chaussures."
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "Es para un regalo.",
-        "en": "It's for a present."
+        "en": "It's for a present.",
+        "fr": "C'est pour offrir."
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "¿Dónde está la sección de niños?",
-        "en": "Where's the children's section?"
+        "en": "Where's the children's section?",
+        "fr": "Où est le rayon enfants ?"
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "¿A qué hora cierran?",
-        "en": "What time do you close?"
+        "en": "What time do you close?",
+        "fr": "À quelle heure fermez-vous ?"
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Entrar y mirar",
       "text": {
         "es": "¿Abren los domingos?",
-        "en": "Are you open on Sundays?"
+        "en": "Are you open on Sundays?",
+        "fr": "Êtes-vous ouverts le dimanche ?"
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Qué talla usa?",
-        "en": "What size are you?"
+        "en": "What size are you?",
+        "fr": "Quelle taille faites-vous ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "Uso la talla mediana.",
-        "en": "I'm a medium."
+        "en": "I'm a medium.",
+        "fr": "Je fais du M."
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Lo tienen en una talla más?",
-        "en": "Do you have it in a size up?"
+        "en": "Do you have it in a size up?",
+        "fr": "Vous l'avez dans la taille au-dessus ?"
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Tienen este en azul?",
-        "en": "Do you have this in blue?"
+        "en": "Do you have this in blue?",
+        "fr": "Vous avez celui-ci en bleu ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Hay otros colores?",
-        "en": "Does it come in other colours?"
+        "en": "Does it come in other colours?",
+        "fr": "Est-ce qu'il existe dans d'autres couleurs ?"
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Me lo puedo probar?",
-        "en": "Can I try it on?"
+        "en": "Can I try it on?",
+        "fr": "Je peux l'essayer ?"
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Dónde están los probadores?",
-        "en": "Where are the changing rooms?"
+        "en": "Where are the changing rooms?",
+        "fr": "Où sont les cabines d'essayage ?"
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "Me queda grande.",
-        "en": "It's too big for me."
+        "en": "It's too big for me.",
+        "fr": "C'est trop grand pour moi."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "Me queda un poco estrecho.",
-        "en": "It's a bit tight."
+        "en": "It's a bit tight.",
+        "fr": "C'est un peu serré."
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "Las mangas son demasiado largas.",
-        "en": "The sleeves are too long."
+        "en": "The sleeves are too long.",
+        "fr": "Les manches sont trop longues."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "Te queda muy bien.",
-        "en": "It really suits you."
+        "en": "It really suits you.",
+        "fr": "Ça te va très bien."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "No me convence.",
-        "en": "I'm not sure about it."
+        "en": "I'm not sure about it.",
+        "fr": "Je ne suis pas convaincu."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "Gasto un cuarenta y dos de zapato.",
-        "en": "I take a size forty-two shoe."
+        "en": "I take a size forty-two shoe.",
+        "fr": "Je chausse du quarante-deux."
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿De qué material es?",
-        "en": "What's it made of?"
+        "en": "What's it made of?",
+        "fr": "C'est en quelle matière ?"
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Tallas, colores y probadores",
       "text": {
         "es": "¿Se puede lavar en la lavadora?",
-        "en": "Is it machine washable?"
+        "en": "Is it machine washable?",
+        "fr": "Est-ce que ça se lave en machine ?"
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Cuánto cuesta?",
-        "en": "How much is it?"
+        "en": "How much is it?",
+        "fr": "Combien ça coûte ?"
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Qué precio tiene este?",
-        "en": "How much is this one?"
+        "en": "How much is this one?",
+        "fr": "Celui-ci est à quel prix ?"
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "Es un poco caro para mí.",
-        "en": "It's a bit expensive for me."
+        "en": "It's a bit expensive for me.",
+        "fr": "C'est un peu cher pour moi."
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Tiene algo más barato?",
-        "en": "Have you got anything cheaper?"
+        "en": "Have you got anything cheaper?",
+        "fr": "Vous avez quelque chose de moins cher ?"
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Está rebajado?",
-        "en": "Is it on sale?"
+        "en": "Is it on sale?",
+        "fr": "Est-ce que c'est en solde ?"
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "Tiene un veinte por ciento de descuento.",
-        "en": "It's twenty per cent off."
+        "en": "It's twenty per cent off.",
+        "fr": "Il y a vingt pour cent de réduction."
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "Me lo llevo.",
-        "en": "I'll take it."
+        "en": "I'll take it.",
+        "fr": "Je le prends."
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "Me lo voy a pensar.",
-        "en": "I'll think about it."
+        "en": "I'll think about it.",
+        "fr": "Je vais réfléchir."
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "Pase por caja, por favor.",
-        "en": "Please pay at the till."
+        "en": "Please pay at the till.",
+        "fr": "Passez à la caisse, s'il vous plaît."
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Con tarjeta o en efectivo?",
-        "en": "Card or cash?"
+        "en": "Card or cash?",
+        "fr": "Par carte ou en espèces ?"
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Puedo pagar con el móvil?",
-        "en": "Can I pay with my phone?"
+        "en": "Can I pay with my phone?",
+        "fr": "Je peux payer avec mon téléphone ?"
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Quiere una bolsa?",
-        "en": "Would you like a bag?"
+        "en": "Would you like a bag?",
+        "fr": "Vous voulez un sac ?"
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "¿Me lo envuelve para regalo?",
-        "en": "Could you gift-wrap it?"
+        "en": "Could you gift-wrap it?",
+        "fr": "Vous pouvez me faire un paquet cadeau ?"
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Precio y pago",
       "text": {
         "es": "Guarde el tique.",
-        "en": "Keep your receipt."
+        "en": "Keep your receipt.",
+        "fr": "Gardez le ticket."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "Quiero devolver esto.",
-        "en": "I'd like to return this."
+        "en": "I'd like to return this.",
+        "fr": "Je voudrais rendre cet article."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "¿Puedo cambiarlo por otra talla?",
-        "en": "Can I exchange it for another size?"
+        "en": "Can I exchange it for another size?",
+        "fr": "Je peux l'échanger contre une autre taille ?"
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "Está defectuoso.",
-        "en": "It's faulty."
+        "en": "It's faulty.",
+        "fr": "Il a un défaut."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "Tiene una mancha.",
-        "en": "It has a stain on it."
+        "en": "It has a stain on it.",
+        "fr": "Il y a une tache."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "La cremallera está rota.",
-        "en": "The zip is broken."
+        "en": "The zip is broken.",
+        "fr": "La fermeture éclair est cassée."
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "Lo compré ayer.",
-        "en": "I bought it yesterday."
+        "en": "I bought it yesterday.",
+        "fr": "Je l'ai acheté hier."
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "¿Tiene el tique de compra?",
-        "en": "Have you got the receipt?"
+        "en": "Have you got the receipt?",
+        "fr": "Vous avez le ticket de caisse ?"
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "¿Me devuelven el dinero?",
-        "en": "Can I get a refund?"
+        "en": "Can I get a refund?",
+        "fr": "Est-ce que vous me remboursez ?"
       }
     },
     {
@@ -371,7 +416,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "Le damos un vale.",
-        "en": "We can give you a voucher."
+        "en": "We can give you a voucher.",
+        "fr": "Nous vous donnons un avoir."
       }
     },
     {
@@ -379,7 +425,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "¿Cuántos días tengo para devolverlo?",
-        "en": "How long do I have to return it?"
+        "en": "How long do I have to return it?",
+        "fr": "J'ai combien de jours pour le rendre ?"
       }
     },
     {
@@ -387,7 +434,8 @@
       "section": "Cambios y devoluciones",
       "text": {
         "es": "¿Pueden pedirlo a otra tienda?",
-        "en": "Can you order it from another shop?"
+        "en": "Can you order it from another shop?",
+        "fr": "Pouvez-vous le commander dans un autre magasin ?"
       }
     }
   ]

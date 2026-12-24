@@ -27,7 +27,7 @@ import { bookName, levelName } from '../book-name';
           <div class="row" role="group" aria-label="Idioma que quieres aprender">
             @for (option of targets(); track option.code) {
               <button type="button" class="chip" [attr.aria-pressed]="language() === option.code"
-                (click)="language.set(option.code)">{{ option.name }}</button>
+                (click)="choose(option.code)">{{ option.name }}</button>
             }
           </div>
         }
@@ -49,6 +49,17 @@ import { bookName, levelName } from '../book-name';
               }
             </div>
           </fieldset>
+        }
+        @if (untranslated().length) {
+          <div class="stack">
+            <p class="hint">Estos libros tuyos todavía no tienen {{ languageName() }}. Tradúcelos para poder elegirlos.</p>
+            <ul class="compact">
+              @for (book of untranslated(); track book.id) {
+                <li class="row"><span><strong>{{ name(book) }}</strong> <span class="hint">{{ book.phraseCount }} frases</span></span>
+                  <button type="button" [disabled]="busy()" [attr.aria-label]="'Traducir ' + name(book)" (click)="translate(book)">Traducir</button></li>
+              }
+            </ul>
+          </div>
         }
         @if (unclosed().length) {
           <div class="stack">
@@ -106,10 +117,40 @@ export class CourseFormPage implements OnInit {
   );
   protected readonly groups = computed(() =>
     [
-      { name: 'Mis libros', books: this.own() },
+      { name: 'Mis libros', books: this.own().filter((book) => this.available(book)) },
       { name: 'Libros de situaciones', books: this.situations() },
     ].filter((group) => group.books.length),
   );
+
+  /** Books asked to be translated on this page; the server does it in the background. */
+  private readonly requested = signal<ReadonlySet<string>>(new Set());
+  /** The books an existing aprendizaje already had, which stay on the list whatever they lack. */
+  private readonly before = signal<ReadonlySet<string>>(new Set());
+  protected readonly untranslated = computed(() => this.own().filter((book) => !this.available(book)));
+  protected readonly languageName = computed(() => this.session.languageName(this.language()).toLowerCase());
+
+  /** Whether a book has something in the language to learn. The ready-made ones always can be chosen. */
+  private available(book: Book) {
+    const lang = this.language();
+    return !lang || book.standard || lang === book.baseLanguage || !!book.languages[lang] ||
+      this.requested().has(`${book.id} ${lang}`) || this.before().has(book.id);
+  }
+
+  /** Books chosen before that lack the new language are no longer chosen. */
+  protected choose(lang: string) {
+    this.language.set(lang);
+    const lacking = new Set(this.untranslated().map((book) => book.id));
+    this.chosen.update((chosen) => new Set([...chosen].filter((id) => !lacking.has(id))));
+  }
+
+  protected translate(book: Book) {
+    const lang = this.language();
+    void this.run(async () => {
+      await this.books.translate(book.id, lang);
+      this.requested.update((all) => new Set(all).add(`${book.id} ${lang}`));
+      this.chosen.update((chosen) => new Set(chosen).add(book.id));
+    });
+  }
 
   ngOnInit() {
     const id = this.id();
@@ -123,6 +164,7 @@ export class CourseFormPage implements OnInit {
       this.title.set(course.title);
       this.level.set(course.level);
       this.language.set(course.language);
+      this.before.set(new Set(course.bookIds));
       this.chosen.set(new Set(course.bookIds));
     });
   }
@@ -140,6 +182,7 @@ export class CourseFormPage implements OnInit {
     const lang = this.language();
     if (book.standard || !lang || lang === book.baseLanguage) return '';
     const done = book.languages[lang] ?? 0;
+    if (this.requested().has(`${book.id} ${lang}`)) return ` · traduciéndose al ${this.languageName()}`;
     return done < book.phraseCount ? ` · ${done} en ${this.session.languageName(lang).toLowerCase()}` : '';
   }
 

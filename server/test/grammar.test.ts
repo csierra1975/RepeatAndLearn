@@ -1,11 +1,15 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { matchText } from '../src/grammar-match.js';
-import { grammarItem, idioms, irregulars, phrasals, speech, topicView, topics } from '../src/grammar.js';
+import { frenchVerbs } from '../src/french.js';
+import { frenchExpressions, grammarItem, guides, idioms, irregulars, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
+
+const targets = Object.keys(guides) as Target[];
 
 describe('grammar content', () => {
   it('has complete topics whose related links exist', () => {
-    for (const topic of topics.values()) {
+    for (const lang of targets) for (const topic of guides[lang].topics.values()) {
+      const { topics } = guides[lang];
       assert.ok(topic.title && topic.level && topic.summary && topic.when.length, topic.id);
       assert.ok(topic.examples.length && topic.examples.every((e) => e.length === 2), topic.id);
       assert.ok(topic.mistakes.every((m) => m.length === 3), topic.id);
@@ -17,17 +21,51 @@ describe('grammar content', () => {
   it('has 150 different phrasal verbs and irregular verbs', () => {
     assert.equal(phrasals.length, 150);
     assert.equal(new Set(phrasals.map((p) => p.id)).size, 150);
-    assert.ok(phrasals.every((p) => p.type && p.meaning && p.en && p.es));
+    assert.ok(phrasals.every((p) => p.type && p.meaning && p.example && p.es));
     assert.equal(new Set(irregulars.map((v) => v.id)).size, irregulars.length);
   });
 
-  it('has every topic in English too, paragraph by paragraph', () => {
-    for (const id of topics.keys()) {
-      const view = topicView(id)!;
-      for (const part of ['when', 'form', 'why'] as const) assert.equal(view.en[part].length, view.es[part].length, `${id} ${part}`);
-      assert.equal(Boolean(view.en.table), Boolean(view.es.table), id);
-      for (const lang of ['es', 'en'] as const) assert.ok(Object.values(speech.get(id)![lang]).every((list) => list.length), `${id} ${lang}`);
+  it('has every topic in its own language too, paragraph by paragraph', () => {
+    for (const lang of targets) {
+      const { topics, view, speech } = guides[lang];
+      for (const id of topics.keys()) {
+        const topic = view(id)!;
+        for (const part of ['when', 'form', 'why'] as const) assert.equal(topic.original[part].length, topic.es[part].length, `${id} ${part}`);
+        assert.equal(Boolean(topic.original.table), Boolean(topic.es.table), id);
+        for (const voice of ['es', lang] as const) assert.ok(Object.values(speech.get(id)![voice]!).every((list) => list.length), `${id} ${voice}`);
+      }
     }
+  });
+
+  it('keeps the ids of the two guides apart', () => {
+    assert.deepEqual([...guides.fr.topics.keys()].filter((id) => guides.en.topics.has(id)), []);
+  });
+
+  it('has different French verbs and expressions, each found in its own example', () => {
+    for (const [kind, list] of [['verbe', prepositionVerbs], ['expression', frenchExpressions]] as const) {
+      assert.equal(new Set(list.map((item) => item.id)).size, list.length);
+      const missed = list.filter((item) => !matchText(item.example, 'fr').expressions.some((found) => found.key === `${kind}:${item.id}`));
+      assert.deepEqual(missed.map((item) => item.text), []);
+    }
+    assert.ok(frenchVerbs.every((verb) => verb.present.split(' · ').length === 6 && verb.meaning));
+    assert.equal(grammarItem('verbe:avoir-besoin-de')?.lang, 'fr');
+    assert.equal(grammarItem('expression:avoir-le-coeur-sur-la-main')?.translation, 'ser muy generoso');
+    assert.equal(grammarItem('topic:fr-etre')?.text, 'El verbo être');
+  });
+
+  it('recognises what a French sentence has to do with', () => {
+    const ids = (text: string) => matchText(text, 'fr').topics.map((topic) => topic.id);
+    assert.ok(ids("Si j'avais su, je serais venu.").includes('fr-si-passe'));
+    assert.ok(ids("Si j'avais le temps, je viendrais.").includes('fr-si-imparfait'));
+    assert.ok(ids("S'il pleut, nous resterons à la maison.").includes('fr-si-present'));
+    assert.ok(!ids("L'addition, s'il vous plaît.").includes('fr-si-present'));
+    assert.ok(ids('Il faut que je parte.').includes('fr-subjonctif'));
+    assert.ok(ids('Je suis allé au marché.').includes('fr-passe-compose-etre'));
+    assert.ok(ids("J'ai perdu mon passeport.").includes('fr-passe-compose-avoir'));
+    assert.ok(!ids("Je n'ai plus de comprimés.").includes('fr-passe-compose-avoir'));
+    assert.ok(!ids('Vous devez changer de train.').includes('fr-imperatif'));
+    assert.ok(!ids('Je voudrais changer de forfait.').includes('fr-imparfait'));
+    assert.deepEqual(ids('Bonjour.'), []);
   });
 
   it('resolves saved keys', () => {
@@ -39,7 +77,7 @@ describe('grammar content', () => {
 
   it('has different idioms that can be saved', () => {
     assert.equal(new Set(idioms.map((idiom) => idiom.id)).size, idioms.length);
-    assert.ok(idioms.every((idiom) => idiom.level && idiom.meaning && idiom.en && idiom.es));
+    assert.ok(idioms.every((idiom) => idiom.level && idiom.meaning && idiom.example && idiom.es));
     assert.equal(grammarItem('idiom:a-piece-of-cake')?.translation, 'pan comido');
   });
 
@@ -60,7 +98,7 @@ describe('grammar content', () => {
   });
 
   it('finds every idiom in its own example', () => {
-    const missed = idioms.filter((idiom) => !matchText(idiom.en).expressions.some((item) => item.key === `idiom:${idiom.id}`));
+    const missed = idioms.filter((idiom) => !matchText(idiom.example).expressions.some((item) => item.key === `idiom:${idiom.id}`));
     assert.deepEqual(missed.map((idiom) => idiom.text), []);
   });
 });

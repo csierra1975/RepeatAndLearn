@@ -1,0 +1,260 @@
+{
+ "id": "modales",
+ "name": "Querer, poder, deber",
+ "summary": "permiso, obligación, cortesía, órdenes",
+ "topics": [
+  {
+   "id": "fr-modaux",
+   "title": "Pouvoir, vouloir, devoir, savoir",
+   "level": "A1–A2",
+   "summary": "Poder, querer, deber y saber.",
+   "when": [
+    "Van seguidos de infinitivo sin preposición.",
+    "{Savoir} es saber hacer; {pouvoir} es tener la posibilidad o el permiso."
+   ],
+   "form": [
+    [
+     "{Pouvoir}",
+     "{je peux · tu peux · il peut · nous pouvons · vous pouvez · ils peuvent}"
+    ],
+    [
+     "{Vouloir}",
+     "{je veux · tu veux · il veut · nous voulons · vous voulez · ils veulent}"
+    ],
+    [
+     "{Devoir}",
+     "{je dois · tu dois · il doit · nous devons · vous devez · ils doivent}"
+    ],
+    [
+     "{Savoir}",
+     "{je sais · tu sais · il sait · nous savons · vous savez · ils savent}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je peux entrer ?",
+     "¿Puedo entrar?"
+    ],
+    [
+     "Elle sait nager.",
+     "Sabe nadar."
+    ],
+    [
+     "Vous devez changer de train.",
+     "Tiene que cambiar de tren."
+    ],
+    [
+     "Tu veux venir avec nous ?",
+     "¿Quieres venir con nosotros?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je peux nager depuis petit.",
+     "Je sais nager depuis tout petit.",
+     "Una habilidad aprendida va con {savoir}."
+    ],
+    [
+     "Je dois de partir.",
+     "Je dois partir.",
+     "Sin {de}: el infinitivo va directo."
+    ]
+   ],
+   "related": [
+    "fr-falloir",
+    "fr-politesse",
+    "irregulares"
+   ]
+  },
+  {
+   "id": "fr-falloir",
+   "title": "Hay que: il faut",
+   "level": "A2",
+   "summary": "Obligación y necesidad.",
+   "when": [
+    "Solo existe con {il}. Equivale a «hay que» y a «hace falta».",
+    "{Il ne faut pas} significa «no se debe», no «no hace falta»."
+   ],
+   "form": [
+    [
+     "Con infinitivo",
+     "{Il faut réserver.}"
+    ],
+    [
+     "Con nombre",
+     "{Il faut du temps.}"
+    ],
+    [
+     "A alguien",
+     "{Il me faut un timbre.}"
+    ],
+    [
+     "Con {que}",
+     "{Il faut que tu viennes.}"
+    ],
+    [
+     "No hace falta",
+     "{Ce n'est pas la peine. · Il n'est pas nécessaire de…}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il faut prendre le métro.",
+     "Hay que coger el metro."
+    ],
+    [
+     "Il me faut une prise.",
+     "Me hace falta un enchufe."
+    ],
+    [
+     "Il ne faut pas fumer ici.",
+     "Aquí no se debe fumar."
+    ],
+    [
+     "Il fallait réserver.",
+     "Había que reservar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il faut de partir.",
+     "Il faut partir.",
+     "Sin preposición."
+    ],
+    [
+     "Il ne faut pas venir, c'est facultatif.",
+     "Ce n'est pas la peine de venir, c'est facultatif.",
+     "{Il ne faut pas} es una prohibición."
+    ]
+   ],
+   "related": [
+    "fr-modaux",
+    "fr-subjonctif"
+   ]
+  },
+  {
+   "id": "fr-politesse",
+   "title": "Pedir con cortesía",
+   "level": "A1–B1",
+   "summary": "Je voudrais, pourriez-vous…, tu o vous.",
+   "when": [
+    "{Je veux} suena brusco al pedir: usa {je voudrais}.",
+    "{Vous} es «usted» y también «vosotros» y «ustedes». Con desconocidos se usa siempre."
+   ],
+   "form": [
+    [
+     "Querer",
+     "{Je voudrais… · J'aimerais…}"
+    ],
+    [
+     "Pedir",
+     "{Pouvez-vous… ? · Pourriez-vous… ?}"
+    ],
+    [
+     "Permiso",
+     "{Est-ce que je peux… ? · Je peux… ?}"
+    ],
+    [
+     "Fórmulas",
+     "{s'il vous plaît · je vous en prie · excusez-moi}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je voudrais un café, s'il vous plaît.",
+     "Quería un café, por favor."
+    ],
+    [
+     "Pourriez-vous m'aider ?",
+     "¿Podría ayudarme?"
+    ],
+    [
+     "Est-ce que je peux m'asseoir ici ?",
+     "¿Puedo sentarme aquí?"
+    ],
+    [
+     "Excusez-moi de vous déranger.",
+     "Perdone que le moleste."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je veux l'addition.",
+     "Je voudrais l'addition, s'il vous plaît.",
+     "{Je veux} suena a exigencia."
+    ],
+    [
+     "S'il te plaît, monsieur",
+     "S'il vous plaît, monsieur",
+     "A un desconocido se le trata de {vous}."
+    ]
+   ],
+   "related": [
+    "fr-conditionnel",
+    "fr-modaux"
+   ]
+  },
+  {
+   "id": "fr-imperatif",
+   "title": "Imperativo",
+   "level": "A1–A2",
+   "summary": "Órdenes, consejos e indicaciones.",
+   "when": [
+    "Es el presente sin sujeto. En {tu}, los verbos en {-er} pierden la {s}.",
+    "El pronombre va detrás en afirmativa y delante en negativa."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{Parle ! · Parlons ! · Parlez !}"
+    ],
+    [
+     "Irregulares",
+     "{sois, soyez · aie, ayez · sache, sachez · veuillez}"
+    ],
+    [
+     "Reflexivos",
+     "{Lève-toi ! · Asseyez-vous !}"
+    ],
+    [
+     "Negativa",
+     "{Ne partez pas ! · Ne te lève pas !}"
+    ]
+   ],
+   "examples": [
+    [
+     "Tournez à gauche.",
+     "Gire a la izquierda."
+    ],
+    [
+     "Ne bouge pas !",
+     "¡No te muevas!"
+    ],
+    [
+     "Donnez-moi votre adresse.",
+     "Deme su dirección."
+    ],
+    [
+     "Allons-y !",
+     "¡Vamos!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Parles plus fort !",
+     "Parle plus fort !",
+     "Los verbos en {-er} no llevan {s} con {tu}."
+    ],
+    [
+     "Me donnez le sel.",
+     "Donnez-moi le sel.",
+     "En afirmativa, el pronombre va detrás."
+    ]
+   ],
+   "related": [
+    "fr-politesse",
+    "fr-ordre-pronoms"
+   ]
+  }
+ ]
+}

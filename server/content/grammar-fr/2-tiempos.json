@@ -1,0 +1,648 @@
+{
+ "id": "tiempos",
+ "name": "Tiempos verbales",
+ "summary": "presente, pasados y futuros",
+ "topics": [
+  {
+   "id": "fr-present-er",
+   "title": "Presente de los verbos en -er",
+   "level": "A1",
+   "summary": "El grupo más grande: parler, habiter, travailler.",
+   "when": [
+    "Para hábitos, hechos y lo que pasa ahora. El francés no necesita un «estar haciendo».",
+    "{Parle, parles} y {parlent} suenan igual."
+   ],
+   "form": [
+    [
+     "Terminaciones",
+     "{-e · -es · -e · -ons · -ez · -ent}"
+    ],
+    [
+     "Ejemplo",
+     "{je parle · tu parles · il parle · nous parlons · vous parlez · ils parlent}"
+    ],
+    [
+     "{-ger, -cer}",
+     "{nous mangeons · nous commençons}"
+    ],
+    [
+     "Cambian de raíz",
+     "{j'achète, nous achetons · j'appelle, nous appelons · je préfère, nous préférons}"
+    ],
+    [
+     "Ahora mismo",
+     "{être en train de} + infinitivo"
+    ]
+   ],
+   "examples": [
+    [
+     "Je travaille dans une école.",
+     "Trabajo en un colegio."
+    ],
+    [
+     "Vous parlez français ?",
+     "¿Habla francés?"
+    ],
+    [
+     "Nous mangeons à midi.",
+     "Comemos a mediodía."
+    ],
+    [
+     "Je suis en train de cuisiner.",
+     "Estoy cocinando."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je suis parlant.",
+     "Je parle.",
+     "«Estoy hablando» se dice con el presente."
+    ],
+    [
+     "nous mangons",
+     "nous mangeons",
+     "Se añade una {e} para conservar el sonido."
+    ]
+   ],
+   "related": [
+    "fr-present-ir-re",
+    "irregulares",
+    "fr-reflechis"
+   ]
+  },
+  {
+   "id": "fr-present-ir-re",
+   "title": "Presente de los verbos en -ir y -re",
+   "level": "A1–A2",
+   "summary": "finir, partir, vendre.",
+   "when": [
+    "Muchos verbos en {-ir} intercalan {-iss-} en plural.",
+    "Otros, como {partir, sortir} y {dormir}, pierden la consonante en singular."
+   ],
+   "form": [
+    [
+     "{Finir}",
+     "{je finis · tu finis · il finit · nous finissons · vous finissez · ils finissent}"
+    ],
+    [
+     "{Partir}",
+     "{je pars · tu pars · il part · nous partons · vous partez · ils partent}"
+    ],
+    [
+     "{Vendre}",
+     "{je vends · tu vends · il vend · nous vendons · vous vendez · ils vendent}"
+    ]
+   ],
+   "examples": [
+    [
+     "Le film finit à dix heures.",
+     "La película termina a las diez."
+    ],
+    [
+     "Nous partons demain.",
+     "Nos vamos mañana."
+    ],
+    [
+     "Tu attends le bus ?",
+     "¿Esperas el autobús?"
+    ],
+    [
+     "Ils choisissent un cadeau.",
+     "Eligen un regalo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "nous finons",
+     "nous finissons",
+     "Falta {-iss-} en el plural."
+    ],
+    [
+     "il vendt",
+     "il vend",
+     "{Vendre}, {perdre} y {attendre} no añaden {t}."
+    ]
+   ],
+   "related": [
+    "fr-present-er",
+    "irregulares"
+   ]
+  },
+  {
+   "id": "fr-reflechis",
+   "title": "Verbos reflexivos",
+   "level": "A1–A2",
+   "summary": "se lever, s'appeler, se souvenir.",
+   "when": [
+    "El pronombre va siempre delante del verbo y cambia con la persona.",
+    "En pasado llevan {être}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{je me lève · tu te lèves · il se lève · nous nous levons · vous vous levez · ils se lèvent}"
+    ],
+    [
+     "Negativa",
+     "{Je ne me lève pas tôt.}"
+    ],
+    [
+     "Con infinitivo",
+     "{Je vais me coucher.}"
+    ],
+    [
+     "Pasado",
+     "{Je me suis levé.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je me lève à sept heures.",
+     "Me levanto a las siete."
+    ],
+    [
+     "Comment vous appelez-vous ?",
+     "¿Cómo se llama usted?"
+    ],
+    [
+     "Ils se sont mariés hier.",
+     "Se casaron ayer."
+    ],
+    [
+     "Je vais me reposer.",
+     "Voy a descansar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je vais coucher me.",
+     "Je vais me coucher.",
+     "El pronombre va delante del infinitivo."
+    ],
+    [
+     "Je m'ai levé.",
+     "Je me suis levé.",
+     "Los reflexivos llevan {être}."
+    ]
+   ],
+   "related": [
+    "fr-passe-compose-etre",
+    "fr-imperatif"
+   ]
+  },
+  {
+   "id": "fr-futur-proche",
+   "title": "Futuro próximo: aller + infinitivo",
+   "level": "A1",
+   "summary": "Voy a hacer algo.",
+   "when": [
+    "Para planes y para lo que está a punto de pasar. No lleva {à}, al contrario que «ir a»."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{je vais · tu vas · il va · nous allons · vous allez · ils vont} + infinitivo"
+    ],
+    [
+     "Negativa",
+     "{Je ne vais pas sortir.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je vais appeler un taxi.",
+     "Voy a llamar a un taxi."
+    ],
+    [
+     "Il va pleuvoir.",
+     "Va a llover."
+    ],
+    [
+     "Nous allons visiter le musée.",
+     "Vamos a visitar el museo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je vais à manger.",
+     "Je vais manger.",
+     "No se pone {à} entre los dos verbos."
+    ],
+    [
+     "Je vais ne pas venir.",
+     "Je ne vais pas venir.",
+     "La negación rodea a {vais}."
+    ]
+   ],
+   "related": [
+    "fr-futur-simple",
+    "fr-passe-recent"
+   ]
+  },
+  {
+   "id": "fr-passe-recent",
+   "title": "Acabar de: venir de",
+   "level": "A2",
+   "summary": "Algo que acaba de pasar.",
+   "when": [
+    "Para algo que ha ocurrido hace un momento."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{je viens de} + infinitivo"
+    ],
+    [
+     "En pasado",
+     "{je venais de} + infinitivo"
+    ]
+   ],
+   "examples": [
+    [
+     "Je viens d'arriver.",
+     "Acabo de llegar."
+    ],
+    [
+     "Le train vient de partir.",
+     "El tren acaba de salir."
+    ],
+    [
+     "Nous venions de dîner.",
+     "Acabábamos de cenar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je finis de arriver.",
+     "Je viens d'arriver.",
+     "«Acabar de» es {venir de}."
+    ],
+    [
+     "Je viens manger.",
+     "Je viens de manger.",
+     "Sin {de} significa «vengo a comer»."
+    ]
+   ],
+   "related": [
+    "fr-futur-proche",
+    "fr-passe-compose-avoir"
+   ]
+  },
+  {
+   "id": "fr-passe-compose-avoir",
+   "title": "Pasado con avoir",
+   "level": "A1–A2",
+   "summary": "He comido, comí.",
+   "when": [
+    "Es el pasado de la conversación: vale para «he comido» y para «comí».",
+    "Casi todos los verbos usan {avoir}."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{avoir} + participio"
+    ],
+    [
+     "Participios",
+     "{parlé · fini · vendu}"
+    ],
+    [
+     "Irregulares",
+     "{eu · été · fait · dit · pris · mis · vu · bu · lu · pu · voulu · dû}"
+    ],
+    [
+     "Negativa",
+     "{Je n'ai pas compris.}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'ai réservé une table.",
+     "He reservado una mesa."
+    ],
+    [
+     "Nous avons vu ce film hier.",
+     "Vimos esa película ayer."
+    ],
+    [
+     "Tu as bien dormi ?",
+     "¿Has dormido bien?"
+    ],
+    [
+     "Je n'ai pas compris.",
+     "No he entendido."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai pas dormi bien.",
+     "Je n'ai pas bien dormi.",
+     "{Bien} va delante del participio."
+    ],
+    [
+     "J'ai prendu",
+     "J'ai pris",
+     "{Prendre} tiene participio irregular: {pris}."
+    ]
+   ],
+   "related": [
+    "fr-passe-compose-etre",
+    "fr-imparfait",
+    "irregulares"
+   ]
+  },
+  {
+   "id": "fr-passe-compose-etre",
+   "title": "Pasado con être",
+   "level": "A2",
+   "summary": "Verbos de movimiento y reflexivos.",
+   "when": [
+    "Usan {être} unos quince verbos de movimiento o cambio de estado, y todos los reflexivos.",
+    "El participio concuerda con el sujeto."
+   ],
+   "form": [
+    [
+     "Verbos",
+     "{aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer, devenir}"
+    ],
+    [
+     "Concordancia",
+     "{il est parti · elle est partie · ils sont partis · elles sont parties}"
+    ],
+    [
+     "Con complemento",
+     "usan {avoir}: {J'ai monté la valise.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je suis allé au marché.",
+     "He ido al mercado."
+    ],
+    [
+     "Elle est née à Paris.",
+     "Nació en París."
+    ],
+    [
+     "Ils sont restés une semaine.",
+     "Se quedaron una semana."
+    ],
+    [
+     "Nous nous sommes perdus.",
+     "Nos hemos perdido."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai allé au cinéma.",
+     "Je suis allé au cinéma.",
+     "{Aller} lleva {être}."
+    ],
+    [
+     "Elle est arrivé.",
+     "Elle est arrivée.",
+     "Con {être}, el participio concuerda."
+    ]
+   ],
+   "related": [
+    "fr-passe-compose-avoir",
+    "fr-reflechis",
+    "fr-accord-participe"
+   ]
+  },
+  {
+   "id": "fr-imparfait",
+   "title": "Imperfecto",
+   "level": "A2",
+   "summary": "Era, tenía, hacía.",
+   "when": [
+    "Para describir, para costumbres del pasado y para lo que estaba pasando.",
+    "Se forma con la raíz de {nous} en presente. Solo {être} es irregular."
+   ],
+   "form": [
+    [
+     "Terminaciones",
+     "{-ais · -ais · -ait · -ions · -iez · -aient}"
+    ],
+    [
+     "Ejemplo",
+     "{nous faisons → je faisais}"
+    ],
+    [
+     "{Être}",
+     "{j'étais}"
+    ],
+    [
+     "Propuesta",
+     "{Si on sortait ?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Quand j'étais petit, j'habitais à la campagne.",
+     "De pequeño vivía en el campo."
+    ],
+    [
+     "Il faisait beau.",
+     "Hacía buen tiempo."
+    ],
+    [
+     "Que faisais-tu ?",
+     "¿Qué estabas haciendo?"
+    ],
+    [
+     "Si on allait au cinéma ?",
+     "¿Y si vamos al cine?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je étais fatigué.",
+     "J'étais fatigué.",
+     "{Je} pierde la {e} ante vocal."
+    ],
+    [
+     "Hier, je perdais mes clés.",
+     "Hier, j'ai perdu mes clés.",
+     "Un hecho puntual va en {passé composé}."
+    ]
+   ],
+   "related": [
+    "fr-pc-imparfait",
+    "fr-passe-compose-avoir"
+   ]
+  },
+  {
+   "id": "fr-pc-imparfait",
+   "title": "¿Passé composé o imperfecto?",
+   "level": "A2–B1",
+   "summary": "El hecho y el decorado.",
+   "when": [
+    "El imperfecto pinta la situación y el {passé composé} cuenta lo que ocurre en ella.",
+    "Es casi como en español: donde dirías «comí» o «he comido», {passé composé}; donde dirías «comía», imperfecto."
+   ],
+   "form": [
+    [
+     "Interrupción",
+     "{Je dormais quand tu as appelé.}"
+    ],
+    [
+     "Palabras de hecho",
+     "{soudain, hier, une fois, puis}"
+    ],
+    [
+     "Palabras de costumbre",
+     "{d'habitude, tous les jours, à l'époque}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je dormais quand tu as appelé.",
+     "Estaba durmiendo cuando llamaste."
+    ],
+    [
+     "Il pleuvait, alors nous sommes rentrés.",
+     "Llovía, así que volvimos a casa."
+    ],
+    [
+     "Avant, je fumais, mais j'ai arrêté.",
+     "Antes fumaba, pero lo he dejado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Hier, je mangeais une pizza et je partais.",
+     "Hier, j'ai mangé une pizza et je suis parti.",
+     "Acciones terminadas y seguidas: {passé composé}."
+    ]
+   ],
+   "related": [
+    "fr-imparfait",
+    "fr-passe-compose-avoir",
+    "fr-plus-que-parfait"
+   ]
+  },
+  {
+   "id": "fr-futur-simple",
+   "title": "Futuro simple",
+   "level": "A2–B1",
+   "summary": "Haré, iré, seré.",
+   "when": [
+    "Para previsiones, promesas y planes más lejanos.",
+    "Detrás de {quand} se usa el futuro, donde el español pone subjuntivo."
+   ],
+   "form": [
+    [
+     "Forma",
+     "infinitivo + {-ai · -as · -a · -ons · -ez · -ont}"
+    ],
+    [
+     "Ejemplo",
+     "{je parlerai · je finirai · je vendrai}"
+    ],
+    [
+     "Irregulares",
+     "{je serai · j'aurai · j'irai · je ferai · je viendrai · je pourrai · je voudrai · je devrai · je verrai · je saurai}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je t'appellerai demain.",
+     "Te llamaré mañana."
+    ],
+    [
+     "Il fera beau ce week-end.",
+     "Hará bueno este fin de semana."
+    ],
+    [
+     "Quand tu arriveras, appelle-moi.",
+     "Cuando llegues, llámame."
+    ],
+    [
+     "Nous serons là à huit heures.",
+     "Estaremos ahí a las ocho."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Quand tu arrives demain, je serai là.",
+     "Quand tu arriveras demain, je serai là.",
+     "Con {quand} y sentido futuro, futuro en las dos partes."
+    ],
+    [
+     "je allerai",
+     "j'irai",
+     "{Aller} es irregular en futuro."
+    ]
+   ],
+   "related": [
+    "fr-futur-proche",
+    "fr-si-present",
+    "fr-futur-anterieur"
+   ]
+  },
+  {
+   "id": "fr-depuis",
+   "title": "Desde, hace, durante",
+   "level": "A2–B1",
+   "summary": "Cómo situar algo en el tiempo.",
+   "when": [
+    "{Depuis} con presente: algo que continúa.",
+    "{Il y a} con pasado: algo terminado.",
+    "{Pendant} indica la duración y {dans} lo que falta."
+   ],
+   "form": [
+    [
+     "Continúa",
+     "{J'habite ici depuis trois ans.}"
+    ],
+    [
+     "Terminó",
+     "{Je suis arrivé il y a trois ans.}"
+    ],
+    [
+     "Duró",
+     "{J'ai travaillé pendant trois ans.}"
+    ],
+    [
+     "Dentro de",
+     "{Je pars dans trois jours.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je t'attends depuis une heure.",
+     "Te espero desde hace una hora."
+    ],
+    [
+     "Nous nous sommes connus il y a dix ans.",
+     "Nos conocimos hace diez años."
+    ],
+    [
+     "Il a plu pendant deux jours.",
+     "Llovió durante dos días."
+    ],
+    [
+     "Le bus passe dans cinq minutes.",
+     "El autobús pasa dentro de cinco minutos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai habité ici depuis trois ans.",
+     "J'habite ici depuis trois ans.",
+     "Si continúa, va en presente."
+    ],
+    [
+     "Je l'ai vu depuis deux jours.",
+     "Je l'ai vu il y a deux jours.",
+     "Un hecho terminado va con {il y a}."
+    ]
+   ],
+   "related": [
+    "fr-il-y-a",
+    "fr-prep-temps"
+   ]
+  }
+ ]
+}

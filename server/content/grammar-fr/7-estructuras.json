@@ -1,0 +1,364 @@
+{
+ "id": "estructuras",
+ "name": "Estructuras",
+ "summary": "comparar, infinitivos, pasiva, gerundio",
+ "topics": [
+  {
+   "id": "fr-comparatif",
+   "title": "Comparar: plus, moins, aussi",
+   "level": "A2",
+   "summary": "Más, menos e igual que.",
+   "when": [
+    "Con adjetivos y adverbios, {aussi} para la igualdad. Con nombres, {autant de}."
+   ],
+   "form": [
+    [
+     "Adjetivo",
+     "{plus / moins / aussi} + adjetivo + {que}"
+    ],
+    [
+     "Nombre",
+     "{plus de / moins de / autant de} + nombre + {que}"
+    ],
+    [
+     "Verbo",
+     "{Il travaille plus que moi.}"
+    ],
+    [
+     "Irregulares",
+     "{bon → meilleur · bien → mieux · mauvais → pire}"
+    ]
+   ],
+   "examples": [
+    [
+     "Le train est plus rapide que le bus.",
+     "El tren es más rápido que el autobús."
+    ],
+    [
+     "Il est aussi grand que toi.",
+     "Es tan alto como tú."
+    ],
+    [
+     "Ce café est meilleur.",
+     "Este café es mejor."
+    ],
+    [
+     "J'ai autant de travail que lui.",
+     "Tengo tanto trabajo como él."
+    ]
+   ],
+   "mistakes": [
+    [
+     "plus bon",
+     "meilleur",
+     "{Bon} tiene su propio comparativo."
+    ],
+    [
+     "Je vais meilleur.",
+     "Je vais mieux.",
+     "Con un verbo se usa {mieux}."
+    ]
+   ],
+   "related": [
+    "fr-superlatif",
+    "fr-adverbes"
+   ]
+  },
+  {
+   "id": "fr-superlatif",
+   "title": "El más, el menos",
+   "level": "A2",
+   "summary": "El mejor, la más bonita.",
+   "when": [
+    "Si el adjetivo va detrás del nombre, el artículo se repite."
+   ],
+   "form": [
+    [
+     "Delante",
+     "{la plus grande ville}"
+    ],
+    [
+     "Detrás",
+     "{le musée le plus intéressant}"
+    ],
+    [
+     "De un grupo",
+     "{de} : {le plus jeune de la famille}"
+    ],
+    [
+     "Irregulares",
+     "{le meilleur · le mieux · le pire}"
+    ]
+   ],
+   "examples": [
+    [
+     "C'est la plus belle plage de la région.",
+     "Es la playa más bonita de la región."
+    ],
+    [
+     "C'est le restaurant le moins cher.",
+     "Es el restaurante más barato."
+    ],
+    [
+     "C'est ma meilleure amie.",
+     "Es mi mejor amiga."
+    ]
+   ],
+   "mistakes": [
+    [
+     "le musée plus intéressant",
+     "le musée le plus intéressant",
+     "Hay que repetir el artículo."
+    ],
+    [
+     "le plus bon",
+     "le meilleur",
+     "{Meilleur} ya significa «mejor»."
+    ]
+   ],
+   "related": [
+    "fr-comparatif",
+    "fr-subj-relatives"
+   ]
+  },
+  {
+   "id": "fr-infinitif",
+   "title": "Verbo + infinitivo: à, de o nada",
+   "level": "A2–B1",
+   "summary": "Commencer à, essayer de, vouloir.",
+   "when": [
+    "Cada verbo pide su preposición, que a menudo no es la del español.",
+    "Tras cualquier preposición, menos {en}, va infinitivo."
+   ],
+   "form": [
+    [
+     "Sin nada",
+     "{vouloir, pouvoir, devoir, aimer, préférer, espérer, aller}"
+    ],
+    [
+     "Con {à}",
+     "{commencer à, apprendre à, réussir à, aider à, hésiter à}"
+    ],
+    [
+     "Con {de}",
+     "{essayer de, décider de, oublier de, finir de, arrêter de, éviter de}"
+    ],
+    [
+     "Antes, sin, para",
+     "{avant de partir · sans parler · pour apprendre}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'essaie de comprendre.",
+     "Intento entender."
+    ],
+    [
+     "Elle apprend à conduire.",
+     "Está aprendiendo a conducir."
+    ],
+    [
+     "Nous espérons vous revoir.",
+     "Esperamos volver a verle."
+    ],
+    [
+     "Je suis venu pour te voir.",
+     "He venido para verte."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai décidé partir.",
+     "J'ai décidé de partir.",
+     "{Décider} pide {de}."
+    ],
+    [
+     "J'essaie à dormir.",
+     "J'essaie de dormir.",
+     "{Essayer} pide {de}."
+    ]
+   ],
+   "related": [
+    "fr-err-prepositions",
+    "fr-gerondif"
+   ]
+  },
+  {
+   "id": "fr-gerondif",
+   "title": "Gerundio: en faisant",
+   "level": "B1",
+   "summary": "Al hacer, haciendo.",
+   "when": [
+    "Indica una acción simultánea o la manera de hacer algo. El sujeto es el mismo.",
+    "No sirve para «estar haciendo»."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{en} + raíz de {nous} + {-ant}"
+    ],
+    [
+     "Ejemplo",
+     "{nous prenons → en prenant}"
+    ],
+    [
+     "Irregulares",
+     "{en étant · en ayant · en sachant}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je lis en mangeant.",
+     "Leo mientras como."
+    ],
+    [
+     "Il s'est blessé en tombant.",
+     "Se hizo daño al caerse."
+    ],
+    [
+     "On apprend en pratiquant.",
+     "Se aprende practicando."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je suis en mangeant.",
+     "Je suis en train de manger.",
+     "«Estar haciendo» es {être en train de}."
+    ],
+    [
+     "Continue parlant.",
+     "Continue à parler.",
+     "«Seguir haciendo» es {continuer à}."
+    ]
+   ],
+   "related": [
+    "fr-participe-present",
+    "fr-infinitif"
+   ]
+  },
+  {
+   "id": "fr-passif",
+   "title": "Voz pasiva y on",
+   "level": "B1",
+   "summary": "Fue construido, se habla.",
+   "when": [
+    "Se forma con {être} y el participio, que concuerda.",
+    "Al hablar se prefiere {on}: «se habla español» es {on parle espagnol}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{Le repas est servi.}"
+    ],
+    [
+     "Pasado",
+     "{La maison a été vendue.}"
+    ],
+    [
+     "Quién lo hace",
+     "{par}"
+    ],
+    [
+     "Con {on}",
+     "{On m'a volé mon sac.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ce pont a été construit en 1900.",
+     "Este puente se construyó en 1900."
+    ],
+    [
+     "Le vol est annulé.",
+     "El vuelo está cancelado."
+    ],
+    [
+     "On parle français ici.",
+     "Aquí se habla francés."
+    ],
+    [
+     "On m'a volé mon portefeuille.",
+     "Me han robado la cartera."
+    ]
+   ],
+   "mistakes": [
+    [
+     "La lettre a été écrit.",
+     "La lettre a été écrite.",
+     "El participio concuerda con el sujeto."
+    ],
+    [
+     "Je suis été volé.",
+     "J'ai été volé.",
+     "{Être} se conjuga con {avoir}."
+    ]
+   ],
+   "related": [
+    "fr-on",
+    "fr-passe-compose-etre"
+   ]
+  },
+  {
+   "id": "fr-discours-indirect",
+   "title": "Contar lo que dice alguien",
+   "level": "B1",
+   "summary": "Dice que, pregunta si.",
+   "when": [
+    "Una afirmación va con {que}; una pregunta, con {si}; una orden, con {de} e infinitivo."
+   ],
+   "form": [
+    [
+     "Afirmación",
+     "{Il dit qu'il est malade.}"
+    ],
+    [
+     "Pregunta sí o no",
+     "{Elle demande si tu viens.}"
+    ],
+    [
+     "Qué",
+     "{Il demande ce que tu fais.}"
+    ],
+    [
+     "Orden",
+     "{Il me dit d'attendre.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il dit qu'il arrivera tard.",
+     "Dice que llegará tarde."
+    ],
+    [
+     "Elle demande si c'est ouvert.",
+     "Pregunta si está abierto."
+    ],
+    [
+     "Dis-moi ce que tu veux.",
+     "Dime qué quieres."
+    ],
+    [
+     "Le médecin m'a dit de me reposer.",
+     "El médico me ha dicho que descanse."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il demande qu'est-ce que tu fais.",
+     "Il demande ce que tu fais.",
+     "En indirecto, {qu'est-ce que} pasa a {ce que}."
+    ],
+    [
+     "Il me dit que j'attende.",
+     "Il me dit d'attendre.",
+     "Una orden se cuenta con {de} e infinitivo."
+    ]
+   ],
+   "related": [
+    "fr-discours-passe",
+    "fr-mots-interrogatifs"
+   ]
+  }
+ ]
+}

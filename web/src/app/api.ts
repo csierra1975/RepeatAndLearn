@@ -2,6 +2,7 @@ import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/commo
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
+import type { Target } from './grammar-api';
 import { Look, applyLook } from './look';
 
 export type Level = 'principiante' | 'medio' | 'avanzado';
@@ -247,8 +248,12 @@ export class Session {
   /** The aprendizaje the person is inside, to find the way back to it. */
   readonly course = signal<Course | null>(null);
   readonly learning = computed(() => this.learnings().find((learning) => learning.id === this.profile()?.learningId) ?? null);
-  /** The grammar guide teaches English, explained in Spanish. */
-  readonly hasGrammar = computed(() => this.learning()?.baseLanguage === 'es' && this.learning()?.targetLanguage === 'en');
+  /** The language of the grammar guide, for those who speak Spanish and learn English or French. */
+  readonly grammar = computed<Target | null>(() => {
+    const learning = this.learning();
+    const target = learning?.targetLanguage;
+    return learning?.baseLanguage === 'es' && (target === 'en' || target === 'fr') ? target : null;
+  });
 
   constructor() {
     effect(() => {

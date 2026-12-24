@@ -23,5 +23,5 @@ a.button.tab[aria-current] { background: var(--brand); border-color: var(--brand
 .para > p { flex: 1; min-width: 0; }
 .tools { display: flex; gap: 6px; margin-left: auto; }
 button.round.small { min-height: 36px; width: 36px; font-size: 13px; }
-.form > div .tools { flex: none; }
+.form > div .tools { flex: none; align-self: flex-start; }
 .form dd { flex-basis: 160px; }

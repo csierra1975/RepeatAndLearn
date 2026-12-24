@@ -1,0 +1,726 @@
+{
+ "id": "base",
+ "name": "La base",
+ "summary": "être, avoir, artículos, género y número",
+ "topics": [
+  {
+   "id": "fr-etre",
+   "title": "El verbo être",
+   "level": "A1",
+   "summary": "Ser y estar, con un solo verbo.",
+   "when": [
+    "Para decir quién o qué es algo, cómo está y dónde está.",
+    "{Être} vale para «ser» y para «estar»."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont}"
+    ],
+    [
+     "Imperfecto",
+     "{j'étais · tu étais · il était · nous étions · vous étiez · ils étaient}"
+    ],
+    [
+     "Participio",
+     "{été}"
+    ],
+    [
+     "Negativa",
+     "{Je ne suis pas fatigué.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je suis espagnole.",
+     "Soy española."
+    ],
+    [
+     "Nous sommes en retard.",
+     "Llegamos tarde."
+    ],
+    [
+     "Vous êtes prêts ?",
+     "¿Están listos?"
+    ],
+    [
+     "Ils sont à la maison.",
+     "Están en casa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Suis fatigué.",
+     "Je suis fatigué.",
+     "En francés el sujeto no se omite."
+    ],
+    [
+     "Je suis faim.",
+     "J'ai faim.",
+     "El hambre, la sed, el frío y el calor van con {avoir}."
+    ]
+   ],
+   "related": [
+    "fr-avoir",
+    "fr-cest-il-est",
+    "fr-err-avoir"
+   ]
+  },
+  {
+   "id": "fr-avoir",
+   "title": "El verbo avoir",
+   "level": "A1",
+   "summary": "Tener y haber.",
+   "when": [
+    "Para decir lo que se tiene, la edad y las sensaciones.",
+    "También es el auxiliar de casi todos los verbos en pasado."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{j'ai · tu as · il/elle a · nous avons · vous avez · ils/elles ont}"
+    ],
+    [
+     "Imperfecto",
+     "{j'avais · tu avais · il avait · nous avions · vous aviez · ils avaient}"
+    ],
+    [
+     "Participio",
+     "{eu}"
+    ],
+    [
+     "Negativa",
+     "{Je n'ai pas de voiture.}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'ai deux frères.",
+     "Tengo dos hermanos."
+    ],
+    [
+     "Elle a trente ans.",
+     "Tiene treinta años."
+    ],
+    [
+     "Tu as froid ?",
+     "¿Tienes frío?"
+    ],
+    [
+     "Nous n'avons pas de chien.",
+     "No tenemos perro."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai trente.",
+     "J'ai trente ans.",
+     "La palabra {ans} es obligatoria."
+    ],
+    [
+     "Je n'ai pas une voiture.",
+     "Je n'ai pas de voiture.",
+     "Tras la negación, {un}, {une} y {des} pasan a {de}."
+    ]
+   ],
+   "related": [
+    "fr-etre",
+    "fr-err-avoir",
+    "fr-passe-compose-avoir"
+   ]
+  },
+  {
+   "id": "fr-articles",
+   "title": "Artículos: le, la, un, une",
+   "level": "A1",
+   "summary": "El, la, un, una y los plurales.",
+   "when": [
+    "{Le}, {la} y {les} hablan de algo conocido o de algo en general.",
+    "{Un}, {une} y {des} presentan algo nuevo.",
+    "{Des} no se omite: en español basta con «hay libros»."
+   ],
+   "form": [
+    [
+     "Definidos",
+     "{le · la · l' · les}"
+    ],
+    [
+     "Indefinidos",
+     "{un · une · des}"
+    ],
+    [
+     "Ante vocal o h muda",
+     "{l'hôtel · l'école}"
+    ],
+    [
+     "Con {à}",
+     "{au · à la · à l' · aux}"
+    ],
+    [
+     "Con {de}",
+     "{du · de la · de l' · des}"
+    ]
+   ],
+   "examples": [
+    [
+     "Le train part à midi.",
+     "El tren sale a mediodía."
+    ],
+    [
+     "J'aime le chocolat.",
+     "Me gusta el chocolate."
+    ],
+    [
+     "Il y a des livres sur la table.",
+     "Hay libros en la mesa."
+    ],
+    [
+     "Je vais au marché.",
+     "Voy al mercado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'aime chocolat.",
+     "J'aime le chocolat.",
+     "Para hablar en general hace falta {le}, {la} o {les}."
+    ],
+    [
+     "Je vais à le cinéma.",
+     "Je vais au cinéma.",
+     "{À} y {le} se juntan en {au}."
+    ]
+   ],
+   "related": [
+    "fr-partitif",
+    "fr-genre",
+    "fr-quantite"
+   ]
+  },
+  {
+   "id": "fr-partitif",
+   "title": "El partitivo: du, de la, des",
+   "level": "A1–A2",
+   "summary": "Una cantidad sin precisar: pan, agua, paciencia.",
+   "when": [
+    "Para una cantidad que no se cuenta. En español no se pone nada: «quiero pan».",
+    "Tras una negación o una cantidad queda solo {de}."
+   ],
+   "form": [
+    [
+     "Masculino",
+     "{du pain}"
+    ],
+    [
+     "Femenino",
+     "{de la confiture}"
+    ],
+    [
+     "Ante vocal",
+     "{de l'eau}"
+    ],
+    [
+     "Plural",
+     "{des légumes}"
+    ],
+    [
+     "Negativa",
+     "{Je ne bois pas de vin.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je voudrais du pain.",
+     "Quiero pan."
+    ],
+    [
+     "Tu bois de l'eau ?",
+     "¿Bebes agua?"
+    ],
+    [
+     "Il faut de la patience.",
+     "Hace falta paciencia."
+    ],
+    [
+     "Je ne mange pas de viande.",
+     "No como carne."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je veux pain.",
+     "Je veux du pain.",
+     "El francés pone siempre algo delante del nombre."
+    ],
+    [
+     "Je n'ai pas du temps.",
+     "Je n'ai pas de temps.",
+     "Tras {pas} se usa {de}."
+    ]
+   ],
+   "related": [
+    "fr-articles",
+    "fr-quantite",
+    "fr-en"
+   ]
+  },
+  {
+   "id": "fr-genre",
+   "title": "Masculino y femenino",
+   "level": "A1",
+   "summary": "Cómo se forma el femenino y qué palabras cambian de género.",
+   "when": [
+    "En general el femenino añade una {e}, que a menudo hace sonar la consonante final.",
+    "El género no siempre coincide con el español: apréndete cada nombre con su artículo."
+   ],
+   "form": [
+    [
+     "Regla general",
+     "{petit → petite · grand → grande}"
+    ],
+    [
+     "Ya acaba en {e}",
+     "{jeune → jeune}"
+    ],
+    [
+     "{-eux}",
+     "{heureux → heureuse}"
+    ],
+    [
+     "{-if}",
+     "{sportif → sportive}"
+    ],
+    [
+     "{-er}",
+     "{premier → première}"
+    ],
+    [
+     "Doblan consonante",
+     "{bon → bonne · italien → italienne}"
+    ]
+   ],
+   "examples": [
+    [
+     "Mon voisin est italien, ma voisine est italienne.",
+     "Mi vecino es italiano y mi vecina es italiana."
+    ],
+    [
+     "La voiture est verte.",
+     "El coche es verde."
+    ],
+    [
+     "C'est une belle couleur.",
+     "Es un color bonito."
+    ],
+    [
+     "Le lait est chaud.",
+     "La leche está caliente."
+    ]
+   ],
+   "mistakes": [
+    [
+     "La lait",
+     "Le lait",
+     "{Lait}, {sel} y {nez} son masculinos en francés."
+    ],
+    [
+     "Le voiture",
+     "La voiture",
+     "{Voiture}, {couleur} y {dent} son femeninas."
+    ]
+   ],
+   "related": [
+    "fr-pluriel",
+    "fr-adjectifs",
+    "fr-articles"
+   ]
+  },
+  {
+   "id": "fr-pluriel",
+   "title": "El plural",
+   "level": "A1",
+   "summary": "Se escribe una s que casi nunca suena.",
+   "when": [
+    "La {s} del plural se escribe, pero no se oye: el plural se nota en el artículo."
+   ],
+   "form": [
+    [
+     "Regla general",
+     "{le livre → les livres}"
+    ],
+    [
+     "{-eau, -eu}",
+     "{un gâteau → des gâteaux · un jeu → des jeux}"
+    ],
+    [
+     "{-al}",
+     "{un journal → des journaux}"
+    ],
+    [
+     "Acaba en {s, x, z}",
+     "{un prix → des prix}"
+    ]
+   ],
+   "examples": [
+    [
+     "Les enfants jouent dehors.",
+     "Los niños juegan fuera."
+    ],
+    [
+     "J'achète des gâteaux.",
+     "Compro pasteles."
+    ],
+    [
+     "Les journaux sont là.",
+     "Los periódicos están ahí."
+    ],
+    [
+     "Ces prix sont élevés.",
+     "Estos precios son altos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "des journals",
+     "des journaux",
+     "Casi todas las palabras en {-al} hacen el plural en {-aux}."
+    ],
+    [
+     "les enfant",
+     "les enfants",
+     "La {s} no suena, pero hay que escribirla."
+    ]
+   ],
+   "related": [
+    "fr-genre",
+    "fr-articles",
+    "fr-prononciation"
+   ]
+  },
+  {
+   "id": "fr-adjectifs",
+   "title": "El adjetivo y su sitio",
+   "level": "A1–A2",
+   "summary": "Concuerda con el nombre y suele ir detrás.",
+   "when": [
+    "Concuerda en género y número con el nombre.",
+    "Va detrás, salvo algunos cortos y muy usados, que van delante."
+   ],
+   "form": [
+    [
+     "Detrás",
+     "{une voiture rouge · un film intéressant}"
+    ],
+    [
+     "Delante",
+     "{petit, grand, bon, mauvais, beau, jeune, vieux, nouveau, joli}"
+    ],
+    [
+     "Ante vocal",
+     "{un bel homme · un vieil ami · un nouvel appartement}"
+    ],
+    [
+     "Plural delante",
+     "{de bons amis}"
+    ]
+   ],
+   "examples": [
+    [
+     "C'est une petite maison blanche.",
+     "Es una casita blanca."
+    ],
+    [
+     "J'ai un nouvel ordinateur.",
+     "Tengo un ordenador nuevo."
+    ],
+    [
+     "Ce sont de bons restaurants.",
+     "Son buenos restaurantes."
+    ],
+    [
+     "Elle porte une jupe noire.",
+     "Lleva una falda negra."
+    ]
+   ],
+   "mistakes": [
+    [
+     "une rouge voiture",
+     "une voiture rouge",
+     "Los colores van siempre detrás."
+    ],
+    [
+     "un beau homme",
+     "un bel homme",
+     "Ante vocal o h muda, {beau} pasa a {bel}."
+    ]
+   ],
+   "related": [
+    "fr-genre",
+    "fr-comparatif",
+    "fr-pluriel"
+   ]
+  },
+  {
+   "id": "fr-possessifs",
+   "title": "Posesivos",
+   "level": "A1–A2",
+   "summary": "Mi, tu, su… y el mío, el tuyo.",
+   "when": [
+    "Concuerdan con lo que se posee, no con quien lo posee.",
+    "Ante un femenino que empieza por vocal se usa {mon, ton, son}."
+   ],
+   "form": [
+    [
+     "Yo",
+     "{mon · ma · mes}"
+    ],
+    [
+     "Tú",
+     "{ton · ta · tes}"
+    ],
+    [
+     "Él o ella",
+     "{son · sa · ses}"
+    ],
+    [
+     "Plurales",
+     "{notre, nos · votre, vos · leur, leurs}"
+    ],
+    [
+     "El mío",
+     "{le mien · la mienne · les miens · les miennes}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ma sœur habite à Lyon.",
+     "Mi hermana vive en Lyon."
+    ],
+    [
+     "Mon amie s'appelle Inès.",
+     "Mi amiga se llama Inés."
+    ],
+    [
+     "C'est votre valise ?",
+     "¿Es su maleta?"
+    ],
+    [
+     "Ce livre est le mien.",
+     "Este libro es el mío."
+    ]
+   ],
+   "mistakes": [
+    [
+     "ma amie",
+     "mon amie",
+     "Ante vocal se usa {mon}, aunque sea femenino."
+    ],
+    [
+     "leurs maison",
+     "leur maison",
+     "{Leurs} solo si hay varias cosas."
+    ]
+   ],
+   "related": [
+    "fr-demonstratifs",
+    "fr-genre"
+   ]
+  },
+  {
+   "id": "fr-demonstratifs",
+   "title": "Demostrativos: ce, cet, cette",
+   "level": "A1–A2",
+   "summary": "Este, ese y aquel, con una sola palabra.",
+   "when": [
+    "El francés no distingue entre «este» y «ese». Si hace falta, añade {-ci} (cerca) o {-là} (lejos).",
+    "{Celui, celle, ceux, celles} sustituyen al nombre."
+   ],
+   "form": [
+    [
+     "Masculino",
+     "{ce livre}"
+    ],
+    [
+     "Masculino ante vocal",
+     "{cet hôtel}"
+    ],
+    [
+     "Femenino",
+     "{cette rue}"
+    ],
+    [
+     "Plural",
+     "{ces gens}"
+    ],
+    [
+     "Pronombres",
+     "{celui-ci · celle-là · ceux de Paul}"
+    ],
+    [
+     "Esto, eso",
+     "{ça · cela · ceci}"
+    ]
+   ],
+   "examples": [
+    [
+     "Cet hôtel est complet.",
+     "Este hotel está lleno."
+    ],
+    [
+     "Je prends celle-ci.",
+     "Me llevo esta."
+    ],
+    [
+     "Ces chaussures sont chères.",
+     "Esos zapatos son caros."
+    ],
+    [
+     "Ça me plaît.",
+     "Eso me gusta."
+    ]
+   ],
+   "mistakes": [
+    [
+     "ce homme",
+     "cet homme",
+     "Ante vocal o h muda se usa {cet}."
+    ],
+    [
+     "cettes femmes",
+     "ces femmes",
+     "El plural es {ces} para los dos géneros."
+    ]
+   ],
+   "related": [
+    "fr-possessifs",
+    "fr-cest-il-est"
+   ]
+  },
+  {
+   "id": "fr-il-y-a",
+   "title": "Hay: il y a",
+   "level": "A1",
+   "summary": "Hay, había, habrá… y hace.",
+   "when": [
+    "Para decir que algo existe o está en un lugar. No cambia en plural.",
+    "Con un tiempo terminado significa «hace»."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{il y a}"
+    ],
+    [
+     "Negativa",
+     "{il n'y a pas de}"
+    ],
+    [
+     "Pregunta",
+     "{Est-ce qu'il y a… ? · Y a-t-il… ?}"
+    ],
+    [
+     "Pasado",
+     "{il y avait · il y a eu}"
+    ],
+    [
+     "Futuro",
+     "{il y aura}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il y a une pharmacie près d'ici.",
+     "Hay una farmacia cerca de aquí."
+    ],
+    [
+     "Il n'y a pas de problème.",
+     "No hay problema."
+    ],
+    [
+     "Est-ce qu'il y a du lait ?",
+     "¿Hay leche?"
+    ],
+    [
+     "Je suis arrivé il y a deux jours.",
+     "Llegué hace dos días."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il y a pas un bus.",
+     "Il n'y a pas de bus.",
+     "Con {pas}, el artículo pasa a {de}."
+    ],
+    [
+     "Ils y ont deux chaises.",
+     "Il y a deux chaises.",
+     "Es siempre {il y a}, también en plural."
+    ]
+   ],
+   "related": [
+    "fr-depuis",
+    "fr-articles",
+    "fr-negation"
+   ]
+  },
+  {
+   "id": "fr-prononciation",
+   "title": "Lo que no suena y lo que se une",
+   "level": "A1–B1",
+   "summary": "Letras mudas, enlaces y apóstrofos.",
+   "when": [
+    "La consonante final casi nunca suena: {petit}, {beaucoup}, {ils parlent}.",
+    "Suele sonar en {c, r, f, l}: {avec}, {hiver}, {neuf}, {avril}. En los verbos en {-er}, no.",
+    "Ante vocal, la consonante muda se une a la palabra siguiente: {les amis}."
+   ],
+   "form": [
+    [
+     "Enlace obligatorio",
+     "{les enfants · nous avons · un ami · chez elle}"
+    ],
+    [
+     "Sin enlace",
+     "{et elle · les héros}"
+    ],
+    [
+     "Apóstrofo",
+     "{je, me, te, se, le, la, de, ne, que} pierden la vocal: {j'aime, l'hôtel}"
+    ]
+   ],
+   "examples": [
+    [
+     "Les enfants ont faim.",
+     "Los niños tienen hambre."
+    ],
+    [
+     "Nous avons un ami anglais.",
+     "Tenemos un amigo inglés."
+    ],
+    [
+     "Ils habitent chez elle.",
+     "Viven en casa de ella."
+    ],
+    [
+     "L'hiver est long ici.",
+     "El invierno es largo aquí."
+    ]
+   ],
+   "mistakes": [
+    [
+     "je aime",
+     "j'aime",
+     "{Je} pierde la {e} ante vocal."
+    ],
+    [
+     "la hôtel",
+     "l'hôtel",
+     "{Hôtel} es masculino y su h es muda: se usa {l'}."
+    ]
+   ],
+   "related": [
+    "fr-pluriel",
+    "fr-articles"
+   ]
+  }
+ ]
+}

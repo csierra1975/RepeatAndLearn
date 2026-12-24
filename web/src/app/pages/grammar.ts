@@ -2,7 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 import { favoriteItems } from '../favorite-items';
-import { Grammar, GrammarBlock, Idiom, Phrasal, plain } from '../grammar-api';
+import { Expression, Grammar, GrammarBlock, Target, plain } from '../grammar-api';
 import { grammarNotes } from '../grammar-notes';
 import { Notebook } from '../notebook';
 import { speaker } from '../speaker';
@@ -10,17 +10,27 @@ import { GrammarNoteBox } from '../grammar-note';
 
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-/** A phrasal verb or an idiom, as the lists show it. */
-interface Expression {
-  key: string;
-  text: string;
-  level: string;
-  meaning: string;
-  type?: string;
-  en: string;
-  es: string;
-  audio: string;
-}
+/** What changes from one guide to another. The tabs are the lists of expressions, by the start of their keys. */
+const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: string; search: string }>; search: string; verbs: string }> = {
+  en: {
+    title: 'Gramática inglesa',
+    tabs: {
+      phrasal: { name: 'Phrasal verbs', search: 'Buscar: give, rendirse…' },
+      idiom: { name: 'Idioms', search: 'Buscar: piece of cake, pan comido…' },
+    },
+    search: 'Buscar: condicional, would, pasiva…',
+    verbs: 'Las tres formas, con audio',
+  },
+  fr: {
+    title: 'Gramática francesa',
+    tabs: {
+      verbe: { name: 'Verbos con preposición', search: 'Buscar: penser, soñar…' },
+      expression: { name: 'Expresiones', search: 'Buscar: coup de main, pan comido…' },
+    },
+    search: 'Buscar: subjuntivo, être, partitivo…',
+    verbs: 'Conjugación, con audio',
+  },
+};
 
 @Component({
   imports: [RouterLink, GrammarNoteBox],
@@ -32,25 +42,26 @@ interface Expression {
         <a class="link back" routerLink="/">Volver al inicio</a>
       }
       <header>
-        <h1>Gramática inglesa</h1>
+        <h1>{{ guide().title }}</h1>
         <p class="hint">Para consultar y repasar</p>
       </header>
 
       <nav class="row" aria-label="Partes de la gramática">
-        <a class="button tab" routerLink="/gramatica" [attr.aria-current]="ver() ? null : 'page'">Guía</a>
-        <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: 'phrasal' }" [attr.aria-current]="ver() === 'phrasal' ? 'page' : null">Phrasal verbs</a>
-        <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: 'idiom' }" [attr.aria-current]="ver() === 'idiom' ? 'page' : null">Idioms</a>
+        <a class="button tab" routerLink="/gramatica" [attr.aria-current]="open() ? null : 'page'">Guía</a>
+        @for (tab of tabs(); track tab.kind) {
+          <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: tab.kind }" [attr.aria-current]="ver() === tab.kind ? 'page' : null">{{ tab.name }}</a>
+        }
       </nav>
 
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" [placeholder]="ver() === 'idiom' ? 'Buscar: piece of cake, pan comido…' : ver() ? 'Buscar: give, rendirse…' : 'Buscar: condicional, would, pasiva…'"
+        <input type="search" [placeholder]="open()?.search ?? guide().search"
           [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
 
       <p role="alert" class="error">{{ error() || voice.error() || stars.error() || notes.error() }}</p>
 
-      @if (ver()) {
+      @if (open()) {
         <div class="row" role="group" aria-label="Filtrar por nivel">
           @for (option of options(); track option) {
             <button type="button" class="chip" [attr.aria-pressed]="level() === option" (click)="level.set(option)">
@@ -66,11 +77,11 @@ interface Expression {
         <ul class="entries">
           @for (item of expressions(); track item.key) {
             <li>
-              <button type="button" class="round" [attr.aria-label]="'Escuchar ' + item.text" (click)="voice.say(item.audio)">▶</button>
+              <button type="button" class="round" [attr.aria-label]="'Escuchar ' + item.text" (click)="voice.say('/api/grammar/expressions/' + encode(item.key) + '/audio')">▶</button>
               <div class="entry">
-                <span><strong lang="en">{{ item.text }}</strong> <span class="badge">{{ item.level }}</span></span>
+                <span><strong [lang]="lang">{{ item.text }}</strong> <span class="badge">{{ item.level }}</span></span>
                 <span>{{ item.meaning }}@if (item.type) { · <span class="hint">{{ item.type }}</span> }</span>
-                <span class="hint"><span lang="en">{{ item.en }}</span> · {{ item.es }}</span>
+                <span class="hint"><span [lang]="lang">{{ item.example }}</span> · {{ item.es }}</span>
                 <app-grammar-note [item]="item.key" [notes]="notes" />
               </div>
               @if (stars.starred(); as starred) {
@@ -106,7 +117,7 @@ interface Expression {
             <section class="block">
               <h2>Verbos irregulares</h2>
               <ul>
-                <li><a routerLink="/gramatica/irregulares"><span>Las tres formas, con audio</span><span class="badge">A1–B1</span></a></li>
+                <li><a routerLink="/gramatica/irregulares"><span>{{ guide().verbs }}</span><span class="badge">A1–B1</span></a></li>
               </ul>
             </section>
           }
@@ -117,18 +128,23 @@ interface Expression {
 })
 export class GrammarPage {
   private readonly grammar = inject(Grammar);
-  /** `phrasal` or `idiom` shows those lists instead of the guide. */
+  /** The kind of expressions to list, such as `phrasal`, instead of the guide. */
   readonly ver = input<string>();
   private readonly notebook = inject(Notebook);
   private readonly router = inject(Router);
   protected readonly session = inject(Session);
+  /** The page is only reached with a guide. */
+  protected readonly lang: Target = this.session.grammar() ?? 'en';
+  protected readonly guide = computed(() => GUIDES[this.lang]);
+  protected readonly tabs = computed(() => Object.entries(this.guide().tabs).map(([kind, tab]) => ({ kind, ...tab })));
+  protected readonly open = computed(() => this.tabs().find((tab) => tab.kind === this.ver()));
+  protected readonly encode = encodeURIComponent;
   protected readonly stars = favoriteItems();
   protected readonly notes = grammarNotes();
   protected readonly query = signal('');
   protected readonly level = signal<string | null>(null);
   protected readonly blocks = signal<GrammarBlock[]>([]);
-  protected readonly phrasals = signal<Phrasal[]>([]);
-  protected readonly idioms = signal<Idiom[]>([]);
+  private readonly everyExpression = signal<Expression[]>([]);
   protected readonly error = signal('');
   protected readonly adding = signal(false);
   protected readonly voice = speaker();
@@ -144,15 +160,6 @@ export class GrammarPage {
       }))
       .filter((block) => block.topics.length);
   });
-  private readonly everyExpression = computed<Expression[]>(() => [
-    ...this.phrasals().map((item) => ({
-      ...item,
-      key: `phrasal:${item.id}`,
-      text: item.verb,
-      audio: `/api/grammar/phrasal-verbs/${item.id}/audio`,
-    })),
-    ...this.idioms().map((item) => ({ ...item, key: `idiom:${item.id}`, audio: `/api/grammar/idioms/${item.id}/audio` })),
-  ]);
   /** The list of the tab that is open. */
   protected readonly all = computed(() => this.everyExpression().filter((item) => item.key.startsWith(`${this.ver()}:`)));
   protected readonly options = computed(() => [null, ...LEVELS.filter((level) => this.all().some((item) => item.level === level))]);
@@ -162,17 +169,16 @@ export class GrammarPage {
     const level = this.options().includes(this.level()) ? this.level() : null;
     return this.all()
       .filter((item) => !level || item.level === level)
-      .filter((item) => plain(`${item.text} ${item.meaning} ${item.en} ${item.es}`).includes(query))
-      .sort((a, b) => a.text.localeCompare(b.text, 'en'));
+      .filter((item) => plain(`${item.text} ${item.meaning} ${item.example} ${item.es}`).includes(query))
+      .sort((a, b) => a.text.localeCompare(b.text, this.lang));
   });
   private readonly saved = computed(() => this.everyExpression().filter((item) => this.stars.starred()?.has(item.key)));
   protected readonly savedExpressions = computed(() => this.saved().length);
 
   constructor() {
     const failed = (error: unknown) => this.error.set(errorMessage(error));
-    this.grammar.guide().then(({ blocks }) => this.blocks.set(blocks), failed);
-    this.grammar.phrasals().then((phrasals) => this.phrasals.set(phrasals), failed);
-    this.grammar.idioms().then((idioms) => this.idioms.set(idioms), failed);
+    this.grammar.guide(this.lang).then(({ blocks }) => this.blocks.set(blocks), failed);
+    this.grammar.expressions(this.lang).then((expressions) => this.everyExpression.set(expressions), failed);
   }
 
   /** The saved expressions become cards of the vocabulary, which already knows when each one is due. */
@@ -180,10 +186,10 @@ export class GrammarPage {
     this.adding.set(true);
     this.error.set('');
     try {
-      const words = new Set((await this.notebook.words()).filter((w) => w.lang === 'en').map((w) => w.word.toLowerCase()));
+      const words = new Set((await this.notebook.words()).filter((w) => w.lang === this.lang).map((w) => w.word.toLowerCase()));
       for (const item of this.saved()) {
         // Cards that are already there keep what the person wrote in them.
-        if (!words.has(item.text.toLowerCase())) await this.notebook.addWord(item.text, 'en', item.meaning);
+        if (!words.has(item.text.toLowerCase())) await this.notebook.addWord(item.text, this.lang, item.meaning);
       }
       await this.router.navigate(['/cuaderno'], { queryParams: { tab: 'vocabulario', tarjetas: 1 } });
     } catch (error) {

@@ -1,0 +1,2428 @@
+{
+ "blocks": {
+  "base": "Les bases",
+  "tiempos": "Les temps",
+  "modales": "Vouloir, pouvoir, devoir",
+  "preguntas": "Questions et négations",
+  "pronombres": "Les pronoms",
+  "condicion": "La condition et le subjonctif",
+  "estructuras": "Les structures",
+  "enlazar": "Relier et préciser",
+  "errores": "Les erreurs fréquentes",
+  "b2": "Intermédiaire avancé",
+  "c1": "Avancé",
+  "c2": "Maîtrise"
+ },
+ "topics": {
+  "fr-etre": {
+   "title": "Le verbe être",
+   "summary": "Un seul verbe pour « ser » et « estar ».",
+   "when": [
+    "On l'emploie pour dire qui on est, comment on est et où on est.",
+    "L'espagnol a deux verbes, « ser » et « estar » ; le français n'en a qu'un."
+   ],
+   "form": [
+    [
+     "Présent",
+     "je suis · tu es · il/elle est · nous sommes · vous êtes · ils/elles sont"
+    ],
+    [
+     "Imparfait",
+     "j'étais · tu étais · il était · nous étions · vous étiez · ils étaient"
+    ],
+    [
+     "Participe",
+     "été"
+    ],
+    [
+     "Négation",
+     "Je ne suis pas fatigué."
+    ]
+   ],
+   "why": [
+    "En français, on ne supprime pas le sujet.",
+    "La faim, la soif, le froid et le chaud s'expriment avec avoir."
+   ]
+  },
+  "fr-avoir": {
+   "title": "Le verbe avoir",
+   "summary": "La possession, l'âge et les sensations.",
+   "when": [
+    "On l'emploie pour dire ce qu'on possède, son âge et ses sensations.",
+    "C'est aussi l'auxiliaire de presque tous les verbes au passé composé."
+   ],
+   "form": [
+    [
+     "Présent",
+     "j'ai · tu as · il/elle a · nous avons · vous avez · ils/elles ont"
+    ],
+    [
+     "Imparfait",
+     "j'avais · tu avais · il avait · nous avions · vous aviez · ils avaient"
+    ],
+    [
+     "Participe",
+     "eu"
+    ],
+    [
+     "Négation",
+     "Je n'ai pas de voiture."
+    ]
+   ],
+   "why": [
+    "Le mot « ans » est obligatoire.",
+    "Après la négation, un, une et des deviennent de."
+   ]
+  },
+  "fr-articles": {
+   "title": "Les articles : le, la, un, une",
+   "summary": "Définis et indéfinis.",
+   "when": [
+    "Le, la et les présentent une chose connue ou une généralité.",
+    "Un, une et des présentent une chose nouvelle.",
+    "On ne supprime pas des au pluriel."
+   ],
+   "form": [
+    [
+     "Définis",
+     "le · la · l' · les"
+    ],
+    [
+     "Indéfinis",
+     "un · une · des"
+    ],
+    [
+     "Devant une voyelle ou un h muet",
+     "l'hôtel · l'école"
+    ],
+    [
+     "Avec à",
+     "au · à la · à l' · aux"
+    ],
+    [
+     "Avec de",
+     "du · de la · de l' · des"
+    ]
+   ],
+   "why": [
+    "Pour parler en général, il faut l'article défini.",
+    "À et le se contractent en au."
+   ]
+  },
+  "fr-partitif": {
+   "title": "Le partitif : du, de la, des",
+   "summary": "Une quantité non précisée.",
+   "when": [
+    "On l'emploie pour une quantité qu'on ne compte pas.",
+    "Après une négation ou une quantité, il ne reste que de."
+   ],
+   "form": [
+    [
+     "Masculin",
+     "du pain"
+    ],
+    [
+     "Féminin",
+     "de la confiture"
+    ],
+    [
+     "Devant une voyelle",
+     "de l'eau"
+    ],
+    [
+     "Pluriel",
+     "des légumes"
+    ],
+    [
+     "Négation",
+     "Je ne bois pas de vin."
+    ]
+   ],
+   "why": [
+    "Il faut un article devant le nom.",
+    "Après pas, on emploie de."
+   ]
+  },
+  "fr-genre": {
+   "title": "Le masculin et le féminin",
+   "summary": "La formation du féminin.",
+   "when": [
+    "En général, on ajoute un e, qui fait souvent entendre la consonne finale.",
+    "Le genre n'est pas toujours le même qu'en espagnol : apprenez chaque nom avec son article."
+   ],
+   "form": [
+    [
+     "Règle générale",
+     "petit → petite · grand → grande"
+    ],
+    [
+     "Déjà terminé par e",
+     "jeune → jeune"
+    ],
+    [
+     "-eux",
+     "heureux → heureuse"
+    ],
+    [
+     "-if",
+     "sportif → sportive"
+    ],
+    [
+     "-er",
+     "premier → première"
+    ],
+    [
+     "Consonne double",
+     "bon → bonne · italien → italienne"
+    ]
+   ],
+   "why": [
+    "Lait, sel et nez sont masculins.",
+    "Voiture, couleur et dent sont féminins."
+   ]
+  },
+  "fr-pluriel": {
+   "title": "Le pluriel",
+   "summary": "Un s qu'on n'entend presque jamais.",
+   "when": [
+    "Le s du pluriel s'écrit mais ne se prononce pas : c'est l'article qui marque le pluriel."
+   ],
+   "form": [
+    [
+     "Règle générale",
+     "le livre → les livres"
+    ],
+    [
+     "-eau, -eu",
+     "un gâteau → des gâteaux · un jeu → des jeux"
+    ],
+    [
+     "-al",
+     "un journal → des journaux"
+    ],
+    [
+     "Terminé par s, x, z",
+     "un prix → des prix"
+    ]
+   ],
+   "why": [
+    "La plupart des mots en -al font leur pluriel en -aux.",
+    "Le s ne s'entend pas, mais il s'écrit."
+   ]
+  },
+  "fr-adjectifs": {
+   "title": "L'adjectif et sa place",
+   "summary": "L'accord et la place.",
+   "when": [
+    "Il s'accorde en genre et en nombre avec le nom.",
+    "Il se place après le nom, sauf quelques adjectifs courts et fréquents."
+   ],
+   "form": [
+    [
+     "Après",
+     "une voiture rouge · un film intéressant"
+    ],
+    [
+     "Avant",
+     "petit, grand, bon, mauvais, beau, jeune, vieux, nouveau, joli"
+    ],
+    [
+     "Devant une voyelle",
+     "un bel homme · un vieil ami · un nouvel appartement"
+    ],
+    [
+     "Pluriel avant le nom",
+     "de bons amis"
+    ]
+   ],
+   "why": [
+    "Les couleurs se placent après le nom.",
+    "Devant une voyelle ou un h muet, beau devient bel."
+   ]
+  },
+  "fr-possessifs": {
+   "title": "Les possessifs",
+   "summary": "Mon, ton, son… et le mien.",
+   "when": [
+    "Ils s'accordent avec la chose possédée, pas avec la personne.",
+    "Devant un nom féminin qui commence par une voyelle, on emploie mon, ton, son."
+   ],
+   "form": [
+    [
+     "Je",
+     "mon · ma · mes"
+    ],
+    [
+     "Tu",
+     "ton · ta · tes"
+    ],
+    [
+     "Il, elle",
+     "son · sa · ses"
+    ],
+    [
+     "Pluriel",
+     "notre, nos · votre, vos · leur, leurs"
+    ],
+    [
+     "Pronoms",
+     "le mien · la mienne · les miens · les miennes"
+    ]
+   ],
+   "why": [
+    "Devant une voyelle, on dit mon, même au féminin.",
+    "Leurs seulement s'il y a plusieurs choses."
+   ]
+  },
+  "fr-demonstratifs": {
+   "title": "Les démonstratifs : ce, cet, cette",
+   "summary": "Montrer quelque chose.",
+   "when": [
+    "Le français ne distingue pas « este » et « ese ». Au besoin, on ajoute -ci ou -là.",
+    "Celui, celle, ceux, celles remplacent le nom."
+   ],
+   "form": [
+    [
+     "Masculin",
+     "ce livre"
+    ],
+    [
+     "Masculin devant une voyelle",
+     "cet hôtel"
+    ],
+    [
+     "Féminin",
+     "cette rue"
+    ],
+    [
+     "Pluriel",
+     "ces gens"
+    ],
+    [
+     "Pronoms",
+     "celui-ci · celle-là · ceux de Paul"
+    ],
+    [
+     "Neutre",
+     "ça · cela · ceci"
+    ]
+   ],
+   "why": [
+    "Devant une voyelle ou un h muet, on emploie cet.",
+    "Au pluriel, c'est ces pour les deux genres."
+   ]
+  },
+  "fr-il-y-a": {
+   "title": "Il y a",
+   "summary": "L'existence et le temps écoulé.",
+   "when": [
+    "On l'emploie pour dire que quelque chose existe. Il ne change pas au pluriel.",
+    "Avec une durée, il situe un fait dans le passé."
+   ],
+   "form": [
+    [
+     "Présent",
+     "il y a"
+    ],
+    [
+     "Négation",
+     "il n'y a pas de"
+    ],
+    [
+     "Question",
+     "Est-ce qu'il y a… ? · Y a-t-il… ?"
+    ],
+    [
+     "Passé",
+     "il y avait · il y a eu"
+    ],
+    [
+     "Futur",
+     "il y aura"
+    ]
+   ],
+   "why": [
+    "Avec pas, l'article devient de.",
+    "On dit toujours il y a, même au pluriel."
+   ]
+  },
+  "fr-prononciation": {
+   "title": "Lettres muettes et liaisons",
+   "summary": "Ce qui ne se prononce pas et ce qui se lie.",
+   "when": [
+    "La consonne finale ne se prononce presque jamais : petit, beaucoup, ils parlent.",
+    "On prononce souvent c, r, f, l : avec, hiver, neuf, avril. Pas dans les verbes en -er.",
+    "Devant une voyelle, la consonne muette se lie au mot suivant : les amis."
+   ],
+   "form": [
+    [
+     "Liaison obligatoire",
+     "les enfants · nous avons · un ami · chez elle"
+    ],
+    [
+     "Pas de liaison",
+     "et elle · les héros"
+    ],
+    [
+     "Élision",
+     "je, me, te, se, le, la, de, ne, que perdent leur voyelle : j'aime, l'hôtel"
+    ]
+   ],
+   "why": [
+    "Je perd son e devant une voyelle.",
+    "Hôtel est masculin et son h est muet : on emploie l'."
+   ]
+  },
+  "fr-present-er": {
+   "title": "Le présent des verbes en -er",
+   "summary": "Le groupe le plus nombreux.",
+   "when": [
+    "On l'emploie pour les habitudes, les faits et ce qui se passe maintenant.",
+    "Parle, parles et parlent se prononcent de la même façon."
+   ],
+   "form": [
+    [
+     "Terminaisons",
+     "-e · -es · -e · -ons · -ez · -ent"
+    ],
+    [
+     "Exemple",
+     "je parle · tu parles · il parle · nous parlons · vous parlez · ils parlent"
+    ],
+    [
+     "-ger, -cer",
+     "nous mangeons · nous commençons"
+    ],
+    [
+     "Changement de radical",
+     "j'achète, nous achetons · j'appelle, nous appelons · je préfère, nous préférons"
+    ],
+    [
+     "En ce moment",
+     "être en train de + infinitif"
+    ]
+   ],
+   "why": [
+    "L'action en cours s'exprime au présent.",
+    "On ajoute un e pour garder le son."
+   ]
+  },
+  "fr-present-ir-re": {
+   "title": "Le présent des verbes en -ir et -re",
+   "summary": "finir, partir, vendre.",
+   "when": [
+    "Beaucoup de verbes en -ir prennent -iss- au pluriel.",
+    "D'autres, comme partir, sortir et dormir, perdent une consonne au singulier."
+   ],
+   "form": [
+    [
+     "Finir",
+     "je finis · tu finis · il finit · nous finissons · vous finissez · ils finissent"
+    ],
+    [
+     "Partir",
+     "je pars · tu pars · il part · nous partons · vous partez · ils partent"
+    ],
+    [
+     "Vendre",
+     "je vends · tu vends · il vend · nous vendons · vous vendez · ils vendent"
+    ]
+   ],
+   "why": [
+    "Il manque -iss- au pluriel.",
+    "Vendre et ses semblables n'ajoutent pas de t."
+   ]
+  },
+  "fr-reflechis": {
+   "title": "Les verbes pronominaux",
+   "summary": "se lever, s'appeler, se souvenir.",
+   "when": [
+    "Le pronom se place devant le verbe et change avec la personne.",
+    "Au passé composé, ils se conjuguent avec être."
+   ],
+   "form": [
+    [
+     "Présent",
+     "je me lève · tu te lèves · il se lève · nous nous levons · vous vous levez · ils se lèvent"
+    ],
+    [
+     "Négation",
+     "Je ne me lève pas tôt."
+    ],
+    [
+     "Avec l'infinitif",
+     "Je vais me coucher."
+    ],
+    [
+     "Passé",
+     "Je me suis levé."
+    ]
+   ],
+   "why": [
+    "Le pronom se place devant l'infinitif.",
+    "Les verbes pronominaux prennent être."
+   ]
+  },
+  "fr-futur-proche": {
+   "title": "Le futur proche",
+   "summary": "Ce qui va se passer.",
+   "when": [
+    "On l'emploie pour les projets et ce qui est sur le point d'arriver. Il n'y a pas de préposition."
+   ],
+   "form": [
+    [
+     "Forme",
+     "je vais · tu vas · il va · nous allons · vous allez · ils vont + infinitif"
+    ],
+    [
+     "Négation",
+     "Je ne vais pas sortir."
+    ]
+   ],
+   "why": [
+    "On ne met pas à entre les deux verbes.",
+    "La négation entoure aller."
+   ]
+  },
+  "fr-passe-recent": {
+   "title": "Le passé récent : venir de",
+   "summary": "Ce qui vient d'arriver.",
+   "when": [
+    "On l'emploie pour un fait tout récent."
+   ],
+   "form": [
+    [
+     "Présent",
+     "je viens de + infinitif"
+    ],
+    [
+     "Au passé",
+     "je venais de + infinitif"
+    ]
+   ],
+   "why": [
+    "On emploie venir de.",
+    "Sans de, le sens change : on vient pour manger."
+   ]
+  },
+  "fr-passe-compose-avoir": {
+   "title": "Le passé composé avec avoir",
+   "summary": "Le passé le plus courant.",
+   "when": [
+    "C'est le passé de la conversation : il correspond à « he comido » et à « comí ».",
+    "Presque tous les verbes prennent avoir."
+   ],
+   "form": [
+    [
+     "Forme",
+     "avoir + participe passé"
+    ],
+    [
+     "Participes",
+     "parlé · fini · vendu"
+    ],
+    [
+     "Irréguliers",
+     "eu · été · fait · dit · pris · mis · vu · bu · lu · pu · voulu · dû"
+    ],
+    [
+     "Négation",
+     "Je n'ai pas compris."
+    ]
+   ],
+   "why": [
+    "Bien se place avant le participe.",
+    "Le participe de prendre est pris."
+   ]
+  },
+  "fr-passe-compose-etre": {
+   "title": "Le passé composé avec être",
+   "summary": "Les verbes de mouvement et les pronominaux.",
+   "when": [
+    "Une quinzaine de verbes de mouvement ou de changement d'état et tous les pronominaux prennent être.",
+    "Le participe s'accorde avec le sujet."
+   ],
+   "form": [
+    [
+     "Verbes",
+     "aller, venir, arriver, partir, entrer, sortir, monter, descendre, naître, mourir, rester, tomber, retourner, passer, devenir"
+    ],
+    [
+     "Accord",
+     "il est parti · elle est partie · ils sont partis · elles sont parties"
+    ],
+    [
+     "Avec un complément",
+     "ils prennent avoir : J'ai monté la valise."
+    ]
+   ],
+   "why": [
+    "Aller se conjugue avec être.",
+    "Avec être, le participe s'accorde."
+   ]
+  },
+  "fr-imparfait": {
+   "title": "L'imparfait",
+   "summary": "Décrire et raconter des habitudes au passé.",
+   "when": [
+    "On l'emploie pour décrire, pour les habitudes passées et pour une action en cours.",
+    "On part du radical de nous au présent. Seul être est irrégulier."
+   ],
+   "form": [
+    [
+     "Terminaisons",
+     "-ais · -ais · -ait · -ions · -iez · -aient"
+    ],
+    [
+     "Exemple",
+     "nous faisons → je faisais"
+    ],
+    [
+     "Être",
+     "j'étais"
+    ],
+    [
+     "Proposition",
+     "Si on sortait ?"
+    ]
+   ],
+   "why": [
+    "Je devient j' devant une voyelle.",
+    "Un fait ponctuel se met au passé composé."
+   ]
+  },
+  "fr-pc-imparfait": {
+   "title": "Passé composé ou imparfait ?",
+   "summary": "L'événement et le décor.",
+   "when": [
+    "L'imparfait plante le décor ; le passé composé raconte ce qui arrive.",
+    "C'est presque comme en espagnol."
+   ],
+   "form": [
+    [
+     "Interruption",
+     "Je dormais quand tu as appelé."
+    ],
+    [
+     "Mots de l'événement",
+     "soudain, hier, une fois, puis"
+    ],
+    [
+     "Mots de l'habitude",
+     "d'habitude, tous les jours, à l'époque"
+    ]
+   ],
+   "why": [
+    "Des actions terminées qui se suivent : passé composé."
+   ]
+  },
+  "fr-futur-simple": {
+   "title": "Le futur simple",
+   "summary": "Prévisions, promesses et projets.",
+   "when": [
+    "On l'emploie pour les prévisions, les promesses et les projets plus lointains.",
+    "Après quand, on emploie le futur, là où l'espagnol emploie le subjonctif."
+   ],
+   "form": [
+    [
+     "Forme",
+     "infinitif + -ai · -as · -a · -ons · -ez · -ont"
+    ],
+    [
+     "Exemple",
+     "je parlerai · je finirai · je vendrai"
+    ],
+    [
+     "Irréguliers",
+     "je serai · j'aurai · j'irai · je ferai · je viendrai · je pourrai · je voudrai · je devrai · je verrai · je saurai"
+    ]
+   ],
+   "why": [
+    "Avec quand et un sens futur, on met le futur dans les deux parties.",
+    "Aller est irrégulier au futur."
+   ]
+  },
+  "fr-depuis": {
+   "title": "Depuis, il y a, pendant",
+   "summary": "Situer dans le temps.",
+   "when": [
+    "Depuis avec le présent : l'action continue.",
+    "Il y a avec le passé : l'action est terminée.",
+    "Pendant indique une durée et dans, un moment à venir."
+   ],
+   "form": [
+    [
+     "Ça continue",
+     "J'habite ici depuis trois ans."
+    ],
+    [
+     "C'est fini",
+     "Je suis arrivé il y a trois ans."
+    ],
+    [
+     "Durée",
+     "J'ai travaillé pendant trois ans."
+    ],
+    [
+     "À venir",
+     "Je pars dans trois jours."
+    ]
+   ],
+   "why": [
+    "Si l'action continue, on emploie le présent.",
+    "Un fait terminé demande il y a."
+   ]
+  },
+  "fr-modaux": {
+   "title": "Pouvoir, vouloir, devoir, savoir",
+   "summary": "Quatre verbes suivis de l'infinitif.",
+   "when": [
+    "Ils sont suivis de l'infinitif, sans préposition.",
+    "Savoir indique une compétence ; pouvoir, une possibilité ou une permission."
+   ],
+   "form": [
+    [
+     "Pouvoir",
+     "je peux · tu peux · il peut · nous pouvons · vous pouvez · ils peuvent"
+    ],
+    [
+     "Vouloir",
+     "je veux · tu veux · il veut · nous voulons · vous voulez · ils veulent"
+    ],
+    [
+     "Devoir",
+     "je dois · tu dois · il doit · nous devons · vous devez · ils doivent"
+    ],
+    [
+     "Savoir",
+     "je sais · tu sais · il sait · nous savons · vous savez · ils savent"
+    ]
+   ],
+   "why": [
+    "Une compétence apprise s'exprime avec savoir.",
+    "Pas de préposition devant l'infinitif."
+   ]
+  },
+  "fr-falloir": {
+   "title": "Il faut",
+   "summary": "L'obligation et le besoin.",
+   "when": [
+    "Ce verbe n'existe qu'avec il.",
+    "Il ne faut pas exprime une interdiction."
+   ],
+   "form": [
+    [
+     "Avec l'infinitif",
+     "Il faut réserver."
+    ],
+    [
+     "Avec un nom",
+     "Il faut du temps."
+    ],
+    [
+     "Pour quelqu'un",
+     "Il me faut un timbre."
+    ],
+    [
+     "Avec que",
+     "Il faut que tu viennes."
+    ],
+    [
+     "Pas d'obligation",
+     "Ce n'est pas la peine. · Il n'est pas nécessaire de…"
+    ]
+   ],
+   "why": [
+    "Sans préposition.",
+    "Il ne faut pas exprime une interdiction."
+   ]
+  },
+  "fr-politesse": {
+   "title": "Demander poliment",
+   "summary": "Je voudrais, pourriez-vous…, tu ou vous.",
+   "when": [
+    "Je veux est trop direct : on préfère je voudrais.",
+    "Vous s'emploie avec une personne qu'on ne connaît pas et avec plusieurs personnes."
+   ],
+   "form": [
+    [
+     "Souhait",
+     "Je voudrais… · J'aimerais…"
+    ],
+    [
+     "Demande",
+     "Pouvez-vous… ? · Pourriez-vous… ?"
+    ],
+    [
+     "Permission",
+     "Est-ce que je peux… ? · Je peux… ?"
+    ],
+    [
+     "Formules",
+     "s'il vous plaît · je vous en prie · excusez-moi"
+    ]
+   ],
+   "why": [
+    "Je veux ressemble à un ordre.",
+    "On vouvoie une personne inconnue."
+   ]
+  },
+  "fr-imperatif": {
+   "title": "L'impératif",
+   "summary": "Ordres, conseils et indications.",
+   "when": [
+    "C'est le présent sans sujet. Avec tu, les verbes en -er perdent le s.",
+    "Le pronom suit le verbe à l'affirmatif et le précède au négatif."
+   ],
+   "form": [
+    [
+     "Formes",
+     "Parle ! · Parlons ! · Parlez !"
+    ],
+    [
+     "Irréguliers",
+     "sois, soyez · aie, ayez · sache, sachez · veuillez"
+    ],
+    [
+     "Pronominaux",
+     "Lève-toi ! · Asseyez-vous !"
+    ],
+    [
+     "Négation",
+     "Ne partez pas ! · Ne te lève pas !"
+    ]
+   ],
+   "why": [
+    "Pas de s avec tu pour les verbes en -er.",
+    "À l'affirmatif, le pronom se place après le verbe."
+   ]
+  },
+  "fr-questions": {
+   "title": "Poser une question : trois façons",
+   "summary": "Intonation, est-ce que et inversion.",
+   "when": [
+    "À l'oral, l'intonation suffit. Est-ce que convient toujours. L'inversion est plus soutenue."
+   ],
+   "form": [
+    [
+     "À l'oral",
+     "Tu viens ?"
+    ],
+    [
+     "Avec est-ce que",
+     "Est-ce que tu viens ?"
+    ],
+    [
+     "Inversion",
+     "Viens-tu ?"
+    ],
+    [
+     "Entre deux voyelles",
+     "Parle-t-il français ?"
+    ],
+    [
+     "Contredire",
+     "Si !"
+    ]
+   ],
+   "why": [
+    "On ajoute un t entre deux voyelles.",
+    "À une question négative, on répond si."
+   ]
+  },
+  "fr-mots-interrogatifs": {
+   "title": "Où, quand, comment, pourquoi",
+   "summary": "Les mots interrogatifs.",
+   "when": [
+    "À l'oral, ils se placent au début ou à la fin.",
+    "Qu'est-ce que porte sur une chose et qui sur une personne."
+   ],
+   "form": [
+    [
+     "Mots",
+     "où · quand · comment · pourquoi · combien · qui · que"
+    ],
+    [
+     "Avec est-ce que",
+     "Où est-ce que tu habites ?"
+    ],
+    [
+     "À la fin",
+     "Tu habites où ?"
+    ],
+    [
+     "Quoi",
+     "Qu'est-ce que tu veux ? · Qu'est-ce qui se passe ? · C'est quoi ?"
+    ]
+   ],
+   "why": [
+    "Que demande est-ce que ou l'inversion.",
+    "Pour le sujet, on emploie qui."
+   ]
+  },
+  "fr-quel": {
+   "title": "Quel et lequel",
+   "summary": "Choisir parmi plusieurs choses.",
+   "when": [
+    "Quel accompagne un nom ou s'emploie avec être. Lequel remplace le nom.",
+    "Quel sert aussi à s'exclamer."
+   ],
+   "form": [
+    [
+     "Quel",
+     "quel · quelle · quels · quelles"
+    ],
+    [
+     "Lequel",
+     "lequel · laquelle · lesquels · lesquelles"
+    ],
+    [
+     "Exclamation",
+     "Quelle chance !"
+    ]
+   ],
+   "why": [
+    "Devant être, on emploie quel.",
+    "Heure est féminin."
+   ]
+  },
+  "fr-negation": {
+   "title": "La négation : ne… pas",
+   "summary": "Deux mots autour du verbe.",
+   "when": [
+    "Ne se place avant le verbe et pas après. À l'oral, ne disparaît souvent.",
+    "Devant un infinitif, les deux mots restent ensemble."
+   ],
+   "form": [
+    [
+     "Présent",
+     "Je ne sais pas."
+    ],
+    [
+     "Devant une voyelle",
+     "Je n'aime pas."
+    ],
+    [
+     "Passé",
+     "Je n'ai pas vu."
+    ],
+    [
+     "Infinitif",
+     "ne pas fumer"
+    ],
+    [
+     "Article",
+     "un, une, du, des → de : pas de sucre"
+    ]
+   ],
+   "why": [
+    "Pas se place après le verbe.",
+    "Au passé composé, pas suit l'auxiliaire."
+   ]
+  },
+  "fr-negations": {
+   "title": "Jamais, rien, personne, plus",
+   "summary": "Les autres négations et la restriction.",
+   "when": [
+    "Elles remplacent pas : on ne les combine pas.",
+    "Ne… que n'est pas une négation : il signifie « seulement »."
+   ],
+   "form": [
+    [
+     "Jamais",
+     "ne… jamais"
+    ],
+    [
+     "Rien",
+     "ne… rien"
+    ],
+    [
+     "Personne",
+     "ne… personne"
+    ],
+    [
+     "Plus",
+     "ne… plus"
+    ],
+    [
+     "Pas encore",
+     "ne… pas encore"
+    ],
+    [
+     "Ni… ni",
+     "ne… ni… ni"
+    ],
+    [
+     "Restriction",
+     "ne… que"
+    ]
+   ],
+   "why": [
+    "Personne suffit : on n'ajoute pas pas.",
+    "Rien se place avant le participe, personne après."
+   ]
+  },
+  "fr-toniques": {
+   "title": "Les pronoms toniques",
+   "summary": "Après une préposition et pour insister.",
+   "when": [
+    "On les emploie après une préposition, après c'est et pour insister."
+   ],
+   "form": [
+    [
+     "Formes",
+     "moi · toi · lui · elle · soi · nous · vous · eux · elles"
+    ],
+    [
+     "Préposition",
+     "avec moi · chez eux · pour lui"
+    ],
+    [
+     "Insistance",
+     "Moi, je reste."
+    ],
+    [
+     "Aussi, non plus",
+     "moi aussi · moi non plus"
+    ]
+   ],
+   "why": [
+    "Après une préposition, on emploie moi.",
+    "Sans verbe, on emploie la forme tonique."
+   ]
+  },
+  "fr-cod": {
+   "title": "Le complément direct : le, la, les",
+   "summary": "Remplacer une personne ou une chose.",
+   "when": [
+    "Ils se placent devant le verbe, y compris devant l'infinitif : je vais le faire."
+   ],
+   "form": [
+    [
+     "Formes",
+     "me · te · le · la · l' · nous · vous · les"
+    ],
+    [
+     "Présent",
+     "Je le connais."
+    ],
+    [
+     "Passé",
+     "Je l'ai vu."
+    ],
+    [
+     "Infinitif",
+     "Je vais l'acheter."
+    ],
+    [
+     "Négation",
+     "Je ne la connais pas."
+    ]
+   ],
+   "why": [
+    "Le pronom se place devant l'infinitif.",
+    "Le complément direct de personne ne prend pas à."
+   ]
+  },
+  "fr-coi": {
+   "title": "Le complément indirect : lui, leur",
+   "summary": "Avec les verbes suivis de à.",
+   "when": [
+    "Pour les personnes, avec parler à, téléphoner à, demander à.",
+    "Lui s'emploie pour un homme et pour une femme."
+   ],
+   "form": [
+    [
+     "Formes",
+     "me · te · lui · nous · vous · leur"
+    ],
+    [
+     "Verbes",
+     "parler, dire, donner, demander, écrire, répondre, téléphoner, plaire + à"
+    ]
+   ],
+   "why": [
+    "On dit téléphoner à quelqu'un.",
+    "Le pronom leur ne prend jamais de s."
+   ]
+  },
+  "fr-y": {
+   "title": "Le pronom y",
+   "summary": "Remplacer un lieu ou à + chose.",
+   "when": [
+    "Il remplace un lieu, ou à suivi d'une chose."
+   ],
+   "form": [
+    [
+     "Lieu",
+     "Tu vas à Paris ? Oui, j'y vais."
+    ],
+    [
+     "À + chose",
+     "Je pense à mon travail. → J'y pense."
+    ],
+    [
+     "Passé",
+     "J'y suis allé."
+    ],
+    [
+     "Expressions",
+     "Ça y est ! · Allons-y ! · Je n'y peux rien."
+    ]
+   ],
+   "why": [
+    "Aller demande toujours un complément.",
+    "Pour une personne, on dit à lui."
+   ]
+  },
+  "fr-en": {
+   "title": "Le pronom en",
+   "summary": "Remplacer de + chose et les quantités.",
+   "when": [
+    "Il remplace de suivi d'une chose et les noms précédés de du, de la, des ou d'un nombre.",
+    "Avec une quantité, il est obligatoire."
+   ],
+   "form": [
+    [
+     "Quantité",
+     "Tu veux du pain ? J'en veux."
+    ],
+    [
+     "Nombre",
+     "J'en ai deux."
+    ],
+    [
+     "De + chose",
+     "On en parle demain."
+    ],
+    [
+     "Négation",
+     "Je n'en ai pas."
+    ],
+    [
+     "Expressions",
+     "J'en ai marre. · Je m'en vais."
+    ]
+   ],
+   "why": [
+    "Avec un nombre seul, il faut en.",
+    "On emploie en ou le nom, pas les deux."
+   ]
+  },
+  "fr-ordre-pronoms": {
+   "title": "L'ordre des pronoms",
+   "summary": "Quand il y a deux pronoms.",
+   "when": [
+    "Devant le verbe, l'ordre est fixe.",
+    "À l'impératif affirmatif, ils suivent le verbe, avec un trait d'union."
+   ],
+   "form": [
+    [
+     "Ordre",
+     "me, te, se, nous, vous · le, la, les · lui, leur · y · en"
+    ],
+    [
+     "Me le",
+     "Il me le donne."
+    ],
+    [
+     "Le lui",
+     "Je le lui donne."
+    ],
+    [
+     "Impératif",
+     "Donne-le-moi !"
+    ]
+   ],
+   "why": [
+    "Le, la, les précèdent lui, leur.",
+    "À l'impératif, le vient d'abord."
+   ]
+  },
+  "fr-relatifs": {
+   "title": "Les relatifs : qui, que, où, dont",
+   "summary": "Relier deux phrases.",
+   "when": [
+    "Qui est sujet et que, complément, pour les personnes comme pour les choses.",
+    "Où s'emploie pour le lieu et le temps. Dont remplace de."
+   ],
+   "form": [
+    [
+     "Sujet",
+     "l'homme qui parle"
+    ],
+    [
+     "Complément",
+     "le film que j'ai vu"
+    ],
+    [
+     "Lieu ou temps",
+     "la ville où je vis · le jour où il est né"
+    ],
+    [
+     "Avec de",
+     "le livre dont je parle"
+    ],
+    [
+     "Ce qui, ce que",
+     "ce qui · ce que · ce dont"
+    ]
+   ],
+   "why": [
+    "Je est déjà sujet : il faut que.",
+    "On dit avoir besoin de, donc dont."
+   ]
+  },
+  "fr-si-present": {
+   "title": "Si + présent",
+   "summary": "Une condition possible.",
+   "when": [
+    "On l'emploie pour une condition réalisable. Après si, jamais de futur."
+   ],
+   "form": [
+    [
+     "Forme",
+     "si + présent, futur"
+    ],
+    [
+     "Avec l'impératif",
+     "Si tu as froid, ferme la fenêtre."
+    ],
+    [
+     "Devant il",
+     "s'il pleut · si elle vient"
+    ]
+   ],
+   "why": [
+    "Après si, on met le présent.",
+    "Si ne s'élide que devant il et ils."
+   ]
+  },
+  "fr-conditionnel": {
+   "title": "Le conditionnel présent",
+   "summary": "Politesse, souhait et conseil.",
+   "when": [
+    "On l'emploie pour la politesse, le souhait, le conseil et l'hypothèse.",
+    "On prend le radical du futur et les terminaisons de l'imparfait."
+   ],
+   "form": [
+    [
+     "Forme",
+     "je parlerais · tu parlerais · il parlerait · nous parlerions · vous parleriez · ils parleraient"
+    ],
+    [
+     "Irréguliers",
+     "je serais · j'aurais · j'irais · je ferais · je pourrais · je voudrais · je devrais"
+    ],
+    [
+     "Conseil",
+     "Tu devrais dormir."
+    ]
+   ],
+   "why": [
+    "Voudrai est un futur ; la politesse demande voudrais.",
+    "Le sujet est je."
+   ]
+  },
+  "fr-si-imparfait": {
+   "title": "Si + imparfait",
+   "summary": "Une hypothèse irréelle au présent.",
+   "when": [
+    "On l'emploie pour imaginer une situation irréelle. Là où l'espagnol met le subjonctif, le français met l'imparfait."
+   ],
+   "form": [
+    [
+     "Forme",
+     "si + imparfait, conditionnel"
+    ],
+    [
+     "Exemple",
+     "Si j'avais le temps, je viendrais."
+    ]
+   ],
+   "why": [
+    "Après si, jamais de conditionnel.",
+    "Après si, jamais de subjonctif."
+   ]
+  },
+  "fr-subjonctif": {
+   "title": "Le subjonctif : les formes",
+   "summary": "La conjugaison du subjonctif présent.",
+   "when": [
+    "On le trouve après que, pour un souhait, une émotion, un doute ou une nécessité.",
+    "On part du radical de ils au présent. Nous et vous ressemblent à l'imparfait."
+   ],
+   "form": [
+    [
+     "Terminaisons",
+     "-e · -es · -e · -ions · -iez · -ent"
+    ],
+    [
+     "Exemple",
+     "que je vienne · que nous venions · qu'ils viennent"
+    ],
+    [
+     "Irréguliers",
+     "que je sois · que j'aie · que j'aille · que je fasse · que je puisse · que je sache · que je veuille"
+    ]
+   ],
+   "why": [
+    "Il faut que est suivi du subjonctif.",
+    "Avec le même sujet, on emploie l'infinitif."
+   ]
+  },
+  "fr-subjonctif-emplois": {
+   "title": "Subjonctif ou indicatif ?",
+   "summary": "Les emplois et les pièges.",
+   "when": [
+    "C'est souvent comme en espagnol, avec deux différences : après espérer que, l'indicatif ; après quand, le futur.",
+    "Je ne pense pas que admet le subjonctif ; je pense que, non."
+   ],
+   "form": [
+    [
+     "Avec le subjonctif",
+     "vouloir que · avoir peur que · être content que · il faut que · douter que"
+    ],
+    [
+     "Conjonctions",
+     "pour que · avant que · bien que · sans que · à condition que · jusqu'à ce que"
+    ],
+    [
+     "Avec l'indicatif",
+     "espérer que · penser que · croire que · après que · pendant que"
+    ]
+   ],
+   "why": [
+    "Espérer que est suivi de l'indicatif.",
+    "Après quand, on met le futur."
+   ]
+  },
+  "fr-comparatif": {
+   "title": "Le comparatif : plus, moins, aussi",
+   "summary": "Comparer.",
+   "when": [
+    "Avec un adjectif ou un adverbe, l'égalité s'exprime avec aussi. Avec un nom, avec autant de."
+   ],
+   "form": [
+    [
+     "Adjectif",
+     "plus / moins / aussi + adjectif + que"
+    ],
+    [
+     "Nom",
+     "plus de / moins de / autant de + nom + que"
+    ],
+    [
+     "Verbe",
+     "Il travaille plus que moi."
+    ],
+    [
+     "Irréguliers",
+     "bon → meilleur · bien → mieux · mauvais → pire"
+    ]
+   ],
+   "why": [
+    "Bon a son propre comparatif.",
+    "Avec un verbe, on emploie mieux."
+   ]
+  },
+  "fr-superlatif": {
+   "title": "Le superlatif",
+   "summary": "Le plus, le moins.",
+   "when": [
+    "Si l'adjectif suit le nom, on répète l'article."
+   ],
+   "form": [
+    [
+     "Avant le nom",
+     "la plus grande ville"
+    ],
+    [
+     "Après le nom",
+     "le musée le plus intéressant"
+    ],
+    [
+     "D'un groupe",
+     "de : le plus jeune de la famille"
+    ],
+    [
+     "Irréguliers",
+     "le meilleur · le mieux · le pire"
+    ]
+   ],
+   "why": [
+    "Il faut répéter l'article.",
+    "Meilleur est la forme correcte."
+   ]
+  },
+  "fr-infinitif": {
+   "title": "L'infinitif avec à, de ou sans rien",
+   "summary": "La construction dépend du verbe.",
+   "when": [
+    "Chaque verbe demande sa préposition.",
+    "Après une préposition, sauf en, on met l'infinitif."
+   ],
+   "form": [
+    [
+     "Sans préposition",
+     "vouloir, pouvoir, devoir, aimer, préférer, espérer, aller"
+    ],
+    [
+     "Avec à",
+     "commencer à, apprendre à, réussir à, aider à, hésiter à"
+    ],
+    [
+     "Avec de",
+     "essayer de, décider de, oublier de, finir de, arrêter de, éviter de"
+    ],
+    [
+     "Avant, sans, pour",
+     "avant de partir · sans parler · pour apprendre"
+    ]
+   ],
+   "why": [
+    "Décider demande de.",
+    "Essayer demande de."
+   ]
+  },
+  "fr-gerondif": {
+   "title": "Le gérondif",
+   "summary": "Deux actions en même temps.",
+   "when": [
+    "Il exprime la simultanéité ou la manière. Le sujet est le même.",
+    "Il ne sert pas à exprimer une action en cours."
+   ],
+   "form": [
+    [
+     "Forme",
+     "en + radical de nous + -ant"
+    ],
+    [
+     "Exemple",
+     "nous prenons → en prenant"
+    ],
+    [
+     "Irréguliers",
+     "en étant · en ayant · en sachant"
+    ]
+   ],
+   "why": [
+    "Pour l'action en cours, on dit être en train de.",
+    "On dit continuer à suivi de l'infinitif."
+   ]
+  },
+  "fr-passif": {
+   "title": "La voix passive et on",
+   "summary": "Quand on ne dit pas qui agit.",
+   "when": [
+    "On la forme avec être et le participe, qui s'accorde.",
+    "À l'oral, on préfère on."
+   ],
+   "form": [
+    [
+     "Présent",
+     "Le repas est servi."
+    ],
+    [
+     "Passé",
+     "La maison a été vendue."
+    ],
+    [
+     "Agent",
+     "par"
+    ],
+    [
+     "Avec on",
+     "On m'a volé mon sac."
+    ]
+   ],
+   "why": [
+    "Le participe s'accorde avec le sujet.",
+    "Être se conjugue avec avoir."
+   ]
+  },
+  "fr-discours-indirect": {
+   "title": "Le discours indirect",
+   "summary": "Rapporter des paroles.",
+   "when": [
+    "Une affirmation s'introduit avec que, une question avec si, un ordre avec de et l'infinitif."
+   ],
+   "form": [
+    [
+     "Affirmation",
+     "Il dit qu'il est malade."
+    ],
+    [
+     "Question fermée",
+     "Elle demande si tu viens."
+    ],
+    [
+     "Question avec que",
+     "Il demande ce que tu fais."
+    ],
+    [
+     "Ordre",
+     "Il me dit d'attendre."
+    ]
+   ],
+   "why": [
+    "Au discours indirect, qu'est-ce que devient ce que.",
+    "On rapporte un ordre avec de et l'infinitif."
+   ]
+  },
+  "fr-prep-lieu": {
+   "title": "Le lieu : à, dans, chez, sur",
+   "summary": "Situer dans l'espace.",
+   "when": [
+    "À indique un lieu, dans l'intérieur, et chez la maison ou le commerce de quelqu'un."
+   ],
+   "form": [
+    [
+     "À",
+     "à la gare · au bureau"
+    ],
+    [
+     "Dans",
+     "dans le sac"
+    ],
+    [
+     "Chez",
+     "chez Paul · chez le médecin"
+    ],
+    [
+     "Position",
+     "sur · sous · devant · derrière · entre · à côté de · en face de · près de · loin de"
+    ]
+   ],
+   "why": [
+    "Avec une personne, on emploie chez.",
+    "Près, loin et à côté sont suivis de de."
+   ]
+  },
+  "fr-pays": {
+   "title": "Les villes et les pays",
+   "summary": "à Paris, en France, au Canada.",
+   "when": [
+    "Les pays terminés par e sont en général féminins, sauf quelques-uns comme le Mexique.",
+    "On emploie la même préposition pour la destination et la situation."
+   ],
+   "form": [
+    [
+     "Ville",
+     "à Madrid"
+    ],
+    [
+     "Féminin ou devant une voyelle",
+     "en Espagne · en Iran"
+    ],
+    [
+     "Masculin",
+     "au Portugal"
+    ],
+    [
+     "Pluriel",
+     "aux États-Unis"
+    ],
+    [
+     "Origine",
+     "de Paris · d'Espagne · du Canada · des États-Unis"
+    ]
+   ],
+   "why": [
+    "Les pays féminins prennent en.",
+    "Les noms de pays prennent l'article."
+   ]
+  },
+  "fr-prep-temps": {
+   "title": "Le temps : à, en, dans, le",
+   "summary": "Heures, jours, mois et saisons.",
+   "when": [
+    "Les jours et les dates s'emploient sans préposition. Le lundi signifie « tous les lundis »."
+   ],
+   "form": [
+    [
+     "Heure",
+     "à huit heures"
+    ],
+    [
+     "Mois et année",
+     "en mai · en 2020"
+    ],
+    [
+     "Saison",
+     "en été · en automne · en hiver · au printemps"
+    ],
+    [
+     "De… à",
+     "de neuf heures à midi · du lundi au vendredi"
+    ],
+    [
+     "Dans / en",
+     "dans une heure · en une heure"
+    ]
+   ],
+   "why": [
+    "Les jours s'emploient sans préposition.",
+    "Printemps est la seule saison avec au."
+   ]
+  },
+  "fr-quantite": {
+   "title": "La quantité : beaucoup de, trop de",
+   "summary": "Exprimer une quantité.",
+   "when": [
+    "Après un mot de quantité, on met de, sans article.",
+    "Très accompagne un adjectif et beaucoup un verbe."
+   ],
+   "form": [
+    [
+     "Avec un nom",
+     "beaucoup de · peu de · trop de · assez de · un peu de"
+    ],
+    [
+     "Mesures",
+     "un kilo de · une bouteille de · une tranche de"
+    ],
+    [
+     "Quelques, plusieurs, chaque",
+     "quelques · plusieurs · chaque"
+    ],
+    [
+     "Tout",
+     "tout · toute · tous · toutes"
+    ]
+   ],
+   "why": [
+    "Après beaucoup, seulement de.",
+    "Très ne s'emploie pas avec beaucoup."
+   ]
+  },
+  "fr-adverbes": {
+   "title": "Les adverbes en -ment",
+   "summary": "Formation et place.",
+   "when": [
+    "On ajoute -ment au féminin de l'adjectif.",
+    "Au passé composé, les adverbes courts se placent entre l'auxiliaire et le participe."
+   ],
+   "form": [
+    [
+     "Règle",
+     "lente → lentement · heureuse → heureusement"
+    ],
+    [
+     "Terminé par une voyelle",
+     "vrai → vraiment · absolu → absolument"
+    ],
+    [
+     "-ant, -ent",
+     "constant → constamment · évident → évidemment"
+    ],
+    [
+     "Irréguliers",
+     "bien · mal · mieux · vite · gentiment"
+    ]
+   ],
+   "why": [
+    "Avec un verbe, on emploie bien.",
+    "Déjà se place avant le participe."
+   ]
+  },
+  "fr-connecteurs": {
+   "title": "Les connecteurs de base",
+   "summary": "Relier ses idées.",
+   "when": [
+    "Ils servent à organiser et à relier les idées."
+   ],
+   "form": [
+    [
+     "Cause",
+     "parce que · car · comme · grâce à · à cause de"
+    ],
+    [
+     "Conséquence",
+     "donc · alors · c'est pourquoi"
+    ],
+    [
+     "Opposition",
+     "mais · pourtant · par contre"
+    ],
+    [
+     "Ordre",
+     "d'abord · ensuite · puis · enfin"
+    ],
+    [
+     "But",
+     "pour + infinitif · pour que + subjonctif"
+    ]
+   ],
+   "why": [
+    "Pourquoi pose la question ; parce que répond.",
+    "Grâce à introduit une cause positive."
+   ]
+  },
+  "fr-cest-il-est": {
+   "title": "C'est ou il est",
+   "summary": "Présenter ou décrire.",
+   "when": [
+    "C'est précède un nom avec déterminant ; il est, un adjectif ou une profession sans article.",
+    "C'est suivi d'un adjectif parle d'une chose en général."
+   ],
+   "form": [
+    [
+     "Avec un nom",
+     "C'est un médecin. · C'est mon frère."
+    ],
+    [
+     "Profession",
+     "Il est médecin."
+    ],
+    [
+     "Adjectif",
+     "Elle est gentille."
+    ],
+    [
+     "En général",
+     "C'est beau, la mer !"
+    ]
+   ],
+   "why": [
+    "Avec un article, on emploie c'est.",
+    "Sans article, on emploie il est."
+   ]
+  },
+  "fr-err-avoir": {
+   "title": "Les expressions avec avoir",
+   "summary": "avoir faim, avoir besoin de, avoir envie de.",
+   "when": [
+    "Beaucoup de sensations s'expriment avec avoir, sans article.",
+    "Pour la météo, on dit il fait."
+   ],
+   "form": [
+    [
+     "Sensations",
+     "avoir faim · soif · froid · chaud · sommeil · peur · mal"
+    ],
+    [
+     "Besoin et envie",
+     "avoir besoin de · avoir envie de"
+    ],
+    [
+     "Raison",
+     "avoir raison · avoir tort"
+    ],
+    [
+     "Météo",
+     "il fait froid · il fait beau"
+    ],
+    [
+     "Obligation",
+     "devoir ou il faut"
+    ]
+   ],
+   "why": [
+    "On emploie devoir.",
+    "La sensation de chaleur s'exprime avec avoir."
+   ]
+  },
+  "fr-on": {
+   "title": "Le pronom on",
+   "summary": "Nous, les gens, quelqu'un.",
+   "when": [
+    "À l'oral, on remplace nous. Il désigne aussi les gens ou quelqu'un.",
+    "Le verbe est toujours au singulier."
+   ],
+   "form": [
+    [
+     "Nous",
+     "On va au cinéma."
+    ],
+    [
+     "Les gens",
+     "En France, on dîne tôt."
+    ],
+    [
+     "Quelqu'un",
+     "On frappe à la porte."
+    ]
+   ],
+   "why": [
+    "Avec on, le verbe est à la troisième personne du singulier.",
+    "L'impersonnel espagnol se traduit par on."
+   ]
+  },
+  "fr-faux-amis": {
+   "title": "Les faux amis",
+   "summary": "Des mots trompeurs.",
+   "when": [
+    "Ils ressemblent à un mot espagnol, mais leur sens est différent."
+   ],
+   "form": [],
+   "why": [
+    "Entendre concerne le son ; attendre, le temps.",
+    "Quitter signifie laisser ou partir."
+   ],
+   "table": {
+    "head": [
+     "Français",
+     "Sens",
+     "À ne pas confondre avec"
+    ],
+    "rows": [
+     [
+      "attendre",
+      "rester jusqu'à ce que quelqu'un arrive",
+      "atender (s'occuper de)"
+     ],
+     [
+      "entendre",
+      "percevoir un son",
+      "entender (comprendre)"
+     ],
+     [
+      "quitter",
+      "laisser, partir de",
+      "quitar (enlever)"
+     ],
+     [
+      "partir",
+      "s'en aller",
+      "partir (couper)"
+     ],
+     [
+      "le gâteau",
+      "un dessert",
+      "gato (chat)"
+     ],
+     [
+      "subir",
+      "supporter",
+      "subir (monter)"
+     ],
+     [
+      "salir",
+      "rendre sale",
+      "salir (sortir)"
+     ],
+     [
+      "la carte",
+      "un plan, une carte bancaire",
+      "carta (lettre)"
+     ],
+     [
+      "constipé",
+      "qui a des problèmes de digestion",
+      "constipado (enrhumé)"
+     ],
+     [
+      "le nombre",
+      "la quantité",
+      "nombre (nom)"
+     ],
+     [
+      "large",
+      "le contraire d'étroit",
+      "largo (long)"
+     ]
+    ]
+   }
+  },
+  "fr-err-prepositions": {
+   "title": "Les verbes et leurs prépositions",
+   "summary": "Des constructions différentes de l'espagnol.",
+   "when": [
+    "Devant une personne, le complément direct ne prend pas à : je vois Marie.",
+    "La liste complète est dans l'onglet des verbes avec préposition."
+   ],
+   "form": [],
+   "why": [
+    "Pas de à devant une personne.",
+    "On dit rêver de."
+   ],
+   "table": {
+    "head": [
+     "Espagnol",
+     "Français"
+    ],
+    "rows": [
+     [
+      "pensar en",
+      "penser à"
+     ],
+     [
+      "soñar con",
+      "rêver de"
+     ],
+     [
+      "casarse con",
+      "se marier avec / épouser"
+     ],
+     [
+      "entrar en",
+      "entrer dans"
+     ],
+     [
+      "jugar a (sport)",
+      "jouer à"
+     ],
+     [
+      "tocar (instrument)",
+      "jouer de"
+     ],
+     [
+      "llamar a alguien",
+      "appeler quelqu'un / téléphoner à quelqu'un"
+     ],
+     [
+      "pedir algo a alguien",
+      "demander quelque chose à quelqu'un"
+     ],
+     [
+      "ocuparse de",
+      "s'occuper de"
+     ],
+     [
+      "parecerse a",
+      "ressembler à"
+     ]
+    ]
+   }
+  },
+  "fr-plus-que-parfait": {
+   "title": "Le plus-que-parfait",
+   "summary": "Le passé du passé.",
+   "when": [
+    "On l'emploie pour un fait antérieur à un autre fait passé."
+   ],
+   "form": [
+    [
+     "Forme",
+     "avoir ou être à l'imparfait + participe"
+    ],
+    [
+     "Exemples",
+     "j'avais mangé · elle était partie"
+    ]
+   ],
+   "why": [
+    "Le fait antérieur se met au plus-que-parfait."
+   ]
+  },
+  "fr-si-passe": {
+   "title": "Si + plus-que-parfait",
+   "summary": "Une hypothèse irréelle au passé.",
+   "when": [
+    "On l'emploie pour imaginer un autre passé et exprimer un regret.",
+    "Le conditionnel passé seul exprime aussi un reproche : tu aurais pu appeler."
+   ],
+   "form": [
+    [
+     "Forme",
+     "si + plus-que-parfait, conditionnel passé"
+    ],
+    [
+     "Conditionnel passé",
+     "j'aurais fait · je serais venu"
+    ],
+    [
+     "Conséquence présente",
+     "Si j'avais étudié, je serais médecin."
+    ]
+   ],
+   "why": [
+    "Après si, jamais de conditionnel."
+   ]
+  },
+  "fr-futur-anterieur": {
+   "title": "Le futur antérieur",
+   "summary": "Un fait achevé avant un autre dans le futur.",
+   "when": [
+    "On l'emploie pour un fait achevé avant un moment futur, et pour une supposition."
+   ],
+   "form": [
+    [
+     "Forme",
+     "avoir ou être au futur + participe"
+    ],
+    [
+     "Avec quand",
+     "Quand tu auras fini, appelle-moi."
+    ],
+    [
+     "Supposition",
+     "Il aura raté son train."
+    ]
+   ],
+   "why": [
+    "Après quand, pas de subjonctif."
+   ]
+  },
+  "fr-accord-participe": {
+   "title": "L'accord du participe passé",
+   "summary": "Avec avoir et avec les pronominaux.",
+   "when": [
+    "Avec avoir, il s'accorde seulement si le complément direct est placé avant.",
+    "Avec un verbe pronominal, pas d'accord si le complément direct suit."
+   ],
+   "form": [
+    [
+     "Après : non",
+     "J'ai écrit deux lettres."
+    ],
+    [
+     "Avant : oui",
+     "les lettres que j'ai écrites · je les ai écrites"
+    ],
+    [
+     "Pronominaux",
+     "Elle s'est lavée. · Elle s'est lavé les mains."
+    ],
+    [
+     "Avec en : non",
+     "Des pommes ? J'en ai mangé."
+    ]
+   ],
+   "why": [
+    "Clé est placé avant et il est féminin.",
+    "Le complément les mains est placé après."
+   ]
+  },
+  "fr-relatifs-composes": {
+   "title": "Les relatifs composés",
+   "summary": "lequel, auquel, duquel.",
+   "when": [
+    "Après une préposition : qui pour les personnes et lequel pour les choses."
+   ],
+   "form": [
+    [
+     "Personnes",
+     "la fille avec qui je parle"
+    ],
+    [
+     "Choses",
+     "le stylo avec lequel j'écris"
+    ],
+    [
+     "Avec à",
+     "auquel · à laquelle · auxquels · auxquelles"
+    ],
+    [
+     "Avec de",
+     "duquel · de laquelle · desquels · desquelles"
+    ],
+    [
+     "Neutre",
+     "ce à quoi je pense"
+    ]
+   ],
+   "why": [
+    "Que ne suit jamais une préposition.",
+    "À et lequel se contractent en auquel."
+   ]
+  },
+  "fr-subjonctif-passe": {
+   "title": "Le subjonctif passé",
+   "summary": "Un fait antérieur après que.",
+   "when": [
+    "On l'emploie pour un fait accompli, après les mêmes expressions que le subjonctif présent.",
+    "Le français courant n'emploie plus le subjonctif imparfait."
+   ],
+   "form": [
+    [
+     "Forme",
+     "avoir ou être au subjonctif + participe"
+    ],
+    [
+     "Exemples",
+     "que j'aie fait · qu'elle soit partie"
+    ]
+   ],
+   "why": [
+    "Une émotion demande le subjonctif."
+   ]
+  },
+  "fr-faire-causatif": {
+   "title": "Faire + infinitif",
+   "summary": "Faire faire quelque chose.",
+   "when": [
+    "On l'emploie quand une autre personne fait l'action.",
+    "Laisser suivi de l'infinitif exprime la permission."
+   ],
+   "form": [
+    [
+     "Commande",
+     "Je fais réparer ma voiture."
+    ],
+    [
+     "Pour soi",
+     "Je me fais couper les cheveux."
+    ],
+    [
+     "Cause",
+     "Tu m'as fait rire."
+    ],
+    [
+     "Subir",
+     "Il s'est fait voler son sac."
+    ],
+    [
+     "Laisser",
+     "Laisse-moi parler."
+    ]
+   ],
+   "why": [
+    "Faire et l'infinitif ne se séparent pas.",
+    "Fait est invariable devant un infinitif."
+   ]
+  },
+  "fr-concession": {
+   "title": "L'opposition et la concession",
+   "summary": "bien que, même si, malgré.",
+   "when": [
+    "Même si est suivi de l'indicatif, bien que du subjonctif, malgré d'un nom."
+   ],
+   "form": [
+    [
+     "Bien que, même si",
+     "même si + indicatif · bien que + subjonctif"
+    ],
+    [
+     "Malgré",
+     "malgré la pluie"
+    ],
+    [
+     "Avoir beau",
+     "avoir beau + infinitif : J'ai beau chercher, je ne trouve pas."
+    ],
+    [
+     "Opposition",
+     "en revanche · alors que · tandis que"
+    ]
+   ],
+   "why": [
+    "Bien que demande le subjonctif.",
+    "Malgré est suivi d'un nom."
+   ]
+  },
+  "fr-discours-passe": {
+   "title": "Le discours indirect au passé",
+   "summary": "La concordance des temps.",
+   "when": [
+    "Si le verbe introducteur est au passé, les autres temps reculent, comme en espagnol."
+   ],
+   "form": [
+    [
+     "Présent",
+     "→ imparfait : Il a dit qu'il était malade."
+    ],
+    [
+     "Passé composé",
+     "→ plus-que-parfait : Il a dit qu'il avait fini."
+    ],
+    [
+     "Futur",
+     "→ conditionnel : Il a dit qu'il viendrait."
+    ],
+    [
+     "Mots de temps",
+     "hier → la veille · demain → le lendemain"
+    ]
+   ],
+   "why": [
+    "Le futur devient conditionnel."
+   ]
+  },
+  "fr-mise-en-relief": {
+   "title": "La mise en relief",
+   "summary": "Insister sur un élément.",
+   "when": [
+    "Le français insiste avec une construction plutôt qu'avec l'intonation."
+   ],
+   "form": [
+    [
+     "Sujet",
+     "C'est moi qui ai appelé."
+    ],
+    [
+     "Complément",
+     "C'est ce livre que je veux."
+    ],
+    [
+     "Ce que, ce qui",
+     "Ce que j'aime, c'est voyager. · Ce qui compte, c'est la santé."
+    ],
+    [
+     "À l'oral",
+     "Ton frère, je l'ai vu hier."
+    ]
+   ],
+   "why": [
+    "Le verbe s'accorde avec moi : j'ai.",
+    "Après c'est et un lieu, on emploie que."
+   ]
+  },
+  "fr-participe-present": {
+   "title": "Le participe présent",
+   "summary": "Une construction de l'écrit.",
+   "when": [
+    "Il appartient à l'écrit. Il exprime la cause ou remplace qui suivi d'un verbe. Il est invariable.",
+    "Il ne faut pas le confondre avec l'adjectif verbal, qui s'accorde."
+   ],
+   "form": [
+    [
+     "Cause",
+     "Étant malade, il est resté chez lui."
+    ],
+    [
+     "= qui",
+     "les personnes parlant anglais"
+    ],
+    [
+     "Antériorité",
+     "Ayant fini, elle est partie."
+    ],
+    [
+     "Adjectif",
+     "une histoire intéressante"
+    ]
+   ],
+   "why": [
+    "Le participe présent est invariable."
+   ]
+  },
+  "fr-ne-expletif": {
+   "title": "Le ne explétif",
+   "summary": "Un ne sans valeur négative.",
+   "when": [
+    "Dans un style soigné, on trouve un ne sans valeur négative. Il est facultatif."
+   ],
+   "form": [
+    [
+     "Crainte",
+     "J'ai peur qu'il ne soit trop tard."
+    ],
+    [
+     "Conjonctions",
+     "avant que · à moins que"
+    ],
+    [
+     "Comparaison",
+     "C'est plus cher que je ne pensais."
+    ]
+   ],
+   "why": [
+    "Avec pas, la phrase devient vraiment négative."
+   ]
+  },
+  "fr-subj-relatives": {
+   "title": "Le subjonctif dans les relatives",
+   "summary": "Après un superlatif ou un antécédent incertain.",
+   "when": [
+    "On l'emploie quand on ne sait pas si la chose existe.",
+    "On l'emploie aussi après un superlatif, le seul ou le premier."
+   ],
+   "form": [
+    [
+     "Recherche",
+     "Je cherche quelqu'un qui sache coudre."
+    ],
+    [
+     "Superlatif",
+     "le plus beau film que j'aie vu"
+    ],
+    [
+     "Le seul",
+     "le seul qui puisse nous aider"
+    ]
+   ],
+   "why": [
+    "Si l'existence est incertaine, on met le subjonctif."
+   ]
+  },
+  "fr-connecteurs-avances": {
+   "title": "Les connecteurs de l'argumentation",
+   "summary": "Structurer un raisonnement.",
+   "when": [
+    "En effet introduit une explication.",
+    "Or introduit un élément nouveau qui change le raisonnement."
+   ],
+   "form": [
+    [
+     "Expliquer",
+     "en effet · autrement dit · à savoir"
+    ],
+    [
+     "Ajouter",
+     "de plus · en outre · par ailleurs"
+    ],
+    [
+     "Nuancer",
+     "certes… mais · toutefois · néanmoins"
+    ],
+    [
+     "Cause",
+     "étant donné que · d'autant plus que · faute de"
+    ],
+    [
+     "Thème",
+     "quant à · en ce qui concerne"
+    ]
+   ],
+   "why": [
+    "Actuellement signifie « en ce moment ».",
+    "Enfin s'écrit en un mot."
+   ]
+  },
+  "fr-nominalisation": {
+   "title": "La nominalisation",
+   "summary": "Transformer un verbe en nom.",
+   "when": [
+    "À l'écrit, le français préfère souvent le nom au verbe, surtout dans les titres."
+   ],
+   "form": [
+    [
+     "-tion",
+     "augmenter → une augmentation"
+    ],
+    [
+     "-ment",
+     "changer → un changement"
+    ],
+    [
+     "-age",
+     "démarrer → un démarrage"
+    ],
+    [
+     "Sans suffixe",
+     "partir → le départ · arrêter → l'arrêt"
+    ]
+   ],
+   "why": [
+    "Devant une voyelle, on écrit l'.",
+    "Les noms en -ment sont masculins."
+   ]
+  },
+  "fr-conditionnel-presse": {
+   "title": "Le conditionnel journalistique",
+   "summary": "Une information non confirmée.",
+   "when": [
+    "Dans la presse, il signale une information non vérifiée."
+   ],
+   "form": [
+    [
+     "Présent",
+     "Le ministre serait malade."
+    ],
+    [
+     "Passé",
+     "Il y aurait eu trois blessés."
+    ]
+   ],
+   "why": [
+    "Le conditionnel suffit à dire que ce n'est pas confirmé."
+   ]
+  },
+  "fr-passe-simple": {
+   "title": "Le passé simple",
+   "summary": "Le passé du récit écrit.",
+   "when": [
+    "Il ne s'emploie qu'à l'écrit, dans les récits. À l'oral, on emploie le passé composé.",
+    "Il suffit de savoir le reconnaître."
+   ],
+   "form": [
+    [
+     "-er",
+     "il parla · ils parlèrent"
+    ],
+    [
+     "-ir, -re",
+     "il finit · ils finirent"
+    ],
+    [
+     "Irréguliers",
+     "il fut · il eut · il fit · il vint · il vit · il prit · il put"
+    ]
+   ],
+   "why": [
+    "Dans une conversation, il paraît artificiel."
+   ]
+  },
+  "fr-subj-imparfait": {
+   "title": "Le subjonctif imparfait",
+   "summary": "Une forme littéraire.",
+   "when": [
+    "C'est une forme littéraire, remplacée aujourd'hui par le subjonctif présent ou passé.",
+    "Eût suivi d'un participe peut avoir la valeur d'un conditionnel passé."
+   ],
+   "form": [
+    [
+     "Formes",
+     "qu'il fût · qu'il eût · qu'il parlât · qu'il vînt"
+    ],
+    [
+     "Expressions vivantes",
+     "ne fût-ce que · fût-il"
+    ]
+   ],
+   "why": [
+    "En français courant, on emploie le subjonctif présent.",
+    "Avec l'accent, c'est le subjonctif ; sans accent, le passé simple."
+   ]
+  },
+  "fr-registres": {
+   "title": "Les registres de langue",
+   "summary": "Familier, courant, soutenu.",
+   "when": [
+    "L'écart entre l'oral et l'écrit est important en français."
+   ],
+   "form": [
+    [
+     "Ne",
+     "Je sais pas. → Je ne sais pas."
+    ],
+    [
+     "Tu, il",
+     "T'as vu ? · Y a personne. → Tu as vu ? · Il n'y a personne."
+    ],
+    [
+     "Vocabulaire",
+     "bagnole, voiture, automobile · bouffer, manger, se restaurer"
+    ],
+    [
+     "Questions",
+     "Tu fais quoi ? → Que faites-vous ?"
+    ]
+   ],
+   "why": [
+    "Salut est réservé aux proches."
+   ]
+  },
+  "fr-inversion": {
+   "title": "L'inversion du sujet",
+   "summary": "Un tour soutenu.",
+   "when": [
+    "Après peut-être, sans doute, aussi ou à peine en tête de phrase, dans un style soigné.",
+    "On la trouve aussi dans les incises : dit-il."
+   ],
+   "form": [
+    [
+     "Peut-être",
+     "Peut-être a-t-il raison. = Peut-être qu'il a raison."
+    ],
+    [
+     "Aussi",
+     "Aussi avons-nous refusé."
+    ],
+    [
+     "À peine",
+     "À peine était-il sorti que le téléphone sonna."
+    ],
+    [
+     "Incises",
+     "« Entrez », dit-elle."
+    ]
+   ],
+   "why": [
+    "En tête de phrase, peut-être demande que ou l'inversion."
+   ]
+  }
+ }
+}

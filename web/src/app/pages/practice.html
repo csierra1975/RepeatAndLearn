@@ -194,8 +194,10 @@
             <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" tip="Más opciones de esta frase">⋯</summary>
             <div (click)="closeMenu($event, true)">
               @if (!phrase.note) { <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button> }
-              @if (session.hasGrammar() && phrase.text['en']) {
-                <button type="button" (click)="lookInGrammar(phrase)">Ver en la gramática</button>
+              @if (session.grammar(); as target) {
+                @if (phrase.text[target]) {
+                <button type="button" (click)="lookInGrammar(phrase, target)">Ver en la gramática</button>
+                }
               }
               @if (!mixed() && !book()?.standard) {
                 <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>

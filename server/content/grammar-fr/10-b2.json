@@ -1,0 +1,483 @@
+{
+ "id": "b2",
+ "name": "Intermedio alto",
+ "summary": "pasados compuestos, concordancia, matices",
+ "topics": [
+  {
+   "id": "fr-plus-que-parfait",
+   "title": "Pluscuamperfecto",
+   "level": "B1–B2",
+   "summary": "Había comido, se había ido.",
+   "when": [
+    "Para algo anterior a otro momento pasado."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{avoir} o {être} en imperfecto + participio"
+    ],
+    [
+     "Ejemplos",
+     "{j'avais mangé · elle était partie}"
+    ]
+   ],
+   "examples": [
+    [
+     "Quand je suis arrivé, le train était parti.",
+     "Cuando llegué, el tren ya había salido."
+    ],
+    [
+     "J'avais oublié mon passeport.",
+     "Se me había olvidado el pasaporte."
+    ],
+    [
+     "Il n'avait jamais vu la mer.",
+     "Nunca había visto el mar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Quand je suis arrivé, il est déjà parti.",
+     "Quand je suis arrivé, il était déjà parti.",
+     "Lo anterior va en pluscuamperfecto."
+    ]
+   ],
+   "related": [
+    "fr-pc-imparfait",
+    "fr-si-passe"
+   ]
+  },
+  {
+   "id": "fr-si-passe",
+   "title": "Si + pluscuamperfecto",
+   "level": "B2",
+   "summary": "Si lo hubiera sabido, habría venido.",
+   "when": [
+    "Para imaginar un pasado distinto y para lamentarse.",
+    "El condicional pasado solo también expresa reproche: {tu aurais pu appeler}."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{si} + pluscuamperfecto, condicional pasado"
+    ],
+    [
+     "Condicional pasado",
+     "{j'aurais fait · je serais venu}"
+    ],
+    [
+     "Resultado presente",
+     "{Si j'avais étudié, je serais médecin.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Si j'avais su, je serais venu.",
+     "Si lo hubiera sabido, habría venido."
+    ],
+    [
+     "Tu aurais dû me le dire.",
+     "Deberías habérmelo dicho."
+    ],
+    [
+     "Si nous étions partis plus tôt, nous serions déjà arrivés.",
+     "Si hubiéramos salido antes, ya habríamos llegado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Si j'aurais su, je serais venu.",
+     "Si j'avais su, je serais venu.",
+     "Tras {si}, nunca condicional."
+    ]
+   ],
+   "related": [
+    "fr-si-imparfait",
+    "fr-plus-que-parfait"
+   ]
+  },
+  {
+   "id": "fr-futur-anterieur",
+   "title": "Futuro perfecto",
+   "level": "B2",
+   "summary": "Habré terminado.",
+   "when": [
+    "Para algo que estará terminado antes de otro momento futuro, y para suponer."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{avoir} o {être} en futuro + participio"
+    ],
+    [
+     "Con {quand}",
+     "{Quand tu auras fini, appelle-moi.}"
+    ],
+    [
+     "Suposición",
+     "{Il aura raté son train.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Quand j'aurai fini, je t'appellerai.",
+     "Cuando haya terminado, te llamaré."
+    ],
+    [
+     "Dans une heure, ils seront arrivés.",
+     "Dentro de una hora habrán llegado."
+    ],
+    [
+     "Il aura oublié.",
+     "Se le habrá olvidado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Quand j'aie fini, je sortirai.",
+     "Quand j'aurai fini, je sortirai.",
+     "Tras {quand} no va subjuntivo."
+    ]
+   ],
+   "related": [
+    "fr-futur-simple",
+    "fr-plus-que-parfait"
+   ]
+  },
+  {
+   "id": "fr-accord-participe",
+   "title": "Concordancia del participio",
+   "level": "B2",
+   "summary": "Les lettres que j'ai écrites.",
+   "when": [
+    "Con {avoir}, solo concuerda si el complemento directo va delante.",
+    "En los reflexivos no concuerda si el complemento directo va detrás."
+   ],
+   "form": [
+    [
+     "Detrás: no",
+     "{J'ai écrit deux lettres.}"
+    ],
+    [
+     "Delante: sí",
+     "{les lettres que j'ai écrites · je les ai écrites}"
+    ],
+    [
+     "Reflexivos",
+     "{Elle s'est lavée. · Elle s'est lavé les mains.}"
+    ],
+    [
+     "Con {en}: no",
+     "{Des pommes ? J'en ai mangé.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Les photos que tu as prises sont belles.",
+     "Las fotos que has hecho son bonitas."
+    ],
+    [
+     "Ta valise ? Je l'ai mise là.",
+     "¿Tu maleta? La he puesto ahí."
+    ],
+    [
+     "Elle s'est lavé les mains.",
+     "Se ha lavado las manos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "la clé que j'ai perdu",
+     "la clé que j'ai perdue",
+     "{Clé} va delante y es femenina."
+    ],
+    [
+     "Elle s'est lavée les mains.",
+     "Elle s'est lavé les mains.",
+     "El complemento {les mains} va detrás."
+    ]
+   ],
+   "related": [
+    "fr-passe-compose-etre",
+    "fr-cod"
+   ]
+  },
+  {
+   "id": "fr-relatifs-composes",
+   "title": "Relativos con preposición",
+   "level": "B2",
+   "summary": "Con el que, en la que, para quien.",
+   "when": [
+    "Tras preposición: {qui} para personas y {lequel} para cosas."
+   ],
+   "form": [
+    [
+     "Personas",
+     "{la fille avec qui je parle}"
+    ],
+    [
+     "Cosas",
+     "{le stylo avec lequel j'écris}"
+    ],
+    [
+     "Con {à}",
+     "{auquel · à laquelle · auxquels · auxquelles}"
+    ],
+    [
+     "Con {de}",
+     "{duquel · de laquelle · desquels · desquelles}"
+    ],
+    [
+     "Neutro",
+     "{ce à quoi je pense}"
+    ]
+   ],
+   "examples": [
+    [
+     "Voilà la raison pour laquelle je pars.",
+     "Esa es la razón por la que me voy."
+    ],
+    [
+     "C'est un projet auquel je tiens.",
+     "Es un proyecto que me importa mucho."
+    ],
+    [
+     "L'ami chez qui je dors habite ici.",
+     "El amigo en cuya casa duermo vive aquí."
+    ]
+   ],
+   "mistakes": [
+    [
+     "la table sur que j'écris",
+     "la table sur laquelle j'écris",
+     "{Que} no puede ir tras preposición."
+    ],
+    [
+     "le film à lequel je pense",
+     "le film auquel je pense",
+     "{À} y {lequel} se juntan."
+    ]
+   ],
+   "related": [
+    "fr-relatifs",
+    "fr-quel"
+   ]
+  },
+  {
+   "id": "fr-subjonctif-passe",
+   "title": "Subjuntivo pasado",
+   "level": "B2",
+   "summary": "Que haya venido.",
+   "when": [
+    "Para algo ya ocurrido, tras las mismas expresiones que el subjuntivo presente.",
+    "El francés actual no usa «viniera» ni «hubiera venido»: basta con estos dos tiempos."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{avoir} o {être} en subjuntivo + participio"
+    ],
+    [
+     "Ejemplos",
+     "{que j'aie fait · qu'elle soit partie}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je suis content que tu sois venu.",
+     "Me alegro de que hayas venido."
+    ],
+    [
+     "Il est possible qu'elle ait oublié.",
+     "Es posible que se le haya olvidado."
+    ],
+    [
+     "Je voulais que tu viennes.",
+     "Quería que vinieras."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je suis triste que tu es parti.",
+     "Je suis triste que tu sois parti.",
+     "Una emoción lleva subjuntivo."
+    ]
+   ],
+   "related": [
+    "fr-subjonctif",
+    "fr-subjonctif-emplois"
+   ]
+  },
+  {
+   "id": "fr-faire-causatif",
+   "title": "Hacer que otro lo haga",
+   "level": "B2",
+   "summary": "Faire réparer, se faire couper.",
+   "when": [
+    "Para algo que hace otra persona por encargo o por efecto de alguien.",
+    "{Laisser} con infinitivo es «dejar que»."
+   ],
+   "form": [
+    [
+     "Encargo",
+     "{Je fais réparer ma voiture.}"
+    ],
+    [
+     "A uno mismo",
+     "{Je me fais couper les cheveux.}"
+    ],
+    [
+     "Causa",
+     "{Tu m'as fait rire.}"
+    ],
+    [
+     "Sufrir algo",
+     "{Il s'est fait voler son sac.}"
+    ],
+    [
+     "Dejar",
+     "{Laisse-moi parler.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je dois faire réparer mon téléphone.",
+     "Tengo que llevar a arreglar el teléfono."
+    ],
+    [
+     "Elle s'est fait couper les cheveux.",
+     "Se ha cortado el pelo."
+    ],
+    [
+     "Ce film m'a fait pleurer.",
+     "Esa película me hizo llorar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je fais mon frère réparer la voiture.",
+     "Je fais réparer la voiture par mon frère.",
+     "{Faire} y el infinitivo no se separan."
+    ],
+    [
+     "Elle s'est faite couper les cheveux.",
+     "Elle s'est fait couper les cheveux.",
+     "{Fait} no concuerda ante infinitivo."
+    ]
+   ],
+   "related": [
+    "fr-passif",
+    "fr-infinitif"
+   ]
+  },
+  {
+   "id": "fr-concession",
+   "title": "Aunque, a pesar de",
+   "level": "B2",
+   "summary": "bien que, même si, malgré.",
+   "when": [
+    "{Même si} lleva indicativo; {bien que}, subjuntivo; {malgré}, un nombre."
+   ],
+   "form": [
+    [
+     "Aunque",
+     "{même si} + indicativo · {bien que} + subjuntivo"
+    ],
+    [
+     "A pesar de",
+     "{malgré la pluie}"
+    ],
+    [
+     "Por mucho que",
+     "{avoir beau} + infinitivo: {J'ai beau chercher, je ne trouve pas.}"
+    ],
+    [
+     "En cambio",
+     "{en revanche · alors que · tandis que}"
+    ]
+   ],
+   "examples": [
+    [
+     "Même s'il pleut, je sortirai.",
+     "Aunque llueva, saldré."
+    ],
+    [
+     "Malgré le froid, il y a du monde.",
+     "A pesar del frío, hay gente."
+    ],
+    [
+     "J'ai beau essayer, je n'y arrive pas.",
+     "Por mucho que lo intento, no me sale."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Bien qu'il est tard",
+     "Bien qu'il soit tard",
+     "{Bien que} lleva subjuntivo."
+    ],
+    [
+     "malgré que il pleut",
+     "malgré la pluie",
+     "{Malgré} va con un nombre."
+    ]
+   ],
+   "related": [
+    "fr-connecteurs",
+    "fr-subjonctif-emplois"
+   ]
+  },
+  {
+   "id": "fr-discours-passe",
+   "title": "Contar en pasado lo que se dijo",
+   "level": "B2",
+   "summary": "Dijo que vendría.",
+   "when": [
+    "Si el verbo que introduce va en pasado, los demás retroceden un paso, como en español."
+   ],
+   "form": [
+    [
+     "Presente",
+     "→ imperfecto: {Il a dit qu'il était malade.}"
+    ],
+    [
+     "Pasado",
+     "→ pluscuamperfecto: {Il a dit qu'il avait fini.}"
+    ],
+    [
+     "Futuro",
+     "→ condicional: {Il a dit qu'il viendrait.}"
+    ],
+    [
+     "Palabras de tiempo",
+     "{hier → la veille · demain → le lendemain}"
+    ]
+   ],
+   "examples": [
+    [
+     "Elle a dit qu'elle viendrait.",
+     "Dijo que vendría."
+    ],
+    [
+     "Il m'a demandé si j'avais faim.",
+     "Me preguntó si tenía hambre."
+    ],
+    [
+     "On m'a dit que le train était parti.",
+     "Me dijeron que el tren había salido."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il a dit qu'il viendra hier.",
+     "Il a dit hier qu'il viendrait.",
+     "El futuro pasa a condicional."
+    ]
+   ],
+   "related": [
+    "fr-discours-indirect",
+    "fr-conditionnel"
+   ]
+  }
+ ]
+}
