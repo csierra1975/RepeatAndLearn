@@ -44,13 +44,15 @@ export interface AppOptions {
   /** Folder with the ready-made books of situations. */
   situationsDir?: string;
   secureCookie?: boolean;
+  /** Behind a proxy such as Caddy: takes the visitor's address from it. */
+  trustProxy?: boolean;
   /** Folder with the built Angular app; omitted while developing. */
   webRoot?: string;
   logger?: boolean;
 }
 
-export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, secureCookie = false, webRoot, logger = false }: AppOptions) {
-  const app = Fastify({ logger, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
+export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
+  const app = Fastify({ logger, trustProxy, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
 
