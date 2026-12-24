@@ -1,0 +1,77 @@
+{
+ "p0005": [
+  {
+   "es": "Quiero sacar cincuenta euros.",
+   "en": "I want to withdraw fifty euros.",
+   "fr": "Je voudrais retirer cinquante euros."
+  },
+  {
+   "es": "Quiero sacar quinientos euros.",
+   "en": "I want to withdraw five hundred euros.",
+   "fr": "Je voudrais retirer cinq cents euros."
+  }
+ ],
+ "p0004": [
+  {
+   "es": "Quisiera ingresar este cheque.",
+   "en": "I'd like to pay in this cheque.",
+   "fr": "Je voudrais déposer ce chèque."
+  }
+ ],
+ "p0018": [
+  {
+   "es": "Quería cambiar dólares a euros.",
+   "en": "I wanted to change dollars into euros.",
+   "fr": "Je voulais changer des dollars en euros."
+  }
+ ],
+ "p0012": [
+  {
+   "es": "Mi pasaporte ha caducado.",
+   "en": "My passport has expired.",
+   "fr": "Mon passeport est périmé."
+  }
+ ],
+ "p0014": [
+  {
+   "es": "El cajero se ha tragado mi dinero.",
+   "en": "The cash machine has swallowed my money.",
+   "fr": "Le distributeur a avalé mon argent."
+  }
+ ],
+ "p0023": [
+  {
+   "es": "Quiero enviar esta carta.",
+   "en": "I want to send this letter.",
+   "fr": "Je voudrais envoyer cette lettre."
+  }
+ ],
+ "p0024": [
+  {
+   "es": "¿Cuánto cuesta mandarlo a Francia?",
+   "en": "How much does it cost to send it to France?",
+   "fr": "Combien ça coûte de l'envoyer en France ?"
+  }
+ ],
+ "p0031": [
+  {
+   "es": "Tres sellos para América.",
+   "en": "Three stamps for America.",
+   "fr": "Trois timbres pour l'Amérique."
+  }
+ ],
+ "p0032": [
+  {
+   "es": "¿Me da una caja?",
+   "en": "Can I have a box?",
+   "fr": "Vous pouvez me donner une boîte ?"
+  }
+ ],
+ "p0038": [
+  {
+   "es": "Mi carta no ha llegado.",
+   "en": "My letter hasn't arrived.",
+   "fr": "Ma lettre n'est pas arrivée."
+  }
+ ]
+}

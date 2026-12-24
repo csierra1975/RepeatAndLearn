@@ -1,0 +1,142 @@
+[
+ {
+  "id": "billete",
+  "title": {
+   "es": "Comprar un billete",
+   "en": "Buying a ticket",
+   "fr": "Acheter un billet"
+  },
+  "roles": {
+   "a": {
+    "es": "Viajero",
+    "en": "Traveller",
+    "fr": "Voyageur"
+   },
+   "b": {
+    "es": "Empleado",
+    "en": "Staff member",
+    "fr": "Employé"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Un billete para Sevilla, por favor.",
+    "en": "A ticket to Seville, please.",
+    "fr": "Un billet pour Séville, s'il vous plaît."
+   },
+   {
+    "who": "b",
+    "es": "¿Solo ida o ida y vuelta?",
+    "en": "Single or return?",
+    "fr": "Aller simple ou aller-retour ?"
+   },
+   {
+    "who": "a",
+    "es": "Ida y vuelta, volviendo el domingo.",
+    "en": "Return, coming back on Sunday.",
+    "fr": "Aller-retour, retour dimanche."
+   },
+   {
+    "who": "b",
+    "es": "Son cuarenta euros.",
+    "en": "That's forty euros.",
+    "fr": "Ça fait quarante euros."
+   },
+   {
+    "who": "a",
+    "es": "¿Hay descuento para estudiantes?",
+    "en": "Is there a student discount?",
+    "fr": "Y a-t-il une réduction pour les étudiants ?"
+   },
+   {
+    "who": "b",
+    "es": "Sí, con el carné paga treinta.",
+    "en": "Yes, with your card you pay thirty.",
+    "fr": "Oui, avec la carte vous payez trente."
+   },
+   {
+    "who": "a",
+    "es": "¿De qué andén sale?",
+    "en": "Which platform does it leave from?",
+    "fr": "De quel quai part-il ?"
+   },
+   {
+    "who": "b",
+    "es": "Del andén tres, dentro de diez minutos.",
+    "en": "From platform three, in ten minutes.",
+    "fr": "Du quai trois, dans dix minutes."
+   }
+  ]
+ },
+ {
+  "id": "taxi",
+  "title": {
+   "es": "En el taxi",
+   "en": "In the taxi",
+   "fr": "Dans le taxi"
+  },
+  "roles": {
+   "a": {
+    "es": "Viajero",
+    "en": "Traveller",
+    "fr": "Voyageur"
+   },
+   "b": {
+    "es": "Empleado",
+    "en": "Staff member",
+    "fr": "Employé"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Buenos días. ¿Adónde vamos?",
+    "en": "Good morning. Where to?",
+    "fr": "Bonjour. Où allons-nous ?"
+   },
+   {
+    "who": "a",
+    "es": "A esta dirección, por favor.",
+    "en": "To this address, please.",
+    "fr": "À cette adresse, s'il vous plaît."
+   },
+   {
+    "who": "b",
+    "es": "Muy bien. Vamos allá.",
+    "en": "Very well. Off we go.",
+    "fr": "Très bien. C'est parti."
+   },
+   {
+    "who": "a",
+    "es": "¿Cuánto me costará más o menos?",
+    "en": "About how much will it cost?",
+    "fr": "Ça coûtera combien, à peu près ?"
+   },
+   {
+    "who": "b",
+    "es": "Unos quince euros.",
+    "en": "About fifteen euros.",
+    "fr": "Environ quinze euros."
+   },
+   {
+    "who": "a",
+    "es": "Déjeme aquí, por favor.",
+    "en": "Drop me here, please.",
+    "fr": "Déposez-moi ici, s'il vous plaît."
+   },
+   {
+    "who": "b",
+    "es": "Son catorce euros.",
+    "en": "That's fourteen euros.",
+    "fr": "Ça fait quatorze euros."
+   },
+   {
+    "who": "a",
+    "es": "Aquí tiene. ¿Me da un recibo?",
+    "en": "Here you are. Can I have a receipt?",
+    "fr": "Voici. Je peux avoir un reçu ?"
+   }
+  ]
+ }
+]

@@ -1,0 +1,82 @@
+{
+ "p0001": [
+  {
+   "es": "¿Tiene algo para el dolor de muelas?",
+   "en": "Do you have anything for toothache?",
+   "fr": "Avez-vous quelque chose contre le mal de dents ?"
+  },
+  {
+   "es": "¿Tiene algo para el dolor de garganta?",
+   "en": "Do you have anything for a sore throat?",
+   "fr": "Avez-vous quelque chose contre le mal de gorge ?"
+  }
+ ],
+ "p0002": [
+  {
+   "es": "Necesito algo para la fiebre.",
+   "en": "I need something for a fever.",
+   "fr": "J'ai besoin de quelque chose contre la fièvre."
+  },
+  {
+   "es": "Necesito algo para la diarrea.",
+   "en": "I need something for diarrhoea.",
+   "fr": "J'ai besoin de quelque chose contre la diarrhée."
+  }
+ ],
+ "p0008": [
+  {
+   "es": "Tengo una ampolla en la mano.",
+   "en": "I have a blister on my hand.",
+   "fr": "J'ai une ampoule à la main."
+  }
+ ],
+ "p0009": [
+  {
+   "es": "Me he cortado la mano.",
+   "en": "I've cut my hand.",
+   "fr": "Je me suis coupé la main."
+  }
+ ],
+ "p0011": [
+  {
+   "es": "Es para mi hija de dos años.",
+   "en": "It's for my two-year-old daughter.",
+   "fr": "C'est pour ma fille de deux ans."
+  }
+ ],
+ "p0023": [
+  {
+   "es": "Dos veces al día, antes de las comidas.",
+   "en": "Twice a day, before meals.",
+   "fr": "Deux fois par jour, avant les repas."
+  }
+ ],
+ "p0027": [
+  {
+   "es": "Aplíquese la crema tres veces al día.",
+   "en": "Apply the cream three times a day.",
+   "fr": "Appliquez la crème trois fois par jour."
+  }
+ ],
+ "p0028": [
+  {
+   "es": "No tome más de dos al día.",
+   "en": "Don't take more than two a day.",
+   "fr": "N'en prenez pas plus de deux par jour."
+  }
+ ],
+ "p0033": [
+  {
+   "es": "Una caja de aspirinas.",
+   "en": "A box of aspirin.",
+   "fr": "Une boîte d'aspirine."
+  }
+ ],
+ "p0031": [
+  {
+   "es": "¿Puedo tomarlo con leche?",
+   "en": "Can I take it with milk?",
+   "fr": "Puis-je le prendre avec du lait ?"
+  }
+ ]
+}

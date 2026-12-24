@@ -1,0 +1,148 @@
+[
+ {
+  "id": "entrevista",
+  "title": {
+   "es": "La entrevista",
+   "en": "The interview",
+   "fr": "L'entretien"
+  },
+  "roles": {
+   "a": {
+    "es": "Candidato",
+    "en": "Candidate",
+    "fr": "Candidat"
+   },
+   "b": {
+    "es": "Entrevistador",
+    "en": "Interviewer",
+    "fr": "Recruteur"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Buenos días. Hábleme de usted.",
+    "en": "Good morning. Tell me about yourself.",
+    "fr": "Bonjour. Parlez-moi de vous."
+   },
+   {
+    "who": "a",
+    "es": "Estudié administración de empresas.",
+    "en": "I studied business administration.",
+    "fr": "J'ai fait des études de gestion."
+   },
+   {
+    "who": "b",
+    "es": "¿Qué experiencia tiene?",
+    "en": "What experience do you have?",
+    "fr": "Quelle expérience avez-vous ?"
+   },
+   {
+    "who": "a",
+    "es": "He trabajado cinco años de camarero.",
+    "en": "I've worked as a waiter for five years.",
+    "fr": "J'ai travaillé cinq ans comme serveur."
+   },
+   {
+    "who": "b",
+    "es": "¿Cuáles son sus puntos fuertes?",
+    "en": "What are your strengths?",
+    "fr": "Quels sont vos points forts ?"
+   },
+   {
+    "who": "a",
+    "es": "Soy una persona organizada y puntual.",
+    "en": "I'm an organised and punctual person.",
+    "fr": "Je suis quelqu'un d'organisé et de ponctuel."
+   },
+   {
+    "who": "b",
+    "es": "¿Cuándo puede empezar?",
+    "en": "When can you start?",
+    "fr": "Quand pouvez-vous commencer ?"
+   },
+   {
+    "who": "a",
+    "es": "Puedo empezar el lunes.",
+    "en": "I can start on Monday.",
+    "fr": "Je peux commencer lundi."
+   },
+   {
+    "who": "b",
+    "es": "Muy bien. Ya le llamaremos.",
+    "en": "Very good. We'll be in touch.",
+    "fr": "Très bien. Nous vous rappellerons."
+   }
+  ]
+ },
+ {
+  "id": "reunion",
+  "title": {
+   "es": "Una reunión en línea",
+   "en": "An online meeting",
+   "fr": "Une réunion en ligne"
+  },
+  "roles": {
+   "a": {
+    "es": "Candidato",
+    "en": "Candidate",
+    "fr": "Candidat"
+   },
+   "b": {
+    "es": "Entrevistador",
+    "en": "Interviewer",
+    "fr": "Recruteur"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "¿Me oís bien?",
+    "en": "Can you hear me all right?",
+    "fr": "Vous m'entendez bien ?"
+   },
+   {
+    "who": "b",
+    "es": "Sí, te oímos. ¿Empezamos?",
+    "en": "Yes, we can hear you. Shall we start?",
+    "fr": "Oui, on t'entend. On commence ?"
+   },
+   {
+    "who": "a",
+    "es": "Voy a compartir la pantalla.",
+    "en": "I'm going to share my screen.",
+    "fr": "Je vais partager mon écran."
+   },
+   {
+    "who": "b",
+    "es": "Perdona que te interrumpa. ¿Puedes ampliar ese punto?",
+    "en": "Sorry to interrupt. Can you expand on that point?",
+    "fr": "Pardon de t'interrompre. Tu peux développer ce point ?"
+   },
+   {
+    "who": "a",
+    "es": "Claro. Voy un poco retrasado con el informe.",
+    "en": "Sure. I'm a bit behind with the report.",
+    "fr": "Bien sûr. J'ai un peu de retard sur le rapport."
+   },
+   {
+    "who": "b",
+    "es": "¿Para cuándo puede estar?",
+    "en": "When can it be ready?",
+    "fr": "Il peut être prêt quand ?"
+   },
+   {
+    "who": "a",
+    "es": "Lo tendré listo mañana.",
+    "en": "I'll have it ready tomorrow.",
+    "fr": "Ce sera prêt demain."
+   },
+   {
+    "who": "b",
+    "es": "Me parece una buena idea. Quedamos en eso.",
+    "en": "Sounds good. That's agreed then.",
+    "fr": "Ça me paraît bien. C'est entendu."
+   }
+  ]
+ }
+]

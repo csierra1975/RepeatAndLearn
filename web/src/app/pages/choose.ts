@@ -84,8 +84,8 @@ export class ChoosePage implements OnInit {
     !this.checked()
       ? []
       : [
-          ...(this.varied() ? [] : [{ name: 'Variaciones', what: 'Cambias una parte de la frase. De momento, solo en el libro del restaurante.' }]),
-          ...(this.spoken() ? [] : [{ name: 'Conversación', what: 'Un diálogo por papeles. De momento, solo en el libro del restaurante.' }]),
+          ...(this.varied() ? [] : [{ name: 'Variaciones', what: 'Cambias una parte de la frase. Solo en los libros de situaciones.' }]),
+          ...(this.spoken() ? [] : [{ name: 'Conversación', what: 'Un diálogo por papeles. Solo en los libros de situaciones.' }]),
         ],
   );
 

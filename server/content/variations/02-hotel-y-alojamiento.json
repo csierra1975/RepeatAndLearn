@@ -1,0 +1,110 @@
+{
+ "p0001": [
+  {
+   "es": "Quería reservar una habitación doble.",
+   "en": "I'd like to book a double room.",
+   "fr": "Je voudrais réserver une chambre double."
+  },
+  {
+   "es": "Quería reservar dos habitaciones.",
+   "en": "I'd like to book two rooms.",
+   "fr": "Je voudrais réserver deux chambres."
+  }
+ ],
+ "p0003": [
+  {
+   "es": "Una habitación individual para una noche.",
+   "en": "A single room for one night.",
+   "fr": "Une chambre simple pour une nuit."
+  },
+  {
+   "es": "Una habitación doble para una semana.",
+   "en": "A double room for a week.",
+   "fr": "Une chambre double pour une semaine."
+  }
+ ],
+ "p0006": [
+  {
+   "es": "¿Está incluido el aparcamiento?",
+   "en": "Is parking included?",
+   "fr": "Le parking est-il compris ?"
+  },
+  {
+   "es": "¿Está incluida la cena?",
+   "en": "Is dinner included?",
+   "fr": "Le dîner est-il compris ?"
+  }
+ ],
+ "p0009": [
+  {
+   "es": "¿Tienen piscina?",
+   "en": "Do you have a swimming pool?",
+   "fr": "Avez-vous une piscine ?"
+  },
+  {
+   "es": "¿Tienen restaurante?",
+   "en": "Do you have a restaurant?",
+   "fr": "Avez-vous un restaurant ?"
+  }
+ ],
+ "p0023": [
+  {
+   "es": "¿A qué hora se sirve la cena?",
+   "en": "What time is dinner served?",
+   "fr": "À quelle heure est servi le dîner ?"
+  },
+  {
+   "es": "¿A qué hora abre la piscina?",
+   "en": "What time does the pool open?",
+   "fr": "À quelle heure ouvre la piscine ?"
+  }
+ ],
+ "p0026": [
+  {
+   "es": "¿Me pueden despertar a las seis y media?",
+   "en": "Could you wake me at half past six?",
+   "fr": "Pouvez-vous me réveiller à six heures et demie ?"
+  },
+  {
+   "es": "¿Me pueden despertar a las ocho?",
+   "en": "Could you wake me at eight?",
+   "fr": "Pouvez-vous me réveiller à huit heures ?"
+  }
+ ],
+ "p0032": [
+  {
+   "es": "No funciona la televisión.",
+   "en": "The television isn't working.",
+   "fr": "La télévision ne marche pas."
+  },
+  {
+   "es": "No funciona la ducha.",
+   "en": "The shower isn't working.",
+   "fr": "La douche ne marche pas."
+  }
+ ],
+ "p0035": [
+  {
+   "es": "¿Me pueden traer otra almohada?",
+   "en": "Could you bring me another pillow?",
+   "fr": "Pouvez-vous m'apporter un autre oreiller ?"
+  },
+  {
+   "es": "¿Me pueden traer una manta?",
+   "en": "Could you bring me a blanket?",
+   "fr": "Pouvez-vous m'apporter une couverture ?"
+  }
+ ],
+ "p0049": [
+  {
+   "es": "¿Podemos dejar el equipaje hasta las seis?",
+   "en": "Can we leave our luggage until six?",
+   "fr": "Pouvons-nous laisser les bagages jusqu'à six heures ?"
+  },
+  {
+   "es": "¿Puedo dejar la maleta hasta mañana?",
+   "en": "Can I leave my suitcase until tomorrow?",
+   "fr": "Puis-je laisser ma valise jusqu'à demain ?"
+  }
+ ]
+}

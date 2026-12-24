@@ -1,0 +1,148 @@
+[
+ {
+  "id": "presentarse",
+  "title": {
+   "es": "Presentarse",
+   "en": "Introducing yourself",
+   "fr": "Se présenter"
+  },
+  "roles": {
+   "a": {
+    "es": "Quien empieza",
+    "en": "First speaker",
+    "fr": "Première personne"
+   },
+   "b": {
+    "es": "Quien responde",
+    "en": "Second speaker",
+    "fr": "Deuxième personne"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Hola, ¿qué tal?",
+    "en": "Hi, how are you?",
+    "fr": "Salut, ça va ?"
+   },
+   {
+    "who": "b",
+    "es": "Muy bien, ¿y tú?",
+    "en": "Very well, and you?",
+    "fr": "Très bien, et toi ?"
+   },
+   {
+    "who": "a",
+    "es": "Bien, gracias. ¿Cómo te llamas?",
+    "en": "Good, thanks. What's your name?",
+    "fr": "Bien, merci. Comment tu t'appelles ?"
+   },
+   {
+    "who": "b",
+    "es": "Me llamo Carlos. Encantado de conocerte.",
+    "en": "My name is Carlos. Nice to meet you.",
+    "fr": "Je m'appelle Carlos. Enchanté."
+   },
+   {
+    "who": "a",
+    "es": "Igualmente. ¿De dónde eres?",
+    "en": "Nice to meet you too. Where are you from?",
+    "fr": "Enchanté. Tu viens d'où ?"
+   },
+   {
+    "who": "b",
+    "es": "Soy de España. ¿Y tú, dónde vives?",
+    "en": "I'm from Spain. And where do you live?",
+    "fr": "Je viens d'Espagne. Et toi, tu habites où ?"
+   },
+   {
+    "who": "a",
+    "es": "Vivo aquí cerca, en el centro.",
+    "en": "I live near here, in the centre.",
+    "fr": "J'habite près d'ici, au centre-ville."
+   },
+   {
+    "who": "b",
+    "es": "¿A qué te dedicas?",
+    "en": "What do you do?",
+    "fr": "Tu fais quoi dans la vie ?"
+   },
+   {
+    "who": "a",
+    "es": "Soy profesora.",
+    "en": "I'm a teacher.",
+    "fr": "Je suis professeure."
+   }
+  ]
+ },
+ {
+  "id": "quedar",
+  "title": {
+   "es": "Hacer planes",
+   "en": "Making plans",
+   "fr": "Faire des projets"
+  },
+  "roles": {
+   "a": {
+    "es": "Quien empieza",
+    "en": "First speaker",
+    "fr": "Première personne"
+   },
+   "b": {
+    "es": "Quien responde",
+    "en": "Second speaker",
+    "fr": "Deuxième personne"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "¿Tienes planes para el fin de semana?",
+    "en": "Do you have plans for the weekend?",
+    "fr": "Tu as des projets pour le week-end ?"
+   },
+   {
+    "who": "b",
+    "es": "No, todavía no. ¿Por qué?",
+    "en": "No, not yet. Why?",
+    "fr": "Non, pas encore. Pourquoi ?"
+   },
+   {
+    "who": "a",
+    "es": "¿Te apetece tomar algo?",
+    "en": "Do you fancy a drink?",
+    "fr": "Ça te dit d'aller boire un verre ?"
+   },
+   {
+    "who": "b",
+    "es": "Me encantaría, gracias.",
+    "en": "I'd love to, thank you.",
+    "fr": "Avec plaisir, merci."
+   },
+   {
+    "who": "a",
+    "es": "¿A qué hora te viene bien?",
+    "en": "What time suits you?",
+    "fr": "Quelle heure te convient ?"
+   },
+   {
+    "who": "b",
+    "es": "A las ocho. ¿Dónde quedamos?",
+    "en": "At eight. Where shall we meet?",
+    "fr": "À huit heures. On se retrouve où ?"
+   },
+   {
+    "who": "a",
+    "es": "Nos vemos a las ocho en la puerta.",
+    "en": "See you at eight by the door.",
+    "fr": "On se retrouve à huit heures devant l'entrée."
+   },
+   {
+    "who": "b",
+    "es": "Perfecto. ¡Hasta luego!",
+    "en": "Perfect. See you later!",
+    "fr": "Parfait. À tout à l'heure !"
+   }
+  ]
+ }
+]

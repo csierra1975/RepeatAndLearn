@@ -1,0 +1,142 @@
+[
+ {
+  "id": "recado",
+  "title": {
+   "es": "Dejar un recado",
+   "en": "Leaving a message",
+   "fr": "Laisser un message"
+  },
+  "roles": {
+   "a": {
+    "es": "Quien llama",
+    "en": "Caller",
+    "fr": "Appelant"
+   },
+   "b": {
+    "es": "Quien contesta",
+    "en": "Person answering",
+    "fr": "Correspondant"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "¿Dígame?",
+    "en": "Hello?",
+    "fr": "Allô ?"
+   },
+   {
+    "who": "a",
+    "es": "Soy Laura, de la agencia. ¿Podría hablar con el señor López?",
+    "en": "This is Laura, from the agency. Could I speak to Mr López?",
+    "fr": "C'est Laura, de l'agence. Pourrais-je parler à monsieur López ?"
+   },
+   {
+    "who": "b",
+    "es": "Ahora mismo no está. ¿Quiere dejar un recado?",
+    "en": "He isn't here right now. Would you like to leave a message?",
+    "fr": "Il n'est pas là pour le moment. Voulez-vous laisser un message ?"
+   },
+   {
+    "who": "a",
+    "es": "Sí. ¿Puede pedirle que me llame?",
+    "en": "Yes. Can you ask him to call me?",
+    "fr": "Oui. Pouvez-vous lui demander de me rappeler ?"
+   },
+   {
+    "who": "b",
+    "es": "Claro. ¿Cuál es su número?",
+    "en": "Of course. What's your number?",
+    "fr": "Bien sûr. Quel est votre numéro ?"
+   },
+   {
+    "who": "a",
+    "es": "Mi número es el seis, cero, cero.",
+    "en": "My number is six, zero, zero.",
+    "fr": "Mon numéro est le six, zéro, zéro."
+   },
+   {
+    "who": "b",
+    "es": "Muy bien, se lo diré.",
+    "en": "Very well, I'll tell him.",
+    "fr": "Très bien, je le lui dirai."
+   },
+   {
+    "who": "a",
+    "es": "Muchas gracias. Adiós.",
+    "en": "Thank you very much. Goodbye.",
+    "fr": "Merci beaucoup. Au revoir."
+   }
+  ]
+ },
+ {
+  "id": "factura",
+  "title": {
+   "es": "Reclamar una factura",
+   "en": "Querying a bill",
+   "fr": "Contester une facture"
+  },
+  "roles": {
+   "a": {
+    "es": "Quien llama",
+    "en": "Caller",
+    "fr": "Appelant"
+   },
+   "b": {
+    "es": "Quien contesta",
+    "en": "Person answering",
+    "fr": "Correspondant"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Buenos días, ¿en qué puedo ayudarle?",
+    "en": "Good morning, how can I help you?",
+    "fr": "Bonjour, que puis-je faire pour vous ?"
+   },
+   {
+    "who": "a",
+    "es": "Llamo por un problema con mi factura.",
+    "en": "I'm calling about a problem with my bill.",
+    "fr": "J'appelle à propos d'un problème de facture."
+   },
+   {
+    "who": "b",
+    "es": "¿Me da su número de cliente?",
+    "en": "Can I have your customer number?",
+    "fr": "Votre numéro de client, s'il vous plaît ?"
+   },
+   {
+    "who": "a",
+    "es": "Un momento. Me han cobrado de más.",
+    "en": "One moment. I've been overcharged.",
+    "fr": "Un instant. On m'a trop facturé."
+   },
+   {
+    "who": "b",
+    "es": "Lo vamos a revisar. No cuelgue, por favor.",
+    "en": "We'll check it. Please hold.",
+    "fr": "Nous allons vérifier. Ne quittez pas, s'il vous plaît."
+   },
+   {
+    "who": "a",
+    "es": "No le oigo bien.",
+    "en": "I can't hear you very well.",
+    "fr": "Je vous entends mal."
+   },
+   {
+    "who": "b",
+    "es": "Decía que le devolveremos el dinero.",
+    "en": "I was saying we'll refund you.",
+    "fr": "Je disais que nous allons vous rembourser."
+   },
+   {
+    "who": "a",
+    "es": "Perfecto, muchas gracias.",
+    "en": "Perfect, thank you very much.",
+    "fr": "Parfait, merci beaucoup."
+   }
+  ]
+ }
+]

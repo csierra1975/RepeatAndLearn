@@ -1,0 +1,80 @@
+{
+ "p0004": [
+  {
+   "es": "¿Cómo se va al aeropuerto?",
+   "en": "How do I get to the airport?",
+   "fr": "Comment aller à l'aéroport ?"
+  },
+  {
+   "es": "¿Cómo se va al centro?",
+   "en": "How do I get to the centre?",
+   "fr": "Comment aller au centre-ville ?"
+  }
+ ],
+ "p0005": [
+  {
+   "es": "¿Dónde está la parada de autobús?",
+   "en": "Where is the bus stop?",
+   "fr": "Où est l'arrêt de bus ?"
+  },
+  {
+   "es": "¿Dónde está la oficina de turismo?",
+   "en": "Where is the tourist office?",
+   "fr": "Où est l'office de tourisme ?"
+  }
+ ],
+ "p0006": [
+  {
+   "es": "¿Hay un cajero por aquí cerca?",
+   "en": "Is there a cash machine near here?",
+   "fr": "Y a-t-il un distributeur près d'ici ?"
+  },
+  {
+   "es": "¿Hay un supermercado por aquí cerca?",
+   "en": "Is there a supermarket near here?",
+   "fr": "Y a-t-il un supermarché près d'ici ?"
+  }
+ ],
+ "p0008": [
+  {
+   "es": "Estoy buscando el hotel.",
+   "en": "I'm looking for the hotel.",
+   "fr": "Je cherche l'hôtel."
+  }
+ ],
+ "p0016": [
+  {
+   "es": "Gire a la derecha en el semáforo.",
+   "en": "Turn right at the traffic lights.",
+   "fr": "Tournez à droite au feu."
+  }
+ ],
+ "p0017": [
+  {
+   "es": "Tome la primera calle a la izquierda.",
+   "en": "Take the first street on the left.",
+   "fr": "Prenez la première rue à gauche."
+  }
+ ],
+ "p0022": [
+  {
+   "es": "Está enfrente de la estación.",
+   "en": "It's opposite the station.",
+   "fr": "C'est en face de la gare."
+  }
+ ],
+ "p0023": [
+  {
+   "es": "Está al lado del museo.",
+   "en": "It's next to the museum.",
+   "fr": "C'est à côté du musée."
+  }
+ ],
+ "p0028": [
+  {
+   "es": "Son unos cinco minutos andando.",
+   "en": "It's about a five minute walk.",
+   "fr": "C'est à environ cinq minutes à pied."
+  }
+ ]
+}
