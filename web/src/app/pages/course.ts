@@ -1,13 +1,15 @@
-import { Component, OnInit, effect, inject, input, signal, untracked } from '@angular/core';
+import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Course, Courses, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { Notebook, Summary } from '../notebook';
+import { BookProgress, Progress, STATES, stateOf, sum } from '../progress';
+import { TodayReview } from '../today-review';
 
 /** Inside an aprendizaje: its books, and the notebook and review of its language. */
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [LanguagePair, RouterLink, TodayReview],
   template: `
     <div class="page">
       <a class="link back" routerLink="/">Volver al inicio</a>
@@ -19,44 +21,48 @@ import { Notebook, Summary } from '../notebook';
             <p class="hint">Nivel {{ levelName(current.level) }} · {{ books().length === 1 ? '1 libro' : books().length + ' libros' }}</p>
             <app-language-pair />
           </div>
-          <div class="row">
-            @if (session.grammar()) { <a class="link" routerLink="/gramatica">Gramática</a> }
-            <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
-            <a class="button" routerLink="/cuaderno">Mi cuaderno</a>
-          </div>
+          <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
         </div>
+
+        @if (books().length) {
+          <section class="panel stack" aria-label="Lo que llevas">
+            <div class="row between">
+              <h2>Llevas un {{ total().percent }} %</h2>
+              @if (total().booksMastered) { <span class="badge">{{ total().booksMastered }} de {{ books().length }} libros superados</span> }
+            </div>
+            <progress class="bar-progress" [value]="total().percent" max="100" [attr.aria-label]="total().percent + ' % hecho'"></progress>
+            <p class="hint">{{ total().done }} de {{ total().pages }} páginas hechas · {{ total().mastered }} superadas</p>
+          </section>
+          <ul class="legend" aria-label="Colores">
+            @for (state of states; track state.id) { <li><span [class]="'swatch ' + state.id"></span>{{ state.name }}</li> }
+          </ul>
+        }
 
         @if (notebook(); as mine) {
           @if (mine.review.failed || mine.review.favorites || mine.review.words || mine.today) {
-            <section class="today" aria-label="Repaso de hoy">
-              <div>
-                <h2>Repaso de hoy en {{ session.languageName(current.language).toLowerCase() }}</h2>
-                <p>{{ reviewText(mine) }}</p>
-                <progress [value]="mine.today" [max]="mine.goal">{{ mine.today }}</progress>
-                <p class="small">Objetivo diario: {{ mine.today }} de {{ mine.goal }}@if (mine.streak) { · racha de {{ mine.streak === 1 ? '1 día' : mine.streak + ' días' }} }</p>
-              </div>
-              @if (mine.review.failed || mine.review.favorites) {
-                <a class="button" routerLink="/cuaderno/practicar/repaso">Empezar el repaso</a>
-              } @else if (mine.review.words) {
-                <a class="button" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', tarjetas: 1 }">Repasar las palabras</a>
-              }
-            </section>
+            <app-today-review [summary]="mine" />
           }
         }
 
         <h2>Elige con qué libro empezar</h2>
         <ul class="books">
           @for (book of books(); track book.id) {
+            @let far = progressOf(book.id);
             <li>
-              <a class="book" [class]="book.level" [routerLink]="['/libros', book.id]" [queryParams]="{ aprendizaje: current.id }">
-                <span>{{ book.standard ? 'situación' : levelName(book.level) }}</span>
-                <span class="book-title">{{ book.standard ? book.title : name(book) }}</span>
-                <span>{{ book.phraseCount }} frases
-                  @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
-                    <br />{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}
-                  }
-                  @if (book.due) { <br /><strong>{{ book.due }} para repasar hoy</strong> }
+              <a class="progress-card" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
+                <span class="row between"><strong>{{ book.standard ? book.title : name(book) }}</strong><span class="badge">{{ stateOf(far).name }}</span></span>
+                <span>{{ book.phraseCount }} frases · {{ book.standard ? 'situación' : levelName(book.level) }}</span>
+                @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
+                  <span>{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}</span>
+                }
+                <progress [value]="far.done" [max]="far.pages || 1" [attr.aria-label]="far.done + ' de ' + far.pages + ' páginas'"></progress>
+                <span>
+                  @if (stateOf(far).id === 'superado') { {{ far.mastered }} de {{ far.pages }} páginas superadas }
+                  @else if (stateOf(far).id === 'repasado') { {{ far.done }} de {{ far.pages }} páginas hechas · te falta superarlas }
+                  @else if (far.done) { {{ far.done }} de {{ far.pages }} páginas hechas }
+                  @else { Sin empezar }
                 </span>
+                @if (book.due) { <strong>{{ book.due }} para repasar hoy</strong> }
               </a>
             </li>
           } @empty {
@@ -87,6 +93,11 @@ export class CoursePage implements OnInit {
   protected readonly books = signal<Book[]>([]);
   protected readonly notebook = signal<Summary | null>(null);
   protected readonly deleting = signal(false);
+  private readonly progressApi = inject(Progress);
+  private readonly progress = signal<BookProgress[]>([]);
+  protected readonly total = computed(() => sum(this.progress()));
+  protected readonly states = STATES;
+  protected readonly stateOf = stateOf;
   protected readonly error = signal('');
   protected readonly name = bookName;
   protected readonly levelName = levelName;
@@ -114,7 +125,12 @@ export class CoursePage implements OnInit {
   }
 
   private async load() {
-    const [course, notebook] = await Promise.all([this.courses.get(this.id()), this.notebooks.summary()]);
+    const [course, notebook, progress] = await Promise.all([
+      this.courses.get(this.id()),
+      this.notebooks.summary(),
+      this.progressApi.courses(),
+    ]);
+    this.progress.set(progress.find((one) => one.id === course.id)?.books ?? []);
     this.course.set(course);
     this.books.set(course.books);
     this.notebook.set(notebook);
@@ -129,14 +145,8 @@ export class CoursePage implements OnInit {
     }
   }
 
-  protected reviewText({ review }: Summary) {
-    const count = (total: number, one: string, many: string) => (total ? [`${total} ${total === 1 ? one : many}`] : []);
-    const parts = [
-      ...count(review.failed, 'frase que toca repasar', 'frases que toca repasar'),
-      ...count(review.favorites, 'favorita', 'favoritas'),
-      ...count(review.words, 'palabra', 'palabras'),
-    ];
-    return parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' y $1') : 'Hoy no te queda nada pendiente.';
+  protected progressOf(id: string): BookProgress {
+    return this.progress().find((book) => book.id === id) ?? { id, pages: 0, done: 0, mastered: 0 };
   }
 
   protected remove() {

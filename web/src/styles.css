@@ -610,3 +610,60 @@ main { flex: 1 0 auto; }
 .document :is(ul, ol) { margin: 0; padding-left: 22px; }
 .document li + li { margin-top: 8px; }
 .document :is(th, td) { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; font-size: 15px; white-space: normal; overflow-wrap: normal; }
+
+/* The four parts of the application: a bar at the bottom on phones and a line at the top elsewhere. */
+app-nav { order: -1; }
+.tabbar { display: flex; justify-content: center; gap: 8px; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
+.tabbar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 14px; color: var(--muted); font-weight: 600; text-decoration: none; }
+.tabbar a.on { color: var(--link); background: var(--soft); font-weight: 800; }
+@media (max-width: 700px) {
+  .tabbar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; gap: 0; padding: 0 0 env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid var(--line); }
+  .tabbar a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 0; border-radius: 0; font-size: 12px; }
+  .tabbar a.on { background: none; }
+  app-root:has(.tabbar) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  html:has(.tabbar) { scroll-padding-bottom: 70px; }
+}
+
+.page.narrow-page { max-width: 640px; }
+.badge { white-space: nowrap; }
+.today.continue h2 { font-size: 22px; }
+
+/* How far a book or an aprendizaje is: a colour and always its name too. */
+.progress-card { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 18px 20px; border-radius: 20px; border: 1.5px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
+.progress-card .row { flex-wrap: nowrap; align-items: flex-start; gap: 10px; }
+.progress-card strong.book-title { font-size: 24px; }
+.progress-card .badge { padding: 2px 8px; border-radius: 8px; background: var(--card); color: var(--ink); font-size: 13px; font-weight: 700; }
+.marcha { --state: var(--warn-bg); }
+.repasado { --state: color-mix(in srgb, #3b82f6 22%, var(--card)); }
+.superado { --state: var(--good-bg); }
+.progress-card:is(.marcha, .repasado, .superado) { background: var(--state); }
+.progress-card.nuevo .badge { background: var(--soft); }
+.progress-card progress, .bar-progress, .ear-bar { display: block; width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+:is(.progress-card progress, .bar-progress)::-webkit-progress-bar { background: transparent; }
+:is(.progress-card progress, .bar-progress)::-webkit-progress-value { background: var(--brand); }
+:is(.progress-card progress, .bar-progress)::-moz-progress-bar { background: var(--brand); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 4px; border: 1.5px solid var(--line); background: var(--state, var(--card)); }
+
+/* Choosing what to do with a book. */
+.modes { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.modes a, .modes .later { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 20px; background: var(--card); color: var(--ink); text-decoration: none; }
+.modes a { border: 1.5px solid var(--line); }
+.modes strong { font-size: 20px; }
+.modes .later { color: var(--muted); border: 1.5px dashed var(--line); }
+
+/* «Oído» sits in the same panel as the trainer, alone on the page. */
+.trainer.ear { order: 0; flex: none; position: static; }
+.trainer.ear form { align-items: stretch; }
+.count { min-width: 40px; font: 800 30px/1 var(--display); }
+
+.options summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.options > div { padding-top: 6px; }
+/* On phones the play button comes first and how to practise, right under it. */
+@media (max-width: 700px) {
+  .practising .practice { display: contents; }
+  .practising .trainer { order: 1; flex: none; }
+  .practising .controls { order: 2; gap: 4px; }
+  .practising .practice > .list { order: 3; flex: none; }
+  .practising .summary { order: 4; }
+}

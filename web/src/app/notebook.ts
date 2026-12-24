@@ -62,7 +62,8 @@ export class Notebook {
   private readonly http = inject(HttpClient);
 
   summary = () => firstValueFrom(this.http.get<Summary>('/api/notebook', { params: { day: localDay() } }));
-  review = () => firstValueFrom(this.http.get<SavedPhrase[]>('/api/review', { params: { day: localDay() } }));
+  review = (only?: 'failed' | 'favorites') =>
+    firstValueFrom(this.http.get<SavedPhrase[]>('/api/review', { params: { day: localDay(), ...(only && { only }) } }));
   practised = (count: number) => firstValueFrom(this.http.post('/api/activity', { count, day: localDay() }));
   favorites = () => firstValueFrom(this.http.get<{ phrases: SavedPhrase[]; items: SavedItem[] }>('/api/favorites'));
   setFavorite = (phraseId: string, favorite: boolean) =>

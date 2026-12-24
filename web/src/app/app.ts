@@ -1,18 +1,22 @@
 import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { Session } from './api';
 import { Footer } from './footer';
+import { AppNav } from './nav';
 
 @Component({
-  imports: [Footer, RouterOutlet],
+  imports: [AppNav, Footer, RouterOutlet],
   selector: 'app-root',
   template: `
+    @if (session.profile()) { <app-nav /> }
     <main><router-outlet /></main>
     @if (footer()) { <app-footer /> }
   `,
 })
 export class App {
   private readonly router = inject(Router);
+  protected readonly session = inject(Session);
   /** Not while practising, where it would only distract, nor before there is a page above it. */
   protected readonly footer = signal(false);
   private path = '';
