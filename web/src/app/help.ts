@@ -29,18 +29,21 @@ export class Help implements OnInit {
   }
 
   protected toggled(event: Event) {
-    const { open } = event.target as HTMLDetailsElement;
+    this.set((event.target as HTMLDetailsElement).open);
+  }
+
+  protected close() {
+    this.set(false);
+    // The button pressed disappears, so the focus goes to what opens the explanation again.
+    this.host.nativeElement.querySelector('summary')!.focus();
+  }
+
+  private set(open: boolean) {
     this.open.set(open);
     try {
       localStorage.setItem(`help-${this.name()}`, open ? 'open' : 'closed');
     } catch {
       // Nothing to remember it in.
     }
-  }
-
-  protected close() {
-    this.open.set(false);
-    // The button pressed disappears, so the focus goes to what opens the explanation again.
-    this.host.nativeElement.querySelector('summary')!.focus();
   }
 }
