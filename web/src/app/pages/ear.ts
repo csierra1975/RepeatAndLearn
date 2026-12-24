@@ -5,6 +5,7 @@ import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { rememberPractice } from '../last-practice';
 import { Notebook } from '../notebook';
+import { Transcription, TranscriptionSwitch } from '../transcriptions';
 import { EarMark, Progress } from '../progress';
 
 /**
@@ -12,7 +13,7 @@ import { EarMark, Progress } from '../progress';
  * say what it means to yourself and give your own verdict.
  */
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [LanguagePair, RouterLink, Transcription, TranscriptionSwitch],
   template: `
     <div class="page narrow-page">
       <nav class="row between">
@@ -25,6 +26,7 @@ import { EarMark, Progress } from '../progress';
           <span class="hint">Oído@if (data(); as page) { · @if (only()) { las que se te resisten } @else { página {{ page.page }} de {{ page.pages }} } }</span>
           <h1>{{ current.standard ? current.title : name(current) }}</h1>
           <app-language-pair (changed)="restart()" />
+          <app-transcription-switch />
         </div>
         @if (phrase(); as one) {
           <section class="trainer ear" aria-label="Oído">
@@ -44,6 +46,7 @@ import { EarMark, Progress } from '../progress';
               <button type="button" (click)="revealed.set(true)">No escribir: ver la respuesta</button>
             } @else {
               <p class="big" [lang]="learn()">{{ one.text[learn()] }}</p>
+              <app-transcription [text]="one.text[learn()]!" [lang]="learn()" />
               <p [lang]="speak()">{{ one.text[speak()] }}</p>
               @if (mark(); as result) {
                 <p class="words" [lang]="learn()">

@@ -4,6 +4,7 @@ import { Book, Books, Courses, Grade, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
+import { Transcription, TranscriptionSwitch } from '../transcriptions';
 import { Dialogue, EarMark, Progress } from '../progress';
 
 /**
@@ -11,7 +12,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
  * by the app; on their turn they see what to say in their own language, say or write it and check.
  */
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [LanguagePair, RouterLink, Transcription, TranscriptionSwitch],
   template: `
     <div class="page narrow-page">
       <nav class="row between">
@@ -24,6 +25,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
           <span class="hint">Conversación</span>
           <h1>{{ current.standard ? current.title : name(current) }}</h1>
           <app-language-pair (changed)="changedLanguages()" />
+          <app-transcription-switch />
         </div>
         @if (dialogue(); as talk) {
           <div class="row between">
@@ -36,6 +38,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
                 <div class="phrase">
                   <span class="hint">{{ line.who === role() ? 'Tú' : talk.roles[line.who] }}</span>
                   <span [lang]="learn()">{{ line.target }}</span>
+                  <app-transcription [text]="line.target" [lang]="learn()" />
                   <span class="hint" [lang]="speak()">{{ line.source }}</span>
                 </div>
                 <button type="button" class="icon" aria-label="Escuchar" (click)="play($index)">▶</button>
@@ -57,6 +60,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
                 <button type="button" (click)="reveal()">Ya la he dicho: ver la respuesta</button>
               } @else {
                 <p class="big" [lang]="learn()">{{ mine.target }}</p>
+                <app-transcription [text]="mine.target" [lang]="learn()" />
                 <button type="button" (click)="play(index())">▶ Escuchar la respuesta</button>
                 @if (mark(); as result) {
                   <p class="words" [lang]="learn()">

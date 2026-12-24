@@ -2,6 +2,7 @@
 
 whisper  POST /transcribe?lang=en   body: WAV      -> {"text": "..."}
 piper    POST /synthesize           body: {"lang": "es", "text": "Hola"} -> WAV
+         POST /phonemize            body: {"lang": "en", "texts": ["Hello"]} -> {"ipa": ["həlˈəʊ"]}
 Both     GET  /health
 
 Models are downloaded into MODELS_DIR the first time. Recordings are only held in memory.
@@ -83,6 +84,15 @@ class Handler(BaseHTTPRequestHandler):
                     )
                     text = " ".join(segment.text.strip() for segment in segments).strip()
                 return self.reply(200, {"text": text})
+            if MODE == "piper" and url.path == "/phonemize":
+                request = json.loads(body)
+                voice = model.get(request["lang"])
+                if voice is None:
+                    return self.reply(404, {"error": "no voice"})
+                # The same pronunciation the voice reads with. It gives back a list of sounds per sentence.
+                with lock:
+                    ipa = [" ".join("".join(part) for part in voice.phonemize(text)) for text in request["texts"]]
+                return self.reply(200, {"ipa": ipa})
             if MODE == "piper" and url.path == "/synthesize":
                 request = json.loads(body)
                 voice = model.get(request["lang"])
