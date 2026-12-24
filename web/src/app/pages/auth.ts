@@ -8,6 +8,7 @@ import { Session, errorMessage } from '../api';
     <div class="page narrow">
       <span class="brand">RepeatAndLearn</span>
       <h1>{{ creating() ? 'Crear cuenta' : 'Entrar' }}</h1>
+      <p>Aprende idiomas repitiendo frases en voz alta, con gramática, un cuaderno para tus dudas y vocabulario, y estadísticas de tu progreso.</p>
       <form (submit)="submit($event)" class="stack">
         <label class="field">
           <span>Correo electrónico</span>

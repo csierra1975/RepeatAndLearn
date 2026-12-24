@@ -18,9 +18,11 @@ import { microphone } from '../mic';
 import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, levelName } from '../book-name';
+import { Help } from '../help';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
 import { Grammar, Match } from '../grammar-api';
+import { Tip } from '../tip';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
 
@@ -47,7 +49,7 @@ type Dialog =
   | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
-  imports: [NgTemplateOutlet, LanguagePair, RouterLink, WordCard, Words],
+  imports: [Help, NgTemplateOutlet, LanguagePair, RouterLink, Tip, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {
@@ -78,6 +80,8 @@ export class PracticePage implements OnInit {
   );
   protected readonly data = signal<PhrasePage | null>(null);
   protected readonly shown = signal<ReadonlySet<string>>(new Set());
+  /** The ones shown because their answer has sounded, not because someone asked to see them. */
+  private readonly heard = new Set<string>();
   /** Phrases whose note is unfolded. */
   protected readonly notes = signal(new Set<string>());
   protected readonly dialog = signal<Dialog | null>(null);
@@ -117,6 +121,11 @@ export class PracticePage implements OnInit {
     return !!book && (book.languages[this.otherLanguage()] ?? 0) < book.phraseCount;
   });
 
+  protected readonly steps = [
+    { name: 'Escucha', tip: 'Suena la frase en el idioma de partida' },
+    { name: 'Tu turno', tip: 'Una pausa para que digas la frase en el idioma que aprendes' },
+    { name: 'Compara', tip: 'Suena la respuesta y se muestra escrita' },
+  ];
   protected readonly rhythms = RHYTHMS;
   protected readonly custom = CUSTOM;
   protected readonly order = signal<'ordered' | 'random' | 'review'>('ordered');
@@ -135,8 +144,15 @@ export class PracticePage implements OnInit {
     {
       turn: (track, seconds, answer, signal) =>
         this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
-      finished: () => void this.finishRun(),
-      practised: () => void this.notebook.practised(1).catch(() => {}),
+      finished: () => {
+        void this.finishRun();
+        this.finishListening();
+      },
+      practised: (track) => {
+        this.showHeard(track.id);
+        if (!this.session.profile()!.correction) this.listened.add(track.id);
+        void this.notebook.practised(1).catch(() => {});
+      },
     },
   );
   private readonly mic = microphone();
@@ -149,6 +165,8 @@ export class PracticePage implements OnInit {
   /** Phrases paused or looked at before answering. */
   private readonly paused = new Set<string>();
   private readonly peeked = new Set<string>();
+  /** Phrases gone through with «Solo escuchar» since the page was last counted. */
+  private readonly listened = new Set<string>();
   /** Phrases that can be practised: they have a text in both languages. */
   private readonly tracks = computed<Track[]>(() => {
     const speak = this.speak();
@@ -275,6 +293,7 @@ export class PracticePage implements OnInit {
   private onPlayback(state: PlayerState) {
     const before = this.playback();
     this.playback.set(state);
+    if (state.step === 'listen' && state.seq !== before.seq) this.hideHeard(state);
     if (state.playing !== before.playing) {
       void this.keepAwake(state.playing);
       // The microphone is only open while a page is being practised.
@@ -284,6 +303,31 @@ export class PracticePage implements OnInit {
       const id = this.tracks()[state.index]?.id;
       document.getElementById(`phrase-${id}`)?.scrollIntoView({ block: 'nearest' });
     }
+  }
+
+  /** Once the answer has sounded there is no point in hiding its text. */
+  private showHeard(id: string) {
+    if (this.shown().has(id)) return;
+    this.heard.add(id);
+    this.shown.update((shown) => new Set(shown).add(id));
+  }
+
+  /** Practising a phrase again hides its answer again, and those still to come, unless someone asked to see them. */
+  private hideHeard({ index, single }: PlayerState) {
+    const again = this.tracks()
+      .slice(index, single ? index + 1 : undefined)
+      .filter((track) => this.heard.delete(track.id));
+    if (!again.length) return;
+    this.shown.update((shown) => {
+      const next = new Set(shown);
+      for (const { id } of again) next.delete(id);
+      return next;
+    });
+  }
+
+  private setShown(ids: string[]) {
+    this.heard.clear();
+    this.shown.set(new Set(ids));
   }
 
   /** Keeps the screen on while a page sounds; phones stop the audio when it goes off. */
@@ -307,6 +351,7 @@ export class PracticePage implements OnInit {
     this.summary.set(null);
     this.paused.clear();
     this.peeked.clear();
+    this.listened.clear();
   }
 
   private setResult(id: string, result: VoiceResult | 'pending' | 'failed') {
@@ -335,7 +380,11 @@ export class PracticePage implements OnInit {
     }
     this.run ??= {
       id: this.books
-        .startRun(this.mixed() ? null : this.id(), !this.mixed() && this.order() === 'ordered' ? this.data()!.page : null)
+        .startRun(
+          this.mixed() ? null : this.id(),
+          !this.mixed() && this.order() === 'ordered' ? this.data()!.page : null,
+          this.session.course()?.id,
+        )
         .then((run) => run.runId),
       pauses: 0,
       uploads: [],
@@ -365,6 +414,16 @@ export class PracticePage implements OnInit {
     if (this.run !== run) return;
     this.run = null;
     await this.attempt(async () => this.summary.set(await this.books.finishRun(await run.id, run.pauses)));
+  }
+
+  /** Counts a page gone through whole, in order and without the voice correction. */
+  private finishListening() {
+    const page = this.data()!.page;
+    if (this.mixed() || this.order() !== 'ordered' || this.only()) return;
+    if (!this.tracks().every((track) => this.listened.has(track.id))) return;
+    this.listened.clear();
+    // Like the daily goal, a failure here does not interrupt the practice.
+    this.books.listened(this.id(), page, this.session.course()?.id).catch(() => {});
   }
 
   protected repeatMissing(ids: string[]) {
@@ -458,12 +517,7 @@ export class PracticePage implements OnInit {
     if (this.frases()) this.only.set(new Set(this.frases()!.split(',')));
     const page = Number(this.pagina());
     void this.attempt(async () => {
-      const id = this.aprendizaje();
-      if (id && this.session.course()?.id !== id) {
-        const course = await this.courses.get(id);
-        await this.session.practise(course.baseLanguage, course.language);
-        this.session.course.set(course);
-      }
+      await this.courses.enter(this.aprendizaje());
       await this.load(Number.isInteger(page) && page > 0 ? page : 1);
     });
   }
@@ -516,7 +570,7 @@ export class PracticePage implements OnInit {
   }
 
   protected goTo(page: number) {
-    this.shown.set(new Set());
+    this.setShown([]);
     this.only.set(null);
     this.newSession();
     void this.attempt(() => this.load(page));
@@ -525,6 +579,7 @@ export class PracticePage implements OnInit {
   protected reveal(id: string) {
     const step = this.playback().step;
     if (!this.shown().has(id) && this.current()?.id === id && (step === 'listen' || step === 'turn')) this.peeked.add(id);
+    this.heard.delete(id);
     this.shown.update((shown) => {
       const next = new Set(shown);
       if (!next.delete(id)) next.add(id);
@@ -533,11 +588,11 @@ export class PracticePage implements OnInit {
   }
 
   protected toggleAll() {
-    this.shown.set(new Set(this.allShown() ? [] : this.data()!.phrases.map((phrase) => phrase.id)));
+    this.setShown(this.allShown() ? [] : this.data()!.phrases.map((phrase) => phrase.id));
   }
 
   protected hideAll() {
-    this.shown.set(new Set());
+    this.setShown([]);
   }
 
   /** What the guide has about an English phrase. */

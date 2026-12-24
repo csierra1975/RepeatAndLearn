@@ -156,6 +156,35 @@ export interface Stats {
   next: { kind: 'review' | 'new'; page: number } | { kind: 'done'; page: null };
   /** Only pages with a complete attempt. */
   pages: PageStats[];
+  /** Pages gone through with «Solo escuchar», and how many times. */
+  listened: { page: number; times: number }[];
+}
+
+export type BookState = 'nuevo' | PageState;
+export interface CourseStats {
+  total: number;
+  good: number;
+  weekAgo: number | null;
+  line: { day: string; good: number }[];
+  /** The place in `books` of the one to go on with, and its page. */
+  next: { book: number; page: number | null } | null;
+  books: {
+    id: string;
+    title: string;
+    number: number;
+    standard: boolean;
+    state: BookState;
+    total: number;
+    good: number;
+    pageCount: number;
+    pagesDone: number;
+    pagesMastered: number;
+    attempts: number;
+    /** Pages gone through with «Solo escuchar». */
+    listens: number;
+    hardPages: number[];
+    line: number[];
+  }[];
 }
 
 /** Today in the person's time zone, as YYYY-MM-DD. */
@@ -330,8 +359,11 @@ export class Books {
     firstValueFrom(
       this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { order: 'review', day: localDay(), practice: true } }),
     );
-  startRun = (bookId: string | null, page: number | null) =>
-    firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page }));
+  startRun = (bookId: string | null, page: number | null, courseId?: string) =>
+    firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page, courseId }));
+  /** A whole page gone through with «Solo escuchar». */
+  listened = (bookId: string, page: number, courseId?: string) =>
+    firstValueFrom(this.http.post('/api/listens', { bookId, page, courseId }));
   sendVoice = (runId: string, phraseId: string, audio: Blob | null, penalties: { paused: boolean; peeked: boolean }) =>
     firstValueFrom(
       this.http.post<VoiceResult>(`/api/runs/${runId}/voice/${phraseId}`, audio, {
@@ -341,10 +373,11 @@ export class Books {
     );
   finishRun = (runId: string, pauses: number) =>
     firstValueFrom(this.http.post<RunSummary>(`/api/runs/${runId}/finish`, { pauses }));
-  stats = (id: string) =>
+  /** Of a book within an aprendizaje; without one, of everything practised in it. */
+  stats = (id: string, course?: string) =>
     firstValueFrom(
       this.http.get<Stats>(`/api/books/${id}/stats`, {
-        params: { day: localDay(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+        params: { day: localDay(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone, ...(course && { course }) },
       }),
     );
   /** A mix of the whole book; without `limit`, all of it. */
@@ -384,6 +417,21 @@ export class Books {
 @Injectable({ providedIn: 'root' })
 export class Courses {
   private readonly http = inject(HttpClient);
+  private readonly session = inject(Session);
+
+  stats = (id: string) =>
+    firstValueFrom(
+      this.http.get<CourseStats>(`/api/courses/${encodeURIComponent(id)}/stats`, {
+        params: { day: localDay(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+      }),
+    );
+  /** Goes into the aprendizaje of an address, unless already inside. */
+  async enter(id: string | undefined) {
+    if (!id || this.session.course()?.id === id) return;
+    const course = await this.get(id);
+    await this.session.practise(course.baseLanguage, course.language);
+    this.session.course.set(course);
+  }
 
   list = () => firstValueFrom(this.http.get<Course[]>('/api/courses'));
   get = (id: string) =>

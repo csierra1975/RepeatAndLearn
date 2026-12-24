@@ -1,11 +1,13 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Course, Courses, Session, errorMessage } from '../api';
+import { CourseHelp } from '../course-help';
+import { Help } from '../help';
 import { bookName, levelName } from '../book-name';
 
 /** The first screen: the aprendizajes, the person's books and the books of situations. */
 @Component({
-  imports: [RouterLink],
+  imports: [CourseHelp, Help, RouterLink],
   template: `
     <div class="page">
       <header class="row between">
@@ -18,12 +20,22 @@ import { bookName, levelName } from '../book-name';
 
       <p role="alert" class="error">{{ error() }}</p>
 
+      <app-help name="inicio" heading="Qué puedes hacer en RepeatAndLearn">
+        <p>Aquí aprendes un idioma <strong>repitiendo frases</strong>: oyes una en tu idioma, la dices en el que aprendes y la comparas con la respuesta. Y para acompañar la práctica:</p>
+        <ul>
+          <li><strong>Gramática:</strong> consulta las reglas que hay detrás de las frases (por ahora, solo de inglés).</li>
+          <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
+          <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten. Se llenan al practicar con «Corregir mi voz».</li>
+        </ul>
+      </app-help>
+
       @if (books(); as mine) {
         <section class="stack" aria-labelledby="courses-title">
           <div class="row between">
             <h1 id="courses-title">Mis aprendizajes</h1>
             <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a>
           </div>
+          <app-course-help />
           <ul class="books">
             @for (course of courses(); track course.id) {
               <li class="course-card">

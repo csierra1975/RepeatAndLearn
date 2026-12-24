@@ -25,7 +25,7 @@ export function localDay(day: string | undefined): string {
 }
 
 /** Turns a moment into the day it was in the person's time zone. */
-function dayFormat(zone: string): (date: Date) => string {
+export function dayFormat(zone: string): (date: Date) => string {
   try {
     const format = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
     return (date) => format.format(date);
@@ -91,6 +91,55 @@ interface Run {
   signature: string | null;
 }
 
+/** What has been practised of a book, in one aprendizaje or, without one, in all of them. */
+export async function statsOf(
+  db: Db,
+  userId: string,
+  book: { id: string; perPage: number },
+  course: string | null,
+  today: string,
+  dayOf: (date: Date) => string,
+) {
+  const { rows: phrases } = await db.query(
+    `SELECT p.id::int AS id, p.code, s.content AS source, t.content AS target FROM phrases p
+     JOIN users u ON u.id = $2
+     JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
+     JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
+     WHERE p.book_id = $1 ORDER BY p.position`,
+    [book.id, userId],
+  );
+  const signatures: string[] = [];
+  for (let start = 0; start < phrases.length; start += book.perPage) {
+    signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
+  }
+  // Each aprendizaje has its own statistics, and within it each direction. Runs from before that have no
+  // aprendizaje count in all of them.
+  const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
+                WHERE r.user_id = $1 AND r.book_id = $2
+                  AND ($3::uuid IS NULL OR r.course_id IS NULL OR r.course_id = $3)`;
+  const { rows: attempts } = await db.query(
+    `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
+       r.score, r.good, r.total, r.pauses, r.mastered
+     FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
+    [userId, book.id, course],
+  );
+  const { rows: marks } = await db.query(
+    `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
+     FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
+    [userId, book.id, course],
+  );
+  const { rows: listens } = await db.query(`SELECT r.page, r.signature FROM page_listens r ${pair}`, [userId, book.id, course]);
+  return bookStats({
+    phrases,
+    perPage: book.perPage,
+    today,
+    marks: marks.map((mark) => ({ ...mark, day: dayOf(mark.date) })),
+    listens: listens.filter((listen) => signatures[listen.page - 1] === listen.signature).map((listen) => listen.page as number),
+    // Attempts at a page that has changed since then are left out.
+    attempts: attempts.filter((attempt) => signatures[attempt.page - 1] === attempt.signature),
+  });
+}
+
 export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recognizer, translator: Translator) {
   app.addContentTypeParser('audio/wav', { parseAs: 'buffer' }, (_request, body, done) => done(null, body));
   /** Recordings of each person waiting for the recogniser, so nobody takes it over. */
@@ -119,7 +168,15 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     throw new AppError(404, 'Ese libro no existe.');
   }
 
-  app.post<{ Body: { bookId: string | null; page: number | null } }>(
+  async function ownCourse(userId: string, courseId: string) {
+    if (UUID.test(courseId)) {
+      const { rows } = await db.query('SELECT id FROM courses WHERE id = $1 AND user_id = $2', [courseId, userId]);
+      if (rows[0]) return rows[0].id as string;
+    }
+    throw new AppError(404, 'Ese aprendizaje no existe.');
+  }
+
+  app.post<{ Body: { bookId: string | null; page: number | null; courseId?: string } }>(
     '/api/runs',
     {
       schema: {
@@ -128,24 +185,59 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
           required: ['bookId', 'page'],
           additionalProperties: false,
           // "null" goes first so that type coercion does not turn null into 0.
-          properties: { bookId: { anyOf: [{ type: 'null' }, { type: 'string' }] }, page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] } },
+          properties: {
+            bookId: { anyOf: [{ type: 'null' }, { type: 'string' }] },
+            page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] },
+            courseId: { type: 'string' },
+          },
         },
       },
     },
     async (request, reply) => {
       const book = request.body.bookId === null ? null : await ownedBook(request.userId, request.body.bookId);
       const page = book ? request.body.page : null;
+      const course = request.body.courseId === undefined ? null : await ownCourse(request.userId, request.body.courseId);
       const { rows: me } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
         request.userId,
       ]);
       const ids = book && page ? await pageIds(db, book.id, page, book.perPage, me[0].speak, me[0].learn) : null;
       const { rows } = await db.query(
-        `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, speak, learn, rhythm)
-         SELECT id, $2, $3, $4, $5, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
-        [request.userId, book?.id ?? null, page, book?.perPage ?? 0, ids && signature(ids)],
+        `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, course_id, speak, learn, rhythm)
+         SELECT id, $2, $3, $4, $5, $6, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
+        [request.userId, book?.id ?? null, page, book?.perPage ?? 0, ids && signature(ids), course],
       );
       reply.code(201);
       return { runId: rows[0].id as string };
+    },
+  );
+
+  // A whole page practised without the voice correction.
+  app.post<{ Body: { bookId: string; page: number; courseId?: string } }>(
+    '/api/listens',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['bookId', 'page'],
+          additionalProperties: false,
+          properties: { bookId: { type: 'string' }, page: { type: 'integer', minimum: 1 }, courseId: { type: 'string' } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const book = await ownedBook(request.userId, request.body.bookId);
+      const course = request.body.courseId === undefined ? null : await ownCourse(request.userId, request.body.courseId);
+      const { rows: me } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
+        request.userId,
+      ]);
+      const { speak, learn } = me[0];
+      const ids = await pageIds(db, book.id, request.body.page, book.perPage, speak, learn);
+      if (!ids.length) throw new AppError(404, 'Esa página no existe.');
+      await db.query(
+        `INSERT INTO page_listens (user_id, book_id, course_id, page, signature, speak, learn) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [request.userId, book.id, course, request.body.page, signature(ids), speak, learn],
+      );
+      reply.code(204);
     },
   );
 
@@ -277,51 +369,19 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     },
   );
 
-  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string } }>(
+  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string; course?: string } }>(
     '/api/books/:id/stats',
     {
       schema: {
-        querystring: { type: 'object', properties: { day: daySchema, zone: { type: 'string', maxLength: 64 } } },
+        querystring: { type: 'object', properties: { day: daySchema, zone: { type: 'string', maxLength: 64 }, course: { type: 'string' } } },
       },
     },
     async (request) => {
       const book = await ownedBook(request.userId, request.params.id);
+      const course = request.query.course === undefined ? null : await ownCourse(request.userId, request.query.course);
       const today = localDay(request.query.day);
       const dayOf = dayFormat(request.query.zone ?? 'UTC');
-      const { rows: phrases } = await db.query(
-        `SELECT p.id::int AS id, p.code, s.content AS source, t.content AS target FROM phrases p
-         JOIN users u ON u.id = $2
-         JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
-         JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
-         WHERE p.book_id = $1 ORDER BY p.position`,
-        [book.id, request.userId],
-      );
-      const signatures: string[] = [];
-      for (let start = 0; start < phrases.length; start += book.perPage) {
-        signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
-      }
-      // Each language pair and direction has its own statistics.
-      const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
-                    WHERE r.user_id = $1 AND r.book_id = $2`;
-      const { rows: attempts } = await db.query(
-        `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
-           r.score, r.good, r.total, r.pauses, r.mastered
-         FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
-        [request.userId, book.id],
-      );
-      const { rows: marks } = await db.query(
-        `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
-         FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
-        [request.userId, book.id],
-      );
-      return bookStats({
-        phrases,
-        perPage: book.perPage,
-        today,
-        marks: marks.map((mark) => ({ ...mark, day: dayOf(mark.date) })),
-        // Attempts at a page that has changed since then are left out.
-        attempts: attempts.filter((attempt) => signatures[attempt.page - 1] === attempt.signature),
-      });
+      return statsOf(db, request.userId, book, course, today, dayOf);
     },
   );
 }

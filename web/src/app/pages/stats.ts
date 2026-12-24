@@ -1,6 +1,6 @@
 import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Book, Books, PageState, PageStats, PhraseStats, Session, Stats, Tip, errorMessage } from '../api';
+import { Book, Books, Courses, PageState, PageStats, PhraseStats, Session, Stats, Tip, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { ChartPoint, LineChart } from '../line-chart';
 
@@ -18,10 +18,20 @@ const TIPS: Record<Tip, [string, string]> = {
   pausas: ['Lo que te resta son las pausas', 'Sabes las frases, pero necesitas parar. Prueba un ritmo más lento y no pulses pausa.'],
   ayudas: ['Miras la traducción antes de hablar', 'Intenta decirla primero, aunque salga mal.'],
 };
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const times = (count: number) => plural(count, 'vez', 'veces');
-const shortDay = (date: string, timeZone?: string) =>
+export const shortDay = (date: string, timeZone?: string) =>
   new Date(date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone });
+
+/** The small line of a row, from 0 to `max`, and where it ends. */
+export function sparkLine(values: number[], max: number) {
+  const x = (index: number) => (values.length < 2 ? 154 : 6 + (index * 148) / (values.length - 1));
+  const y = (value: number) => 35 - (value / max) * 30;
+  return {
+    line: values.map((value, index) => `${index ? 'L' : 'M'}${x(index)} ${y(value)}`).join(''),
+    y: y(values.at(-1)!),
+  };
+}
 
 interface Advice {
   kind: string;
@@ -44,6 +54,9 @@ export class StatsPage implements OnInit {
   private readonly books = inject(Books);
   readonly id = input.required<string>();
   readonly pagina = input<string>();
+  /** The aprendizaje whose statistics these are. */
+  readonly aprendizaje = input<string>();
+  private readonly courses = inject(Courses);
   protected readonly states = STATES;
   protected readonly times = times;
   protected readonly book = signal<Book | null>(null);
@@ -54,7 +67,8 @@ export class StatsPage implements OnInit {
   protected readonly heading = computed(() => (this.book() ? bookName(this.book()!) : ''));
   protected readonly pair = computed(() => {
     const me = this.session.profile()!;
-    return `de ${this.session.languageName(me.speakLanguage).toLowerCase()} a ${this.session.languageName(me.learnLanguage).toLowerCase()}`;
+    const course = this.aprendizaje() ? this.session.course() : null;
+    return `${course ? `«${course.title}», ` : ''}de ${this.session.languageName(me.speakLanguage).toLowerCase()} a ${this.session.languageName(me.learnLanguage).toLowerCase()}`;
   });
   protected readonly page = computed(() => this.stats()?.pages.find(({ page }) => page === Number(this.pagina())) ?? null);
   protected readonly hard = computed(() => {
@@ -88,6 +102,15 @@ export class StatsPage implements OnInit {
     return `La has hecho ${times(scores.length)}. Empezaste con ${scores[0]} ${end}.`;
   });
 
+  /** Pages gone through with «Solo escuchar» that have no mark yet. */
+  protected readonly onlyListened = computed(() => {
+    const { pages, listened } = this.stats()!;
+    return listened.filter((item) => !pages.some(({ page }) => page === item.page));
+  });
+  protected listens(page: number) {
+    return this.stats()!.listened.find((item) => item.page === page)?.times ?? 0;
+  }
+
   protected readonly advice = computed<Advice>(() => (this.page() ? this.pageAdvice(this.page()!) : this.bookAdvice(this.stats()!)));
 
   /** Pages without a complete attempt, joined in ranges: "2 y 4 a 8". */
@@ -119,7 +142,8 @@ export class StatsPage implements OnInit {
   }
 
   ngOnInit() {
-    Promise.all([this.books.get(this.id()), this.books.stats(this.id())]).then(
+    const course = this.aprendizaje();
+    this.courses.enter(course).then(() => Promise.all([this.books.get(this.id()), this.books.stats(this.id(), course)])).then(
       ([book, stats]) => {
         this.book.set(book);
         this.stats.set(stats);
@@ -166,13 +190,7 @@ export class StatsPage implements OnInit {
   }
 
   protected spark(page: PageStats) {
-    const scores = page.attempts.slice(-10).map((attempt) => attempt.score);
-    const x = (index: number) => (scores.length < 2 ? 154 : 6 + (index * 148) / (scores.length - 1));
-    const y = (score: number) => 35 - score * 0.3;
-    return {
-      line: scores.map((score, index) => `${index ? 'L' : 'M'}${x(index)} ${y(score)}`).join(''),
-      y: y(scores.at(-1)!),
-    };
+    return sparkLine(page.attempts.slice(-10).map((attempt) => attempt.score), 100);
   }
 
   protected why(phrase: PhraseStats) {

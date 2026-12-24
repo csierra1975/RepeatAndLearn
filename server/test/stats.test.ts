@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { bookStats, type AttemptRow, type MarkRow } from '../src/stats.js';
+import { bookStats, courseStats, type AttemptRow, type MarkRow } from '../src/stats.js';
 
 const phrases = ['Milk, please.', 'I need the milk', 'See you in Berlin', 'Good night'].map((target, index) => ({
   id: index + 1,
@@ -111,5 +111,40 @@ describe('book statistics', () => {
       { day: 1, page: 2, said: { 3: fine, 4: fine } },
     ]);
     assert.equal(next.kind, 'done');
+  });
+});
+
+describe('statistics of an aprendizaje', () => {
+  const bad = { score: 20 };
+  const good = { score: 100 };
+  const done = stats([{ day: 10, page: 1, said: { 1: good, 2: good } }, { day: 11, page: 2, said: { 3: good, 4: good } }]);
+  const stuck = stats([14, 15, 16].map((day) => ({ day, page: 1, said: { 1: good, 2: bad } })));
+  const half = stats([{ day: 18, page: 1, said: { 1: good, 2: good } }]);
+  const none = stats([]);
+  const course = (...books: ReturnType<typeof stats>[]) => courseStats(books.map((item, index) => ({ book: { id: `${index}` }, stats: item })));
+
+  it('adds up its books, day by day', () => {
+    const all = course(done, stuck, none);
+    assert.deepEqual([all.good, all.total, all.weekAgo], [5, 12, 4]);
+    assert.deepEqual(all.line.map(({ good }) => good), [2, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5]);
+    assert.deepEqual(all.books.map(({ state, attempts, pagesDone }) => [state, attempts, pagesDone]), [
+      ['superada', 2, 2], ['cuesta', 3, 1], ['nuevo', 0, 0],
+    ]);
+    assert.deepEqual(all.books[1]!.hardPages, [1]);
+  });
+
+  it('counts the pages only listened to without giving them a state', () => {
+    const heard = bookStats({ phrases, perPage: 2, marks: [], attempts: [], today: '2026-12-20', listens: [2, 1, 2] });
+    assert.deepEqual(heard.listened, [{ page: 1, times: 1 }, { page: 2, times: 2 }]);
+    const [book] = course(heard).books;
+    assert.deepEqual([book!.listens, book!.state, book!.attempts], [3, 'nuevo', 0]);
+  });
+
+  it('says which book to go on with', () => {
+    assert.deepEqual(course(none, half, stuck).next, { book: 2, page: 1 });
+    assert.deepEqual(course(none, half, done).next, { book: 1, page: 2 });
+    assert.deepEqual(course(done, none).next, { book: 1, page: 1 });
+    assert.equal(course(done).next, null);
+    assert.deepEqual([course().next, course().line, course().weekAgo], [null, [], null]);
   });
 });

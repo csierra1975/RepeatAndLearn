@@ -21,6 +21,7 @@ import { Notebook, Summary } from '../notebook';
           </div>
           <div class="row">
             @if (session.hasGrammar()) { <a class="link" routerLink="/gramatica">Gramática</a> }
+            <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
             <a class="button" routerLink="/cuaderno">Mi cuaderno</a>
           </div>
         </div>
@@ -65,7 +66,7 @@ import { Notebook, Summary } from '../notebook';
         <div class="row">
           <a class="link" [routerLink]="['/aprendizajes', current.id, 'editar']">Editar: título, nivel o libros</a>
           @if (deleting()) {
-            <span>Los libros y el cuaderno no se borran.</span>
+            <span>Dejarás de ver sus estadísticas. Los libros y el cuaderno no se borran.</span>
             <button type="button" (click)="deleting.set(false)">Cancelar</button>
             <button type="button" (click)="remove()">Borrar el aprendizaje</button>
           } @else {

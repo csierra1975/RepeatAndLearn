@@ -5,7 +5,8 @@ import { listBooks } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LANGUAGES, LANGUAGE_PATTERN, LEVELS, MAX_NAME_LENGTH, cleanText, type Level } from './format.js';
-import { daySchema, localDay } from './practice.js';
+import { dayFormat, daySchema, localDay, statsOf } from './practice.js';
+import { courseStats } from './stats.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
@@ -49,6 +50,14 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     throw new AppError(404, 'Ese aprendizaje no existe.');
   }
 
+  /** The person's own books first and then those of situations. */
+  async function booksOf(userId: string, bookIds: string[], day: string) {
+    const chosen = new Set(bookIds);
+    const own = await listBooks(db, userId, { day });
+    const standard = await listBooks(db, userId, { day, standard: true });
+    return [...own, ...standard].filter((book) => chosen.has(book.id));
+  }
+
   app.get('/api/courses', async (request) => (await db.query(`${COURSES} ORDER BY c.created_at, c.id`, [request.userId])).rows);
 
   // One aprendizaje with its books, the person's own first and then those of situations.
@@ -58,10 +67,23 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     async (request) => {
       const course = await ownCourse(request.userId, request.params.id);
       const day = localDay(request.query.day);
-      const chosen = new Set(course.bookIds);
-      const own = await listBooks(db, request.userId, { day });
-      const standard = await listBooks(db, request.userId, { day, standard: true });
-      return { ...course, books: [...own, ...standard].filter((book) => chosen.has(book.id)) };
+      return { ...course, books: await booksOf(request.userId, course.bookIds, day) };
+    },
+  );
+
+  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string } }>(
+    '/api/courses/:id/stats',
+    { schema: { querystring: { type: 'object', properties: { day: daySchema, zone: { type: 'string', maxLength: 64 } } } } },
+    async (request) => {
+      const course = await ownCourse(request.userId, request.params.id);
+      const day = localDay(request.query.day);
+      const dayOf = dayFormat(request.query.zone ?? 'UTC');
+      const books = await booksOf(request.userId, course.bookIds, day);
+      const all = [];
+      for (const { id, title, number, standard, phrasesPerPage: perPage } of books) {
+        all.push({ book: { id, title, number, standard }, stats: await statsOf(db, request.userId, { id, perPage }, course.id, day, dayOf) });
+      }
+      return courseStats(all);
     },
   );
 
@@ -135,7 +157,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
   );
 
-  // The books and what has been practised stay.
+  // The books and what has been practised stay, but its statistics are no longer shown anywhere.
   app.delete<{ Params: { id: string } }>('/api/courses/:id', async (request, reply) => {
     await ownCourse(request.userId, request.params.id);
     await db.query('DELETE FROM courses WHERE id = $1', [request.params.id]);

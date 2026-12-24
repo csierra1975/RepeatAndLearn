@@ -167,8 +167,8 @@ function goodByDay(marks: MarkRow[], today: string) {
   return line;
 }
 
-export function bookStats(input: { phrases: PhraseRow[]; perPage: number; marks: MarkRow[]; attempts: AttemptRow[]; today: string }) {
-  const { phrases, perPage, marks, attempts, today } = input;
+export function bookStats(input: { phrases: PhraseRow[]; perPage: number; marks: MarkRow[]; attempts: AttemptRow[]; today: string; listens?: number[] }) {
+  const { phrases, perPage, marks, attempts, today, listens = [] } = input;
   const byId = new Map(phrases.map((phrase) => [phrase.id, phrase]));
   const pageCount = Math.ceil(phrases.length / perPage);
   const pages: PageStats[] = [];
@@ -189,5 +189,60 @@ export function bookStats(input: { phrases: PhraseRow[]; perPage: number; marks:
     words: wordsToPractise([...latest.values()].flat(), byId),
     next: nextStep(pages, pageCount),
     pages,
+    /** Times each page has been gone through with «Solo escuchar», by page; the others are left out. */
+    listened: [...new Set(listens)].sort((a, b) => a - b).map((page) => ({ page, times: listens.filter((other) => other === page).length })),
+  };
+}
+
+export type BookState = 'nuevo' | PageState;
+type BookStats = ReturnType<typeof bookStats>;
+
+function bookState({ line, pages, pageCount }: BookStats): BookState {
+  if (!line.length) return 'nuevo';
+  if (pages.length === pageCount && pages.every((page) => page.state === 'superada')) return 'superada';
+  if (pages.some((page) => page.state === 'cuesta')) return 'cuesta';
+  return pages.length && pages.every((page) => page.state !== 'empezando') ? 'bien' : 'empezando';
+}
+
+/** Statistics of an aprendizaje: what bookStats says of the pages of a book, said of its books. */
+export function courseStats<Book extends object>(input: { book: Book; stats: BookStats }[]) {
+  const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+  const all = input.map(({ book, stats }) => ({ book, stats, state: bookState(stats) }));
+  const days = [...new Set(all.flatMap(({ stats }) => stats.line.map(({ day }) => day)))].sort();
+  const goodOn = all.map(({ stats }) => new Map(stats.line.map(({ day, good }) => [day, good])));
+  // A line has every day from its first one to today, so a day it lacks is from before starting that book.
+  const line = days.map((day) => ({ day, good: sum(goodOn.map((book) => book.get(day) ?? 0)) }));
+  const before = all.flatMap(({ stats }) => (stats.weekAgo === null ? [] : [stats.weekAgo]));
+
+  // Where to go on: the book that goes worst, then the ones already started, then a new one.
+  const share = ({ stats }: (typeof all)[number]) => stats.good / stats.total;
+  const open = all.filter(({ stats, state }) => stats.total && state !== 'superada').sort((a, b) => share(a) - share(b));
+  const chosen =
+    open.find(({ state }) => state === 'cuesta') ??
+    // Of the started ones, the closest to being finished.
+    open.filter(({ state }) => state !== 'nuevo').at(-1) ??
+    all.find(({ stats, state }) => stats.total && state === 'nuevo');
+
+  return {
+    total: sum(all.map(({ stats }) => stats.total)),
+    good: sum(all.map(({ stats }) => stats.good)),
+    weekAgo: before.length ? sum(before) : null,
+    line: line.slice(-LINE_DAYS),
+    /** The place of the book in the list, and the page of it. */
+    next: chosen ? { book: all.indexOf(chosen), page: chosen.stats.next.page } : null,
+    books: all.map(({ book, stats, state }) => ({
+      ...book,
+      state,
+      total: stats.total,
+      good: stats.good,
+      pageCount: stats.pageCount,
+      pagesDone: stats.pages.length,
+      pagesMastered: stats.pages.filter((page) => page.state === 'superada').length,
+      /** Complete attempts at its pages. */
+      attempts: sum(stats.pages.map((page) => page.attempts.length)),
+      listens: sum(stats.listened.map(({ times }) => times)),
+      hardPages: stats.pages.filter((page) => page.state === 'cuesta').map(({ page }) => page),
+      line: stats.line.map(({ good }) => good),
+    })),
   };
 }
