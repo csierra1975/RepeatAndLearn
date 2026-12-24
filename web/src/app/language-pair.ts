@@ -1,13 +1,15 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { Session, errorMessage } from './api';
+import { Tip } from './tip';
 
 /** The language being practised, and a button to practise it the other way round. */
 @Component({
   selector: 'app-language-pair',
+  imports: [Tip],
   template: `
     @let me = session.profile()!;
     <span class="hint">{{ session.languageName(me.speakLanguage) }} → {{ session.languageName(me.learnLanguage) }}</span>
-    <button type="button" class="round" aria-label="Practicar al revés" title="Practicar al revés"
+    <button type="button" class="round" aria-label="Practicar al revés" tip="Practicar al revés: cambia el idioma que oyes por el que dices"
       [attr.aria-pressed]="reversed()" (click)="swap()">
       <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

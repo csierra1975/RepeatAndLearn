@@ -15,6 +15,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Traducción automática entre español, inglés, francés y alemán con Opus-MT en el propio servidor. Se traduce en segundo plano y nunca pisa lo que hayas corregido.
 - Páginas de 10, 25 o 50 frases, con la traducción oculta.
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
+- Explicaciones cortas en el inicio y en la práctica, que se cierran con «Entendido», y ayudas en los botones (al pasar el ratón o al mantener pulsado). Al sonar la respuesta de una frase se muestra su texto.
 - Orden al azar, con todo el libro o una cantidad de frases.
 - Voz gratuita con Piper. Los audios se guardan en `data/audio`.
 - Corrección de voz opcional con Whisper: nota por frase, lo que se ha oído y las palabras que faltan. Las grabaciones no se guardan.

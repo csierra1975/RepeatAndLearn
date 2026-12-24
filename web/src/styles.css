@@ -326,6 +326,17 @@ button.translation .eye { flex: none; }
 dialog { width: min(480px, calc(100vw - 32px)); padding: 24px; border: 0; border-radius: 24px; background: var(--bg); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / 0.55); }
 
+/* The explanation at the top of a page, and the bubble that says what a control does. */
+.help { max-width: 760px; font-size: 16px; }
+.help summary { width: fit-content; min-height: 36px; display: flex; align-items: center; gap: 8px; color: var(--link); font-weight: 700; cursor: pointer; list-style: none; }
+.help summary::-webkit-details-marker { display: none; }
+.help summary::before { content: '?'; flex: none; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--soft); font-size: 15px; }
+.help[open] { padding: 12px 18px 18px; border-radius: 18px; background: var(--card); }
+.help .stack { gap: 10px; margin-top: 6px; }
+.help :is(ul, ol) { margin: 0; padding-left: 22px; }
+.tip { position: fixed; inset: auto; margin: 0; max-width: min(280px, calc(100vw - 16px)); padding: 8px 12px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bg); font: 14px/1.35 var(--text); pointer-events: none; }
+@media (pointer: coarse) { [tip] { -webkit-touch-callout: none; } :is(button, summary, .steps li)[tip] { user-select: none; -webkit-user-select: none; } }
+
 .practice { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
 .list { flex: 1 1 340px; min-width: 0; }
 .trainer {
@@ -431,7 +442,7 @@ app-line-chart { display: block; }
 :root[data-theme='cuaderno'] :is(.advice li, .words span:not(.missed)) { color: var(--ink); }
 
 /* Pista: square corners and condensed capitals for titles and figures. */
-:root[data-theme='pista'] :is(button:not(.round), a.button, button.round, input, select, textarea, dialog, .book, .trainer, .advice, .summary, .phrases li, .state, .marks span, .advice li, .words span) { border-radius: 4px; }
+:root[data-theme='pista'] :is(button:not(.round), a.button, button.round, input, select, textarea, dialog, .book, .trainer, .advice, .summary, .phrases li, .help, .tip, .state, .marks span, .advice li, .words span) { border-radius: 4px; }
 :root[data-theme='pista'] :is(h1, h2, .book-title, .big) { text-transform: uppercase; font-weight: 800; letter-spacing: -0.005em; line-height: 1.02; }
 :root[data-theme='pista'] h1 { font-size: clamp(36px, 6vw, 54px); }
 :root[data-theme='pista'] h2 { font-size: 24px; }

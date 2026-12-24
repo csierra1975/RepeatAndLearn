@@ -1,11 +1,12 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Course, Courses, Session, errorMessage } from '../api';
+import { Help } from '../help';
 import { bookName, levelName } from '../book-name';
 
 /** The first screen: the aprendizajes, the person's books and the books of situations. */
 @Component({
-  imports: [RouterLink],
+  imports: [Help, RouterLink],
   template: `
     <div class="page">
       <header class="row between">
@@ -17,6 +18,16 @@ import { bookName, levelName } from '../book-name';
       </header>
 
       <p role="alert" class="error">{{ error() }}</p>
+
+      <app-help name="inicio" title="Qué puedes hacer en RepeatAndLearn">
+        <p>Aquí aprendes un idioma <strong>repitiendo frases</strong>: oyes una en tu idioma, la dices en el que aprendes y la comparas con la respuesta. Y para acompañar la práctica:</p>
+        <ul>
+          <li><strong>Gramática:</strong> consulta las reglas que hay detrás de las frases (por ahora, solo de inglés).</li>
+          <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
+          <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten.</li>
+        </ul>
+        <p>Para empezar, crea un aprendizaje con tus libros o con los de situaciones. Dentro lo tienes todo.</p>
+      </app-help>
 
       @if (books(); as mine) {
         <section class="stack" aria-labelledby="courses-title">

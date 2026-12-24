@@ -39,10 +39,21 @@
       </div>
       <div class="row">
         <app-language-pair (changed)="hideAll()" />
-        <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']">Ver estadísticas</a>
+        <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" tip="Tu progreso en este libro y las frases que más te cuestan">Ver estadísticas</a>
       </div>
     </div>
   }
+
+  <app-help name="practica" title="Cómo se practica">
+    <ol>
+      <li>Oyes la frase en <strong>{{ session.languageName(speak()).toLowerCase() }}</strong>.</li>
+      <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}. Con «Corregir mi voz», se graba y se puntúa.</li>
+      <li>Suena en <strong>{{ session.languageName(learn()).toLowerCase() }}</strong> para que compares, y aparece su texto.</li>
+    </ol>
+    <p>Puedes reproducirlo todo seguido o una sola frase, con el botón ▶ de su fila.</p>
+    <p>Las traducciones están ocultas. El ojo muestra la de una frase y «Ver todas las traducciones», las de toda la página.</p>
+    <p class="hint"><span class="mouse">Pasa el ratón por encima de un botón</span><span class="touch">Mantén pulsado un botón</span> para ver qué hace.</p>
+  </app-help>
 
   @if (translating(); as job) {
     <div class="notice row" role="status">
@@ -70,23 +81,24 @@
     <div class="row">
       @if (!mixed()) {
       <div class="row" role="group" aria-label="Orden de las frases">
-        <button type="button" class="chip" [attr.aria-pressed]="order() === 'ordered'" (click)="setOrder('ordered')">En orden</button>
-        <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder('random')">Al azar</button>
-        <button type="button" class="chip" [attr.aria-pressed]="order() === 'review'" (click)="setOrder('review')">
+        <button type="button" class="chip" [attr.aria-pressed]="order() === 'ordered'" (click)="setOrder('ordered')" tip="Las frases del libro, página a página">En orden</button>
+        <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder('random')" tip="Frases de todo el libro, mezcladas. Puedes elegir cuántas">Al azar</button>
+        <button type="button" class="chip" [attr.aria-pressed]="order() === 'review'" (click)="setOrder('review')"
+          tip="Solo las frases que hoy te toca volver a decir">
           Repaso de hoy{{ book()!.due ? ' (' + book()!.due + ')' : '' }}
         </button>
       </div>
       }
       <div class="row" role="group" aria-label="Corrección de voz">
-        <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)">Solo escuchar</button>
-        <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)">Corregir mi voz</button>
+        <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)" tip="La pausa es para ti: no se graba ni se puntúa nada">Solo escuchar</button>
+        <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)" tip="Graba lo que dices en tu turno y le pone nota">Corregir mi voz</button>
       </div>
       @if (random()) {
         <label class="inline">
           <span>Cuántas frases</span>
           <input type="number" min="1" [max]="page.total" placeholder="todas" [value]="count() ?? ''" (change)="setCount($event)" />
         </label>
-        <button type="button" (click)="goTo(1)">Mezclar otra vez</button>
+        <button type="button" (click)="goTo(1)" tip="Vuelve a barajar las frases">Mezclar otra vez</button>
       }
     </div>
 
@@ -110,7 +122,7 @@
     <div class="row between">
       <h2>Frases</h2>
       @if (page.phrases.length) {
-        <button type="button" class="link" (click)="toggleAll()">
+        <button type="button" class="link" (click)="toggleAll()" tip="Muestra u oculta el texto traducido de todas las frases">
           {{ allShown() ? 'Ocultar las traducciones' : 'Ver todas las traducciones' }}
         </button>
       }
@@ -124,6 +136,7 @@
         @let target = phrase.text[learn()];
         <li [id]="'phrase-' + phrase.id" [class.current]="playback().step && current()?.id === phrase.id">
           <button type="button" class="round" [disabled]="!playable().has(phrase.id)" (click)="toggleRow(phrase.id)"
+            [tip]="isSounding(phrase.id) ? 'Pausar' : 'Reproducir solo esta frase'"
             [attr.aria-label]="(isSounding(phrase.id) ? 'Pausar: ' : 'Reproducir: ') + (source ?? original(phrase))">
             <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
               <path [attr.d]="isSounding(phrase.id) ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 3l12 7-12 7z'" fill="currentColor" />
@@ -135,7 +148,8 @@
                 (pick)="card.open($event, phrase.phraseId)" />
             </span>
             @if (target) {
-              <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)">
+              <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)"
+                [tip]="shown().has(phrase.id) ? 'Ocultar la traducción' : 'Mostrar la traducción'">
                 @if (shown().has(phrase.id)) {
                   <span><app-words [text]="target" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></span>
                 } @else {
@@ -157,11 +171,11 @@
             }
           </div>
           @if (result(phrase.id); as mark) {
-            <strong class="score" [class]="mark.grade" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
+            <strong class="score" [class]="mark.grade" tip="Tu nota en esta frase, de 0 a 100" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
           }
           <button type="button" class="round star" [attr.aria-pressed]="phrase.favorite" (click)="toggleFavorite(phrase)"
             [attr.aria-label]="(phrase.favorite ? 'Quitar de favoritas: ' : 'Añadir a favoritas: ') + (source ?? original(phrase))"
-            title="Favorita">
+            [tip]="phrase.favorite ? 'Quitar de tus favoritas' : 'Guardar en las favoritas de tu cuaderno'">
             <svg width="18" height="18" viewBox="0 0 20 20" [attr.fill]="phrase.favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" />
             </svg>
@@ -170,13 +184,13 @@
           <button type="button" class="round note-button" [class.wide-only]="!phrase.note" [class.has-note]="phrase.note"
             (click)="pressNote(phrase)" [attr.aria-expanded]="phrase.note ? notes().has(phrase.id) : null"
             [attr.aria-label]="(phrase.note ? 'Ver la nota: ' : 'Escribir una nota: ') + (source ?? original(phrase))"
-            [title]="phrase.note ? 'Ver la nota' : 'Nota'">
+            [tip]="!phrase.note ? 'Anotar una duda o un comentario' : notes().has(phrase.id) ? 'Ocultar tu nota' : 'Ver tu nota'">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" />
             </svg>
           </button>
           <details class="menu" (focusout)="closeMenu($event)">
-            <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" title="Más">⋯</summary>
+            <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" tip="Más opciones de esta frase">⋯</summary>
             <div (click)="closeMenu($event, true)">
               @if (!phrase.note) { <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button> }
               @if (session.hasGrammar() && phrase.text['en']) {
@@ -205,10 +219,10 @@
       @let state = playback();
       @let phrase = current();
       <ol class="steps">
-        @for (name of ['Escucha', 'Tu turno', 'Compara']; track name; let number = $index) {
+        @for (item of steps; track item.name; let number = $index) {
           @let active = state.step
             && number === (state.step === 'listen' ? 0 : state.step === 'turn' || state.step === 'calm' ? 1 : 2);
-          <li [attr.aria-current]="active ? 'step' : null">
+          <li [attr.aria-current]="active ? 'step' : null" [tip]="item.tip">
             <span class="bar">
               @if (active) {
                 @for (key of [state.seq]; track key) {
@@ -218,7 +232,7 @@
                 }
               }
             </span>
-            {{ name }}
+            {{ item.name }}
           </li>
         }
       </ol>
@@ -234,7 +248,8 @@
         @if (state.step === 'compare' || state.step === 'rest') {
           <p class="answer"><app-words [text]="phrase.text[learn()]!" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></p>
         } @else {
-          <button type="button" class="translation answer" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)">
+          <button type="button" class="translation answer" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)"
+            [tip]="shown().has(phrase.id) ? 'Ocultar la traducción' : 'Mostrar la traducción'">
             @if (shown().has(phrase.id)) {
               <span><app-words [text]="phrase.text[learn()]!" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></span>
             } @else {
@@ -265,11 +280,11 @@
         }
       }
       <div class="row">
-        <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()">
+        <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()" tip="Reproduce las frases una detrás de otra. Púlsalo otra vez para pausar">
           {{ state.playing && !state.single ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
         </button>
-        <button type="button" [disabled]="!phrase" (click)="repeat()">Repetir frase</button>
-        <label class="inline">
+        <button type="button" [disabled]="!phrase" (click)="repeat()" tip="Empieza de nuevo la frase actual">Repetir frase</button>
+        <label class="inline" tip="Cuánto dura la pausa para hablar y el descanso entre frases">
           <span>Ritmo</span>
           <select (change)="setRhythm($event)">
             @for (rhythm of rhythms; track rhythm.id) {
