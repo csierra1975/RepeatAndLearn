@@ -42,6 +42,10 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 
 - Usar DeepL, que traduce algo mejor, con una clave gratuita y un cupo por persona. El traductor está detrás de una interfaz (`server/src/translator.ts`), así que solo hay que añadir otra implementación.
 
+## Compartir libros e idiomas parciales
+
+«Exportar para compartir» descarga el libro en JSON con todos sus idiomas; quien lo reciba crea un libro y lo importa. Un libro puede tener un idioma escrito solo en algunas frases: la página del libro dice el porcentaje, «Traducir las que faltan» lo completa con el traductor del servidor, y al practicar ese idioma solo salen las frases traducidas.
+
 ## Ficheros que se pueden importar
 
 - `.txt`: una frase por línea en tu idioma. Con traducciones, igual que un CSV.

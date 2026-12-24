@@ -38,12 +38,15 @@ function dayFormat(zone: string): (date: Date) => string {
 export const signature = (ids: (string | number)[]) =>
   createHash('sha256').update(ids.join(',')).digest('hex').slice(0, 32);
 
-async function pageIds(db: Db, bookId: string, page: number, perPage: number): Promise<number[]> {
-  const { rows } = await db.query('SELECT id FROM phrases WHERE book_id = $1 ORDER BY position LIMIT $2 OFFSET $3', [
-    bookId,
-    perPage,
-    (page - 1) * perPage,
-  ]);
+/** The phrases on a page of practice: only those written in both languages are practised. */
+async function pageIds(db: Db, bookId: string, page: number, perPage: number, speak: string, learn: string): Promise<number[]> {
+  const { rows } = await db.query(
+    `SELECT p.id FROM phrases p
+     JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = $4
+     JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $5
+     WHERE p.book_id = $1 ORDER BY p.position LIMIT $2 OFFSET $3`,
+    [bookId, perPage, (page - 1) * perPage, speak, learn],
+  );
   return rows.map((row) => Number(row.id));
 }
 
@@ -132,7 +135,10 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     async (request, reply) => {
       const book = request.body.bookId === null ? null : await ownedBook(request.userId, request.body.bookId);
       const page = book ? request.body.page : null;
-      const ids = book && page ? await pageIds(db, book.id, page, book.perPage) : null;
+      const { rows: me } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
+        request.userId,
+      ]);
+      const ids = book && page ? await pageIds(db, book.id, page, book.perPage, me[0].speak, me[0].learn) : null;
       const { rows } = await db.query(
         `INSERT INTO practice_runs (user_id, book_id, page, per_page, signature, speak, learn, rhythm)
          SELECT id, $2, $3, $4, $5, speak_language, learn_language, rhythm FROM users WHERE id = $1 RETURNING id`,
@@ -249,7 +255,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       // It counts as an attempt at the page only when every phrase that was on it has a mark.
       let completed = false;
       if (run.bookId && run.page && total) {
-        const ids = await pageIds(db, run.bookId, run.page, run.perPage);
+        const ids = await pageIds(db, run.bookId, run.page, run.perPage, run.speak, run.learn);
         const graded = new Set(rows.map((row) => Number(row.phraseId)));
         completed = signature(ids) === run.signature && ids.every((id) => graded.has(id));
       }
@@ -285,8 +291,8 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       const { rows: phrases } = await db.query(
         `SELECT p.id::int AS id, p.code, s.content AS source, t.content AS target FROM phrases p
          JOIN users u ON u.id = $2
-         LEFT JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
-         LEFT JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
+         JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
+         JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
          WHERE p.book_id = $1 ORDER BY p.position`,
         [book.id, request.userId],
       );

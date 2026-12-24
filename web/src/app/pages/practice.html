@@ -56,6 +56,16 @@
     </div>
   }
 
+  @if (book(); as current) {
+    @if (lacking() && !translating() && !mixed()) {
+      <p class="notice">
+        Solo se practican las frases traducidas al {{ session.languageName(otherLanguage()).toLowerCase() }}:
+        {{ current.languages[otherLanguage()] ?? 0 }} de {{ current.phraseCount }}.
+        @if (!current.standard) { <a [routerLink]="['/libros', current.id, 'editar']">Traducir las demás en el libro</a> }
+      </p>
+    }
+  }
+
   @if (data(); as page) {
     <div class="row">
       @if (!mixed()) {

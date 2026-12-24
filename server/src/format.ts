@@ -64,6 +64,8 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
   } catch {
     invalid('El fichero no es un JSON válido.');
   }
+  // A list written by hand must bring translations; an exported book may have phrases still without them.
+  const isList = Array.isArray(data);
   if (Array.isArray(data)) {
     data = {
       formatVersion: 1,
@@ -115,7 +117,7 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
     }
     if (!text[baseLanguage]) invalid(`${where}: falta el texto en el idioma original (${baseLanguage}).`);
 
-    if (translated && Object.keys(text).length < 2) invalid(`${where}: falta al menos una traducción.`);
+    if (translated && isList && Object.keys(text).length < 2) invalid(`${where}: falta al menos una traducción.`);
 
     const id = item['id'];
     if (id !== undefined && (typeof id !== 'string' || !CODE_PATTERN.test(id))) {

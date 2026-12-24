@@ -27,7 +27,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
         <a class="link" routerLink="/">Volver al inicio</a>
         @if (book(); as current) {
           <div class="row">
-            <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar</a>
+            <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a>
             @if (!current.standard) {
               <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
               <button type="button" class="link" (click)="open({ kind: 'delete' })">Borrar el libro</button>
@@ -51,6 +51,35 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             <button type="button" class="primary" [disabled]="!current.phraseCount" (click)="open({ kind: 'close' })">Cerrar el libro</button>
           }
         </div>
+
+        @if (!current.standard && current.phraseCount) {
+          <section class="panel stack" aria-labelledby="coverage-title">
+            <h2 id="coverage-title">Frases traducidas</h2>
+            @for (lang of languages(); track lang) {
+              <div class="row between">
+                <span><strong>{{ session.languageName(lang) }}: {{ percent(lang) }} %</strong>&ngsp;
+                  <span class="hint">{{ current.languages[lang] ?? 0 }} de {{ current.phraseCount }}</span></span>
+                @if (filling().includes(lang)) {
+                  <span role="status" class="hint">Traduciendo…</span>
+                } @else if ((current.languages[lang] ?? 0) < current.phraseCount) {
+                  <button type="button" (click)="fill(lang)">Traducir las que faltan</button>
+                }
+              </div>
+              <progress [value]="current.languages[lang] ?? 0" [max]="current.phraseCount"
+                [attr.aria-label]="'Traducido al ' + session.languageName(lang).toLowerCase()"></progress>
+            }
+            @if (others(languages()).length) {
+              <label class="inline">
+                <span>Traducir todo el libro a otro idioma</span>
+                <select (change)="fillNew($any($event.target))">
+                  <option value="">Elige idioma</option>
+                  @for (other of others(languages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
+                </select>
+              </label>
+            }
+            <span class="hint">En un aprendizaje de un idioma solo salen las frases traducidas a él.</span>
+          </section>
+        }
 
         <div class="columns">
           @if (!current.standard) {
@@ -154,7 +183,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                     @for (lang of languages(); track lang) {
                       <div class="row translation-line">
                         <span class="hint">{{ session.languageName(lang) }}:</span>
-                        <span [lang]="lang">{{ phrase.text[lang] || (current.closed ? 'pendiente' : 'se traduce al cerrar') }}</span>
+                        <span [lang]="lang">{{ phrase.text[lang] || (!current.targets.includes(lang) ? 'sin traducir' : current.closed ? 'pendiente' : 'se traduce al cerrar') }}</span>
                         @if (!current.standard && phrase.automatic.includes(lang)) {
                           <label class="inline"><input type="checkbox" (change)="validate(phrase, lang)" /> validar</label>
                         }
@@ -308,6 +337,8 @@ export class BookPage implements OnInit {
       `  { ${codes.slice(0, count).map((code, i) => `"${code}": "${rows[line]![i]}"`).join(', ')} }`;
     return { rows, table: rows.map((row) => row.join(';')).join('\n'), json: `[\n${entry(1, 2)},\n${entry(2, 3)}\n]` };
   });
+  /** Languages being translated at the person's request. */
+  protected readonly filling = signal<string[]>([]);
   private gone = false;
 
   constructor() {
@@ -367,6 +398,39 @@ export class BookPage implements OnInit {
 
   protected setDraft(lang: string, draft: Draft, editing = false) {
     (editing ? this.edited : this.added).update((drafts) => ({ ...drafts, [lang]: draft }));
+  }
+
+  /** Rounded down, so it only says 100 when nothing is missing. */
+  protected percent(lang: string) {
+    const book = this.book()!;
+    return Math.floor((100 * (book.languages[lang] ?? 0)) / book.phraseCount);
+  }
+
+  protected fillNew(select: HTMLSelectElement) {
+    const lang = select.value;
+    select.value = '';
+    if (lang) void this.fill(lang);
+  }
+
+  /** Has the server translate what the book lacks in a language; from then on it is kept complete. */
+  protected async fill(lang: string) {
+    this.error.set('');
+    this.filling.update((langs) => [...langs, lang]);
+    try {
+      let status = await this.books.translate(this.id(), lang);
+      while (status.status !== 'done' && !this.gone) {
+        if (status.status === 'error') throw new Error(status.message);
+        await new Promise((resolve) => setTimeout(resolve, 1000));
+        status = await this.books.translation(this.id(), lang);
+        await this.reload();
+        if (status.status === 'pending') status = await this.books.translate(this.id(), lang);
+      }
+      if (!this.gone) await this.reload();
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.filling.update((langs) => langs.filter((other) => other !== lang));
+    }
   }
 
   protected others(shown: string[]) {
@@ -531,7 +595,8 @@ export class BookPage implements OnInit {
   /** Follows the translation of the closed book until it is done, or until the person stops waiting. */
   private async wait() {
     await this.load(1);
-    const langs = this.languages();
+    // Only the languages meant for the whole book: one written in a few phrases never finishes.
+    const langs = this.book()!.targets;
     const element = this.waitElement().nativeElement;
     this.jobs.set([]);
     element.showModal();

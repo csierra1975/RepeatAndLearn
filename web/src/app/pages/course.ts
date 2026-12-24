@@ -51,6 +51,9 @@ import { Notebook, Summary } from '../notebook';
                 <span>{{ book.standard ? 'situación' : levelName(book.level) }}</span>
                 <span class="book-title">{{ book.standard ? book.title : name(book) }}</span>
                 <span>{{ book.phraseCount }} frases
+                  @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
+                    <br />{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}
+                  }
                   @if (book.due) { <br /><strong>{{ book.due }} para repasar hoy</strong> }
                 </span>
               </a>

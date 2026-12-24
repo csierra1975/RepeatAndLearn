@@ -42,7 +42,7 @@ import { bookName, levelName } from '../book-name';
                 <label class="choice">
                   <input type="checkbox" [checked]="chosen().has(book.id)" (change)="toggle(book.id)" />
                   <span><strong>{{ book.standard ? book.title : name(book) }}</strong>
-                    <span class="hint">{{ book.standard ? '' : levelName(book.level) + ' · ' }}{{ book.phraseCount }} frases</span></span>
+                    <span class="hint">{{ book.standard ? '' : levelName(book.level) + ' · ' }}{{ book.phraseCount }} frases{{ translated(book) }}</span></span>
                 </label>
               }
             </div>
@@ -131,6 +131,14 @@ export class CourseFormPage implements OnInit {
       if (!next.delete(bookId)) next.add(bookId);
       return next;
     });
+  }
+
+  /** How much of an own book there is in the language of the aprendizaje, when not all of it. */
+  protected translated(book: Book) {
+    const lang = this.language();
+    if (book.standard || !lang || lang === book.baseLanguage) return '';
+    const done = book.languages[lang] ?? 0;
+    return done < book.phraseCount ? ` · ${done} en ${this.session.languageName(lang).toLowerCase()}` : '';
   }
 
   protected allChosen(books: Book[]) {
