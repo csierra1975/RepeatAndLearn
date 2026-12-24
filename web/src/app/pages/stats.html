@@ -22,6 +22,9 @@
         @if (hasVariations()) {
           <a class="button" [routerLink]="['/libros', id(), 'variaciones', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Variaciones</a>
         }
+        @if (hasConversations()) {
+          <a class="button" [routerLink]="['/libros', id(), 'conversacion', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Conversación</a>
+        }
       </nav>
     }
 

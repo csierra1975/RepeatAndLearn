@@ -43,6 +43,14 @@ import { Progress } from '../progress';
               </a>
             </li>
           }
+          @if (spoken()) {
+            <li>
+              <a [routerLink]="['/libros', current.id, 'conversacion']" [queryParams]="query()">
+                <span class="row between"><strong>Conversación</strong><span class="badge">nuevo</span></span>
+                <span class="hint">Un diálogo: la app dice un papel y tú el otro.</span>
+              </a>
+            </li>
+          }
           @for (mode of later(); track mode.name) {
             <li class="later">
               <span class="row between"><strong>{{ mode.name }}</strong><span class="badge">más adelante</span></span>
@@ -68,20 +76,33 @@ export class ChoosePage implements OnInit {
   protected readonly error = signal('');
   protected readonly name = bookName;
   private readonly progress = inject(Progress);
-  /** Only some books have variations written. */
+  /** Only some books have variations and dialogues written. */
   protected readonly varied = signal(false);
-  protected readonly later = computed(() => [
-    ...(this.varied() ? [] : [{ name: 'Variaciones', what: 'Cambias una parte de la frase. De momento, solo en el libro del restaurante.' }]),
-    { name: 'Conversación', what: 'Un diálogo por papeles.' },
-  ]);
+  protected readonly spoken = signal(false);
+  private readonly checked = signal(false);
+  protected readonly later = computed(() =>
+    !this.checked()
+      ? []
+      : [
+          ...(this.varied() ? [] : [{ name: 'Variaciones', what: 'Cambias una parte de la frase. De momento, solo en el libro del restaurante.' }]),
+          ...(this.spoken() ? [] : [{ name: 'Conversación', what: 'Un diálogo por papeles. De momento, solo en el libro del restaurante.' }]),
+        ],
+  );
+
+  private async look() {
+    const [variations, dialogues] = await Promise.all([this.progress.variations(this.id()), this.progress.conversations(this.id())]);
+    this.varied.set(variations.length > 0);
+    this.spoken.set(dialogues.length > 0);
+    this.checked.set(true);
+  }
 
   protected query() {
     return { aprendizaje: this.session.course()?.id };
   }
 
   protected reload() {
-    // Which variations there are depends on the language being practised, once it has been saved.
-    setTimeout(() => this.progress.variations(this.id()).then((list) => this.varied.set(list.length > 0), () => {}), 500);
+    // What is written depends on the language being practised, once it has been saved.
+    setTimeout(() => this.look().catch(() => {}), 500);
   }
 
   ngOnInit() {
@@ -90,7 +111,7 @@ export class ChoosePage implements OnInit {
         if (this.aprendizaje()) await this.courses.enter(this.aprendizaje());
         else this.session.course.set(null);
         this.book.set(await this.books.get(this.id()));
-        this.varied.set((await this.progress.variations(this.id())).length > 0);
+        await this.look();
       } catch (error) {
         this.error.set(errorMessage(error));
       }

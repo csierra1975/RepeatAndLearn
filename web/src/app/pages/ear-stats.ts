@@ -4,7 +4,7 @@ import { Book, Books, Courses, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { EarSummary, Progress } from '../progress';
 
-/** The statistics of «Oído» or «Variaciones» for one book, apart from those of repeating. */
+/** The statistics of «Oído», «Variaciones» or «Conversación» for one book, apart from those of repeating. */
 @Component({
   imports: [RouterLink],
   template: `
@@ -15,22 +15,27 @@ import { EarSummary, Progress } from '../progress';
         <h1>Estadísticas de {{ current.standard ? current.title : name(current) }}</h1>
         <nav class="tabs" aria-label="Modo">
           <a class="button" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Repetir</a>
-          <a class="button" [class.primary]="!varying()" [routerLink]="['/libros', id(), 'oido', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Oído</a>
+          <a class="button" [class.primary]="mode() === 'oido'" [routerLink]="['/libros', id(), 'oido', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Oído</a>
           @if (hasVariations()) {
-            <a class="button" [class.primary]="varying()" [routerLink]="['/libros', id(), 'variaciones', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Variaciones</a>
+            <a class="button" [class.primary]="mode() === 'variaciones'" [routerLink]="['/libros', id(), 'variaciones', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Variaciones</a>
+          }
+          @if (hasConversations()) {
+            <a class="button" [class.primary]="mode() === 'conversacion'" [routerLink]="['/libros', id(), 'conversacion', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Conversación</a>
           }
         </nav>
         @if (summary(); as mine) {
           <section class="panel stack">
-            <h2>{{ mine.good }} de {{ mine.total }} {{ varying() ? 'variaciones bien' : 'frases entendidas' }}</h2>
+            <h2>{{ mine.good }} de {{ mine.total }} {{ words().counted }}</h2>
             <progress class="bar-progress" [value]="mine.good" [max]="mine.total || 1"></progress>
             <p class="hint">Has probado {{ mine.heard }}. Cuenta el último resultado de cada una.</p>
-            <a class="button primary start" [routerLink]="['/libros', id(), mode()]" [queryParams]="{ aprendizaje: aprendizaje() }">{{ varying() ? 'Practicar variaciones' : 'Practicar el oído' }}</a>
+            <a class="button primary start" [routerLink]="['/libros', id(), mode()]" [queryParams]="{ aprendizaje: aprendizaje() }">{{ words().practise }}</a>
           </section>
           @if (mine.hard.length) {
             <div class="row between">
               <h2>Se te resisten</h2>
-              <a class="button" [routerLink]="['/libros', id(), mode()]" [queryParams]="{ aprendizaje: aprendizaje(), frases: codes(mine) }">Practicar solo estas</a>
+              @if (mode() !== 'conversacion') {
+                <a class="button" [routerLink]="['/libros', id(), mode()]" [queryParams]="{ aprendizaje: aprendizaje(), frases: codes(mine) }">Practicar solo estas</a>
+              }
             </div>
             <ul class="entries">
               @for (phrase of mine.hard; track phrase.code + ':' + phrase.n) {
@@ -51,8 +56,16 @@ export class EarStatsPage implements OnInit {
   readonly id = input.required<string>();
   readonly aprendizaje = input<string>();
   /** From the route. */
-  readonly mode = input<'oido' | 'variaciones'>('oido');
-  protected readonly varying = computed(() => this.mode() === 'variaciones');
+  readonly mode = input<'oido' | 'variaciones' | 'conversacion'>('oido');
+  protected readonly words = computed(
+    () =>
+      ({
+        oido: { counted: 'frases entendidas', practise: 'Practicar el oído' },
+        variaciones: { counted: 'variaciones bien', practise: 'Practicar variaciones' },
+        conversacion: { counted: 'frases de los diálogos bien', practise: 'Practicar conversación' },
+      })[this.mode()],
+  );
+  protected readonly hasConversations = signal(false);
   protected readonly hasVariations = signal(false);
   protected readonly name = bookName;
   protected readonly book = signal<Book | null>(null);
@@ -70,7 +83,9 @@ export class EarStatsPage implements OnInit {
         else this.session.course.set(null);
         this.book.set(await this.books.get(this.id()));
         this.hasVariations.set((await this.progress.variations(this.id())).length > 0);
-        this.summary.set(await (this.varying() ? this.progress.varied : this.progress.ear)(this.id(), this.aprendizaje()));
+        this.hasConversations.set((await this.progress.conversations(this.id())).length > 0);
+        const summary = { oido: this.progress.ear, variaciones: this.progress.varied, conversacion: this.progress.conversed }[this.mode()];
+        this.summary.set(await summary(this.id(), this.aprendizaje()));
       } catch (error) {
         this.error.set(errorMessage(error));
       }
