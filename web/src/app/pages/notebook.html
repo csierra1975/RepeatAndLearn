@@ -119,17 +119,30 @@
             <section class="flash" aria-label="Tarjetas" aria-live="polite">
               @if (round[card()]; as word) {
                 <span>Tarjeta {{ card() + 1 }} de {{ round.length }}</span>
-                <p class="big" [lang]="word.lang">{{ word.word }}</p>
-                @if (gap(word)) { <p [lang]="word.lang">{{ gap(word) }}</p> }
-                <button type="button" (click)="say(word.lang, word.word)">▶ Escuchar</button>
+                <div class="row center" role="group" aria-label="Qué ver primero">
+                  <button type="button" class="chip" [attr.aria-pressed]="!reversed()" (click)="setReversed(false)">Palabra primero</button>
+                  <button type="button" class="chip" [attr.aria-pressed]="reversed()" (click)="setReversed(true)">Significado primero</button>
+                </div>
+                @if (reversed()) {
+                  <p class="big">{{ word.meaning }}</p>
+                  @if (gap(word)) { <p [lang]="word.lang">{{ gap(word) }}</p> }
+                  @if (revealed()) {
+                    <p class="answer big" [lang]="word.lang">{{ word.word }}</p>
+                    <button type="button" (click)="say(word.lang, word.word)">▶ Escuchar</button>
+                  }
+                } @else {
+                  <p class="big" [lang]="word.lang">{{ word.word }}</p>
+                  @if (gap(word)) { <p [lang]="word.lang">{{ gap(word) }}</p> }
+                  <button type="button" (click)="say(word.lang, word.word)">▶ Escuchar</button>
+                  @if (revealed()) { <p class="answer">{{ word.meaning }}</p> }
+                }
                 @if (revealed()) {
-                  <p class="answer">{{ word.meaning }}</p>
                   <div class="row center">
                     <button type="button" (click)="answer(false)">No me la sabía</button>
                     <button type="button" class="yes" (click)="answer(true)">Me la sabía</button>
                   </div>
                 } @else {
-                  <button type="button" class="yes" (click)="revealed.set(true)">Ver el significado</button>
+                  <button type="button" class="yes" (click)="revealed.set(true)">{{ reversed() ? 'Ver la palabra' : 'Ver el significado' }}</button>
                 }
               } @else {
                 <p class="big">Ya has repasado las de hoy</p>

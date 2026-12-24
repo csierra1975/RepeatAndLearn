@@ -945,3 +945,19 @@ describe('progress and «Oído»', () => {
     assert.deepEqual((await call('GET', '/api/progress', other)).body, []);
   });
 });
+
+describe('own verdict', () => {
+  it('brings a phrase back without giving it a mark', async () => {
+    const cookie = await register('propia@b.es');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
+    await translated(cookie, bookId, 'en');
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'en' });
+    const { phraseId } = (await call('GET', `/api/books/${bookId}/phrases?practice=true`, cookie)).body.phrases[0];
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    const grade = (who: string) => call('POST', '/api/self-grade', who, { phraseId, grade: 'repetir', day: yesterday });
+    assert.equal((await grade(cookie)).status, 204);
+    assert.deepEqual((await call('GET', '/api/review', cookie)).body.map((p: { phraseId: string }) => p.phraseId), [phraseId]);
+    assert.equal((await call('GET', `/api/books/${bookId}/stats`, cookie)).body.line.length, 0);
+    assert.equal((await grade(await register('otra-propia@b.es'))).status, 404);
+  });
+});

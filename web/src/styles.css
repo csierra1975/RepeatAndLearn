@@ -667,3 +667,7 @@ app-nav { order: -1; }
   .practising .practice > .list { order: 3; flex: none; }
   .practising .summary { order: 4; }
 }
+
+.tick .below { display: block; }
+.verdict button { flex: 1; min-height: 56px; }
+.flash .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }

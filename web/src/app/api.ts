@@ -366,6 +366,9 @@ export class Books {
     );
   startRun = (bookId: string | null, page: number | null, courseId?: string) =>
     firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page, courseId }));
+  /** One's own verdict on a phrase, for when it comes back. */
+  selfGrade = (phraseId: string, grade: Grade) =>
+    firstValueFrom(this.http.post('/api/self-grade', { phraseId, grade, day: localDay() }));
   /** A whole page gone through with «Solo escuchar». */
   listened = (bookId: string, page: number, courseId?: string) =>
     firstValueFrom(this.http.post('/api/listens', { bookId, page, courseId }));

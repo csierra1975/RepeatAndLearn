@@ -127,3 +127,29 @@ describe('player', () => {
     assert.deepEqual([player.state.playing, player.state.index], [false, -1]);
   });
 });
+
+describe('own verdict', () => {
+  it('waits for it after the answer, and asks again after a pause', async () => {
+    let asked = 0;
+    let answer = () => {};
+    const { player, heard, advance, failures } = setup(2, {
+      rate: (_track, signal) =>
+        new Promise<void>((resolve, reject) => {
+          asked++;
+          answer = resolve;
+          signal.addEventListener('abort', () => reject(new Error('aborted')), { once: true });
+        }),
+    });
+    player.togglePage();
+    await advance(100);
+    assert.deepEqual([asked, heard], [1, ['es0', 'en0']]);
+    player.togglePage();
+    player.togglePage();
+    await advance(100);
+    assert.deepEqual([asked, heard], [2, ['es0', 'en0', 'en0']]);
+    answer();
+    await advance(100);
+    assert.deepEqual(heard, ['es0', 'en0', 'en0', 'es1', 'en1']);
+    assert.deepEqual(failures, []);
+  });
+});

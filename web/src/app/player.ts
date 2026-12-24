@@ -32,6 +32,8 @@ export interface Hooks {
   turn?(track: Track, seconds: number, answer: number, signal: AbortSignal): Promise<boolean> | null;
   /** A phrase has been gone through, up to its right answer. */
   practised?(track: Track): void;
+  /** Waits for the person's own verdict once the answer has sounded. Returns null to go straight on. */
+  rate?(track: Track, signal: AbortSignal): Promise<void> | null;
   /** The whole list has sounded to the end. */
   finished?(): void;
 }
@@ -180,7 +182,12 @@ export class Player {
           const clip = await this.load(step === 'listen' ? track.source : track.target, signal);
           this.update({ index, step, length: clip.duration, seq: this.state.seq + 1 });
           await clip.play(signal); // after a pause, the phrase sounds again from the start
-          if (step === 'compare') this.hooks.practised?.(track);
+          if (step === 'compare') {
+            signal.throwIfAborted();
+            this.hooks.practised?.(track);
+            // Paused while waiting, the answer sounds again and the question comes back.
+            await this.hooks.rate?.(track, signal);
+          }
         } else if (!(step === 'rest' && single)) {
           let seconds = this.cursor.left;
           if (seconds === null) {
