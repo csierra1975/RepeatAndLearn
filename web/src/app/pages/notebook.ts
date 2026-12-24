@@ -38,6 +38,8 @@ export class NotebookPage {
   readonly tab = input<string>();
   /** «1» opens the cards straight away. */
   readonly tarjetas = input<string>();
+  /** The word arrived at from a phrase, shown and marked. */
+  readonly palabra = input<string>();
   protected readonly current = computed<Tab>(() =>
     this.tab() === 'vocabulario' || this.tab() === 'notas' ? (this.tab() as Tab) : 'favoritas',
   );
@@ -78,6 +80,12 @@ export class NotebookPage {
     effect(() => {
       this.session.pairSaved();
       untracked(() => void this.load());
+    });
+    effect(() => {
+      const id = this.palabra();
+      if (!id || this.current() !== 'vocabulario' || !this.words()) return;
+      // After the list has been drawn.
+      setTimeout(() => document.getElementById(`palabra-${id}`)?.scrollIntoView({ block: 'center' }));
     });
   }
 

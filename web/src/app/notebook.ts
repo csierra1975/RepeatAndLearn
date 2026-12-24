@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { Phrase, localDay } from './api';
+import { Phrase, localDay, Session } from './api';
 
 export interface Summary {
   favorites: number;
@@ -55,6 +55,10 @@ export interface Lookup {
   meanings: { part: string; translations: string[] }[];
 }
 
+/** «to book» is found in a text as «book». */
+export const wordKey = (lang: string, word: string) =>
+  `${lang} ${word.toLocaleLowerCase(lang).replace(/’/g, "'").replace(/^to /, '')}`;
+
 export const sayUrl = (lang: string, text: string) => `/api/say?${new URLSearchParams({ lang, text })}`;
 
 @Injectable({ providedIn: 'root' })
@@ -90,12 +94,38 @@ export class Notebook {
   editNote = (id: number, content: string) => firstValueFrom(this.http.patch(`/api/notes/${id}`, { content }));
   removeNote = (id: number) => firstValueFrom(this.http.delete(`/api/notes/${id}`));
   lookup = (word: string, lang: string) => firstValueFrom(this.http.get<Lookup>('/api/lookup', { params: { word, lang } }));
-  words = () => firstValueFrom(this.http.get<Word[]>('/api/words', { params: { day: localDay() } }));
-  addWord = (word: string, lang: string, meaning: string, phraseId?: string) =>
-    firstValueFrom(
+  /** The words of the vocabulary as they are written in a phrase, to tell them apart in any text. */
+  readonly saved = signal<ReadonlyMap<string, Word>>(new Map());
+  words = async () => {
+    const words = await firstValueFrom(this.http.get<Word[]>('/api/words', { params: { day: localDay() } }));
+    this.saved.set(new Map(words.map((word) => [wordKey(word.lang, word.word), word])));
+    return words;
+  };
+  addWord = async (word: string, lang: string, meaning: string, phraseId?: string) => {
+    await firstValueFrom(
       this.http.post('/api/words', { word, lang, meaning, ...(phraseId ? { phraseId: Number(phraseId) } : {}) }),
     );
-  removeWord = (id: number) => firstValueFrom(this.http.delete(`/api/words/${id}`));
+    // The word is saved even if the marks cannot be read again.
+    await this.words().catch(() => {});
+  };
+  removeWord = async (id: number) => {
+    await firstValueFrom(this.http.delete(`/api/words/${id}`));
+    await this.words().catch(() => {});
+  };
+
+  constructor() {
+    const session = inject(Session);
+    // Each aprendizaje has its own vocabulary.
+    const learning = computed(() => session.profile()?.learningId);
+    effect(() => {
+      const id = learning();
+      session.pairSaved();
+      untracked(() => {
+        this.saved.set(new Map());
+        if (id) void this.words().catch(() => {});
+      });
+    });
+  }
   answer = (id: number, knew: boolean) =>
     firstValueFrom(this.http.post(`/api/words/${id}/review`, { knew, day: localDay() }));
 }
