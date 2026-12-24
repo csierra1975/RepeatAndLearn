@@ -5,7 +5,7 @@ import { errorMessage } from '../api';
 import { favoriteItems } from '../favorite-items';
 import { Grammar, GuideText, Topic } from '../grammar-api';
 import { speaker } from '../speaker';
-import { GrammarNoteBox } from '../grammar-note';
+import { GrammarNoteBox, GrammarNoteButton } from '../grammar-note';
 import { grammarNotes } from '../grammar-notes';
 
 const KEY = 'grammar-lang';
@@ -26,7 +26,7 @@ function storedLang(): GuideText {
 }
 
 @Component({
-  imports: [NgTemplateOutlet, RouterLink, GrammarNoteBox],
+  imports: [NgTemplateOutlet, RouterLink, GrammarNoteBox, GrammarNoteButton],
   template: `
     <div class="page">
       <a class="link back" routerLink="/gramatica">Volver a Gramática</a>
@@ -47,7 +47,9 @@ function storedLang(): GuideText {
                 {{ starred.has('topic:' + topic.id) ? words().saved : words().save }}
               </button>
             }
+            <app-grammar-note-button [item]="'topic:' + topic.id" [name]="topic[lang()].title" [notes]="notes" />
           </div>
+          <app-grammar-note [item]="'topic:' + topic.id" [notes]="notes" />
         </header>
 
         <!-- The buttons of one paragraph: the other language, and listening to it. -->
@@ -122,7 +124,6 @@ function storedLang(): GuideText {
           </div>
 
           <aside class="side stack">
-            <app-grammar-note [item]="'topic:' + topic.id" [notes]="notes" />
             <h2>{{ words().related }}</h2>
             <div class="row">
               @for (other of topic.related; track other.id) {

@@ -279,9 +279,14 @@ export function grammarRoutes(app: FastifyInstance, voice: Speech) {
       .filter(([, list]) => list.lang === request.query.lang)
       .flatMap(([kind, list]) => list.items.map(({ id, ...item }) => ({ key: `${kind}:${id}`, ...item }))),
   );
-  app.get<{ Params: { key: string } }>('/api/grammar/expressions/:key/audio', async (request, reply) => {
+  // What is heard of an expression, piece by piece: it, its meaning, the example and the translation of the example.
+  app.get<{ Params: { key: string; n: string } }>('/api/grammar/expressions/:key/audio/:n', async (request, reply) => {
     const item = expressionByKey.get(request.params.key);
-    return speak(item && `${item.text}. ${item.example}`, reply, item?.lang);
+    const parts: [Lang, string][] = item
+      ? [[item.lang, item.text], ['es', item.meaning.replace(/[()]/g, '')], [item.lang, item.example], ['es', item.es]]
+      : [];
+    const part = parts[Number(request.params.n)];
+    return speak(part?.[1], reply, part?.[0]);
   });
 
   app.get<InLang>('/api/grammar/irregular-verbs', { schema: langQuery }, async (request) =>

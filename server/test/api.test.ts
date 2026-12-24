@@ -685,7 +685,12 @@ describe('grammar', () => {
     assert.equal(example.response.body, 'en:If it rains, I will stay at home.');
     const verb = await call('GET', '/api/grammar/irregular-verbs/learn/audio', cookie);
     assert.equal(verb.response.body, 'en:learn, learnt or learned, learnt or learned.');
-    assert.equal((await call('GET', '/api/grammar/expressions/idiom%3Aa-piece-of-cake/audio', cookie)).status, 200);
+    const heard = async (key: string) =>
+      Promise.all([0, 1, 2, 3].map(async (n) => (await call('GET', `/api/grammar/expressions/${encodeURIComponent(key)}/audio/${n}`, cookie)).response.body));
+    assert.deepEqual(await heard('idiom:a-piece-of-cake'), [
+      'en:a piece of cake', 'es:pan comido', 'en:The exam was a piece of cake.', 'es:El examen fue pan comido.',
+    ]);
+    assert.equal((await heard('phrasal:put-on'))[1], 'es:ponerse ropa');
     const match = await call('GET', `/api/grammar/match?text=${encodeURIComponent('I gave up.')}`, cookie);
     assert.equal(match.body.expressions[0].key, 'phrasal:give-up');
     assert.equal((await call('PUT', '/api/notes/items/idiom%3Aby-heart', cookie, { content: 'repasar' })).status, 204);
@@ -694,7 +699,8 @@ describe('grammar', () => {
     assert.deepEqual([note.item, note.content, note.text], ['idiom:by-heart', 'repasar', 'by heart']);
     await call('PUT', '/api/notes/items/idiom%3Aby-heart', cookie, { content: '' });
     assert.deepEqual((await call('GET', '/api/notes', cookie)).body.items, []);
-    assert.equal((await call('GET', '/api/grammar/expressions/phrasal%3Agive-up/audio', cookie)).status, 200);
+    assert.equal((await call('GET', '/api/grammar/expressions/phrasal%3Agive-up/audio/4', cookie)).status, 404);
+    assert.equal((await call('GET', '/api/grammar/expressions/phrasal%3Ano-such/audio/0', cookie)).status, 404);
     assert.equal((await call('GET', '/api/grammar/topics/cond-primero/audio/99', cookie)).status, 404);
     assert.equal((await call('GET', '/api/grammar/topics/nope', cookie)).status, 404);
   });
@@ -710,7 +716,8 @@ describe('grammar', () => {
     assert.equal(await audio('topics/fr-etre/speech/es/form-2/1'), 'fr:été');
     assert.match(await audio('topics/fr-etre/speech/fr/when-0/0'), /^fr:On l'emploie/);
     assert.equal((await call('GET', '/api/grammar/topics/fr-etre/speech/en/when-0/0', cookie)).status, 404);
-    assert.equal(await audio('expressions/verbe%3Apenser-a/audio'), 'fr:penser à. Je pense à mes vacances.');
+    assert.equal(await audio('expressions/verbe%3Apenser-a/audio/0'), 'fr:penser à');
+    assert.equal(await audio('expressions/verbe%3Apenser-a/audio/2'), 'fr:Je pense à mes vacances.');
     assert.match(await audio('irregular-verbs/etre/audio?lang=fr'), /^fr:être\. je suis, tu es,/);
     const lists = (await call('GET', '/api/grammar/expressions?lang=fr', cookie)).body;
     assert.deepEqual([...new Set(lists.map((item: { key: string }) => item.key.split(':')[0]))], ['verbe', 'expression']);
