@@ -419,12 +419,16 @@
 
 <app-word-card #card />
 
-<!-- Open eye: press to show. Crossed out: press to hide. -->
+<!-- Open eye: press to show. Closed eye: press to hide. -->
 <ng-template #eye let-open="open">
   <svg class="eye" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
     role="img" [attr.aria-label]="open ? 'Mostrar la traducción' : 'Ocultar la traducción'">
-    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
-    <circle cx="12" cy="12" r="3" />
-    @if (!open) { <path d="M3 3l18 18" /> }
+    @if (open) {
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
+      <circle cx="12" cy="12" r="3" />
+    } @else {
+      <!-- The lid down, with its lashes. -->
+      <path d="M2 9c2.6 3.800 6 5.700 10 5.700s7.400-1.900 10-5.700M12 14.700v3.800M7.200 13.600l-1.700 3.300M16.800 13.600l1.700 3.300M3.500 10.900l-2 2.400M20.500 10.900l2 2.400" />
+    }
   </svg>
 </ng-template>
