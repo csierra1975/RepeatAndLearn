@@ -80,7 +80,7 @@ const STATES: Record<BookState, string> = {
                     </svg>
                   }
                   <strong class="last percent">{{ percent(book) }}%<span class="unseen"> de las frases bien</span></strong>
-                  <span class="state" [class]="book.state">{{ states[book.state] }}</span>
+                  <span class="state" [class]="book.state">{{ book.state === 'nuevo' && book.listens ? 'Sin nota' : states[book.state] }}</span>
                   <svg class="chevron" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 3l7 7-7 7" /></svg>
                 </a>
               </li>
@@ -115,7 +115,7 @@ export class CourseStatsPage implements OnInit {
   protected readonly text = computed(() => {
     const { weekAgo, books } = this.stats()!;
     const before = weekAgo === null ? '' : `Hace una semana ${weekAgo === 1 ? 'era' : 'eran'} ${weekAgo}. `;
-    const started = books.filter((book) => book.state !== 'nuevo').length;
+    const started = books.filter((book) => book.state !== 'nuevo' || book.listens).length;
     const mastered = books.filter((book) => book.state === 'superada').length;
     return `${before}Has empezado ${started} de ${plural(books.length, 'libro', 'libros')}${mastered ? ` y superado ${mastered}` : ''}.`;
   });
@@ -129,7 +129,7 @@ export class CourseStatsPage implements OnInit {
       return { book, page: next.page, title: `Repasa «${name}»`, text: `Te ${book.hardPages.length === 1 ? 'cuesta la página' : 'cuestan las páginas'} ${pages}.` };
     }
     return book.state === 'nuevo'
-      ? { book, page: next.page, title: `Empieza «${name}»`, text: 'Todavía no lo has practicado en este aprendizaje.' }
+      ? { book, page: next.page, title: `Empieza «${name}»`, text: book.listens ? 'Lo has escuchado, pero aún no tiene ninguna nota.' : 'Todavía no lo has practicado en este aprendizaje.' }
       : { book, page: next.page, title: `Sigue con «${name}»`, text: `Ya te salen bien ${book.good} de ${book.total} frases.` };
   });
 
@@ -157,6 +157,7 @@ export class CourseStatsPage implements OnInit {
     return [
       pages,
       ...(book.attempts ? [plural(book.attempts, 'intento', 'intentos')] : []),
+      ...(book.listens ? [plural(book.listens, 'página escuchada', 'páginas escuchadas')] : []),
       ...(book.pagesMastered ? [plural(book.pagesMastered, 'superada', 'superadas')] : []),
     ].join(' · ');
   }

@@ -499,6 +499,12 @@ describe('voice correction, statistics and review', () => {
     await say(runId, 'p0001', 'what time is it');
     assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`), await good()], [1, 0, 1]);
 
+    // Going through a page with «Solo escuchar» is counted apart, and changes no mark.
+    const listen = async (page: number, courseId: string) => (await call('POST', '/api/listens', cookie, { bookId, page, courseId })).status;
+    assert.deepEqual([await listen(1, travel), await listen(1, travel), await listen(9, travel)], [204, 204, 404]);
+    const listened = async (course: string) => (await call('GET', `/api/books/${bookId}/stats?course=${course}`, cookie)).body.listened;
+    assert.deepEqual([await listened(travel), await listened(work), await good(`?course=${travel}`)], [[{ page: 1, times: 2 }], [], 1]);
+
     // Practised without an aprendizaje, as before they had their own: it counts in all of them.
     await say(await start(1), 'p0002', 'I am hungry');
     assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`)], [2, 1]);

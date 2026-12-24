@@ -47,9 +47,10 @@
   <app-help name="practica" heading="Cómo se practica">
     <ol>
       <li>Oyes la frase en <strong>{{ session.languageName(speak()).toLowerCase() }}</strong>.</li>
-      <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}. Con «Corregir mi voz», se graba y se puntúa.</li>
+      <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}.</li>
       <li>Suena en <strong>{{ session.languageName(learn()).toLowerCase() }}</strong> para que compares, y aparece su texto.</li>
     </ol>
+    <p>Con <strong>«Corregir mi voz»</strong> se graba lo que dices en la pausa y recibes una nota, que es lo que llena tus estadísticas. Con <strong>«Solo escuchar»</strong> no se graba nada: solo se cuenta cuántas veces haces cada página.</p>
     <p>Puedes reproducirlo todo seguido o una sola frase, con el botón ▶ de su fila.</p>
     <p>Las traducciones están ocultas. El ojo muestra la de una frase y «Ver todas las traducciones», las de toda la página.</p>
     <p class="hint"><span class="mouse">Pasa el ratón por encima de un botón</span><span class="touch">Mantén pulsado un botón</span> para ver qué hace.</p>
@@ -90,8 +91,8 @@
       </div>
       }
       <div class="row" role="group" aria-label="Corrección de voz">
-        <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)" tip="La pausa es para ti: no se graba ni se puntúa nada">Solo escuchar</button>
-        <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)" tip="Graba lo que dices en tu turno y le pone nota">Corregir mi voz</button>
+        <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)" tip="La pausa es para ti: no se graba ni se puntúa. Se cuentan las páginas que haces enteras">Solo escuchar</button>
+        <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)" tip="Graba lo que dices en tu turno y le pone nota, para tus estadísticas">Corregir mi voz</button>
       </div>
       @if (random()) {
         <label class="inline">
@@ -109,7 +110,7 @@
           @case ('review') { Las frases que hoy te toca volver a decir. Las que salen mal vuelven mañana y las que salen bien, cada vez más tarde. }
           @default { Decir la página entera cuenta como un intento en las estadísticas. }
         }
-        @if (!session.profile()!.correction) { Con «Solo escuchar» no se guarda ninguna puntuación. }
+        @if (!session.profile()!.correction) { Con «Solo escuchar» no hay puntuación, solo se cuenta cada página que haces entera en orden. }
       </p>
     }
 

@@ -156,6 +156,8 @@ export interface Stats {
   next: { kind: 'review' | 'new'; page: number } | { kind: 'done'; page: null };
   /** Only pages with a complete attempt. */
   pages: PageStats[];
+  /** Pages gone through with «Solo escuchar», and how many times. */
+  listened: { page: number; times: number }[];
 }
 
 export type BookState = 'nuevo' | PageState;
@@ -178,6 +180,8 @@ export interface CourseStats {
     pagesDone: number;
     pagesMastered: number;
     attempts: number;
+    /** Pages gone through with «Solo escuchar». */
+    listens: number;
     hardPages: number[];
     line: number[];
   }[];
@@ -357,6 +361,9 @@ export class Books {
     );
   startRun = (bookId: string | null, page: number | null, courseId?: string) =>
     firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page, courseId }));
+  /** A whole page gone through with «Solo escuchar». */
+  listened = (bookId: string, page: number, courseId?: string) =>
+    firstValueFrom(this.http.post('/api/listens', { bookId, page, courseId }));
   sendVoice = (runId: string, phraseId: string, audio: Blob | null, penalties: { paused: boolean; peeked: boolean }) =>
     firstValueFrom(
       this.http.post<VoiceResult>(`/api/runs/${runId}/voice/${phraseId}`, audio, {

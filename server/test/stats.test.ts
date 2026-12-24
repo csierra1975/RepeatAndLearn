@@ -133,6 +133,13 @@ describe('statistics of an aprendizaje', () => {
     assert.deepEqual(all.books[1]!.hardPages, [1]);
   });
 
+  it('counts the pages only listened to without giving them a state', () => {
+    const heard = bookStats({ phrases, perPage: 2, marks: [], attempts: [], today: '2026-12-20', listens: [2, 1, 2] });
+    assert.deepEqual(heard.listened, [{ page: 1, times: 1 }, { page: 2, times: 2 }]);
+    const [book] = course(heard).books;
+    assert.deepEqual([book!.listens, book!.state, book!.attempts], [3, 'nuevo', 0]);
+  });
+
   it('says which book to go on with', () => {
     assert.deepEqual(course(none, half, stuck).next, { book: 2, page: 1 });
     assert.deepEqual(course(none, half, done).next, { book: 1, page: 2 });

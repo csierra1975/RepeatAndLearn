@@ -144,9 +144,13 @@ export class PracticePage implements OnInit {
     {
       turn: (track, seconds, answer, signal) =>
         this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
-      finished: () => void this.finishRun(),
+      finished: () => {
+        void this.finishRun();
+        this.finishListening();
+      },
       practised: (track) => {
         this.showHeard(track.id);
+        if (!this.session.profile()!.correction) this.listened.add(track.id);
         void this.notebook.practised(1).catch(() => {});
       },
     },
@@ -161,6 +165,8 @@ export class PracticePage implements OnInit {
   /** Phrases paused or looked at before answering. */
   private readonly paused = new Set<string>();
   private readonly peeked = new Set<string>();
+  /** Phrases gone through with «Solo escuchar» since the page was last counted. */
+  private readonly listened = new Set<string>();
   /** Phrases that can be practised: they have a text in both languages. */
   private readonly tracks = computed<Track[]>(() => {
     const speak = this.speak();
@@ -345,6 +351,7 @@ export class PracticePage implements OnInit {
     this.summary.set(null);
     this.paused.clear();
     this.peeked.clear();
+    this.listened.clear();
   }
 
   private setResult(id: string, result: VoiceResult | 'pending' | 'failed') {
@@ -407,6 +414,16 @@ export class PracticePage implements OnInit {
     if (this.run !== run) return;
     this.run = null;
     await this.attempt(async () => this.summary.set(await this.books.finishRun(await run.id, run.pauses)));
+  }
+
+  /** Counts a page gone through whole, in order and without the voice correction. */
+  private finishListening() {
+    const page = this.data()!.page;
+    if (this.mixed() || this.order() !== 'ordered' || this.only()) return;
+    if (!this.tracks().every((track) => this.listened.has(track.id))) return;
+    this.listened.clear();
+    // Like the daily goal, a failure here does not interrupt the practice.
+    this.books.listened(this.id(), page, this.session.course()?.id).catch(() => {});
   }
 
   protected repeatMissing(ids: string[]) {

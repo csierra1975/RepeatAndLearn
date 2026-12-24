@@ -128,11 +128,13 @@ export async function statsOf(
      FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
     [userId, book.id, course],
   );
+  const { rows: listens } = await db.query(`SELECT r.page, r.signature FROM page_listens r ${pair}`, [userId, book.id, course]);
   return bookStats({
     phrases,
     perPage: book.perPage,
     today,
     marks: marks.map((mark) => ({ ...mark, day: dayOf(mark.date) })),
+    listens: listens.filter((listen) => signatures[listen.page - 1] === listen.signature).map((listen) => listen.page as number),
     // Attempts at a page that has changed since then are left out.
     attempts: attempts.filter((attempt) => signatures[attempt.page - 1] === attempt.signature),
   });
@@ -206,6 +208,36 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       );
       reply.code(201);
       return { runId: rows[0].id as string };
+    },
+  );
+
+  // A whole page practised without the voice correction.
+  app.post<{ Body: { bookId: string; page: number; courseId?: string } }>(
+    '/api/listens',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['bookId', 'page'],
+          additionalProperties: false,
+          properties: { bookId: { type: 'string' }, page: { type: 'integer', minimum: 1 }, courseId: { type: 'string' } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const book = await ownedBook(request.userId, request.body.bookId);
+      const course = request.body.courseId === undefined ? null : await ownCourse(request.userId, request.body.courseId);
+      const { rows: me } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
+        request.userId,
+      ]);
+      const { speak, learn } = me[0];
+      const ids = await pageIds(db, book.id, request.body.page, book.perPage, speak, learn);
+      if (!ids.length) throw new AppError(404, 'Esa página no existe.');
+      await db.query(
+        `INSERT INTO page_listens (user_id, book_id, course_id, page, signature, speak, learn) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
+        [request.userId, book.id, course, request.body.page, signature(ids), speak, learn],
+      );
+      reply.code(204);
     },
   );
 

@@ -18,8 +18,16 @@
 
     @if (!data.line.length) {
       <section class="summary stack">
-        <h2>Aún no hay nada que contar</h2>
+        <h2>{{ data.listened.length ? 'Aún no tienes notas' : 'Aún no hay nada que contar' }}</h2>
         <p>Practica una página con «Corregir mi voz» y aquí verás cómo vas. Con «Solo escuchar» no hay notas.</p>
+        @if (data.listened.length) {
+          <h3>Páginas que has hecho con «Solo escuchar»</h3>
+          <ul class="stat-list">
+            @for (item of data.listened; track item.page) {
+              <li class="stat-page"><strong class="name">Página {{ item.page }}</strong> <span>Escuchada {{ times(item.times) }}</span></li>
+            }
+          </ul>
+        }
         <a class="button primary start" [routerLink]="['/libros', id()]" [queryParams]="{ aprendizaje: aprendizaje() }">Practicar el libro</a>
       </section>
     } @else {
@@ -29,6 +37,7 @@
             <p class="headline"><strong>{{ page.attempts.at(-1)!.score }}</strong>
               {{ page.attempts.length === 1 ? 'puntos en tu primer intento' : 'puntos la última vez' }}</p>
             <p>{{ pageText() }}</p>
+            @if (listens(page.page); as count) { <p class="hint">Además, la has escuchado {{ times(count) }} con «Solo escuchar».</p> }
             @if (page.attempts.length > 1) {
               <app-line-chart name="Nota de cada intento" [points]="pageLine()" [max]="100" [goal]="80" />
             }
@@ -101,7 +110,7 @@
                   <a class="stat-page" [routerLink]="[]" [queryParams]="{ pagina: item.page }" queryParamsHandling="merge">
                     <span class="name">
                       <strong>Página {{ item.page }}</strong>
-                      <span class="hint">Hecha {{ times(item.attempts.length) }}</span>
+                      <span class="hint">Hecha {{ times(item.attempts.length) }}@if (listens(item.page); as count) { · escuchada {{ times(count) }} }</span>
                     </span>
                     @let line = spark(item);
                     <svg class="spark" width="160" height="40" viewBox="0 0 160 40" aria-hidden="true">
@@ -111,6 +120,16 @@
                     <span class="state" [class]="item.state">{{ states[item.state] }}</span>
                     <svg class="chevron" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 3l7 7-7 7" /></svg>
                   </a>
+                </li>
+              }
+            </ul>
+          }
+          @if (onlyListened().length) {
+            <ul class="stat-list">
+              @for (item of onlyListened(); track item.page) {
+                <li class="stat-page">
+                  <span class="name"><strong>Página {{ item.page }}</strong><span class="hint">Escuchada {{ times(item.times) }}</span></span>
+                  <span class="state">Sin nota</span>
                 </li>
               }
             </ul>

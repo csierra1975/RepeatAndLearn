@@ -167,8 +167,8 @@ function goodByDay(marks: MarkRow[], today: string) {
   return line;
 }
 
-export function bookStats(input: { phrases: PhraseRow[]; perPage: number; marks: MarkRow[]; attempts: AttemptRow[]; today: string }) {
-  const { phrases, perPage, marks, attempts, today } = input;
+export function bookStats(input: { phrases: PhraseRow[]; perPage: number; marks: MarkRow[]; attempts: AttemptRow[]; today: string; listens?: number[] }) {
+  const { phrases, perPage, marks, attempts, today, listens = [] } = input;
   const byId = new Map(phrases.map((phrase) => [phrase.id, phrase]));
   const pageCount = Math.ceil(phrases.length / perPage);
   const pages: PageStats[] = [];
@@ -189,6 +189,8 @@ export function bookStats(input: { phrases: PhraseRow[]; perPage: number; marks:
     words: wordsToPractise([...latest.values()].flat(), byId),
     next: nextStep(pages, pageCount),
     pages,
+    /** Times each page has been gone through with «Solo escuchar», by page; the others are left out. */
+    listened: [...new Set(listens)].sort((a, b) => a - b).map((page) => ({ page, times: listens.filter((other) => other === page).length })),
   };
 }
 
@@ -238,6 +240,7 @@ export function courseStats<Book extends object>(input: { book: Book; stats: Boo
       pagesMastered: stats.pages.filter((page) => page.state === 'superada').length,
       /** Complete attempts at its pages. */
       attempts: sum(stats.pages.map((page) => page.attempts.length)),
+      listens: sum(stats.listened.map(({ times }) => times)),
       hardPages: stats.pages.filter((page) => page.state === 'cuesta').map(({ page }) => page),
       line: stats.line.map(({ good }) => good),
     })),

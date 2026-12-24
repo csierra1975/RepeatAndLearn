@@ -25,7 +25,7 @@ import { bookName, levelName } from '../book-name';
         <ul>
           <li><strong>Gramática:</strong> consulta las reglas que hay detrás de las frases (por ahora, solo de inglés).</li>
           <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
-          <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten.</li>
+          <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten. Se llenan al practicar con «Corregir mi voz».</li>
         </ul>
       </app-help>
 

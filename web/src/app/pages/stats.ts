@@ -102,6 +102,15 @@ export class StatsPage implements OnInit {
     return `La has hecho ${times(scores.length)}. Empezaste con ${scores[0]} ${end}.`;
   });
 
+  /** Pages gone through with «Solo escuchar» that have no mark yet. */
+  protected readonly onlyListened = computed(() => {
+    const { pages, listened } = this.stats()!;
+    return listened.filter((item) => !pages.some(({ page }) => page === item.page));
+  });
+  protected listens(page: number) {
+    return this.stats()!.listened.find((item) => item.page === page)?.times ?? 0;
+  }
+
   protected readonly advice = computed<Advice>(() => (this.page() ? this.pageAdvice(this.page()!) : this.bookAdvice(this.stats()!)));
 
   /** Pages without a complete attempt, joined in ranges: "2 y 4 a 8". */

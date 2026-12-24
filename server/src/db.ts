@@ -163,6 +163,19 @@ CREATE TABLE IF NOT EXISTS course_books (
 -- The aprendizaje a run was practised in, for its statistics; empty in those from before, which count in
 -- all of them. Not a reference: deleting an aprendizaje keeps what was practised.
 ALTER TABLE practice_runs ADD COLUMN IF NOT EXISTS course_id uuid;
+-- Pages gone through to the end with «Solo escuchar»: nothing is recorded, so they have no marks.
+CREATE TABLE IF NOT EXISTS page_listens (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,
+  course_id uuid,
+  page int NOT NULL,
+  signature text NOT NULL,
+  speak text NOT NULL,
+  learn text NOT NULL,
+  listened_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS page_listens_book ON page_listens (user_id, book_id);
 -- A practice of phrases from several books (favourites, today's review) has no book.
 ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
 -- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).
