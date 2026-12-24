@@ -23,6 +23,7 @@ const app = await buildApp({
   logger: true,
   situationsDir: fromHere('../content/situations'),
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
+  trustProxy: process.env['TRUST_PROXY'] === 'true',
   webRoot: fromHere('../../web/dist/web/browser'),
 });
 await app.listen({ port, host: env('HOST', '127.0.0.1') });

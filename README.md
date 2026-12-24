@@ -101,6 +101,18 @@ Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se 
 
 Para desarrollar, con recarga automática, en dos terminales: `npm run dev:server` y `npm run dev:web` (http://localhost:4200, y pon `APP_URL=http://localhost:4200` en `.env`).
 
+## Publicar en un servidor
+
+`docker-compose.prod.yml` pone en marcha la aplicación completa en una sola máquina con Docker: la aplicación, PostgreSQL, Whisper, Piper y Caddy, que consigue el certificado HTTPS. El dominio tiene que apuntar a la máquina, con los puertos 80 y 443 abiertos.
+
+```sh
+cp .env.prod.example .env    # y rellena los valores
+docker compose up -d --build
+sh scripts/backup.sh         # copia de la base de datos
+```
+
+Con todo cargado usa unos 2,5 GB de memoria, y unos 350 MB más por cada par de idiomas que se traduzca. Con 512 MB solo para el servidor de Node, traducir lo tumba.
+
 ## Copias de seguridad
 
 ```sh

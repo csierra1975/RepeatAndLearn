@@ -1,0 +1,73 @@
+# The whole application on one server, with HTTPS. Only Caddy is reachable from outside.
+# Its settings go in .env: copy .env.prod.example.
+name: repeatandlearn
+
+x-voice: &voice
+  build: ./voice
+  image: repeatandlearn-voice
+  restart: unless-stopped
+
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [app]
+    environment:
+      DOMAIN: ${DOMAIN:?}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+
+  app:
+    build: .
+    image: repeatandlearn-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://repeat:${DB_PASSWORD:?}@db:5432/repeat
+      PIPER_URL: http://piper:8000
+      WHISPER_URL: http://whisper:8000
+      APP_URL: https://${DOMAIN:?}
+      COOKIE_SECURE: 'true'
+      TRUST_PROXY: 'true'
+      SMTP_URL: ${SMTP_URL:?}
+      MAIL_FROM: ${MAIL_FROM:?}
+    volumes:
+      - data:/data
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: repeat
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: repeat
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'repeat']
+      interval: 5s
+
+  whisper:
+    <<: *voice
+    command: ['whisper']
+    volumes:
+      - whisper-models:/models
+
+  piper:
+    <<: *voice
+    command: ['piper']
+    volumes:
+      - piper-models:/models
+
+volumes:
+  caddy:
+  data:
+  db:
+  whisper-models:
+  piper-models:
