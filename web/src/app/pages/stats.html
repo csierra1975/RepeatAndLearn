@@ -19,6 +19,9 @@
       <nav class="tabs" aria-label="Modo">
         <a class="button primary" aria-current="page" [routerLink]="[]" queryParamsHandling="preserve">Repetir</a>
         <a class="button" [routerLink]="['/libros', id(), 'oido', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Oído</a>
+        @if (hasVariations()) {
+          <a class="button" [routerLink]="['/libros', id(), 'variaciones', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Variaciones</a>
+        }
       </nav>
     }
 

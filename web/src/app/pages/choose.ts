@@ -1,8 +1,9 @@
-import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
+import { Progress } from '../progress';
 
 /** After choosing a book: what to do with it. Each way of practising has its own screen and statistics. */
 @Component({
@@ -19,7 +20,7 @@ import { LanguagePair } from '../language-pair';
         <div>
           <h1>{{ current.standard ? current.title : name(current) }}</h1>
           <p class="hint">{{ current.phraseCount }} frases</p>
-          <app-language-pair />
+          <app-language-pair (changed)="reload()" />
         </div>
         <h2>¿Qué quieres hacer?</h2>
         <ul class="modes">
@@ -34,7 +35,15 @@ import { LanguagePair } from '../language-pair';
               <span class="hint">La oyes en {{ session.languageName(session.profile()!.learnLanguage).toLowerCase() }}, sin texto, y compruebas si la entiendes.</span>
             </a>
           </li>
-          @for (mode of later; track mode.name) {
+          @if (varied()) {
+            <li>
+              <a [routerLink]="['/libros', current.id, 'variaciones']" [queryParams]="query()">
+                <span class="row between"><strong>Variaciones</strong><span class="badge">nuevo</span></span>
+                <span class="hint">Cambias una parte de la frase para construir otras.</span>
+              </a>
+            </li>
+          }
+          @for (mode of later(); track mode.name) {
             <li class="later">
               <span class="row between"><strong>{{ mode.name }}</strong><span class="badge">más adelante</span></span>
               <span class="hint">{{ mode.what }}</span>
@@ -58,13 +67,21 @@ export class ChoosePage implements OnInit {
   protected readonly book = signal<Book | null>(null);
   protected readonly error = signal('');
   protected readonly name = bookName;
-  protected readonly later = [
-    { name: 'Variaciones', what: 'Cambias una parte de la frase.' },
+  private readonly progress = inject(Progress);
+  /** Only some books have variations written. */
+  protected readonly varied = signal(false);
+  protected readonly later = computed(() => [
+    ...(this.varied() ? [] : [{ name: 'Variaciones', what: 'Cambias una parte de la frase. De momento, solo en el libro del restaurante.' }]),
     { name: 'Conversación', what: 'Un diálogo por papeles.' },
-  ];
+  ]);
 
   protected query() {
     return { aprendizaje: this.session.course()?.id };
+  }
+
+  protected reload() {
+    // Which variations there are depends on the language being practised, once it has been saved.
+    setTimeout(() => this.progress.variations(this.id()).then((list) => this.varied.set(list.length > 0), () => {}), 500);
   }
 
   ngOnInit() {
@@ -73,6 +90,7 @@ export class ChoosePage implements OnInit {
         if (this.aprendizaje()) await this.courses.enter(this.aprendizaje());
         else this.session.course.set(null);
         this.book.set(await this.books.get(this.id()));
+        this.varied.set((await this.progress.variations(this.id())).length > 0);
       } catch (error) {
         this.error.set(errorMessage(error));
       }

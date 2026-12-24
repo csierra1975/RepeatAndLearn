@@ -961,3 +961,23 @@ describe('own verdict', () => {
     assert.equal((await grade(await register('otra-propia@b.es'))).status, 404);
   });
 });
+
+describe('variations', () => {
+  it('gives the written variations of a book and keeps their marks apart from «Oído»', async () => {
+    const cookie = await register('variaciones@b.es');
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'en' });
+    const situation = (await call('GET', '/api/situations', cookie)).body.find((book: { title: string }) => book.title === 'En la prueba');
+    const url = `/api/books/${situation.id}/variations`;
+    const [first] = (await call('GET', url, cookie)).body;
+    assert.deepEqual([first.code, first.variants[0].target], ['p0001', 'A table for four.']);
+
+    const answer = await call('POST', '/api/variations', cookie, { bookId: situation.id, code: 'p0001', n: 0, answer: 'a table for four' });
+    assert.equal(answer.body.grade, 'bien');
+    assert.equal((await call('POST', '/api/variations', cookie, { bookId: situation.id, code: 'p0001', n: 5, grade: 'bien' })).status, 404);
+    const summary = (await call('GET', `${url}/summary`, cookie)).body;
+    assert.deepEqual([summary.total, summary.heard, summary.good], [1, 1, 1]);
+    assert.equal((await call('GET', `/api/books/${situation.id}/ear`, cookie)).body.heard, 0);
+    const audio = await call('GET', `${url}/p0001/0/audio/en`, cookie);
+    assert.equal(audio.response.body, 'en:A table for four.');
+  });
+});
