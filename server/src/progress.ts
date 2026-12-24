@@ -4,13 +4,15 @@ import type { FastifyInstance } from 'fastify';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import { signature } from './practice.js';
+import type { Speech } from './speech.js';
+import type { Variations } from './variations.js';
 import { compare, gradeOf, type Grade } from './scoring.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /** What a person's own verdict is worth when nothing was written. */
 const VERDICT: Record<Grade, number> = { bien: 100, casi: 70, repetir: 0 };
 
-export function progressRoutes(app: FastifyInstance, db: Db) {
+export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, variations: Variations) {
   async function ownBook(userId: string, bookId: string) {
     if (UUID.test(bookId)) {
       const { rows } = await db.query('SELECT 1 FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL)', [bookId, userId]);
@@ -137,7 +139,7 @@ export function progressRoutes(app: FastifyInstance, db: Db) {
          JOIN phrases p ON p.id = e.phrase_id
          JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = e.speak
          JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = e.learn
-         WHERE e.user_id = $1 AND e.book_id = $2 AND ($3::uuid IS NULL OR e.course_id = $3)
+         WHERE e.user_id = $1 AND e.book_id = $2 AND e.variant IS NULL AND ($3::uuid IS NULL OR e.course_id = $3)
          ORDER BY p.position, p.id, e.id DESC`,
         [request.userId, bookId, course],
       );
@@ -148,6 +150,125 @@ export function progressRoutes(app: FastifyInstance, db: Db) {
         hard: marks
           .filter((mark) => gradeOf(mark.score) !== 'bien')
           .map(({ code, source, target }) => ({ code, source, target })),
+      };
+    },
+  );
+
+  /** The variations of a book in the language pair being practised. */
+  async function variationsOf(userId: string, bookId: string) {
+    const { rows } = await db.query(
+      `SELECT b.situation, u.speak_language AS speak, u.learn_language AS learn, p.id::int AS "phraseId", p.code,
+         s.content AS source, t.content AS target
+       FROM books b JOIN users u ON u.id = $2 JOIN phrases p ON p.book_id = b.id
+       JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
+       JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
+       WHERE b.id = $1 ORDER BY p.position`,
+      [bookId, userId],
+    );
+    return rows.flatMap((row) => {
+      const written = variations.get(row.situation)?.[row.code] ?? [];
+      const variants = written.flatMap((texts, n) => {
+        const source = texts[row.speak];
+        const target = texts[row.learn];
+        return source && target ? [{ n, source, target }] : [];
+      });
+      return variants.length
+        ? [{ phraseId: row.phraseId as number, code: row.code as string, source: row.source as string, target: row.target as string, speak: row.speak as string, learn: row.learn as string, variants }]
+        : [];
+    });
+  }
+
+  app.get<{ Params: { id: string } }>('/api/books/:id/variations', async (request) => {
+    const bookId = await ownBook(request.userId, request.params.id);
+    return (await variationsOf(request.userId, bookId)).map(({ code, source, target, variants }) => ({ code, source, target, variants }));
+  });
+
+  app.get<{ Params: { id: string; code: string; n: number; lang: string } }>(
+    '/api/books/:id/variations/:code/:n/audio/:lang',
+    { schema: { params: { type: 'object', properties: { n: { type: 'integer', minimum: 0 } } } } },
+    async (request, reply) => {
+      const bookId = await ownBook(request.userId, request.params.id);
+      const { code, n, lang } = request.params;
+      const phrase = (await variationsOf(request.userId, bookId)).find((one) => one.code === code);
+      const variant = phrase?.variants.find((one) => one.n === n);
+      const text = lang === phrase?.learn ? variant?.target : lang === phrase?.speak ? variant?.source : undefined;
+      if (!text) throw new AppError(404, 'Esa frase no existe.');
+      const audio = await speech.say(lang, text);
+      reply.type('audio/wav');
+      return audio;
+    },
+  );
+
+  app.post<{ Body: { bookId: string; code: string; n: number; courseId?: string; answer?: string; grade?: Grade } }>(
+    '/api/variations',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['bookId', 'code', 'n'],
+          additionalProperties: false,
+          properties: {
+            bookId: { type: 'string' },
+            code: { type: 'string', maxLength: 64 },
+            n: { type: 'integer', minimum: 0 },
+            courseId: { type: 'string' },
+            answer: { type: 'string', maxLength: 1000 },
+            grade: { type: 'string', enum: ['bien', 'casi', 'repetir'] },
+          },
+        },
+      },
+    },
+    async (request) => {
+      const { code, n, answer, grade } = request.body;
+      const bookId = await ownBook(request.userId, request.body.bookId);
+      const course = await ownCourse(request.userId, request.body.courseId);
+      const phrase = (await variationsOf(request.userId, bookId)).find((one) => one.code === code);
+      const variant = phrase?.variants.find((one) => one.n === n);
+      if (!phrase || !variant) throw new AppError(404, 'Esa frase no existe.');
+      const written = answer?.trim();
+      if (!written && !grade) throw new AppError(400, 'Escribe la frase.');
+      const compared = written ? compare(variant.target, written, phrase.learn) : null;
+      const score = compared ? compared.score : VERDICT[grade!];
+      await db.query(
+        `INSERT INTO ear_results (user_id, book_id, course_id, phrase_id, variant, speak, learn, score)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+        [request.userId, bookId, course, phrase.phraseId, n, phrase.speak, phrase.learn, score],
+      );
+      return { score, grade: gradeOf(score), words: compared?.words ?? [] };
+    },
+  );
+
+  // The last mark of each variation, in the same shape as the summary of «Oído».
+  app.get<{ Params: { id: string }; Querystring: { course?: string } }>(
+    '/api/books/:id/variations/summary',
+    { schema: { querystring: { type: 'object', properties: { course: { type: 'string' } } } } },
+    async (request) => {
+      const bookId = await ownBook(request.userId, request.params.id);
+      const course = await ownCourse(request.userId, request.query.course);
+      const phrases = await variationsOf(request.userId, bookId);
+      const { rows: marks } = await db.query(
+        `SELECT DISTINCT ON (e.phrase_id, e.variant) e.phrase_id::int AS "phraseId", e.variant AS n, e.score
+         FROM ear_results e JOIN users u ON u.id = e.user_id AND u.speak_language = e.speak AND u.learn_language = e.learn
+         WHERE e.user_id = $1 AND e.book_id = $2 AND e.variant IS NOT NULL AND ($3::uuid IS NULL OR e.course_id = $3)
+         ORDER BY e.phrase_id, e.variant, e.id DESC`,
+        [request.userId, bookId, course],
+      );
+      const last = new Map(marks.map((mark) => [`${mark.phraseId}:${mark.n}`, mark.score as number]));
+      const all = phrases.flatMap((phrase) =>
+        phrase.variants.map((variant) => ({
+          code: phrase.code,
+          n: variant.n,
+          source: variant.source,
+          target: variant.target,
+          score: last.get(`${phrase.phraseId}:${variant.n}`),
+        })),
+      );
+      const tried = all.filter((one) => one.score !== undefined);
+      return {
+        total: all.length,
+        heard: tried.length,
+        good: tried.filter((one) => gradeOf(one.score!) === 'bien').length,
+        hard: tried.filter((one) => gradeOf(one.score!) !== 'bien').map(({ code, n, source, target }) => ({ code, n, source, target })),
       };
     },
   );

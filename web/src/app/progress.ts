@@ -19,11 +19,19 @@ export interface EarMark {
   grade: Grade;
   words: { word: string; ok: boolean }[];
 }
+/** A phrase of a book with the ways of changing it, in the language pair being practised. */
+export interface Varied {
+  code: string;
+  source: string;
+  target: string;
+  variants: { n: number; source: string; target: string }[];
+}
 export interface EarSummary {
   total: number;
   heard: number;
   good: number;
-  hard: { code: string; source: string; target: string }[];
+  /** `n` says which variation, in «Variaciones». */
+  hard: { code: string; n?: number; source: string; target: string }[];
 }
 
 @Injectable({ providedIn: 'root' })
@@ -33,6 +41,11 @@ export class Progress {
   courses = () => firstValueFrom(this.http.get<CourseProgress[]>('/api/progress'));
   answer = (body: { bookId: string; code: string; courseId?: string; answer?: string; grade?: Grade }) =>
     firstValueFrom(this.http.post<EarMark>('/api/ear', body));
+  variations = (bookId: string) => firstValueFrom(this.http.get<Varied[]>(`/api/books/${bookId}/variations`));
+  vary = (body: { bookId: string; code: string; n: number; courseId?: string; answer?: string; grade?: Grade }) =>
+    firstValueFrom(this.http.post<EarMark>('/api/variations', body));
+  varied = (bookId: string, course?: string) =>
+    firstValueFrom(this.http.get<EarSummary>(`/api/books/${bookId}/variations/summary`, { params: course ? { course } : {} }));
   ear = (bookId: string, course?: string) =>
     firstValueFrom(this.http.get<EarSummary>(`/api/books/${bookId}/ear`, { params: course ? { course } : {} }));
 }

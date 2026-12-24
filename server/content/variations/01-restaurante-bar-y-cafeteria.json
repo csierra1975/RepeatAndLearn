@@ -1,0 +1,235 @@
+{
+ "p0001": [
+  {
+   "es": "Quería reservar una mesa para cuatro.",
+   "en": "I'd like to book a table for four.",
+   "fr": "Je voudrais réserver une table pour quatre."
+  },
+  {
+   "es": "Quería reservar una mesa para mañana.",
+   "en": "I'd like to book a table for tomorrow.",
+   "fr": "Je voudrais réserver une table pour demain."
+  },
+  {
+   "es": "Quería reservar una mesa en la terraza.",
+   "en": "I'd like to book a table outside.",
+   "fr": "Je voudrais réserver une table en terrasse."
+  }
+ ],
+ "p0002": [
+  {
+   "es": "¿Tienen mesa libre para mañana?",
+   "en": "Do you have a table free tomorrow?",
+   "fr": "Avez-vous une table libre pour demain ?"
+  },
+  {
+   "es": "¿Tienen mesa libre para seis personas?",
+   "en": "Do you have a table free for six people?",
+   "fr": "Avez-vous une table libre pour six personnes ?"
+  }
+ ],
+ "p0003": [
+  {
+   "es": "¿Se puede reservar para el viernes a las ocho?",
+   "en": "Can I book for Friday at eight?",
+   "fr": "Est-ce qu'on peut réserver pour vendredi à huit heures ?"
+  },
+  {
+   "es": "¿Se puede reservar para el domingo a las dos?",
+   "en": "Can I book for Sunday at two?",
+   "fr": "Est-ce qu'on peut réserver pour dimanche à deux heures ?"
+  }
+ ],
+ "p0004": [
+  {
+   "es": "Tenemos una reserva a nombre de López.",
+   "en": "We have a booking under the name López.",
+   "fr": "Nous avons une réservation au nom de López."
+  },
+  {
+   "es": "Tengo una reserva a nombre de García.",
+   "en": "I have a booking under the name García.",
+   "fr": "J'ai une réservation au nom de García."
+  }
+ ],
+ "p0006": [
+  {
+   "es": "Somos dos y un bebé.",
+   "en": "There are two of us and a baby.",
+   "fr": "Nous sommes deux, avec un bébé."
+  },
+  {
+   "es": "Somos cinco.",
+   "en": "There are five of us.",
+   "fr": "Nous sommes cinq."
+  }
+ ],
+ "p0010": [
+  {
+   "es": "¿Tienen wifi?",
+   "en": "Do you have wifi?",
+   "fr": "Avez-vous le wifi ?"
+  },
+  {
+   "es": "¿Tienen aseos?",
+   "en": "Do you have toilets?",
+   "fr": "Avez-vous des toilettes ?"
+  }
+ ],
+ "p0013": [
+  {
+   "es": "¿Nos trae la cuenta, por favor?",
+   "en": "Could we have the bill, please?",
+   "fr": "Pouvez-vous nous apporter l'addition, s'il vous plaît ?"
+  },
+  {
+   "es": "¿Nos trae la carta de vinos, por favor?",
+   "en": "Could we have the wine list, please?",
+   "fr": "Pouvez-vous nous apporter la carte des vins, s'il vous plaît ?"
+  }
+ ],
+ "p0019": [
+  {
+   "es": "¿Tienen platos sin gluten?",
+   "en": "Do you have any gluten-free dishes?",
+   "fr": "Avez-vous des plats sans gluten ?"
+  },
+  {
+   "es": "¿Tienen postres sin azúcar?",
+   "en": "Do you have any sugar-free desserts?",
+   "fr": "Avez-vous des desserts sans sucre ?"
+  }
+ ],
+ "p0020": [
+  {
+   "es": "Soy alérgico al marisco.",
+   "en": "I'm allergic to shellfish.",
+   "fr": "Je suis allergique aux fruits de mer."
+  },
+  {
+   "es": "Soy alérgico a la leche.",
+   "en": "I'm allergic to milk.",
+   "fr": "Je suis allergique au lait."
+  }
+ ],
+ "p0021": [
+  {
+   "es": "No puedo tomar azúcar.",
+   "en": "I can't eat sugar.",
+   "fr": "Je ne peux pas manger de sucre."
+  },
+  {
+   "es": "No puedo tomar alcohol.",
+   "en": "I can't drink alcohol.",
+   "fr": "Je ne peux pas boire d'alcool."
+  }
+ ],
+ "p0027": [
+  {
+   "es": "De primero quiero la ensalada.",
+   "en": "I'll have the salad to start.",
+   "fr": "En entrée, je vais prendre la salade."
+  },
+  {
+   "es": "De segundo quiero el pollo.",
+   "en": "I'll have the chicken as a main course.",
+   "fr": "Comme plat, je vais prendre le poulet."
+  }
+ ],
+ "p0029": [
+  {
+   "es": "¿Me pone un té con limón?",
+   "en": "Can I have a lemon tea, please?",
+   "fr": "Je peux avoir un thé au citron ?"
+  },
+  {
+   "es": "¿Me pone un zumo de naranja?",
+   "en": "Can I have an orange juice, please?",
+   "fr": "Je peux avoir un jus d'orange ?"
+  }
+ ],
+ "p0031": [
+  {
+   "es": "Una botella de agua con gas.",
+   "en": "A bottle of sparkling water.",
+   "fr": "Une bouteille d'eau gazeuse."
+  },
+  {
+   "es": "Dos botellas de agua sin gas.",
+   "en": "Two bottles of still water.",
+   "fr": "Deux bouteilles d'eau plate."
+  }
+ ],
+ "p0036": [
+  {
+   "es": "¿Puede cambiar las patatas por arroz?",
+   "en": "Can I have rice instead of chips?",
+   "fr": "Pouvez-vous remplacer les frites par du riz ?"
+  },
+  {
+   "es": "¿Puede cambiar la ensalada por verduras?",
+   "en": "Can I have vegetables instead of salad?",
+   "fr": "Pouvez-vous remplacer la salade par des légumes ?"
+  }
+ ],
+ "p0037": [
+  {
+   "es": "Sin sal, por favor.",
+   "en": "No salt, please.",
+   "fr": "Sans sel, s'il vous plaît."
+  },
+  {
+   "es": "Sin hielo, por favor.",
+   "en": "No ice, please.",
+   "fr": "Sans glaçons, s'il vous plaît."
+  }
+ ],
+ "p0041": [
+  {
+   "es": "¿Nos trae más agua?",
+   "en": "Could we have some more water?",
+   "fr": "Pouvez-vous nous apporter encore de l'eau ?"
+  },
+  {
+   "es": "¿Nos trae más servilletas?",
+   "en": "Could we have some more napkins?",
+   "fr": "Pouvez-vous nous apporter d'autres serviettes ?"
+  }
+ ],
+ "p0042": [
+  {
+   "es": "Me falta un cuchillo.",
+   "en": "I haven't got a knife.",
+   "fr": "Il me manque un couteau."
+  },
+  {
+   "es": "Me falta una cuchara.",
+   "en": "I haven't got a spoon.",
+   "fr": "Il me manque une cuillère."
+  }
+ ],
+ "p0044": [
+  {
+   "es": "La sopa está fría.",
+   "en": "The soup is cold.",
+   "fr": "La soupe est froide."
+  },
+  {
+   "es": "La comida está muy salada.",
+   "en": "The food is very salty.",
+   "fr": "Le plat est très salé."
+  }
+ ],
+ "p0053": [
+  {
+   "es": "¿Se puede pagar en efectivo?",
+   "en": "Can I pay in cash?",
+   "fr": "Est-ce qu'on peut payer en espèces ?"
+  },
+  {
+   "es": "¿Se puede pagar con el móvil?",
+   "en": "Can I pay with my phone?",
+   "fr": "Est-ce qu'on peut payer avec le téléphone ?"
+  }
+ ]
+}

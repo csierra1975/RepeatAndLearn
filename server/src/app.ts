@@ -1,3 +1,4 @@
+import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import cookie from '@fastify/cookie';
 import staticFiles from '@fastify/static';
@@ -13,6 +14,7 @@ import { learningRoutes } from './learnings.js';
 import { loadSituations } from './situations.js';
 import { practiceRoutes } from './practice.js';
 import { progressRoutes } from './progress.js';
+import { loadVariations } from './variations.js';
 import type { Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
@@ -73,7 +75,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   const translations = translationQueue(db, translator);
   bookRoutes(app, db, speech, translations, translator);
   practiceRoutes(app, db, recognizer, translator);
-  progressRoutes(app, db);
+  progressRoutes(app, db, speech, situationsDir ? await loadVariations(join(situationsDir, '..', 'variations')) : new Map());
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
   app.get<{ Querystring: { text: string; lang: Target } }>(

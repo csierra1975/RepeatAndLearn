@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, PageState, PageStats, PhraseStats, Session, Stats, Tip, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { ChartPoint, LineChart } from '../line-chart';
+import { Progress } from '../progress';
 
 const STATES: Record<PageState, string> = {
   superada: 'Superada',
@@ -57,6 +58,9 @@ export class StatsPage implements OnInit {
   /** The aprendizaje whose statistics these are. */
   readonly aprendizaje = input<string>();
   private readonly courses = inject(Courses);
+  private readonly progressApi = inject(Progress);
+  /** Only some books have the mode «Variaciones», and so its statistics. */
+  protected readonly hasVariations = signal(false);
   protected readonly states = STATES;
   protected readonly times = times;
   protected readonly book = signal<Book | null>(null);
@@ -142,6 +146,7 @@ export class StatsPage implements OnInit {
   }
 
   ngOnInit() {
+    this.progressApi.variations(this.id()).then((list) => this.hasVariations.set(list.length > 0), () => {});
     const course = this.aprendizaje();
     this.courses.enter(course).then(() => Promise.all([this.books.get(this.id()), this.books.stats(this.id(), course)])).then(
       ([book, stats]) => {

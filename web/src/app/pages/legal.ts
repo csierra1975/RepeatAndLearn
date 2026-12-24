@@ -43,7 +43,7 @@ export class LegalNoticePage {
       <ul>
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
         <li><strong>Lo que escribes:</strong> tus libros, aprendizajes, notas, vocabulario y favoritas.</li>
-        <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído» (no guardamos lo que escribes allí).</li>
+        <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído» y «Variaciones» (no guardamos lo que escribes allí).</li>
         <li><strong>Lo que se te oye decir, por escrito:</strong> solo si activas «Corregir mi voz».</li>
         <li><strong>Datos técnicos:</strong> el servidor anota las peticiones que recibe, con la dirección IP, para encontrar fallos y evitar abusos.</li>
       </ul>
