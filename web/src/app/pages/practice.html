@@ -1,16 +1,18 @@
-<div class="page">
+<div class="page practising">
   <nav class="row between">
     @if (session.course(); as course) {
       <a class="link" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+    } @else if (mezcla() === 'repaso') {
+      <a class="link" routerLink="/repaso">Volver al repaso</a>
     } @else {
       <a class="link" routerLink="/">Volver al inicio</a>
     }
-    <div class="row">
-      <a class="link" routerLink="/cuaderno">Mi cuaderno</a>
-      @if (book(); as current) {
+    @if (book(); as current) {
+      <div class="row">
         @if (!current.standard) { <a class="link" [routerLink]="['/libros', current.id, 'editar']">Editar el libro</a> }
-      }
-    </div>
+        <a class="link" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="{ aprendizaje: session.course()?.id }">Cambiar de modo</a>
+      </div>
+    }
   </nav>
 
   @if (!dialog()) {
@@ -39,12 +41,12 @@
       </div>
       <div class="row">
         <app-language-pair (changed)="hideAll()" />
-        <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">Ver estadísticas</a>
+        <a class="link" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">Ver estadísticas</a>
       </div>
     </div>
   }
 
-  <app-help name="practica" heading="Cómo se practica">
+  <app-help name="practica" heading="Cómo se practica" [folded]="true">
     <ol>
       <li>Oyes la frase en <strong>{{ session.languageName(speak()).toLowerCase() }}</strong>.</li>
       <li>Hay una <strong>pausa para que la digas tú</strong> en {{ session.languageName(learn()).toLowerCase() }}.</li>
@@ -79,44 +81,47 @@
   }
 
   @if (data(); as page) {
-    <div class="row">
-      @if (!mixed()) {
-      <div class="row" role="group" aria-label="Orden de las frases">
-        <button type="button" class="chip" [attr.aria-pressed]="order() === 'ordered'" (click)="setOrder('ordered')" tip="Las frases del libro, página a página">En orden</button>
-        <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder('random')" tip="Frases de todo el libro, mezcladas. Puedes elegir cuántas">Al azar</button>
-        <button type="button" class="chip" [attr.aria-pressed]="order() === 'review'" (click)="setOrder('review')"
-          tip="Solo las frases que hoy te toca volver a decir">
-          Repaso de hoy{{ book()!.due ? ' (' + book()!.due + ')' : '' }}
-        </button>
-      </div>
-      }
+    <div class="controls stack">
       <div class="row" role="group" aria-label="Corrección de voz">
         <button type="button" class="chip" [attr.aria-pressed]="!session.profile()!.correction" (click)="setCorrection(false)" tip="La pausa es para ti: no se graba ni se puntúa. Se cuentan las páginas que haces enteras">Solo escuchar</button>
         <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)" tip="Graba lo que dices en tu turno y le pone nota, para tus estadísticas">Corregir mi voz</button>
       </div>
-      @if (random()) {
-        <label class="inline">
-          <span>Cuántas frases</span>
-          <input type="number" min="1" [max]="page.total" placeholder="todas" [value]="count() ?? ''" (change)="setCount($event)" />
-        </label>
-        <button type="button" (click)="goTo(1)" tip="Vuelve a barajar las frases">Mezclar otra vez</button>
+      @if (session.profile()!.correction) {
+        <p class="hint">Tu voz se envía a este servidor, se pasa a texto y no se guarda: solo quedan las notas.</p>
+      }
+      @if (!mixed()) {
+      <details class="options">
+        <summary>{{ orderName() }} · Opciones</summary>
+        <div class="stack">
+          <div class="row" role="group" aria-label="Orden de las frases">
+            <button type="button" class="chip" [attr.aria-pressed]="order() === 'ordered'" (click)="setOrder('ordered')" tip="Las frases del libro, página a página">En orden</button>
+            <button type="button" class="chip" [attr.aria-pressed]="random()" (click)="setOrder('random')" tip="Frases de todo el libro, mezcladas. Puedes elegir cuántas">Al azar</button>
+            <button type="button" class="chip" [attr.aria-pressed]="order() === 'review'" (click)="setOrder('review')"
+              tip="Solo las frases que hoy te toca volver a decir">
+              Repaso de hoy{{ book()!.due ? ' (' + book()!.due + ')' : '' }}
+            </button>
+          </div>
+          @if (random()) {
+            <div class="row">
+              <label class="inline">
+                <span>Cuántas frases</span>
+                <input type="number" min="1" [max]="page.total" placeholder="todas" [value]="count() ?? ''" (change)="setCount($event)" />
+              </label>
+              <button type="button" (click)="goTo(1)" tip="Vuelve a barajar las frases">Mezclar otra vez</button>
+            </div>
+          }
+          <p class="hint">
+            @switch (order()) {
+              @case ('random') { Las frases salen mezcladas. Cada una cuenta para tu repaso, pero no como intento de una página. }
+              @case ('review') { Las frases que hoy te toca volver a decir. Las que salen mal vuelven mañana y las que salen bien, cada vez más tarde. }
+              @default { Decir la página entera cuenta como un intento en las estadísticas. }
+            }
+            @if (!session.profile()!.correction) { Con «Solo escuchar» no hay puntuación, solo se cuenta cada página que haces entera en orden. }
+          </p>
+        </div>
+      </details>
       }
     </div>
-
-    @if (!mixed()) {
-      <p class="hint">
-        @switch (order()) {
-          @case ('random') { Las frases salen mezcladas. Cada una cuenta para tu repaso, pero no como intento de una página. }
-          @case ('review') { Las frases que hoy te toca volver a decir. Las que salen mal vuelven mañana y las que salen bien, cada vez más tarde. }
-          @default { Decir la página entera cuenta como un intento en las estadísticas. }
-        }
-        @if (!session.profile()!.correction) { Con «Solo escuchar» no hay puntuación, solo se cuenta cada página que haces entera en orden. }
-      </p>
-    }
-
-    @if (session.profile()!.correction) {
-      <p class="hint">Tu voz se envía a este servidor, se pasa a texto y no se guarda: solo quedan las notas.</p>
-    }
 
     <div class="practice">
     <div class="list stack">

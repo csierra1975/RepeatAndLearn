@@ -3,13 +3,16 @@ import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Course, Courses, Session, errorMessage } from '../api';
 import { CourseHelp } from '../course-help';
 import { Help } from '../help';
-import { bookName, levelName } from '../book-name';
+import { LastPractice, lastPractice } from '../last-practice';
+import { Notebook, Summary } from '../notebook';
+import { CourseProgress, Progress, stateOf, sum } from '../progress';
+import { TodayReview } from '../today-review';
 
-/** The first screen: the aprendizajes, the person's books and the books of situations. */
+/** The first screen: go on where you were, today's review and the aprendizajes with how far they are. */
 @Component({
-  imports: [CourseHelp, Help, RouterLink],
+  imports: [CourseHelp, Help, RouterLink, TodayReview],
   template: `
-    <div class="page">
+    <div class="page home">
       <header class="row between">
         <span class="brand">RepeatAndLearn</span>
         <div class="row">
@@ -20,29 +23,50 @@ import { bookName, levelName } from '../book-name';
 
       <p role="alert" class="error">{{ error() }}</p>
 
-      <app-help name="inicio" heading="Qué puedes hacer en RepeatAndLearn">
-        <p>Aquí aprendes un idioma <strong>repitiendo frases</strong>: oyes una en tu idioma, la dices en el que aprendes y la comparas con la respuesta. Y para acompañar la práctica:</p>
-        <ul>
-          <li><strong>Gramática:</strong> consulta las reglas que hay detrás de las frases (por ahora, solo de inglés).</li>
-          <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
-          <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten. Se llenan al practicar con «Corregir mi voz».</li>
-        </ul>
-      </app-help>
-
       @if (books(); as mine) {
+        @if (!courses().length) {
+          <app-help name="inicio" heading="Qué puedes hacer en RepeatAndLearn">
+            <p>Aquí aprendes un idioma <strong>repitiendo frases</strong>: oyes una en tu idioma, la dices en el que aprendes y la comparas con la respuesta. Y para acompañar la práctica:</p>
+            <ul>
+              <li><strong>Oído:</strong> escucha una frase sin verla y comprueba si la entiendes.</li>
+              <li><strong>Gramática:</strong> consulta las reglas de inglés y de francés.</li>
+              <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
+              <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten.</li>
+            </ul>
+          </app-help>
+        }
+
+        @if (last; as go) {
+          <section class="today continue" aria-label="Continuar donde lo dejaste">
+            <div>
+              <p class="small">Continuar donde lo dejaste</p>
+              <h2>{{ go.title }}</h2>
+              <p>{{ go.mode === 'oido' ? 'Oído' : 'Repetir' }}@if (go.pages > 1) { · página {{ go.page }} de {{ go.pages }} }</p>
+            </div>
+            <a class="button" [routerLink]="go.mode === 'oido' ? ['/libros', go.bookId, 'oido'] : ['/libros', go.bookId]"
+              [queryParams]="{ aprendizaje: go.course, pagina: go.page }">Continuar</a>
+          </section>
+        }
+
+        @if (notebook(); as summary) {
+          @if (courses().length) { <app-today-review [summary]="summary" /> }
+        }
+
         <section class="stack" aria-labelledby="courses-title">
           <div class="row between">
             <h1 id="courses-title">Mis aprendizajes</h1>
             <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a>
           </div>
-          <app-course-help />
+          @if (!courses().length) { <app-course-help /> }
           <ul class="books">
             @for (course of courses(); track course.id) {
+              @let far = progressOf(course.id);
               <li class="course-card">
-                <a class="book small-book" [class]="course.level" [routerLink]="['/aprendizajes', course.id]">
-                  <span>{{ session.languageName(course.language) }} · nivel {{ levelName(course.level) }}</span>
-                  <span class="book-title">{{ course.title }}</span>
-                  <span>{{ course.bookIds.length === 1 ? '1 libro' : course.bookIds.length + ' libros' }}</span>
+                <a class="progress-card" [class]="far.state.id" [routerLink]="['/aprendizajes', course.id]">
+                  <span class="row between"><strong class="book-title">{{ course.title }}</strong><span class="badge">{{ far.state.name }}</span></span>
+                  <span>{{ session.languageName(course.language) }} · {{ course.bookIds.length === 1 ? '1 libro' : course.bookIds.length + ' libros' }}</span>
+                  <progress [value]="far.percent" max="100" [attr.aria-label]="far.percent + ' % hecho'"></progress>
+                  <span>{{ far.percent }} % hecho@if (far.booksMastered) { · {{ far.booksMastered }} de {{ course.bookIds.length }} libros superados }</span>
                 </a>
                 <a class="link" [routerLink]="['/aprendizajes', course.id, 'editar']"
                   [attr.aria-label]="'Editar ' + course.title">Editar</a>
@@ -54,41 +78,13 @@ import { bookName, levelName } from '../book-name';
           }
         </section>
 
-        <section class="stack" aria-labelledby="books-title">
-          <div class="row between">
-            <h2 id="books-title">Mis libros</h2>
-            <a class="button" routerLink="/libros/nuevo">Crear un libro</a>
+        <section class="row between panel">
+          <div>
+            <h2>Libros</h2>
+            <p class="hint">{{ mine.length === 1 ? '1 libro tuyo' : mine.length + ' libros tuyos' }} y {{ situations().length }} de situaciones</p>
           </div>
-          @if (!mine.length) {
-            <p class="hint">Crea tu primer libro con las frases que quieras aprender, una a una o desde un fichero.</p>
-          }
-          @for (group of collections(); track group.name) {
-            @if (collections().length > 1) { <h3>{{ group.name }}</h3> }
-            <ul class="books">
-              @for (book of group.books; track book.id) {
-                <li>
-                  <a class="book" [class]="book.level" [routerLink]="['/libros', book.id, 'editar']">
-                    <span>{{ book.closed ? levelName(book.level) : 'sin cerrar' }}</span>
-                    <span class="book-title">{{ name(book) }}</span>
-                    <span>{{ summary(book) }}</span>
-                  </a>
-                </li>
-              }
-            </ul>
-          }
+          <a class="button" routerLink="/libros">Ver todos</a>
         </section>
-
-        @if (situations().length) {
-          <section class="stack" aria-labelledby="situations-title">
-            <h2 id="situations-title">Libros de situaciones</h2>
-            <p class="hint">Vienen preparados y no se pueden cambiar. Úsalos en tus aprendizajes.</p>
-            <ul class="compact">
-              @for (book of situations(); track book.id) {
-                <li><a [routerLink]="['/libros', book.id, 'editar']"><strong>{{ book.title }}</strong> <span class="hint">{{ book.phraseCount }} frases</span></a></li>
-              }
-            </ul>
-          </section>
-        }
       }
     </div>
 
@@ -111,25 +107,31 @@ export class LibraryPage {
   protected readonly books = signal<Book[] | null>(null);
   protected readonly situations = signal<Book[]>([]);
   protected readonly courses = signal<Course[]>([]);
+  protected readonly notebook = signal<Summary | null>(null);
+  private readonly progress = signal<CourseProgress[]>([]);
   protected readonly error = signal('');
-  protected readonly name = bookName;
-  protected readonly levelName = levelName;
-  /** The server sends books ordered by collection and number, so grouping keeps that order. */
-  protected readonly collections = computed(() => {
-    const groups = new Map<string, Book[]>();
-    for (const book of this.books() ?? []) groups.set(book.collection, [...(groups.get(book.collection) ?? []), book]);
-    return [...groups].map(([name, books]) => ({ name, books }));
-  });
+  protected readonly last: LastPractice | null = lastPractice(this.session.profile()!.email);
+  private readonly far = computed(
+    () =>
+      new Map(
+        this.progress().map(({ id, books }) => {
+          const all = sum(books);
+          return [id, { ...all, state: stateOf(all) }];
+        }),
+      ),
+  );
 
   constructor() {
     this.session.course.set(null);
     const books = inject(Books);
     const firstBook = this.router.currentNavigation()?.extras.state?.['firstBook'] === true;
-    Promise.all([books.list(), books.situations(), inject(Courses).list()]).then(
-      ([mine, situations, courses]) => {
+    Promise.all([books.list(), books.situations(), inject(Courses).list(), inject(Progress).courses(), inject(Notebook).summary()]).then(
+      ([mine, situations, courses, progress, notebook]) => {
         this.books.set(mine);
         this.situations.set(situations);
         this.courses.set(courses);
+        this.progress.set(progress);
+        this.notebook.set(notebook);
         // Said once, right after closing the first book.
         if (firstBook && !courses.length) this.dialog().nativeElement.showModal();
       },
@@ -137,13 +139,8 @@ export class LibraryPage {
     );
   }
 
-  protected summary(book: Book) {
-    const phrases = book.phraseCount === 1 ? '1 frase' : `${book.phraseCount} frases`;
-    const languages = Object.keys(book.languages)
-      .filter((code) => code !== book.baseLanguage)
-      .map((code) => this.session.languageName(code).toLowerCase())
-      .join(', ');
-    return languages ? `${phrases} · ${languages}` : phrases;
+  protected progressOf(id: string) {
+    return this.far().get(id) ?? { ...sum([]), state: stateOf(sum([])) };
   }
 
   protected async signOut() {

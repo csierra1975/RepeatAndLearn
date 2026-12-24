@@ -48,6 +48,11 @@ export const routes: Routes = [
     canActivateChild: [signedIn],
     children: [
       { path: '', title: 'Inicio · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
+      { path: 'repaso', title: 'Repaso de hoy · RepeatAndLearn', loadComponent: () => import('./pages/review').then((m) => m.ReviewPage) },
+      { path: 'libros', title: 'Libros · RepeatAndLearn', loadComponent: () => import('./pages/books').then((m) => m.BooksPage) },
+      { path: 'libros/:id/elegir', title: 'Elegir modo · RepeatAndLearn', loadComponent: () => import('./pages/choose').then((m) => m.ChoosePage) },
+      { path: 'libros/:id/oido', data: { footer: false }, title: 'Oído · RepeatAndLearn', loadComponent: () => import('./pages/ear').then((m) => m.EarPage) },
+      { path: 'libros/:id/oido/estadisticas', title: 'Estadísticas de Oído · RepeatAndLearn', loadComponent: () => import('./pages/ear-stats').then((m) => m.EarStatsPage) },
       { path: 'aprendizajes/nuevo', title: 'Nuevo aprendizaje · RepeatAndLearn', loadComponent: courseForm },
       { path: 'aprendizajes/:id/editar', title: 'Cambiar el aprendizaje · RepeatAndLearn', loadComponent: courseForm },
       { path: 'aprendizajes/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/course-stats').then((m) => m.CourseStatsPage) },

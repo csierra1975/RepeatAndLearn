@@ -3,7 +3,7 @@
   @if (page) {
     <a class="link back" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver a las estadísticas del libro</a>
   } @else {
-    <a class="link back" [routerLink]="['/libros', id()]" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
+    <a class="link back" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
     @if (aprendizaje()) {
       <a class="link back" [routerLink]="['/aprendizajes', aprendizaje(), 'estadisticas']">Ver todo el aprendizaje</a>
     }
@@ -15,6 +15,12 @@
       <h1>{{ page ? 'Página ' + page.page : 'Estadísticas de ' + heading() }}</h1>
       <span class="hint">{{ page ? heading() + ', ' + pair() : pair() }}</span>
     </div>
+    @if (!page) {
+      <nav class="tabs" aria-label="Modo">
+        <a class="button primary" aria-current="page" [routerLink]="[]" queryParamsHandling="preserve">Repetir</a>
+        <a class="button" [routerLink]="['/libros', id(), 'oido', 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Oído</a>
+      </nav>
+    }
 
     @if (!data.line.length) {
       <section class="summary stack">

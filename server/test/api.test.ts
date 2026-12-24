@@ -912,3 +912,36 @@ describe('aprendizajes with books', () => {
     assert.equal((await call('GET', '/api/courses', cookie)).body.length, 2);
   });
 });
+
+describe('progress and «Oído»', () => {
+  it('counts the pages gone through of each book and keeps the marks of «Oído» apart', async () => {
+    const cookie = await register('progreso@b.es');
+    const { bookId } = (
+      await call('POST', '/api/books', cookie, newBook(Array.from({ length: 12 }, (_, i) => `Frase ${i}`), 10))
+    ).body;
+    await translated(cookie, bookId, 'en');
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Uno', language: 'en', bookIds: [bookId] })).body;
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'en' });
+
+    const progress = async () => (await call('GET', '/api/progress', cookie)).body;
+    assert.deepEqual(await progress(), [{ id: course.id, books: [{ id: bookId, pages: 2, done: 0, mastered: 0 }] }]);
+    assert.equal((await call('POST', '/api/listens', cookie, { bookId, page: 1, courseId: course.id })).status, 204);
+    assert.deepEqual((await progress())[0].books[0], { id: bookId, pages: 2, done: 1, mastered: 0 });
+
+    const phrases = (await call('GET', `/api/books/${bookId}/phrases?practice=true`, cookie)).body.phrases;
+    const code: string = phrases[0].code ?? phrases[0].id;
+    const ear = (body: object) => call('POST', '/api/ear', cookie, { bookId, code, courseId: course.id, ...body });
+    assert.equal((await ear({ answer: 'en frase 0' })).body.grade, 'bien');
+    assert.equal((await ear({})).status, 400);
+    assert.equal((await ear({ grade: 'repetir' })).body.score, 0);
+
+    const summary = (await call('GET', `/api/books/${bookId}/ear?course=${course.id}`, cookie)).body;
+    assert.deepEqual([summary.total, summary.heard, summary.good, summary.hard.length], [12, 1, 0, 1]);
+    // The statistics of repeating know nothing of it.
+    assert.equal((await call('GET', `/api/books/${bookId}/stats`, cookie)).body.pages.length, 0);
+
+    const other = await register('otra-progreso@b.es');
+    assert.equal((await call('GET', `/api/books/${bookId}/ear`, other)).status, 404);
+    assert.deepEqual((await call('GET', '/api/progress', other)).body, []);
+  });
+});

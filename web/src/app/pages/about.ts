@@ -27,7 +27,8 @@ export class ContactPage {
         <li><strong>Crea un aprendizaje.</strong> Reúne los libros con los que quieres practicar un idioma.</li>
         <li><strong>Oye y repite.</strong> Suena una frase en tu idioma, la dices en el que aprendes y la comparas con la respuesta.</li>
         <li><strong>Corrige tu voz, si quieres.</strong> Con «Corregir mi voz» recibes una nota en cada frase y ves cuáles se te resisten.</li>
-        <li><strong>Repasa.</strong> En «Mi cuaderno» guardas favoritas, notas y vocabulario, y cada día tienes un repaso con lo que más te cuesta.</li>
+        <li><strong>Entrena el oído.</strong> En «Oído» escuchas una frase sin verla y compruebas si la entiendes.</li>
+        <li><strong>Repasa.</strong> En «Repaso» tienes cada día lo que más te cuesta. En «Cuaderno» guardas favoritas, notas y vocabulario.</li>
       </ol>
     </app-document>
   `,

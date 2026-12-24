@@ -18,13 +18,16 @@ export class Help implements OnInit {
   readonly heading = input.required<string>();
   /** Which explanation this is, to remember that it was closed. */
   readonly name = input.required<string>();
+  /** Folded until someone opens it, for explanations that must not push what is practised down. */
+  readonly folded = input(false);
   protected readonly open = signal(true);
 
   ngOnInit() {
     try {
-      this.open.set(localStorage.getItem(`help-${this.name()}`) !== 'closed');
+      this.open.set(!this.folded() && localStorage.getItem(`help-${this.name()}`) !== 'closed');
     } catch {
-      // Without storage it opens every time.
+      // Without storage it opens as it comes.
+      this.open.set(!this.folded());
     }
   }
 

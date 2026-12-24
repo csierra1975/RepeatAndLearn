@@ -19,6 +19,7 @@ import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, levelName } from '../book-name';
 import { Help } from '../help';
+import { rememberPractice } from '../last-practice';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
 import { Grammar, Match, Target } from '../grammar-api';
@@ -68,6 +69,8 @@ export class PracticePage implements OnInit {
   protected readonly wordsLeft = signal(0);
   /** The statistics open the practice on a page, with only some of its phrases, or mixed. */
   readonly pagina = input<string>();
+  /** In today's review, only the failed phrases or only the favourites. */
+  readonly solo = input<'falladas' | 'favoritas'>();
   readonly frases = input<string>();
   readonly orden = input<string>();
   /** The aprendizaje the book was opened from. */
@@ -130,6 +133,7 @@ export class PracticePage implements OnInit {
   protected readonly custom = CUSTOM;
   protected readonly order = signal<'ordered' | 'random' | 'review'>('ordered');
   protected readonly random = computed(() => this.order() === 'random');
+  protected readonly orderName = computed(() => ({ ordered: 'En orden', random: 'Al azar', review: 'Repaso de hoy' })[this.order()]);
   protected readonly count = signal<number | null>(null);
   private readonly sound = webAudioSound();
   protected readonly playback = signal<PlayerState>({
@@ -553,7 +557,8 @@ export class PracticePage implements OnInit {
   private async load(page: number) {
     if (this.mixed()) {
       const review = this.mezcla() === 'repaso';
-      const phrases = review ? await this.notebook.review() : (await this.notebook.favorites()).phrases;
+      const only = this.solo() === 'falladas' ? 'failed' : this.solo() === 'favoritas' ? 'favorites' : undefined;
+      const phrases = review ? await this.notebook.review(only) : (await this.notebook.favorites()).phrases;
       this.data.set({ page: 1, pages: 1, total: phrases.length, phrases: phrases.map((phrase) => ({ ...phrase, id: phrase.phraseId })) });
       if (review) this.wordsLeft.set((await this.notebook.summary()).review.words);
       return;
@@ -567,6 +572,17 @@ export class PracticePage implements OnInit {
           ? await this.books.duePhrases(book.id)
           : await this.books.phrases(book.id, page, true),
     );
+    if (this.order() === 'ordered') {
+      const data = this.data()!;
+      rememberPractice(this.session.profile()!.email, {
+        bookId: book.id,
+        title: book.standard ? book.title : bookName(book),
+        mode: 'repetir',
+        page: data.page,
+        pages: data.pages,
+        course: this.session.course()?.id,
+      });
+    }
   }
 
   protected goTo(page: number) {

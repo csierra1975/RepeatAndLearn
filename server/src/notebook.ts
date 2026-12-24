@@ -176,10 +176,15 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     };
   });
 
-  app.get<{ Querystring: { day?: string } }>('/api/review', { schema: { querystring: dayQuery } }, async (request) => {
+  app.get<{ Querystring: { day?: string; only?: 'failed' | 'favorites' } }>(
+    '/api/review',
+    { schema: { querystring: { type: 'object', properties: { day: daySchema, only: { type: 'string', enum: ['failed', 'favorites'] } } } } },
+    async (request) => {
     const { due, favorites } = await todaysReview(request.userId, localDay(request.query.day));
-    return [...due, ...favorites];
-  });
+    const { only } = request.query;
+    return only === 'failed' ? due : only === 'favorites' ? favorites : [...due, ...favorites];
+    },
+  );
 
   // What has been practised counts towards the daily goal.
   app.post<{ Body: { count: number; day?: string } }>(

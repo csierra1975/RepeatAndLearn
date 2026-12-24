@@ -178,6 +178,19 @@ CREATE TABLE IF NOT EXISTS page_listens (
   listened_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS page_listens_book ON page_listens (user_id, book_id);
+-- «Oído»: a phrase heard without seeing it. Only the mark is kept, not what was written.
+CREATE TABLE IF NOT EXISTS ear_results (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,
+  course_id uuid,
+  phrase_id bigint NOT NULL REFERENCES phrases ON DELETE CASCADE,
+  speak text NOT NULL,
+  learn text NOT NULL,
+  score int NOT NULL,
+  answered_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS ear_results_book ON ear_results (user_id, book_id);
 -- A practice of phrases from several books (favourites, today's review) has no book.
 ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
 -- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).
