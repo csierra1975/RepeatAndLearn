@@ -18,7 +18,7 @@ export function whisperRecognizer(url: string): Recognizer {
         return ((await response.json()) as { text: string }).text;
       } catch (error) {
         console.error('[whisper]', error);
-        throw new AppError(503, 'La corrección de voz no está disponible. ¿Está en marcha el contenedor "whisper"?');
+        throw new AppError(503, 'Hay un problema y ahora no se puede corregir tu voz. Puedes seguir con «Solo escuchar».');
       }
     },
   };

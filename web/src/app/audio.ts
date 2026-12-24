@@ -1,4 +1,5 @@
 // Sound and time of the browser, as the player expects them.
+import { ShownError } from './api';
 import type { Clip, Clock, Sound } from './player';
 
 const MAX_CACHED = 60;
@@ -30,7 +31,8 @@ export function webAudioSound() {
     const response = await fetch(url);
     if (!response.ok) {
       const body = await response.json().catch(() => null);
-      throw new Error(body?.message ?? 'No se ha podido cargar el audio.');
+      if (body?.message) throw new ShownError(body.message);
+      throw new Error(`${url} answered ${response.status}`);
     }
     const buffer = await audio().decodeAudioData(await response.arrayBuffer());
     return {

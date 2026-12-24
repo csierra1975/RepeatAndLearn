@@ -1,7 +1,7 @@
 import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  Book, Books, Courses, ImportFile, LEVELS, Level, Phrase, PhrasePage, Review, Session, TranslationStatus, errorMessage,
+  Book, Books, Courses, ImportFile, LEVELS, Level, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
 } from '../api';
 import { bookName, levelName } from '../book-name';
 import { Draft, TranslationField } from '../translation-fields';
@@ -419,7 +419,7 @@ export class BookPage implements OnInit {
     try {
       let status = await this.books.translate(this.id(), lang);
       while (status.status !== 'done' && !this.gone) {
-        if (status.status === 'error') throw new Error(status.message);
+        if (status.status === 'error') throw new ShownError(status.message);
         await new Promise((resolve) => setTimeout(resolve, 1000));
         status = await this.books.translation(this.id(), lang);
         await this.reload();
@@ -522,7 +522,7 @@ export class BookPage implements OnInit {
     const url = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => resolve(reader.result as string);
-      reader.onerror = () => reject(reader.error);
+      reader.onerror = () => reject(new ShownError('No se ha podido leer el fichero. Elígelo otra vez.'));
       reader.readAsDataURL(file);
     });
     const extension = file.name.split('.').pop()!.toLowerCase();

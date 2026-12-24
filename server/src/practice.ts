@@ -20,7 +20,7 @@ export function localDay(day: string | undefined): string {
   const today = new Date().toISOString().slice(0, 10);
   if (!day) return today;
   const apart = Math.abs(Date.parse(day) - Date.parse(today));
-  if (!(apart <= 2 * 86400000)) throw new AppError(400, 'La fecha de tu equipo no es correcta.');
+  if (!(apart <= 2 * 86400000)) throw new AppError(400, 'Parece que la fecha de tu ordenador o móvil no es correcta. Revísala y vuelve a intentarlo.');
   return day;
 }
 
@@ -30,7 +30,7 @@ export function dayFormat(zone: string): (date: Date) => string {
     const format = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
     return (date) => format.format(date);
   } catch {
-    throw new AppError(400, 'La zona horaria de tu equipo no es correcta.');
+    throw new AppError(400, 'Parece que la zona horaria de tu ordenador o móvil no es correcta. Revísala y vuelve a intentarlo.');
   }
 }
 
@@ -154,7 +154,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       );
       if (rows[0]) return rows[0];
     }
-    throw new AppError(404, 'Ese intento no existe o ya está cerrado.');
+    throw new AppError(404, 'Esta práctica ya ha terminado. Empieza otra vez.');
   }
 
   async function ownedBook(userId: string, bookId: string) {
@@ -165,7 +165,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       );
       if (rows[0]) return rows[0] as { id: string; perPage: number };
     }
-    throw new AppError(404, 'Ese libro no existe.');
+    throw new AppError(404, 'No encontramos ese libro.');
   }
 
   async function ownCourse(userId: string, courseId: string) {
@@ -173,7 +173,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       const { rows } = await db.query('SELECT id FROM courses WHERE id = $1 AND user_id = $2', [courseId, userId]);
       if (rows[0]) return rows[0].id as string;
     }
-    throw new AppError(404, 'Ese aprendizaje no existe.');
+    throw new AppError(404, 'No encontramos ese aprendizaje.');
   }
 
   app.post<{ Body: { bookId: string | null; page: number | null; courseId?: string } }>(
@@ -232,7 +232,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
          WHERE u.id = $1`,
         [request.userId, request.body.phraseId],
       );
-      if (!rows[0]) throw new AppError(404, 'Esa frase no existe.');
+      if (!rows[0]) throw new AppError(404, 'No encontramos esa frase.');
       const score = { bien: 100, casi: 70, repetir: 0 }[request.body.grade];
       await schedule(db, request.userId, Number(request.body.phraseId), rows[0].speak, rows[0].learn, localDay(request.body.day), score);
       reply.code(204);
@@ -260,7 +260,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       ]);
       const { speak, learn } = me[0];
       const ids = await pageIds(db, book.id, request.body.page, book.perPage, speak, learn);
-      if (!ids.length) throw new AppError(404, 'Esa página no existe.');
+      if (!ids.length) throw new AppError(404, 'No encontramos esa página.');
       await db.query(
         `INSERT INTO page_listens (user_id, book_id, course_id, page, signature, speak, learn) VALUES ($1, $2, $3, $4, $5, $6, $7)`,
         [request.userId, book.id, course, request.body.page, signature(ids), speak, learn],
@@ -301,13 +301,13 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
         [run.bookId, request.params.code, run.speak, run.learn, request.userId],
       );
       const phrase = rows[0];
-      if (!phrase) throw new AppError(404, 'Esa frase no existe.');
+      if (!phrase) throw new AppError(404, 'No encontramos esa frase.');
 
       let heard = '';
       if (!request.query.silent) {
-        if (!Buffer.isBuffer(request.body) || !request.body.length) throw new AppError(400, 'Falta la grabación.');
+        if (!Buffer.isBuffer(request.body) || !request.body.length) throw new AppError(400, 'No nos ha llegado tu voz. Inténtalo otra vez.');
         const queued = pending.get(request.userId) ?? 0;
-        if (queued >= 3) throw new AppError(429, 'Todavía se están corrigiendo tus frases anteriores.');
+        if (queued >= 3) throw new AppError(429, 'Todavía estamos corrigiendo tus frases anteriores. Espera un momento.');
         pending.set(request.userId, queued + 1);
         try {
           heard = (await recognizer.transcribe(run.learn, request.body)).slice(0, 1000);

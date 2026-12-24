@@ -87,7 +87,7 @@
         <button type="button" class="chip" [attr.aria-pressed]="session.profile()!.correction" (click)="setCorrection(true)" tip="Graba lo que dices en tu turno y le pone nota, para tus estadísticas">Corregir mi voz</button>
       </div>
       @if (session.profile()!.correction) {
-        <p class="hint">Tu voz se envía a este servidor, se pasa a texto y no se guarda: solo quedan las notas.</p>
+        <p class="hint">Tu voz se envía solo para pasarla a texto y no se guarda: quedan ese texto y tu nota.</p>
       } @else {
         <label class="tick">
           <input type="checkbox" [checked]="selfGrade()" (change)="setSelfGrade($event)" />

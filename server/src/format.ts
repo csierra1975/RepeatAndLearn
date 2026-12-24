@@ -62,7 +62,7 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
   try {
     data = JSON.parse(source.replace(/^\uFEFF/, ''));
   } catch {
-    invalid('El fichero no es un JSON válido.');
+    invalid('No se ha podido leer el fichero: hay algo mal escrito. Compáralo con el ejemplo.');
   }
   // A list written by hand must bring translations; an exported book may have phrases still without them.
   const isList = Array.isArray(data);
@@ -73,13 +73,13 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
       phrases: data.map((item) => (isObject(item) && !isObject(item['text']) ? { text: item } : item)),
     };
   }
-  if (!isObject(data)) invalid('El fichero no tiene el formato de un libro.');
-  if (data['formatVersion'] !== 1) invalid('Falta "formatVersion": 1.');
+  if (!isObject(data)) invalid('Este fichero no parece un libro. Compáralo con el ejemplo.');
+  if (data['formatVersion'] !== 1) invalid('Este fichero no parece un libro. Compáralo con el ejemplo.');
 
   const name = (key: string, label: string) => {
     const value = data[key] ?? '';
     if (typeof value !== 'string' || cleanText(value).length > MAX_NAME_LENGTH) {
-      invalid(`${label} no es válido (máximo ${MAX_NAME_LENGTH} caracteres).`);
+      invalid(`${label} no puede pasar de ${MAX_NAME_LENGTH} caracteres.`);
     }
     return cleanText(value);
   };
@@ -92,25 +92,25 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
 
   const baseLanguage = data['baseLanguage'];
   if (typeof baseLanguage !== 'string' || !LANGUAGE_PATTERN.test(baseLanguage)) {
-    invalid('Falta "baseLanguage", el idioma original (por ejemplo "es").');
+    invalid('El fichero no dice cuál es el idioma original del libro.');
   }
 
   const perPage = data['phrasesPerPage'] ?? 25;
   if (typeof perPage !== 'number' || !Number.isInteger(perPage) || perPage < 1 || perPage > 1000) {
-    invalid('"phrasesPerPage" debe ser un número entre 1 y 1000.');
+    invalid('Las frases por página tienen que ser un número entre 1 y 1000.');
   }
 
   const list = data['phrases'];
-  if (!Array.isArray(list)) invalid('Falta la lista "phrases".');
+  if (!Array.isArray(list)) invalid('No se ha encontrado ninguna frase en el fichero.');
   if (list.length > MAX_PHRASES) invalid(`El máximo es de ${MAX_PHRASES} frases por fichero.`);
 
   const phrases = list.map((item, index): Phrase => {
     const where = `Frase ${index + 1}`;
-    if (!isObject(item) || !isObject(item['text'])) invalid(`${where}: falta "text".`);
+    if (!isObject(item) || !isObject(item['text'])) invalid(`${where}: falta el texto.`);
     const text: Record<string, string> = {};
     for (const [lang, value] of Object.entries(item['text'] as Record<string, unknown>)) {
-      if (!LANGUAGE_PATTERN.test(lang)) invalid(`${where}: "${lang}" no es un código de idioma.`);
-      if (typeof value !== 'string') invalid(`${where}: el texto en "${lang}" no es válido.`);
+      if (!LANGUAGE_PATTERN.test(lang)) invalid(`${where}: no conocemos el idioma «${lang}».`);
+      if (typeof value !== 'string') invalid(`${where}: el texto en «${lang}» no está bien escrito.`);
       const clean = cleanText(value);
       if (clean.length > MAX_PHRASE_LENGTH) invalid(`${where}: supera los ${MAX_PHRASE_LENGTH} caracteres.`);
       if (clean) text[lang] = clean;
@@ -121,7 +121,7 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
 
     const id = item['id'];
     if (id !== undefined && (typeof id !== 'string' || !CODE_PATTERN.test(id))) {
-      invalid(`${where}: el "id" no es válido.`);
+      invalid(`${where}: su identificador no está bien escrito.`);
     }
     const automatic = Array.isArray(item['automatic'])
       ? item['automatic'].filter((lang): lang is string => typeof lang === 'string' && lang !== baseLanguage && Object.hasOwn(text, lang))

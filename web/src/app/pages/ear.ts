@@ -186,7 +186,7 @@ export class EarPage implements OnInit {
     const phrase = this.phrase()!;
     this.audio.src = `/api/books/${this.id()}/phrases/${phrase.code ?? phrase.id}/audio/${this.learn()}`;
     this.audio.defaultPlaybackRate = rate;
-    this.audio.play().catch(() => this.error.set('No se ha podido reproducir.'));
+    this.audio.play().catch(() => this.error.set('No se ha podido reproducir. Inténtalo otra vez.'));
     this.answer()?.nativeElement.focus();
   }
 

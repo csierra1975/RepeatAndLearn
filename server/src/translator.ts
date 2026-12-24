@@ -42,7 +42,7 @@ export function opusTranslator(modelsDir: string): Translator {
         return result!.translation_text.trim();
       } catch (error) {
         console.error(`[traductor] ${pair}`, error);
-        throw new AppError(503, 'El traductor no está disponible en el servidor.');
+        throw new AppError(503, 'Hay un problema y ahora no se puede traducir. Inténtalo más tarde.');
       }
     },
   };

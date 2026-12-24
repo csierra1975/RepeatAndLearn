@@ -257,7 +257,7 @@ type InLang = { Querystring: { lang: Target } };
 export function grammarRoutes(app: FastifyInstance, voice: Speech) {
   // Only texts of the guide can be spoken, so nobody can make the server read anything else.
   const speak = async (text: string | undefined, reply: { type: (mime: string) => unknown }, lang: Lang = 'en') => {
-    if (!text) throw new AppError(404, 'Ese ejemplo no existe.');
+    if (!text) throw new AppError(404, 'No encontramos ese ejemplo.');
     const audio = await voice.say(lang, text);
     reply.type('audio/wav');
     return audio;
@@ -281,7 +281,7 @@ export function grammarRoutes(app: FastifyInstance, voice: Speech) {
 
   app.get<{ Params: { id: string } }>('/api/grammar/topics/:id', async (request) => {
     const topic = guideWith(request.params.id)?.view(request.params.id);
-    if (!topic) throw new AppError(404, 'Ese tema no existe.');
+    if (!topic) throw new AppError(404, 'No encontramos ese tema.');
     return topic;
   });
 

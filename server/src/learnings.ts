@@ -50,7 +50,7 @@ export function learningRoutes(app: FastifyInstance, db: Db) {
           [request.params.id, request.userId],
         );
         const found = rows[0] as { base: string; target: string; active: boolean } | undefined;
-        if (!found) throw new AppError(404, 'Ese aprendizaje no existe.');
+        if (!found) throw new AppError(404, 'No encontramos ese aprendizaje.');
         if (found.active) throw new AppError(409, 'Cambia antes a otro aprendizaje.');
         // Results are kept by direction, so both directions of this pair go.
         for (const table of ['practice_runs', 'phrase_reviews', 'page_listens', 'ear_results', 'conversation_results']) {

@@ -217,9 +217,19 @@ export interface Review {
   completed: number;
 }
 
-export function errorMessage(error: unknown): string {
-  if (error instanceof HttpErrorResponse && error.error?.message) return error.error.message;
-  return 'No se ha podido conectar con el servidor.';
+/** Error whose message is written for the person using the app. */
+export class ShownError extends Error {}
+
+/** What to tell the person. Anything not written for them goes to the console, and they get `otherwise`. */
+export function errorMessage(error: unknown, otherwise = 'Algo ha fallado. Inténtalo otra vez en un momento.'): string {
+  if (error instanceof ShownError) return error.message;
+  if (error instanceof HttpErrorResponse) {
+    // Without an answer, the message inside is the browser's own, in English.
+    if (error.status === 0) return 'No hemos podido conectar. Revisa tu conexión a internet e inténtalo otra vez.';
+    if (error.error?.message) return error.error.message;
+  }
+  console.error(error);
+  return otherwise;
 }
 
 /** Sends the person back to the login screen when the session has expired. */

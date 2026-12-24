@@ -47,7 +47,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
       const { rows } = await db.query(`${COURSES} AND c.id = $2`, [userId, id]);
       if (rows[0]) return rows[0] as { id: string; title: string; baseLanguage: string; language: string; bookIds: string[] };
     }
-    throw new AppError(404, 'Ese aprendizaje no existe.');
+    throw new AppError(404, 'No encontramos ese aprendizaje.');
   }
 
   /** The person's own books first and then those of situations. */
