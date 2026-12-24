@@ -25,7 +25,7 @@ export function localDay(day: string | undefined): string {
 }
 
 /** Turns a moment into the day it was in the person's time zone. */
-function dayFormat(zone: string): (date: Date) => string {
+export function dayFormat(zone: string): (date: Date) => string {
   try {
     const format = new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' });
     return (date) => format.format(date);
@@ -89,6 +89,53 @@ interface Run {
   speak: string;
   learn: string;
   signature: string | null;
+}
+
+/** What has been practised of a book, in one aprendizaje or, without one, in all of them. */
+export async function statsOf(
+  db: Db,
+  userId: string,
+  book: { id: string; perPage: number },
+  course: string | null,
+  today: string,
+  dayOf: (date: Date) => string,
+) {
+  const { rows: phrases } = await db.query(
+    `SELECT p.id::int AS id, p.code, s.content AS source, t.content AS target FROM phrases p
+     JOIN users u ON u.id = $2
+     JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
+     JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
+     WHERE p.book_id = $1 ORDER BY p.position`,
+    [book.id, userId],
+  );
+  const signatures: string[] = [];
+  for (let start = 0; start < phrases.length; start += book.perPage) {
+    signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
+  }
+  // Each aprendizaje has its own statistics, and within it each direction. Runs from before that have no
+  // aprendizaje count in all of them.
+  const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
+                WHERE r.user_id = $1 AND r.book_id = $2
+                  AND ($3::uuid IS NULL OR r.course_id IS NULL OR r.course_id = $3)`;
+  const { rows: attempts } = await db.query(
+    `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
+       r.score, r.good, r.total, r.pauses, r.mastered
+     FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
+    [userId, book.id, course],
+  );
+  const { rows: marks } = await db.query(
+    `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
+     FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
+    [userId, book.id, course],
+  );
+  return bookStats({
+    phrases,
+    perPage: book.perPage,
+    today,
+    marks: marks.map((mark) => ({ ...mark, day: dayOf(mark.date) })),
+    // Attempts at a page that has changed since then are left out.
+    attempts: attempts.filter((attempt) => signatures[attempt.page - 1] === attempt.signature),
+  });
 }
 
 export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recognizer, translator: Translator) {
@@ -302,42 +349,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       const course = request.query.course === undefined ? null : await ownCourse(request.userId, request.query.course);
       const today = localDay(request.query.day);
       const dayOf = dayFormat(request.query.zone ?? 'UTC');
-      const { rows: phrases } = await db.query(
-        `SELECT p.id::int AS id, p.code, s.content AS source, t.content AS target FROM phrases p
-         JOIN users u ON u.id = $2
-         JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
-         JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = u.learn_language
-         WHERE p.book_id = $1 ORDER BY p.position`,
-        [book.id, request.userId],
-      );
-      const signatures: string[] = [];
-      for (let start = 0; start < phrases.length; start += book.perPage) {
-        signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
-      }
-      // Each aprendizaje has its own statistics, and within it each direction. Runs from before that have no
-      // aprendizaje count in all of them.
-      const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
-                    WHERE r.user_id = $1 AND r.book_id = $2
-                      AND ($3::uuid IS NULL OR r.course_id IS NULL OR r.course_id = $3)`;
-      const { rows: attempts } = await db.query(
-        `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
-           r.score, r.good, r.total, r.pauses, r.mastered
-         FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
-        [request.userId, book.id, course],
-      );
-      const { rows: marks } = await db.query(
-        `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
-         FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
-        [request.userId, book.id, course],
-      );
-      return bookStats({
-        phrases,
-        perPage: book.perPage,
-        today,
-        marks: marks.map((mark) => ({ ...mark, day: dayOf(mark.date) })),
-        // Attempts at a page that has changed since then are left out.
-        attempts: attempts.filter((attempt) => signatures[attempt.page - 1] === attempt.signature),
-      });
+      return statsOf(db, request.userId, book, course, today, dayOf);
     },
   );
 }

@@ -503,12 +503,16 @@ describe('voice correction, statistics and review', () => {
     await say(await start(1), 'p0002', 'I am hungry');
     assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`)], [2, 1]);
 
+    const whole = (await call('GET', `/api/courses/${travel}/stats?day=${today}`, cookie)).body;
+    assert.deepEqual([whole.good, whole.total, whole.next, whole.books[0].id, whole.books[0].state], [2, 2, { book: 0, page: 1 }, bookId, 'empezando']);
+
     // Deleting one does not pass its results on to the others.
     await call('DELETE', `/api/courses/${travel}`, cookie);
     assert.deepEqual([await good(`?course=${work}`), (await call('GET', `/api/books/${bookId}/stats?course=${travel}`, cookie)).status], [1, 404]);
     const other = await register('apart-other@example.com');
     const theirs = await call('POST', '/api/runs', other, { bookId: null, page: null, courseId: work });
     assert.equal(theirs.status, 404);
+    assert.equal((await call('GET', `/api/courses/${work}/stats`, other)).status, 404);
   });
 
   it('keeps runs private', async () => {

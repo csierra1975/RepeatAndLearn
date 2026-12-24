@@ -158,6 +158,31 @@ export interface Stats {
   pages: PageStats[];
 }
 
+export type BookState = 'nuevo' | PageState;
+export interface CourseStats {
+  total: number;
+  good: number;
+  weekAgo: number | null;
+  line: { day: string; good: number }[];
+  /** The place in `books` of the one to go on with, and its page. */
+  next: { book: number; page: number | null } | null;
+  books: {
+    id: string;
+    title: string;
+    number: number;
+    standard: boolean;
+    state: BookState;
+    total: number;
+    good: number;
+    pageCount: number;
+    pagesDone: number;
+    pagesMastered: number;
+    attempts: number;
+    hardPages: number[];
+    line: number[];
+  }[];
+}
+
 /** Today in the person's time zone, as YYYY-MM-DD. */
 export function localDay(date = new Date()): string {
   return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -387,6 +412,12 @@ export class Courses {
   private readonly http = inject(HttpClient);
   private readonly session = inject(Session);
 
+  stats = (id: string) =>
+    firstValueFrom(
+      this.http.get<CourseStats>(`/api/courses/${encodeURIComponent(id)}/stats`, {
+        params: { day: localDay(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+      }),
+    );
   /** Goes into the aprendizaje of an address, unless already inside. */
   async enter(id: string | undefined) {
     if (!id || this.session.course()?.id === id) return;

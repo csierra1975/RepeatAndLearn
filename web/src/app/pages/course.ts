@@ -21,6 +21,7 @@ import { Notebook, Summary } from '../notebook';
           </div>
           <div class="row">
             @if (session.hasGrammar()) { <a class="link" routerLink="/gramatica">Gramática</a> }
+            <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
             <a class="button" routerLink="/cuaderno">Mi cuaderno</a>
           </div>
         </div>

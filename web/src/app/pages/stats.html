@@ -4,6 +4,9 @@
     <a class="link back" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver a las estadísticas del libro</a>
   } @else {
     <a class="link back" [routerLink]="['/libros', id()]" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
+    @if (aprendizaje()) {
+      <a class="link back" [routerLink]="['/aprendizajes', aprendizaje(), 'estadisticas']">Ver todo el aprendizaje</a>
+    }
   }
   <p role="alert" class="error">{{ error() }}</p>
 

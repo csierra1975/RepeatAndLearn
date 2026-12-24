@@ -18,10 +18,20 @@ const TIPS: Record<Tip, [string, string]> = {
   pausas: ['Lo que te resta son las pausas', 'Sabes las frases, pero necesitas parar. Prueba un ritmo más lento y no pulses pausa.'],
   ayudas: ['Miras la traducción antes de hablar', 'Intenta decirla primero, aunque salga mal.'],
 };
-const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+export const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 const times = (count: number) => plural(count, 'vez', 'veces');
-const shortDay = (date: string, timeZone?: string) =>
+export const shortDay = (date: string, timeZone?: string) =>
   new Date(date).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', timeZone });
+
+/** The small line of a row, from 0 to `max`, and where it ends. */
+export function sparkLine(values: number[], max: number) {
+  const x = (index: number) => (values.length < 2 ? 154 : 6 + (index * 148) / (values.length - 1));
+  const y = (value: number) => 35 - (value / max) * 30;
+  return {
+    line: values.map((value, index) => `${index ? 'L' : 'M'}${x(index)} ${y(value)}`).join(''),
+    y: y(values.at(-1)!),
+  };
+}
 
 interface Advice {
   kind: string;
@@ -171,13 +181,7 @@ export class StatsPage implements OnInit {
   }
 
   protected spark(page: PageStats) {
-    const scores = page.attempts.slice(-10).map((attempt) => attempt.score);
-    const x = (index: number) => (scores.length < 2 ? 154 : 6 + (index * 148) / (scores.length - 1));
-    const y = (score: number) => 35 - score * 0.3;
-    return {
-      line: scores.map((score, index) => `${index ? 'L' : 'M'}${x(index)} ${y(score)}`).join(''),
-      y: y(scores.at(-1)!),
-    };
+    return sparkLine(page.attempts.slice(-10).map((attempt) => attempt.score), 100);
   }
 
   protected why(phrase: PhraseStats) {

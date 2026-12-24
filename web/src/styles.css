@@ -420,10 +420,12 @@ app-line-chart { display: block; }
 .stat-page:hover .name strong { text-decoration: underline; text-underline-offset: 4px; }
 .stat-page .name { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .stat-page .last { min-width: 36px; font-size: 22px; text-align: right; font-weight: 700; }
+.stat-page .percent { min-width: 58px; }
 .stat-page svg { flex: none; fill: none; stroke: var(--data); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .stat-page circle { fill: var(--data); stroke: none; }
 @media (max-width: 700px) { .stat-page { gap: 12px; } .stat-page .spark { display: none; } }
 .state { flex: none; width: 100px; padding: 5px 8px; border-radius: 8px; font-size: 15px; font-weight: 600; text-align: center; background: var(--off); }
+.state.nuevo { color: var(--muted); }
 .state.superada { background: var(--brand); color: var(--on-brand); }
 .state.bien, .marks .bien { background: var(--good-bg); color: var(--good); }
 .state.cuesta, .marks .casi { background: var(--warn-bg); color: var(--warn); }
