@@ -26,6 +26,8 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Repaso de hoy (fallos, favoritas y palabras), objetivo diario y racha.
 - Menú fijo (Inicio, Repaso, Cuaderno y Gramática), «Continuar donde lo dejaste» y porcentaje hecho de cada aprendizaje y libro, con cuatro estados: nuevo, en marcha, repasado y superado.
 - Al elegir un libro se escoge el modo: «Repetir» u «Oído» (escuchar sin texto y escribir lo que se oye o decir si se ha entendido). Cada modo tiene sus estadísticas.
+- Con «Solo escuchar» se puede activar «Ponerme nota tras cada frase»: decide cuándo vuelve cada una en el repaso, sin contar en las estadísticas.
+- Las tarjetas de vocabulario se pueden ver empezando por la palabra o por el significado.
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
 - Pie de página con ayuda, contacto, créditos y páginas legales (aviso legal, privacidad, cookies y condiciones), que se leen también sin cuenta. No sale mientras se practica.
 - Sin publicidad, analítica ni conexiones del navegador con terceros, así que no hace falta aviso de cookies. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».

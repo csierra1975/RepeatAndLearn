@@ -89,6 +89,7 @@ export class PrivacyPage {
           <tbody>
             <tr><td>session (cookie)</td><td>Saber que has entrado en tu cuenta</td><td>Hasta que cierras el navegador, o 30 días desde la última vez si marcas «Mantener la sesión abierta»</td></tr>
             <tr><td>look</td><td>Recordar el tema y los colores de tu cuenta</td><td>Hasta que lo borras</td></tr>
+            <tr><td>self-grade, cards</td><td>Recordar si te pones nota al practicar y qué lado de las tarjetas ves primero</td><td>Hasta que lo borras</td></tr>
             <tr><td>grammar-lang</td><td>Recordar en qué idioma lees la gramática</td><td>Hasta que lo borras</td></tr>
             <tr><td>help-…</td><td>Recordar qué explicaciones has cerrado</td><td>Hasta que lo borras</td></tr>
             <tr><td>last-practice:…</td><td>Recordar, con tu correo en el nombre, el libro y la página que practicabas, para continuar desde ahí</td><td>Hasta que lo borras</td></tr>

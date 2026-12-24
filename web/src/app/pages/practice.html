@@ -88,6 +88,11 @@
       </div>
       @if (session.profile()!.correction) {
         <p class="hint">Tu voz se envía a este servidor, se pasa a texto y no se guarda: solo quedan las notas.</p>
+      } @else {
+        <label class="tick">
+          <input type="checkbox" [checked]="selfGrade()" (change)="setSelfGrade($event)" />
+          <span>Ponerme nota tras cada frase<span class="hint below">La práctica espera tu respuesta. Las que no te salgan vuelven en el repaso.</span></span>
+        </label>
       }
       @if (!mixed()) {
       <details class="options">
@@ -286,6 +291,16 @@
         } @else if (results().get(phrase.id) === 'failed') {
           <p role="status">Esta frase se ha quedado sin nota.</p>
         }
+      }
+      @if (verdict(); as answer) {
+        <div class="stack" role="group" aria-label="¿Te ha salido?">
+          <p><strong>¿Te ha salido?</strong></p>
+          <div class="row verdict">
+            <button type="button" class="play" (click)="answer('bien')">Sí</button>
+            <button type="button" (click)="answer('casi')">Casi</button>
+            <button type="button" (click)="answer('repetir')">No</button>
+          </div>
+        </div>
       }
       <div class="row">
         <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()" tip="Reproduce las frases una detrás de otra. Púlsalo otra vez para pausar">

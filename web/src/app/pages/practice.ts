@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, Books, Courses, Phrase, PhrasePage, Rhythm, RunSummary, Session, TranslationStatus, VoiceResult, errorMessage } from '../api';
+import { Book, Books, Courses, Grade, Phrase, PhrasePage, Rhythm, RunSummary, Session, TranslationStatus, VoiceResult, errorMessage } from '../api';
 import { microphone } from '../mic';
 import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
@@ -35,6 +35,14 @@ const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
   { id: 'ultrarrapido', name: 'Ultrarrápido', timing: { think: 0.2, calm: 0.5, rest: 0 } },
   { id: 'personalizado', name: 'Personalizado' },
 ];
+function readFlag(key: string) {
+  try {
+    return localStorage.getItem(key) === 'yes';
+  } catch {
+    return false;
+  }
+}
+
 const CUSTOM = [
   { key: 'think', label: 'Segundos para pensar', min: 0 },
   { key: 'calm', label: 'Segundos antes de la respuesta', min: 0.5 },
@@ -148,6 +156,7 @@ export class PracticePage implements OnInit {
     {
       turn: (track, seconds, answer, signal) =>
         this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
+      rate: (track, signal) => (this.selfGrade() && !this.session.profile()!.correction ? this.askVerdict(track.id, signal) : null),
       finished: () => {
         void this.finishRun();
         this.finishListening();
@@ -159,6 +168,10 @@ export class PracticePage implements OnInit {
       },
     },
   );
+  /** Asking «¿Te ha salido?» after each phrase. Off unless chosen, and remembered on this device. */
+  protected readonly selfGrade = signal(readFlag('self-grade'));
+  /** Answers the question on screen, when there is one. */
+  protected readonly verdict = signal<((grade: Grade) => void) | null>(null);
   private readonly mic = microphone();
   protected readonly results = signal<ReadonlyMap<string, VoiceResult | 'pending' | 'failed'>>(new Map());
   protected readonly summary = signal<RunSummary | null>(null);
@@ -428,6 +441,36 @@ export class PracticePage implements OnInit {
     this.listened.clear();
     // Like the daily goal, a failure here does not interrupt the practice.
     this.books.listened(this.id(), page, this.session.course()?.id).catch(() => {});
+  }
+
+  private askVerdict(trackId: string, signal: AbortSignal) {
+    const phrase = this.data()!.phrases.find((one) => one.id === trackId)!;
+    return new Promise<void>((resolve, reject) => {
+      const stop = () => {
+        this.verdict.set(null);
+        reject(signal.reason);
+      };
+      signal.addEventListener('abort', stop, { once: true });
+      this.verdict.set((grade) => {
+        signal.removeEventListener('abort', stop);
+        this.verdict.set(null);
+        // A press is also what lets a phone go on making sound.
+        this.sound.unlock();
+        this.books.selfGrade(phrase.phraseId, grade).catch((error) => this.error.set(errorMessage(error)));
+        resolve();
+      });
+    });
+  }
+
+  protected setSelfGrade(event: Event) {
+    const on = (event.target as HTMLInputElement).checked;
+    this.player.pause();
+    this.selfGrade.set(on);
+    try {
+      localStorage.setItem('self-grade', on ? 'yes' : 'no');
+    } catch {
+      // Without storage it is asked for each time.
+    }
   }
 
   protected repeatMissing(ids: string[]) {

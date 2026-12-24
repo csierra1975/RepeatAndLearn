@@ -4,7 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import { transaction, type Db } from './db.js';
 import { AppError } from './errors.js';
 import type { Recognizer } from './recognizer.js';
-import { compare, gradeOf } from './scoring.js';
+import { compare, gradeOf, type Grade } from './scoring.js';
 import { bookStats } from './stats.js';
 import type { Translator } from './translator.js';
 
@@ -208,6 +208,34 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       );
       reply.code(201);
       return { runId: rows[0].id as string };
+    },
+  );
+
+  // The person's own verdict on a phrase said without the voice correction: it only decides when the
+  // phrase comes back, and stays out of the marks and statistics.
+  app.post<{ Body: { phraseId: string; grade: Grade; day?: string } }>(
+    '/api/self-grade',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['phraseId', 'grade'],
+          additionalProperties: false,
+          properties: { phraseId: { type: 'string', pattern: '^\\d{1,15}$' }, grade: { type: 'string', enum: ['bien', 'casi', 'repetir'] }, day: daySchema },
+        },
+      },
+    },
+    async (request, reply) => {
+      const { rows } = await db.query(
+        `SELECT u.speak_language AS speak, u.learn_language AS learn FROM users u
+         JOIN phrases p ON p.id = $2 JOIN books b ON b.id = p.book_id AND (b.owner_id = u.id OR b.owner_id IS NULL)
+         WHERE u.id = $1`,
+        [request.userId, request.body.phraseId],
+      );
+      if (!rows[0]) throw new AppError(404, 'Esa frase no existe.');
+      const score = { bien: 100, casi: 70, repetir: 0 }[request.body.grade];
+      await schedule(db, request.userId, Number(request.body.phraseId), rows[0].speak, rows[0].learn, localDay(request.body.day), score);
+      reply.code(204);
     },
   );
 

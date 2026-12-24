@@ -18,6 +18,14 @@ type Dialog =
 /** Learned after being known on several different days. */
 const LEARNED_STEP = 3;
 
+function readReversed() {
+  try {
+    return localStorage.getItem('cards') === 'reversed';
+  } catch {
+    return false;
+  }
+}
+
 @Component({
   imports: [LanguagePair, RouterLink, WordCard, Words],
   templateUrl: './notebook.html',
@@ -45,6 +53,18 @@ export class NotebookPage {
   protected readonly cards = signal<Word[] | null>(null);
   protected readonly card = signal(0);
   protected readonly revealed = signal(false);
+  /** Cards the other way round: the meaning shows first and the word has to be said. */
+  protected readonly reversed = signal(readReversed());
+
+  protected setReversed(reversed: boolean) {
+    this.reversed.set(reversed);
+    this.revealed.set(false);
+    try {
+      localStorage.setItem('cards', reversed ? 'reversed' : 'word');
+    } catch {
+      // Without storage it starts with the word.
+    }
+  }
   private answering = false;
   protected readonly due = computed(() => (this.words() ?? []).filter((word) => word.due));
   protected readonly tabs: { id: Tab; name: string }[] = [
