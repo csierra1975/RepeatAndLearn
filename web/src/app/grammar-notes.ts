@@ -11,12 +11,23 @@ export function grammarNotes() {
   /** `null` until they have been read, so an empty box never writes over a note. */
   const all = signal<ReadonlyMap<string, string> | null>(null);
   const error = signal('');
+  /** The keys whose note is being written. */
+  const editing = signal<ReadonlySet<string>>(new Set());
   const failed = (problem: unknown) => error.set(errorMessage(problem));
   notebook.notes().then(({ items }) => all.set(new Map(items.map((note) => [note.item, note.content]))), failed);
 
   return {
     all,
     error,
+    editing: editing.asReadonly(),
+    edit(item: string, on: boolean) {
+      editing.update((before) => {
+        const next = new Set(before);
+        if (on) next.add(item);
+        else next.delete(item);
+        return next;
+      });
+    },
     async save(item: string, content: string): Promise<boolean> {
       error.set('');
       try {

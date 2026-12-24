@@ -6,7 +6,8 @@ import { Expression, Grammar, GrammarBlock, Target, plain } from '../grammar-api
 import { grammarNotes } from '../grammar-notes';
 import { Notebook } from '../notebook';
 import { speaker } from '../speaker';
-import { GrammarNoteBox } from '../grammar-note';
+import { GrammarNoteBox, GrammarNoteButton } from '../grammar-note';
+import { Tip } from '../tip';
 
 /** Seconds of silence between an expression, its translation, the example and the translation of the example. */
 const PAUSE = 0.5;
@@ -35,7 +36,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
 };
 
 @Component({
-  imports: [RouterLink, GrammarNoteBox],
+  imports: [RouterLink, GrammarNoteBox, GrammarNoteButton, Tip],
   template: `
     <div class="page">
       @if (session.course(); as course) {
@@ -86,12 +87,17 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
                 <span class="hint"><span [lang]="lang">{{ item.example }}</span> · {{ item.es }}</span>
                 <app-grammar-note [item]="item.key" [notes]="notes" />
               </div>
-              @if (stars.starred(); as starred) {
-                <button type="button" class="round star" [attr.aria-pressed]="starred.has(item.key)"
-                  [attr.aria-label]="'Favorita: ' + item.text" (click)="stars.toggle(item.key)">
-                  {{ starred.has(item.key) ? '★' : '☆' }}
-                </button>
-              }
+              <!-- What can be done with an expression: one round button for each action. -->
+              <div class="actions">
+                <app-grammar-note-button [item]="item.key" [name]="item.text" [notes]="notes" />
+                @if (stars.starred(); as starred) {
+                  <button type="button" class="round star" [attr.aria-pressed]="starred.has(item.key)"
+                    [attr.aria-label]="'Favorita: ' + item.text" (click)="stars.toggle(item.key)"
+                    [tip]="starred.has(item.key) ? 'Quitar de favoritas' : 'Guardar en favoritas'">
+                    {{ starred.has(item.key) ? '★' : '☆' }}
+                  </button>
+                }
+              </div>
             </li>
           } @empty {
             @if (all().length) { <li>No hay ninguno con esa búsqueda.</li> }
