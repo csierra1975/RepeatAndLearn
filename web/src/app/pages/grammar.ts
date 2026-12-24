@@ -8,6 +8,8 @@ import { Notebook } from '../notebook';
 import { speaker } from '../speaker';
 import { GrammarNoteBox } from '../grammar-note';
 
+/** Seconds of silence between an expression, its translation, the example and the translation of the example. */
+const PAUSE = 0.5;
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
 /** What changes from one guide to another. The tabs are the lists of expressions, by the start of their keys. */
@@ -77,7 +79,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
         <ul class="entries">
           @for (item of expressions(); track item.key) {
             <li>
-              <button type="button" class="round" [attr.aria-label]="'Escuchar ' + item.text" (click)="voice.say('/api/grammar/expressions/' + encode(item.key) + '/audio')">▶</button>
+              <button type="button" class="round" [attr.aria-label]="'Escuchar ' + item.text" (click)="listen(item)">▶</button>
               <div class="entry">
                 <span><strong [lang]="lang">{{ item.text }}</strong> <span class="badge">{{ item.level }}</span></span>
                 <span>{{ item.meaning }}@if (item.type) { · <span class="hint">{{ item.type }}</span> }</span>
@@ -138,7 +140,6 @@ export class GrammarPage {
   protected readonly guide = computed(() => GUIDES[this.lang]);
   protected readonly tabs = computed(() => Object.entries(this.guide().tabs).map(([kind, tab]) => ({ kind, ...tab })));
   protected readonly open = computed(() => this.tabs().find((tab) => tab.kind === this.ver()));
-  protected readonly encode = encodeURIComponent;
   protected readonly stars = favoriteItems();
   protected readonly notes = grammarNotes();
   protected readonly query = signal('');
@@ -179,6 +180,12 @@ export class GrammarPage {
     const failed = (error: unknown) => this.error.set(errorMessage(error));
     this.grammar.guide(this.lang).then(({ blocks }) => this.blocks.set(blocks), failed);
     this.grammar.expressions(this.lang).then((expressions) => this.everyExpression.set(expressions), failed);
+  }
+
+  /** The expression, its translation, the example and the translation of the example. */
+  protected listen(item: Expression) {
+    const url = `/api/grammar/expressions/${encodeURIComponent(item.key)}/audio`;
+    void this.voice.sayAll([0, 1, 2, 3].map((n) => `${url}/${n}`), PAUSE);
   }
 
   /** The saved expressions become cards of the vocabulary, which already knows when each one is due. */
