@@ -323,11 +323,12 @@ export class Books {
 
   list = () => firstValueFrom(this.http.get<Book[]>('/api/books', { params: { day: localDay() } }));
   get = (id: string) => firstValueFrom(this.http.get<Book>(`/api/books/${encodeURIComponent(id)}`));
-  phrases = (id: string, page: number) =>
-    firstValueFrom(this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { page } }));
+  /** All the phrases, or with `practice` only those written in both languages being practised. */
+  phrases = (id: string, page: number, practice = false) =>
+    firstValueFrom(this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { page, practice } }));
   duePhrases = (id: string) =>
     firstValueFrom(
-      this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { order: 'review', day: localDay() } }),
+      this.http.get<PhrasePage>(`/api/books/${id}/phrases`, { params: { order: 'review', day: localDay(), practice: true } }),
     );
   startRun = (bookId: string | null, page: number | null) =>
     firstValueFrom(this.http.post<{ runId: string }>('/api/runs', { bookId, page }));
@@ -350,7 +351,7 @@ export class Books {
   randomPhrases = (id: string, limit: number | null) =>
     firstValueFrom(
       this.http.get<PhrasePage>(`/api/books/${id}/phrases`, {
-        params: limit ? { order: 'random', limit } : { order: 'random' },
+        params: limit ? { order: 'random', limit, practice: true } : { order: 'random', practice: true },
       }),
     );
   situations = () => firstValueFrom(this.http.get<Book[]>('/api/situations', { params: { day: localDay() } }));

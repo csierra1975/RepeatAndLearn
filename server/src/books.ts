@@ -222,14 +222,20 @@ async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
   return { added: added.length, duplicates, completed: gained.length };
 }
 
-async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0, random = false) {
+/** Keeps the phrases that have a text in each of those languages; with none, all of them. */
+const written = (languages: number) =>
+  `NOT EXISTS (SELECT 1 FROM unnest($${languages}::text[]) AS wanted(lang)
+     WHERE NOT EXISTS (SELECT 1 FROM phrase_texts w WHERE w.phrase_id = p.id AND w.lang = wanted.lang))`;
+
+async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0, random = false, languages: string[] = []) {
   const { rows } = await db.query(
     `SELECT p.code AS id, p.id AS key, p.position,
        jsonb_object_agg(t.lang, t.content) AS text,
        coalesce(jsonb_agg(t.lang ORDER BY t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
      FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
-     WHERE p.book_id = $1 GROUP BY p.id ORDER BY ${random ? 'random()' : 'p.position'} LIMIT $2 OFFSET $3`,
-    [book.id, limit, offset],
+     WHERE p.book_id = $1 AND ${written(4)}
+     GROUP BY p.id ORDER BY ${random ? 'random()' : 'p.position'} LIMIT $2 OFFSET $3`,
+    [book.id, limit, offset, languages],
   );
   return rows as { id: string; key: string; position: number; text: Record<string, string>; automatic: string[] }[];
 }
@@ -290,20 +296,21 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     return rows[0] as { speak: string; learn: string };
   }
 
-  /** Translates what is missing once a book is closed, into its languages and the ones it already has. */
+  /**
+   * Translates what is missing once a book is closed, into the languages the whole book is meant to be in.
+   * A language written by hand in some phrases only is left as it is until the person asks for the rest.
+   */
   async function translateMissing(userId: string, bookId: string) {
     const book = await ownBook(db, userId, bookId);
     if (!book.closed) return;
-    const { rows } = await db.query(
-      'SELECT DISTINCT t.lang FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id WHERE p.book_id = $1',
-      [book.id],
-    );
-    const { speak, learn } = await userPair(userId);
-    // A book that names no languages gets the ones being practised.
-    const wanted = book.targets.length ? book.targets : [speak, learn];
-    for (const lang of new Set([...rows.map((row) => row.lang as string), ...wanted])) {
-      translations.add(book.id, book.baseLanguage, lang);
+    let wanted = book.targets;
+    // A book that names no languages keeps the ones being practised when it is first translated.
+    if (!wanted.length) {
+      const { speak, learn } = await userPair(userId);
+      wanted = [speak, learn].filter((lang) => lang !== book.baseLanguage);
+      await db.query(`UPDATE books SET targets = $2 WHERE id = $1 AND targets = '{}'`, [book.id, wanted]);
     }
+    for (const lang of wanted) translations.add(book.id, book.baseLanguage, lang);
   }
 
   // Public: the languages are chosen when the account is created.
@@ -514,7 +521,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     reply.code(204);
   });
 
-  app.get<{ Params: { id: string }; Querystring: { page: number; order?: 'random' | 'review'; limit?: number; day?: string } }>(
+  app.get<{ Params: { id: string }; Querystring: { page: number; order?: 'random' | 'review'; limit?: number; day?: string; practice?: boolean } }>(
     '/api/books/:id/phrases',
     {
       schema: {
@@ -523,6 +530,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           properties: {
             page: { type: 'integer', minimum: 1, default: 1 },
             order: { type: 'string', enum: ['random', 'review'] },
+            // To practise: only the phrases that have both languages of the pair.
+            practice: { type: 'boolean' },
             day: daySchema,
             limit: { type: 'integer', minimum: 1, maximum: MAX_PHRASES },
           },
@@ -531,7 +540,11 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     },
     async (request) => {
       const book = await readableBook(db, request.userId, request.params.id);
-      const { rows } = await db.query('SELECT count(*)::int AS total FROM phrases WHERE book_id = $1', [book.id]);
+      const pair = request.query.practice ? Object.values(await userPair(request.userId)) : [];
+      const { rows } = await db.query(
+        `SELECT count(*)::int AS total FROM phrases p WHERE p.book_id = $1 AND ${written(2)}`,
+        [book.id, pair],
+      );
       const total: number = rows[0].total;
       // Today's review: the phrases of this book that are due for the pair being practised.
       if (request.query.order === 'review') {
@@ -542,17 +555,17 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           [request.userId, book.id, localDay(request.query.day)],
         );
         const ids = new Set(due.map((row) => String(row.phrase_id)));
-        const phrases = (await readPhrases(db, book, null)).filter((phrase) => ids.has(phrase.key));
+        const phrases = (await readPhrases(db, book, null, 0, false, pair)).filter((phrase) => ids.has(phrase.key));
         return { page: 1, pages: 1, total, phrases: await markPhrases(db, request.userId, phrases) };
       }
       // A random session mixes the whole book, without repeating, and is not paginated.
       if (request.query.order === 'random') {
-        const phrases = await readPhrases(db, book, request.query.limit ?? null, 0, true);
+        const phrases = await readPhrases(db, book, request.query.limit ?? null, 0, true, pair);
         return { page: 1, pages: 1, total, phrases: await markPhrases(db, request.userId, phrases) };
       }
       const pages = Math.max(1, Math.ceil(total / book.phrasesPerPage));
       const page = Math.min(request.query.page, pages);
-      const phrases = await readPhrases(db, book, book.phrasesPerPage, (page - 1) * book.phrasesPerPage);
+      const phrases = await readPhrases(db, book, book.phrasesPerPage, (page - 1) * book.phrasesPerPage, false, pair);
       return { page, pages, total, phrases: await markPhrases(db, request.userId, phrases) };
     },
   );
@@ -828,6 +841,14 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         const book = bookId
           ? await ownBook(tx, request.userId, bookId, true)
           : await insertBook(tx, request.userId, { ...details, title: cleanText(details.title ?? '') });
+        // A shared book brought into a new, empty one keeps its name.
+        if (bookId && file.title) {
+          await tx.query(
+            `UPDATE books SET title = $2 WHERE id = $1 AND title = ''
+               AND NOT EXISTS (SELECT 1 FROM phrases WHERE book_id = $1)`,
+            [book.id, file.title],
+          );
+        }
         return { bookId: book.id, ...(await addPhrases(tx, book, file.phrases)) };
       });
       await translateMissing(request.userId, result.bookId);

@@ -99,10 +99,22 @@ export class PracticePage implements OnInit {
       const due = data?.phrases.length ?? 0;
       return due === 1 ? '1 frase para repasar hoy' : due ? `${due} frases para repasar hoy` : 'Hoy no te toca repasar ninguna frase';
     }
-    if (!data?.phrases.length) return 'Este libro no tiene frases';
+    if (!data?.phrases.length) {
+      return this.book()?.phraseCount ? 'Todavía no hay frases traducidas a este idioma' : 'Este libro no tiene frases';
+    }
     if (this.order() === 'random') return `${data.phrases.length} de ${data.total} frases, mezcladas`;
     const first = (data.page - 1) * this.book()!.phrasesPerPage + 1;
     return `Frases ${first} a ${first + data.phrases.length - 1} de ${data.total}`;
+  });
+
+  /** The language of the pair that a book may not have in every phrase. */
+  protected readonly otherLanguage = computed(() =>
+    this.learn() === this.book()?.baseLanguage ? this.speak() : this.learn(),
+  );
+  /** Some phrases of the book are left out for want of a translation. */
+  protected readonly lacking = computed(() => {
+    const book = this.book();
+    return !!book && (book.languages[this.otherLanguage()] ?? 0) < book.phraseCount;
   });
 
   protected readonly rhythms = RHYTHMS;
@@ -219,7 +231,9 @@ export class PracticePage implements OnInit {
     this.translating.set(null);
     try {
       for (const lang of langs) {
-        if (lang === this.book()!.baseLanguage) continue;
+        const book = this.book()!;
+        // In a book of one's own, only the languages meant for all of it are completed by themselves.
+        if (lang === book.baseLanguage || (!book.standard && !book.targets.includes(lang))) continue;
         let status = await this.books.translation(id, lang);
         if (status.status === 'done') continue;
         status = await this.books.translate(id, lang);
@@ -232,12 +246,12 @@ export class PracticePage implements OnInit {
           this.stale ||= status.done > done;
           done = status.done;
           // Show new translations, but never under someone who is practising.
-          if (this.stale && this.missing() && this.order() === 'ordered' && !this.playback().playing) await this.refresh();
+          if (this.stale && this.lacking() && this.order() === 'ordered' && !this.playback().playing) await this.refresh();
           status = await this.books.translation(id, lang);
         }
         if (watch !== this.watch) return;
         this.translating.set(null);
-        if (this.missing() && !this.playback().playing) await this.refresh();
+        if (!this.playback().playing) await this.refresh();
       }
     } catch (error) {
       if (watch === this.watch) this.error.set(errorMessage(error));
@@ -497,7 +511,7 @@ export class PracticePage implements OnInit {
         ? await this.books.randomPhrases(book.id, this.count())
         : this.order() === 'review'
           ? await this.books.duePhrases(book.id)
-          : await this.books.phrases(book.id, page),
+          : await this.books.phrases(book.id, page, true),
     );
   }
 

@@ -309,6 +309,37 @@ describe('translation and files', () => {
     assert.deepEqual((await textsOf(cookie, bookId))[0], { es: 'Buenas', en: 'Hi', de: 'de: Buenas' });
   });
 
+  it('leaves a language written in some phrases only, and practises just those', async () => {
+    const cookie = await register('partial@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, { baseLanguage: 'es', draft: true, languages: ['en'] })).body;
+    await call('POST', `/api/books/${bookId}/phrases`, cookie, {
+      entries: [{ text: { es: 'Hola', en: 'Hi' } }, { text: { es: 'Adiós', en: 'Bye', fr: 'Salut' } }],
+    });
+    await call('POST', `/api/books/${bookId}/close`, cookie, { level: 'principiante' });
+    await translated(cookie, bookId, 'en');
+    const book = (await call('GET', `/api/books/${bookId}`, cookie)).body;
+    assert.deepEqual([book.targets, book.languages.fr, book.phraseCount], [['en'], 1, 2]);
+
+    await call('PATCH', '/api/me', cookie, { learnLanguage: 'fr' });
+    const all = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body;
+    const practised = (await call('GET', `/api/books/${bookId}/phrases?practice=true`, cookie)).body;
+    assert.deepEqual([all.total, practised.total, practised.phrases[0].text.es], [2, 1, 'Adiós']);
+    const mixed = (await call('GET', `/api/books/${bookId}/phrases?practice=true&order=random`, cookie)).body;
+    assert.equal(mixed.phrases.length, 1);
+
+    // What is exported can be brought back, phrases without every translation included.
+    await call('POST', `/api/books/${bookId}/phrases`, cookie, { phrases: ['Gracias'] });
+    await translated(cookie, bookId, 'en');
+    const file = (await call('GET', `/api/books/${bookId}/export`, cookie)).response.body;
+    const review = await call('POST', '/api/imports', cookie, { content: file });
+    assert.deepEqual([review.status, review.body.phrases], [200, 3]);
+
+    // Asking for the rest makes it one of the languages of the book.
+    assert.equal((await call('POST', `/api/books/${bookId}/languages`, cookie, { lang: 'fr' })).status, 202);
+    await translated(cookie, bookId, 'fr');
+    assert.deepEqual((await call('GET', `/api/books/${bookId}`, cookie)).body.targets, ['en', 'fr']);
+  });
+
   async function importFile(cookie: string, format: string, bytes: Buffer, details?: object) {
     const review = await call('POST', '/api/imports', cookie, {
       content: bytes.toString('base64'),
