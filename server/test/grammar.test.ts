@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { matchText } from '../src/grammar-match.js';
 import { frenchVerbs } from '../src/french.js';
-import { frenchExpressions, grammarItem, guides, idioms, irregulars, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
+import { frenchExpressions, grammarItem, guides, idioms, irregulars, phonetics, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
 
 const targets = Object.keys(guides) as Target[];
 
@@ -100,5 +100,26 @@ describe('grammar content', () => {
   it('finds every idiom in its own example', () => {
     const missed = idioms.filter((idiom) => !matchText(idiom.example).expressions.some((item) => item.key === `idiom:${idiom.id}`));
     assert.deepEqual(missed.map((idiom) => idiom.text), []);
+  });
+
+  it('says how every phrasal verb and idiom sounds, with known sounds only', () => {
+    const symbols = phonetics.flatMap((group) => group.sounds.map((sound) => sound.symbol));
+    assert.equal(new Set(symbols).size, 44);
+    // Besides the 44: stress marks, spaces and the short i of «happy».
+    const known = new RegExp(`^/(?:${[...symbols].sort((a, b) => b.length - a.length).join('|')}|i|[ˈˌ ])+/$`);
+    for (const item of [...phrasals, ...idioms]) {
+      assert.match(item.ipa, known, item.text);
+      assert.equal(item.ipa.split(' ').length, item.text.split(' ').length, item.text);
+    }
+  });
+
+  it('has a complete page for every sound', () => {
+    const sounds = phonetics.flatMap((group) => group.sounds);
+    assert.equal(new Set(sounds.map((sound) => sound.id)).size, sounds.length);
+    for (const sound of sounds) {
+      assert.ok(sound.word.includes(sound.mark) && sound.steps.length === 3 && sound.words.length === 3, sound.symbol);
+      assert.ok(sound.pairs.every((pair) => pair.length === 2), sound.symbol);
+      assert.ok(!sound.see || sounds.some((other) => other.symbol === sound.see![0]), sound.symbol);
+    }
   });
 });

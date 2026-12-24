@@ -691,6 +691,12 @@ describe('grammar', () => {
       'en:a piece of cake', 'es:pan comido', 'en:The exam was a piece of cake.', 'es:El examen fue pan comido.',
     ]);
     assert.equal((await heard('phrasal:put-on'))[1], 'es:ponerse ropa');
+    const sounds = (await call('GET', '/api/grammar/phonetics', cookie)).body;
+    assert.equal(sounds.flatMap((group: { sounds: unknown[] }) => group.sounds).length, 44);
+    const said = async (query: string) => (await call('GET', `/api/grammar/phonetics/th-sorda/audio${query}`, cookie)).response;
+    assert.equal((await said('')).body, 'en:[[θːː]]');
+    assert.equal((await said('?word=sink')).body, 'en:sink');
+    assert.equal((await said('?word=anything%20else')).statusCode, 404);
     const match = await call('GET', `/api/grammar/match?text=${encodeURIComponent('I gave up.')}`, cookie);
     assert.equal(match.body.expressions[0].key, 'phrasal:give-up');
     assert.equal((await call('PUT', '/api/notes/items/idiom%3Aby-heart', cookie, { content: 'repasar' })).status, 204);

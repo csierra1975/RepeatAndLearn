@@ -49,6 +49,29 @@ export interface Expression {
   meaning: string;
   example: string;
   es: string;
+  /** How it sounds; only the English ones have it. */
+  ipa?: string;
+}
+export interface Sound {
+  id: string;
+  symbol: string;
+  word: string;
+  /** The letters of the word that make the sound. */
+  mark: string;
+  tip: string;
+  hard: boolean;
+  description: string;
+  like: string;
+  steps: string[];
+  mistake: string;
+  words: [string, string, string][];
+  pairs: [string, string][];
+  voiced?: boolean;
+  see?: [string, string];
+}
+export interface SoundGroup {
+  name: string;
+  sounds: Sound[];
 }
 export interface Match {
   topics: { id: string; title: string; level: string }[];
@@ -72,6 +95,8 @@ export class Grammar {
   match = (text: string, lang: Target) => this.get<Match>('/match', { text, lang });
   irregulars = (lang: Target) => this.get<Irregular[]>('/irregular-verbs', { lang });
 
+  phonetics = () => this.get<SoundGroup[]>('/phonetics');
+
   private get<T>(path: string, params: Record<string, string> = {}) {
     return firstValueFrom(this.http.get<T>(`/api/grammar${path}`, { params }));
   }
@@ -79,3 +104,7 @@ export class Grammar {
 
 /** For searching: without capitals or accents. */
 export const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+/** The audio of a sound on its own, or of one of the words of its page. */
+export const soundAudio = (id: string, word?: string) =>
+  `/api/grammar/phonetics/${encodeURIComponent(id)}/audio${word === undefined ? '' : `?word=${encodeURIComponent(word)}`}`;

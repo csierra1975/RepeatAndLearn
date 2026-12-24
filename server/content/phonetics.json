@@ -1,0 +1,2192 @@
+[
+ {
+  "name": "Vocales cortas",
+  "sounds": [
+   {
+    "id": "i-corta",
+    "symbol": "ɪ",
+    "spoken": "[[ˈɪ]]",
+    "word": "sit",
+    "mark": "i",
+    "tip": "Entre la i y la e, corta y relajada",
+    "hard": true,
+    "description": "Una vocal corta y floja, más abierta que la i española.",
+    "like": "Entre la <b>i</b> y la <b>e</b> españolas, dicha deprisa.",
+    "steps": [
+     "Separa un poco los dientes, más que para una «i».",
+     "Sube la parte delantera de la lengua sin llegar a tensarla.",
+     "Deja los labios relajados y corta el sonido enseguida."
+    ],
+    "mistake": "Decir una <b>i</b> española y larga: «ship» suena entonces como «sheep».",
+    "words": [
+     [
+      "sit",
+      "/sɪt/",
+      "sentarse"
+     ],
+     [
+      "fish",
+      "/fɪʃ/",
+      "pez"
+     ],
+     [
+      "big",
+      "/bɪɡ/",
+      "grande"
+     ]
+    ],
+    "pairs": [
+     [
+      "ship",
+      "sheep"
+     ],
+     [
+      "sit",
+      "seat"
+     ],
+     [
+      "live",
+      "leave"
+     ]
+    ],
+    "see": [
+     "iː",
+     "La larga"
+    ]
+   },
+   {
+    "id": "e",
+    "symbol": "e",
+    "spoken": "[[ˈɛ]]",
+    "word": "bed",
+    "mark": "e",
+    "tip": "Como la e de «perro»",
+    "hard": false,
+    "description": "Una e corta y clara.",
+    "like": "Muy parecida a la <b>e</b> de «perro».",
+    "steps": [
+     "Abre la boca un poco más que para la «i».",
+     "Pon la lengua a media altura y hacia delante.",
+     "Dila corta, sin alargarla."
+    ],
+    "mistake": "Alargarla o cerrarla demasiado, hasta que «pen» suena como «pain».",
+    "words": [
+     [
+      "bed",
+      "/bed/",
+      "cama"
+     ],
+     [
+      "ten",
+      "/ten/",
+      "diez"
+     ],
+     [
+      "head",
+      "/hed/",
+      "cabeza"
+     ]
+    ],
+    "pairs": [
+     [
+      "pen",
+      "pain"
+     ],
+     [
+      "men",
+      "man"
+     ],
+     [
+      "bed",
+      "bad"
+     ]
+    ]
+   },
+   {
+    "id": "ae",
+    "symbol": "æ",
+    "spoken": "[[ˈæ]]",
+    "word": "cat",
+    "mark": "a",
+    "tip": "Boca de a, pero con sonido hacia la e",
+    "hard": true,
+    "description": "Una vocal corta y muy abierta, a medio camino entre la a y la e.",
+    "like": "No existe en español. Pon la boca de <b>a</b> e intenta decir <b>e</b>.",
+    "steps": [
+     "Baja bien la mandíbula, más que para la «e».",
+     "Deja la lengua abajo y hacia delante, con la punta tras los dientes de abajo.",
+     "Estira un poco los labios hacia los lados y dila corta."
+    ],
+    "mistake": "Decir una <b>a</b> española: «cat» se confunde entonces con «cut».",
+    "words": [
+     [
+      "cat",
+      "/kæt/",
+      "gato"
+     ],
+     [
+      "back",
+      "/bæk/",
+      "atrás"
+     ],
+     [
+      "happy",
+      "/ˈhæpi/",
+      "feliz"
+     ]
+    ],
+    "pairs": [
+     [
+      "cat",
+      "cut"
+     ],
+     [
+      "bad",
+      "bed"
+     ],
+     [
+      "hat",
+      "hut"
+     ]
+    ],
+    "see": [
+     "ʌ",
+     "La vocal con la que más se confunde"
+    ]
+   },
+   {
+    "id": "a-corta",
+    "symbol": "ʌ",
+    "spoken": "[[ˈʌ]]",
+    "word": "cup",
+    "mark": "u",
+    "tip": "Una a corta y seca",
+    "hard": true,
+    "description": "Una vocal corta, hecha en el centro de la boca.",
+    "like": "Una <b>a</b> corta y seca, con la boca menos abierta que en español.",
+    "steps": [
+     "Abre la boca a medias, sin estirar los labios.",
+     "Deja la lengua baja y relajada, un poco hacia atrás.",
+     "Suelta el sonido de golpe, muy corto."
+    ],
+    "mistake": "Leer la letra <b>u</b> a la española y decir «cup» con «u».",
+    "words": [
+     [
+      "cup",
+      "/kʌp/",
+      "taza"
+     ],
+     [
+      "sun",
+      "/sʌn/",
+      "sol"
+     ],
+     [
+      "love",
+      "/lʌv/",
+      "amor"
+     ]
+    ],
+    "pairs": [
+     [
+      "cup",
+      "cap"
+     ],
+     [
+      "cut",
+      "cart"
+     ],
+     [
+      "much",
+      "match"
+     ]
+    ],
+    "see": [
+     "æ",
+     "La vocal con la que más se confunde"
+    ]
+   },
+   {
+    "id": "o-corta",
+    "symbol": "ɒ",
+    "spoken": "[[ˈɒ]]",
+    "word": "hot",
+    "mark": "o",
+    "tip": "Una o corta y muy abierta",
+    "hard": false,
+    "description": "Una o corta con la boca muy abierta.",
+    "like": "Como una <b>o</b> española pero más abierta y corta.",
+    "steps": [
+     "Baja la mandíbula casi como para una «a».",
+     "Retrae la lengua y déjala abajo.",
+     "Redondea un poco los labios."
+    ],
+    "mistake": "Decirla tan cerrada como la «o» española.",
+    "words": [
+     [
+      "hot",
+      "/hɒt/",
+      "caliente"
+     ],
+     [
+      "dog",
+      "/dɒɡ/",
+      "perro"
+     ],
+     [
+      "stop",
+      "/stɒp/",
+      "parar"
+     ]
+    ],
+    "pairs": [
+     [
+      "not",
+      "note"
+     ],
+     [
+      "cot",
+      "coat"
+     ],
+     [
+      "pot",
+      "port"
+     ]
+    ]
+   },
+   {
+    "id": "u-corta",
+    "symbol": "ʊ",
+    "spoken": "[[ˈʊ]]",
+    "word": "book",
+    "mark": "oo",
+    "tip": "Entre la u y la o, corta",
+    "hard": true,
+    "description": "Una vocal corta y floja, más abierta que la u española.",
+    "like": "Entre la <b>u</b> y la <b>o</b>, con poco esfuerzo.",
+    "steps": [
+     "Redondea los labios sin sacarlos mucho.",
+     "Sube la parte de atrás de la lengua, sin tensarla.",
+     "Dila corta."
+    ],
+    "mistake": "Decir una <b>u</b> larga: «full» suena como «fool».",
+    "words": [
+     [
+      "book",
+      "/bʊk/",
+      "libro"
+     ],
+     [
+      "good",
+      "/ɡʊd/",
+      "bueno"
+     ],
+     [
+      "put",
+      "/pʊt/",
+      "poner"
+     ]
+    ],
+    "pairs": [
+     [
+      "full",
+      "fool"
+     ],
+     [
+      "pull",
+      "pool"
+     ],
+     [
+      "look",
+      "Luke"
+     ]
+    ],
+    "see": [
+     "uː",
+     "La larga"
+    ]
+   },
+   {
+    "id": "schwa",
+    "symbol": "ə",
+    "spoken": "[[ˈə]]",
+    "word": "about",
+    "mark": "a",
+    "tip": "Vocal floja, casi sin mover la boca",
+    "hard": true,
+    "description": "La vocal más frecuente del inglés. Solo aparece en sílabas sin acento.",
+    "like": "Una vocal apagada, como un <b>«e»</b> de duda muy corto.",
+    "steps": [
+     "Relaja la mandíbula, los labios y la lengua.",
+     "No coloques la boca para ninguna vocal concreta.",
+     "Dila muy rápida y sin fuerza."
+    ],
+    "mistake": "Leer la letra escrita y marcar una <b>a</b> o una <b>o</b> claras.",
+    "words": [
+     [
+      "about",
+      "/əˈbaʊt/",
+      "sobre"
+     ],
+     [
+      "teacher",
+      "/ˈtiːtʃə/",
+      "profesor"
+     ],
+     [
+      "today",
+      "/təˈdeɪ/",
+      "hoy"
+     ]
+    ],
+    "pairs": []
+   }
+  ]
+ },
+ {
+  "name": "Vocales largas",
+  "sounds": [
+   {
+    "id": "i-larga",
+    "symbol": "iː",
+    "spoken": "[[ˈiː]]",
+    "word": "see",
+    "mark": "ee",
+    "tip": "Una i larga, con sonrisa",
+    "hard": true,
+    "description": "Una i larga y tensa.",
+    "like": "Como la <b>i</b> española, pero más larga.",
+    "steps": [
+     "Estira los labios como en una sonrisa.",
+     "Sube la lengua hacia el paladar, por delante.",
+     "Mantén el sonido."
+    ],
+    "mistake": "Decirla corta: «sheep» suena entonces como «ship».",
+    "words": [
+     [
+      "see",
+      "/siː/",
+      "ver"
+     ],
+     [
+      "tree",
+      "/triː/",
+      "árbol"
+     ],
+     [
+      "green",
+      "/ɡriːn/",
+      "verde"
+     ]
+    ],
+    "pairs": [
+     [
+      "sheep",
+      "ship"
+     ],
+     [
+      "seat",
+      "sit"
+     ],
+     [
+      "leave",
+      "live"
+     ]
+    ],
+    "see": [
+     "ɪ",
+     "La corta"
+    ]
+   },
+   {
+    "id": "a-larga",
+    "symbol": "ɑː",
+    "spoken": "[[ˈɑː]]",
+    "word": "car",
+    "mark": "ar",
+    "tip": "Una a larga, desde el fondo",
+    "hard": false,
+    "description": "Una a larga y profunda.",
+    "like": "Como una <b>a</b> larga, de la que se dice en el médico.",
+    "steps": [
+     "Abre bien la boca.",
+     "Deja la lengua abajo y hacia atrás.",
+     "Alarga el sonido, sin pronunciar la «r»."
+    ],
+    "mistake": "Pronunciar la <b>r</b> escrita: en inglés británico no suena.",
+    "words": [
+     [
+      "car",
+      "/kɑː/",
+      "coche"
+     ],
+     [
+      "father",
+      "/ˈfɑːðə/",
+      "padre"
+     ],
+     [
+      "park",
+      "/pɑːk/",
+      "parque"
+     ]
+    ],
+    "pairs": [
+     [
+      "cart",
+      "cut"
+     ],
+     [
+      "heart",
+      "hat"
+     ],
+     [
+      "barn",
+      "ban"
+     ]
+    ]
+   },
+   {
+    "id": "o-larga",
+    "symbol": "ɔː",
+    "spoken": "[[ˈɔː]]",
+    "word": "door",
+    "mark": "oor",
+    "tip": "Una o larga, con labios redondos",
+    "hard": false,
+    "description": "Una o larga y cerrada.",
+    "like": "Como una <b>o</b> larga, con los labios más redondos.",
+    "steps": [
+     "Redondea los labios hacia delante.",
+     "Retrae la lengua y súbela a media altura.",
+     "Mantén el sonido, sin pronunciar la «r»."
+    ],
+    "mistake": "Decirla como «o» corta, o pronunciar la <b>r</b>.",
+    "words": [
+     [
+      "door",
+      "/dɔː/",
+      "puerta"
+     ],
+     [
+      "four",
+      "/fɔː/",
+      "cuatro"
+     ],
+     [
+      "talk",
+      "/tɔːk/",
+      "hablar"
+     ]
+    ],
+    "pairs": [
+     [
+      "port",
+      "pot"
+     ],
+     [
+      "short",
+      "shot"
+     ],
+     [
+      "walk",
+      "work"
+     ]
+    ]
+   },
+   {
+    "id": "u-larga",
+    "symbol": "uː",
+    "spoken": "[[ˈuː]]",
+    "word": "blue",
+    "mark": "ue",
+    "tip": "Una u larga, labios hacia fuera",
+    "hard": false,
+    "description": "Una u larga y tensa.",
+    "like": "Como la <b>u</b> española, pero más larga.",
+    "steps": [
+     "Saca los labios y ciérralos en un círculo pequeño.",
+     "Sube la parte de atrás de la lengua.",
+     "Mantén el sonido."
+    ],
+    "mistake": "Decirla corta: «fool» suena como «full».",
+    "words": [
+     [
+      "blue",
+      "/bluː/",
+      "azul"
+     ],
+     [
+      "food",
+      "/fuːd/",
+      "comida"
+     ],
+     [
+      "two",
+      "/tuː/",
+      "dos"
+     ]
+    ],
+    "pairs": [
+     [
+      "fool",
+      "full"
+     ],
+     [
+      "pool",
+      "pull"
+     ],
+     [
+      "Luke",
+      "look"
+     ]
+    ],
+    "see": [
+     "ʊ",
+     "La corta"
+    ]
+   },
+   {
+    "id": "er-larga",
+    "symbol": "ɜː",
+    "spoken": "[[ˈɜː]]",
+    "word": "bird",
+    "mark": "ir",
+    "tip": "Como /ə/, pero larga y con fuerza",
+    "hard": true,
+    "description": "Una vocal larga hecha en el centro de la boca.",
+    "like": "No existe en español: una <b>e</b> con la boca relajada, larga.",
+    "steps": [
+     "Entreabre la boca, con los labios sin redondear.",
+     "Deja la lengua en el centro, ni arriba ni abajo.",
+     "Alarga el sonido, sin pronunciar la «r»."
+    ],
+    "mistake": "Decir «bir» o «ber» con la <b>r</b> marcada.",
+    "words": [
+     [
+      "bird",
+      "/bɜːd/",
+      "pájaro"
+     ],
+     [
+      "work",
+      "/wɜːk/",
+      "trabajo"
+     ],
+     [
+      "learn",
+      "/lɜːn/",
+      "aprender"
+     ]
+    ],
+    "pairs": [
+     [
+      "work",
+      "walk"
+     ],
+     [
+      "bird",
+      "bed"
+     ],
+     [
+      "hurt",
+      "heart"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Diptongos",
+  "sounds": [
+   {
+    "id": "ei",
+    "symbol": "eɪ",
+    "spoken": "[[ˈeɪ]]",
+    "word": "day",
+    "mark": "ay",
+    "tip": "Como «ei» en «rey»",
+    "hard": false,
+    "description": "Empieza en e y se desliza hacia la i.",
+    "like": "Como <b>«ei»</b> en «rey».",
+    "steps": [
+     "Empieza con la boca de la «e».",
+     "Sube la lengua hacia la «i» sin cortar.",
+     "La segunda parte es más suave que la primera."
+    ],
+    "mistake": "Decir solo una <b>e</b>: «late» suena como «let».",
+    "words": [
+     [
+      "day",
+      "/deɪ/",
+      "día"
+     ],
+     [
+      "name",
+      "/neɪm/",
+      "nombre"
+     ],
+     [
+      "rain",
+      "/reɪn/",
+      "lluvia"
+     ]
+    ],
+    "pairs": [
+     [
+      "late",
+      "let"
+     ],
+     [
+      "pain",
+      "pen"
+     ],
+     [
+      "wait",
+      "wet"
+     ]
+    ]
+   },
+   {
+    "id": "ai",
+    "symbol": "aɪ",
+    "spoken": "[[ˈaɪ]]",
+    "word": "my",
+    "mark": "y",
+    "tip": "Como «ai» en «aire»",
+    "hard": false,
+    "description": "Empieza en a y se desliza hacia la i.",
+    "like": "Como <b>«ai»</b> en «aire».",
+    "steps": [
+     "Empieza con la boca bien abierta.",
+     "Cierra mientras subes la lengua.",
+     "La «i» del final es corta y suave."
+    ],
+    "mistake": "Cortarlo en dos sílabas.",
+    "words": [
+     [
+      "my",
+      "/maɪ/",
+      "mi"
+     ],
+     [
+      "time",
+      "/taɪm/",
+      "tiempo"
+     ],
+     [
+      "night",
+      "/naɪt/",
+      "noche"
+     ]
+    ],
+    "pairs": [
+     [
+      "my",
+      "may"
+     ],
+     [
+      "buy",
+      "boy"
+     ],
+     [
+      "light",
+      "late"
+     ]
+    ]
+   },
+   {
+    "id": "oi",
+    "symbol": "ɔɪ",
+    "spoken": "[[ˈɔɪ]]",
+    "word": "boy",
+    "mark": "oy",
+    "tip": "Como «oy» en «hoy»",
+    "hard": false,
+    "description": "Empieza en o y se desliza hacia la i.",
+    "like": "Como <b>«oy»</b> en «hoy».",
+    "steps": [
+     "Empieza con los labios redondos.",
+     "Estíralos mientras subes la lengua.",
+     "La segunda parte es suave."
+    ],
+    "mistake": "Alargar la «i» final.",
+    "words": [
+     [
+      "boy",
+      "/bɔɪ/",
+      "chico"
+     ],
+     [
+      "coin",
+      "/kɔɪn/",
+      "moneda"
+     ],
+     [
+      "enjoy",
+      "/ɪnˈdʒɔɪ/",
+      "disfrutar"
+     ]
+    ],
+    "pairs": [
+     [
+      "boy",
+      "buy"
+     ],
+     [
+      "toy",
+      "tie"
+     ],
+     [
+      "voice",
+      "vice"
+     ]
+    ]
+   },
+   {
+    "id": "au",
+    "symbol": "aʊ",
+    "spoken": "[[ˈaʊ]]",
+    "word": "now",
+    "mark": "ow",
+    "tip": "Como «au» en «causa»",
+    "hard": false,
+    "description": "Empieza en a y se desliza hacia la u.",
+    "like": "Como <b>«au»</b> en «causa».",
+    "steps": [
+     "Empieza con la boca abierta.",
+     "Ve cerrando y redondeando los labios.",
+     "La «u» del final apenas se completa."
+    ],
+    "mistake": "Decir una <b>o</b>: «now» no es «no».",
+    "words": [
+     [
+      "now",
+      "/naʊ/",
+      "ahora"
+     ],
+     [
+      "house",
+      "/haʊs/",
+      "casa"
+     ],
+     [
+      "town",
+      "/taʊn/",
+      "pueblo"
+     ]
+    ],
+    "pairs": [
+     [
+      "now",
+      "no"
+     ],
+     [
+      "town",
+      "tone"
+     ],
+     [
+      "loud",
+      "load"
+     ]
+    ]
+   },
+   {
+    "id": "ou",
+    "symbol": "əʊ",
+    "spoken": "[[ˈəʊ]]",
+    "word": "go",
+    "mark": "o",
+    "tip": "Empieza en /ə/ y se cierra en u",
+    "hard": true,
+    "description": "Empieza en la vocal floja y se desliza hacia la u.",
+    "like": "Parecido a <b>«ou»</b>, empezando con una vocal apagada.",
+    "steps": [
+     "Empieza con la boca relajada.",
+     "Redondea los labios mientras subes la lengua.",
+     "No empieces con una «o» española."
+    ],
+    "mistake": "Decir una <b>o</b> española fija.",
+    "words": [
+     [
+      "go",
+      "/ɡəʊ/",
+      "ir"
+     ],
+     [
+      "home",
+      "/həʊm/",
+      "hogar"
+     ],
+     [
+      "boat",
+      "/bəʊt/",
+      "barco"
+     ]
+    ],
+    "pairs": [
+     [
+      "boat",
+      "bought"
+     ],
+     [
+      "coat",
+      "caught"
+     ],
+     [
+      "note",
+      "not"
+     ]
+    ]
+   },
+   {
+    "id": "ia",
+    "symbol": "ɪə",
+    "spoken": "[[ˈɪə]]",
+    "word": "near",
+    "mark": "ear",
+    "tip": "De /ɪ/ a una vocal floja",
+    "hard": false,
+    "description": "Empieza en una i corta y se relaja.",
+    "like": "Como <b>«ia»</b> dicho sin fuerza al final.",
+    "steps": [
+     "Empieza con la «i» corta.",
+     "Relaja la lengua hacia el centro.",
+     "No pronuncies la «r»."
+    ],
+    "mistake": "Marcar la <b>r</b> final.",
+    "words": [
+     [
+      "near",
+      "/nɪə/",
+      "cerca"
+     ],
+     [
+      "here",
+      "/hɪə/",
+      "aquí"
+     ],
+     [
+      "ear",
+      "/ɪə/",
+      "oreja"
+     ]
+    ],
+    "pairs": [
+     [
+      "near",
+      "knee"
+     ],
+     [
+      "beer",
+      "bee"
+     ],
+     [
+      "fear",
+      "fee"
+     ]
+    ]
+   },
+   {
+    "id": "ea",
+    "symbol": "eə",
+    "spoken": "[[ˈɛə]]",
+    "word": "hair",
+    "mark": "air",
+    "tip": "De e a una vocal floja",
+    "hard": false,
+    "description": "Empieza en e y se relaja.",
+    "like": "Como una <b>e</b> larga que acaba apagada.",
+    "steps": [
+     "Empieza con la boca de la «e».",
+     "Deja que la lengua vuelva al centro.",
+     "No pronuncies la «r»."
+    ],
+    "mistake": "Pronunciar <b>ai</b> porque se escribe así.",
+    "words": [
+     [
+      "hair",
+      "/heə/",
+      "pelo"
+     ],
+     [
+      "chair",
+      "/tʃeə/",
+      "silla"
+     ],
+     [
+      "there",
+      "/ðeə/",
+      "allí"
+     ]
+    ],
+    "pairs": [
+     [
+      "hair",
+      "here"
+     ],
+     [
+      "chair",
+      "cheer"
+     ],
+     [
+      "bear",
+      "beer"
+     ]
+    ]
+   },
+   {
+    "id": "ua",
+    "symbol": "ʊə",
+    "spoken": "[[ˈʊə]]",
+    "word": "tour",
+    "mark": "our",
+    "tip": "De /ʊ/ a una vocal floja",
+    "hard": false,
+    "description": "Empieza en una u corta y se relaja. Cada vez se oye más como /ɔː/.",
+    "like": "Como <b>«ua»</b> dicho sin fuerza al final.",
+    "steps": [
+     "Empieza con los labios redondos.",
+     "Relaja labios y lengua.",
+     "No pronuncies la «r»."
+    ],
+    "mistake": "Marcar la <b>r</b> final.",
+    "words": [
+     [
+      "tour",
+      "/tʊə/",
+      "recorrido"
+     ],
+     [
+      "pure",
+      "/pjʊə/",
+      "puro"
+     ],
+     [
+      "cure",
+      "/kjʊə/",
+      "cura"
+     ]
+    ],
+    "pairs": [
+     [
+      "tour",
+      "two"
+     ],
+     [
+      "pure",
+      "pew"
+     ],
+     [
+      "cure",
+      "queue"
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "name": "Consonantes",
+  "sounds": [
+   {
+    "id": "p",
+    "symbol": "p",
+    "spoken": "[[pə]]",
+    "word": "pen",
+    "mark": "p",
+    "tip": "Como la p, con un soplo de aire",
+    "hard": false,
+    "description": "Una explosión de aire con los labios, sin voz.",
+    "like": "Como la <b>p</b> española, pero con un soplo.",
+    "steps": [
+     "Cierra los labios.",
+     "Acumula aire detrás.",
+     "Ábrelos de golpe soplando."
+    ],
+    "mistake": "Decirla sin aire: se confunde con la «b».",
+    "words": [
+     [
+      "pen",
+      "/pen/",
+      "bolígrafo"
+     ],
+     [
+      "park",
+      "/pɑːk/",
+      "parque"
+     ],
+     [
+      "happy",
+      "/ˈhæpi/",
+      "feliz"
+     ]
+    ],
+    "pairs": [
+     [
+      "pen",
+      "Ben"
+     ],
+     [
+      "pack",
+      "back"
+     ],
+     [
+      "pig",
+      "big"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "b",
+     "Con voz"
+    ]
+   },
+   {
+    "id": "b",
+    "symbol": "b",
+    "spoken": "[[bə]]",
+    "word": "bad",
+    "mark": "b",
+    "tip": "Cierra siempre los labios",
+    "hard": false,
+    "description": "Como la p, pero con voz y sin soplo.",
+    "like": "Como la <b>b</b> de «bomba».",
+    "steps": [
+     "Cierra los labios del todo.",
+     "Haz vibrar la garganta.",
+     "Ábrelos."
+    ],
+    "mistake": "Dejar los labios entreabiertos, como la «b» de «lobo».",
+    "words": [
+     [
+      "bad",
+      "/bæd/",
+      "malo"
+     ],
+     [
+      "book",
+      "/bʊk/",
+      "libro"
+     ],
+     [
+      "job",
+      "/dʒɒb/",
+      "trabajo"
+     ]
+    ],
+    "pairs": [
+     [
+      "bad",
+      "pad"
+     ],
+     [
+      "best",
+      "vest"
+     ],
+     [
+      "cab",
+      "cap"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "p",
+     "Sin voz"
+    ]
+   },
+   {
+    "id": "t",
+    "symbol": "t",
+    "spoken": "[[tə]]",
+    "word": "tea",
+    "mark": "t",
+    "tip": "Lengua detrás de los dientes, con soplo",
+    "hard": false,
+    "description": "Un golpe de aire con la punta de la lengua, sin voz.",
+    "like": "Como la <b>t</b>, pero más atrás y con aire.",
+    "steps": [
+     "Apoya la punta en las encías de arriba, no en los dientes.",
+     "Retén el aire.",
+     "Suéltalo de golpe."
+    ],
+    "mistake": "Poner la lengua contra los dientes, como en español.",
+    "words": [
+     [
+      "tea",
+      "/tiː/",
+      "té"
+     ],
+     [
+      "time",
+      "/taɪm/",
+      "tiempo"
+     ],
+     [
+      "water",
+      "/ˈwɔːtə/",
+      "agua"
+     ]
+    ],
+    "pairs": [
+     [
+      "two",
+      "do"
+     ],
+     [
+      "write",
+      "ride"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "d",
+     "Con voz"
+    ]
+   },
+   {
+    "id": "d",
+    "symbol": "d",
+    "spoken": "[[də]]",
+    "word": "dog",
+    "mark": "d",
+    "tip": "Lengua detrás de los dientes, sin soplo",
+    "hard": false,
+    "description": "Como la t, pero con voz.",
+    "like": "Como la <b>d</b> de «dedo» al principio.",
+    "steps": [
+     "Apoya la punta en las encías de arriba.",
+     "Haz vibrar la garganta.",
+     "Suelta sin soplar."
+    ],
+    "mistake": "Suavizarla entre vocales hasta que suena como /ð/.",
+    "words": [
+     [
+      "dog",
+      "/dɒɡ/",
+      "perro"
+     ],
+     [
+      "day",
+      "/deɪ/",
+      "día"
+     ],
+     [
+      "bed",
+      "/bed/",
+      "cama"
+     ]
+    ],
+    "pairs": [
+     [
+      "den",
+      "then"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "t",
+     "Sin voz"
+    ]
+   },
+   {
+    "id": "k",
+    "symbol": "k",
+    "spoken": "[[kə]]",
+    "word": "key",
+    "mark": "k",
+    "tip": "Como la c de «casa», con soplo",
+    "hard": false,
+    "description": "Una explosión de aire en el fondo de la boca, sin voz.",
+    "like": "Como la <b>c</b> de «casa», con aire.",
+    "steps": [
+     "Sube la parte de atrás de la lengua hasta el paladar blando.",
+     "Retén el aire.",
+     "Suéltalo de golpe."
+    ],
+    "mistake": "Decirla sin aire al principio de palabra.",
+    "words": [
+     [
+      "key",
+      "/kiː/",
+      "llave"
+     ],
+     [
+      "cold",
+      "/kəʊld/",
+      "frío"
+     ],
+     [
+      "back",
+      "/bæk/",
+      "atrás"
+     ]
+    ],
+    "pairs": [
+     [
+      "coat",
+      "goat"
+     ],
+     [
+      "came",
+      "game"
+     ],
+     [
+      "back",
+      "bag"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "ɡ",
+     "Con voz"
+    ]
+   },
+   {
+    "id": "g",
+    "symbol": "ɡ",
+    "spoken": "[[ɡə]]",
+    "word": "get",
+    "mark": "g",
+    "tip": "Como la g de «gato», siempre firme",
+    "hard": false,
+    "description": "Como la k, pero con voz.",
+    "like": "Como la <b>g</b> de «gato».",
+    "steps": [
+     "Sube la parte de atrás de la lengua.",
+     "Cierra del todo el paso del aire.",
+     "Suéltalo con voz."
+    ],
+    "mistake": "Suavizarla como en «lago».",
+    "words": [
+     [
+      "get",
+      "/ɡet/",
+      "conseguir"
+     ],
+     [
+      "go",
+      "/ɡəʊ/",
+      "ir"
+     ],
+     [
+      "big",
+      "/bɪɡ/",
+      "grande"
+     ]
+    ],
+    "pairs": [
+     [
+      "goat",
+      "coat"
+     ],
+     [
+      "game",
+      "came"
+     ],
+     [
+      "bag",
+      "back"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "k",
+     "Sin voz"
+    ]
+   },
+   {
+    "id": "f",
+    "symbol": "f",
+    "spoken": "[[fːː]]",
+    "word": "five",
+    "mark": "f",
+    "tip": "Como la f española",
+    "hard": false,
+    "description": "Aire que roza entre los dientes y el labio, sin voz.",
+    "like": "Igual que la <b>f</b> española.",
+    "steps": [
+     "Apoya los dientes de arriba en el labio de abajo.",
+     "Sopla de forma continua.",
+     "No uses la voz."
+    ],
+    "mistake": "Confundirla con /v/.",
+    "words": [
+     [
+      "five",
+      "/faɪv/",
+      "cinco"
+     ],
+     [
+      "food",
+      "/fuːd/",
+      "comida"
+     ],
+     [
+      "laugh",
+      "/lɑːf/",
+      "reír"
+     ]
+    ],
+    "pairs": [
+     [
+      "fan",
+      "van"
+     ],
+     [
+      "few",
+      "view"
+     ],
+     [
+      "leaf",
+      "leave"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "v",
+     "Igual, pero con voz"
+    ]
+   },
+   {
+    "id": "v",
+    "symbol": "v",
+    "spoken": "[[vːː]]",
+    "word": "very",
+    "mark": "v",
+    "tip": "Dientes sobre el labio, y vibra",
+    "hard": true,
+    "description": "Como la f, pero con voz.",
+    "like": "No suena como la «v» española, que es una <b>b</b>.",
+    "steps": [
+     "Apoya los dientes de arriba en el labio de abajo.",
+     "Sopla y haz vibrar la garganta.",
+     "No llegues a cerrar los labios."
+    ],
+    "mistake": "Decir <b>b</b>: «very» suena como «berry».",
+    "words": [
+     [
+      "very",
+      "/ˈveri/",
+      "muy"
+     ],
+     [
+      "voice",
+      "/vɔɪs/",
+      "voz"
+     ],
+     [
+      "live",
+      "/lɪv/",
+      "vivir"
+     ]
+    ],
+    "pairs": [
+     [
+      "very",
+      "berry"
+     ],
+     [
+      "vest",
+      "best"
+     ],
+     [
+      "van",
+      "fan"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "f",
+     "Igual, pero sin voz"
+    ]
+   },
+   {
+    "id": "th-sorda",
+    "symbol": "θ",
+    "spoken": "[[θːː]]",
+    "word": "think",
+    "mark": "th",
+    "tip": "Como la z de «zapato» en España",
+    "hard": true,
+    "description": "Un soplo suave de aire entre la lengua y los dientes, sin voz.",
+    "like": "Como la <b>z</b> de «zapato» en el centro y norte de España.",
+    "steps": [
+     "Asoma la punta de la lengua entre los dientes, sin morderla.",
+     "Suelta el aire de forma continua por encima de la lengua.",
+     "No uses la voz: con la mano en la garganta no notas vibración."
+    ],
+    "mistake": "Decir <b>s</b> o <b>t</b>: «sink» o «tink» en vez de «think».",
+    "words": [
+     [
+      "think",
+      "/θɪŋk/",
+      "pensar"
+     ],
+     [
+      "three",
+      "/θriː/",
+      "tres"
+     ],
+     [
+      "mouth",
+      "/maʊθ/",
+      "boca"
+     ]
+    ],
+    "pairs": [
+     [
+      "think",
+      "sink"
+     ],
+     [
+      "three",
+      "tree"
+     ],
+     [
+      "thin",
+      "tin"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "ð",
+     "Igual, pero con voz"
+    ]
+   },
+   {
+    "id": "th-sonora",
+    "symbol": "ð",
+    "spoken": "[[ðːː]]",
+    "word": "this",
+    "mark": "th",
+    "tip": "Como la d de «nada»",
+    "hard": true,
+    "description": "Como /θ/, pero con voz.",
+    "like": "Como la <b>d</b> suave de «nada».",
+    "steps": [
+     "Asoma la punta de la lengua entre los dientes.",
+     "Haz vibrar la garganta.",
+     "Deja pasar el aire sin cortarlo."
+    ],
+    "mistake": "Decir una <b>d</b> fuerte: «they» suena como «day».",
+    "words": [
+     [
+      "this",
+      "/ðɪs/",
+      "esto"
+     ],
+     [
+      "mother",
+      "/ˈmʌðə/",
+      "madre"
+     ],
+     [
+      "that",
+      "/ðæt/",
+      "eso"
+     ]
+    ],
+    "pairs": [
+     [
+      "they",
+      "day"
+     ],
+     [
+      "then",
+      "den"
+     ],
+     [
+      "breathe",
+      "breed"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "θ",
+     "Igual, pero sin voz"
+    ]
+   },
+   {
+    "id": "s",
+    "symbol": "s",
+    "spoken": "[[sːː]]",
+    "word": "sun",
+    "mark": "s",
+    "tip": "Como la s, más silbada",
+    "hard": false,
+    "description": "Un silbido de aire, sin voz.",
+    "like": "Como la <b>s</b> española, más aguda.",
+    "steps": [
+     "Acerca los dientes.",
+     "Pon la punta de la lengua cerca de las encías.",
+     "Sopla sin voz."
+    ],
+    "mistake": "Añadir una <b>e</b> delante: «espeak» en vez de «speak».",
+    "words": [
+     [
+      "sun",
+      "/sʌn/",
+      "sol"
+     ],
+     [
+      "city",
+      "/ˈsɪti/",
+      "ciudad"
+     ],
+     [
+      "bus",
+      "/bʌs/",
+      "autobús"
+     ]
+    ],
+    "pairs": [
+     [
+      "sun",
+      "zoo"
+     ],
+     [
+      "sip",
+      "zip"
+     ],
+     [
+      "price",
+      "prize"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "z",
+     "Igual, pero con voz"
+    ]
+   },
+   {
+    "id": "z",
+    "symbol": "z",
+    "spoken": "[[zːː]]",
+    "word": "zoo",
+    "mark": "z",
+    "tip": "Una s que vibra, como un zumbido",
+    "hard": true,
+    "description": "Como la s, pero con voz.",
+    "like": "Como el zumbido de una abeja.",
+    "steps": [
+     "Coloca la boca como para la «s».",
+     "Haz vibrar la garganta.",
+     "Mantén el zumbido."
+    ],
+    "mistake": "Decir <b>s</b>: la «s» final de «dogs» vibra.",
+    "words": [
+     [
+      "zoo",
+      "/zuː/",
+      "zoo"
+     ],
+     [
+      "easy",
+      "/ˈiːzi/",
+      "fácil"
+     ],
+     [
+      "dogs",
+      "/dɒɡz/",
+      "perros"
+     ]
+    ],
+    "pairs": [
+     [
+      "zoo",
+      "sue"
+     ],
+     [
+      "zip",
+      "sip"
+     ],
+     [
+      "eyes",
+      "ice"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "s",
+     "Igual, pero sin voz"
+    ]
+   },
+   {
+    "id": "sh",
+    "symbol": "ʃ",
+    "spoken": "[[ʃːː]]",
+    "word": "she",
+    "mark": "sh",
+    "tip": "Como al pedir silencio: «shhh»",
+    "hard": true,
+    "description": "Un soplo ancho, sin voz.",
+    "like": "Como al pedir silencio: <b>«shhh»</b>.",
+    "steps": [
+     "Saca los labios hacia delante.",
+     "Sube la lengua algo más atrás que para la «s».",
+     "Sopla sin voz."
+    ],
+    "mistake": "Decir <b>ch</b>: «share» suena como «chair».",
+    "words": [
+     [
+      "she",
+      "/ʃiː/",
+      "ella"
+     ],
+     [
+      "shop",
+      "/ʃɒp/",
+      "tienda"
+     ],
+     [
+      "fish",
+      "/fɪʃ/",
+      "pez"
+     ]
+    ],
+    "pairs": [
+     [
+      "she",
+      "see"
+     ],
+     [
+      "share",
+      "chair"
+     ],
+     [
+      "wash",
+      "watch"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "ʒ",
+     "Igual, pero con voz"
+    ]
+   },
+   {
+    "id": "zh",
+    "symbol": "ʒ",
+    "spoken": "[[ʒːː]]",
+    "word": "vision",
+    "mark": "si",
+    "tip": "Como /ʃ/, pero vibrando",
+    "hard": true,
+    "description": "Como /ʃ/, pero con voz.",
+    "like": "Como la <b>«y»</b> argentina de «yo».",
+    "steps": [
+     "Coloca la boca como para «shhh».",
+     "Haz vibrar la garganta.",
+     "No cortes el aire."
+    ],
+    "mistake": "Decir <b>ch</b> o una «s».",
+    "words": [
+     [
+      "vision",
+      "/ˈvɪʒən/",
+      "visión"
+     ],
+     [
+      "usually",
+      "/ˈjuːʒuəli/",
+      "normalmente"
+     ],
+     [
+      "measure",
+      "/ˈmeʒə/",
+      "medida"
+     ]
+    ],
+    "pairs": [],
+    "voiced": true,
+    "see": [
+     "ʃ",
+     "Igual, pero sin voz"
+    ]
+   },
+   {
+    "id": "ch",
+    "symbol": "tʃ",
+    "spoken": "[[tʃə]]",
+    "word": "chair",
+    "mark": "ch",
+    "tip": "Como la ch de «chico»",
+    "hard": false,
+    "description": "Una t que se abre en /ʃ/.",
+    "like": "Como la <b>ch</b> de «chico».",
+    "steps": [
+     "Pega la lengua detrás de las encías.",
+     "Saca un poco los labios.",
+     "Suelta el aire de golpe, sin voz."
+    ],
+    "mistake": "Confundirla con /ʃ/.",
+    "words": [
+     [
+      "chair",
+      "/tʃeə/",
+      "silla"
+     ],
+     [
+      "cheap",
+      "/tʃiːp/",
+      "barato"
+     ],
+     [
+      "watch",
+      "/wɒtʃ/",
+      "reloj"
+     ]
+    ],
+    "pairs": [
+     [
+      "chair",
+      "share"
+     ],
+     [
+      "cheap",
+      "sheep"
+     ],
+     [
+      "watch",
+      "wash"
+     ]
+    ],
+    "voiced": false,
+    "see": [
+     "dʒ",
+     "Igual, pero con voz"
+    ]
+   },
+   {
+    "id": "dj",
+    "symbol": "dʒ",
+    "spoken": "[[dʒə]]",
+    "word": "job",
+    "mark": "j",
+    "tip": "Como una ch que vibra",
+    "hard": true,
+    "description": "Como /tʃ/, pero con voz.",
+    "like": "Como una <b>ch</b> con voz, parecida a la «y» de «cónyuge».",
+    "steps": [
+     "Pega la lengua detrás de las encías.",
+     "Haz vibrar la garganta.",
+     "Suelta de golpe."
+    ],
+    "mistake": "Decir la <b>j</b> española.",
+    "words": [
+     [
+      "job",
+      "/dʒɒb/",
+      "trabajo"
+     ],
+     [
+      "juice",
+      "/dʒuːs/",
+      "zumo"
+     ],
+     [
+      "age",
+      "/eɪdʒ/",
+      "edad"
+     ]
+    ],
+    "pairs": [
+     [
+      "jet",
+      "yet"
+     ]
+    ],
+    "voiced": true,
+    "see": [
+     "tʃ",
+     "Igual, pero sin voz"
+    ]
+   },
+   {
+    "id": "h",
+    "symbol": "h",
+    "spoken": "[[hə]]",
+    "word": "house",
+    "mark": "h",
+    "tip": "Solo aire, más suave que la j",
+    "hard": true,
+    "description": "Un soplo desde la garganta.",
+    "like": "Como la <b>j</b> española, pero muy suave.",
+    "steps": [
+     "Deja la boca preparada para la vocal siguiente.",
+     "Echa un poco de aire, sin rozar.",
+     "Une el soplo con la vocal."
+    ],
+    "mistake": "Decir una <b>j</b> fuerte, o no decir nada.",
+    "words": [
+     [
+      "house",
+      "/haʊs/",
+      "casa"
+     ],
+     [
+      "happy",
+      "/ˈhæpi/",
+      "feliz"
+     ],
+     [
+      "who",
+      "/huː/",
+      "quién"
+     ]
+    ],
+    "pairs": [
+     [
+      "hat",
+      "at"
+     ],
+     [
+      "hear",
+      "ear"
+     ],
+     [
+      "hill",
+      "ill"
+     ]
+    ],
+    "voiced": false
+   },
+   {
+    "id": "m",
+    "symbol": "m",
+    "spoken": "[[mːː]]",
+    "word": "man",
+    "mark": "m",
+    "tip": "Labios cerrados, aire por la nariz",
+    "hard": false,
+    "description": "El aire sale por la nariz con los labios cerrados.",
+    "like": "Igual que la <b>m</b> española.",
+    "steps": [
+     "Cierra los labios.",
+     "Deja salir el aire por la nariz.",
+     "Haz vibrar la garganta."
+    ],
+    "mistake": "Cambiarla por «n» al final de palabra.",
+    "words": [
+     [
+      "man",
+      "/mæn/",
+      "hombre"
+     ],
+     [
+      "summer",
+      "/ˈsʌmə/",
+      "verano"
+     ],
+     [
+      "time",
+      "/taɪm/",
+      "tiempo"
+     ]
+    ],
+    "pairs": [
+     [
+      "some",
+      "sun"
+     ],
+     [
+      "am",
+      "an"
+     ],
+     [
+      "might",
+      "night"
+     ]
+    ],
+    "voiced": true
+   },
+   {
+    "id": "n",
+    "symbol": "n",
+    "spoken": "[[nːː]]",
+    "word": "no",
+    "mark": "n",
+    "tip": "Lengua arriba, aire por la nariz",
+    "hard": false,
+    "description": "El aire sale por la nariz con la lengua arriba.",
+    "like": "Igual que la <b>n</b> española.",
+    "steps": [
+     "Apoya la punta en las encías de arriba.",
+     "Deja salir el aire por la nariz.",
+     "Haz vibrar la garganta."
+    ],
+    "mistake": "Cambiarla por «m» al final de palabra.",
+    "words": [
+     [
+      "no",
+      "/nəʊ/",
+      "no"
+     ],
+     [
+      "ten",
+      "/ten/",
+      "diez"
+     ],
+     [
+      "night",
+      "/naɪt/",
+      "noche"
+     ]
+    ],
+    "pairs": [
+     [
+      "night",
+      "light"
+     ],
+     [
+      "sun",
+      "sung"
+     ]
+    ],
+    "voiced": true
+   },
+   {
+    "id": "ng",
+    "symbol": "ŋ",
+    "spoken": "[[ŋːː]]",
+    "word": "sing",
+    "mark": "ng",
+    "tip": "Como la n de «tengo», sin decir la g",
+    "hard": true,
+    "description": "Una n hecha con el fondo de la lengua.",
+    "like": "Como la <b>n</b> de «tengo», sin llegar a la «g».",
+    "steps": [
+     "Sube la parte de atrás de la lengua.",
+     "Deja salir el aire por la nariz.",
+     "No sueltes una «g» al final."
+    ],
+    "mistake": "Decir «sing-g».",
+    "words": [
+     [
+      "sing",
+      "/sɪŋ/",
+      "cantar"
+     ],
+     [
+      "long",
+      "/lɒŋ/",
+      "largo"
+     ],
+     [
+      "think",
+      "/θɪŋk/",
+      "pensar"
+     ]
+    ],
+    "pairs": [
+     [
+      "sing",
+      "sin"
+     ],
+     [
+      "thing",
+      "thin"
+     ],
+     [
+      "rang",
+      "ran"
+     ]
+    ],
+    "voiced": true
+   },
+   {
+    "id": "l",
+    "symbol": "l",
+    "spoken": "[[lːː]]",
+    "word": "leg",
+    "mark": "l",
+    "tip": "Como la l española",
+    "hard": false,
+    "description": "El aire sale por los lados de la lengua.",
+    "like": "Como la <b>l</b> española. Al final de palabra es más oscura.",
+    "steps": [
+     "Apoya la punta en las encías de arriba.",
+     "Deja que el aire salga por los lados.",
+     "Haz vibrar la garganta."
+    ],
+    "mistake": "No subir el fondo de la lengua al final, como en «feel».",
+    "words": [
+     [
+      "leg",
+      "/leɡ/",
+      "pierna"
+     ],
+     [
+      "like",
+      "/laɪk/",
+      "gustar"
+     ],
+     [
+      "feel",
+      "/fiːl/",
+      "sentir"
+     ]
+    ],
+    "pairs": [
+     [
+      "light",
+      "right"
+     ],
+     [
+      "lead",
+      "read"
+     ],
+     [
+      "fly",
+      "fry"
+     ]
+    ],
+    "voiced": true
+   },
+   {
+    "id": "r",
+    "symbol": "r",
+    "spoken": "[[ɹːː]]",
+    "word": "red",
+    "mark": "r",
+    "tip": "La lengua no toca ni vibra",
+    "hard": true,
+    "description": "La lengua se curva sin tocar el paladar.",
+    "like": "No existe en español: nunca vibra.",
+    "steps": [
+     "Curva la punta de la lengua hacia atrás.",
+     "No toques el paladar.",
+     "Redondea un poco los labios."
+    ],
+    "mistake": "Hacerla vibrar como la <b>r</b> española.",
+    "words": [
+     [
+      "red",
+      "/red/",
+      "rojo"
+     ],
+     [
+      "right",
+      "/raɪt/",
+      "derecha"
+     ],
+     [
+      "sorry",
+      "/ˈsɒri/",
+      "perdón"
+     ]
+    ],
+    "pairs": [
+     [
+      "right",
+      "light"
+     ],
+     [
+      "read",
+      "lead"
+     ],
+     [
+      "fry",
+      "fly"
+     ]
+    ],
+    "voiced": true
+   },
+   {
+    "id": "j",
+    "symbol": "j",
+    "spoken": "[[jə]]",
+    "word": "yes",
+    "mark": "y",
+    "tip": "Como la i de «hielo»",
+    "hard": true,
+    "description": "Un deslizamiento rápido desde la i.",
+    "like": "Como la <b>i</b> de «hielo».",
+    "steps": [
+     "Coloca la lengua como para la «i».",
+     "No llegues a rozar.",
+     "Pasa enseguida a la vocal siguiente."
+    ],
+    "mistake": "Decir una <b>y</b> fuerte: «yet» suena como «jet».",
+    "words": [
+     [
+      "yes",
+      "/jes/",
+      "sí"
+     ],
+     [
+      "you",
+      "/juː/",
+      "tú"
+     ],
+     [
+      "year",
+      "/jɪə/",
+      "año"
+     ]
+    ],
+    "pairs": [
+     [
+      "yet",
+      "jet"
+     ],
+     [
+      "year",
+      "ear"
+     ]
+    ],
+    "voiced": true
+   },
+   {
+    "id": "w",
+    "symbol": "w",
+    "spoken": "[[wə]]",
+    "word": "wet",
+    "mark": "w",
+    "tip": "Como la u de «hueso», sin g delante",
+    "hard": false,
+    "description": "Un deslizamiento rápido desde la u.",
+    "like": "Como la <b>u</b> de «hueso».",
+    "steps": [
+     "Redondea mucho los labios.",
+     "Sube el fondo de la lengua.",
+     "Ábrelos hacia la vocal siguiente."
+    ],
+    "mistake": "Poner una <b>g</b> delante: «güet».",
+    "words": [
+     [
+      "wet",
+      "/wet/",
+      "mojado"
+     ],
+     [
+      "one",
+      "/wʌn/",
+      "uno"
+     ],
+     [
+      "window",
+      "/ˈwɪndəʊ/",
+      "ventana"
+     ]
+    ],
+    "pairs": [
+     [
+      "wet",
+      "vet"
+     ],
+     [
+      "wine",
+      "vine"
+     ],
+     [
+      "wear",
+      "bear"
+     ]
+    ],
+    "voiced": true
+   }
+  ]
+ }
+]
