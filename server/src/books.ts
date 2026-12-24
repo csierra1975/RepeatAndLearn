@@ -67,7 +67,7 @@ async function readableBook(db: Db | Tx, userId: string, bookId: string): Promis
     );
     if (rows[0]) return rows[0];
   }
-  throw new AppError(404, 'Ese libro no existe.');
+  throw new AppError(404, 'No encontramos ese libro.');
 }
 
 /** Returns the book only if it belongs to the person asking; `lock` serialises writes to it. */
@@ -82,7 +82,7 @@ async function ownBook(db: Db | Tx, userId: string, bookId: string, lock = false
       throw new AppError(403, 'Los libros de situaciones no se pueden cambiar.');
     }
   }
-  throw new AppError(404, 'Ese libro no existe.');
+  throw new AppError(404, 'No encontramos ese libro.');
 }
 
 /** Reuses the spelling of a collection the person already has, whatever case it is typed in. */
@@ -357,7 +357,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const clean = Object.fromEntries(
         Object.entries(text).map(([lang, value]) => [lang, cleanText(value)] as const).filter(([, value]) => value),
       );
-      if (Object.keys(clean).some((lang) => !LANGUAGE_PATTERN.test(lang))) throw new AppError(400, 'Ese idioma no existe.');
+      if (Object.keys(clean).some((lang) => !LANGUAGE_PATTERN.test(lang))) throw new AppError(400, 'No conocemos ese idioma.');
       if (!clean[baseLanguage]) throw new AppError(400, `Frase ${index + 1}: escribe la frase original.`);
       return { text: clean, automatic: automatic.filter((lang) => lang !== baseLanguage && clean[lang]) };
     });
@@ -457,7 +457,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const { from, to } = request.body;
       const text = cleanText(request.body.text);
       if (!text) throw new AppError(400, 'Escribe primero la frase.');
-      if (!translations.supports(from, to)) throw new AppError(400, 'No hay traductor para ese idioma.');
+      if (!translations.supports(from, to)) throw new AppError(400, 'Todavía no podemos traducir a ese idioma.');
       return { text: cleanText(await translator.translate(from, to, text)).slice(0, MAX_PHRASE_LENGTH) };
     },
   );
@@ -482,7 +482,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
          WHERE p.id = t.phrase_id AND p.book_id = $1 AND p.code = $2 AND t.lang = $3`,
         [book.id, request.params.code, request.body.lang],
       );
-      if (!result.rowCount) throw new AppError(404, 'Esa traducción no existe.');
+      if (!result.rowCount) throw new AppError(404, 'No encontramos esa traducción.');
       reply.code(204);
     },
   );
@@ -622,7 +622,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           book.id,
           request.params.code,
         ]);
-        if (!rows[0]) throw new AppError(404, 'Esa frase no existe.');
+        if (!rows[0]) throw new AppError(404, 'No encontramos esa frase.');
         if (lang === book.baseLanguage) {
           const others = await tx.query(
             `SELECT t.content FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $2
@@ -658,7 +658,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         book.id,
         request.params.code,
       ]);
-      if (!result.rowCount) throw new AppError(404, 'Esa frase no existe.');
+      if (!result.rowCount) throw new AppError(404, 'No encontramos esa frase.');
     });
     reply.code(204);
   });
@@ -680,7 +680,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const book = await readableBook(db, request.userId, request.params.id);
       const { lang } = request.body;
       if (lang !== book.baseLanguage && !translations.supports(book.baseLanguage, lang)) {
-        throw new AppError(400, 'No hay traductor para ese idioma.');
+        throw new AppError(400, 'Todavía no podemos traducir a ese idioma.');
       }
       if (!book.standard && lang !== book.baseLanguage) {
         await db.query('UPDATE books SET targets = targets || $2::text WHERE id = $1 AND NOT $2 = ANY(targets)', [book.id, lang]);
@@ -705,7 +705,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
          WHERE p.book_id = $1 AND p.code = $2 AND t.lang = $3`,
         [book.id, request.params.code, request.params.lang],
       );
-      if (!rows[0]) throw new AppError(404, 'Esa frase no tiene texto en ese idioma.');
+      if (!rows[0]) throw new AppError(404, 'Esa frase todavía no está traducida a ese idioma.');
       const audio = await speech.say(request.params.lang, rows[0].content);
       reply.type('audio/wav');
       return audio;
@@ -773,7 +773,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           translated: true,
         });
         if (book && book.baseLanguage !== file.baseLanguage) {
-          throw new AppError(400, 'El idioma original del fichero no coincide con el del libro.');
+          throw new AppError(400, 'El idioma original del fichero no es el mismo que el del libro.');
         }
       } else {
         // These files only have phrases; the rest comes from the form when confirming.
@@ -835,7 +835,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
               [importId, request.userId],
             )
           : { rows: [] };
-        if (!rows[0]) throw new AppError(404, 'La revisión ha caducado. Elige el fichero otra vez.');
+        if (!rows[0]) throw new AppError(404, 'Ha pasado demasiado tiempo. Elige el fichero otra vez.');
         const { file, bookId } = rows[0].payload as { file: BookFile; bookId: string | null };
         const details = { ...file, ...request.body };
         const book = bookId

@@ -62,9 +62,10 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
     const status = error.statusCode ?? 500;
     if (status >= 500) {
       request.log.error(error);
-      return reply.code(500).send({ message: 'Algo ha fallado en el servidor.' });
+      return reply.code(500).send({ message: 'Algo ha fallado. Inténtalo otra vez en un momento.' });
     }
-    const message = status === 413 ? 'El fichero es demasiado grande.' : 'La petición no es válida.';
+    request.log.info(error);
+    const message = status === 413 ? 'El fichero es demasiado grande.' : 'No se ha podido hacer. Revisa lo que has puesto e inténtalo otra vez.';
     return reply.code(status).send({ message });
   });
 
@@ -103,7 +104,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
     await app.register(staticFiles, { root: webRoot });
     app.setNotFoundHandler((request, reply) => {
       if (request.method === 'GET' && !request.url.startsWith('/api/')) return reply.sendFile('index.html');
-      return reply.code(404).send({ message: 'No existe.' });
+      return reply.code(404).send({ message: 'No encontramos lo que buscas.' });
     });
   }
   return app;

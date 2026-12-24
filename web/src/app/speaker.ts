@@ -1,5 +1,6 @@
 // Reads aloud the texts of the grammar guide.
 import { DestroyRef, inject, signal } from '@angular/core';
+import { errorMessage } from './api';
 import { browserClock, webAudioSound } from './audio';
 
 /** Call it while a component is being created. Starting a clip stops the one before. */
@@ -27,7 +28,7 @@ export function speaker() {
         await clip.play(current.signal);
       }
     } catch (problem) {
-      if (!current.signal.aborted) error.set(problem instanceof Error ? problem.message : 'No se ha podido reproducir.');
+      if (!current.signal.aborted) error.set(errorMessage(problem, 'No se ha podido reproducir. Inténtalo otra vez.'));
     }
   }
   return { error, sayAll, say: (url: string) => sayAll([url]) };

@@ -101,7 +101,7 @@ export class WordCard {
     const { word, lang } = this.picked()!;
     const audio = new Audio(sayUrl(lang, word));
     audio.defaultPlaybackRate = rate;
-    audio.play().catch(() => this.error.set('No se ha podido reproducir.'));
+    audio.play().catch(() => this.error.set('No se ha podido reproducir. Inténtalo otra vez.'));
   }
 
   protected async save(event: Event) {

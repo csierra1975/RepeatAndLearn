@@ -132,7 +132,7 @@ export class NotebookPage {
 
   private play(url: string) {
     this.audio.src = url;
-    this.audio.play().catch(() => this.error.set('No se ha podido reproducir.'));
+    this.audio.play().catch(() => this.error.set('No se ha podido reproducir. Inténtalo otra vez.'));
   }
 
   protected playPhrase(phrase: SavedPhrase) {

@@ -51,7 +51,7 @@ export function conversationRoutes(app: FastifyInstance, db: Db, speech: Speech,
       const bookId = await ownBook(request.userId, request.params.id);
       const { learn, list } = await dialoguesOf(request.userId, bookId);
       const line = list.find((one) => one.id === request.params.dialogue)?.lines[request.params.line];
-      if (!line) throw new AppError(404, 'Esa frase no existe.');
+      if (!line) throw new AppError(404, 'No encontramos esa frase.');
       const audio = await speech.say(learn, line.target);
       reply.type('audio/wav');
       return audio;
@@ -83,7 +83,7 @@ export function conversationRoutes(app: FastifyInstance, db: Db, speech: Speech,
       const course = await ownCourse(request.userId, request.body.courseId);
       const { speak, learn, list } = await dialoguesOf(request.userId, bookId);
       const said = list.find((one) => one.id === dialogue)?.lines[line];
-      if (!said) throw new AppError(404, 'Esa frase no existe.');
+      if (!said) throw new AppError(404, 'No encontramos esa frase.');
       const written = answer?.trim();
       if (!written && !grade) throw new AppError(400, 'Escribe la frase.');
       const compared = written ? compare(said.target, written, learn) : null;

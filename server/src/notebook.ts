@@ -111,7 +111,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       'SELECT 1 FROM phrases p JOIN books b ON b.id = p.book_id WHERE p.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL)',
       [phraseId, userId],
     );
-    if (!rows.length) throw new AppError(404, 'Esa frase no existe.');
+    if (!rows.length) throw new AppError(404, 'No encontramos esa frase.');
   }
 
   const found = (rowCount: number | null, message: string) => {
@@ -223,7 +223,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   });
 
   app.put<{ Params: { item: string } }>('/api/favorites/items/:item', { schema: { params: itemParams } }, async (request, reply) => {
-    if (!describeItem?.(request.params.item)) throw new AppError(404, 'Eso no existe.');
+    if (!describeItem?.(request.params.item)) throw new AppError(404, 'No encontramos lo que buscas.');
     await db.query('INSERT INTO favorites (user_id, learning_id, item) SELECT id, learning_id, $2 FROM users WHERE id = $1 ON CONFLICT DO NOTHING', [
       request.userId,
       request.params.item,
@@ -282,7 +282,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     { schema: { params: itemParams, body: contentBody } },
     async (request, reply) => {
       const { item } = request.params;
-      if (!describeItem?.(item)) throw new AppError(404, 'Eso no existe.');
+      if (!describeItem?.(item)) throw new AppError(404, 'No encontramos lo que buscas.');
       const content = request.body.content.normalize('NFC').trim();
       if (content) {
         await db.query(
@@ -319,14 +319,14 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
         request.userId,
         name,
       ]);
-      found(result.rowCount, 'Esa sección no existe.');
+      found(result.rowCount, 'No encontramos esa sección.');
       reply.code(204);
     },
   );
 
   app.delete<{ Params: { id: number } }>('/api/note-sections/:id', { schema: { params: idParams } }, async (request, reply) => {
     const result = await db.query('DELETE FROM note_sections WHERE id = $1 AND user_id = $2', [request.params.id, request.userId]);
-    found(result.rowCount, 'Esa sección no existe.');
+    found(result.rowCount, 'No encontramos esa sección.');
     reply.code(204);
   });
 
@@ -339,7 +339,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
          RETURNING id::int AS id`,
         [request.params.id, request.userId, written(request.body.content)],
       );
-      found(result.rowCount, 'Esa sección no existe.');
+      found(result.rowCount, 'No encontramos esa sección.');
       reply.code(201);
       return result.rows[0];
     },
@@ -356,14 +356,14 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
         request.userId,
         written(request.body.content),
       ]);
-      found(result.rowCount, 'Esa nota no existe.');
+      found(result.rowCount, 'No encontramos esa nota.');
       reply.code(204);
     },
   );
 
   app.delete<{ Params: { id: number } }>('/api/notes/:id', { schema: { params: idParams } }, async (request, reply) => {
     const result = await db.query(`DELETE FROM notes WHERE ${OWN_NOTE}`, [request.params.id, request.userId]);
-    found(result.rowCount, 'Esa nota no existe.');
+    found(result.rowCount, 'No encontramos esa nota.');
     reply.code(204);
   });
 
@@ -379,7 +379,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       const entry = await dictionary.lookup(from, to, word);
       if (entry) return { ...entry, to, source: 'diccionario' };
       // Words the dictionary does not have are left to the translator, and said to be so.
-      if (!translator.supports(from, to)) throw new AppError(404, 'No hay traducción para esa palabra.');
+      if (!translator.supports(from, to)) throw new AppError(404, 'No hemos encontrado qué significa esa palabra.');
       const translation = await translator.translate(from, to, word);
       return { word, meanings: [{ part: '', translations: [translation] }], to, source: 'traductor' };
     },
@@ -443,7 +443,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
 
   app.delete<{ Params: { id: number } }>('/api/words/:id', { schema: { params: idParams } }, async (request, reply) => {
     const result = await db.query('DELETE FROM words WHERE id = $1 AND user_id = $2', [request.params.id, request.userId]);
-    found(result.rowCount, 'Esa palabra no existe.');
+    found(result.rowCount, 'No encontramos esa palabra.');
     reply.code(204);
   });
 
@@ -459,7 +459,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
           [request.params.id, request.userId],
         );
         const before = rows[0] as { step: number; due: string | null; graded: string | null } | undefined;
-        if (!before) throw new AppError(404, 'Esa palabra no existe.');
+        if (!before) throw new AppError(404, 'No encontramos esa palabra.');
         // As with phrases: only the first answer of the day counts.
         if (before.graded && before.graded >= day) return;
         const { knew } = request.body;

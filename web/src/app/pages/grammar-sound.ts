@@ -147,7 +147,7 @@ export class GrammarSoundPage {
     const failed = (error: unknown) => this.error.set(errorMessage(error));
     inject(Sounds).bySymbol().then((sounds) => {
       this.all.set(sounds);
-      if (!this.sound()) this.error.set('Ese sonido no existe.');
+      if (!this.sound()) this.error.set('No encontramos ese sonido.');
     }, failed);
     inject(Grammar).expressions('en').then((expressions) => this.everyExpression.set(expressions), failed);
     // Going to the sound next to it keeps the page, so it starts again at the top.

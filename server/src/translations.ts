@@ -37,7 +37,7 @@ export function translationQueue(db: Db, translator: Translator) {
     );
     if (!rows[0]) return false;
     const text = cleanText(await translator.translate(from, lang, rows[0].content)).slice(0, MAX_PHRASE_LENGTH);
-    if (!text) throw new AppError(503, 'El traductor ha devuelto una frase vacía.');
+    if (!text) throw new Error(`Empty translation of phrase ${rows[0].id} to ${lang}`);
     // Never overwrites what a person wrote meanwhile; the phrase may also have been deleted or changed.
     await db.query(
       `INSERT INTO phrase_texts (phrase_id, lang, content, automatic)
@@ -56,7 +56,7 @@ export function translationQueue(db: Db, translator: Translator) {
       try {
         if (await step(job)) jobs.set(id, job);
       } catch (error) {
-        errors.set(id, error instanceof AppError ? error.message : 'No se ha podido traducir.');
+        errors.set(id, error instanceof AppError ? error.message : 'Hay un problema y ahora no se puede traducir. Inténtalo más tarde.');
         if (!(error instanceof AppError)) console.error(error);
       }
       current = '';

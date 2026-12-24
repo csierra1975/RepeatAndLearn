@@ -19,7 +19,7 @@ export function ownership(db: Db) {
       const { rows } = await db.query('SELECT 1 FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL)', [bookId, userId]);
       if (rows.length) return bookId;
     }
-    throw new AppError(404, 'Ese libro no existe.');
+    throw new AppError(404, 'No encontramos ese libro.');
   }
 
   async function ownCourse(userId: string, courseId: string | undefined) {
@@ -28,7 +28,7 @@ export function ownership(db: Db) {
       const { rows } = await db.query('SELECT 1 FROM courses WHERE id = $1 AND user_id = $2', [courseId, userId]);
       if (rows.length) return courseId;
     }
-    throw new AppError(404, 'Ese aprendizaje no existe.');
+    throw new AppError(404, 'No encontramos ese aprendizaje.');
   }
 
   return { ownBook, ownCourse };
@@ -112,7 +112,7 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
         [bookId, code, request.userId],
       );
       const phrase = rows[0];
-      if (!phrase) throw new AppError(404, 'Esa frase no existe.');
+      if (!phrase) throw new AppError(404, 'No encontramos esa frase.');
       const written = answer?.trim();
       if (!written && !grade) throw new AppError(400, 'Escribe lo que has oído.');
       const compared = written ? compare(phrase.target, written, phrase.learn) : null;
@@ -199,7 +199,7 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
       const phrase = (await variationsOf(request.userId, bookId)).find((one) => one.code === code);
       const variant = phrase?.variants.find((one) => one.n === n);
       const text = lang === phrase?.learn ? variant?.target : lang === phrase?.speak ? variant?.source : undefined;
-      if (!text) throw new AppError(404, 'Esa frase no existe.');
+      if (!text) throw new AppError(404, 'No encontramos esa frase.');
       const audio = await speech.say(lang, text);
       reply.type('audio/wav');
       return audio;
@@ -231,7 +231,7 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
       const course = await ownCourse(request.userId, request.body.courseId);
       const phrase = (await variationsOf(request.userId, bookId)).find((one) => one.code === code);
       const variant = phrase?.variants.find((one) => one.n === n);
-      if (!phrase || !variant) throw new AppError(404, 'Esa frase no existe.');
+      if (!phrase || !variant) throw new AppError(404, 'No encontramos esa frase.');
       const written = answer?.trim();
       if (!written && !grade) throw new AppError(400, 'Escribe la frase.');
       const compared = written ? compare(variant.target, written, phrase.learn) : null;

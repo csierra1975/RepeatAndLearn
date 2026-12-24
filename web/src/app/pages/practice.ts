@@ -153,7 +153,7 @@ export class PracticePage implements OnInit {
     browserClock,
     () => this.timing(),
     (state) => this.onPlayback(state),
-    (error) => this.error.set(error instanceof Error ? error.message : 'No se ha podido reproducir.'),
+    (error) => this.error.set(errorMessage(error, 'No se ha podido reproducir. Inténtalo otra vez.')),
     {
       turn: (track, seconds, answer, signal) =>
         this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
@@ -392,7 +392,7 @@ export class PracticePage implements OnInit {
       if (signal.aborted) throw error;
       // Without a microphone the practice goes on, and the phrase gets no mark.
       this.mic.close();
-      this.error.set('No se puede usar el micrófono. Revisa el permiso del navegador.');
+      this.error.set('No podemos oírte. Comprueba que has dado permiso para usar el micrófono.');
       await browserClock.sleep(seconds, signal);
       return false;
     }
@@ -487,7 +487,7 @@ export class PracticePage implements OnInit {
     this.player.pause();
     void this.attempt(() => this.session.setRhythm({ correction }));
     // Ask for the microphone now, from the press, so it does not interrupt the first turn.
-    if (correction) this.mic.open().then(() => this.mic.close(), () => this.error.set('No se puede usar el micrófono. Revisa el permiso del navegador.'));
+    if (correction) this.mic.open().then(() => this.mic.close(), () => this.error.set('No podemos oírte. Comprueba que has dado permiso para usar el micrófono.'));
   }
 
   // Browsers only let audio start from a press, so every play handler unlocks it first.

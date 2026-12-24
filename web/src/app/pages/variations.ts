@@ -167,7 +167,7 @@ export class VariationsPage implements OnInit {
   protected play(code: string, n?: number) {
     const path = n === undefined ? `phrases/${code}` : `variations/${code}/${n}`;
     this.audio.src = `/api/books/${this.id()}/${path}/audio/${this.learn()}`;
-    this.audio.play().catch(() => this.error.set('No se ha podido reproducir.'));
+    this.audio.play().catch(() => this.error.set('No se ha podido reproducir. Inténtalo otra vez.'));
   }
 
   protected check(event: Event) {
