@@ -26,6 +26,13 @@ export interface Varied {
   target: string;
   variants: { n: number; source: string; target: string }[];
 }
+/** A written dialogue of a book, in the language pair being practised. */
+export interface Dialogue {
+  id: string;
+  title: string;
+  roles: { a: string; b: string };
+  lines: { who: 'a' | 'b'; source: string; target: string }[];
+}
 export interface EarSummary {
   total: number;
   heard: number;
@@ -46,6 +53,11 @@ export class Progress {
     firstValueFrom(this.http.post<EarMark>('/api/variations', body));
   varied = (bookId: string, course?: string) =>
     firstValueFrom(this.http.get<EarSummary>(`/api/books/${bookId}/variations/summary`, { params: course ? { course } : {} }));
+  conversations = (bookId: string) => firstValueFrom(this.http.get<Dialogue[]>(`/api/books/${bookId}/conversations`));
+  converse = (body: { bookId: string; dialogue: string; line: number; courseId?: string; answer?: string; grade?: Grade }) =>
+    firstValueFrom(this.http.post<EarMark>('/api/conversations', body));
+  conversed = (bookId: string, course?: string) =>
+    firstValueFrom(this.http.get<EarSummary>(`/api/books/${bookId}/conversations/summary`, { params: course ? { course } : {} }));
   ear = (bookId: string, course?: string) =>
     firstValueFrom(this.http.get<EarSummary>(`/api/books/${bookId}/ear`, { params: course ? { course } : {} }));
 }

@@ -10,9 +10,10 @@ import { compare, gradeOf, type Grade } from './scoring.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /** What a person's own verdict is worth when nothing was written. */
-const VERDICT: Record<Grade, number> = { bien: 100, casi: 70, repetir: 0 };
+export const VERDICT: Record<Grade, number> = { bien: 100, casi: 70, repetir: 0 };
 
-export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, variations: Variations) {
+/** Checks that a book and an aprendizaje are the person's before anything is kept or read about them. */
+export function ownership(db: Db) {
   async function ownBook(userId: string, bookId: string) {
     if (UUID.test(bookId)) {
       const { rows } = await db.query('SELECT 1 FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL)', [bookId, userId]);
@@ -29,6 +30,12 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
     }
     throw new AppError(404, 'Ese aprendizaje no existe.');
   }
+
+  return { ownBook, ownCourse };
+}
+
+export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, variations: Variations) {
+  const { ownBook, ownCourse } = ownership(db);
 
   // Pages of each book of each aprendizaje: how many there are, how many have been gone through whole
   // (listening or speaking, in either direction) and how many are mastered in their last attempt.

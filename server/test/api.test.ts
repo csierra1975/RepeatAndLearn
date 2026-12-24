@@ -981,3 +981,21 @@ describe('variations', () => {
     assert.equal(audio.response.body, 'en:A table for four.');
   });
 });
+
+describe('conversations', () => {
+  it('gives the written dialogues of a book and keeps the mark of each line', async () => {
+    const cookie = await register('conversacion@b.es');
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'en' });
+    const situation = (await call('GET', '/api/situations', cookie)).body.find((book: { title: string }) => book.title === 'En la prueba');
+    const url = `/api/books/${situation.id}/conversations`;
+    const [first] = (await call('GET', url, cookie)).body;
+    assert.deepEqual([first.title, first.roles.a, first.lines[1].target], ['Saludo', 'Cliente', 'A table.']);
+
+    const said = { bookId: situation.id, dialogue: 'saludo', line: 1 };
+    assert.equal((await call('POST', '/api/conversations', cookie, { ...said, answer: 'a table' })).body.grade, 'bien');
+    assert.equal((await call('POST', '/api/conversations', cookie, { ...said, line: 9, grade: 'bien' })).status, 404);
+    const summary = (await call('GET', `${url}/summary`, cookie)).body;
+    assert.deepEqual([summary.total, summary.heard, summary.good], [2, 1, 1]);
+    assert.equal((await call('GET', `${url}/saludo/0/audio`, cookie)).response.body, 'en:Hello.');
+  });
+});

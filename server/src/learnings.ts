@@ -53,7 +53,7 @@ export function learningRoutes(app: FastifyInstance, db: Db) {
         if (!found) throw new AppError(404, 'Ese aprendizaje no existe.');
         if (found.active) throw new AppError(409, 'Cambia antes a otro aprendizaje.');
         // Results are kept by direction, so both directions of this pair go.
-        for (const table of ['practice_runs', 'phrase_reviews', 'page_listens', 'ear_results']) {
+        for (const table of ['practice_runs', 'phrase_reviews', 'page_listens', 'ear_results', 'conversation_results']) {
           await tx.query(`DELETE FROM ${table} WHERE user_id = $1 AND speak IN ($2, $3) AND learn IN ($2, $3)`, [
             request.userId,
             found.base,

@@ -14,7 +14,9 @@ import { learningRoutes } from './learnings.js';
 import { loadSituations } from './situations.js';
 import { practiceRoutes } from './practice.js';
 import { progressRoutes } from './progress.js';
-import { loadVariations } from './variations.js';
+import { conversationRoutes, type Dialogue } from './conversations.js';
+import type { BookVariations } from './variations.js';
+import { loadWritten } from './written.js';
 import type { Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
@@ -75,7 +77,10 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   const translations = translationQueue(db, translator);
   bookRoutes(app, db, speech, translations, translator);
   practiceRoutes(app, db, recognizer, translator);
-  progressRoutes(app, db, speech, situationsDir ? await loadVariations(join(situationsDir, '..', 'variations')) : new Map());
+  // Written by hand beside the books of situations.
+  const written = <T>(name: string) => (situationsDir ? loadWritten<T>(join(situationsDir, '..', name)) : Promise.resolve(new Map<string, T>()));
+  progressRoutes(app, db, speech, await written<BookVariations>('variations'));
+  conversationRoutes(app, db, speech, await written<Dialogue[]>('conversations'));
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
   app.get<{ Querystring: { text: string; lang: Target } }>(

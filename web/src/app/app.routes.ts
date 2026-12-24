@@ -54,6 +54,8 @@ export const routes: Routes = [
       { path: 'libros/:id/oido', data: { footer: false }, title: 'Oído · RepeatAndLearn', loadComponent: () => import('./pages/ear').then((m) => m.EarPage) },
       { path: 'libros/:id/variaciones', data: { footer: false }, title: 'Variaciones · RepeatAndLearn', loadComponent: () => import('./pages/variations').then((m) => m.VariationsPage) },
       { path: 'libros/:id/variaciones/estadisticas', data: { mode: 'variaciones' }, title: 'Estadísticas de Variaciones · RepeatAndLearn', loadComponent: () => import('./pages/ear-stats').then((m) => m.EarStatsPage) },
+      { path: 'libros/:id/conversacion', data: { footer: false }, title: 'Conversación · RepeatAndLearn', loadComponent: () => import('./pages/conversation').then((m) => m.ConversationPage) },
+      { path: 'libros/:id/conversacion/estadisticas', data: { mode: 'conversacion' }, title: 'Estadísticas de Conversación · RepeatAndLearn', loadComponent: () => import('./pages/ear-stats').then((m) => m.EarStatsPage) },
       { path: 'libros/:id/oido/estadisticas', data: { mode: 'oido' }, title: 'Estadísticas de Oído · RepeatAndLearn', loadComponent: () => import('./pages/ear-stats').then((m) => m.EarStatsPage) },
       { path: 'aprendizajes/nuevo', title: 'Nuevo aprendizaje · RepeatAndLearn', loadComponent: courseForm },
       { path: 'aprendizajes/:id/editar', title: 'Cambiar el aprendizaje · RepeatAndLearn', loadComponent: courseForm },

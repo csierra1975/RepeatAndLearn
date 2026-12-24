@@ -61,6 +61,7 @@ export class StatsPage implements OnInit {
   private readonly progressApi = inject(Progress);
   /** Only some books have the mode «Variaciones», and so its statistics. */
   protected readonly hasVariations = signal(false);
+  protected readonly hasConversations = signal(false);
   protected readonly states = STATES;
   protected readonly times = times;
   protected readonly book = signal<Book | null>(null);
@@ -146,6 +147,7 @@ export class StatsPage implements OnInit {
   }
 
   ngOnInit() {
+    this.progressApi.conversations(this.id()).then((list) => this.hasConversations.set(list.length > 0), () => {});
     this.progressApi.variations(this.id()).then((list) => this.hasVariations.set(list.length > 0), () => {});
     const course = this.aprendizaje();
     this.courses.enter(course).then(() => Promise.all([this.books.get(this.id()), this.books.stats(this.id(), course)])).then(

@@ -193,6 +193,20 @@ CREATE TABLE IF NOT EXISTS ear_results (
 CREATE INDEX IF NOT EXISTS ear_results_book ON ear_results (user_id, book_id);
 -- «Variaciones» keeps its marks here too: which variation of the phrase it was. Empty for «Oído».
 ALTER TABLE ear_results ADD COLUMN IF NOT EXISTS variant int;
+-- «Conversación»: the mark of one line of a written dialogue.
+CREATE TABLE IF NOT EXISTS conversation_results (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  book_id uuid NOT NULL REFERENCES books ON DELETE CASCADE,
+  course_id uuid,
+  dialogue text NOT NULL,
+  line int NOT NULL,
+  speak text NOT NULL,
+  learn text NOT NULL,
+  score int NOT NULL,
+  answered_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS conversation_results_book ON conversation_results (user_id, book_id);
 -- A practice of phrases from several books (favourites, today's review) has no book.
 ALTER TABLE practice_runs ALTER COLUMN book_id DROP NOT NULL;
 -- A favourite is a phrase of a book or something else with a key of its own (the grammar guide).

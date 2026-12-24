@@ -1,0 +1,36 @@
+[
+ {
+  "id": "saludo",
+  "title": {
+   "es": "Saludo",
+   "en": "Greeting",
+   "fr": "Salut"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Camarero",
+    "en": "Waiter",
+    "fr": "Serveur"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Hola.",
+    "en": "Hello.",
+    "fr": "Bonjour."
+   },
+   {
+    "who": "a",
+    "es": "Una mesa.",
+    "en": "A table.",
+    "fr": "Une table."
+   }
+  ]
+ }
+]
