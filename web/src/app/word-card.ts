@@ -1,11 +1,13 @@
-import { Component, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { Session, errorMessage } from './api';
-import { Lookup, Notebook, sayUrl } from './notebook';
+import { Lookup, Notebook, sayUrl, wordKey } from './notebook';
 import { Picked } from './words';
 
 /** What a word means, how it sounds, and the button that saves it. */
 @Component({
   selector: 'app-word-card',
+  imports: [RouterLink],
   template: `
     <dialog #dialog class="word-card" closedby="any" aria-labelledby="word-title">
       @if (picked(); as word) {
@@ -30,14 +32,17 @@ import { Picked } from './words';
           <button type="button" (click)="listen(1)">▶ Escuchar</button>
           <button type="button" (click)="listen(0.65)">▶ Despacio</button>
         </div>
-        @if (found() && (word.lang === learn() || word.lang === speak())) {
+        @if (already(); as kept) {
+          <p class="kept">✓ Ya está en tu vocabulario: <strong [lang]="kept.lang">{{ kept.word }}</strong>, {{ kept.meaning }}</p>
+          <a class="button" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', palabra: kept.id }" (click)="dialog.close()">Ver en Mi cuaderno</a>
+        } @else if (found() && (word.lang === learn() || word.lang === speak())) {
           <form class="stack" (submit)="save($event)">
             <label class="field">
               <span>Se guardará en tu vocabulario</span>
               <input name="word" required maxlength="60" [value]="saveWord()" [lang]="learn()" />
               <input name="meaning" required maxlength="300" [value]="saveMeaning()" [lang]="speak()" aria-label="Significado" />
             </label>
-            <button class="primary" [disabled]="saved()">{{ saved() ? 'Guardada' : 'Añadir a vocabulario' }}</button>
+            <button class="primary">Añadir a vocabulario</button>
           </form>
         }
         <p role="alert" class="error">{{ error() }}</p>
@@ -52,7 +57,15 @@ export class WordCard {
   protected readonly picked = signal<Picked | null>(null);
   protected readonly found = signal<Lookup | null>(null);
   protected readonly error = signal('');
-  protected readonly saved = signal(false);
+  /** The word in the vocabulary, when what would be saved is already there. */
+  protected readonly already = computed(() => {
+    const word = this.picked();
+    if (!word) return undefined;
+    const found = this.found();
+    const spellings = word.lang === this.speak() ? [] : [word.word];
+    if (found && (word.lang === this.speak() || word.lang === this.learn())) spellings.push(this.saveWord());
+    return spellings.map((spelling) => this.notebook.saved().get(wordKey(this.learn(), spelling))).find(Boolean);
+  });
   private phraseId: string | undefined;
 
   protected speak = () => this.session.profile()!.speakLanguage;
@@ -71,7 +84,6 @@ export class WordCard {
     this.picked.set(picked);
     this.found.set(null);
     this.error.set('');
-    this.saved.set(false);
     const dialog = this.dialog().nativeElement;
     // On a wide screen the card opens next to the word; on a phone it comes up from the bottom.
     dialog.style.setProperty('--x', `${Math.max(16, Math.min(picked.x - 40, innerWidth - 376))}px`);
@@ -98,7 +110,6 @@ export class WordCard {
     this.error.set('');
     try {
       await this.notebook.addWord(String(form.get('word')), this.learn(), String(form.get('meaning')), this.phraseId);
-      this.saved.set(true);
     } catch (error) {
       this.error.set(errorMessage(error));
     }

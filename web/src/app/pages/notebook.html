@@ -104,7 +104,7 @@
         <div class="notebook-columns">
           <ul class="entries">
             @for (word of all; track word.id) {
-              <li>
+              <li [id]="'palabra-' + word.id" [class.current]="palabra() === '' + word.id">
                 <button type="button" class="round" (click)="say(word.lang, word.word)" [attr.aria-label]="'Escuchar: ' + word.word">▶</button>
                 <div class="phrase">
                   <span class="source" [lang]="word.lang">{{ word.word }}</span>
