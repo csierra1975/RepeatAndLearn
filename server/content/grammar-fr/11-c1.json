@@ -1,0 +1,377 @@
+{
+ "id": "c1",
+ "name": "Avanzado",
+ "summary": "énfasis, participios, estilo",
+ "topics": [
+  {
+   "id": "fr-mise-en-relief",
+   "title": "Dar énfasis: c'est… qui, ce que…",
+   "level": "B2–C1",
+   "summary": "Destacar una parte de la frase.",
+   "when": [
+    "El francés no recalca con la voz ni cambiando el orden: usa una estructura."
+   ],
+   "form": [
+    [
+     "Sujeto",
+     "{C'est moi qui ai appelé.}"
+    ],
+    [
+     "Complemento",
+     "{C'est ce livre que je veux.}"
+    ],
+    [
+     "Lo que",
+     "{Ce que j'aime, c'est voyager. · Ce qui compte, c'est la santé.}"
+    ],
+    [
+     "Al hablar",
+     "{Ton frère, je l'ai vu hier.}"
+    ]
+   ],
+   "examples": [
+    [
+     "C'est toi qui as raison.",
+     "Eres tú quien tiene razón."
+    ],
+    [
+     "Ce qui m'étonne, c'est son silence.",
+     "Lo que me extraña es su silencio."
+    ],
+    [
+     "C'est à Lyon que nous nous sommes connus.",
+     "Fue en Lyon donde nos conocimos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "C'est moi qui a appelé.",
+     "C'est moi qui ai appelé.",
+     "El verbo concuerda con {moi}: {j'ai}."
+    ],
+    [
+     "C'est à Lyon où je vis.",
+     "C'est à Lyon que je vis.",
+     "Tras {c'est} más lugar va {que}."
+    ]
+   ],
+   "related": [
+    "fr-relatifs",
+    "fr-cest-il-est"
+   ]
+  },
+  {
+   "id": "fr-participe-present",
+   "title": "Participio presente",
+   "level": "C1",
+   "summary": "Ne sachant pas quoi faire…",
+   "when": [
+    "Propio de la lengua escrita. Expresa causa o equivale a {qui} más verbo. No cambia.",
+    "No lo confundas con el adjetivo, que sí concuerda."
+   ],
+   "form": [
+    [
+     "Causa",
+     "{Étant malade, il est resté chez lui.}"
+    ],
+    [
+     "= {qui}",
+     "{les personnes parlant anglais}"
+    ],
+    [
+     "Anterior",
+     "{Ayant fini, elle est partie.}"
+    ],
+    [
+     "Adjetivo",
+     "{une histoire intéressante}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ne sachant pas quoi dire, je me suis tu.",
+     "Como no sabía qué decir, me callé."
+    ],
+    [
+     "Ayant raté le bus, il a pris un taxi.",
+     "Al perder el autobús, cogió un taxi."
+    ],
+    [
+     "Nous cherchons une personne parlant allemand.",
+     "Buscamos a una persona que hable alemán."
+    ]
+   ],
+   "mistakes": [
+    [
+     "les personnes parlantes anglais",
+     "les personnes parlant anglais",
+     "El participio presente no concuerda."
+    ]
+   ],
+   "related": [
+    "fr-gerondif",
+    "fr-nominalisation"
+   ]
+  },
+  {
+   "id": "fr-ne-expletif",
+   "title": "El ne que no niega",
+   "level": "C1",
+   "summary": "Avant qu'il ne parte.",
+   "when": [
+    "En registro cuidado aparece un {ne} sin {pas} que no niega nada. Se puede quitar."
+   ],
+   "form": [
+    [
+     "Temor",
+     "{J'ai peur qu'il ne soit trop tard.}"
+    ],
+    [
+     "Antes, a menos que",
+     "{avant que · à moins que}"
+    ],
+    [
+     "Comparación",
+     "{C'est plus cher que je ne pensais.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Partons avant qu'il ne pleuve.",
+     "Vámonos antes de que llueva."
+    ],
+    [
+     "Il est plus tard que je ne croyais.",
+     "Es más tarde de lo que creía."
+    ],
+    [
+     "Je viendrai, à moins qu'il n'y ait une grève.",
+     "Iré, a menos que haya huelga."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai peur qu'il ne vienne pas.",
+     "J'ai peur qu'il ne vienne.",
+     "Con {pas} sí es negación: miedo a que no venga."
+    ]
+   ],
+   "related": [
+    "fr-negations",
+    "fr-subjonctif-emplois"
+   ]
+  },
+  {
+   "id": "fr-subj-relatives",
+   "title": "Subjuntivo en las relativas",
+   "level": "C1",
+   "summary": "El mejor que conozco; alguien que sepa.",
+   "when": [
+    "Como en español, tras lo que se busca y no se sabe si existe.",
+    "A diferencia del español, también tras un superlativo, {le seul} o {le premier}."
+   ],
+   "form": [
+    [
+     "Búsqueda",
+     "{Je cherche quelqu'un qui sache coudre.}"
+    ],
+    [
+     "Superlativo",
+     "{le plus beau film que j'aie vu}"
+    ],
+    [
+     "Único",
+     "{le seul qui puisse nous aider}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je cherche un hôtel qui soit calme.",
+     "Busco un hotel que sea tranquilo."
+    ],
+    [
+     "C'est le meilleur livre que j'aie lu.",
+     "Es el mejor libro que he leído."
+    ],
+    [
+     "Il n'y a personne qui le sache.",
+     "No hay nadie que lo sepa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je cherche quelqu'un qui sait coudre.",
+     "Je cherche quelqu'un qui sache coudre.",
+     "Si no se sabe si existe, subjuntivo."
+    ]
+   ],
+   "related": [
+    "fr-superlatif",
+    "fr-subjonctif-emplois"
+   ]
+  },
+  {
+   "id": "fr-connecteurs-avances",
+   "title": "Conectores para argumentar",
+   "level": "C1",
+   "summary": "En effet, or, quant à, d'autant plus que.",
+   "when": [
+    "{En effet} no significa «en efecto» sin más: introduce la explicación de lo dicho.",
+    "{Or} presenta un dato nuevo que cambia el razonamiento."
+   ],
+   "form": [
+    [
+     "Explicar",
+     "{en effet · autrement dit · à savoir}"
+    ],
+    [
+     "Añadir",
+     "{de plus · en outre · par ailleurs}"
+    ],
+    [
+     "Matizar",
+     "{certes… mais · toutefois · néanmoins}"
+    ],
+    [
+     "Causa",
+     "{étant donné que · d'autant plus que · faute de}"
+    ],
+    [
+     "En cuanto a",
+     "{quant à · en ce qui concerne}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il est absent ; en effet, il est malade.",
+     "No está; es que se encuentra enfermo."
+    ],
+    [
+     "Quant à moi, je refuse.",
+     "En cuanto a mí, me niego."
+    ],
+    [
+     "Faute de temps, nous n'avons rien visité.",
+     "Por falta de tiempo no visitamos nada."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Actuellement, il a tort.",
+     "En fait, il a tort.",
+     "{Actuellement} es «actualmente»; «en realidad» es {en fait}."
+    ],
+    [
+     "En fin, voilà.",
+     "Enfin, voilà.",
+     "{Enfin} se escribe junto."
+    ]
+   ],
+   "related": [
+    "fr-connecteurs",
+    "fr-concession"
+   ]
+  },
+  {
+   "id": "fr-nominalisation",
+   "title": "Decirlo con nombres",
+   "level": "C1",
+   "summary": "El estilo de la prensa y los informes.",
+   "when": [
+    "El francés escrito prefiere el nombre al verbo, sobre todo en titulares."
+   ],
+   "form": [
+    [
+     "{-tion}",
+     "{augmenter → une augmentation}"
+    ],
+    [
+     "{-ment}",
+     "{changer → un changement}"
+    ],
+    [
+     "{-age}",
+     "{démarrer → un démarrage}"
+    ],
+    [
+     "Sin sufijo",
+     "{partir → le départ · arrêter → l'arrêt}"
+    ]
+   ],
+   "examples": [
+    [
+     "L'augmentation des prix inquiète les familles.",
+     "La subida de los precios preocupa a las familias."
+    ],
+    [
+     "Dès son arrivée, il m'a appelé.",
+     "Nada más llegar, me llamó."
+    ],
+    [
+     "Le départ est prévu à midi.",
+     "La salida está prevista a mediodía."
+    ]
+   ],
+   "mistakes": [
+    [
+     "la augmentation",
+     "l'augmentation",
+     "Ante vocal, {l'}."
+    ],
+    [
+     "la changement",
+     "le changement",
+     "Los nombres en {-ment} son masculinos."
+    ]
+   ],
+   "related": [
+    "fr-participe-present",
+    "fr-registres"
+   ]
+  },
+  {
+   "id": "fr-conditionnel-presse",
+   "title": "El condicional de la noticia sin confirmar",
+   "level": "C1",
+   "summary": "Al parecer, según se dice.",
+   "when": [
+    "En prensa indica que un dato no está confirmado."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{Le ministre serait malade.}"
+    ],
+    [
+     "Pasado",
+     "{Il y aurait eu trois blessés.}"
+    ]
+   ],
+   "examples": [
+    [
+     "L'accident aurait fait deux blessés.",
+     "Al parecer, el accidente ha dejado dos heridos."
+    ],
+    [
+     "Le président serait à Rome.",
+     "Según se dice, el presidente está en Roma."
+    ],
+    [
+     "Ils auraient trouvé un accord.",
+     "Al parecer han llegado a un acuerdo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "D'après la rumeur, il a démissionné.",
+     "Il aurait démissionné.",
+     "El condicional ya dice que no está confirmado."
+    ]
+   ],
+   "related": [
+    "fr-conditionnel",
+    "fr-si-passe"
+   ]
+  }
+ ]
+}

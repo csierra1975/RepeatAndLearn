@@ -1,0 +1,211 @@
+{
+ "id": "c2",
+ "name": "Dominio",
+ "summary": "lengua literaria y registros",
+ "topics": [
+  {
+   "id": "fr-passe-simple",
+   "title": "Passé simple",
+   "level": "C1–C2",
+   "summary": "El pasado de las novelas.",
+   "when": [
+    "Solo se usa por escrito, en relatos e historia. Al hablar se dice con {passé composé}.",
+    "Basta con reconocerlo."
+   ],
+   "form": [
+    [
+     "{-er}",
+     "{il parla · ils parlèrent}"
+    ],
+    [
+     "{-ir, -re}",
+     "{il finit · ils finirent}"
+    ],
+    [
+     "Irregulares",
+     "{il fut · il eut · il fit · il vint · il vit · il prit · il put}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il ouvrit la porte et sortit.",
+     "Abrió la puerta y salió."
+    ],
+    [
+     "Napoléon naquit en Corse.",
+     "Napoleón nació en Córcega."
+    ],
+    [
+     "Ils vécurent heureux.",
+     "Vivieron felices."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Hier, je mangeai avec Paul.",
+     "Hier, j'ai mangé avec Paul.",
+     "En una conversación suena a libro."
+    ]
+   ],
+   "related": [
+    "fr-passe-compose-avoir",
+    "fr-subj-imparfait"
+   ]
+  },
+  {
+   "id": "fr-subj-imparfait",
+   "title": "Subjuntivo imperfecto y literario",
+   "level": "C2",
+   "summary": "Qu'il fût, qu'il eût.",
+   "when": [
+    "Equivale a «fuera» o «hubiera», pero solo en textos literarios. Hoy se sustituye por el subjuntivo presente o pasado.",
+    "{Eût} con participio puede equivaler a un condicional pasado."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{qu'il fût · qu'il eût · qu'il parlât · qu'il vînt}"
+    ],
+    [
+     "Frases vivas",
+     "{ne fût-ce que · fût-il}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je voudrais le voir, ne fût-ce qu'une minute.",
+     "Querría verlo, aunque solo fuera un minuto."
+    ],
+    [
+     "Il eût mieux valu se taire.",
+     "Más hubiera valido callarse."
+    ],
+    [
+     "Il fallait qu'il partît.",
+     "Era necesario que se marchara."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il faut qu'il fût là.",
+     "Il faut qu'il soit là.",
+     "En la lengua actual, subjuntivo presente."
+    ],
+    [
+     "Hier, il fût malade.",
+     "Hier, il fut malade.",
+     "Con acento es subjuntivo; sin él, {passé simple}."
+    ]
+   ],
+   "related": [
+    "fr-passe-simple",
+    "fr-subjonctif-passe"
+   ]
+  },
+  {
+   "id": "fr-registres",
+   "title": "Registros: hablado, neutro, culto",
+   "level": "C1–C2",
+   "summary": "Lo que se dice y lo que se escribe.",
+   "when": [
+    "La distancia entre lo hablado y lo escrito es grande en francés."
+   ],
+   "form": [
+    [
+     "{Ne}",
+     "{Je sais pas. → Je ne sais pas.}"
+    ],
+    [
+     "{Tu, il}",
+     "{T'as vu ? · Y a personne. → Tu as vu ? · Il n'y a personne.}"
+    ],
+    [
+     "Vocabulario",
+     "{bagnole, voiture, automobile · bouffer, manger, se restaurer}"
+    ],
+    [
+     "Preguntas",
+     "{Tu fais quoi ? → Que faites-vous ?}"
+    ]
+   ],
+   "examples": [
+    [
+     "T'inquiète pas, ça va aller.",
+     "No te preocupes, todo irá bien."
+    ],
+    [
+     "Je vous prie d'agréer mes salutations distinguées.",
+     "Le saluda atentamente."
+    ],
+    [
+     "Auriez-vous l'obligeance de patienter ?",
+     "¿Tendría la amabilidad de esperar?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Salut, monsieur le directeur !",
+     "Bonjour, monsieur le directeur !",
+     "{Salut} es solo para gente cercana."
+    ]
+   ],
+   "related": [
+    "fr-politesse",
+    "fr-inversion"
+   ]
+  },
+  {
+   "id": "fr-inversion",
+   "title": "Inversión del sujeto",
+   "level": "C1–C2",
+   "summary": "Peut-être viendra-t-il.",
+   "when": [
+    "Tras {peut-être, sans doute, aussi} (= por eso) y {à peine} al principio de la frase, en lengua cuidada.",
+    "También en incisos: {dit-il}."
+   ],
+   "form": [
+    [
+     "Quizá",
+     "{Peut-être a-t-il raison. = Peut-être qu'il a raison.}"
+    ],
+    [
+     "Por eso",
+     "{Aussi avons-nous refusé.}"
+    ],
+    [
+     "Apenas",
+     "{À peine était-il sorti que le téléphone sonna.}"
+    ],
+    [
+     "Incisos",
+     "{« Entrez », dit-elle.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Peut-être viendra-t-il demain.",
+     "Quizá venga mañana."
+    ],
+    [
+     "Sans doute avez-vous raison.",
+     "Seguramente tenga usted razón."
+    ],
+    [
+     "À peine étions-nous arrivés qu'il se mit à pleuvoir.",
+     "Apenas llegamos, se puso a llover."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Peut-être il viendra.",
+     "Peut-être qu'il viendra.",
+     "Al principio, {peut-être} pide {que} o inversión."
+    ]
+   ],
+   "related": [
+    "fr-questions",
+    "fr-registres"
+   ]
+  }
+ ]
+}

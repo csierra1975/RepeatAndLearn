@@ -15,7 +15,10 @@ export interface GrammarBlock {
   summary: string;
   topics: TopicCard[];
 }
-export type GuideLang = 'es' | 'en';
+/** A language with a guide. */
+export type Target = 'en' | 'fr';
+/** What the guide is read in: Spanish, or the language being learned. */
+export type GuideText = 'es' | 'original';
 export interface TopicText {
   title: string;
   block: string;
@@ -29,28 +32,22 @@ export interface TopicText {
 }
 export interface Topic {
   id: string;
+  lang: Target;
   level: string;
   examples: [string, string][];
   mistakes: [string, string][];
   es: TopicText;
-  en: TopicText;
-  related: { id: string; es: string; en: string }[];
+  original: TopicText;
+  related: { id: string; es: string; original: string }[];
 }
-export interface Phrasal {
-  id: string;
-  verb: string;
-  level: string;
-  type: string;
-  meaning: string;
-  en: string;
-  es: string;
-}
-export interface Idiom {
-  id: string;
+/** A phrasal verb, an idiom, a verb with its preposition… `key` is what it is saved with ('phrasal:give-up'). */
+export interface Expression {
+  key: string;
   text: string;
   level: string;
+  type?: string;
   meaning: string;
-  en: string;
+  example: string;
   es: string;
 }
 export interface Match {
@@ -59,9 +56,9 @@ export interface Match {
 }
 export interface Irregular {
   id: string;
-  base: string;
-  past: string;
-  participle: string;
+  title: string;
+  /** Tenses with their forms; English verbs have all of theirs in the title. */
+  lines: [string, string][];
   meaning: string;
 }
 
@@ -69,12 +66,15 @@ export interface Irregular {
 export class Grammar {
   private readonly http = inject(HttpClient);
 
-  guide = () => firstValueFrom(this.http.get<{ blocks: GrammarBlock[] }>('/api/grammar'));
-  topic = (id: string) => firstValueFrom(this.http.get<Topic>(`/api/grammar/topics/${encodeURIComponent(id)}`));
-  phrasals = () => firstValueFrom(this.http.get<Phrasal[]>('/api/grammar/phrasal-verbs'));
-  idioms = () => firstValueFrom(this.http.get<Idiom[]>('/api/grammar/idioms'));
-  match = (text: string) => firstValueFrom(this.http.get<Match>('/api/grammar/match', { params: { text } }));
-  irregulars = () => firstValueFrom(this.http.get<Irregular[]>('/api/grammar/irregular-verbs'));
+  guide = (lang: Target) => this.get<{ blocks: GrammarBlock[] }>('', { lang });
+  topic = (id: string) => this.get<Topic>(`/topics/${encodeURIComponent(id)}`);
+  expressions = (lang: Target) => this.get<Expression[]>('/expressions', { lang });
+  match = (text: string, lang: Target) => this.get<Match>('/match', { text, lang });
+  irregulars = (lang: Target) => this.get<Irregular[]>('/irregular-verbs', { lang });
+
+  private get<T>(path: string, params: Record<string, string> = {}) {
+    return firstValueFrom(this.http.get<T>(`/api/grammar${path}`, { params }));
+  }
 }
 
 /** For searching: without capitals or accents. */

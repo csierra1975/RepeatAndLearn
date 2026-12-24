@@ -21,7 +21,7 @@ import { bookName, levelName } from '../book-name';
 import { Help } from '../help';
 import { LanguagePair } from '../language-pair';
 import { Notebook } from '../notebook';
-import { Grammar, Match } from '../grammar-api';
+import { Grammar, Match, Target } from '../grammar-api';
 import { Tip } from '../tip';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
@@ -595,10 +595,10 @@ export class PracticePage implements OnInit {
     this.setShown([]);
   }
 
-  /** What the guide has about an English phrase. */
-  protected async lookInGrammar(phrase: Phrase) {
-    const text = phrase.text['en']!;
-    await this.attempt(async () => this.open({ kind: 'grammar', text, match: await this.grammar.match(text) }));
+  /** What the guide has about a phrase in its language. */
+  protected async lookInGrammar(phrase: Phrase, target: Target) {
+    const text = phrase.text[target]!;
+    await this.attempt(async () => this.open({ kind: 'grammar', text, match: await this.grammar.match(text, target) }));
   }
 
   protected pressNote(phrase: Phrase) {

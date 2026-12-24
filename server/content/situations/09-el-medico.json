@@ -11,7 +11,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "Quería pedir cita con el médico.",
-        "en": "I'd like to make an appointment with the doctor."
+        "en": "I'd like to make an appointment with the doctor.",
+        "fr": "Je voudrais prendre rendez-vous avec le médecin."
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "¿Me puede dar hora para mañana?",
-        "en": "Could I get an appointment for tomorrow?"
+        "en": "Could I get an appointment for tomorrow?",
+        "fr": "Pouvez-vous me donner un rendez-vous pour demain ?"
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "Es bastante urgente.",
-        "en": "It's quite urgent."
+        "en": "It's quite urgent.",
+        "fr": "C'est assez urgent."
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "¿Tienen algo por la tarde?",
-        "en": "Do you have anything in the afternoon?"
+        "en": "Do you have anything in the afternoon?",
+        "fr": "Avez-vous quelque chose l'après-midi ?"
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "El jueves a las diez y media me viene bien.",
-        "en": "Thursday at half past ten suits me."
+        "en": "Thursday at half past ten suits me.",
+        "fr": "Jeudi à dix heures et demie, ça me va."
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "A esa hora no puedo.",
-        "en": "I can't make that time."
+        "en": "I can't make that time.",
+        "fr": "Je ne peux pas à cette heure-là."
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "Necesito cambiar la cita.",
-        "en": "I need to change my appointment."
+        "en": "I need to change my appointment.",
+        "fr": "Je dois changer mon rendez-vous."
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "Quiero anular mi cita.",
-        "en": "I'd like to cancel my appointment."
+        "en": "I'd like to cancel my appointment.",
+        "fr": "Je voudrais annuler mon rendez-vous."
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "¿Es la primera vez que viene?",
-        "en": "Is this your first visit?"
+        "en": "Is this your first visit?",
+        "fr": "C'est la première fois que vous venez ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "¿Tiene seguro médico?",
-        "en": "Do you have health insurance?"
+        "en": "Do you have health insurance?",
+        "fr": "Avez-vous une assurance maladie ?"
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "Tengo cita a las cinco.",
-        "en": "I have an appointment at five."
+        "en": "I have an appointment at five.",
+        "fr": "J'ai rendez-vous à cinq heures."
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Pedir cita",
       "text": {
         "es": "Siéntese en la sala de espera.",
-        "en": "Please take a seat in the waiting room."
+        "en": "Please take a seat in the waiting room.",
+        "fr": "Asseyez-vous dans la salle d'attente."
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "¿Qué le pasa?",
-        "en": "What seems to be the problem?"
+        "en": "What seems to be the problem?",
+        "fr": "Qu'est-ce qui vous arrive ?"
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "No me encuentro bien.",
-        "en": "I don't feel well."
+        "en": "I don't feel well.",
+        "fr": "Je ne me sens pas bien."
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me duele la cabeza.",
-        "en": "I've got a headache."
+        "en": "I've got a headache.",
+        "fr": "J'ai mal à la tête."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me duele mucho el estómago.",
-        "en": "I've got a bad stomach ache."
+        "en": "I've got a bad stomach ache.",
+        "fr": "J'ai très mal au ventre."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me duele la garganta al tragar.",
-        "en": "My throat hurts when I swallow."
+        "en": "My throat hurts when I swallow.",
+        "fr": "J'ai mal à la gorge quand j'avale."
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Tengo un dolor en la espalda.",
-        "en": "I have a pain in my back."
+        "en": "I have a pain in my back.",
+        "fr": "J'ai une douleur dans le dos."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Tengo fiebre desde ayer.",
-        "en": "I've had a temperature since yesterday."
+        "en": "I've had a temperature since yesterday.",
+        "fr": "J'ai de la fièvre depuis hier."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Tengo tos y mocos.",
-        "en": "I've got a cough and a runny nose."
+        "en": "I've got a cough and a runny nose.",
+        "fr": "Je tousse et j'ai le nez qui coule."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Estoy muy resfriado.",
-        "en": "I've got a bad cold."
+        "en": "I've got a bad cold.",
+        "fr": "J'ai un gros rhume."
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Tengo náuseas.",
-        "en": "I feel nauseous."
+        "en": "I feel nauseous.",
+        "fr": "J'ai des nausées."
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "He vomitado dos veces.",
-        "en": "I've been sick twice."
+        "en": "I've been sick twice.",
+        "fr": "J'ai vomi deux fois."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Tengo diarrea.",
-        "en": "I've got diarrhoea."
+        "en": "I've got diarrhoea.",
+        "fr": "J'ai la diarrhée."
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me mareo cuando me levanto.",
-        "en": "I feel dizzy when I stand up."
+        "en": "I feel dizzy when I stand up.",
+        "fr": "J'ai la tête qui tourne quand je me lève."
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "No puedo dormir.",
-        "en": "I can't sleep."
+        "en": "I can't sleep.",
+        "fr": "Je n'arrive pas à dormir."
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me ha salido un sarpullido.",
-        "en": "I've come out in a rash."
+        "en": "I've come out in a rash.",
+        "fr": "J'ai des boutons qui sont apparus."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me he torcido el tobillo.",
-        "en": "I've twisted my ankle."
+        "en": "I've twisted my ankle.",
+        "fr": "Je me suis tordu la cheville."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Explicar lo que te pasa",
       "text": {
         "es": "Me cuesta respirar.",
-        "en": "I'm having trouble breathing."
+        "en": "I'm having trouble breathing.",
+        "fr": "J'ai du mal à respirer."
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "¿Desde cuándo le pasa?",
-        "en": "How long have you had this?"
+        "en": "How long have you had this?",
+        "fr": "Depuis quand avez-vous cela ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "¿Dónde le duele exactamente?",
-        "en": "Where exactly does it hurt?"
+        "en": "Where exactly does it hurt?",
+        "fr": "Où avez-vous mal exactement ?"
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "¿Es un dolor constante o va y viene?",
-        "en": "Is the pain constant or does it come and go?"
+        "en": "Is the pain constant or does it come and go?",
+        "fr": "Est-ce que la douleur est constante ou est-ce qu'elle va et vient ?"
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "¿Tiene alguna alergia?",
-        "en": "Do you have any allergies?"
+        "en": "Do you have any allergies?",
+        "fr": "Avez-vous des allergies ?"
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Soy alérgico a la penicilina.",
-        "en": "I'm allergic to penicillin."
+        "en": "I'm allergic to penicillin.",
+        "fr": "Je suis allergique à la pénicilline."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "¿Toma algún medicamento?",
-        "en": "Are you taking any medication?"
+        "en": "Are you taking any medication?",
+        "fr": "Prenez-vous des médicaments ?"
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Tomo pastillas para la tensión.",
-        "en": "I take tablets for my blood pressure."
+        "en": "I take tablets for my blood pressure.",
+        "fr": "Je prends des comprimés pour la tension."
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Soy diabético.",
-        "en": "I'm diabetic."
+        "en": "I'm diabetic.",
+        "fr": "Je suis diabétique."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Estoy embarazada.",
-        "en": "I'm pregnant."
+        "en": "I'm pregnant.",
+        "fr": "Je suis enceinte."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Respire hondo.",
-        "en": "Take a deep breath."
+        "en": "Take a deep breath.",
+        "fr": "Respirez profondément."
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Abra la boca.",
-        "en": "Open your mouth."
+        "en": "Open your mouth.",
+        "fr": "Ouvrez la bouche."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Túmbese en la camilla.",
-        "en": "Lie down on the couch."
+        "en": "Lie down on the couch.",
+        "fr": "Allongez-vous sur la table d'examen."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Preguntas del médico",
       "text": {
         "es": "Le voy a tomar la tensión.",
-        "en": "I'm going to take your blood pressure."
+        "en": "I'm going to take your blood pressure.",
+        "fr": "Je vais vous prendre la tension."
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "¿Es grave?",
-        "en": "Is it serious?"
+        "en": "Is it serious?",
+        "fr": "C'est grave ?"
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "No es nada grave.",
-        "en": "It's nothing serious."
+        "en": "It's nothing serious.",
+        "fr": "Ce n'est rien de grave."
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Tiene una infección.",
-        "en": "You have an infection."
+        "en": "You have an infection.",
+        "fr": "Vous avez une infection."
       }
     },
     {
@@ -371,7 +416,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Le voy a recetar un antibiótico.",
-        "en": "I'm going to prescribe an antibiotic."
+        "en": "I'm going to prescribe an antibiotic.",
+        "fr": "Je vais vous prescrire un antibiotique."
       }
     },
     {
@@ -379,7 +425,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Tome una pastilla cada ocho horas.",
-        "en": "Take one tablet every eight hours."
+        "en": "Take one tablet every eight hours.",
+        "fr": "Prenez un comprimé toutes les huit heures."
       }
     },
     {
@@ -387,7 +434,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Tiene que guardar reposo.",
-        "en": "You need to rest."
+        "en": "You need to rest.",
+        "fr": "Vous devez vous reposer."
       }
     },
     {
@@ -395,7 +443,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Beba mucha agua.",
-        "en": "Drink plenty of water."
+        "en": "Drink plenty of water.",
+        "fr": "Buvez beaucoup d'eau."
       }
     },
     {
@@ -403,7 +452,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Hay que hacerle un análisis de sangre.",
-        "en": "You need a blood test."
+        "en": "You need a blood test.",
+        "fr": "Il faut vous faire une prise de sang."
       }
     },
     {
@@ -411,7 +461,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Le mando al especialista.",
-        "en": "I'm referring you to a specialist."
+        "en": "I'm referring you to a specialist.",
+        "fr": "Je vous envoie chez un spécialiste."
       }
     },
     {
@@ -419,7 +470,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "Vuelva si no mejora.",
-        "en": "Come back if you don't get any better."
+        "en": "Come back if you don't get any better.",
+        "fr": "Revenez si ça ne va pas mieux."
       }
     },
     {
@@ -427,7 +479,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "¿Me puede dar un justificante?",
-        "en": "Could I have a sick note?"
+        "en": "Could I have a sick note?",
+        "fr": "Pouvez-vous me donner un certificat médical ?"
       }
     },
     {
@@ -435,7 +488,8 @@
       "section": "Diagnóstico y tratamiento",
       "text": {
         "es": "¿Cuándo tendré los resultados?",
-        "en": "When will I get the results?"
+        "en": "When will I get the results?",
+        "fr": "Quand est-ce que j'aurai les résultats ?"
       }
     }
   ]

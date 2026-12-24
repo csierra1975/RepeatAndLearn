@@ -11,7 +11,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¡Socorro!",
-        "en": "Help!"
+        "en": "Help!",
+        "fr": "Au secours !"
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¡Ayúdeme, por favor!",
-        "en": "Please help me!"
+        "en": "Please help me!",
+        "fr": "Aidez-moi, s'il vous plaît !"
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¡Cuidado!",
-        "en": "Watch out!"
+        "en": "Watch out!",
+        "fr": "Attention !"
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¡Fuego!",
-        "en": "Fire!"
+        "en": "Fire!",
+        "fr": "Au feu !"
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¡Al ladrón!",
-        "en": "Stop, thief!"
+        "en": "Stop, thief!",
+        "fr": "Au voleur !"
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "Llame a una ambulancia.",
-        "en": "Call an ambulance."
+        "en": "Call an ambulance.",
+        "fr": "Appelez une ambulance."
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "Llamen a la policía.",
-        "en": "Call the police."
+        "en": "Call the police.",
+        "fr": "Appelez la police."
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "Avisen a los bomberos.",
-        "en": "Call the fire brigade."
+        "en": "Call the fire brigade.",
+        "fr": "Prévenez les pompiers."
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "Necesito un médico.",
-        "en": "I need a doctor."
+        "en": "I need a doctor.",
+        "fr": "J'ai besoin d'un médecin."
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¿Dónde está el hospital más cercano?",
-        "en": "Where's the nearest hospital?"
+        "en": "Where's the nearest hospital?",
+        "fr": "Où est l'hôpital le plus proche ?"
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Pedir ayuda",
       "text": {
         "es": "¿Dónde está la salida de emergencia?",
-        "en": "Where's the emergency exit?"
+        "en": "Where's the emergency exit?",
+        "fr": "Où est la sortie de secours ?"
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Ha habido un accidente.",
-        "en": "There's been an accident."
+        "en": "There's been an accident.",
+        "fr": "Il y a eu un accident."
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Hay una persona herida.",
-        "en": "Someone's been hurt."
+        "en": "Someone's been hurt.",
+        "fr": "Il y a une personne blessée."
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "No respira.",
-        "en": "They're not breathing."
+        "en": "They're not breathing.",
+        "fr": "Il ne respire pas."
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Se ha desmayado.",
-        "en": "They've fainted."
+        "en": "They've fainted.",
+        "fr": "Il s'est évanoui."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Está sangrando mucho.",
-        "en": "They're bleeding heavily."
+        "en": "They're bleeding heavily.",
+        "fr": "Il saigne beaucoup."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Me he caído.",
-        "en": "I've had a fall."
+        "en": "I've had a fall.",
+        "fr": "Je suis tombé."
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Creo que me he roto el brazo.",
-        "en": "I think I've broken my arm."
+        "en": "I think I've broken my arm.",
+        "fr": "Je crois que je me suis cassé le bras."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "No lo muevan.",
-        "en": "Don't move him."
+        "en": "Don't move him.",
+        "fr": "Ne le bougez pas."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "¿Cuál es la dirección exacta?",
-        "en": "What's the exact address?"
+        "en": "What's the exact address?",
+        "fr": "Quelle est l'adresse exacte ?"
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "Estamos en la calle Real, número diez.",
-        "en": "We're at number ten, Real Street."
+        "en": "We're at number ten, Real Street.",
+        "fr": "Nous sommes au numéro dix de la rue Real."
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "La ambulancia está en camino.",
-        "en": "The ambulance is on its way."
+        "en": "The ambulance is on its way.",
+        "fr": "L'ambulance est en route."
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Accidentes y urgencias",
       "text": {
         "es": "No cuelgue.",
-        "en": "Stay on the line."
+        "en": "Stay on the line.",
+        "fr": "Ne raccrochez pas."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Me han robado la cartera.",
-        "en": "My wallet has been stolen."
+        "en": "My wallet has been stolen.",
+        "fr": "On m'a volé mon portefeuille."
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Me han quitado el bolso.",
-        "en": "Someone's snatched my bag."
+        "en": "Someone's snatched my bag.",
+        "fr": "On m'a arraché mon sac."
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Han entrado en mi coche.",
-        "en": "My car has been broken into."
+        "en": "My car has been broken into.",
+        "fr": "On a forcé ma voiture."
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "He perdido el pasaporte.",
-        "en": "I've lost my passport."
+        "en": "I've lost my passport.",
+        "fr": "J'ai perdu mon passeport."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Me he dejado el móvil en un taxi.",
-        "en": "I've left my phone in a taxi."
+        "en": "I've left my phone in a taxi.",
+        "fr": "J'ai oublié mon téléphone dans un taxi."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Quiero poner una denuncia.",
-        "en": "I'd like to report a crime."
+        "en": "I'd like to report a crime.",
+        "fr": "Je voudrais porter plainte."
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "¿Cuándo ha ocurrido?",
-        "en": "When did it happen?"
+        "en": "When did it happen?",
+        "fr": "Quand est-ce que c'est arrivé ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Hace una media hora.",
-        "en": "About half an hour ago."
+        "en": "About half an hour ago.",
+        "fr": "Il y a environ une demi-heure."
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "¿Puede describir a la persona?",
-        "en": "Can you describe the person?"
+        "en": "Can you describe the person?",
+        "fr": "Pouvez-vous décrire la personne ?"
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Era un hombre alto, con una gorra negra.",
-        "en": "He was a tall man in a black cap."
+        "en": "He was a tall man in a black cap.",
+        "fr": "C'était un homme grand, avec une casquette noire."
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "¿Qué llevaba en el bolso?",
-        "en": "What was in your bag?"
+        "en": "What was in your bag?",
+        "fr": "Qu'est-ce que vous aviez dans votre sac ?"
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Necesito una copia de la denuncia para el seguro.",
-        "en": "I need a copy of the report for my insurance."
+        "en": "I need a copy of the report for my insurance.",
+        "fr": "J'ai besoin d'une copie de la plainte pour l'assurance."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "¿Dónde está la oficina de objetos perdidos?",
-        "en": "Where's the lost property office?"
+        "en": "Where's the lost property office?",
+        "fr": "Où est le bureau des objets trouvés ?"
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Tengo que llamar a mi embajada.",
-        "en": "I need to contact my embassy."
+        "en": "I need to contact my embassy.",
+        "fr": "Je dois appeler mon ambassade."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Robos y pérdidas",
       "text": {
         "es": "Quiero anular mi tarjeta.",
-        "en": "I need to cancel my card."
+        "en": "I need to cancel my card.",
+        "fr": "Je voudrais faire opposition sur ma carte."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Mi hijo ha desaparecido.",
-        "en": "My son is missing."
+        "en": "My son is missing.",
+        "fr": "Mon fils a disparu."
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Huele a gas.",
-        "en": "I can smell gas."
+        "en": "I can smell gas.",
+        "fr": "Ça sent le gaz."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Se ha ido la luz.",
-        "en": "There's been a power cut."
+        "en": "There's been a power cut.",
+        "fr": "Il y a une panne de courant."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Me he quedado encerrado en el ascensor.",
-        "en": "I'm stuck in the lift."
+        "en": "I'm stuck in the lift.",
+        "fr": "Je suis bloqué dans l'ascenseur."
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Me está siguiendo una persona.",
-        "en": "Someone is following me."
+        "en": "Someone is following me.",
+        "fr": "Quelqu'un me suit."
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Déjeme en paz.",
-        "en": "Leave me alone."
+        "en": "Leave me alone.",
+        "fr": "Laissez-moi tranquille."
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "No he sido yo.",
-        "en": "It wasn't me."
+        "en": "It wasn't me.",
+        "fr": "Ce n'est pas moi."
       }
     },
     {
@@ -371,7 +416,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Necesito un intérprete.",
-        "en": "I need an interpreter."
+        "en": "I need an interpreter.",
+        "fr": "J'ai besoin d'un interprète."
       }
     },
     {
@@ -379,7 +425,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "No entiendo lo que me dice.",
-        "en": "I don't understand what you're saying."
+        "en": "I don't understand what you're saying.",
+        "fr": "Je ne comprends pas ce que vous me dites."
       }
     },
     {
@@ -387,7 +434,8 @@
       "section": "Otros apuros",
       "text": {
         "es": "Quiero hablar con un abogado.",
-        "en": "I want to speak to a lawyer."
+        "en": "I want to speak to a lawyer.",
+        "fr": "Je veux parler à un avocat."
       }
     }
   ]

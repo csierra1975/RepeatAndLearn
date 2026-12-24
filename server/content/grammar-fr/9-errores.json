@@ -1,0 +1,327 @@
+{
+ "id": "errores",
+ "name": "Errores típicos",
+ "summary": "lo que más se confunde desde el español",
+ "topics": [
+  {
+   "id": "fr-err-avoir",
+   "title": "Tener que no es tener",
+   "level": "A1–A2",
+   "summary": "Avoir mal, avoir besoin, avoir envie.",
+   "when": [
+    "Muchas sensaciones van con {avoir} y sin artículo.",
+    "El tiempo que hace va con {il fait}."
+   ],
+   "form": [
+    [
+     "Sensaciones",
+     "{avoir faim · soif · froid · chaud · sommeil · peur · mal}"
+    ],
+    [
+     "Necesidad y ganas",
+     "{avoir besoin de · avoir envie de}"
+    ],
+    [
+     "Razón",
+     "{avoir raison · avoir tort}"
+    ],
+    [
+     "Tiempo",
+     "{il fait froid · il fait beau}"
+    ],
+    [
+     "Obligación",
+     "«tener que» es {devoir} o {il faut}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'ai mal au dos.",
+     "Me duele la espalda."
+    ],
+    [
+     "Tu as raison.",
+     "Tienes razón."
+    ],
+    [
+     "Elle a envie de dormir.",
+     "Tiene ganas de dormir."
+    ],
+    [
+     "Il fait chaud aujourd'hui.",
+     "Hoy hace calor."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'ai à partir maintenant.",
+     "Je dois partir maintenant.",
+     "«Tener que» es {devoir}."
+    ],
+    [
+     "Je suis chaud.",
+     "J'ai chaud.",
+     "El calor que uno siente va con {avoir}."
+    ]
+   ],
+   "related": [
+    "fr-avoir",
+    "fr-falloir"
+   ]
+  },
+  {
+   "id": "fr-on",
+   "title": "On: nosotros y se",
+   "level": "A1–A2",
+   "summary": "El sujeto que más se oye.",
+   "when": [
+    "Al hablar, {on} sustituye a {nous}. También significa «la gente» o «alguien».",
+    "El verbo va siempre en singular, como {il}."
+   ],
+   "form": [
+    [
+     "Nosotros",
+     "{On va au cinéma.}"
+    ],
+    [
+     "La gente",
+     "{En France, on dîne tôt.}"
+    ],
+    [
+     "Alguien",
+     "{On frappe à la porte.}"
+    ]
+   ],
+   "examples": [
+    [
+     "On y va ?",
+     "¿Nos vamos?"
+    ],
+    [
+     "On mange bien ici.",
+     "Aquí se come bien."
+    ],
+    [
+     "On m'a dit que c'était fermé.",
+     "Me han dicho que estaba cerrado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "On allons",
+     "On va",
+     "Con {on}, el verbo como con {il}."
+    ],
+    [
+     "Se parle français.",
+     "On parle français.",
+     "El «se» impersonal es {on}."
+    ]
+   ],
+   "related": [
+    "fr-passif",
+    "fr-etre"
+   ]
+  },
+  {
+   "id": "fr-faux-amis",
+   "title": "Falsos amigos",
+   "level": "A2–B1",
+   "summary": "Palabras que parecen lo que no son.",
+   "when": [
+    "Se parecen a una palabra española, pero significan otra cosa."
+   ],
+   "form": [],
+   "examples": [
+    [
+     "J'attends le bus.",
+     "Espero el autobús."
+    ],
+    [
+     "Il est parti hier.",
+     "Se fue ayer."
+    ],
+    [
+     "Ma chambre est au premier étage.",
+     "Mi habitación está en la primera planta."
+    ],
+    [
+     "Le gâteau est au four.",
+     "El pastel está en el horno."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'entends le bus depuis dix minutes.",
+     "J'attends le bus depuis dix minutes.",
+     "{Entendre} es oír; {attendre}, esperar."
+    ],
+    [
+     "Je vais quitter les assiettes.",
+     "Je vais enlever les assiettes.",
+     "{Quitter} es dejar o irse, no «quitar»."
+    ]
+   ],
+   "related": [
+    "fr-err-prepositions"
+   ],
+   "table": {
+    "head": [
+     "Francés",
+     "Significa",
+     "No es"
+    ],
+    "rows": [
+     [
+      "attendre",
+      "esperar",
+      "atender"
+     ],
+     [
+      "entendre",
+      "oír",
+      "entender"
+     ],
+     [
+      "quitter",
+      "dejar, irse de",
+      "quitar"
+     ],
+     [
+      "partir",
+      "irse",
+      "partir en trozos"
+     ],
+     [
+      "le gâteau",
+      "el pastel",
+      "el gato"
+     ],
+     [
+      "subir",
+      "sufrir",
+      "subir"
+     ],
+     [
+      "salir",
+      "ensuciar",
+      "salir"
+     ],
+     [
+      "la carte",
+      "el mapa, la tarjeta",
+      "la carta (que se envía)"
+     ],
+     [
+      "constipé",
+      "estreñido",
+      "constipado"
+     ],
+     [
+      "le nombre",
+      "el número",
+      "el nombre"
+     ],
+     [
+      "large",
+      "ancho",
+      "largo"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "fr-err-prepositions",
+   "title": "Verbos con otra preposición",
+   "level": "A2–B1",
+   "summary": "Regarder algo, penser à alguien.",
+   "when": [
+    "Con personas, el complemento directo no lleva {à}: {je vois Marie}.",
+    "La lista completa está en «Verbos con preposición»."
+   ],
+   "form": [],
+   "examples": [
+    [
+     "Je pense à toi.",
+     "Pienso en ti."
+    ],
+    [
+     "Tu te souviens de moi ?",
+     "¿Te acuerdas de mí?"
+    ],
+    [
+     "Je cherche mon frère.",
+     "Busco a mi hermano."
+    ],
+    [
+     "Il joue du piano et au tennis.",
+     "Toca el piano y juega al tenis."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je cherche à mon frère.",
+     "Je cherche mon frère.",
+     "Sin {à} ante personas."
+    ],
+    [
+     "Je rêve avec toi.",
+     "Je rêve de toi.",
+     "«Soñar con» es {rêver de}."
+    ]
+   ],
+   "related": [
+    "fr-infinitif",
+    "fr-faux-amis"
+   ],
+   "table": {
+    "head": [
+     "Español",
+     "Francés"
+    ],
+    "rows": [
+     [
+      "pensar en",
+      "penser à"
+     ],
+     [
+      "soñar con",
+      "rêver de"
+     ],
+     [
+      "casarse con",
+      "se marier avec / épouser"
+     ],
+     [
+      "entrar en",
+      "entrer dans"
+     ],
+     [
+      "jugar a (deporte)",
+      "jouer à"
+     ],
+     [
+      "tocar (instrumento)",
+      "jouer de"
+     ],
+     [
+      "llamar a alguien",
+      "appeler quelqu'un / téléphoner à quelqu'un"
+     ],
+     [
+      "pedir algo a alguien",
+      "demander quelque chose à quelqu'un"
+     ],
+     [
+      "ocuparse de",
+      "s'occuper de"
+     ],
+     [
+      "parecerse a",
+      "ressembler à"
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -11,7 +11,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "Quería alquilar un coche.",
-        "en": "I'd like to hire a car."
+        "en": "I'd like to hire a car.",
+        "fr": "Je voudrais louer une voiture."
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "Tengo una reserva hecha por internet.",
-        "en": "I've booked online."
+        "en": "I've booked online.",
+        "fr": "J'ai réservé sur Internet."
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "Lo necesito para cinco días.",
-        "en": "I need it for five days."
+        "en": "I need it for five days.",
+        "fr": "J'en ai besoin pour cinq jours."
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Cuánto cuesta por día?",
-        "en": "How much is it per day?"
+        "en": "How much is it per day?",
+        "fr": "Combien ça coûte par jour ?"
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "Uno pequeño, que gaste poco.",
-        "en": "A small one that doesn't use much fuel."
+        "en": "A small one that doesn't use much fuel.",
+        "fr": "Une petite, qui consomme peu."
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Tienen coches automáticos?",
-        "en": "Do you have any automatic cars?"
+        "en": "Do you have any automatic cars?",
+        "fr": "Avez-vous des voitures automatiques ?"
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Me enseña su carné de conducir?",
-        "en": "Can I see your driving licence?"
+        "en": "Can I see your driving licence?",
+        "fr": "Je peux voir votre permis de conduire ?"
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Cuántos años hace que conduce?",
-        "en": "How long have you been driving?"
+        "en": "How long have you been driving?",
+        "fr": "Depuis combien d'années conduisez-vous ?"
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Qué cubre el seguro?",
-        "en": "What does the insurance cover?"
+        "en": "What does the insurance cover?",
+        "fr": "Qu'est-ce que l'assurance couvre ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "Quiero el seguro a todo riesgo.",
-        "en": "I'd like fully comprehensive insurance."
+        "en": "I'd like fully comprehensive insurance.",
+        "fr": "Je voudrais l'assurance tous risques."
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Hay que dejar un depósito?",
-        "en": "Do I need to pay a deposit?"
+        "en": "Do I need to pay a deposit?",
+        "fr": "Est-ce qu'il faut laisser une caution ?"
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿El kilometraje es ilimitado?",
-        "en": "Is the mileage unlimited?"
+        "en": "Is the mileage unlimited?",
+        "fr": "Est-ce que le kilométrage est illimité ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "¿Puede conducirlo otra persona?",
-        "en": "Can someone else drive it?"
+        "en": "Can someone else drive it?",
+        "fr": "Est-ce qu'une autre personne peut la conduire ?"
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "En el mostrador de alquiler",
       "text": {
         "es": "Necesito una silla para niños.",
-        "en": "I need a child seat."
+        "en": "I need a child seat.",
+        "fr": "J'ai besoin d'un siège enfant."
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "¿Dónde está aparcado el coche?",
-        "en": "Where's the car parked?"
+        "en": "Where's the car parked?",
+        "fr": "Où est garée la voiture ?"
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "Este coche tiene un arañazo.",
-        "en": "This car has a scratch."
+        "en": "This car has a scratch.",
+        "fr": "Cette voiture a une rayure."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "¿Qué combustible lleva?",
-        "en": "What fuel does it take?"
+        "en": "What fuel does it take?",
+        "fr": "Quel carburant faut-il mettre ?"
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "¿Cómo se pone la marcha atrás?",
-        "en": "How do I put it into reverse?"
+        "en": "How do I put it into reverse?",
+        "fr": "Comment passe-t-on la marche arrière ?"
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "Hay que devolverlo con el depósito lleno.",
-        "en": "Please return it with a full tank."
+        "en": "Please return it with a full tank.",
+        "fr": "Il faut la rendre avec le plein."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "¿Puedo devolverlo en otra ciudad?",
-        "en": "Can I drop it off in another city?"
+        "en": "Can I drop it off in another city?",
+        "fr": "Est-ce que je peux la rendre dans une autre ville ?"
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "¿A qué hora tengo que devolverlo?",
-        "en": "What time do I have to return it?"
+        "en": "What time do I have to return it?",
+        "fr": "À quelle heure dois-je la rendre ?"
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "Vengo a devolver el coche.",
-        "en": "I'm returning the car."
+        "en": "I'm returning the car.",
+        "fr": "Je viens rendre la voiture."
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Recoger y devolver",
       "text": {
         "es": "Todo ha ido bien.",
-        "en": "Everything was fine."
+        "en": "Everything was fine.",
+        "fr": "Tout s'est bien passé."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "¿Dónde hay una gasolinera?",
-        "en": "Where's the nearest petrol station?"
+        "en": "Where's the nearest petrol station?",
+        "fr": "Où est-ce qu'il y a une station-service ?"
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "Lleno, por favor.",
-        "en": "Fill it up, please."
+        "en": "Fill it up, please.",
+        "fr": "Le plein, s'il vous plaît."
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "Veinte euros de gasoil.",
-        "en": "Twenty euros of diesel."
+        "en": "Twenty euros of diesel.",
+        "fr": "Vingt euros de gazole."
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "Sin plomo noventa y cinco.",
-        "en": "Unleaded ninety-five."
+        "en": "Unleaded ninety-five.",
+        "fr": "Du sans-plomb quatre-vingt-quinze."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "He repostado en el surtidor tres.",
-        "en": "I was at pump three."
+        "en": "I was at pump three.",
+        "fr": "J'ai pris de l'essence à la pompe trois."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "¿Puedo mirar aquí la presión de las ruedas?",
-        "en": "Can I check my tyre pressure here?"
+        "en": "Can I check my tyre pressure here?",
+        "fr": "Est-ce que je peux vérifier la pression des pneus ici ?"
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "En la gasolinera",
       "text": {
         "es": "¿Venden aceite para el motor?",
-        "en": "Do you sell engine oil?"
+        "en": "Do you sell engine oil?",
+        "fr": "Vendez-vous de l'huile pour le moteur ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "¿Se puede aparcar aquí?",
-        "en": "Can I park here?"
+        "en": "Can I park here?",
+        "fr": "Est-ce qu'on peut se garer ici ?"
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "¿Dónde hay un aparcamiento?",
-        "en": "Where can I find a car park?"
+        "en": "Where can I find a car park?",
+        "fr": "Où est-ce qu'il y a un parking ?"
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "¿Cuánto cuesta una hora?",
-        "en": "How much is it for an hour?"
+        "en": "How much is it for an hour?",
+        "fr": "Combien coûte une heure ?"
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "Me han puesto una multa.",
-        "en": "I've got a parking ticket."
+        "en": "I've got a parking ticket.",
+        "fr": "J'ai eu une amende."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "El coche no arranca.",
-        "en": "The car won't start."
+        "en": "The car won't start.",
+        "fr": "La voiture ne démarre pas."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "Se me ha pinchado una rueda.",
-        "en": "I've got a flat tyre."
+        "en": "I've got a flat tyre.",
+        "fr": "J'ai un pneu crevé."
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "Me he quedado sin batería.",
-        "en": "The battery's dead."
+        "en": "The battery's dead.",
+        "fr": "Je n'ai plus de batterie."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "Se ha encendido una luz roja.",
-        "en": "A red light has come on."
+        "en": "A red light has come on.",
+        "fr": "Un voyant rouge s'est allumé."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "Hace un ruido raro.",
-        "en": "It's making a strange noise."
+        "en": "It's making a strange noise.",
+        "fr": "Elle fait un bruit bizarre."
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "He tenido un pequeño golpe.",
-        "en": "I've had a minor accident."
+        "en": "I've had a minor accident.",
+        "fr": "J'ai eu un petit accrochage."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "¿Pueden enviar una grúa?",
-        "en": "Can you send a tow truck?"
+        "en": "Can you send a tow truck?",
+        "fr": "Pouvez-vous envoyer une dépanneuse ?"
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Aparcar, multas y averías",
       "text": {
         "es": "Estoy en la autopista, en el kilómetro treinta.",
-        "en": "I'm on the motorway, at kilometre thirty."
+        "en": "I'm on the motorway, at kilometre thirty.",
+        "fr": "Je suis sur l'autoroute, au kilomètre trente."
       }
     }
   ]

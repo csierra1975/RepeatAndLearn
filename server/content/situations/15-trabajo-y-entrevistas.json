@@ -11,7 +11,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "Estoy buscando trabajo.",
-        "en": "I'm looking for a job."
+        "en": "I'm looking for a job.",
+        "fr": "Je cherche du travail."
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "He visto su oferta en internet.",
-        "en": "I saw your advert online."
+        "en": "I saw your advert online.",
+        "fr": "J'ai vu votre annonce sur Internet."
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "¿Sigue libre el puesto?",
-        "en": "Is the position still open?"
+        "en": "Is the position still open?",
+        "fr": "Est-ce que le poste est toujours libre ?"
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "Le envío mi currículum.",
-        "en": "I'm sending you my CV."
+        "en": "I'm sending you my CV.",
+        "fr": "Je vous envoie mon CV."
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "¿Es a jornada completa o parcial?",
-        "en": "Is it full-time or part-time?"
+        "en": "Is it full-time or part-time?",
+        "fr": "C'est à temps plein ou à temps partiel ?"
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "¿Cuál es el horario?",
-        "en": "What are the working hours?"
+        "en": "What are the working hours?",
+        "fr": "Quels sont les horaires ?"
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Buscar trabajo",
       "text": {
         "es": "¿Cuándo sería la entrevista?",
-        "en": "When would the interview be?"
+        "en": "When would the interview be?",
+        "fr": "Quand aurait lieu l'entretien ?"
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Hábleme de usted.",
-        "en": "Tell me about yourself."
+        "en": "Tell me about yourself.",
+        "fr": "Parlez-moi de vous."
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Qué experiencia tiene?",
-        "en": "What experience do you have?"
+        "en": "What experience do you have?",
+        "fr": "Quelle expérience avez-vous ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "La entrevista",
       "text": {
         "es": "He trabajado cinco años de camarero.",
-        "en": "I worked as a waiter for five years."
+        "en": "I worked as a waiter for five years.",
+        "fr": "J'ai travaillé cinq ans comme serveur."
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Estudié administración de empresas.",
-        "en": "I studied business administration."
+        "en": "I studied business administration.",
+        "fr": "J'ai fait des études de gestion."
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Por qué quiere trabajar aquí?",
-        "en": "Why do you want to work here?"
+        "en": "Why do you want to work here?",
+        "fr": "Pourquoi voulez-vous travailler ici ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Me interesa mucho este sector.",
-        "en": "I'm very interested in this field."
+        "en": "I'm very interested in this field.",
+        "fr": "Ce secteur m'intéresse beaucoup."
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Cuáles son sus puntos fuertes?",
-        "en": "What are your strengths?"
+        "en": "What are your strengths?",
+        "fr": "Quels sont vos points forts ?"
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Soy una persona organizada y puntual.",
-        "en": "I'm organised and punctual."
+        "en": "I'm organised and punctual.",
+        "fr": "Je suis une personne organisée et ponctuelle."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Se me da bien trabajar en equipo.",
-        "en": "I'm good at working in a team."
+        "en": "I'm good at working in a team.",
+        "fr": "Je suis à l'aise dans le travail en équipe."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Aprendo rápido.",
-        "en": "I'm a quick learner."
+        "en": "I'm a quick learner.",
+        "fr": "J'apprends vite."
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Por qué dejó su último trabajo?",
-        "en": "Why did you leave your last job?"
+        "en": "Why did you leave your last job?",
+        "fr": "Pourquoi avez-vous quitté votre dernier emploi ?"
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Cuándo puede empezar?",
-        "en": "When can you start?"
+        "en": "When can you start?",
+        "fr": "Quand pouvez-vous commencer ?"
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Puedo empezar el lunes.",
-        "en": "I can start on Monday."
+        "en": "I can start on Monday.",
+        "fr": "Je peux commencer lundi."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Cuál es el sueldo?",
-        "en": "What's the salary?"
+        "en": "What's the salary?",
+        "fr": "Quel est le salaire ?"
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "La entrevista",
       "text": {
         "es": "¿Tiene alguna pregunta?",
-        "en": "Do you have any questions?"
+        "en": "Do you have any questions?",
+        "fr": "Avez-vous des questions ?"
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "La entrevista",
       "text": {
         "es": "Ya le llamaremos.",
-        "en": "We'll be in touch."
+        "en": "We'll be in touch.",
+        "fr": "Nous vous rappellerons."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "En la oficina",
       "text": {
         "es": "Es mi primer día.",
-        "en": "It's my first day."
+        "en": "It's my first day.",
+        "fr": "C'est mon premier jour."
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "En la oficina",
       "text": {
         "es": "¿Dónde me siento?",
-        "en": "Where shall I sit?"
+        "en": "Where shall I sit?",
+        "fr": "Où est-ce que je m'assois ?"
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "En la oficina",
       "text": {
         "es": "¿Me puede explicar cómo funciona esto?",
-        "en": "Could you show me how this works?"
+        "en": "Could you show me how this works?",
+        "fr": "Pouvez-vous m'expliquer comment ça marche ?"
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "En la oficina",
       "text": {
         "es": "¿Para cuándo lo necesita?",
-        "en": "When do you need it by?"
+        "en": "When do you need it by?",
+        "fr": "Vous en avez besoin pour quand ?"
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "En la oficina",
       "text": {
         "es": "Lo tendré listo mañana.",
-        "en": "I'll have it ready tomorrow."
+        "en": "I'll have it ready tomorrow.",
+        "fr": "Ce sera prêt demain."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "En la oficina",
       "text": {
         "es": "Voy un poco retrasado con el informe.",
-        "en": "I'm a bit behind with the report."
+        "en": "I'm a bit behind with the report.",
+        "fr": "J'ai un peu de retard sur le rapport."
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "En la oficina",
       "text": {
         "es": "¿Me puedes echar una mano?",
-        "en": "Can you give me a hand?"
+        "en": "Can you give me a hand?",
+        "fr": "Tu peux me donner un coup de main ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "En la oficina",
       "text": {
         "es": "La impresora no funciona.",
-        "en": "The printer isn't working."
+        "en": "The printer isn't working.",
+        "fr": "L'imprimante ne marche pas."
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "En la oficina",
       "text": {
         "es": "Voy a hacer una pausa.",
-        "en": "I'm going to take a break."
+        "en": "I'm going to take a break.",
+        "fr": "Je vais faire une pause."
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "En la oficina",
       "text": {
         "es": "Hoy no puedo ir, estoy enfermo.",
-        "en": "I can't come in today, I'm ill."
+        "en": "I can't come in today, I'm ill.",
+        "fr": "Je ne peux pas venir aujourd'hui, je suis malade."
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "En la oficina",
       "text": {
         "es": "¿Puedo salir antes hoy?",
-        "en": "Can I leave early today?"
+        "en": "Can I leave early today?",
+        "fr": "Est-ce que je peux partir plus tôt aujourd'hui ?"
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "En la oficina",
       "text": {
         "es": "Quisiera pedir unos días de vacaciones.",
-        "en": "I'd like to book some time off."
+        "en": "I'd like to book some time off.",
+        "fr": "Je voudrais poser quelques jours de congé."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Tenemos una reunión a las once.",
-        "en": "We have a meeting at eleven."
+        "en": "We have a meeting at eleven.",
+        "fr": "Nous avons une réunion à onze heures."
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "¿Podemos aplazar la reunión?",
-        "en": "Can we put the meeting off?"
+        "en": "Can we put the meeting off?",
+        "fr": "Pouvons-nous reporter la réunion ?"
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "¿Empezamos?",
-        "en": "Shall we start?"
+        "en": "Shall we start?",
+        "fr": "On commence ?"
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "¿Me oís bien?",
-        "en": "Can you all hear me?"
+        "en": "Can you all hear me?",
+        "fr": "Vous m'entendez bien ?"
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Voy a compartir la pantalla.",
-        "en": "I'm going to share my screen."
+        "en": "I'm going to share my screen.",
+        "fr": "Je vais partager mon écran."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Perdona que te interrumpa.",
-        "en": "Sorry to interrupt."
+        "en": "Sorry to interrupt.",
+        "fr": "Excuse-moi de t'interrompre."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "¿Puedes ampliar ese punto?",
-        "en": "Could you expand on that point?"
+        "en": "Could you expand on that point?",
+        "fr": "Tu peux développer ce point ?"
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Me parece una buena idea.",
-        "en": "I think that's a good idea."
+        "en": "I think that's a good idea.",
+        "fr": "Je trouve que c'est une bonne idée."
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Yo lo haría de otra manera.",
-        "en": "I'd do it differently."
+        "en": "I'd do it differently.",
+        "fr": "Moi, je le ferais autrement."
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Quedamos en eso.",
-        "en": "That's agreed, then."
+        "en": "That's agreed, then.",
+        "fr": "On fait comme ça."
       }
     },
     {
@@ -371,7 +416,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Te envío un resumen por correo.",
-        "en": "I'll email you a summary."
+        "en": "I'll email you a summary.",
+        "fr": "Je t'envoie un résumé par e-mail."
       }
     },
     {
@@ -379,7 +425,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Adjunto el documento.",
-        "en": "Please find the document attached."
+        "en": "Please find the document attached.",
+        "fr": "Vous trouverez le document en pièce jointe."
       }
     },
     {
@@ -387,7 +434,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Quedo a la espera de su respuesta.",
-        "en": "I look forward to hearing from you."
+        "en": "I look forward to hearing from you.",
+        "fr": "Dans l'attente de votre réponse."
       }
     },
     {
@@ -395,7 +443,8 @@
       "section": "Reuniones y correos",
       "text": {
         "es": "Un saludo.",
-        "en": "Kind regards."
+        "en": "Kind regards.",
+        "fr": "Cordialement."
       }
     }
   ]

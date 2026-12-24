@@ -6,7 +6,7 @@ import { authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
 import { noDictionary, type Dictionary } from './dictionary.js';
 import { notebookRoutes, type DescribeItem } from './notebook.js';
-import { grammarRoutes, grammarItem } from './grammar.js';
+import { grammarRoutes, grammarItem, type Target } from './grammar.js';
 import { matchText } from './grammar-match.js';
 import { courseRoutes } from './courses.js';
 import { learningRoutes } from './learnings.js';
@@ -74,10 +74,10 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   practiceRoutes(app, db, recognizer, translator);
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
-  app.get<{ Querystring: { text: string } }>(
+  app.get<{ Querystring: { text: string; lang: Target } }>(
     '/api/grammar/match',
-    { schema: { querystring: { type: 'object', required: ['text'], properties: { text: { type: 'string', maxLength: 500 } } } } },
-    async (request) => matchText(request.query.text),
+    { schema: { querystring: { type: 'object', required: ['text'], properties: { text: { type: 'string', maxLength: 500 }, lang: { type: 'string', enum: ['en', 'fr'], default: 'en' } } } } },
+    async (request) => matchText(request.query.text, request.query.lang),
   );
   learningRoutes(app, db);
   courseRoutes(app, db);

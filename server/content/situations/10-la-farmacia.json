@@ -11,7 +11,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "¿Tiene algo para el dolor de cabeza?",
-        "en": "Do you have anything for a headache?"
+        "en": "Do you have anything for a headache?",
+        "fr": "Avez-vous quelque chose contre le mal de tête ?"
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Necesito algo para la tos.",
-        "en": "I need something for a cough."
+        "en": "I need something for a cough.",
+        "fr": "J'ai besoin de quelque chose contre la toux."
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "¿Qué me recomienda para el resfriado?",
-        "en": "What do you recommend for a cold?"
+        "en": "What do you recommend for a cold?",
+        "fr": "Qu'est-ce que vous me conseillez pour le rhume ?"
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Tengo ardor de estómago.",
-        "en": "I've got heartburn."
+        "en": "I've got heartburn.",
+        "fr": "J'ai des brûlures d'estomac."
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Algo para la alergia, por favor.",
-        "en": "Something for hay fever, please."
+        "en": "Something for hay fever, please.",
+        "fr": "Quelque chose contre l'allergie, s'il vous plaît."
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Me ha picado un insecto.",
-        "en": "I've been bitten by an insect."
+        "en": "I've been bitten by an insect.",
+        "fr": "Je me suis fait piquer par un insecte."
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Me he quemado con el sol.",
-        "en": "I've got sunburn."
+        "en": "I've got sunburn.",
+        "fr": "J'ai pris un coup de soleil."
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Tengo una ampolla en el pie.",
-        "en": "I've got a blister on my foot."
+        "en": "I've got a blister on my foot.",
+        "fr": "J'ai une ampoule au pied."
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Me he cortado el dedo.",
-        "en": "I've cut my finger."
+        "en": "I've cut my finger.",
+        "fr": "Je me suis coupé le doigt."
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "¿Es para usted?",
-        "en": "Is it for you?"
+        "en": "Is it for you?",
+        "fr": "C'est pour vous ?"
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "Es para mi hijo de seis años.",
-        "en": "It's for my six-year-old son."
+        "en": "It's for my six-year-old son.",
+        "fr": "C'est pour mon fils de six ans."
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Pedir algo para un síntoma",
       "text": {
         "es": "¿Tiene otros síntomas?",
-        "en": "Do you have any other symptoms?"
+        "en": "Do you have any other symptoms?",
+        "fr": "Avez-vous d'autres symptômes ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Recetas",
       "text": {
         "es": "Vengo con esta receta.",
-        "en": "I've got a prescription."
+        "en": "I've got a prescription.",
+        "fr": "Je viens avec cette ordonnance."
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Recetas",
       "text": {
         "es": "¿Necesito receta para esto?",
-        "en": "Do I need a prescription for this?"
+        "en": "Do I need a prescription for this?",
+        "fr": "Est-ce qu'il faut une ordonnance pour ça ?"
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Recetas",
       "text": {
         "es": "Sin receta no se lo puedo vender.",
-        "en": "I can't sell it to you without a prescription."
+        "en": "I can't sell it to you without a prescription.",
+        "fr": "Je ne peux pas vous le vendre sans ordonnance."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Recetas",
       "text": {
         "es": "Se me han acabado las pastillas.",
-        "en": "I've run out of my tablets."
+        "en": "I've run out of my tablets.",
+        "fr": "Je n'ai plus de comprimés."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Recetas",
       "text": {
         "es": "¿Tienen el genérico?",
-        "en": "Do you have the generic version?"
+        "en": "Do you have the generic version?",
+        "fr": "Avez-vous le générique ?"
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Recetas",
       "text": {
         "es": "No nos queda. Lo tendremos esta tarde.",
-        "en": "We're out of stock. It'll be in this afternoon."
+        "en": "We're out of stock. It'll be in this afternoon.",
+        "fr": "Nous n'en avons plus. Nous l'aurons cet après-midi."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Recetas",
       "text": {
         "es": "¿Me lo puede pedir?",
-        "en": "Could you order it for me?"
+        "en": "Could you order it for me?",
+        "fr": "Pouvez-vous me le commander ?"
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Recetas",
       "text": {
         "es": "¿Dónde hay una farmacia de guardia?",
-        "en": "Where's the duty chemist?"
+        "en": "Where's the duty chemist?",
+        "fr": "Où y a-t-il une pharmacie de garde ?"
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "¿Cómo se toma?",
-        "en": "How do I take it?"
+        "en": "How do I take it?",
+        "fr": "Comment ça se prend ?"
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "¿Cuántas veces al día?",
-        "en": "How many times a day?"
+        "en": "How many times a day?",
+        "fr": "Combien de fois par jour ?"
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "Tres veces al día, después de las comidas.",
-        "en": "Three times a day, after meals."
+        "en": "Three times a day, after meals.",
+        "fr": "Trois fois par jour, après les repas."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "En ayunas.",
-        "en": "On an empty stomach."
+        "en": "On an empty stomach.",
+        "fr": "À jeun."
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "Antes de acostarse.",
-        "en": "Before going to bed."
+        "en": "Before going to bed.",
+        "fr": "Avant de se coucher."
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "Disuélvalo en un vaso de agua.",
-        "en": "Dissolve it in a glass of water."
+        "en": "Dissolve it in a glass of water.",
+        "fr": "Faites-le dissoudre dans un verre d'eau."
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "Aplíquese la crema dos veces al día.",
-        "en": "Apply the cream twice a day."
+        "en": "Apply the cream twice a day.",
+        "fr": "Appliquez la crème deux fois par jour."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "No tome más de cuatro al día.",
-        "en": "Don't take more than four a day."
+        "en": "Don't take more than four a day.",
+        "fr": "N'en prenez pas plus de quatre par jour."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "¿Tiene efectos secundarios?",
-        "en": "Does it have any side effects?"
+        "en": "Does it have any side effects?",
+        "fr": "Est-ce qu'il y a des effets secondaires ?"
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "Puede darle sueño.",
-        "en": "It may make you drowsy."
+        "en": "It may make you drowsy.",
+        "fr": "Il peut vous donner envie de dormir."
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "¿Puedo tomarlo con alcohol?",
-        "en": "Can I take it with alcohol?"
+        "en": "Can I take it with alcohol?",
+        "fr": "Est-ce que je peux le prendre avec de l'alcool ?"
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Cómo tomarlo",
       "text": {
         "es": "Si sigue igual, vaya al médico.",
-        "en": "If it doesn't clear up, see a doctor."
+        "en": "If it doesn't clear up, see a doctor.",
+        "fr": "Si ça ne passe pas, allez voir un médecin."
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Una caja de tiritas.",
-        "en": "A box of plasters."
+        "en": "A box of plasters.",
+        "fr": "Une boîte de pansements."
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Unas vendas y gasas.",
-        "en": "Some bandages and gauze."
+        "en": "Some bandages and gauze.",
+        "fr": "Des bandes et des compresses."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Un termómetro.",
-        "en": "A thermometer."
+        "en": "A thermometer.",
+        "fr": "Un thermomètre."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Crema solar de factor cincuenta.",
-        "en": "Factor fifty sun cream."
+        "en": "Factor fifty sun cream.",
+        "fr": "De la crème solaire indice cinquante."
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Un repelente de mosquitos.",
-        "en": "A mosquito repellent."
+        "en": "A mosquito repellent.",
+        "fr": "Un répulsif contre les moustiques."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Suero para los ojos.",
-        "en": "Saline solution for the eyes."
+        "en": "Saline solution for the eyes.",
+        "fr": "Du sérum physiologique pour les yeux."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Pasta y cepillo de dientes.",
-        "en": "Toothpaste and a toothbrush."
+        "en": "Toothpaste and a toothbrush.",
+        "fr": "Du dentifrice et une brosse à dents."
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Pañales y toallitas.",
-        "en": "Nappies and wipes."
+        "en": "Nappies and wipes.",
+        "fr": "Des couches et des lingettes."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Compresas y tampones.",
-        "en": "Sanitary towels and tampons."
+        "en": "Sanitary towels and tampons.",
+        "fr": "Des serviettes hygiéniques et des tampons."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Un jarabe para niños.",
-        "en": "A syrup for children."
+        "en": "A syrup for children.",
+        "fr": "Un sirop pour enfants."
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "Otros productos",
       "text": {
         "es": "Pastillas para el mareo.",
-        "en": "Travel sickness tablets."
+        "en": "Travel sickness tablets.",
+        "fr": "Des comprimés contre le mal des transports."
       }
     }
   ]

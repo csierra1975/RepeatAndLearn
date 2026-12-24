@@ -11,7 +11,8 @@
       "section": "Preguntar",
       "text": {
         "es": "Perdone, ¿me puede ayudar?",
-        "en": "Excuse me, could you help me?"
+        "en": "Excuse me, could you help me?",
+        "fr": "Excusez-moi, vous pouvez m'aider ?"
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Preguntar",
       "text": {
         "es": "Me he perdido.",
-        "en": "I'm lost."
+        "en": "I'm lost.",
+        "fr": "Je suis perdu."
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Preguntar",
       "text": {
         "es": "No soy de aquí.",
-        "en": "I'm not from around here."
+        "en": "I'm not from around here.",
+        "fr": "Je ne suis pas d'ici."
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Cómo se va a la plaza Mayor?",
-        "en": "How do I get to the main square?"
+        "en": "How do I get to the main square?",
+        "fr": "Comment va-t-on à la grande place ?"
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Dónde está la estación de tren?",
-        "en": "Where's the railway station?"
+        "en": "Where's the railway station?",
+        "fr": "Où est la gare ?"
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Hay una farmacia por aquí cerca?",
-        "en": "Is there a chemist's near here?"
+        "en": "Is there a chemist's near here?",
+        "fr": "Est-ce qu'il y a une pharmacie près d'ici ?"
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Sabe dónde está esta calle?",
-        "en": "Do you know where this street is?"
+        "en": "Do you know where this street is?",
+        "fr": "Savez-vous où se trouve cette rue ?"
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Preguntar",
       "text": {
         "es": "Estoy buscando el museo.",
-        "en": "I'm looking for the museum."
+        "en": "I'm looking for the museum.",
+        "fr": "Je cherche le musée."
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Está muy lejos?",
-        "en": "Is it far?"
+        "en": "Is it far?",
+        "fr": "C'est très loin ?"
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Se puede ir andando?",
-        "en": "Can I walk there?"
+        "en": "Can I walk there?",
+        "fr": "On peut y aller à pied ?"
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Cuánto se tarda a pie?",
-        "en": "How long does it take on foot?"
+        "en": "How long does it take on foot?",
+        "fr": "Combien de temps faut-il à pied ?"
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Voy bien para la catedral?",
-        "en": "Is this the right way to the cathedral?"
+        "en": "Is this the right way to the cathedral?",
+        "fr": "C'est bien la direction de la cathédrale ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "Preguntar",
       "text": {
         "es": "¿Me lo puede señalar en el mapa?",
-        "en": "Could you show me on the map?"
+        "en": "Could you show me on the map?",
+        "fr": "Vous pouvez me le montrer sur le plan ?"
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Siga todo recto.",
-        "en": "Go straight on."
+        "en": "Go straight on.",
+        "fr": "Continuez tout droit."
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Gire a la derecha.",
-        "en": "Turn right."
+        "en": "Turn right.",
+        "fr": "Tournez à droite."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Gire a la izquierda en el semáforo.",
-        "en": "Turn left at the traffic lights."
+        "en": "Turn left at the traffic lights.",
+        "fr": "Tournez à gauche au feu."
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Tome la segunda calle a la derecha.",
-        "en": "Take the second street on the right."
+        "en": "Take the second street on the right.",
+        "fr": "Prenez la deuxième rue à droite."
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Cruce la calle por el paso de peatones.",
-        "en": "Cross the road at the zebra crossing."
+        "en": "Cross the road at the zebra crossing.",
+        "fr": "Traversez la rue au passage piéton."
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Al llegar a la rotonda, siga de frente.",
-        "en": "At the roundabout, carry straight on."
+        "en": "At the roundabout, carry straight on.",
+        "fr": "Au rond-point, continuez tout droit."
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Está al final de la calle.",
-        "en": "It's at the end of the street."
+        "en": "It's at the end of the street.",
+        "fr": "C'est au bout de la rue."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Está en la esquina.",
-        "en": "It's on the corner."
+        "en": "It's on the corner.",
+        "fr": "C'est au coin de la rue."
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Está enfrente del banco.",
-        "en": "It's opposite the bank."
+        "en": "It's opposite the bank.",
+        "fr": "C'est en face de la banque."
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Está al lado del supermercado.",
-        "en": "It's next to the supermarket."
+        "en": "It's next to the supermarket.",
+        "fr": "C'est à côté du supermarché."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Está detrás de la iglesia.",
-        "en": "It's behind the church."
+        "en": "It's behind the church.",
+        "fr": "C'est derrière l'église."
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Está entre el cine y la cafetería.",
-        "en": "It's between the cinema and the café."
+        "en": "It's between the cinema and the café.",
+        "fr": "C'est entre le cinéma et le café."
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Suba las escaleras.",
-        "en": "Go up the stairs."
+        "en": "Go up the stairs.",
+        "fr": "Montez les escaliers."
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Baje hasta el río.",
-        "en": "Go down to the river."
+        "en": "Go down to the river.",
+        "fr": "Descendez jusqu'à la rivière."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "Son unos diez minutos andando.",
-        "en": "It's about a ten-minute walk."
+        "en": "It's about a ten-minute walk.",
+        "fr": "C'est à dix minutes à pied environ."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Entender las indicaciones",
       "text": {
         "es": "No tiene pérdida.",
-        "en": "You can't miss it."
+        "en": "You can't miss it.",
+        "fr": "Vous ne pouvez pas le rater."
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "¿Puede repetirlo, por favor?",
-        "en": "Could you say that again, please?"
+        "en": "Could you say that again, please?",
+        "fr": "Pouvez-vous répéter, s'il vous plaît ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "¿Puede hablar más despacio?",
-        "en": "Could you speak more slowly?"
+        "en": "Could you speak more slowly?",
+        "fr": "Pouvez-vous parler plus lentement ?"
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "¿A la derecha o a la izquierda?",
-        "en": "Right or left?"
+        "en": "Right or left?",
+        "fr": "À droite ou à gauche ?"
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "Entonces, ¿primero todo recto?",
-        "en": "So, straight on first?"
+        "en": "So, straight on first?",
+        "fr": "Alors, d'abord tout droit ?"
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "Se ha equivocado de dirección.",
-        "en": "You're going the wrong way."
+        "en": "You're going the wrong way.",
+        "fr": "Vous vous êtes trompé de direction."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "Tiene que dar la vuelta.",
-        "en": "You need to turn back."
+        "en": "You need to turn back.",
+        "fr": "Vous devez faire demi-tour."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "Yo voy para allí, le acompaño.",
-        "en": "I'm going that way, I'll take you."
+        "en": "I'm going that way, I'll take you.",
+        "fr": "Je vais par là, je vous accompagne."
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "Lo siento, no lo sé.",
-        "en": "Sorry, I don't know."
+        "en": "Sorry, I don't know.",
+        "fr": "Désolé, je ne sais pas."
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "Muchas gracias por su ayuda.",
-        "en": "Thank you very much for your help."
+        "en": "Thank you very much for your help.",
+        "fr": "Merci beaucoup pour votre aide."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "Aclarar y dar las gracias",
       "text": {
         "es": "De nada, que vaya bien.",
-        "en": "You're welcome, have a good one."
+        "en": "You're welcome, have a good one.",
+        "fr": "De rien, bonne journée."
       }
     }
   ]

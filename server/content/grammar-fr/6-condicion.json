@@ -1,0 +1,282 @@
+{
+ "id": "condicion",
+ "name": "Condición y subjuntivo",
+ "summary": "si, condicional, que + subjuntivo",
+ "topics": [
+  {
+   "id": "fr-si-present",
+   "title": "Si + presente",
+   "level": "A2–B1",
+   "summary": "Una condición posible.",
+   "when": [
+    "Para lo que pasará si se cumple algo. Tras {si} nunca hay futuro."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{si} + presente, futuro"
+    ],
+    [
+     "Con orden",
+     "{Si tu as froid, ferme la fenêtre.}"
+    ],
+    [
+     "Ante {il}",
+     "{s'il pleut · si elle vient}"
+    ]
+   ],
+   "examples": [
+    [
+     "S'il pleut, nous resterons à la maison.",
+     "Si llueve, nos quedaremos en casa."
+    ],
+    [
+     "Si tu veux, on peut partir.",
+     "Si quieres, podemos irnos."
+    ],
+    [
+     "Si vous avez un problème, appelez-moi.",
+     "Si tienen algún problema, llámenme."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Si tu viendras, je serai content.",
+     "Si tu viens, je serai content.",
+     "Tras {si}, presente."
+    ],
+    [
+     "si il pleut",
+     "s'il pleut",
+     "{Si} solo pierde la {i} ante {il} e {ils}."
+    ]
+   ],
+   "related": [
+    "fr-si-imparfait",
+    "fr-futur-simple"
+   ]
+  },
+  {
+   "id": "fr-conditionnel",
+   "title": "Condicional",
+   "level": "A2–B1",
+   "summary": "Haría, podría, me gustaría.",
+   "when": [
+    "Para pedir con cortesía, desear, aconsejar e imaginar.",
+    "Tiene la raíz del futuro y las terminaciones del imperfecto."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{je parlerais · tu parlerais · il parlerait · nous parlerions · vous parleriez · ils parleraient}"
+    ],
+    [
+     "Irregulares",
+     "{je serais · j'aurais · j'irais · je ferais · je pourrais · je voudrais · je devrais}"
+    ],
+    [
+     "Consejo",
+     "{Tu devrais dormir.}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'aimerais visiter le Québec.",
+     "Me gustaría visitar Quebec."
+    ],
+    [
+     "Tu devrais te reposer.",
+     "Deberías descansar."
+    ],
+    [
+     "Pourriez-vous répéter ?",
+     "¿Podría repetirlo?"
+    ],
+    [
+     "À ta place, je partirais.",
+     "Yo en tu lugar me iría."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je voudrai un café.",
+     "Je voudrais un café.",
+     "{Voudrai} es futuro; la cortesía pide {voudrais}."
+    ],
+    [
+     "Moi aimerait",
+     "Moi, j'aimerais",
+     "No es como «me gustaría»: el sujeto es {je}."
+    ]
+   ],
+   "related": [
+    "fr-politesse",
+    "fr-si-imparfait",
+    "fr-futur-simple"
+   ]
+  },
+  {
+   "id": "fr-si-imparfait",
+   "title": "Si + imperfecto",
+   "level": "B1",
+   "summary": "Si tuviera, haría.",
+   "when": [
+    "Para imaginar algo que no es real ahora. Donde el español pone «tuviera», el francés pone imperfecto."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{si} + imperfecto, condicional"
+    ],
+    [
+     "Ejemplo",
+     "{Si j'avais le temps, je viendrais.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Si j'avais de l'argent, je voyagerais.",
+     "Si tuviera dinero, viajaría."
+    ],
+    [
+     "Si j'étais toi, j'accepterais.",
+     "Si yo fuera tú, aceptaría."
+    ],
+    [
+     "Que ferais-tu si tu gagnais ?",
+     "¿Qué harías si ganaras?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Si j'aurais le temps, je viendrais.",
+     "Si j'avais le temps, je viendrais.",
+     "Tras {si} nunca va el condicional."
+    ],
+    [
+     "Si j'aie le temps",
+     "Si j'ai le temps",
+     "Tras {si} tampoco va el subjuntivo."
+    ]
+   ],
+   "related": [
+    "fr-conditionnel",
+    "fr-si-present",
+    "fr-si-passe"
+   ]
+  },
+  {
+   "id": "fr-subjonctif",
+   "title": "Subjuntivo: formas",
+   "level": "B1",
+   "summary": "Que je fasse, que tu viennes.",
+   "when": [
+    "Aparece tras {que}, cuando se expresa un deseo, una emoción, una duda o una necesidad.",
+    "Se forma con la raíz de {ils} en presente. {Nous} y {vous} son como el imperfecto."
+   ],
+   "form": [
+    [
+     "Terminaciones",
+     "{-e · -es · -e · -ions · -iez · -ent}"
+    ],
+    [
+     "Ejemplo",
+     "{que je vienne · que nous venions · qu'ils viennent}"
+    ],
+    [
+     "Irregulares",
+     "{que je sois · que j'aie · que j'aille · que je fasse · que je puisse · que je sache · que je veuille}"
+    ]
+   ],
+   "examples": [
+    [
+     "Il faut que je parte.",
+     "Tengo que irme."
+    ],
+    [
+     "Je veux que tu viennes.",
+     "Quiero que vengas."
+    ],
+    [
+     "Il est possible qu'il pleuve.",
+     "Es posible que llueva."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Il faut que tu fais attention.",
+     "Il faut que tu fasses attention.",
+     "{Il faut que} lleva subjuntivo."
+    ],
+    [
+     "Je veux que je parte.",
+     "Je veux partir.",
+     "Si el sujeto es el mismo, infinitivo."
+    ]
+   ],
+   "related": [
+    "fr-subjonctif-emplois",
+    "fr-falloir",
+    "irregulares"
+   ]
+  },
+  {
+   "id": "fr-subjonctif-emplois",
+   "title": "¿Subjuntivo o indicativo?",
+   "level": "B1–B2",
+   "summary": "En qué no coincide con el español.",
+   "when": [
+    "Suele coincidir con el español, con dos diferencias: tras {espérer que} va el indicativo, y tras {quand} con sentido futuro, el futuro.",
+    "{Je ne pense pas que} admite subjuntivo; {je pense que}, no."
+   ],
+   "form": [
+    [
+     "Con subjuntivo",
+     "{vouloir que · avoir peur que · être content que · il faut que · douter que}"
+    ],
+    [
+     "Conjunciones",
+     "{pour que · avant que · bien que · sans que · à condition que · jusqu'à ce que}"
+    ],
+    [
+     "Con indicativo",
+     "{espérer que · penser que · croire que · après que · pendant que}"
+    ]
+   ],
+   "examples": [
+    [
+     "J'espère que tu vas bien.",
+     "Espero que estés bien."
+    ],
+    [
+     "Je suis content que tu sois là.",
+     "Me alegro de que estés aquí."
+    ],
+    [
+     "Bien qu'il soit tard, je reste.",
+     "Aunque es tarde, me quedo."
+    ],
+    [
+     "Je ne crois pas qu'il vienne.",
+     "No creo que venga."
+    ]
+   ],
+   "mistakes": [
+    [
+     "J'espère que tu sois bien.",
+     "J'espère que tu vas bien.",
+     "{Espérer que} lleva indicativo."
+    ],
+    [
+     "Quand tu viennes, on mangera.",
+     "Quand tu viendras, on mangera.",
+     "Tras {quand}, futuro."
+    ]
+   ],
+   "related": [
+    "fr-subjonctif",
+    "fr-concession"
+   ]
+  }
+ ]
+}

@@ -11,7 +11,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "Un billete para Sevilla, por favor.",
-        "en": "A ticket to Seville, please."
+        "en": "A ticket to Seville, please.",
+        "fr": "Un billet pour Séville, s'il vous plaît."
       }
     },
     {
@@ -19,7 +20,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "¿Solo ida o ida y vuelta?",
-        "en": "Single or return?"
+        "en": "Single or return?",
+        "fr": "Un aller simple ou un aller-retour ?"
       }
     },
     {
@@ -27,7 +29,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "Ida y vuelta, volviendo el domingo.",
-        "en": "A return, coming back on Sunday."
+        "en": "A return, coming back on Sunday.",
+        "fr": "Un aller-retour, avec retour dimanche."
       }
     },
     {
@@ -35,7 +38,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "¿Cuánto cuesta un billete sencillo?",
-        "en": "How much is a single ticket?"
+        "en": "How much is a single ticket?",
+        "fr": "Combien coûte un aller simple ?"
       }
     },
     {
@@ -43,7 +47,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "¿Hay descuento para estudiantes?",
-        "en": "Is there a student discount?"
+        "en": "Is there a student discount?",
+        "fr": "Est-ce qu'il y a une réduction pour les étudiants ?"
       }
     },
     {
@@ -51,7 +56,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "¿Hay algún abono para varios días?",
-        "en": "Is there a pass for several days?"
+        "en": "Is there a pass for several days?",
+        "fr": "Est-ce qu'il y a un forfait pour plusieurs jours ?"
       }
     },
     {
@@ -59,7 +65,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "Quisiera reservar un asiento.",
-        "en": "I'd like to reserve a seat."
+        "en": "I'd like to reserve a seat.",
+        "fr": "Je voudrais réserver une place."
       }
     },
     {
@@ -67,7 +74,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "¿Dónde puedo sacar los billetes?",
-        "en": "Where can I buy tickets?"
+        "en": "Where can I buy tickets?",
+        "fr": "Où est-ce que je peux acheter les billets ?"
       }
     },
     {
@@ -75,7 +83,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "La máquina no me devuelve el cambio.",
-        "en": "The machine hasn't given me my change."
+        "en": "The machine hasn't given me my change.",
+        "fr": "La machine ne me rend pas la monnaie."
       }
     },
     {
@@ -83,7 +92,8 @@
       "section": "Comprar el billete",
       "text": {
         "es": "¿Puedo pagar al conductor?",
-        "en": "Can I pay the driver?"
+        "en": "Can I pay the driver?",
+        "fr": "Est-ce que je peux payer le conducteur ?"
       }
     },
     {
@@ -91,7 +101,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿A qué hora sale el próximo tren?",
-        "en": "What time is the next train?"
+        "en": "What time is the next train?",
+        "fr": "À quelle heure part le prochain train ?"
       }
     },
     {
@@ -99,7 +110,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿De qué andén sale?",
-        "en": "Which platform does it leave from?"
+        "en": "Which platform does it leave from?",
+        "fr": "De quel quai part-il ?"
       }
     },
     {
@@ -107,7 +119,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿Cuánto tarda en llegar?",
-        "en": "How long does it take?"
+        "en": "How long does it take?",
+        "fr": "Combien de temps dure le trajet ?"
       }
     },
     {
@@ -115,7 +128,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿Es directo o hay que hacer transbordo?",
-        "en": "Is it direct or do I have to change?"
+        "en": "Is it direct or do I have to change?",
+        "fr": "C'est direct ou il faut changer ?"
       }
     },
     {
@@ -123,7 +137,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "Tiene que cambiar en la próxima estación.",
-        "en": "You need to change at the next station."
+        "en": "You need to change at the next station.",
+        "fr": "Vous devez changer à la prochaine gare."
       }
     },
     {
@@ -131,7 +146,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿Qué autobús va al centro?",
-        "en": "Which bus goes to the centre?"
+        "en": "Which bus goes to the centre?",
+        "fr": "Quel bus va au centre-ville ?"
       }
     },
     {
@@ -139,7 +155,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿Dónde está la parada?",
-        "en": "Where's the bus stop?"
+        "en": "Where's the bus stop?",
+        "fr": "Où est l'arrêt de bus ?"
       }
     },
     {
@@ -147,7 +164,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿Cada cuánto pasa?",
-        "en": "How often does it run?"
+        "en": "How often does it run?",
+        "fr": "Il passe tous les combien ?"
       }
     },
     {
@@ -155,7 +173,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "¿Qué línea de metro tengo que coger?",
-        "en": "Which underground line do I need?"
+        "en": "Which underground line do I need?",
+        "fr": "Quelle ligne de métro dois-je prendre ?"
       }
     },
     {
@@ -163,7 +182,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "He perdido el último autobús.",
-        "en": "I've missed the last bus."
+        "en": "I've missed the last bus.",
+        "fr": "J'ai raté le dernier bus."
       }
     },
     {
@@ -171,7 +191,8 @@
       "section": "En la estación y la parada",
       "text": {
         "es": "El tren con destino a Madrid lleva retraso.",
-        "en": "The train to Madrid is running late."
+        "en": "The train to Madrid is running late.",
+        "fr": "Le train à destination de Madrid a du retard."
       }
     },
     {
@@ -179,7 +200,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "¿Está libre este asiento?",
-        "en": "Is this seat free?"
+        "en": "Is this seat free?",
+        "fr": "Est-ce que cette place est libre ?"
       }
     },
     {
@@ -187,7 +209,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "Perdone, está sentado en mi sitio.",
-        "en": "Excuse me, you're in my seat."
+        "en": "Excuse me, you're in my seat.",
+        "fr": "Excusez-moi, vous êtes assis à ma place."
       }
     },
     {
@@ -195,7 +218,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "¿Para este tren en Córdoba?",
-        "en": "Does this train stop at Córdoba?"
+        "en": "Does this train stop at Córdoba?",
+        "fr": "Est-ce que ce train s'arrête à Cordoue ?"
       }
     },
     {
@@ -203,7 +227,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "¿Cuál es la próxima parada?",
-        "en": "What's the next stop?"
+        "en": "What's the next stop?",
+        "fr": "Quel est le prochain arrêt ?"
       }
     },
     {
@@ -211,7 +236,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "¿Me avisa cuando lleguemos?",
-        "en": "Could you tell me when we get there?"
+        "en": "Could you tell me when we get there?",
+        "fr": "Vous pouvez me prévenir quand on arrivera ?"
       }
     },
     {
@@ -219,7 +245,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "Me bajo en la siguiente.",
-        "en": "I'm getting off at the next one."
+        "en": "I'm getting off at the next one.",
+        "fr": "Je descends au prochain."
       }
     },
     {
@@ -227,7 +254,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "Billetes, por favor.",
-        "en": "Tickets, please."
+        "en": "Tickets, please.",
+        "fr": "Vos billets, s'il vous plaît."
       }
     },
     {
@@ -235,7 +263,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "Me he pasado de parada.",
-        "en": "I've missed my stop."
+        "en": "I've missed my stop.",
+        "fr": "J'ai raté mon arrêt."
       }
     },
     {
@@ -243,7 +272,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "¿Puedo abrir la ventana?",
-        "en": "Do you mind if I open the window?"
+        "en": "Do you mind if I open the window?",
+        "fr": "Je peux ouvrir la fenêtre ?"
       }
     },
     {
@@ -251,7 +281,8 @@
       "section": "Durante el trayecto",
       "text": {
         "es": "Siéntese usted, por favor.",
-        "en": "Please, have my seat."
+        "en": "Please, have my seat.",
+        "fr": "Asseyez-vous, je vous en prie."
       }
     },
     {
@@ -259,7 +290,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Está libre?",
-        "en": "Are you free?"
+        "en": "Are you free?",
+        "fr": "Vous êtes libre ?"
       }
     },
     {
@@ -267,7 +299,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Adónde vamos?",
-        "en": "Where to?"
+        "en": "Where to?",
+        "fr": "Où allons-nous ?"
       }
     },
     {
@@ -275,7 +308,8 @@
       "section": "En taxi",
       "text": {
         "es": "A esta dirección, por favor.",
-        "en": "To this address, please."
+        "en": "To this address, please.",
+        "fr": "À cette adresse, s'il vous plaît."
       }
     },
     {
@@ -283,7 +317,8 @@
       "section": "En taxi",
       "text": {
         "es": "Lléveme al aeropuerto, por favor.",
-        "en": "Take me to the airport, please."
+        "en": "Take me to the airport, please.",
+        "fr": "Emmenez-moi à l'aéroport, s'il vous plaît."
       }
     },
     {
@@ -291,7 +326,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Cuánto me costará más o menos?",
-        "en": "Roughly how much will it be?"
+        "en": "Roughly how much will it be?",
+        "fr": "Ça va me coûter combien, à peu près ?"
       }
     },
     {
@@ -299,7 +335,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Puede poner el taxímetro?",
-        "en": "Could you turn the meter on?"
+        "en": "Could you turn the meter on?",
+        "fr": "Pouvez-vous mettre le compteur ?"
       }
     },
     {
@@ -307,7 +344,8 @@
       "section": "En taxi",
       "text": {
         "es": "Tengo un poco de prisa.",
-        "en": "I'm in a bit of a hurry."
+        "en": "I'm in a bit of a hurry.",
+        "fr": "Je suis un peu pressé."
       }
     },
     {
@@ -315,7 +353,8 @@
       "section": "En taxi",
       "text": {
         "es": "Vaya más despacio, por favor.",
-        "en": "Please slow down."
+        "en": "Please slow down.",
+        "fr": "Allez moins vite, s'il vous plaît."
       }
     },
     {
@@ -323,7 +362,8 @@
       "section": "En taxi",
       "text": {
         "es": "Gire a la izquierda en la esquina.",
-        "en": "Turn left at the corner."
+        "en": "Turn left at the corner.",
+        "fr": "Tournez à gauche au coin de la rue."
       }
     },
     {
@@ -331,7 +371,8 @@
       "section": "En taxi",
       "text": {
         "es": "Déjeme aquí, por favor.",
-        "en": "Drop me off here, please."
+        "en": "Drop me off here, please.",
+        "fr": "Laissez-moi ici, s'il vous plaît."
       }
     },
     {
@@ -339,7 +380,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Puede esperarme cinco minutos?",
-        "en": "Can you wait for me for five minutes?"
+        "en": "Can you wait for me for five minutes?",
+        "fr": "Pouvez-vous m'attendre cinq minutes ?"
       }
     },
     {
@@ -347,7 +389,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Me abre el maletero?",
-        "en": "Could you open the boot?"
+        "en": "Could you open the boot?",
+        "fr": "Pouvez-vous ouvrir le coffre ?"
       }
     },
     {
@@ -355,7 +398,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Cuánto le debo?",
-        "en": "How much do I owe you?"
+        "en": "How much do I owe you?",
+        "fr": "Je vous dois combien ?"
       }
     },
     {
@@ -363,7 +407,8 @@
       "section": "En taxi",
       "text": {
         "es": "¿Me da un recibo?",
-        "en": "Can I have a receipt?"
+        "en": "Can I have a receipt?",
+        "fr": "Je peux avoir un reçu ?"
       }
     }
   ]

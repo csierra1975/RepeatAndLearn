@@ -1,6 +1,7 @@
-// Which parts of the guide an English sentence has to do with. It is done with patterns, without any
+// Which parts of the guide a sentence has to do with. It is done with patterns, without any
 // model: it points to what is clearly there and will miss some things.
-import { idioms, irregulars, phrasals, topics } from './grammar.js';
+import { matchFrench } from './grammar-match-fr.js';
+import { guides, idioms, irregulars, phrasals, type Target } from './grammar.js';
 
 const PARTICIPLE = String.raw`(?:\w+ed|been|done|gone|seen|taken|given|made|known|got|gotten|had|left|told|said|found|written|eaten|thought|bought|brought|built|cut|put|lost|met|paid|read|sent|spoken|broken|chosen|driven|fallen|forgotten|kept|held|heard|sold|taught|won|worn|felt|slept|stood|understood|become|come|run|begun)`;
 const BE = String.raw`(?:am|is|are|was|were|be|been|being|'m|'re|'s)`;
@@ -59,7 +60,7 @@ function forms(verb: string): string {
 }
 
 const phrasalPatterns = phrasals.map((phrasal) => {
-  const [verb = '', ...particles] = phrasal.verb.split(' ');
+  const [verb = '', ...particles] = phrasal.text.split(' ');
   // Only separable ones allow something in the middle: "turn the light off".
   const gap = phrasal.type === 'separable' ? String.raw`(?:\s+(?!to\b)[\w']+){0,3}?` : '';
   return { phrasal, pattern: re(String.raw`${forms(verb)}${gap}\s+${particles.join(String.raw`\s+`)}`) };
@@ -83,18 +84,19 @@ const idiomPatterns = idioms.map((idiom) => {
   return { idiom, pattern: re(pattern) };
 });
 
-export function matchText(text: string) {
+export function matchText(text: string, lang: Target = 'en') {
+  if (lang === 'fr') return matchFrench(text);
   const clean = text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const found = RULES.filter(([, pattern]) => pattern.test(clean)).map(([id]) => id);
   return {
     topics: found.slice(0, MAX_TOPICS).map((id) => {
-      const { title, level } = topics.get(id)!;
+      const { title, level } = guides.en.topics.get(id)!;
       return { id, title, level };
     }),
     expressions: [
       ...phrasalPatterns
         .filter(({ pattern }) => pattern.test(clean))
-        .map(({ phrasal }) => ({ key: `phrasal:${phrasal.id}`, text: phrasal.verb, meaning: phrasal.meaning })),
+        .map(({ phrasal }) => ({ key: `phrasal:${phrasal.id}`, text: phrasal.text, meaning: phrasal.meaning })),
       ...idiomPatterns
         .filter(({ pattern }) => pattern.test(clean))
         .map(({ idiom }) => ({ key: `idiom:${idiom.id}`, text: idiom.text, meaning: idiom.meaning })),

@@ -1,0 +1,332 @@
+{
+ "id": "preguntas",
+ "name": "Preguntas y negaciones",
+ "summary": "est-ce que, quel, ne… pas",
+ "topics": [
+  {
+   "id": "fr-questions",
+   "title": "Preguntar: tres maneras",
+   "level": "A1",
+   "summary": "Entonación, est-ce que e inversión.",
+   "when": [
+    "Al hablar basta con subir la voz. {Est-ce que} vale siempre. La inversión es más formal."
+   ],
+   "form": [
+    [
+     "Hablando",
+     "{Tu viens ?}"
+    ],
+    [
+     "Con {est-ce que}",
+     "{Est-ce que tu viens ?}"
+    ],
+    [
+     "Inversión",
+     "{Viens-tu ?}"
+    ],
+    [
+     "Con dos vocales",
+     "{Parle-t-il français ?}"
+    ],
+    [
+     "Contradecir",
+     "{Si !}"
+    ]
+   ],
+   "examples": [
+    [
+     "Vous avez une chambre libre ?",
+     "¿Tiene una habitación libre?"
+    ],
+    [
+     "Est-ce que le musée est ouvert ?",
+     "¿Está abierto el museo?"
+    ],
+    [
+     "Avez-vous de la monnaie ?",
+     "¿Tiene cambio?"
+    ],
+    [
+     "Tu ne viens pas ? Si !",
+     "¿No vienes? ¡Sí!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Parle-il français ?",
+     "Parle-t-il français ?",
+     "Entre dos vocales se intercala {t}."
+    ],
+    [
+     "Tu n'as pas faim ? Oui !",
+     "Tu n'as pas faim ? Si !",
+     "A una pregunta negativa se responde {si}."
+    ]
+   ],
+   "related": [
+    "fr-mots-interrogatifs",
+    "fr-quel"
+   ]
+  },
+  {
+   "id": "fr-mots-interrogatifs",
+   "title": "Où, quand, comment, pourquoi",
+   "level": "A1–A2",
+   "summary": "Las palabras para preguntar.",
+   "when": [
+    "Al hablar pueden ir al principio o al final.",
+    "{Qu'est-ce que} pregunta «qué» y {qui}, «quién»."
+   ],
+   "form": [
+    [
+     "Palabras",
+     "{où · quand · comment · pourquoi · combien · qui · que}"
+    ],
+    [
+     "Con {est-ce que}",
+     "{Où est-ce que tu habites ?}"
+    ],
+    [
+     "Al final",
+     "{Tu habites où ?}"
+    ],
+    [
+     "Qué",
+     "{Qu'est-ce que tu veux ? · Qu'est-ce qui se passe ? · C'est quoi ?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Où sont les toilettes ?",
+     "¿Dónde está el baño?"
+    ],
+    [
+     "Combien ça coûte ?",
+     "¿Cuánto cuesta?"
+    ],
+    [
+     "Qu'est-ce que vous prenez ?",
+     "¿Qué van a tomar?"
+    ],
+    [
+     "Pourquoi est-ce qu'il est parti ?",
+     "¿Por qué se ha ido?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Que tu veux ?",
+     "Qu'est-ce que tu veux ?",
+     "{Que} solo necesita {est-ce que} o inversión."
+    ],
+    [
+     "Qu'est-ce que se passe ?",
+     "Qu'est-ce qui se passe ?",
+     "Si es el sujeto, {qui}."
+    ]
+   ],
+   "related": [
+    "fr-questions",
+    "fr-quel"
+   ]
+  },
+  {
+   "id": "fr-quel",
+   "title": "Quel y lequel",
+   "level": "A1–A2",
+   "summary": "Qué y cuál.",
+   "when": [
+    "{Quel} acompaña a un nombre o va con {être}. {Lequel} lo sustituye.",
+    "También sirve para exclamar."
+   ],
+   "form": [
+    [
+     "{Quel}",
+     "{quel · quelle · quels · quelles}"
+    ],
+    [
+     "{Lequel}",
+     "{lequel · laquelle · lesquels · lesquelles}"
+    ],
+    [
+     "Exclamación",
+     "{Quelle chance !}"
+    ]
+   ],
+   "examples": [
+    [
+     "Quelle heure est-il ?",
+     "¿Qué hora es?"
+    ],
+    [
+     "Quel est votre numéro ?",
+     "¿Cuál es su número?"
+    ],
+    [
+     "Laquelle préférez-vous ?",
+     "¿Cuál prefiere?"
+    ],
+    [
+     "Quel beau temps !",
+     "¡Qué buen tiempo!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Qu'est ton nom ?",
+     "Quel est ton nom ?",
+     "Ante {être} se usa {quel}."
+    ],
+    [
+     "Quel heure ?",
+     "Quelle heure ?",
+     "{Heure} es femenina."
+    ]
+   ],
+   "related": [
+    "fr-mots-interrogatifs",
+    "fr-relatifs-composes"
+   ]
+  },
+  {
+   "id": "fr-negation",
+   "title": "Negar: ne… pas",
+   "level": "A1",
+   "summary": "Dos palabras alrededor del verbo.",
+   "when": [
+    "{Ne} va delante del verbo y {pas} detrás. Al hablar, {ne} se pierde a menudo.",
+    "Con un infinitivo van las dos juntas."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{Je ne sais pas.}"
+    ],
+    [
+     "Ante vocal",
+     "{Je n'aime pas.}"
+    ],
+    [
+     "Pasado",
+     "{Je n'ai pas vu.}"
+    ],
+    [
+     "Infinitivo",
+     "{ne pas fumer}"
+    ],
+    [
+     "Artículo",
+     "{un, une, du, des} → {de}: {pas de sucre}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je ne comprends pas.",
+     "No entiendo."
+    ],
+    [
+     "Il n'a pas répondu.",
+     "No ha contestado."
+    ],
+    [
+     "Nous n'avons pas d'enfants.",
+     "No tenemos hijos."
+    ],
+    [
+     "Merci de ne pas fumer.",
+     "Gracias por no fumar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je pas comprends.",
+     "Je ne comprends pas.",
+     "{Pas} va detrás del verbo."
+    ],
+    [
+     "Je n'ai vu pas.",
+     "Je n'ai pas vu.",
+     "En pasado, {pas} va tras el auxiliar."
+    ]
+   ],
+   "related": [
+    "fr-negations",
+    "fr-partitif"
+   ]
+  },
+  {
+   "id": "fr-negations",
+   "title": "Nunca, nada, nadie, ya no",
+   "level": "A2–B1",
+   "summary": "Otras negaciones y solo: ne… que.",
+   "when": [
+    "Sustituyen a {pas}: no se ponen juntas.",
+    "{Ne… que} no niega: significa «solo»."
+   ],
+   "form": [
+    [
+     "Nunca",
+     "{ne… jamais}"
+    ],
+    [
+     "Nada",
+     "{ne… rien}"
+    ],
+    [
+     "Nadie",
+     "{ne… personne}"
+    ],
+    [
+     "Ya no, no más",
+     "{ne… plus}"
+    ],
+    [
+     "Todavía no",
+     "{ne… pas encore}"
+    ],
+    [
+     "Ni… ni",
+     "{ne… ni… ni}"
+    ],
+    [
+     "Solo",
+     "{ne… que}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je ne fume plus.",
+     "Ya no fumo."
+    ],
+    [
+     "Il ne dit jamais rien.",
+     "Nunca dice nada."
+    ],
+    [
+     "Personne n'est venu.",
+     "No ha venido nadie."
+    ],
+    [
+     "Je n'ai que dix euros.",
+     "Solo tengo diez euros."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je ne vois pas personne.",
+     "Je ne vois personne.",
+     "{Personne} ya niega: sobra {pas}."
+    ],
+    [
+     "Je n'ai vu personne rien.",
+     "Je n'ai rien vu.",
+     "{Rien} va antes del participio y {personne}, después."
+    ]
+   ],
+   "related": [
+    "fr-negation",
+    "fr-ne-expletif"
+   ]
+  }
+ ]
+}
