@@ -657,18 +657,44 @@ app-nav { order: -1; }
 .trainer.ear form { align-items: stretch; }
 .count { min-width: 40px; font: 800 30px/1 var(--display); }
 
-.options summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--link); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-.options > div { padding-top: 6px; }
-/* On phones the play button comes first and how to practise, right under it. */
+/* The top of the practice: where to go, and every choice about how to practise as the same kind of button. */
+.practice-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+.back-to { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--muted); font-size: 15px; font-weight: 600; text-decoration: none; }
+.back-to:hover { text-decoration: underline; text-underline-offset: 4px; }
+.practice-links, .option-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.option svg, .back-to svg { flex: none; }
+button.option, a.option { padding: 0 16px; border-color: var(--line); border-radius: 14px; background: var(--card); font-size: 16px; }
+.option-panel button.option { background: var(--bg); }
+button.option[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.option-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; padding: 20px 22px; border-radius: 22px; background: var(--card); }
+.option-group { display: flex; flex-direction: column; gap: 8px; }
+.option-title { font-size: 15px; font-weight: 700; }
+.option-title .hint, dialog h2 .hint { margin-left: 4px; font: 400 15px var(--text); letter-spacing: 0; text-transform: none; }
+.option-summary, .short { display: none; }
+button.wide-option { padding: 10px 16px; justify-content: flex-start; text-align: left; gap: 12px; }
+.wide-option .hint { display: block; font-weight: 400; }
+.wide-option[aria-pressed='true'] .hint { color: inherit; }
+.message { padding: 12px 16px; border-radius: 14px; background: var(--bad-bg); }
+.help-steps { margin: 0; padding-left: 22px; }
+@media (max-width: 700px) {
+  .practice-top > div { width: 100%; }
+  .practice-links { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
+  .practice-links .option { flex-direction: column; gap: 3px; min-height: 56px; padding: 0 2px; font-size: 13px; }
+  .long, .option-panel { display: none; }
+  .short { display: inline; }
+  .option-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .option-summary .option { min-height: 62px; padding: 6px 10px; justify-content: flex-start; text-align: left; font-size: 15px; line-height: 1.25; }
+  .option-summary .option > span { min-width: 0; }
+  .option-summary .hint { display: block; font-size: 13px; font-weight: 400; }
+}
+/* On phones the trainer comes before the phrases. */
 @media (max-width: 700px) {
   .practising .practice { display: contents; }
   .practising .trainer { order: 1; flex: none; }
-  .practising .controls { order: 2; gap: 4px; }
   .practising .practice > .list { order: 3; flex: none; }
   .practising .summary { order: 4; }
 }
 
-.tick .below { display: block; }
 .verdict button { flex: 1; min-height: 56px; }
 .flash .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
