@@ -1,0 +1,136 @@
+[
+ {
+  "id": "puesto",
+  "title": {
+   "es": "En el mercado",
+   "en": "At the market",
+   "fr": "Au marché"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Tendero",
+    "en": "Shopkeeper",
+    "fr": "Commerçant"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "¿Quién es el último?",
+    "en": "Who's last in the queue?",
+    "fr": "Qui est le dernier ?"
+   },
+   {
+    "who": "b",
+    "es": "Ahora le toca a usted. ¿Qué le pongo?",
+    "en": "It's your turn now. What can I get you?",
+    "fr": "C'est à vous. Qu'est-ce que je vous sers ?"
+   },
+   {
+    "who": "a",
+    "es": "Póngame un kilo de tomates.",
+    "en": "Give me a kilo of tomatoes.",
+    "fr": "Mettez-moi un kilo de tomates."
+   },
+   {
+    "who": "b",
+    "es": "¿Los quiere maduros?",
+    "en": "Would you like ripe ones?",
+    "fr": "Vous les voulez bien mûres ?"
+   },
+   {
+    "who": "a",
+    "es": "Sí, los quiero para hoy.",
+    "en": "Yes, I want them for today.",
+    "fr": "Oui, c'est pour aujourd'hui."
+   },
+   {
+    "who": "b",
+    "es": "¿Algo más?",
+    "en": "Anything else?",
+    "fr": "Autre chose ?"
+   },
+   {
+    "who": "a",
+    "es": "¿A cuánto está el kilo de fresas?",
+    "en": "How much is a kilo of strawberries?",
+    "fr": "Combien coûte le kilo de fraises ?"
+   },
+   {
+    "who": "b",
+    "es": "A cuatro euros. Están muy buenas.",
+    "en": "Four euros. They're very good.",
+    "fr": "Quatre euros. Elles sont très bonnes."
+   }
+  ]
+ },
+ {
+  "id": "caja",
+  "title": {
+   "es": "En la caja",
+   "en": "At the checkout",
+   "fr": "À la caisse"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Tendero",
+    "en": "Shopkeeper",
+    "fr": "Commerçant"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Buenas tardes. ¿Tiene tarjeta de cliente?",
+    "en": "Good afternoon. Do you have a loyalty card?",
+    "fr": "Bonjour. Avez-vous la carte de fidélité ?"
+   },
+   {
+    "who": "a",
+    "es": "No, no tengo.",
+    "en": "No, I don't.",
+    "fr": "Non, je n'en ai pas."
+   },
+   {
+    "who": "b",
+    "es": "¿Necesita bolsas?",
+    "en": "Do you need any bags?",
+    "fr": "Il vous faut des sacs ?"
+   },
+   {
+    "who": "a",
+    "es": "Traigo mis propias bolsas.",
+    "en": "I've brought my own bags.",
+    "fr": "J'ai apporté mes sacs."
+   },
+   {
+    "who": "b",
+    "es": "Son veintitrés euros con cincuenta.",
+    "en": "That's twenty-three euros fifty.",
+    "fr": "Ça fait vingt-trois euros cinquante."
+   },
+   {
+    "who": "a",
+    "es": "Creo que me ha cobrado dos veces el café.",
+    "en": "I think you've charged me twice for the coffee.",
+    "fr": "Je crois que vous m'avez compté le café deux fois."
+   },
+   {
+    "who": "b",
+    "es": "Es verdad, perdone. Ahora lo corrijo.",
+    "en": "You're right, sorry. I'll fix it now.",
+    "fr": "C'est vrai, pardon. Je corrige tout de suite."
+   }
+  ]
+ }
+]

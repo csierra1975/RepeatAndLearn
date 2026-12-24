@@ -1,0 +1,82 @@
+{
+ "p0001": [
+  {
+   "es": "¿Dónde está el azúcar?",
+   "en": "Where is the sugar?",
+   "fr": "Où est le sucre ?"
+  },
+  {
+   "es": "¿Dónde está la sal?",
+   "en": "Where is the salt?",
+   "fr": "Où est le sel ?"
+  }
+ ],
+ "p0004": [
+  {
+   "es": "¿Venden leche sin lactosa?",
+   "en": "Do you sell lactose-free milk?",
+   "fr": "Vendez-vous du lait sans lactose ?"
+  }
+ ],
+ "p0013": [
+  {
+   "es": "Póngame dos kilos de naranjas.",
+   "en": "Give me two kilos of oranges.",
+   "fr": "Mettez-moi deux kilos d'oranges."
+  },
+  {
+   "es": "Póngame un kilo de patatas.",
+   "en": "Give me a kilo of potatoes.",
+   "fr": "Mettez-moi un kilo de pommes de terre."
+  }
+ ],
+ "p0014": [
+  {
+   "es": "Un kilo de carne picada.",
+   "en": "A kilo of minced meat.",
+   "fr": "Un kilo de viande hachée."
+  }
+ ],
+ "p0015": [
+  {
+   "es": "Doscientos gramos de jamón, en lonchas finas.",
+   "en": "Two hundred grams of ham, thinly sliced.",
+   "fr": "Deux cents grammes de jambon, en tranches fines."
+  }
+ ],
+ "p0017": [
+  {
+   "es": "Media docena de huevos.",
+   "en": "Half a dozen eggs.",
+   "fr": "Une demi-douzaine d'œufs."
+  }
+ ],
+ "p0030": [
+  {
+   "es": "Una botella de vino.",
+   "en": "A bottle of wine.",
+   "fr": "Une bouteille de vin."
+  }
+ ],
+ "p0033": [
+  {
+   "es": "Un bote de miel.",
+   "en": "A jar of honey.",
+   "fr": "Un pot de miel."
+  }
+ ],
+ "p0034": [
+  {
+   "es": "Un cartón de leche.",
+   "en": "A carton of milk.",
+   "fr": "Une brique de lait."
+  }
+ ],
+ "p0041": [
+  {
+   "es": "Son doce euros con veinte.",
+   "en": "That's twelve euros twenty.",
+   "fr": "Ça fait douze euros vingt."
+  }
+ ]
+}

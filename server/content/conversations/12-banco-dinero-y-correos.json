@@ -1,0 +1,142 @@
+[
+ {
+  "id": "cambio",
+  "title": {
+   "es": "Cambiar dinero",
+   "en": "Changing money",
+   "fr": "Changer de l'argent"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Empleado",
+    "en": "Clerk",
+    "fr": "Employé"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Quería cambiar libras a euros.",
+    "en": "I wanted to change pounds into euros.",
+    "fr": "Je voulais changer des livres en euros."
+   },
+   {
+    "who": "b",
+    "es": "Claro. ¿Cuánto quiere cambiar?",
+    "en": "Of course. How much would you like to change?",
+    "fr": "Bien sûr. Combien voulez-vous changer ?"
+   },
+   {
+    "who": "a",
+    "es": "Cien libras. ¿A cuánto está el cambio?",
+    "en": "A hundred pounds. What's the exchange rate?",
+    "fr": "Cent livres. Quel est le taux de change ?"
+   },
+   {
+    "who": "b",
+    "es": "Hoy está a uno con quince.",
+    "en": "Today it's one point one five.",
+    "fr": "Aujourd'hui, il est à un virgule quinze."
+   },
+   {
+    "who": "a",
+    "es": "¿Cobran comisión?",
+    "en": "Do you charge commission?",
+    "fr": "Prenez-vous une commission ?"
+   },
+   {
+    "who": "b",
+    "es": "No, no cobramos comisión.",
+    "en": "No, we don't charge commission.",
+    "fr": "Non, nous ne prenons pas de commission."
+   },
+   {
+    "who": "a",
+    "es": "Démelo en billetes pequeños.",
+    "en": "Give it to me in small notes.",
+    "fr": "Donnez-moi des petites coupures."
+   },
+   {
+    "who": "b",
+    "es": "Aquí tiene.",
+    "en": "Here you are.",
+    "fr": "Voici."
+   }
+  ]
+ },
+ {
+  "id": "paquete",
+  "title": {
+   "es": "Enviar un paquete",
+   "en": "Sending a parcel",
+   "fr": "Envoyer un colis"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Empleado",
+    "en": "Clerk",
+    "fr": "Employé"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Quiero enviar este paquete.",
+    "en": "I want to send this parcel.",
+    "fr": "Je voudrais envoyer ce colis."
+   },
+   {
+    "who": "b",
+    "es": "Póngalo en la báscula. ¿Qué contiene?",
+    "en": "Put it on the scales. What's in it?",
+    "fr": "Posez-le sur la balance. Qu'est-ce qu'il contient ?"
+   },
+   {
+    "who": "a",
+    "es": "Unos libros y una taza. Es frágil.",
+    "en": "Some books and a mug. It's fragile.",
+    "fr": "Des livres et une tasse. C'est fragile."
+   },
+   {
+    "who": "b",
+    "es": "¿Lo quiere urgente?",
+    "en": "Do you want it sent express?",
+    "fr": "Vous le voulez en urgent ?"
+   },
+   {
+    "who": "a",
+    "es": "No, lo quiero enviar certificado.",
+    "en": "No, I want to send it by registered post.",
+    "fr": "Non, je veux l'envoyer en recommandé."
+   },
+   {
+    "who": "b",
+    "es": "Rellene la dirección y el remitente.",
+    "en": "Fill in the address and the sender.",
+    "fr": "Indiquez l'adresse et l'expéditeur."
+   },
+   {
+    "who": "a",
+    "es": "¿Cuándo llegará?",
+    "en": "When will it arrive?",
+    "fr": "Quand arrivera-t-il ?"
+   },
+   {
+    "who": "b",
+    "es": "En tres o cuatro días.",
+    "en": "In three or four days.",
+    "fr": "Dans trois ou quatre jours."
+   }
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "id": "denuncia",
+  "title": {
+   "es": "Denunciar un robo",
+   "en": "Reporting a theft",
+   "fr": "Déclarer un vol"
+  },
+  "roles": {
+   "a": {
+    "es": "Afectado",
+    "en": "Person affected",
+    "fr": "Personne concernée"
+   },
+   "b": {
+    "es": "Agente",
+    "en": "Officer",
+    "fr": "Agent"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Quiero poner una denuncia. Me han robado la cartera.",
+    "en": "I want to report a crime. My wallet has been stolen.",
+    "fr": "Je veux porter plainte. On m'a volé mon portefeuille."
+   },
+   {
+    "who": "b",
+    "es": "¿Cuándo ha ocurrido?",
+    "en": "When did it happen?",
+    "fr": "Quand est-ce arrivé ?"
+   },
+   {
+    "who": "a",
+    "es": "Hace una media hora.",
+    "en": "About half an hour ago.",
+    "fr": "Il y a une demi-heure environ."
+   },
+   {
+    "who": "b",
+    "es": "¿Puede describir a la persona?",
+    "en": "Can you describe the person?",
+    "fr": "Pouvez-vous décrire la personne ?"
+   },
+   {
+    "who": "a",
+    "es": "Era un hombre alto, con una gorra negra.",
+    "en": "It was a tall man, in a black cap.",
+    "fr": "C'était un homme grand, avec une casquette noire."
+   },
+   {
+    "who": "b",
+    "es": "Firme aquí, por favor.",
+    "en": "Sign here, please.",
+    "fr": "Signez ici, s'il vous plaît."
+   },
+   {
+    "who": "a",
+    "es": "Necesito una copia de la denuncia para el seguro.",
+    "en": "I need a copy of the report for the insurance.",
+    "fr": "J'ai besoin d'une copie de la plainte pour l'assurance."
+   },
+   {
+    "who": "b",
+    "es": "Aquí la tiene.",
+    "en": "Here you are.",
+    "fr": "La voici."
+   }
+  ]
+ },
+ {
+  "id": "accidente",
+  "title": {
+   "es": "Llamar a emergencias",
+   "en": "Calling the emergency services",
+   "fr": "Appeler les secours"
+  },
+  "roles": {
+   "a": {
+    "es": "Afectado",
+    "en": "Person affected",
+    "fr": "Personne concernée"
+   },
+   "b": {
+    "es": "Agente",
+    "en": "Officer",
+    "fr": "Agent"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Emergencias, dígame.",
+    "en": "Emergency services, go ahead.",
+    "fr": "Les urgences, je vous écoute."
+   },
+   {
+    "who": "a",
+    "es": "Ha habido un accidente. Hay una persona herida.",
+    "en": "There's been an accident. Someone is injured.",
+    "fr": "Il y a eu un accident. Il y a un blessé."
+   },
+   {
+    "who": "b",
+    "es": "¿Cuál es la dirección exacta?",
+    "en": "What's the exact address?",
+    "fr": "Quelle est l'adresse exacte ?"
+   },
+   {
+    "who": "a",
+    "es": "Estamos en la calle Real, número diez.",
+    "en": "We're at number ten, Real Street.",
+    "fr": "Nous sommes au numéro dix de la rue Real."
+   },
+   {
+    "who": "b",
+    "es": "¿Está sangrando mucho?",
+    "en": "Is there a lot of bleeding?",
+    "fr": "Il saigne beaucoup ?"
+   },
+   {
+    "who": "a",
+    "es": "No, pero creo que se ha roto el brazo.",
+    "en": "No, but I think their arm is broken.",
+    "fr": "Non, mais je crois que son bras est cassé."
+   },
+   {
+    "who": "b",
+    "es": "No lo muevan. La ambulancia está en camino.",
+    "en": "Don't move them. The ambulance is on its way.",
+    "fr": "Ne le déplacez pas. L'ambulance arrive."
+   },
+   {
+    "who": "a",
+    "es": "Gracias. No tarden, por favor.",
+    "en": "Thank you. Please hurry.",
+    "fr": "Merci. Faites vite, s'il vous plaît."
+   }
+  ]
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "p0003": [
+  {
+   "es": "¿Cuándo puedo ir a firmar?",
+   "en": "When can I come and sign?",
+   "fr": "Quand puis-je venir signer ?"
+  }
+ ],
+ "p0005": [
+  {
+   "es": "¿Está incluida el agua?",
+   "en": "Is water included?",
+   "fr": "L'eau est-elle comprise ?"
+  }
+ ],
+ "p0009": [
+  {
+   "es": "¿Tiene terraza y garaje?",
+   "en": "Does it have a terrace and a garage?",
+   "fr": "Y a-t-il une terrasse et un garage ?"
+  }
+ ],
+ "p0016": [
+  {
+   "es": "Nos mudamos la semana que viene.",
+   "en": "We're moving next week.",
+   "fr": "Nous emménageons la semaine prochaine."
+  }
+ ],
+ "p0024": [
+  {
+   "es": "El horno no calienta.",
+   "en": "The oven isn't heating.",
+   "fr": "Le four ne chauffe pas."
+  }
+ ],
+ "p0027": [
+  {
+   "es": "Este interruptor no funciona.",
+   "en": "This switch isn't working.",
+   "fr": "Cet interrupteur ne marche pas."
+  }
+ ],
+ "p0031": [
+  {
+   "es": "No puedo cerrar la ventana.",
+   "en": "I can't close the window.",
+   "fr": "Je n'arrive pas à fermer la fenêtre."
+  }
+ ],
+ "p0032": [
+  {
+   "es": "Necesito un cerrajero.",
+   "en": "I need a locksmith.",
+   "fr": "J'ai besoin d'un serrurier."
+  }
+ ],
+ "p0033": [
+  {
+   "es": "¿Puede venir un fontanero mañana?",
+   "en": "Can a plumber come tomorrow?",
+   "fr": "Un plombier peut-il venir demain ?"
+  }
+ ],
+ "p0041": [
+  {
+   "es": "¿Podría bajar un poco la televisión?",
+   "en": "Could you turn the television down a bit?",
+   "fr": "Pourriez-vous baisser un peu la télévision ?"
+  }
+ ]
+}

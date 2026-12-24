@@ -1,0 +1,80 @@
+{
+ "p0006": [
+  {
+   "es": "Llame a la policía.",
+   "en": "Call the police.",
+   "fr": "Appelez la police."
+  },
+  {
+   "es": "Llame a un médico.",
+   "en": "Call a doctor.",
+   "fr": "Appelez un médecin."
+  }
+ ],
+ "p0010": [
+  {
+   "es": "¿Dónde está la comisaría más cercana?",
+   "en": "Where is the nearest police station?",
+   "fr": "Où est le commissariat le plus proche ?"
+  },
+  {
+   "es": "¿Dónde está la farmacia más cercana?",
+   "en": "Where is the nearest chemist's?",
+   "fr": "Où est la pharmacie la plus proche ?"
+  }
+ ],
+ "p0018": [
+  {
+   "es": "Creo que me he roto la pierna.",
+   "en": "I think I've broken my leg.",
+   "fr": "Je crois que je me suis cassé la jambe."
+  }
+ ],
+ "p0024": [
+  {
+   "es": "Me han robado el móvil.",
+   "en": "My phone has been stolen.",
+   "fr": "On m'a volé mon portable."
+  },
+  {
+   "es": "Me han robado la maleta.",
+   "en": "My suitcase has been stolen.",
+   "fr": "On m'a volé ma valise."
+  }
+ ],
+ "p0027": [
+  {
+   "es": "He perdido las llaves.",
+   "en": "I've lost my keys.",
+   "fr": "J'ai perdu mes clés."
+  }
+ ],
+ "p0028": [
+  {
+   "es": "Me he dejado el bolso en un taxi.",
+   "en": "I've left my bag in a taxi.",
+   "fr": "J'ai oublié mon sac dans un taxi."
+  }
+ ],
+ "p0031": [
+  {
+   "es": "Hace una hora.",
+   "en": "About an hour ago.",
+   "fr": "Il y a une heure."
+  }
+ ],
+ "p0033": [
+  {
+   "es": "Era una mujer baja, con un abrigo rojo.",
+   "en": "It was a short woman, in a red coat.",
+   "fr": "C'était une femme de petite taille, avec un manteau rouge."
+  }
+ ],
+ "p0038": [
+  {
+   "es": "Quiero anular mi móvil.",
+   "en": "I want to block my phone.",
+   "fr": "Je veux faire bloquer mon portable."
+  }
+ ]
+}

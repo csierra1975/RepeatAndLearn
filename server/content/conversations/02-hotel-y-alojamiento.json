@@ -1,0 +1,142 @@
+[
+ {
+  "id": "llegada",
+  "title": {
+   "es": "Llegar al hotel",
+   "en": "Arriving at the hotel",
+   "fr": "Arriver à l'hôtel"
+  },
+  "roles": {
+   "a": {
+    "es": "Huésped",
+    "en": "Guest",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Recepcionista",
+    "en": "Receptionist",
+    "fr": "Réceptionniste"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "Buenas tardes. ¿En qué puedo ayudarle?",
+    "en": "Good afternoon. How can I help you?",
+    "fr": "Bonjour. Que puis-je faire pour vous ?"
+   },
+   {
+    "who": "a",
+    "es": "Tengo una reserva a nombre de Martín.",
+    "en": "I have a booking under the name Martín.",
+    "fr": "J'ai une réservation au nom de Martín."
+   },
+   {
+    "who": "b",
+    "es": "¿Me deja su pasaporte, por favor?",
+    "en": "May I have your passport, please?",
+    "fr": "Votre passeport, s'il vous plaît ?"
+   },
+   {
+    "who": "a",
+    "es": "Aquí tiene mi carné de identidad.",
+    "en": "Here's my identity card.",
+    "fr": "Voici ma carte d'identité."
+   },
+   {
+    "who": "b",
+    "es": "Muy bien. Su habitación es la 214, en la segunda planta.",
+    "en": "Very good. Your room is 214, on the second floor.",
+    "fr": "Très bien. Vous avez la chambre 214, au deuxième étage."
+   },
+   {
+    "who": "a",
+    "es": "¿A qué hora se sirve el desayuno?",
+    "en": "What time is breakfast served?",
+    "fr": "À quelle heure est servi le petit-déjeuner ?"
+   },
+   {
+    "who": "b",
+    "es": "De siete a diez, en el comedor.",
+    "en": "From seven to ten, in the dining room.",
+    "fr": "De sept à dix heures, dans la salle à manger."
+   },
+   {
+    "who": "a",
+    "es": "¿Cuál es la contraseña del wifi?",
+    "en": "What's the wifi password?",
+    "fr": "Quel est le mot de passe du wifi ?"
+   },
+   {
+    "who": "b",
+    "es": "Está escrita en la tarjeta de la llave.",
+    "en": "It's written on your key card.",
+    "fr": "Il est écrit sur la carte de la clé."
+   }
+  ]
+ },
+ {
+  "id": "averia",
+  "title": {
+   "es": "Algo no funciona",
+   "en": "Something isn't working",
+   "fr": "Quelque chose ne marche pas"
+  },
+  "roles": {
+   "a": {
+    "es": "Huésped",
+    "en": "Guest",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Recepcionista",
+    "en": "Receptionist",
+    "fr": "Réceptionniste"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Perdone, no sale agua caliente.",
+    "en": "Excuse me, there's no hot water.",
+    "fr": "Excusez-moi, il n'y a pas d'eau chaude."
+   },
+   {
+    "who": "b",
+    "es": "Lo siento. Ahora mismo subimos a verlo.",
+    "en": "I'm sorry. We'll come up and check right away.",
+    "fr": "Je suis désolé. Nous montons voir tout de suite."
+   },
+   {
+    "who": "a",
+    "es": "Y falta papel higiénico.",
+    "en": "And there's no toilet paper.",
+    "fr": "Et il n'y a plus de papier toilette."
+   },
+   {
+    "who": "b",
+    "es": "Se lo llevamos también. ¿Algo más?",
+    "en": "We'll bring that too. Anything else?",
+    "fr": "Nous vous en apportons aussi. Autre chose ?"
+   },
+   {
+    "who": "a",
+    "es": "Hay demasiado ruido. ¿Nos pueden cambiar de habitación?",
+    "en": "It's too noisy. Can we change rooms?",
+    "fr": "Il y a trop de bruit. Pouvons-nous changer de chambre ?"
+   },
+   {
+    "who": "b",
+    "es": "Claro. Tenemos una libre en la cuarta planta.",
+    "en": "Of course. We have a free one on the fourth floor.",
+    "fr": "Bien sûr. Nous en avons une libre au quatrième étage."
+   },
+   {
+    "who": "a",
+    "es": "Muchas gracias.",
+    "en": "Thank you very much.",
+    "fr": "Merci beaucoup."
+   }
+  ]
+ }
+]

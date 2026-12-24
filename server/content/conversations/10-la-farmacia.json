@@ -1,0 +1,136 @@
+[
+ {
+  "id": "resfriado",
+  "title": {
+   "es": "Algo para el resfriado",
+   "en": "Something for a cold",
+   "fr": "Un remède contre le rhume"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Farmacéutico",
+    "en": "Pharmacist",
+    "fr": "Pharmacien"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "¿Qué me recomienda para el resfriado?",
+    "en": "What do you recommend for a cold?",
+    "fr": "Que me conseillez-vous contre le rhume ?"
+   },
+   {
+    "who": "b",
+    "es": "¿Tiene otros síntomas?",
+    "en": "Do you have any other symptoms?",
+    "fr": "Avez-vous d'autres symptômes ?"
+   },
+   {
+    "who": "a",
+    "es": "Sí, necesito algo para la tos.",
+    "en": "Yes, I need something for a cough.",
+    "fr": "Oui, il me faut quelque chose contre la toux."
+   },
+   {
+    "who": "b",
+    "es": "Este jarabe va muy bien.",
+    "en": "This syrup works very well.",
+    "fr": "Ce sirop est très efficace."
+   },
+   {
+    "who": "a",
+    "es": "¿Cómo se toma?",
+    "en": "How do I take it?",
+    "fr": "Comment ça se prend ?"
+   },
+   {
+    "who": "b",
+    "es": "Tres veces al día, después de las comidas.",
+    "en": "Three times a day, after meals.",
+    "fr": "Trois fois par jour, après les repas."
+   },
+   {
+    "who": "a",
+    "es": "¿Tiene efectos secundarios?",
+    "en": "Does it have any side effects?",
+    "fr": "Y a-t-il des effets secondaires ?"
+   },
+   {
+    "who": "b",
+    "es": "Puede darle sueño.",
+    "en": "It may make you sleepy.",
+    "fr": "Il peut donner sommeil."
+   }
+  ]
+ },
+ {
+  "id": "receta",
+  "title": {
+   "es": "Con receta",
+   "en": "With a prescription",
+   "fr": "Avec une ordonnance"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Farmacéutico",
+    "en": "Pharmacist",
+    "fr": "Pharmacien"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Buenas tardes. Vengo con esta receta.",
+    "en": "Good afternoon. I've brought this prescription.",
+    "fr": "Bonjour. Je viens avec cette ordonnance."
+   },
+   {
+    "who": "b",
+    "es": "¿Es para usted?",
+    "en": "Is it for you?",
+    "fr": "C'est pour vous ?"
+   },
+   {
+    "who": "a",
+    "es": "Es para mi hijo de seis años.",
+    "en": "It's for my six-year-old son.",
+    "fr": "C'est pour mon fils de six ans."
+   },
+   {
+    "who": "b",
+    "es": "No nos queda. Lo tendremos esta tarde.",
+    "en": "We're out of it. We'll have it this afternoon.",
+    "fr": "Nous n'en avons plus. Nous l'aurons cet après-midi."
+   },
+   {
+    "who": "a",
+    "es": "¿Tienen el genérico?",
+    "en": "Do you have the generic version?",
+    "fr": "Avez-vous le générique ?"
+   },
+   {
+    "who": "b",
+    "es": "Sí, el genérico sí lo tenemos.",
+    "en": "Yes, we do have the generic.",
+    "fr": "Oui, nous avons le générique."
+   },
+   {
+    "who": "a",
+    "es": "Perfecto, me lo llevo.",
+    "en": "Perfect, I'll take it.",
+    "fr": "Parfait, je le prends."
+   }
+  ]
+ }
+]

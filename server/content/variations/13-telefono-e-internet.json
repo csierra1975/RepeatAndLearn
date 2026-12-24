@@ -1,0 +1,72 @@
+{
+ "p0003": [
+  {
+   "es": "Soy Carlos, del banco.",
+   "en": "This is Carlos, from the bank.",
+   "fr": "C'est Carlos, de la banque."
+  }
+ ],
+ "p0004": [
+  {
+   "es": "¿Podría hablar con la señora García?",
+   "en": "Could I speak to Mrs García?",
+   "fr": "Pourrais-je parler à madame García ?"
+  }
+ ],
+ "p0005": [
+  {
+   "es": "¿Está Pablo?",
+   "en": "Is Pablo there?",
+   "fr": "Est-ce que Pablo est là ?"
+  }
+ ],
+ "p0013": [
+  {
+   "es": "Dígale que llegaré tarde.",
+   "en": "Tell them I'll be late.",
+   "fr": "Dites-lui que j'arriverai en retard."
+  }
+ ],
+ "p0015": [
+  {
+   "es": "Volveré a llamar mañana.",
+   "en": "I'll call back tomorrow.",
+   "fr": "Je rappellerai demain."
+  }
+ ],
+ "p0024": [
+  {
+   "es": "Llamo por un problema con mi línea.",
+   "en": "I'm calling about a problem with my line.",
+   "fr": "J'appelle à propos d'un problème de ligne."
+  }
+ ],
+ "p0030": [
+  {
+   "es": "Quisiera cambiar de compañía.",
+   "en": "I'd like to change provider.",
+   "fr": "Je voudrais changer d'opérateur."
+  }
+ ],
+ "p0036": [
+  {
+   "es": "¿Me deja su teléfono?",
+   "en": "Can I borrow your phone?",
+   "fr": "Vous me prêtez votre téléphone ?"
+  }
+ ],
+ "p0038": [
+  {
+   "es": "El móvil va muy lento.",
+   "en": "The phone is very slow.",
+   "fr": "Le portable est très lent."
+  }
+ ],
+ "p0043": [
+  {
+   "es": "He olvidado mi usuario.",
+   "en": "I've forgotten my username.",
+   "fr": "J'ai oublié mon identifiant."
+  }
+ ]
+}

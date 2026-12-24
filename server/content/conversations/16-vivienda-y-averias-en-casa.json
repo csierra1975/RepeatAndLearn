@@ -1,0 +1,136 @@
+[
+ {
+  "id": "piso",
+  "title": {
+   "es": "Preguntar por un piso",
+   "en": "Asking about a flat",
+   "fr": "Se renseigner sur un appartement"
+  },
+  "roles": {
+   "a": {
+    "es": "Inquilino",
+    "en": "Tenant",
+    "fr": "Locataire"
+   },
+   "b": {
+    "es": "Propietario",
+    "en": "Landlord",
+    "fr": "Propriétaire"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Llamo por el piso que anuncian. ¿Sigue disponible?",
+    "en": "I'm calling about the flat you're advertising. Is it still available?",
+    "fr": "J'appelle pour l'appartement de l'annonce. Est-il toujours disponible ?"
+   },
+   {
+    "who": "b",
+    "es": "Sí, todavía está libre.",
+    "en": "Yes, it's still free.",
+    "fr": "Oui, il est encore libre."
+   },
+   {
+    "who": "a",
+    "es": "¿Cuánto es el alquiler al mes?",
+    "en": "How much is the rent per month?",
+    "fr": "Quel est le loyer mensuel ?"
+   },
+   {
+    "who": "b",
+    "es": "Setecientos euros, más los gastos.",
+    "en": "Seven hundred euros, plus bills.",
+    "fr": "Sept cents euros, charges en plus."
+   },
+   {
+    "who": "a",
+    "es": "¿Hay que dejar fianza?",
+    "en": "Is there a deposit?",
+    "fr": "Faut-il verser une caution ?"
+   },
+   {
+    "who": "b",
+    "es": "Sí, una mensualidad.",
+    "en": "Yes, one month's rent.",
+    "fr": "Oui, un mois de loyer."
+   },
+   {
+    "who": "a",
+    "es": "¿Cuándo puedo ir a verlo?",
+    "en": "When can I come and see it?",
+    "fr": "Quand puis-je le visiter ?"
+   },
+   {
+    "who": "b",
+    "es": "Mañana a las seis, si le viene bien.",
+    "en": "Tomorrow at six, if that suits you.",
+    "fr": "Demain à six heures, si cela vous convient."
+   }
+  ]
+ },
+ {
+  "id": "fuga",
+  "title": {
+   "es": "Una fuga de agua",
+   "en": "A water leak",
+   "fr": "Une fuite d'eau"
+  },
+  "roles": {
+   "a": {
+    "es": "Inquilino",
+    "en": "Tenant",
+    "fr": "Locataire"
+   },
+   "b": {
+    "es": "Propietario",
+    "en": "Landlord",
+    "fr": "Propriétaire"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Hay una fuga de agua en la cocina.",
+    "en": "There's a water leak in the kitchen.",
+    "fr": "Il y a une fuite d'eau dans la cuisine."
+   },
+   {
+    "who": "b",
+    "es": "¿Ha cerrado la llave de paso?",
+    "en": "Have you turned off the water at the mains?",
+    "fr": "Avez-vous coupé l'arrivée d'eau ?"
+   },
+   {
+    "who": "a",
+    "es": "Sí, ya la he cerrado.",
+    "en": "Yes, I've turned it off.",
+    "fr": "Oui, je l'ai coupée."
+   },
+   {
+    "who": "b",
+    "es": "Le mando un fontanero esta tarde.",
+    "en": "I'll send a plumber this afternoon.",
+    "fr": "Je vous envoie un plombier cet après-midi."
+   },
+   {
+    "who": "a",
+    "es": "¿A qué hora pasará?",
+    "en": "What time will they come?",
+    "fr": "À quelle heure passera-t-il ?"
+   },
+   {
+    "who": "b",
+    "es": "Sobre las cinco.",
+    "en": "Around five.",
+    "fr": "Vers cinq heures."
+   },
+   {
+    "who": "a",
+    "es": "Muy bien, aquí estaré.",
+    "en": "Fine, I'll be here.",
+    "fr": "Très bien, je serai là."
+   }
+  ]
+ }
+]

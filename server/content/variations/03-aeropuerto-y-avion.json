@@ -1,0 +1,97 @@
+{
+ "p0002": [
+  {
+   "es": "Quiero facturar dos maletas.",
+   "en": "I want to check in two suitcases.",
+   "fr": "Je voudrais enregistrer deux valises."
+  },
+  {
+   "es": "Quiero facturar esta mochila.",
+   "en": "I want to check in this backpack.",
+   "fr": "Je voudrais enregistrer ce sac à dos."
+  }
+ ],
+ "p0010": [
+  {
+   "es": "Ventanilla, por favor.",
+   "en": "Window, please.",
+   "fr": "Côté hublot, s'il vous plaît."
+  }
+ ],
+ "p0022": [
+  {
+   "es": "Me quedo diez días.",
+   "en": "I'm staying for ten days.",
+   "fr": "Je reste dix jours."
+  },
+  {
+   "es": "Me quedo un mes.",
+   "en": "I'm staying for a month.",
+   "fr": "Je reste un mois."
+  }
+ ],
+ "p0028": [
+  {
+   "es": "El vuelo lleva media hora de retraso.",
+   "en": "The flight is half an hour late.",
+   "fr": "Le vol a une demi-heure de retard."
+  },
+  {
+   "es": "El vuelo lleva tres horas de retraso.",
+   "en": "The flight is three hours late.",
+   "fr": "Le vol a trois heures de retard."
+  }
+ ],
+ "p0041": [
+  {
+   "es": "¿Me puede dar una almohada?",
+   "en": "Can I have a pillow?",
+   "fr": "Je peux avoir un oreiller ?"
+  },
+  {
+   "es": "¿Me puede dar un vaso de agua?",
+   "en": "Can I have a glass of water?",
+   "fr": "Je peux avoir un verre d'eau ?"
+  }
+ ],
+ "p0046": [
+  {
+   "es": "Mi mochila no ha llegado.",
+   "en": "My backpack hasn't arrived.",
+   "fr": "Mon sac à dos n'est pas arrivé."
+  }
+ ],
+ "p0047": [
+  {
+   "es": "Mi maleta está abierta.",
+   "en": "My suitcase is open.",
+   "fr": "Ma valise est ouverte."
+  }
+ ],
+ "p0048": [
+  {
+   "es": "Es una maleta negra, de tamaño grande.",
+   "en": "It's a large black suitcase.",
+   "fr": "C'est une grande valise noire."
+  },
+  {
+   "es": "Es una mochila roja, pequeña.",
+   "en": "It's a small red backpack.",
+   "fr": "C'est un petit sac à dos rouge."
+  }
+ ],
+ "p0025": [
+  {
+   "es": "¿Cuál es la puerta de llegadas?",
+   "en": "Which is the arrivals gate?",
+   "fr": "Quelle est la porte d'arrivée ?"
+  }
+ ],
+ "p0052": [
+  {
+   "es": "¿Cómo se va al hotel desde aquí?",
+   "en": "How do I get to the hotel from here?",
+   "fr": "Comment aller à l'hôtel d'ici ?"
+  }
+ ]
+}

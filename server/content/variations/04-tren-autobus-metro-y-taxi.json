@@ -1,0 +1,83 @@
+{
+ "p0001": [
+  {
+   "es": "Un billete para Valencia, por favor.",
+   "en": "A ticket to Valencia, please.",
+   "fr": "Un billet pour Valence, s'il vous plaît."
+  },
+  {
+   "es": "Dos billetes para Sevilla, por favor.",
+   "en": "Two tickets to Seville, please.",
+   "fr": "Deux billets pour Séville, s'il vous plaît."
+  }
+ ],
+ "p0005": [
+  {
+   "es": "¿Hay descuento para niños?",
+   "en": "Is there a discount for children?",
+   "fr": "Y a-t-il une réduction pour les enfants ?"
+  },
+  {
+   "es": "¿Hay descuento para jubilados?",
+   "en": "Is there a discount for pensioners?",
+   "fr": "Y a-t-il une réduction pour les retraités ?"
+  }
+ ],
+ "p0011": [
+  {
+   "es": "¿A qué hora sale el próximo autobús?",
+   "en": "What time is the next bus?",
+   "fr": "À quelle heure part le prochain bus ?"
+  },
+  {
+   "es": "¿A qué hora sale el último tren?",
+   "en": "What time does the last train leave?",
+   "fr": "À quelle heure part le dernier train ?"
+  }
+ ],
+ "p0016": [
+  {
+   "es": "¿Qué autobús va al aeropuerto?",
+   "en": "Which bus goes to the airport?",
+   "fr": "Quel bus va à l'aéroport ?"
+  },
+  {
+   "es": "¿Qué autobús va a la playa?",
+   "en": "Which bus goes to the beach?",
+   "fr": "Quel bus va à la plage ?"
+  }
+ ],
+ "p0027": [
+  {
+   "es": "Me bajo en la próxima.",
+   "en": "I'm getting off at the next one.",
+   "fr": "Je descends à la prochaine."
+  }
+ ],
+ "p0035": [
+  {
+   "es": "Lléveme a la estación, por favor.",
+   "en": "Take me to the station, please.",
+   "fr": "Emmenez-moi à la gare, s'il vous plaît."
+  },
+  {
+   "es": "Lléveme al hotel, por favor.",
+   "en": "Take me to the hotel, please.",
+   "fr": "Emmenez-moi à l'hôtel, s'il vous plaît."
+  }
+ ],
+ "p0040": [
+  {
+   "es": "Gire a la derecha en la esquina.",
+   "en": "Turn right at the corner.",
+   "fr": "Tournez à droite au coin de la rue."
+  }
+ ],
+ "p0042": [
+  {
+   "es": "¿Puede esperarme diez minutos?",
+   "en": "Can you wait for me for ten minutes?",
+   "fr": "Pouvez-vous m'attendre dix minutes ?"
+  }
+ ]
+}

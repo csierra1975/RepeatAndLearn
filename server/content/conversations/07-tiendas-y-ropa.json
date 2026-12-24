@@ -1,0 +1,148 @@
+[
+ {
+  "id": "probar",
+  "title": {
+   "es": "Probarse una chaqueta",
+   "en": "Trying on a jacket",
+   "fr": "Essayer une veste"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Dependiente",
+    "en": "Shop assistant",
+    "fr": "Vendeur"
+   }
+  },
+  "lines": [
+   {
+    "who": "b",
+    "es": "¿En qué puedo ayudarle?",
+    "en": "How can I help you?",
+    "fr": "Puis-je vous aider ?"
+   },
+   {
+    "who": "a",
+    "es": "Estoy buscando una chaqueta.",
+    "en": "I'm looking for a jacket.",
+    "fr": "Je cherche une veste."
+   },
+   {
+    "who": "b",
+    "es": "¿Qué talla usa?",
+    "en": "What size are you?",
+    "fr": "Quelle taille faites-vous ?"
+   },
+   {
+    "who": "a",
+    "es": "Uso la talla mediana. ¿Me lo puedo probar?",
+    "en": "I'm a medium. Can I try it on?",
+    "fr": "Je fais du medium. Je peux l'essayer ?"
+   },
+   {
+    "who": "b",
+    "es": "Claro, los probadores están al fondo.",
+    "en": "Of course, the fitting rooms are at the back.",
+    "fr": "Bien sûr, les cabines sont au fond."
+   },
+   {
+    "who": "a",
+    "es": "Me queda grande.",
+    "en": "It's too big for me.",
+    "fr": "Il est trop grand pour moi."
+   },
+   {
+    "who": "b",
+    "es": "Tome, una talla menos.",
+    "en": "Here, one size smaller.",
+    "fr": "Tenez, la taille en dessous."
+   },
+   {
+    "who": "a",
+    "es": "Me lo llevo.",
+    "en": "I'll take it.",
+    "fr": "Je le prends."
+   },
+   {
+    "who": "b",
+    "es": "Pase por caja, por favor.",
+    "en": "Please go to the till.",
+    "fr": "Passez à la caisse, s'il vous plaît."
+   }
+  ]
+ },
+ {
+  "id": "devolver",
+  "title": {
+   "es": "Devolver una compra",
+   "en": "Returning a purchase",
+   "fr": "Rapporter un achat"
+  },
+  "roles": {
+   "a": {
+    "es": "Cliente",
+    "en": "Customer",
+    "fr": "Client"
+   },
+   "b": {
+    "es": "Dependiente",
+    "en": "Shop assistant",
+    "fr": "Vendeur"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Buenos días. Quiero devolver esto.",
+    "en": "Good morning. I want to return this.",
+    "fr": "Bonjour. Je voudrais rapporter ceci."
+   },
+   {
+    "who": "b",
+    "es": "¿Qué le pasa?",
+    "en": "What's wrong with it?",
+    "fr": "Quel est le problème ?"
+   },
+   {
+    "who": "a",
+    "es": "La cremallera está rota.",
+    "en": "The zip is broken.",
+    "fr": "La fermeture éclair est cassée."
+   },
+   {
+    "who": "b",
+    "es": "¿Tiene el tique de compra?",
+    "en": "Do you have the receipt?",
+    "fr": "Avez-vous le ticket de caisse ?"
+   },
+   {
+    "who": "a",
+    "es": "Sí, aquí está. Lo compré ayer.",
+    "en": "Yes, here it is. I bought it yesterday.",
+    "fr": "Oui, le voici. Je l'ai acheté hier."
+   },
+   {
+    "who": "b",
+    "es": "¿Quiere otro igual o el dinero?",
+    "en": "Would you like a replacement or your money back?",
+    "fr": "Vous voulez un échange ou un remboursement ?"
+   },
+   {
+    "who": "a",
+    "es": "¿Me devuelven el dinero?",
+    "en": "Can I get a refund?",
+    "fr": "Vous me remboursez ?"
+   },
+   {
+    "who": "b",
+    "es": "Sí, en la misma tarjeta.",
+    "en": "Yes, to the same card.",
+    "fr": "Oui, sur la même carte."
+   }
+  ]
+ }
+]

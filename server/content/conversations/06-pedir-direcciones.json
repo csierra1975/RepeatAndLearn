@@ -1,0 +1,142 @@
+[
+ {
+  "id": "museo",
+  "title": {
+   "es": "Buscar el museo",
+   "en": "Looking for the museum",
+   "fr": "Chercher le musée"
+  },
+  "roles": {
+   "a": {
+    "es": "Turista",
+    "en": "Tourist",
+    "fr": "Touriste"
+   },
+   "b": {
+    "es": "Vecino",
+    "en": "Local",
+    "fr": "Passant"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Perdone, ¿me puede ayudar?",
+    "en": "Excuse me, can you help me?",
+    "fr": "Excusez-moi, pouvez-vous m'aider ?"
+   },
+   {
+    "who": "b",
+    "es": "Claro. Dígame.",
+    "en": "Of course. Go ahead.",
+    "fr": "Bien sûr. Dites-moi."
+   },
+   {
+    "who": "a",
+    "es": "Estoy buscando el museo.",
+    "en": "I'm looking for the museum.",
+    "fr": "Je cherche le musée."
+   },
+   {
+    "who": "b",
+    "es": "Siga todo recto y gire a la derecha.",
+    "en": "Go straight on and turn right.",
+    "fr": "Allez tout droit et tournez à droite."
+   },
+   {
+    "who": "a",
+    "es": "¿Está muy lejos?",
+    "en": "Is it very far?",
+    "fr": "C'est très loin ?"
+   },
+   {
+    "who": "b",
+    "es": "No, son unos diez minutos andando.",
+    "en": "No, it's about ten minutes on foot.",
+    "fr": "Non, c'est à environ dix minutes à pied."
+   },
+   {
+    "who": "a",
+    "es": "Muchas gracias por su ayuda.",
+    "en": "Thank you very much for your help.",
+    "fr": "Merci beaucoup pour votre aide."
+   },
+   {
+    "who": "b",
+    "es": "De nada, que vaya bien.",
+    "en": "You're welcome, take care.",
+    "fr": "De rien, bonne continuation."
+   }
+  ]
+ },
+ {
+  "id": "perdido",
+  "title": {
+   "es": "Perdido en la ciudad",
+   "en": "Lost in town",
+   "fr": "Perdu en ville"
+  },
+  "roles": {
+   "a": {
+    "es": "Turista",
+    "en": "Tourist",
+    "fr": "Touriste"
+   },
+   "b": {
+    "es": "Vecino",
+    "en": "Local",
+    "fr": "Passant"
+   }
+  },
+  "lines": [
+   {
+    "who": "a",
+    "es": "Me he perdido. No soy de aquí.",
+    "en": "I'm lost. I'm not from here.",
+    "fr": "Je me suis perdu. Je ne suis pas d'ici."
+   },
+   {
+    "who": "b",
+    "es": "¿Adónde quiere ir?",
+    "en": "Where do you want to go?",
+    "fr": "Où voulez-vous aller ?"
+   },
+   {
+    "who": "a",
+    "es": "¿Cómo se va a la plaza Mayor?",
+    "en": "How do I get to the Plaza Mayor?",
+    "fr": "Comment aller à la Plaza Mayor ?"
+   },
+   {
+    "who": "b",
+    "es": "Cruce la calle y tome la segunda a la izquierda.",
+    "en": "Cross the road and take the second on the left.",
+    "fr": "Traversez la rue et prenez la deuxième à gauche."
+   },
+   {
+    "who": "a",
+    "es": "¿Puede hablar más despacio?",
+    "en": "Can you speak more slowly?",
+    "fr": "Pouvez-vous parler plus lentement ?"
+   },
+   {
+    "who": "b",
+    "es": "Perdone. La segunda calle, a la izquierda.",
+    "en": "Sorry. The second street, on the left.",
+    "fr": "Pardon. La deuxième rue, à gauche."
+   },
+   {
+    "who": "a",
+    "es": "¿Me lo puede señalar en el mapa?",
+    "en": "Can you show me on the map?",
+    "fr": "Pouvez-vous me le montrer sur la carte ?"
+   },
+   {
+    "who": "b",
+    "es": "Mire, está aquí, detrás de la iglesia.",
+    "en": "Look, it's here, behind the church.",
+    "fr": "Regardez, c'est ici, derrière l'église."
+   }
+  ]
+ }
+]
