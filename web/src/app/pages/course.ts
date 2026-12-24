@@ -12,7 +12,7 @@ import { TodayReview } from '../today-review';
   imports: [LanguagePair, RouterLink, TodayReview],
   template: `
     <div class="page">
-      <a class="link back" routerLink="/">Volver al inicio</a>
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
       <p role="alert" class="error">{{ error() }}</p>
       @if (course(); as current) {
         <div class="row between">

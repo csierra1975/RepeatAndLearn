@@ -24,7 +24,8 @@ import { Grammar, Match, Target } from '../grammar-api';
 import { Tip } from '../tip';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
-import { CommonOptions, ICONS, Option, OptionGroup, PracticeTop, oneOf } from '../practice-top';
+import { ICONS } from '../icon';
+import { CommonOptions, Option, OptionGroup, PracticeTop, oneOf } from '../practice-top';
 import { Transcription } from '../transcriptions';
 
 const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [

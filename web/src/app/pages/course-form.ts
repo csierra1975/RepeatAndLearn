@@ -9,7 +9,7 @@ import { bookName, levelName } from '../book-name';
   imports: [CourseHelp, RouterLink],
   template: `
     <div class="page">
-      <a class="link back" [routerLink]="id() ? ['/aprendizajes', id()] : ['/']">Volver</a>
+      <a class="button go-back" [routerLink]="id() ? ['/aprendizajes', id()] : ['/']">Volver</a>
       <h1>{{ id() ? 'Cambiar el aprendizaje' : 'Nuevo aprendizaje' }}</h1>
       <app-course-help />
       <form class="stack" (submit)="save($event)">

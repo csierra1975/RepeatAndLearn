@@ -1,9 +1,9 @@
 <div class="page stats">
   @let page = this.page();
   @if (page) {
-    <a class="link back" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver a las estadísticas del libro</a>
+    <a class="button go-back" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver a las estadísticas del libro</a>
   } @else {
-    <a class="link back" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
+    <a class="button go-back" [routerLink]="['/libros', id(), 'elegir']" [queryParams]="{ aprendizaje: aprendizaje() }">Volver al libro</a>
     @if (aprendizaje()) {
       <a class="link back" [routerLink]="['/aprendizajes', aprendizaje(), 'estadisticas']">Ver todo el aprendizaje</a>
     }

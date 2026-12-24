@@ -3,25 +3,9 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Book, Session } from './api';
 import { bookName } from './book-name';
+import { ICONS, Icon } from './icon';
 import { Tip } from './tip';
 import { Transcriptions } from './transcriptions';
-
-export const ICONS = {
-  back: 'M15 5l-7 7 7 7',
-  help: 'M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17.5v.01M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z',
-  stats: 'M4 20h16M7 16v-5M12 16V5M17 16V9',
-  mode: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-  edit: 'M4 20h4L19 9l-4-4L4 16z',
-  listen: 'M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z',
-  voice: 'M9 4a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
-  ordered: 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
-  random: 'M3 7h4l10 10h4M3 17h4L17 7h4M18 4l3 3-3 3M18 14l3 3-3 3',
-  review: 'M4 12a8 8 0 1 1 3 6M4 20v-5h5',
-  languages: 'M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4',
-  translations: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-  phonetics: 'M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6',
-  grade: 'M5 12l5 5L20 7',
-};
 
 export interface Option {
   icon: string;
@@ -98,15 +82,15 @@ export class CommonOptions {
  */
 @Component({
   selector: 'app-practice-top',
-  imports: [NgTemplateOutlet, RouterLink, Tip],
+  imports: [Icon, NgTemplateOutlet, RouterLink, Tip],
   template: `
     <div class="practice-top">
       <div>
         <nav>
           @if (session.course(); as course) {
-            <a class="back-to" [routerLink]="['/aprendizajes', course.id]"><ng-container *ngTemplateOutlet="icon; context: { path: icons.back }" /><span><span class="unseen">Volver a </span>{{ course.title }}</span></a>
+            <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
           } @else {
-            <a class="back-to" [routerLink]="back().link"><ng-container *ngTemplateOutlet="icon; context: { path: icons.back }" />{{ back().name }}</a>
+            <a class="button go-back" [routerLink]="back().link">{{ back().name }}</a>
           }
         </nav>
         @if (title()) { <h1>{{ title() }}</h1> }
@@ -115,18 +99,18 @@ export class CommonOptions {
       </div>
       <div class="practice-links">
         <button type="button" class="option" (click)="helpDialog.showModal()">
-          <ng-container *ngTemplateOutlet="icon; context: { path: icons.help }" /><span class="long">Cómo se practica</span><span class="short">Ayuda</span>
+          <app-icon [path]="icons.help" /><span class="long">Cómo se practica</span><span class="short">Ayuda</span>
         </button>
         @if (book(); as current) {
           <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">
-            <ng-container *ngTemplateOutlet="icon; context: { path: icons.stats }" /><span class="long">Estadísticas</span><span class="short">Progreso</span>
+            <app-icon [path]="icons.stats" /><span class="long">Estadísticas</span><span class="short">Progreso</span>
           </a>
           <a class="button option" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="query()" tip="Practicar este libro de otra manera">
-            <ng-container *ngTemplateOutlet="icon; context: { path: icons.mode }" /><span class="long">Cambiar de modo</span><span class="short">Modo</span>
+            <app-icon [path]="icons.mode" /><span class="long">Cambiar de modo</span><span class="short">Modo</span>
           </a>
           @if (!current.standard) {
             <a class="button option" [routerLink]="['/libros', current.id, 'editar']" tip="Cambiar las frases y los datos del libro">
-              <ng-container *ngTemplateOutlet="icon; context: { path: icons.edit }" />Editar
+              <app-icon [path]="icons.edit" />Editar
             </a>
           }
         }
@@ -142,7 +126,7 @@ export class CommonOptions {
             <div class="option-buttons">
               @for (option of group.options; track option.name) {
                 <button type="button" class="option" [attr.aria-pressed]="option.on" (click)="option.press()" [tip]="option.hint">
-                  <ng-container *ngTemplateOutlet="icon; context: { path: option.icon }" />{{ option.name }}
+                  <app-icon [path]="option.icon" />{{ option.name }}
                 </button>
               }
             </div>
@@ -153,7 +137,7 @@ export class CommonOptions {
       <div class="option-summary">
         @for (group of groups(); track group.title) {
           <button type="button" class="option" aria-haspopup="dialog" (click)="open(group)">
-            <ng-container *ngTemplateOutlet="icon; context: { path: group.icon }" />
+            <app-icon [path]="group.icon" />
             <span><span class="hint">{{ group.title }}</span> {{ group.value }}</span>
           </button>
         }
@@ -177,7 +161,7 @@ export class CommonOptions {
           <h2 id="options-title">{{ group.title }} <span class="hint">{{ group.how }}</span></h2>
           @for (option of group.options; track option.name) {
             <button type="button" class="option wide-option" [attr.aria-pressed]="option.on" (click)="choose(group, option)">
-              <ng-container *ngTemplateOutlet="icon; context: { path: option.icon }" />
+              <app-icon [path]="option.icon" />
               <span>{{ option.name }}<span class="hint">{{ option.hint }}</span></span>
             </button>
           }
@@ -187,12 +171,6 @@ export class CommonOptions {
         </div>
       }
     </dialog>
-
-    <ng-template #icon let-path="path">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path [attr.d]="path" />
-      </svg>
-    </ng-template>
 
     <ng-template #messages>
       <p role="alert" class="error message">{{ error() }}</p>
@@ -206,7 +184,7 @@ export class CommonOptions {
             <span>Cuántas frases</span>
             <input type="number" min="1" [max]="amount.total" placeholder="todas" [value]="amount.count ?? ''" (change)="amount.set($event)" (keyup.enter)="optionsDialog.close()" />
           </label>
-          <button type="button" class="option" (click)="amount.again()" tip="Vuelve a barajar las frases"><ng-container *ngTemplateOutlet="icon; context: { path: icons.random }" />Mezclar otra vez</button>
+          <button type="button" class="option" (click)="amount.again()" tip="Vuelve a barajar las frases"><app-icon [path]="icons.random" />Mezclar otra vez</button>
         </div>
       }
       @if (asGroup(group).note) { <p class="hint">{{ asGroup(group).note }}</p> }

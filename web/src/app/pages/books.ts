@@ -8,7 +8,7 @@ import { bookName, levelName } from '../book-name';
   imports: [RouterLink],
   template: `
     <div class="page">
-      <a class="link back" routerLink="/">Volver al inicio</a>
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
       <p role="alert" class="error">{{ error() }}</p>
       @if (books(); as mine) {
         <section class="stack" aria-labelledby="books-title">
