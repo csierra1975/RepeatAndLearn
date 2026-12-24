@@ -33,6 +33,17 @@ import { Session, errorMessage } from '../api';
           </label>
           <span class="hint">No se puede cambiar después.</span>
         }
+        <label class="tick">
+          <input name="remember" type="checkbox" />
+          <span>Mantener la sesión abierta (usa una <a routerLink="/cookies" target="_blank">cookie</a> durante 30 días)</span>
+        </label>
+        @if (creating()) {
+          <label class="tick">
+            <input name="age" type="checkbox" required />
+            <span>Tengo 14 años o más</span>
+          </label>
+          <p class="hint">Al crear la cuenta aceptas las <a routerLink="/condiciones" target="_blank">condiciones de uso</a>. En <a routerLink="/privacidad" target="_blank">privacidad</a> te contamos qué datos guardamos.</p>
+        }
         <p role="alert" class="error">{{ error() }}</p>
         <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
       </form>
@@ -71,7 +82,7 @@ export class AuthPage {
         this.creating() ? 'register' : 'login',
         String(data.get('email')),
         String(data.get('password')),
-        this.creating() ? { baseLanguage: String(data.get('base')) } : undefined,
+        { remember: data.has('remember'), ...(this.creating() && { baseLanguage: String(data.get('base')) }) },
       );
       await this.router.navigateByUrl('/');
     } catch (error) {

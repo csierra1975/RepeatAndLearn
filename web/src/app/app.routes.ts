@@ -18,6 +18,12 @@ const signedOut: CanActivateFn = async () => {
   return (await inject(Session).load()) ? router.parseUrl('/') : true;
 };
 
+/** Pages anybody can read; the account is loaded, if there is one, so the footer has its links. */
+const anybody: CanActivateFn = async () => {
+  await inject(Session).load().catch(() => {});
+  return true;
+};
+
 const courseForm = () => import('./pages/course-form').then((m) => m.CourseFormPage);
 
 export const routes: Routes = [
@@ -47,18 +53,32 @@ export const routes: Routes = [
       { path: 'aprendizajes/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/course-stats').then((m) => m.CourseStatsPage) },
       { path: 'aprendizajes/:id', title: 'Aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course').then((m) => m.CoursePage) },
       { path: 'cuaderno', title: 'Mi cuaderno · RepeatAndLearn', loadComponent: () => import('./pages/notebook').then((m) => m.NotebookPage) },
-      { path: 'cuaderno/practicar/:mezcla', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
+      { path: 'cuaderno/practicar/:mezcla', data: { footer: false }, title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
       { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: () => import('./pages/new-book').then((m) => m.NewBookPage) },
       { path: 'libros/:id/editar', title: 'Libro · RepeatAndLearn', loadComponent: () => import('./pages/book').then((m) => m.BookPage),
         canDeactivate: [(page: { canLeave(): boolean | Promise<boolean> }) => page.canLeave()] },
       { path: 'libros/:id/anadir', redirectTo: 'libros/:id/editar' },
       { path: 'libros/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/stats').then((m) => m.StatsPage) },
       { path: 'libros/:id/progreso', redirectTo: 'libros/:id/estadisticas' },
-      { path: 'libros/:id', title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
+      { path: 'libros/:id', data: { footer: false }, title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
       { path: 'gramatica', canActivate: [grammar], title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar').then((m) => m.GrammarPage) },
       { path: 'gramatica/irregulares', canActivate: [grammar], title: 'Verbos irregulares · RepeatAndLearn', loadComponent: () => import('./pages/grammar-verbs').then((m) => m.GrammarVerbsPage) },
       { path: 'gramatica/:tema', canActivate: [grammar], title: 'Gramática · RepeatAndLearn', loadComponent: () => import('./pages/grammar-topic').then((m) => m.GrammarTopicPage) },
       { path: 'cuenta', title: 'Mi cuenta · RepeatAndLearn', loadComponent: () => import('./pages/account').then((m) => m.AccountPage) },
+    ],
+  },
+  // After the group above, which has the page for «/».
+  {
+    path: '',
+    canActivateChild: [anybody],
+    children: [
+      { path: 'aviso-legal', title: 'Aviso legal · RepeatAndLearn', loadComponent: () => import('./pages/legal').then((m) => m.LegalNoticePage) },
+      { path: 'privacidad', title: 'Privacidad · RepeatAndLearn', loadComponent: () => import('./pages/legal').then((m) => m.PrivacyPage) },
+      { path: 'cookies', title: 'Cookies · RepeatAndLearn', loadComponent: () => import('./pages/legal').then((m) => m.CookiesPage) },
+      { path: 'condiciones', title: 'Condiciones de uso · RepeatAndLearn', loadComponent: () => import('./pages/legal').then((m) => m.TermsPage) },
+      { path: 'contacto', title: 'Contacto · RepeatAndLearn', loadComponent: () => import('./pages/about').then((m) => m.ContactPage) },
+      { path: 'creditos', title: 'Créditos y licencias · RepeatAndLearn', loadComponent: () => import('./pages/about').then((m) => m.CreditsPage) },
+      { path: 'como-funciona', title: 'Cómo funciona · RepeatAndLearn', loadComponent: () => import('./pages/about').then((m) => m.HowItWorksPage) },
     ],
   },
   { path: '**', redirectTo: '' },
