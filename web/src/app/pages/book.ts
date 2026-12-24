@@ -57,7 +57,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             <h2 id="coverage-title">Frases traducidas</h2>
             @for (lang of languages(); track lang) {
               <div class="row between">
-                <span><strong>{{ session.languageName(lang) }}: {{ percent(lang) }} %</strong>
+                <span><strong>{{ session.languageName(lang) }}: {{ percent(lang) }} %</strong>&ngsp;
                   <span class="hint">{{ current.languages[lang] ?? 0 }} de {{ current.phraseCount }}</span></span>
                 @if (filling().includes(lang)) {
                   <span role="status" class="hint">Traduciendo…</span>
