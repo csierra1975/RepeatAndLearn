@@ -10,6 +10,7 @@
       <li>Suena en <strong>{{ session.languageName(learn()).toLowerCase() }}</strong> para que compares, y aparece su texto.</li>
     </ol>
     <p>Con <strong>«Corregir mi voz»</strong> se graba lo que dices en la pausa y recibes una nota, que es lo que llena tus estadísticas. Con <strong>«Solo escuchar»</strong> no se graba nada: solo se cuenta cuántas veces haces cada página en orden.</p>
+    <p>La nota va de 0 a 100, según las palabras que se te entienden. Tener la traducción a la vista en tu turno resta 10 puntos, y pausar la práctica antes de hablar, otros 10.</p>
     <p>Puedes reproducirlo todo seguido o una sola frase, con el botón ▶ de su fila.</p>
     <p>Las traducciones están ocultas. El ojo muestra la de una frase y «Traducciones», las de toda la página.</p>
   </app-practice-top>
@@ -97,6 +98,7 @@
             </p>
             <p><span class="total">{{ mark.score }}</span>&ngsp;<strong>{{ mark.grade }}</strong>
               @if (mark.alternative) { · otra forma válida }</p>
+            @if (lostPoints(mark); as lost) { <p>{{ lost }}</p> }
           </div>
         } @else if (results().get(phrase.id) === 'pending') {
           <p role="status">Corrigiendo…</p>
@@ -193,7 +195,7 @@
             }
           </div>
           @if (result(phrase.id); as mark) {
-            <strong class="score" [class]="mark.grade" tip="Tu nota en esta frase, de 0 a 100" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
+            <strong class="score" [class]="mark.grade" [tip]="lostPoints(mark) || 'Tu nota en esta frase, de 0 a 100'" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
           }
           <button type="button" class="round star" [attr.aria-pressed]="phrase.favorite" (click)="toggleFavorite(phrase)"
             [attr.aria-label]="(phrase.favorite ? 'Quitar de favoritas: ' : 'Añadir a favoritas: ') + (source ?? original(phrase))"

@@ -213,7 +213,7 @@ export class PracticePage implements OnInit {
     groups.push(
       this.options.languages((speak, learn) => this.setDirection(speak, learn)),
       this.options.extras(
-        [{ icon: ICONS.translations, name: 'Traducciones', hint: 'Muestra el texto traducido de todas las frases', on: this.allShown(), press: () => this.toggleAll() }],
+        [{ icon: ICONS.translations, name: 'Traducciones', hint: 'Muestra el texto traducido de todas las frases' + (correction ? '. Con tu voz corregida, tenerlo a la vista en tu turno resta 10 puntos' : ''), on: this.allShown(), press: () => this.toggleAll() }],
         correction ? [] : [grade],
       ),
     );
@@ -425,6 +425,15 @@ export class PracticePage implements OnInit {
   protected result(id: string): VoiceResult | null {
     const result = this.results().get(id);
     return typeof result === 'object' ? result : null;
+  }
+
+  /** Why a mark is lower than what was said: «100 por lo que has dicho, −10 por…». Empty when nothing was taken off. */
+  protected lostPoints({ said, lost }: VoiceResult): string {
+    const reasons = [
+      lost.peeked && `−${lost.peeked} por tener la traducción a la vista`,
+      lost.paused && `−${lost.paused} por pausar`,
+    ].filter(Boolean);
+    return said && reasons.length ? `${said} por lo que has dicho, ${reasons.join(' y ')}` : '';
   }
 
   /** Records your turn and sends it to be marked, without holding up the answer. */
