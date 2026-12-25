@@ -68,7 +68,7 @@ export async function needNotHidden(
     const known = new Set(hidden.phrases);
     const shared = phrases.filter((phrase) => known.has(phrase)).length;
     // Adding other phrases, or taking some out, does not make it another book.
-    return shared >= Math.min(3, known.size) && (shared * 2 >= phrases.length || shared * 2 >= known.size);
+    return shared > 0 && shared >= Math.min(3, known.size) && (shared * 2 >= phrases.length || shared * 2 >= known.size);
   });
   if (same) throw new AppError(403, 'Ese libro es como uno tuyo que está oculto mientras se revisa: no se puede publicar.');
 }

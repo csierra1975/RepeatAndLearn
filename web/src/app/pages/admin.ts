@@ -79,7 +79,6 @@ const ACTIONS: Record<string, string> = {
         </section>
         <h2>Filtro de frases</h2>
         <p>Las palabrotas y los insultos se bloquean siempre. Este segundo filtro pregunta además a un modelo si cada frase es apropiada, aunque no lleve ninguna mala palabra.</p>
-        <p role="alert" class="error">{{ error() }}</p>
         @if (filter(); as state) {
           @if (state.provider) {
             <label class="inline">
