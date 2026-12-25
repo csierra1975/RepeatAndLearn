@@ -111,13 +111,13 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
               <div class="pick">
                 @for (star of [1, 2, 3, 4, 5]; track star) {
                   <label [class.full]="star <= stars()">
-                    <input class="unseen" type="radio" name="stars" [value]="star" [checked]="star === stars()" (change)="stars.set(star)" />
+                    <input class="unseen" type="radio" name="stars" required data-ask="Elige cuántas estrellas le das." [value]="star" [checked]="star === stars()" (change)="stars.set(star)" />
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>
                     <span class="unseen">{{ star === 1 ? '1 estrella' : star + ' estrellas' }}</span>
                   </label>
                 }
               </div>
-              <strong>{{ stars() ? stars() + ' de 5' : 'Elige las estrellas' }}</strong>
+              <strong>{{ stars() ? stars() + ' de 5' : 'Sin estrellas' }}</strong>
             </fieldset>
             <label class="field">
               <span>Reseña (opcional)</span>
@@ -137,13 +137,13 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
             <h2 id="dialog-title">{{ current.review ? 'Denunciar la reseña de ' + current.review.author : 'Denunciar este libro' }}</h2>
             <label class="field">
               <span>¿Qué pasa? Lo revisará quien cuida del market.</span>
-              <textarea name="reason" rows="3" maxlength="500" required></textarea>
+              <textarea name="reason" rows="3" maxlength="500" required data-ask="Cuéntanos qué pasa."></textarea>
             </label>
           }
           <p role="alert" class="error">{{ error() }}</p>
           <div class="row end">
             <button type="button" (click)="closeDialog()">Cancelar</button>
-            <button class="primary" [disabled]="busy() || (current.kind === 'review' && !stars())">
+            <button class="primary" [disabled]="busy()">
               {{ current.kind === 'review' ? 'Publicar' : 'Enviar' }}
             </button>
           </div>

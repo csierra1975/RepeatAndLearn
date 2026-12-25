@@ -53,7 +53,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
                 <form class="stack" (submit)="check($event)">
                   <label class="field">
                     <span>Escríbela</span>
-                    <input name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" [lang]="learn()" />
+                    <input name="answer" required data-ask="Escribe la frase, o pulsa «ver la respuesta»." autocomplete="off" autocapitalize="off" spellcheck="false" [lang]="learn()" />
                   </label>
                   <button class="play">Comprobar</button>
                 </form>
@@ -231,11 +231,7 @@ export class ConversationPage implements OnInit {
 
   protected check(event: Event) {
     event.preventDefault();
-    const answer = String(new FormData(event.target as HTMLFormElement).get('answer') ?? '').trim();
-    if (!answer) {
-      this.error.set('Escribe la frase, o pulsa «ver la respuesta».');
-      return;
-    }
+    const answer = String(new FormData(event.target as HTMLFormElement).get('answer')).trim();
     void this.send({ answer });
   }
 

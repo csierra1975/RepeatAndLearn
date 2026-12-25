@@ -65,11 +65,11 @@ import { Wait } from './wait';
         <h2 id="publish-title">{{ listing()?.published ? 'Cómo sale en el market' : 'Publicar en el market' }}</h2>
         <label class="field">
           <span>Nombre</span>
-          <input name="title" maxlength="80" required [value]="listing()?.title ?? book().title" />
+          <input name="title" maxlength="80" required data-ask="Escribe el nombre del libro." [value]="listing()?.title ?? book().title" />
         </label>
         <label class="field">
           <span>Descripción: de qué va</span>
-          <textarea name="description" rows="3" maxlength="500" required [value]="listing()?.description ?? ''"></textarea>
+          <textarea name="description" rows="3" maxlength="500" required data-ask="Cuenta de qué va el libro." [value]="listing()?.description ?? ''"></textarea>
         </label>
         <fieldset>
           <legend>Tipo</legend>

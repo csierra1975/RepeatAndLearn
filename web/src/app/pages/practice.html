@@ -269,7 +269,7 @@
           @for (lang of [speak(), learn()]; track lang) {
             <label class="field">
               <span>{{ session.languageName(lang) }}</span>
-              <textarea rows="2" maxlength="500" [name]="lang" [lang]="lang" [value]="current.phrase.text[lang] ?? ''"></textarea>
+              <textarea rows="2" maxlength="500" data-ask="Escribe la frase." [required]="!!current.phrase.text[lang]" [name]="lang" [lang]="lang" [value]="current.phrase.text[lang] ?? ''"></textarea>
             </label>
           }
         }

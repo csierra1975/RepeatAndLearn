@@ -104,7 +104,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                 <h2 id="add-title">Añadir una frase</h2>
                 <label class="field">
                   <span>{{ session.languageName(current.baseLanguage) }}</span>
-                  <textarea rows="2" maxlength="500" [value]="source()" (input)="source.set($any($event.target).value)"></textarea>
+                  <textarea rows="2" maxlength="500" required data-ask="Escribe la frase." [value]="source()" (input)="source.set($any($event.target).value)"></textarea>
                 </label>
                 @for (lang of addLanguages(); track lang) {
                   <app-translation-field [from]="current.baseLanguage" [lang]="lang" [source]="source()"
@@ -120,7 +120,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                   </label>
                 }
                 @if (errorIn() === 'add') { <p role="alert" class="error">{{ error() }}</p> }
-                <button class="primary start" [disabled]="busy() || translatingPhrase() || !source().trim()">Añadir la frase</button>
+                <button class="primary start" [disabled]="busy() || translatingPhrase()">Añadir la frase</button>
               </form>
             </div>
             <section class="stack side" aria-labelledby="import-title">
@@ -172,7 +172,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                   <form class="stack grow" (submit)="correct($event, phrase)">
                     <label class="field">
                       <span>{{ session.languageName(current.baseLanguage) }}</span>
-                      <textarea name="source" rows="2" maxlength="500" [value]="phrase.text[current.baseLanguage] ?? ''"></textarea>
+                      <textarea name="source" rows="2" maxlength="500" required data-ask="Escribe la frase." [value]="phrase.text[current.baseLanguage] ?? ''"></textarea>
                     </label>
                     @for (lang of editLanguages(); track lang) {
                       <app-translation-field [from]="current.baseLanguage" [lang]="lang"
@@ -469,8 +469,11 @@ export class BookPage implements OnInit {
       text: Object.fromEntries([[book.baseLanguage, this.source()], ...written.map((lang) => [lang, this.draft(lang).text])]),
       automatic: written.filter((lang) => this.draft(lang).automatic),
     };
+    const form = event.target as HTMLFormElement;
     void this.run(async () => {
       await this.books.addEntries(book.id, [entry]);
+      // Otherwise the field just emptied would show as one the person left empty.
+      form.reset();
       this.notice.set('');
       this.source.set('');
       this.added.set({});
@@ -503,7 +506,7 @@ export class BookPage implements OnInit {
     const source = String(new FormData(event.target as HTMLFormElement).get('source')).trim();
     void this.run(async () => {
       // The original first: changing it throws away the machine translations of the old one.
-      const rewritten = !!source && source !== phrase.text[book.baseLanguage];
+      const rewritten = source !== phrase.text[book.baseLanguage];
       if (rewritten) await this.books.setText(book.id, phrase.id, book.baseLanguage, source);
       for (const lang of this.editLanguages()) {
         const { text, automatic } = this.draft(lang, true);

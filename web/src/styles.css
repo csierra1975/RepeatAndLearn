@@ -304,7 +304,9 @@ input:not([type='file']), textarea, select {
   border: 1.5px solid var(--field); border-radius: 12px;
   background: var(--card); color: var(--ink); font: inherit;
 }
-input:user-invalid { border-color: var(--bad); }
+input:user-invalid, input:not([type='file'])[aria-invalid='true'], textarea[aria-invalid='true'], :root .unfilled button.chip { border-color: var(--bad); }
+input:user-invalid:focus-visible, [aria-invalid='true']:focus-visible, .unfilled :focus-visible { outline-color: var(--bad); }
+.unfilled > legend, .field:has([aria-invalid='true']) > span, .tick:has([aria-invalid='true']) { color: var(--bad); }
 textarea { width: 100%; line-height: 1.6; resize: vertical; }
 input[type='file'] { max-width: 100%; font: inherit; font-size: 1rem; }
 
@@ -434,6 +436,7 @@ app-line-chart { display: block; }
 
 /* Cuaderno: rounded cards with a soft shadow, and keys that stand out from the page. */
 :root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation), a.button, a.link) { border-width: 0; box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); }
+:root[data-theme='cuaderno'] .unfilled button.chip { box-shadow: 0 0 0 1.5px var(--bad), 0 4px 0 var(--edge); }
 :root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation, .primary, .play, [aria-pressed='true']), a.button:not(.primary, .on, [aria-current='page']), a.link) { background: var(--card); }
 :root[data-theme='cuaderno'] :is(.trainer button.play, .advice .button) { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 var(--accent-edge); }
 :root[data-theme='cuaderno'] .trainer button.link { border-color: var(--line); color: var(--ink); }
@@ -594,6 +597,8 @@ main { flex: 1 0 auto; }
 /* A box to tick with its words beside it. */
 .tick { display: flex; align-items: flex-start; gap: 12px; font-size: 1rem; cursor: pointer; }
 .tick input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--brand); }
+.tick .error, fieldset > .error { display: block; }
+.tick [aria-invalid='true'] { outline: 2px solid var(--bad); outline-offset: 1px; }
 .tick a, .hint a, .document a:not(.go-back) { color: var(--link); text-underline-offset: 3px; }
 
 /* The legal and help pages: text to read. */
@@ -734,6 +739,7 @@ a.option.edit-course { padding: 0; }
 .stars svg.full, .pick .full svg { fill: #ffc94d; }
 .pick { display: flex; gap: 6px; margin-bottom: 6px; }
 .pick label { cursor: pointer; }
+.pick:has([aria-invalid='true']) svg { stroke: var(--bad); }
 .pick svg { display: block; width: 44px; height: 44px; stroke-width: 1.3; }
 .pick label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px; }
 .market-book { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }

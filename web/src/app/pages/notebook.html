@@ -239,14 +239,14 @@
           <h2 id="dialog-title">{{ current.id ? 'Renombrar la sección' : 'Nueva sección' }}</h2>
           <label class="field">
             <span>Nombre</span>
-            <input name="value" maxlength="80" required [value]="current.name" />
+            <input name="value" maxlength="80" required data-ask="Escribe el nombre de la sección." [value]="current.name" />
           </label>
         }
         @case ('note') {
           <h2 id="dialog-title">{{ current.id ? 'Editar la nota' : 'Nueva nota' }}</h2>
           <label class="field">
             <span>Nota</span>
-            <textarea name="value" rows="5" maxlength="2000" required [value]="current.content"></textarea>
+            <textarea name="value" rows="5" maxlength="2000" required data-ask="Escribe la nota." [value]="current.content"></textarea>
           </label>
         }
         @case ('delete') {

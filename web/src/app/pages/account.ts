@@ -69,7 +69,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
           <form class="stack" (submit)="check($event)">
             <label class="field">
               <span>Nick</span>
-              <input name="name" minlength="2" maxlength="40" required autocomplete="nickname"
+              <input name="name" minlength="2" maxlength="40" required data-ask="Escribe un nick." autocomplete="nickname"
                 [value]="session.profile()?.publicName ?? ''" (input)="proposed.set('')" />
             </label>
             @if (!proposed()) {

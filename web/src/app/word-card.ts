@@ -39,8 +39,8 @@ import { Picked } from './words';
           <form class="stack" (submit)="save($event)">
             <label class="field">
               <span>Se guardará en tu vocabulario</span>
-              <input name="word" required maxlength="60" [value]="saveWord()" [lang]="learn()" />
-              <input name="meaning" required maxlength="300" [value]="saveMeaning()" [lang]="speak()" aria-label="Significado" />
+              <input name="word" required data-ask="Escribe la palabra." maxlength="60" [value]="saveWord()" [lang]="learn()" />
+              <input name="meaning" required data-ask="Escribe el significado." maxlength="300" [value]="saveMeaning()" [lang]="speak()" aria-label="Significado" />
             </label>
             <button class="primary" [disabled]="busy()">Añadir a vocabulario</button>
           </form>
