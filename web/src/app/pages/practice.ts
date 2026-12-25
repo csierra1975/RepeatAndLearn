@@ -126,7 +126,7 @@ export class PracticePage implements OnInit {
   protected readonly detail = computed(() => {
     const book = this.book();
     if (this.mixed()) return this.range();
-    return book ? `${book.standard ? 'Libro de situaciones' : `${book.collection} · ${levelName(book.level)}`} · ${this.range()}` : '';
+    return book ? `Repetir · ${this.range()}` : '';
   });
 
   /** The language of the pair that a book may not have in every phrase. */

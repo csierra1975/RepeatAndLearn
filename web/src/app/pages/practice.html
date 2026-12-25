@@ -1,6 +1,6 @@
 <div class="page practising">
   <app-practice-top [book]="book()" [heading]="mixed() ? heading() : undefined" [detail]="detail()" [groups]="data() ? groups() : []"
-    [error]="dialog() ? '' : error()" [back]="mezcla() === 'repaso' ? { link: '/repaso', name: 'Volver al repaso' } : { link: '/', name: 'Volver al inicio' }">
+    [error]="dialog() ? '' : error()" [back]="mezcla() === 'repaso' ? { link: '/repaso', name: 'Volver al repaso' } : { link: '/cuaderno', name: 'Volver al cuaderno' }">
     @if (mixed() && wordsLeft()) {
       <div under-title><a class="link" routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', tarjetas: 1 }">Repasar también {{ wordsLeft() }} {{ wordsLeft() === 1 ? 'palabra' : 'palabras' }}</a></div>
     }

@@ -13,7 +13,7 @@ import { Progress } from '../progress';
       @if (session.course(); as course) {
         <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
       } @else {
-        <a class="button go-back" routerLink="/libros">Volver a los libros</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">Volver a los libros</a>
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (book(); as current) {

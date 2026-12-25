@@ -97,7 +97,7 @@ export class StatsPage implements OnInit {
   protected readonly bookText = computed(() => {
     const { weekAgo, pages, pageCount } = this.stats()!;
     const before = weekAgo === null ? '' : `Hace una semana ${weekAgo === 1 ? 'era' : 'eran'} ${weekAgo}. `;
-    return `${before}Has hecho ${pages.length} de ${plural(pageCount, 'página', 'páginas')}.`;
+    return `${before}Tienes nota en ${pages.length} de ${plural(pageCount, 'página', 'páginas')}.`;
   });
   protected readonly pageText = computed(() => {
     const scores = this.page()!.attempts.map((attempt) => attempt.score);
@@ -132,7 +132,7 @@ export class StatsPage implements OnInit {
     if (!ranges.length) return '';
     const texts = ranges.map(([from, to]) => (from === to ? `${from}` : `${from} a ${to}`));
     const list = new Intl.ListFormat('es').format(texts);
-    return `${pageCount - pages.length === 1 ? 'Sin completar: página' : 'Sin completar: páginas'} ${list}.`;
+    return `${pageCount - pages.length === 1 ? 'Sin nota: página' : 'Sin nota: páginas'} ${list}.`;
   });
 
   constructor() {

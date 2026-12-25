@@ -25,7 +25,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
   template: `
     <div class="page">
       <nav class="row between">
-        <a class="button go-back" routerLink="/libros">Volver a mis libros</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">{{ book()?.standard ? 'Volver a los libros' : 'Volver a mis libros' }}</a>
         @if (book(); as current) {
           <div class="row">
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
