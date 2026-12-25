@@ -5,7 +5,8 @@
 //   'hijo de perra'   several words in a row
 // They are written without accents, except for the ñ, because accents do not count when comparing.
 // `everywhere` is looked for in any phrase; `own`, only in phrases in that language, because the
-// same letters are a normal word in another one («bite» in English, «dick» in German).
+// same letters can be a normal word or a name in another one («bite» in English, «pute» and «dick» in German).
+// A word goes in `everywhere` only if it means nothing innocent in the others.
 // Words that are mostly used with an innocent meaning are left out on purpose: zorra, capullo, cock, schwanz.
 
 export interface RestrictedWords {
@@ -23,11 +24,11 @@ export const RESTRICTED: Record<string, RestrictedWords> = {
       'follar*', 'follad*', 'follando*', 'follamos', 'follamig*', 'chingar*', 'chingad*', 'chingon*', 'chingue*',
       'pendej*', 'culero', 'huevon*', 'weon', 'pelotud*', 'malparid*', 'carajo', 'hijo de perra', 'hija de perra', 'hijos de perra',
       'subnormal', 'mongolico', 'negrata', 'sudaca', 'judiada', 'furcia', 'ramera', 'bujarron',
+      'polla', 'pollazo', 'hostia', 'folla', 'follan', 'follo', 'chinga', 'bollera', 'travelo', 'verga', 'cagar',
+      'cagarla', 'cagarse', 'cagarme', 'cagarte', 'cagad*', 'cagon*', 'cagate', 'bastardo', 'me cago en',
     ],
     own: [
-      'polla', 'pollazo', 'hostia', 'jode', 'joden', 'jodes', 'jodan', 'jodas', 'jodo', 'jodio', 'folla', 'follan',
-      'follo', 'chinga', 'marica', 'bollera', 'travelo', 'mamon', 'verga', 'pajero', 'cagar', 'cagarla', 'cagarse', 'cagarme', 'cagarte', 'cagad*', 'cagon*', 'cagate',
-      'me cago en', 'bastardo',
+      'jode', 'joden', 'jodes', 'jodan', 'jodas', 'jodo', 'jodio', 'marica', 'mamon', 'pajero',
     ],
   },
   en: {
@@ -38,10 +39,10 @@ export const RESTRICTED: Record<string, RestrictedWords> = {
       'jackass', 'dumbass', 'dickhead', 'cocksuck*', 'pussy', 'wanker', 'wanking', 'twat', 'slut', 'slutty', 'whore',
       'bollocks', 'blowjob', 'handjob', 'jizz', 'titties', 'douchebag', 'nigger*', 'nigga', 'faggot*', 'tranny',
       'shemale', 'son of a bitch',
+      'arse', 'tits', 'fag', 'piss', 'pissed', 'pissing', 'bastard', 'retarded', 'gook', 'wank',
     ],
     own: [
-      'ass', 'arse', 'dick', 'tits', 'fag', 'piss', 'pissed', 'pissing', 'bastard', 'retard', 'retarded', 'spic', 'chink',
-      'gook', 'kike', 'paki', 'wank',
+      'ass', 'dick', 'retard', 'spic', 'chink', 'kike', 'paki',
     ],
   },
   fr: {
@@ -50,10 +51,10 @@ export const RESTRICTED: Record<string, RestrictedWords> = {
       'connerie', 'salaud', 'salope', 'saloperie', 'encule', 'enculee', 'enculer', 'enculez', 'enculade', 'enculeur', 'couille', 'couillon', 'branleur', 'branleuse', 'petasse',
       'pouffiasse', 'poufiasse', 'tarlouze', 'gouine', 'bougnoule', 'negresse', 'youpin', 'youpine', 'trouduc', 'ta gueule',
       'vos gueules', 'trou du cul', 'fils de pute',
+      'conne', 'foutre', 'branler', 'chiant', 'chiante', 'negre', 'bamboula', 'bicot',
     ],
     own: [
-      'pute', 'con', 'conne', 'bite', 'bordel', 'chier', 'chiant', 'chiante', 'nique*', 'foutre',
-      'branler', 'batard', 'batarde', 'pede', 'negre', 'bamboula', 'bicot',
+      'pute', 'con', 'bite', 'bordel', 'chier', 'nique*', 'batard', 'batarde', 'pede',
     ],
   },
   de: {
@@ -62,8 +63,9 @@ export const RESTRICTED: Record<string, RestrictedWords> = {
       'gefickt', 'verfickt*', 'fickdich', 'fotze', 'hurensohn*', 'huren', 'nutte', 'wichser*', 'wichsen', 'wixer',
       'schlampe', 'miststuck', 'schwuchtel', 'missgeburt', 'schwanzlutsch*', 'titten', 'verpiss*', 'pisser',
       'drecksau', 'dreckskerl', 'drecksack', 'beschissen*', 'halt die fresse',
+      'arsch', 'arsche', 'fick', 'ficke', 'kacke', 'neger', 'spast', 'spasti', 'pissen',
     ],
-    own: ['arsch', 'arsche', 'hure', 'fick', 'ficke', 'kacke', 'kanake', 'neger', 'spast', 'spasti', 'mongo', 'bastard', 'pissen'],
+    own: ['hure', 'kanake', 'mongo', 'bastard'],
   },
 };
 

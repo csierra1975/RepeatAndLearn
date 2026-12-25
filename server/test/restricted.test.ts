@@ -21,6 +21,12 @@ describe('restricted words', () => {
     assert.equal(restrictedWord('it', 'Che merde'), 'merde');
   });
 
+  it('are found in any language when they mean nothing else in the others', () => {
+    for (const [lang, text] of [['es', 'Qué arsch'], ['es', 'Un bastard'], ['en', 'Menuda polla'], ['fr', 'Kacke'], ['de', 'Tu es conne']] as const) {
+      assert.ok(restrictedWord(lang, text), text);
+    }
+  });
+
   it('are found when they are disguised', () => {
     for (const text of ['p.u.t.a', 'eres p u t a', 'm1erda', 'put@', 'puuuuta', 'f*ck', 'f*cking', 'm**rda', 'pu\u200bta', '$hit']) {
       assert.ok(restrictedWord('es', text), text);
@@ -34,6 +40,7 @@ describe('restricted words', () => {
       ['es', '¡Hola! Son 50€ *'], ['en', "Don't bite the shiitake"], ['en', 'The assistant passed the class in Scunthorpe'],
       ['en', 'I read Moby Dick'], ['en', 'The cock crows'], ['fr', 'Nous sommes en retard'], ['fr', 'On fait un pique-nique'],
       ['fr', 'Une salopette bleue'], ['fr', 'Un chili con carne'], ['de', 'Das Buch ist dick'], ['de', 'Natriumjodid'], ['de', 'Die Pute ist im Ofen'],
+      ['es', 'Cambié el níquel con mi amigo'], ['en', 'He drives a Pajero'], ['de', 'Die Flasche Jod ist voll, der Geruch des Jodes bleibt'],
     ];
     for (const [lang, text] of fine) assert.equal(restrictedWord(lang, text), null, text);
   });
