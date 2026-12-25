@@ -381,7 +381,6 @@ export class Session {
     await firstValueFrom(this.http.patch('/api/me', changes));
   }
 
-  /** Only asked for while the person has no public name. */
   /** The nick as it would be kept, if it is free. */
   async checkPublicName(name: string) {
     return (await firstValueFrom(this.http.get<{ name: string }>('/api/me/nick', { params: { name } }))).name;
