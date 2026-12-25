@@ -1145,6 +1145,10 @@ describe('the market', () => {
       assert.equal((await call('POST', `/api/market/${marketId}/report`, cora, { reason: 'Ofende' })).status, 204);
       assert.equal((await call('POST', `/api/market/${marketId}/report`, cora, { reason: 'Falso', reviewId })).status, 204);
     }
+    // Who looks after the market gets one email for each, not one for each time it is sent.
+    const sent = mails.filter((mail) => mail.to === 'market-admin@example.com');
+    assert.equal(sent.length, 2);
+    assert.match(sent[0]!.text, /el libro «En la peluquería»[\s\S]*Ofende[\s\S]*https:\/\/app\.example\/denuncias/);
     assert.equal((await call('GET', '/api/market-reports', cora)).status, 404);
     assert.equal((await call('POST', '/api/market-reports', cora, { marketId, remove: true })).status, 404);
 

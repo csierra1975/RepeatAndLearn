@@ -5,7 +5,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 ## Qué hay hecho
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros, salvo los que publica en el market.
-- Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Las denuncias las revisan las cuentas de `ADMIN_EMAILS`, desde «Mi cuenta».
+- Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Las denuncias las revisan las cuentas de `ADMIN_EMAILS`, desde «Mi cuenta», y les llega un correo por cada una.
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés o alemán), y se elige al crearla.
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.

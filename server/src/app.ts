@@ -98,7 +98,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
-  marketRoutes(app, db, translations, admins);
+  marketRoutes(app, db, translations, { admins, mailer, appUrl });
   if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {
     await translations.close();

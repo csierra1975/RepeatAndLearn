@@ -6,6 +6,7 @@ import { UUID, listBooks, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LEVELS, cleanText } from './format.js';
+import type { Mailer } from './mail.js';
 import type { TranslationQueue } from './translations.js';
 
 export const KINDS = ['personalizado', 'situacion'] as const;
@@ -177,7 +178,15 @@ const detailsProperties = {
   publicName: { type: 'string', maxLength: 200 },
 } as const;
 
-export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, admins: string[]) {
+export interface MarketOptions {
+  /** Emails of the accounts that look after the market; reports are sent to them. */
+  admins: string[];
+  mailer: Mailer;
+  /** Public address of the app, for the link in those emails. */
+  appUrl: string;
+}
+
+export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, { admins, mailer, appUrl }: MarketOptions) {
   async function isAdmin(userId: string) {
     const { rows } = await db.query('SELECT email FROM users WHERE id = $1', [userId]);
     return admins.includes(rows[0]?.email);
@@ -546,11 +555,20 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         const { rows } = await db.query('SELECT 1 FROM market_reviews WHERE id = $1 AND market_id = $2', [reviewId, found.id]);
         if (!rows.length) throw new AppError(404, 'Esa reseña ya no está.');
       }
-      await db.query(
+      const { rows: saved } = await db.query(
         `INSERT INTO market_reports (user_id, market_id, review_id, reason) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (user_id, market_id, coalesce(review_id, 0)) DO UPDATE SET reason = excluded.reason, created_at = now()`,
+         ON CONFLICT (user_id, market_id, coalesce(review_id, 0)) DO UPDATE SET reason = excluded.reason, created_at = now()
+         RETURNING xmax = 0 AS fresh`,
         [request.userId, found.id, reviewId, reason],
       );
+      // One email for each new report, not for writing it again. The person does not wait for it.
+      if (saved[0].fresh) {
+        const what = reviewId ? 'una reseña del libro' : 'el libro';
+        const text = `Han denunciado ${what} «${found.title}».\n\nMotivo: ${reason}\n\nRevísalo aquí: ${appUrl}/denuncias\n`;
+        for (const email of admins) {
+          mailer.send(email, 'Denuncia en el market de RepeatAndLearn', text).catch((error) => request.log.error(error));
+        }
+      }
       reply.code(204);
     },
   );
