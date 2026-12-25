@@ -933,6 +933,11 @@ describe('grammar', () => {
     assert.equal((await call('GET', '/api/grammar?lang=de', cookie)).body.blocks.length, 12);
     assert.match((await call('GET', '/api/grammar/irregular-verbs/gehen/audio?lang=de', cookie)).response.body, /^de:gehen\. er geht, er ging, er ist gegangen\./);
     assert.equal((await call('GET', '/api/grammar/expressions/verb%3Awarten-auf/audio/0', cookie)).response.body, 'de:warten auf');
+    assert.equal((await call('GET', '/api/grammar?lang=nl', cookie)).body.blocks.length, 12);
+    assert.match((await call('GET', '/api/grammar/irregular-verbs/gaan/audio?lang=nl', cookie)).response.body, /^nl:gaan\. hij gaat, hij ging, wij gingen, hij is gegaan\./);
+    assert.equal((await call('GET', '/api/grammar/expressions/werkwoord%3Awachten-op/audio/0', cookie)).response.body, 'nl:wachten op');
+    const dutch = (await call('GET', '/api/grammar/topics/nl-zijn', cookie)).body;
+    assert.deepEqual([dutch.lang, dutch.es.title, dutch.original.title], ['nl', 'El verbo zijn', 'Het werkwoord „zijn”']);
     const topic = (await call('GET', '/api/grammar/topics/fr-etre', cookie)).body;
     assert.deepEqual([topic.lang, topic.es.title, topic.original.title], ['fr', 'El verbo être', 'Le verbe être']);
     const audio = async (path: string) => (await call('GET', `/api/grammar/${path}`, cookie)).response.body;

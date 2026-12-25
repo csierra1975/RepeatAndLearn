@@ -1,0 +1,235 @@
+{
+ "id": "orden",
+ "name": "El orden de las palabras",
+ "summary": "El verbo en segunda posición, el paréntesis verbal y las subordinadas",
+ "topics": [
+  {
+   "id": "nl-verbo-segundo",
+   "title": "El verbo, en segunda posición",
+   "level": "A1",
+   "summary": "La regla de oro de la oración principal.",
+   "when": [
+    "El verbo conjugado es siempre el segundo elemento.",
+    "Si se empieza por otra cosa (tiempo, lugar), el sujeto pasa detrás del verbo."
+   ],
+   "form": [
+    [
+     "Normal",
+     "{Ik werk vandaag.}"
+    ],
+    [
+     "Inversión",
+     "{Vandaag werk ik.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Morgen ga ik naar Utrecht.",
+     "Mañana voy a Utrecht."
+    ],
+    [
+     "In de zomer zwemmen we veel.",
+     "En verano nadamos mucho."
+    ],
+    [
+     "Daarna eten we.",
+     "Después comemos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Morgen ik ga naar huis.",
+     "Morgen ga ik naar huis.",
+     "El verbo debe ir segundo."
+    ]
+   ],
+   "related": [
+    "nl-inversion",
+    "nl-subordinadas",
+    "nl-parentesis"
+   ]
+  },
+  {
+   "id": "nl-inversion",
+   "title": "La inversión",
+   "level": "A2",
+   "summary": "Cuándo el sujeto va detrás del verbo.",
+   "when": [
+    "Hay inversión si la oración empieza por algo que no es el sujeto, incluida una subordinada entera.",
+    "{En}, {maar}, {want}, {of} no cuentan como primer elemento."
+   ],
+   "form": [
+    [
+     "Tras adverbio",
+     "{Nu heb ik tijd.}"
+    ],
+    [
+     "Tras subordinada",
+     "{Als het regent, blijf ik thuis.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Gisteren heb ik haar gezien.",
+     "Ayer la vi."
+    ],
+    [
+     "Als je wilt, help ik je.",
+     "Si quieres, te ayudo."
+    ],
+    [
+     "Maar ik heb geen tijd.",
+     "Pero no tengo tiempo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Als het regent, ik blijf thuis.",
+     "Als het regent, blijf ik thuis.",
+     "Tras la subordinada va primero el verbo."
+    ]
+   ],
+   "related": [
+    "nl-verbo-segundo",
+    "nl-subordinadas"
+   ]
+  },
+  {
+   "id": "nl-parentesis",
+   "title": "El paréntesis verbal",
+   "level": "A2",
+   "summary": "El resto del verbo, al final.",
+   "when": [
+    "El verbo conjugado va en segunda posición y el infinitivo, el participio o el prefijo se van al final.",
+    "Todo lo demás queda entre los dos."
+   ],
+   "form": [
+    [
+     "Con modal",
+     "{Ik wil morgen vroeg opstaan.}"
+    ],
+    [
+     "Perfecto",
+     "{Ik heb een brood gekocht.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Kun je de deur even dichtdoen?",
+     "¿Puedes cerrar la puerta?"
+    ],
+    [
+     "We zijn vorige week in Brugge geweest.",
+     "La semana pasada estuvimos en Brujas."
+    ],
+    [
+     "Ik doe het licht uit.",
+     "Apago la luz."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik wil opstaan vroeg.",
+     "Ik wil vroeg opstaan.",
+     "El infinitivo cierra la oración."
+    ]
+   ],
+   "related": [
+    "nl-separables",
+    "nl-perfecto-hebben",
+    "nl-orden-complementos"
+   ]
+  },
+  {
+   "id": "nl-subordinadas",
+   "title": "Las oraciones subordinadas",
+   "level": "B1",
+   "summary": "Todos los verbos al final.",
+   "when": [
+    "En la subordinada el verbo conjugado va al final, junto con los demás.",
+    "Los separables se escriben juntos: {dat ik opsta}."
+   ],
+   "form": [
+    [
+     "Orden",
+     "conjunción + sujeto + ... + verbos"
+    ],
+    [
+     "Dos verbos",
+     "{dat ik heb gewerkt · dat ik gewerkt heb}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik denk dat hij morgen komt.",
+     "Creo que viene mañana."
+    ],
+    [
+     "Zij zegt dat ze ziek is.",
+     "Dice que está enferma."
+    ],
+    [
+     "Omdat ik vroeg opsta, ga ik nu slapen.",
+     "Como madrugo, me voy a dormir."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik denk dat hij komt morgen.",
+     "Ik denk dat hij morgen komt.",
+     "El verbo cierra la subordinada."
+    ]
+   ],
+   "related": [
+    "nl-dat",
+    "nl-omdat-want",
+    "nl-relativos"
+   ]
+  },
+  {
+   "id": "nl-orden-complementos",
+   "title": "El orden en el centro de la oración",
+   "level": "B2",
+   "summary": "Tiempo, manera y lugar.",
+   "when": [
+    "Lo habitual es tiempo, manera y lugar, al revés que en español muchas veces.",
+    "Lo conocido va antes que lo nuevo: los pronombres van muy cerca del verbo."
+   ],
+   "form": [
+    [
+     "Orden",
+     "tiempo · manera · lugar"
+    ],
+    [
+     "Pronombres",
+     "{Ik geef het hem morgen.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ga morgen met de trein naar Gent.",
+     "Mañana voy a Gante en tren."
+    ],
+    [
+     "Ze heeft mij gisteren het boek gegeven.",
+     "Ayer me dio el libro."
+    ],
+    [
+     "We eten vanavond gezellig thuis.",
+     "Esta noche cenamos a gusto en casa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ga naar Gent morgen.",
+     "Ik ga morgen naar Gent.",
+     "El tiempo va antes que el lugar."
+    ]
+   ],
+   "related": [
+    "nl-parentesis",
+    "nl-verbo-segundo"
+   ]
+  }
+ ]
+}

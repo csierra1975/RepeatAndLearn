@@ -5,20 +5,23 @@
    "es": "La entrevista",
    "en": "The interview",
    "fr": "L'entretien",
-   "de": "Das Vorstellungsgespräch"
+   "de": "Das Vorstellungsgespräch",
+   "nl": "Het sollicitatiegesprek"
   },
   "roles": {
    "a": {
     "es": "Candidato",
     "en": "Candidate",
     "fr": "Candidat",
-    "de": "Bewerber"
+    "de": "Bewerber",
+    "nl": "Sollicitant"
    },
    "b": {
     "es": "Entrevistador",
     "en": "Interviewer",
     "fr": "Recruteur",
-    "de": "Interviewer"
+    "de": "Interviewer",
+    "nl": "Interviewer"
    }
   },
   "lines": [
@@ -27,63 +30,72 @@
     "es": "Buenos días. Hábleme de usted.",
     "en": "Good morning. Tell me about yourself.",
     "fr": "Bonjour. Parlez-moi de vous.",
-    "de": "Guten Tag. Erzählen Sie mir etwas über sich."
+    "de": "Guten Tag. Erzählen Sie mir etwas über sich.",
+    "nl": "Goedemorgen. Vertel eens iets over uzelf."
    },
    {
     "who": "a",
     "es": "Estudié administración de empresas.",
     "en": "I studied business administration.",
     "fr": "J'ai fait des études de gestion.",
-    "de": "Ich habe Betriebswirtschaft studiert."
+    "de": "Ich habe Betriebswirtschaft studiert.",
+    "nl": "Ik heb bedrijfskunde gestudeerd."
    },
    {
     "who": "b",
     "es": "¿Qué experiencia tiene?",
     "en": "What experience do you have?",
     "fr": "Quelle expérience avez-vous ?",
-    "de": "Welche Erfahrung haben Sie?"
+    "de": "Welche Erfahrung haben Sie?",
+    "nl": "Welke ervaring hebt u?"
    },
    {
     "who": "a",
     "es": "He trabajado cinco años de camarero.",
     "en": "I've worked as a waiter for five years.",
     "fr": "J'ai travaillé cinq ans comme serveur.",
-    "de": "Ich habe fünf Jahre als Kellner gearbeitet."
+    "de": "Ich habe fünf Jahre als Kellner gearbeitet.",
+    "nl": "Ik heb vijf jaar als ober gewerkt."
    },
    {
     "who": "b",
     "es": "¿Cuáles son sus puntos fuertes?",
     "en": "What are your strengths?",
     "fr": "Quels sont vos points forts ?",
-    "de": "Was sind Ihre Stärken?"
+    "de": "Was sind Ihre Stärken?",
+    "nl": "Wat zijn uw sterke punten?"
    },
    {
     "who": "a",
     "es": "Soy una persona organizada y puntual.",
     "en": "I'm an organised and punctual person.",
     "fr": "Je suis quelqu'un d'organisé et de ponctuel.",
-    "de": "Ich bin organisiert und pünktlich."
+    "de": "Ich bin organisiert und pünktlich.",
+    "nl": "Ik ben een ordelijk en punctueel persoon."
    },
    {
     "who": "b",
     "es": "¿Cuándo puede empezar?",
     "en": "When can you start?",
     "fr": "Quand pouvez-vous commencer ?",
-    "de": "Wann können Sie anfangen?"
+    "de": "Wann können Sie anfangen?",
+    "nl": "Wanneer kunt u beginnen?"
    },
    {
     "who": "a",
     "es": "Puedo empezar el lunes.",
     "en": "I can start on Monday.",
     "fr": "Je peux commencer lundi.",
-    "de": "Ich kann am Montag anfangen."
+    "de": "Ich kann am Montag anfangen.",
+    "nl": "Ik kan maandag beginnen."
    },
    {
     "who": "b",
     "es": "Muy bien. Ya le llamaremos.",
     "en": "Very good. We'll be in touch.",
     "fr": "Très bien. Nous vous rappellerons.",
-    "de": "Sehr gut. Wir melden uns bei Ihnen."
+    "de": "Sehr gut. Wir melden uns bei Ihnen.",
+    "nl": "Heel goed. We nemen contact met u op."
    }
   ]
  },
@@ -93,20 +105,23 @@
    "es": "Una reunión en línea",
    "en": "An online meeting",
    "fr": "Une réunion en ligne",
-   "de": "Eine Online-Besprechung"
+   "de": "Eine Online-Besprechung",
+   "nl": "Een online vergadering"
   },
   "roles": {
    "a": {
     "es": "Candidato",
     "en": "Candidate",
     "fr": "Candidat",
-    "de": "Vortragender"
+    "de": "Vortragender",
+    "nl": "Sollicitant"
    },
    "b": {
     "es": "Entrevistador",
     "en": "Interviewer",
     "fr": "Recruteur",
-    "de": "Kollege"
+    "de": "Kollege",
+    "nl": "Interviewer"
    }
   },
   "lines": [
@@ -115,56 +130,64 @@
     "es": "¿Me oís bien?",
     "en": "Can you hear me all right?",
     "fr": "Vous m'entendez bien ?",
-    "de": "Könnt ihr mich gut hören?"
+    "de": "Könnt ihr mich gut hören?",
+    "nl": "Kunt u mij goed horen?"
    },
    {
     "who": "b",
     "es": "Sí, te oímos. ¿Empezamos?",
     "en": "Yes, we can hear you. Shall we start?",
     "fr": "Oui, on t'entend. On commence ?",
-    "de": "Ja, wir hören dich. Sollen wir anfangen?"
+    "de": "Ja, wir hören dich. Sollen wir anfangen?",
+    "nl": "Ja, we horen u. Zullen we beginnen?"
    },
    {
     "who": "a",
     "es": "Voy a compartir la pantalla.",
     "en": "I'm going to share my screen.",
     "fr": "Je vais partager mon écran.",
-    "de": "Ich teile meinen Bildschirm."
+    "de": "Ich teile meinen Bildschirm.",
+    "nl": "Ik ga mijn scherm delen."
    },
    {
     "who": "b",
     "es": "Perdona que te interrumpa. ¿Puedes ampliar ese punto?",
     "en": "Sorry to interrupt. Can you expand on that point?",
     "fr": "Pardon de t'interrompre. Tu peux développer ce point ?",
-    "de": "Entschuldige, dass ich dich unterbreche. Kannst du diesen Punkt genauer erklären?"
+    "de": "Entschuldige, dass ich dich unterbreche. Kannst du diesen Punkt genauer erklären?",
+    "nl": "Sorry dat ik onderbreek. Kunt u dat punt verder toelichten?"
    },
    {
     "who": "a",
     "es": "Claro. Voy un poco retrasado con el informe.",
     "en": "Sure. I'm a bit behind with the report.",
     "fr": "Bien sûr. J'ai un peu de retard sur le rapport.",
-    "de": "Klar. Ich bin mit dem Bericht etwas im Verzug."
+    "de": "Klar. Ich bin mit dem Bericht etwas im Verzug.",
+    "nl": "Natuurlijk. Ik loop een beetje achter met het rapport."
    },
    {
     "who": "b",
     "es": "¿Para cuándo puede estar?",
     "en": "When can it be ready?",
     "fr": "Il peut être prêt quand ?",
-    "de": "Bis wann kann er fertig sein?"
+    "de": "Bis wann kann er fertig sein?",
+    "nl": "Wanneer kan het klaar zijn?"
    },
    {
     "who": "a",
     "es": "Lo tendré listo mañana.",
     "en": "I'll have it ready tomorrow.",
     "fr": "Ce sera prêt demain.",
-    "de": "Ich habe ihn morgen fertig."
+    "de": "Ich habe ihn morgen fertig.",
+    "nl": "Morgen heb ik het klaar."
    },
    {
     "who": "b",
     "es": "Me parece una buena idea. Quedamos en eso.",
     "en": "Sounds good. That's agreed then.",
     "fr": "Ça me paraît bien. C'est entendu.",
-    "de": "Das halte ich für eine gute Idee. So machen wir es."
+    "de": "Das halte ich für eine gute Idee. So machen wir es.",
+    "nl": "Dat lijkt me goed. Dan is dat afgesproken."
    }
   ]
  }

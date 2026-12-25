@@ -13,7 +13,8 @@
         "es": "Llamo por el piso que anuncian.",
         "en": "I'm calling about the flat you advertised.",
         "fr": "J'appelle au sujet de l'appartement en location.",
-        "de": "Ich rufe wegen der Wohnung in der Anzeige an."
+        "de": "Ich rufe wegen der Wohnung in der Anzeige an.",
+        "nl": "Ik bel over de woning uit de advertentie."
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "¿Sigue disponible?",
         "en": "Is it still available?",
         "fr": "Est-ce qu'il est toujours disponible ?",
-        "de": "Ist sie noch frei?"
+        "de": "Ist sie noch frei?",
+        "nl": "Is die nog beschikbaar?"
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "¿Cuándo puedo ir a verlo?",
         "en": "When can I come and see it?",
         "fr": "Quand est-ce que je peux venir le visiter ?",
-        "de": "Wann kann ich sie besichtigen?"
+        "de": "Wann kann ich sie besichtigen?",
+        "nl": "Wanneer kan ik komen kijken?"
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "¿Cuánto es el alquiler al mes?",
         "en": "How much is the rent per month?",
         "fr": "Le loyer est de combien par mois ?",
-        "de": "Wie hoch ist die Miete im Monat?"
+        "de": "Wie hoch ist die Miete im Monat?",
+        "nl": "Hoeveel is de huur per maand?"
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¿Están incluidos los gastos?",
         "en": "Are bills included?",
         "fr": "Est-ce que les charges sont comprises ?",
-        "de": "Sind die Nebenkosten inbegriffen?"
+        "de": "Sind die Nebenkosten inbegriffen?",
+        "nl": "Zijn de kosten inbegrepen?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "¿Hay que dejar fianza?",
         "en": "Is there a deposit?",
         "fr": "Est-ce qu'il faut verser une caution ?",
-        "de": "Muss man eine Kaution zahlen?"
+        "de": "Muss man eine Kaution zahlen?",
+        "nl": "Moet ik een borg betalen?"
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "¿Cuántas habitaciones tiene?",
         "en": "How many bedrooms does it have?",
         "fr": "Il y a combien de chambres ?",
-        "de": "Wie viele Zimmer hat sie?"
+        "de": "Wie viele Zimmer hat sie?",
+        "nl": "Hoeveel slaapkamers heeft het?"
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "¿Está amueblado?",
         "en": "Is it furnished?",
         "fr": "Est-ce qu'il est meublé ?",
-        "de": "Ist sie möbliert?"
+        "de": "Ist sie möbliert?",
+        "nl": "Is het gemeubileerd?"
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Tiene calefacción y ascensor?",
         "en": "Is there heating and a lift?",
         "fr": "Est-ce qu'il y a le chauffage et un ascenseur ?",
-        "de": "Gibt es eine Heizung und einen Aufzug?"
+        "de": "Gibt es eine Heizung und einen Aufzug?",
+        "nl": "Is er verwarming en een lift?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "¿Es un barrio tranquilo?",
         "en": "Is it a quiet area?",
         "fr": "C'est un quartier calme ?",
-        "de": "Ist es eine ruhige Gegend?"
+        "de": "Ist es eine ruhige Gegend?",
+        "nl": "Is het een rustige buurt?"
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "Busco una habitación en un piso compartido.",
         "en": "I'm looking for a room in a shared flat.",
         "fr": "Je cherche une chambre en colocation.",
-        "de": "Ich suche ein Zimmer in einer Wohngemeinschaft."
+        "de": "Ich suche ein Zimmer in einer Wohngemeinschaft.",
+        "nl": "Ik zoek een kamer in een studentenhuis."
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "Me lo quedo.",
         "en": "I'll take it.",
         "fr": "Je le prends.",
-        "de": "Ich nehme sie."
+        "de": "Ich nehme sie.",
+        "nl": "Ik neem hem."
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "¿Cuánto dura el contrato?",
         "en": "How long is the contract?",
         "fr": "Quelle est la durée du bail ?",
-        "de": "Wie lange läuft der Vertrag?"
+        "de": "Wie lange läuft der Vertrag?",
+        "nl": "Hoe lang loopt het contract?"
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "Quiero leer el contrato antes de firmar.",
         "en": "I'd like to read the contract before signing.",
         "fr": "Je voudrais lire le contrat avant de signer.",
-        "de": "Ich möchte den Vertrag lesen, bevor ich unterschreibe."
+        "de": "Ich möchte den Vertrag lesen, bevor ich unterschreibe.",
+        "nl": "Ik wil het contract lezen voordat ik teken."
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "¿Cuándo me dan las llaves?",
         "en": "When do I get the keys?",
         "fr": "Quand est-ce que vous me donnez les clés ?",
-        "de": "Wann bekomme ich die Schlüssel?"
+        "de": "Wann bekomme ich die Schlüssel?",
+        "nl": "Wanneer krijg ik de sleutels?"
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Nos mudamos el mes que viene.",
         "en": "We're moving next month.",
         "fr": "Nous déménageons le mois prochain.",
-        "de": "Wir ziehen nächsten Monat um."
+        "de": "Wir ziehen nächsten Monat um.",
+        "nl": "We verhuizen volgende maand."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Hay que dar de alta la luz y el agua.",
         "en": "We need to set up the electricity and water.",
         "fr": "Il faut faire ouvrir l'électricité et l'eau.",
-        "de": "Man muss Strom und Wasser anmelden."
+        "de": "Man muss Strom und Wasser anmelden.",
+        "nl": "We moeten stroom en water laten aansluiten."
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Voy a dejar el piso.",
         "en": "I'm moving out.",
         "fr": "Je vais quitter l'appartement.",
-        "de": "Ich werde die Wohnung kündigen."
+        "de": "Ich werde die Wohnung kündigen.",
+        "nl": "Ik zeg de woning op."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "¿Cuándo me devolverán la fianza?",
         "en": "When will I get my deposit back?",
         "fr": "Quand est-ce que vous me rendrez la caution ?",
-        "de": "Wann bekomme ich die Kaution zurück?"
+        "de": "Wann bekomme ich die Kaution zurück?",
+        "nl": "Wanneer krijg ik de borg terug?"
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Hay una fuga de agua.",
         "en": "There's a water leak.",
         "fr": "Il y a une fuite d'eau.",
-        "de": "Es gibt ein Wasserleck."
+        "de": "Es gibt ein Wasserleck.",
+        "nl": "Er is een waterlek."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "El grifo gotea.",
         "en": "The tap is dripping.",
         "fr": "Le robinet goutte.",
-        "de": "Der Wasserhahn tropft."
+        "de": "Der Wasserhahn tropft.",
+        "nl": "De kraan druppelt."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "El váter está atascado.",
         "en": "The toilet is blocked.",
         "fr": "Les toilettes sont bouchées.",
-        "de": "Die Toilette ist verstopft."
+        "de": "Die Toilette ist verstopft.",
+        "nl": "Het toilet is verstopt."
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "La caldera no enciende.",
         "en": "The boiler won't come on.",
         "fr": "La chaudière ne s'allume pas.",
-        "de": "Der Boiler springt nicht an."
+        "de": "Der Boiler springt nicht an.",
+        "nl": "De boiler gaat niet aan."
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "La nevera no enfría.",
         "en": "The fridge isn't cooling.",
         "fr": "Le frigo ne refroidit plus.",
-        "de": "Der Kühlschrank kühlt nicht."
+        "de": "Der Kühlschrank kühlt nicht.",
+        "nl": "De koelkast koelt niet."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "La lavadora no desagua.",
         "en": "The washing machine won't drain.",
         "fr": "La machine à laver ne vidange pas.",
-        "de": "Die Waschmaschine pumpt nicht ab."
+        "de": "Die Waschmaschine pumpt nicht ab.",
+        "nl": "De wasmachine pompt niet af."
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "Ha saltado el diferencial.",
         "en": "The fuse has tripped.",
         "fr": "Le disjoncteur a sauté.",
-        "de": "Die Sicherung ist rausgeflogen."
+        "de": "Die Sicherung ist rausgeflogen.",
+        "nl": "De zekering is doorgeslagen."
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "Este enchufe no funciona.",
         "en": "This socket doesn't work.",
         "fr": "Cette prise ne marche pas.",
-        "de": "Diese Steckdose funktioniert nicht."
+        "de": "Diese Steckdose funktioniert nicht.",
+        "nl": "Dit stopcontact doet het niet."
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "Se ha fundido la bombilla.",
         "en": "The light bulb has gone.",
         "fr": "L'ampoule est grillée.",
-        "de": "Die Glühbirne ist durchgebrannt."
+        "de": "Die Glühbirne ist durchgebrannt.",
+        "nl": "De lamp is kapot."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "Se ha roto un cristal.",
         "en": "A window's broken.",
         "fr": "Une vitre est cassée.",
-        "de": "Eine Fensterscheibe ist kaputt."
+        "de": "Eine Fensterscheibe ist kaputt.",
+        "nl": "Er is een ruit gebroken."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "Hay humedad en la pared.",
         "en": "There's damp on the wall.",
         "fr": "Il y a de l'humidité sur le mur.",
-        "de": "Die Wand ist feucht."
+        "de": "Die Wand ist feucht.",
+        "nl": "Er zit vocht op de muur."
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "No puedo abrir la puerta de casa.",
         "en": "I can't open my front door.",
         "fr": "Je n'arrive pas à ouvrir la porte de chez moi.",
-        "de": "Ich bekomme die Haustür nicht auf."
+        "de": "Ich bekomme die Haustür nicht auf.",
+        "nl": "Ik krijg de voordeur niet open."
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "Necesito un fontanero.",
         "en": "I need a plumber.",
         "fr": "J'ai besoin d'un plombier.",
-        "de": "Ich brauche einen Klempner."
+        "de": "Ich brauche einen Klempner.",
+        "nl": "Ik heb een loodgieter nodig."
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "¿Puede venir un electricista hoy?",
         "en": "Can an electrician come today?",
         "fr": "Est-ce qu'un électricien peut venir aujourd'hui ?",
-        "de": "Kann heute ein Elektriker kommen?"
+        "de": "Kann heute ein Elektriker kommen?",
+        "nl": "Kan er vandaag een elektricien komen?"
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "¿A qué hora pasará?",
         "en": "What time will you come?",
         "fr": "À quelle heure est-ce que vous passerez ?",
-        "de": "Um wie viel Uhr kommen Sie vorbei?"
+        "de": "Um wie viel Uhr kommen Sie vorbei?",
+        "nl": "Hoe laat komt u?"
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "¿Cuánto cobra por venir?",
         "en": "How much is the call-out charge?",
         "fr": "Combien prenez-vous pour le déplacement ?",
-        "de": "Was kostet die Anfahrt?"
+        "de": "Was kostet die Anfahrt?",
+        "nl": "Wat zijn de voorrijkosten?"
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "¿Me puede hacer un presupuesto?",
         "en": "Could you give me a quote?",
         "fr": "Pouvez-vous me faire un devis ?",
-        "de": "Können Sie mir einen Kostenvoranschlag machen?"
+        "de": "Können Sie mir einen Kostenvoranschlag machen?",
+        "nl": "Kunt u een offerte maken?"
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "¿Tiene arreglo?",
         "en": "Can it be fixed?",
         "fr": "Est-ce que ça peut se réparer ?",
-        "de": "Kann man das reparieren?"
+        "de": "Kann man das reparieren?",
+        "nl": "Kan het gerepareerd worden?"
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Hay que cambiar la pieza.",
         "en": "The part needs replacing.",
         "fr": "Il faut changer la pièce.",
-        "de": "Man muss das Teil austauschen."
+        "de": "Man muss das Teil austauschen.",
+        "nl": "Het onderdeel moet vervangen worden."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "Ya está arreglado.",
         "en": "It's all fixed now.",
         "fr": "Ça y est, c'est réparé.",
-        "de": "Es ist schon repariert."
+        "de": "Es ist schon repariert.",
+        "nl": "Het is weer in orde."
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Somos los nuevos vecinos.",
         "en": "We're your new neighbours.",
         "fr": "Nous sommes les nouveaux voisins.",
-        "de": "Wir sind die neuen Nachbarn."
+        "de": "Wir sind die neuen Nachbarn.",
+        "nl": "We zijn de nieuwe buren."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "¿Podría bajar un poco la música?",
         "en": "Could you turn the music down a bit?",
         "fr": "Vous pourriez baisser un peu la musique ?",
-        "de": "Könnten Sie die Musik etwas leiser machen?"
+        "de": "Könnten Sie die Musik etwas leiser machen?",
+        "nl": "Kunt u de muziek wat zachter zetten?"
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Perdone las molestias.",
         "en": "Sorry for the disturbance.",
         "fr": "Excusez-moi pour le dérangement.",
-        "de": "Entschuldigen Sie die Störung."
+        "de": "Entschuldigen Sie die Störung.",
+        "nl": "Sorry voor de overlast."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "¿Me puede recoger un paquete?",
         "en": "Could you take in a parcel for me?",
         "fr": "Vous pouvez réceptionner un colis pour moi ?",
-        "de": "Können Sie ein Paket für mich annehmen?"
+        "de": "Können Sie ein Paket für mich annehmen?",
+        "nl": "Kunt u een pakje voor me aannemen?"
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "¿Cuándo pasan a recoger la basura?",
         "en": "When do they collect the rubbish?",
         "fr": "Quand est-ce qu'ils ramassent les poubelles ?",
-        "de": "Wann wird der Müll abgeholt?"
+        "de": "Wann wird der Müll abgeholt?",
+        "nl": "Wanneer wordt het vuilnis opgehaald?"
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "Se me ha caído ropa en su patio.",
         "en": "Some of my washing has fallen into your yard.",
         "fr": "Du linge est tombé dans votre cour.",
-        "de": "Mir ist Wäsche in Ihren Hof gefallen."
+        "de": "Mir ist Wäsche in Ihren Hof gefallen.",
+        "nl": "Er is wat was van mij op uw binnenplaats gevallen."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "¿Me riega las plantas estos días?",
         "en": "Could you water my plants while I'm away?",
         "fr": "Vous pouvez arroser mes plantes ces jours-ci ?",
-        "de": "Gießen Sie in diesen Tagen meine Blumen?"
+        "de": "Gießen Sie in diesen Tagen meine Blumen?",
+        "nl": "Kun je de planten water geven als ik weg ben?"
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "Si necesita algo, avíseme.",
         "en": "If you need anything, let me know.",
         "fr": "Si vous avez besoin de quelque chose, dites-le-moi.",
-        "de": "Wenn Sie etwas brauchen, sagen Sie mir Bescheid."
+        "de": "Wenn Sie etwas brauchen, sagen Sie mir Bescheid.",
+        "nl": "Als u iets nodig hebt, laat het me weten."
       }
     }
   ]

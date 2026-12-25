@@ -51,7 +51,7 @@ export function transcriptionRoutes(app: FastifyInstance, voice: Speech) {
           type: 'object',
           required: ['lang', 'texts'],
           properties: {
-            lang: { type: 'string', enum: ['es', 'en', 'fr', 'de'] },
+            lang: { type: 'string', enum: ['es', 'en', 'fr', 'de', 'nl'] },
             texts: { type: 'array', maxItems: 100, items: { type: 'string', maxLength: 500 } },
           },
         },

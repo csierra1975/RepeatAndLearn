@@ -19,6 +19,7 @@ const SAMPLES: Record<string, [string, string]> = {
   en: ['Hello', 'Thank you'],
   fr: ['Bonjour', 'Merci'],
   de: ['Hallo', 'Danke'],
+  nl: ['Hallo', 'Dank je'],
 };
 
 type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'; phrase: Phrase };

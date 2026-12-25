@@ -13,7 +13,8 @@
         "es": "Estoy buscando trabajo.",
         "en": "I'm looking for a job.",
         "fr": "Je cherche du travail.",
-        "de": "Ich suche Arbeit."
+        "de": "Ich suche Arbeit.",
+        "nl": "Ik ben op zoek naar werk."
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "He visto su oferta en internet.",
         "en": "I saw your advert online.",
         "fr": "J'ai vu votre annonce sur Internet.",
-        "de": "Ich habe Ihre Anzeige im Internet gesehen."
+        "de": "Ich habe Ihre Anzeige im Internet gesehen.",
+        "nl": "Ik heb uw vacature op internet gezien."
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "¿Sigue libre el puesto?",
         "en": "Is the position still open?",
         "fr": "Est-ce que le poste est toujours libre ?",
-        "de": "Ist die Stelle noch frei?"
+        "de": "Ist die Stelle noch frei?",
+        "nl": "Is de functie nog vrij?"
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "Le envío mi currículum.",
         "en": "I'm sending you my CV.",
         "fr": "Je vous envoie mon CV.",
-        "de": "Ich schicke Ihnen meinen Lebenslauf."
+        "de": "Ich schicke Ihnen meinen Lebenslauf.",
+        "nl": "Ik stuur u mijn cv."
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¿Es a jornada completa o parcial?",
         "en": "Is it full-time or part-time?",
         "fr": "C'est à temps plein ou à temps partiel ?",
-        "de": "Ist es eine Vollzeit- oder Teilzeitstelle?"
+        "de": "Ist es eine Vollzeit- oder Teilzeitstelle?",
+        "nl": "Is het voltijd of deeltijd?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "¿Cuál es el horario?",
         "en": "What are the working hours?",
         "fr": "Quels sont les horaires ?",
-        "de": "Wie sind die Arbeitszeiten?"
+        "de": "Wie sind die Arbeitszeiten?",
+        "nl": "Wat zijn de werktijden?"
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "¿Cuándo sería la entrevista?",
         "en": "When would the interview be?",
         "fr": "Quand aurait lieu l'entretien ?",
-        "de": "Wann wäre das Vorstellungsgespräch?"
+        "de": "Wann wäre das Vorstellungsgespräch?",
+        "nl": "Wanneer zou het gesprek zijn?"
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "Hábleme de usted.",
         "en": "Tell me about yourself.",
         "fr": "Parlez-moi de vous.",
-        "de": "Erzählen Sie mir etwas über sich."
+        "de": "Erzählen Sie mir etwas über sich.",
+        "nl": "Vertel eens iets over uzelf."
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Qué experiencia tiene?",
         "en": "What experience do you have?",
         "fr": "Quelle expérience avez-vous ?",
-        "de": "Welche Erfahrung haben Sie?"
+        "de": "Welche Erfahrung haben Sie?",
+        "nl": "Welke ervaring hebt u?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "He trabajado cinco años de camarero.",
         "en": "I worked as a waiter for five years.",
         "fr": "J'ai travaillé cinq ans comme serveur.",
-        "de": "Ich habe fünf Jahre als Kellner gearbeitet."
+        "de": "Ich habe fünf Jahre als Kellner gearbeitet.",
+        "nl": "Ik heb vijf jaar als ober gewerkt."
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "Estudié administración de empresas.",
         "en": "I studied business administration.",
         "fr": "J'ai fait des études de gestion.",
-        "de": "Ich habe Betriebswirtschaft studiert."
+        "de": "Ich habe Betriebswirtschaft studiert.",
+        "nl": "Ik heb bedrijfskunde gestudeerd."
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "¿Por qué quiere trabajar aquí?",
         "en": "Why do you want to work here?",
         "fr": "Pourquoi voulez-vous travailler ici ?",
-        "de": "Warum möchten Sie hier arbeiten?"
+        "de": "Warum möchten Sie hier arbeiten?",
+        "nl": "Waarom wilt u bij ons werken?"
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "Me interesa mucho este sector.",
         "en": "I'm very interested in this field.",
         "fr": "Ce secteur m'intéresse beaucoup.",
-        "de": "Diese Branche interessiert mich sehr."
+        "de": "Diese Branche interessiert mich sehr.",
+        "nl": "Ik ben erg geïnteresseerd in deze branche."
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "¿Cuáles son sus puntos fuertes?",
         "en": "What are your strengths?",
         "fr": "Quels sont vos points forts ?",
-        "de": "Was sind Ihre Stärken?"
+        "de": "Was sind Ihre Stärken?",
+        "nl": "Wat zijn uw sterke punten?"
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "Soy una persona organizada y puntual.",
         "en": "I'm organised and punctual.",
         "fr": "Je suis une personne organisée et ponctuelle.",
-        "de": "Ich bin organisiert und pünktlich."
+        "de": "Ich bin organisiert und pünktlich.",
+        "nl": "Ik ben ordelijk en punctueel."
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Se me da bien trabajar en equipo.",
         "en": "I'm good at working in a team.",
         "fr": "Je suis à l'aise dans le travail en équipe.",
-        "de": "Ich arbeite gut im Team."
+        "de": "Ich arbeite gut im Team.",
+        "nl": "Ik kan goed in een team werken."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Aprendo rápido.",
         "en": "I'm a quick learner.",
         "fr": "J'apprends vite.",
-        "de": "Ich lerne schnell."
+        "de": "Ich lerne schnell.",
+        "nl": "Ik leer snel."
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "¿Por qué dejó su último trabajo?",
         "en": "Why did you leave your last job?",
         "fr": "Pourquoi avez-vous quitté votre dernier emploi ?",
-        "de": "Warum haben Sie Ihre letzte Stelle verlassen?"
+        "de": "Warum haben Sie Ihre letzte Stelle verlassen?",
+        "nl": "Waarom bent u bij uw vorige baan weggegaan?"
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "¿Cuándo puede empezar?",
         "en": "When can you start?",
         "fr": "Quand pouvez-vous commencer ?",
-        "de": "Wann können Sie anfangen?"
+        "de": "Wann können Sie anfangen?",
+        "nl": "Wanneer kunt u beginnen?"
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Puedo empezar el lunes.",
         "en": "I can start on Monday.",
         "fr": "Je peux commencer lundi.",
-        "de": "Ich kann am Montag anfangen."
+        "de": "Ich kann am Montag anfangen.",
+        "nl": "Ik kan maandag beginnen."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "¿Cuál es el sueldo?",
         "en": "What's the salary?",
         "fr": "Quel est le salaire ?",
-        "de": "Wie hoch ist das Gehalt?"
+        "de": "Wie hoch ist das Gehalt?",
+        "nl": "Wat is het salaris?"
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "¿Tiene alguna pregunta?",
         "en": "Do you have any questions?",
         "fr": "Avez-vous des questions ?",
-        "de": "Haben Sie noch Fragen?"
+        "de": "Haben Sie noch Fragen?",
+        "nl": "Hebt u nog vragen?"
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "Ya le llamaremos.",
         "en": "We'll be in touch.",
         "fr": "Nous vous rappellerons.",
-        "de": "Wir melden uns bei Ihnen."
+        "de": "Wir melden uns bei Ihnen.",
+        "nl": "We nemen contact met u op."
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "Es mi primer día.",
         "en": "It's my first day.",
         "fr": "C'est mon premier jour.",
-        "de": "Heute ist mein erster Tag."
+        "de": "Heute ist mein erster Tag.",
+        "nl": "Het is mijn eerste dag."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "¿Dónde me siento?",
         "en": "Where shall I sit?",
         "fr": "Où est-ce que je m'assois ?",
-        "de": "Wo soll ich mich hinsetzen?"
+        "de": "Wo soll ich mich hinsetzen?",
+        "nl": "Waar kan ik gaan zitten?"
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "¿Me puede explicar cómo funciona esto?",
         "en": "Could you show me how this works?",
         "fr": "Pouvez-vous m'expliquer comment ça marche ?",
-        "de": "Können Sie mir erklären, wie das funktioniert?"
+        "de": "Können Sie mir erklären, wie das funktioniert?",
+        "nl": "Kunt u me laten zien hoe dit werkt?"
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "¿Para cuándo lo necesita?",
         "en": "When do you need it by?",
         "fr": "Vous en avez besoin pour quand ?",
-        "de": "Bis wann brauchen Sie das?"
+        "de": "Bis wann brauchen Sie das?",
+        "nl": "Voor wanneer hebt u het nodig?"
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "Lo tendré listo mañana.",
         "en": "I'll have it ready tomorrow.",
         "fr": "Ce sera prêt demain.",
-        "de": "Ich habe es morgen fertig."
+        "de": "Ich habe es morgen fertig.",
+        "nl": "Morgen heb ik het klaar."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "Voy un poco retrasado con el informe.",
         "en": "I'm a bit behind with the report.",
         "fr": "J'ai un peu de retard sur le rapport.",
-        "de": "Ich bin mit dem Bericht etwas im Verzug."
+        "de": "Ich bin mit dem Bericht etwas im Verzug.",
+        "nl": "Ik loop een beetje achter met het rapport."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "¿Me puedes echar una mano?",
         "en": "Can you give me a hand?",
         "fr": "Tu peux me donner un coup de main ?",
-        "de": "Kannst du mir kurz helfen?"
+        "de": "Kannst du mir kurz helfen?",
+        "nl": "Kun je me even helpen?"
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "La impresora no funciona.",
         "en": "The printer isn't working.",
         "fr": "L'imprimante ne marche pas.",
-        "de": "Der Drucker funktioniert nicht."
+        "de": "Der Drucker funktioniert nicht.",
+        "nl": "De printer doet het niet."
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "Voy a hacer una pausa.",
         "en": "I'm going to take a break.",
         "fr": "Je vais faire une pause.",
-        "de": "Ich mache eine Pause."
+        "de": "Ich mache eine Pause.",
+        "nl": "Ik ga even pauze houden."
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "Hoy no puedo ir, estoy enfermo.",
         "en": "I can't come in today, I'm ill.",
         "fr": "Je ne peux pas venir aujourd'hui, je suis malade.",
-        "de": "Ich kann heute nicht kommen, ich bin krank."
+        "de": "Ich kann heute nicht kommen, ich bin krank.",
+        "nl": "Ik kan vandaag niet komen, ik ben ziek."
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "¿Puedo salir antes hoy?",
         "en": "Can I leave early today?",
         "fr": "Est-ce que je peux partir plus tôt aujourd'hui ?",
-        "de": "Darf ich heute früher gehen?"
+        "de": "Darf ich heute früher gehen?",
+        "nl": "Mag ik vandaag eerder weg?"
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "Quisiera pedir unos días de vacaciones.",
         "en": "I'd like to book some time off.",
         "fr": "Je voudrais poser quelques jours de congé.",
-        "de": "Ich möchte ein paar Tage Urlaub beantragen."
+        "de": "Ich möchte ein paar Tage Urlaub beantragen.",
+        "nl": "Ik wil vrije dagen aanvragen."
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "Tenemos una reunión a las once.",
         "en": "We have a meeting at eleven.",
         "fr": "Nous avons une réunion à onze heures.",
-        "de": "Wir haben um elf Uhr eine Besprechung."
+        "de": "Wir haben um elf Uhr eine Besprechung.",
+        "nl": "We hebben om elf uur een vergadering."
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "¿Podemos aplazar la reunión?",
         "en": "Can we put the meeting off?",
         "fr": "Pouvons-nous reporter la réunion ?",
-        "de": "Können wir die Besprechung verschieben?"
+        "de": "Können wir die Besprechung verschieben?",
+        "nl": "Kunnen we de vergadering uitstellen?"
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "¿Empezamos?",
         "en": "Shall we start?",
         "fr": "On commence ?",
-        "de": "Sollen wir anfangen?"
+        "de": "Sollen wir anfangen?",
+        "nl": "Zullen we beginnen?"
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "¿Me oís bien?",
         "en": "Can you all hear me?",
         "fr": "Vous m'entendez bien ?",
-        "de": "Könnt ihr mich gut hören?"
+        "de": "Könnt ihr mich gut hören?",
+        "nl": "Kan iedereen mij goed horen?"
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Voy a compartir la pantalla.",
         "en": "I'm going to share my screen.",
         "fr": "Je vais partager mon écran.",
-        "de": "Ich teile meinen Bildschirm."
+        "de": "Ich teile meinen Bildschirm.",
+        "nl": "Ik ga mijn scherm delen."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "Perdona que te interrumpa.",
         "en": "Sorry to interrupt.",
         "fr": "Excuse-moi de t'interrompre.",
-        "de": "Entschuldige, dass ich dich unterbreche."
+        "de": "Entschuldige, dass ich dich unterbreche.",
+        "nl": "Sorry dat ik onderbreek."
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "¿Puedes ampliar ese punto?",
         "en": "Could you expand on that point?",
         "fr": "Tu peux développer ce point ?",
-        "de": "Kannst du diesen Punkt genauer erklären?"
+        "de": "Kannst du diesen Punkt genauer erklären?",
+        "nl": "Kunt u dat punt verder toelichten?"
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "Me parece una buena idea.",
         "en": "I think that's a good idea.",
         "fr": "Je trouve que c'est une bonne idée.",
-        "de": "Das halte ich für eine gute Idee."
+        "de": "Das halte ich für eine gute Idee.",
+        "nl": "Dat lijkt me een goed idee."
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "Yo lo haría de otra manera.",
         "en": "I'd do it differently.",
         "fr": "Moi, je le ferais autrement.",
-        "de": "Ich würde es anders machen."
+        "de": "Ich würde es anders machen.",
+        "nl": "Ik zou het anders doen."
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "Quedamos en eso.",
         "en": "That's agreed, then.",
         "fr": "On fait comme ça.",
-        "de": "So machen wir es."
+        "de": "So machen wir es.",
+        "nl": "Dat is dan afgesproken."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "Te envío un resumen por correo.",
         "en": "I'll email you a summary.",
         "fr": "Je t'envoie un résumé par e-mail.",
-        "de": "Ich schicke dir eine Zusammenfassung per E-Mail."
+        "de": "Ich schicke dir eine Zusammenfassung per E-Mail.",
+        "nl": "Ik stuur u een samenvatting per e-mail."
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "Adjunto el documento.",
         "en": "Please find the document attached.",
         "fr": "Vous trouverez le document en pièce jointe.",
-        "de": "Ich hänge das Dokument an."
+        "de": "Ich hänge das Dokument an.",
+        "nl": "In de bijlage vindt u het document."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "Quedo a la espera de su respuesta.",
         "en": "I look forward to hearing from you.",
         "fr": "Dans l'attente de votre réponse.",
-        "de": "Ich freue mich auf Ihre Antwort."
+        "de": "Ich freue mich auf Ihre Antwort.",
+        "nl": "Ik zie uw reactie graag tegemoet."
       }
     },
     {
@@ -493,7 +541,8 @@
         "es": "Un saludo.",
         "en": "Kind regards.",
         "fr": "Cordialement.",
-        "de": "Mit freundlichen Grüßen."
+        "de": "Mit freundlichen Grüßen.",
+        "nl": "Met vriendelijke groet."
       }
     }
   ]

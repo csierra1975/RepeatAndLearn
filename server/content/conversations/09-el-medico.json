@@ -5,20 +5,23 @@
    "es": "En la consulta",
    "en": "At the surgery",
    "fr": "En consultation",
-   "de": "In der Sprechstunde"
+   "de": "In der Sprechstunde",
+   "nl": "Bij de huisarts"
   },
   "roles": {
    "a": {
     "es": "Paciente",
     "en": "Patient",
     "fr": "Patient",
-    "de": "Patient"
+    "de": "Patient",
+    "nl": "Patiënt"
    },
    "b": {
     "es": "Médico",
     "en": "Doctor",
     "fr": "Médecin",
-    "de": "Arzt"
+    "de": "Arzt",
+    "nl": "Dokter"
    }
   },
   "lines": [
@@ -27,63 +30,72 @@
     "es": "Buenos días. ¿Qué le pasa?",
     "en": "Good morning. What's the matter?",
     "fr": "Bonjour. Qu'est-ce qui vous arrive ?",
-    "de": "Guten Tag. Was fehlt Ihnen?"
+    "de": "Guten Tag. Was fehlt Ihnen?",
+    "nl": "Goedemorgen. Wat zijn uw klachten?"
    },
    {
     "who": "a",
     "es": "No me encuentro bien. Me duele mucho la garganta.",
     "en": "I don't feel well. My throat hurts a lot.",
     "fr": "Je ne me sens pas bien. J'ai très mal à la gorge.",
-    "de": "Mir geht es nicht gut. Ich habe starke Halsschmerzen."
+    "de": "Mir geht es nicht gut. Ich habe starke Halsschmerzen.",
+    "nl": "Ik voel me niet goed. Mijn keel doet erg pijn."
    },
    {
     "who": "b",
     "es": "¿Desde cuándo le pasa?",
     "en": "How long have you had this?",
     "fr": "Depuis quand ?",
-    "de": "Seit wann haben Sie das?"
+    "de": "Seit wann haben Sie das?",
+    "nl": "Hoe lang hebt u dit al?"
    },
    {
     "who": "a",
     "es": "Tengo fiebre desde ayer.",
     "en": "I've had a fever since yesterday.",
     "fr": "J'ai de la fièvre depuis hier.",
-    "de": "Ich habe seit gestern Fieber."
+    "de": "Ich habe seit gestern Fieber.",
+    "nl": "Ik heb sinds gisteren koorts."
    },
    {
     "who": "b",
     "es": "Abra la boca. Tiene una infección.",
     "en": "Open your mouth. You have an infection.",
     "fr": "Ouvrez la bouche. Vous avez une infection.",
-    "de": "Machen Sie den Mund auf. Sie haben eine Infektion."
+    "de": "Machen Sie den Mund auf. Sie haben eine Infektion.",
+    "nl": "Doe uw mond open. U hebt een ontsteking."
    },
    {
     "who": "a",
     "es": "¿Es grave?",
     "en": "Is it serious?",
     "fr": "C'est grave ?",
-    "de": "Ist es schlimm?"
+    "de": "Ist es schlimm?",
+    "nl": "Is het ernstig?"
    },
    {
     "who": "b",
     "es": "No es nada grave. Le voy a recetar un antibiótico.",
     "en": "It's nothing serious. I'll prescribe an antibiotic.",
     "fr": "Rien de grave. Je vais vous prescrire un antibiotique.",
-    "de": "Es ist nichts Schlimmes. Ich verschreibe Ihnen ein Antibiotikum."
+    "de": "Es ist nichts Schlimmes. Ich verschreibe Ihnen ein Antibiotikum.",
+    "nl": "Het is niets ernstigs. Ik schrijf u een antibioticum voor."
    },
    {
     "who": "a",
     "es": "Soy alérgico a la penicilina.",
     "en": "I'm allergic to penicillin.",
     "fr": "Je suis allergique à la pénicilline.",
-    "de": "Ich bin allergisch gegen Penicillin."
+    "de": "Ich bin allergisch gegen Penicillin.",
+    "nl": "Ik ben allergisch voor penicilline."
    },
    {
     "who": "b",
     "es": "Entonces le receto otro distinto.",
     "en": "Then I'll prescribe a different one.",
     "fr": "Alors je vous en prescris un autre.",
-    "de": "Dann verschreibe ich Ihnen ein anderes."
+    "de": "Dann verschreibe ich Ihnen ein anderes.",
+    "nl": "Dan schrijf ik u iets anders voor."
    }
   ]
  },
@@ -93,20 +105,23 @@
    "es": "Pedir cita",
    "en": "Making an appointment",
    "fr": "Prendre rendez-vous",
-   "de": "Einen Termin vereinbaren"
+   "de": "Einen Termin vereinbaren",
+   "nl": "Een afspraak maken"
   },
   "roles": {
    "a": {
     "es": "Paciente",
     "en": "Patient",
     "fr": "Patient",
-    "de": "Patient"
+    "de": "Patient",
+    "nl": "Patiënt"
    },
    "b": {
     "es": "Médico",
     "en": "Doctor",
     "fr": "Médecin",
-    "de": "Arzt"
+    "de": "Arzt",
+    "nl": "Dokter"
    }
   },
   "lines": [
@@ -115,49 +130,56 @@
     "es": "Quería pedir cita con el médico.",
     "en": "I'd like to make an appointment with the doctor.",
     "fr": "Je voudrais prendre rendez-vous avec le médecin.",
-    "de": "Ich möchte einen Termin beim Arzt vereinbaren."
+    "de": "Ich möchte einen Termin beim Arzt vereinbaren.",
+    "nl": "Ik wil graag een afspraak maken bij de dokter."
    },
    {
     "who": "b",
     "es": "¿Es la primera vez que viene?",
     "en": "Is this your first visit?",
     "fr": "C'est la première fois que vous venez ?",
-    "de": "Sind Sie zum ersten Mal hier?"
+    "de": "Sind Sie zum ersten Mal hier?",
+    "nl": "Is dit uw eerste bezoek?"
    },
    {
     "who": "a",
     "es": "Sí. Es bastante urgente.",
     "en": "Yes. It's quite urgent.",
     "fr": "Oui. C'est assez urgent.",
-    "de": "Ja. Es ist ziemlich dringend."
+    "de": "Ja. Es ist ziemlich dringend.",
+    "nl": "Ja. Het is nogal dringend."
    },
    {
     "who": "b",
     "es": "Tengo un hueco mañana a las diez y media.",
     "en": "I have a slot tomorrow at half past ten.",
     "fr": "J'ai une place demain à dix heures et demie.",
-    "de": "Ich habe morgen um halb elf noch etwas frei."
+    "de": "Ich habe morgen um halb elf noch etwas frei.",
+    "nl": "Ik heb morgen om half elf een plekje."
    },
    {
     "who": "a",
     "es": "A esa hora no puedo.",
     "en": "I can't make that time.",
     "fr": "Je ne peux pas à cette heure-là.",
-    "de": "Um diese Zeit kann ich nicht."
+    "de": "Um diese Zeit kann ich nicht.",
+    "nl": "Op dat tijdstip kan ik niet."
    },
    {
     "who": "b",
     "es": "¿Y a las cinco de la tarde?",
     "en": "How about five in the afternoon?",
     "fr": "Et à cinq heures de l'après-midi ?",
-    "de": "Und um fünf Uhr nachmittags?"
+    "de": "Und um fünf Uhr nachmittags?",
+    "nl": "En om vijf uur 's middags?"
    },
    {
     "who": "a",
     "es": "Sí, me viene bien. Gracias.",
     "en": "Yes, that suits me. Thank you.",
     "fr": "Oui, ça me va. Merci.",
-    "de": "Ja, das passt mir gut. Danke."
+    "de": "Ja, das passt mir gut. Danke.",
+    "nl": "Ja, dat komt goed uit. Dank u."
    }
   ]
  }

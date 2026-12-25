@@ -1,0 +1,237 @@
+{
+ "id": "pronombres",
+ "name": "Pronombres y relativos",
+ "summary": "Reflexivos, relativos y preposiciones",
+ "topics": [
+  {
+   "id": "nl-reflexivos",
+   "title": "Los verbos reflexivos",
+   "level": "B1",
+   "summary": "zich y compañía.",
+   "when": [
+    "El pronombre cambia con la persona y va detrás del verbo.",
+    "Algunos verbos que en español son reflexivos no lo son: {opstaan}, {heten}."
+   ],
+   "form": [
+    [
+     "Pronombres",
+     "{me · je · zich · ons · je · zich}"
+    ],
+    [
+     "Con u",
+     "{u vergist zich}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik vergis me.",
+     "Me equivoco."
+    ],
+    [
+     "Hij schaamt zich.",
+     "Le da vergüenza."
+    ],
+    [
+     "We vervelen ons.",
+     "Nos aburrimos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik sta me op.",
+     "Ik sta op.",
+     "{Opstaan} no es reflexivo."
+    ]
+   ],
+   "related": [
+    "nl-pronombres",
+    "nl-zich-elkaar",
+    "nl-verbos-preposicion"
+   ]
+  },
+  {
+   "id": "nl-zich-elkaar",
+   "title": "zich y elkaar",
+   "level": "B2",
+   "summary": "A sí mismo o el uno al otro.",
+   "when": [
+    "{Elkaar} expresa reciprocidad: «el uno al otro».",
+    "{Zichzelf} insiste en que es a uno mismo."
+   ],
+   "form": [
+    [
+     "Recíproco",
+     "{we helpen elkaar}"
+    ],
+    [
+     "Enfático",
+     "{hij wast zichzelf}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ze kennen elkaar al jaren.",
+     "Se conocen desde hace años."
+    ],
+    [
+     "Tot morgen, we zien elkaar.",
+     "Hasta mañana, nos vemos."
+    ],
+    [
+     "Je moet goed voor jezelf zorgen.",
+     "Tienes que cuidarte."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ze bellen zich elke dag.",
+     "Ze bellen elkaar elke dag.",
+     "Entre dos personas se usa {elkaar}."
+    ]
+   ],
+   "related": [
+    "nl-reflexivos"
+   ]
+  },
+  {
+   "id": "nl-relativos",
+   "title": "Los relativos die y dat",
+   "level": "B1",
+   "summary": "Que, quien, el cual.",
+   "when": [
+    "{Die} se refiere a palabras {de} y plurales; {dat}, a palabras {het}.",
+    "La oración de relativo es una subordinada: el verbo va al final."
+   ],
+   "form": [
+    [
+     "De-woorden",
+     "{de man die daar staat}"
+    ],
+    [
+     "Het-woorden",
+     "{het boek dat ik lees}"
+    ]
+   ],
+   "examples": [
+    [
+     "De vrouw die hier werkt, is aardig.",
+     "La mujer que trabaja aquí es amable."
+    ],
+    [
+     "Het huis dat we huren, is klein.",
+     "La casa que alquilamos es pequeña."
+    ],
+    [
+     "Dat zijn de mensen die ik ken.",
+     "Esas son las personas que conozco."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Het kind die speelt.",
+     "Het kind dat speelt.",
+     "{Kind} es palabra {het}."
+    ]
+   ],
+   "related": [
+    "nl-relativos-preposicion",
+    "nl-subordinadas",
+    "nl-demostrativos"
+   ]
+  },
+  {
+   "id": "nl-relativos-preposicion",
+   "title": "Relativos con preposición y wat",
+   "level": "B2",
+   "summary": "waar + preposición, met wie, wat.",
+   "when": [
+    "Con cosas se usa {waar} + preposición; con personas, preposición + {wie}.",
+    "{Wat} se usa tras {alles}, {iets}, {niets}, un superlativo o una oración entera."
+   ],
+   "form": [
+    [
+     "Cosa",
+     "{de stoel waarop ik zit}"
+    ],
+    [
+     "Persona",
+     "{de collega met wie ik werk}"
+    ],
+    [
+     "wat",
+     "{alles wat ik heb}"
+    ]
+   ],
+   "examples": [
+    [
+     "Dat is de stad waar ik van hou.",
+     "Esa es la ciudad que me encanta."
+    ],
+    [
+     "Alles wat hij zegt, is waar.",
+     "Todo lo que dice es verdad."
+    ],
+    [
+     "De vriend met wie ik reis, heet Tom.",
+     "El amigo con el que viajo se llama Tom."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Alles dat ik wil.",
+     "Alles wat ik wil.",
+     "Tras {alles} va {wat}."
+    ]
+   ],
+   "related": [
+    "nl-relativos",
+    "nl-er-preposicion"
+   ]
+  },
+  {
+   "id": "nl-indefinidos",
+   "title": "Alguien, algo, cada",
+   "level": "B1",
+   "summary": "iemand, iets, elk, alle, sommige.",
+   "when": [
+    "{Iemand} (alguien), {iets} (algo), {elk} o {ieder} (cada), {alle} (todos), {sommige} (algunos).",
+    "Tras {iets} y {niets} el adjetivo lleva {-s}: {iets lekkers}."
+   ],
+   "form": [
+    [
+     "Cada",
+     "{elke dag · elk jaar}"
+    ],
+    [
+     "Con -s",
+     "{iets nieuws · niets bijzonders}"
+    ]
+   ],
+   "examples": [
+    [
+     "Is er iemand thuis?",
+     "¿Hay alguien en casa?"
+    ],
+    [
+     "Ik wil iets warms drinken.",
+     "Quiero beber algo caliente."
+    ],
+    [
+     "Elke ochtend drink ik koffie.",
+     "Cada mañana bebo café."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Iets lekker.",
+     "Iets lekkers.",
+     "Tras {iets} el adjetivo lleva {-s}."
+    ]
+   ],
+   "related": [
+    "nl-negacion-otros",
+    "nl-adjetivos"
+   ]
+  }
+ ]
+}

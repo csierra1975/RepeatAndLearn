@@ -4,7 +4,8 @@
    "es": "¿Cuándo puedo ir a firmar?",
    "en": "When can I come and sign?",
    "fr": "Quand puis-je venir signer ?",
-   "de": "Wann kann ich zum Unterschreiben kommen?"
+   "de": "Wann kann ich zum Unterschreiben kommen?",
+   "nl": "Wanneer kan ik komen tekenen?"
   }
  ],
  "p0005": [
@@ -12,7 +13,8 @@
    "es": "¿Está incluida el agua?",
    "en": "Is water included?",
    "fr": "L'eau est-elle comprise ?",
-   "de": "Ist das Wasser inbegriffen?"
+   "de": "Ist das Wasser inbegriffen?",
+   "nl": "Is water inbegrepen?"
   }
  ],
  "p0009": [
@@ -20,7 +22,8 @@
    "es": "¿Tiene terraza y garaje?",
    "en": "Does it have a terrace and a garage?",
    "fr": "Y a-t-il une terrasse et un garage ?",
-   "de": "Gibt es eine Terrasse und eine Garage?"
+   "de": "Gibt es eine Terrasse und eine Garage?",
+   "nl": "Heeft het een terras en een garage?"
   }
  ],
  "p0016": [
@@ -28,7 +31,8 @@
    "es": "Nos mudamos la semana que viene.",
    "en": "We're moving next week.",
    "fr": "Nous emménageons la semaine prochaine.",
-   "de": "Wir ziehen nächste Woche um."
+   "de": "Wir ziehen nächste Woche um.",
+   "nl": "We verhuizen volgende week."
   }
  ],
  "p0024": [
@@ -36,7 +40,8 @@
    "es": "El horno no calienta.",
    "en": "The oven isn't heating.",
    "fr": "Le four ne chauffe pas.",
-   "de": "Der Backofen wird nicht heiß."
+   "de": "Der Backofen wird nicht heiß.",
+   "nl": "De oven wordt niet warm."
   }
  ],
  "p0027": [
@@ -44,7 +49,8 @@
    "es": "Este interruptor no funciona.",
    "en": "This switch isn't working.",
    "fr": "Cet interrupteur ne marche pas.",
-   "de": "Dieser Schalter funktioniert nicht."
+   "de": "Dieser Schalter funktioniert nicht.",
+   "nl": "Deze schakelaar doet het niet."
   }
  ],
  "p0031": [
@@ -52,7 +58,8 @@
    "es": "No puedo cerrar la ventana.",
    "en": "I can't close the window.",
    "fr": "Je n'arrive pas à fermer la fenêtre.",
-   "de": "Ich bekomme das Fenster nicht zu."
+   "de": "Ich bekomme das Fenster nicht zu.",
+   "nl": "Ik krijg het raam niet dicht."
   }
  ],
  "p0032": [
@@ -60,7 +67,8 @@
    "es": "Necesito un cerrajero.",
    "en": "I need a locksmith.",
    "fr": "J'ai besoin d'un serrurier.",
-   "de": "Ich brauche einen Schlüsseldienst."
+   "de": "Ich brauche einen Schlüsseldienst.",
+   "nl": "Ik heb een slotenmaker nodig."
   }
  ],
  "p0033": [
@@ -68,7 +76,8 @@
    "es": "¿Puede venir un fontanero mañana?",
    "en": "Can a plumber come tomorrow?",
    "fr": "Un plombier peut-il venir demain ?",
-   "de": "Kann morgen ein Klempner kommen?"
+   "de": "Kann morgen ein Klempner kommen?",
+   "nl": "Kan er morgen een loodgieter komen?"
   }
  ],
  "p0041": [
@@ -76,7 +85,8 @@
    "es": "¿Podría bajar un poco la televisión?",
    "en": "Could you turn the television down a bit?",
    "fr": "Pourriez-vous baisser un peu la télévision ?",
-   "de": "Könnten Sie den Fernseher etwas leiser machen?"
+   "de": "Könnten Sie den Fernseher etwas leiser machen?",
+   "nl": "Kunt u de televisie wat zachter zetten?"
   }
  ]
 }

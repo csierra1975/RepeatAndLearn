@@ -50,6 +50,7 @@ export class HowItWorksPage {}
         <li><strong>Francés:</strong> hecha con el <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" rel="noopener">corpus SIWIS</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, y a partir de la voz inglesa.</li>
         <li><strong>Español:</strong> voz «davefx», de <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice</a>, CC0.</li>
         <li><strong>Alemán:</strong> voz de Thorsten Müller, del proyecto <a href="https://github.com/thorstenMueller/Thorsten-Voice" rel="noopener">Thorsten-Voice</a>, CC0.</li>
+        <li><strong>Neerlandés:</strong> voz «pim», de <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice</a>, CC0.</li>
       </ul>
       <h2>Traducción y corrección de voz</h2>
       <ul>

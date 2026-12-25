@@ -1,0 +1,1817 @@
+{
+ "blocks": {
+  "base": "De basis",
+  "tiempos": "De tijden",
+  "modales": "Modale werkwoorden en beleefdheid",
+  "preguntas": "Vragen en ontkenningen",
+  "orden": "De woordvolgorde",
+  "pronombres": "Voornaamwoorden en betrekkelijke zinnen",
+  "er": "Het woordje „er”",
+  "estructuras": "Constructies",
+  "enlazar": "Verbinden en nuanceren",
+  "errores": "Veelgemaakte fouten",
+  "c1": "Gevorderd",
+  "c2": "Meesterschap"
+ },
+ "topics": {
+  "nl-zijn": {
+   "title": "Het werkwoord „zijn”",
+   "summary": "Eén werkwoord voor „ser” en „estar”.",
+   "when": [
+    "Je zegt ermee wie of wat iets is, hoe het is en waar het is.",
+    "„Zijn” is heel onregelmatig: leer het uit je hoofd."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "ik ben · jij bent · hij is · wij zijn"
+    ],
+    [
+     "Verleden tijd",
+     "ik was · wij waren"
+    ],
+    [
+     "Voltooid deelwoord",
+     "geweest"
+    ]
+   ],
+   "why": [
+    "Honger „heb” je."
+   ]
+  },
+  "nl-hebben": {
+   "title": "Het werkwoord „hebben”",
+   "summary": "Bezit en hulpwerkwoord van het perfectum.",
+   "when": [
+    "Voor wat je bezit en voor gevoelens zoals honger en dorst.",
+    "Het is ook het hulpwerkwoord van de meeste werkwoorden in het perfectum."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "ik heb · jij hebt · hij heeft · wij hebben"
+    ],
+    [
+     "Verleden tijd",
+     "ik had · wij hadden"
+    ],
+    [
+     "Voltooid deelwoord",
+     "gehad"
+    ]
+   ],
+   "why": [
+    "Bij „hij”, „zij” en „het” is het „heeft”."
+   ]
+  },
+  "nl-pronombres": {
+   "title": "De persoonlijke voornaamwoorden",
+   "summary": "Ik, jij, hij en de anderen.",
+   "when": [
+    "Het onderwerp zeg je altijd: je kunt het niet weglaten.",
+    "„Jij” en „je” zijn informeel; „u” is beleefd."
+   ],
+   "form": [
+    [
+     "Onderwerp",
+     "ik · jij/je · u · hij · zij/ze · het · wij/we · jullie · zij/ze"
+    ],
+    [
+     "Voorwerp",
+     "mij/me · jou/je · u · hem · haar · ons · jullie · hen"
+    ]
+   ],
+   "why": [
+    "In het Nederlands is het onderwerp verplicht."
+   ]
+  },
+  "nl-presente": {
+   "title": "De tegenwoordige tijd",
+   "summary": "De vervoeging van een regelmatig werkwoord.",
+   "when": [
+    "Je begint met de stam: het hele werkwoord zonder „-en”. Bij „jij” en „hij” komt er een „-t” bij; in het meervoud gebruik je het hele werkwoord.",
+    "Staat „jij” na het werkwoord, dan valt de „-t” weg: „werk jij?”"
+   ],
+   "form": [
+    [
+     "Enkelvoud",
+     "ik werk · jij werkt · hij werkt"
+    ],
+    [
+     "Meervoud",
+     "wij werken · jullie werken · zij werken"
+    ],
+    [
+     "Spelling",
+     "wonen → ik woon · zitten → ik zit · leven → ik leef · reizen → ik reis"
+    ]
+   ],
+   "why": [
+    "Als „je” na het werkwoord staat, is er geen „-t”."
+   ]
+  },
+  "nl-ortografia": {
+   "title": "Open en gesloten lettergrepen",
+   "summary": "Waarom het „maken” en „ik maak” is.",
+   "when": [
+    "Een lange klank schrijf je met één letter in een open lettergreep (ma-ken) en met twee in een gesloten lettergreep (maak).",
+    "Na een korte klank verdubbel je de medeklinker als er nog een lettergreep volgt: bus, bussen."
+   ],
+   "form": [
+    [
+     "Lange klank",
+     "boom → bomen · maan → manen"
+    ],
+    [
+     "Korte klank",
+     "bom → bommen · man → mannen"
+    ],
+    [
+     "Aan het eind",
+     "huizen → huis · brieven → brief"
+    ]
+   ],
+   "why": [
+    "Bij „ik” gebruik je de stam, met twee klinkers."
+   ]
+  },
+  "nl-articulos": {
+   "title": "De lidwoorden „de”, „het” en „een”",
+   "summary": "Twee bepaalde lidwoorden en één onbepaald.",
+   "when": [
+    "Woorden van het gemeenschappelijk geslacht krijgen „de”, onzijdige woorden „het”. In het meervoud is het altijd „de”.",
+    "Je kunt het geslacht niet raden: leer elk woord met zijn lidwoord."
+   ],
+   "form": [
+    [
+     "Bepaald",
+     "de man · de vrouw · het kind · de kinderen"
+    ],
+    [
+     "Onbepaald",
+     "een man · een kind"
+    ],
+    [
+     "Altijd het",
+     "verkleinwoorden, talen en hele werkwoorden: het huisje, het Nederlands, het eten"
+    ]
+   ],
+   "why": [
+    "„Huis” is onzijdig en krijgt „het”."
+   ]
+  },
+  "nl-plural": {
+   "title": "Het meervoud",
+   "summary": "Bijna altijd op „-en” of „-s”.",
+   "when": [
+    "De meeste woorden krijgen „-en”. Woorden op „-el”, „-er”, „-em”, „-je” of een klinker krijgen meestal „-s”.",
+    "Sommige zijn onregelmatig: kind, kinderen; stad, steden."
+   ],
+   "form": [
+    [
+     "Met -en",
+     "boek → boeken (maar: tafel → tafels)"
+    ],
+    [
+     "Met -s",
+     "tafels · kamers · meisjes · foto's"
+    ],
+    [
+     "Onregelmatig",
+     "kinderen · eieren · steden · schepen"
+    ]
+   ],
+   "why": [
+    "„Kind” heeft een onregelmatig meervoud."
+   ]
+  },
+  "nl-diminutivo": {
+   "title": "Het verkleinwoord",
+   "summary": "De „-je” die je de hele dag hoort.",
+   "when": [
+    "Je maakt het met „-je”, „-tje”, „-pje”, „-etje” of „-kje”, en het is altijd onzijdig: „het”.",
+    "Het gaat niet alleen om de grootte: het maakt een vraag ook vriendelijker."
+   ],
+   "form": [
+    [
+     "Vormen",
+     "huisje · tafeltje · boompje · bloemetje · koninkje"
+    ],
+    [
+     "Meervoud",
+     "huisjes · kopjes"
+    ]
+   ],
+   "why": [
+    "Alle verkleinwoorden krijgen „het”."
+   ]
+  },
+  "nl-adjetivos": {
+   "title": "Het bijvoeglijk naamwoord",
+   "summary": "Wanneer komt er een „-e” bij?",
+   "when": [
+    "Voor een zelfstandig naamwoord komt er bijna altijd een „-e” bij: de grote man.",
+    "Geen „-e” bij een onzijdig woord in het enkelvoud met „een”, „geen” of zonder lidwoord, en ook niet na het werkwoord."
+   ],
+   "form": [
+    [
+     "Met -e",
+     "de grote stad · het grote huis · mooie bloemen"
+    ],
+    [
+     "Zonder -e",
+     "een groot huis · koud water · het huis is groot"
+    ]
+   ],
+   "why": [
+    "Bij „een” en een onzijdig woord komt er geen „-e”."
+   ]
+  },
+  "nl-demostrativos": {
+   "title": "De aanwijzende voornaamwoorden",
+   "summary": "Vier woorden, afhankelijk van het lidwoord.",
+   "when": [
+    "Bij de-woorden gebruik je „deze” (dichtbij) en „die” (ver); bij het-woorden „dit” en „dat”.",
+    "Met „dit is” en „dat is” stel je alles voor, welk geslacht het ook heeft."
+   ],
+   "form": [
+    [
+     "De-woorden",
+     "deze man · die man"
+    ],
+    [
+     "Het-woorden",
+     "dit huis · dat huis"
+    ]
+   ],
+   "why": [
+    "„Huis” is een het-woord: „dit”."
+   ]
+  },
+  "nl-posesivos": {
+   "title": "De bezittelijke voornaamwoorden",
+   "summary": "Mijn, jouw, zijn.",
+   "when": [
+    "Ze staan voor het zelfstandig naamwoord en veranderen niet, behalve „ons”: „ons” bij het-woorden en „onze” bij de rest.",
+    "Om te zeggen van wie iets is gebruik je ook „van”: het huis van Jan."
+   ],
+   "form": [
+    [
+     "Vormen",
+     "mijn · jouw/je · uw · zijn · haar · ons/onze · jullie · hun"
+    ],
+    [
+     "Met van",
+     "de tas van mijn moeder"
+    ]
+   ],
+   "why": [
+    "Bij een het-woord in het enkelvoud gebruik je „ons”."
+   ]
+  },
+  "nl-er-hay": {
+   "title": "„Er is” en „er zijn”",
+   "summary": "Zeggen dat iets er is.",
+   "when": [
+    "„Er is” gebruik je bij het enkelvoud, „er zijn” bij het meervoud. Vaak zeg je „er staat”, „er ligt” of „er zit”.",
+    "In een vraag verandert de volgorde: „is er...?”"
+   ],
+   "form": [
+    [
+     "Zeggen",
+     "er is een bank · er zijn twee bedden"
+    ],
+    [
+     "Vragen",
+     "Is er wifi? · Zijn er nog kaartjes?"
+    ]
+   ],
+   "why": [
+    "„Hay” is „er is”, niet „het is”."
+   ]
+  },
+  "nl-separables": {
+   "title": "Scheidbare werkwoorden",
+   "summary": "Het voorvoegsel gaat naar het einde.",
+   "when": [
+    "In de tegenwoordige en de verleden tijd gaat het voorvoegsel naar het einde van de zin: ik bel je op.",
+    "In het voltooid deelwoord komt „-ge-” in het midden (opgebeld) en met „te” schrijf je „op te bellen”."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "opstaan → ik sta om zeven uur op"
+    ],
+    [
+     "Voltooid deelwoord",
+     "opgestaan · aangekomen · meegenomen"
+    ],
+    [
+     "Met te",
+     "om op te staan"
+    ]
+   ],
+   "why": [
+    "In de hoofdzin staat het voorvoegsel aan het eind."
+   ]
+  },
+  "nl-perfecto-hebben": {
+   "title": "Het perfectum met „hebben”",
+   "summary": "De verleden tijd die je het meest hoort.",
+   "when": [
+    "Je maakt het met „hebben” in de tegenwoordige tijd en het voltooid deelwoord aan het eind.",
+    "Het regelmatige deelwoord krijgt „ge-” en eindigt op „-t” na een medeklinker uit „'t kofschip” (t, k, f, s, ch, p); anders op „-d”."
+   ],
+   "form": [
+    [
+     "Met -t",
+     "werken → gewerkt · fietsen → gefietst"
+    ],
+    [
+     "Met -d",
+     "wonen → gewoond · leven → geleefd"
+    ],
+    [
+     "Zonder ge-",
+     "betalen → betaald · vertellen → verteld"
+    ]
+   ],
+   "why": [
+    "Het deelwoord sluit de zin af."
+   ]
+  },
+  "nl-perfecto-zijn": {
+   "title": "Het perfectum met „zijn”",
+   "summary": "Beweging naar een doel en verandering.",
+   "when": [
+    "„Zijn” gebruik je bij verandering (worden, beginnen, sterven) en bij beweging naar een doel.",
+    "Ook bij „zijn”, „blijven”, „gaan” en „komen”."
+   ],
+   "form": [
+    [
+     "Altijd zijn",
+     "ik ben geweest · ik ben gebleven · ik ben gekomen"
+    ],
+    [
+     "Met of zonder doel",
+     "ik heb gefietst · ik ben naar huis gefietst"
+    ]
+   ],
+   "why": [
+    "Bij „gaan” hoort „zijn”."
+   ]
+  },
+  "nl-imperfecto": {
+   "title": "De onvoltooid verleden tijd",
+   "summary": "Om te vertellen en te beschrijven.",
+   "when": [
+    "Je gebruikt hem in verhalen, beschrijvingen en voor gewoontes van vroeger.",
+    "Regelmatige werkwoorden krijgen „-te(n)” of „-de(n)” achter de stam, volgens „'t kofschip”."
+   ],
+   "form": [
+    [
+     "Met -te",
+     "ik werkte · wij werkten"
+    ],
+    [
+     "Met -de",
+     "ik woonde · wij woonden"
+    ],
+    [
+     "Onregelmatig",
+     "was · had · ging · kwam · zag"
+    ]
+   ],
+   "why": [
+    "Na een „k” komt „-te”."
+   ]
+  },
+  "nl-pluscuamperfecto": {
+   "title": "De voltooid verleden tijd",
+   "summary": "Wat eerder was gebeurd.",
+   "when": [
+    "Je maakt hem met „had” of „was” en het voltooid deelwoord.",
+    "Je kiest „had” of „was” net als bij het perfectum."
+   ],
+   "form": [
+    [
+     "Met had",
+     "ik had gegeten"
+    ],
+    [
+     "Met was",
+     "ik was vertrokken"
+    ]
+   ],
+   "why": [
+    "„Gaan” gebruikt „zijn”, ook in het verleden."
+   ]
+  },
+  "nl-futuro": {
+   "title": "De toekomst met „gaan” en „zullen”",
+   "summary": "Plannen, beloftes en voorspellingen.",
+   "when": [
+    "Voor de toekomst is de tegenwoordige tijd met een tijdwoord vaak genoeg.",
+    "„Gaan” + heel werkwoord drukt een plan uit; „zullen” een belofte, voorstel of vermoeden."
+   ],
+   "form": [
+    [
+     "Plan",
+     "ik ga morgen werken"
+    ],
+    [
+     "Belofte of voorstel",
+     "ik zal je bellen · zullen we gaan?"
+    ]
+   ],
+   "why": [
+    "Na „gaan” komt het werkwoord zonder „te”."
+   ]
+  },
+  "nl-pasiva": {
+   "title": "De lijdende vorm",
+   "summary": "„Worden” voor de handeling, „zijn” voor het resultaat.",
+   "when": [
+    "Met „worden” + deelwoord vertel je de handeling; met „zijn” + deelwoord dat het al gebeurd is.",
+    "De doener noem je met „door”."
+   ],
+   "form": [
+    [
+     "Handeling",
+     "het wordt gemaakt · het werd gemaakt"
+    ],
+    [
+     "Resultaat",
+     "het is gemaakt"
+    ]
+   ],
+   "why": [
+    "Het perfectum van de lijdende vorm is alleen „zijn” + deelwoord."
+   ]
+  },
+  "nl-gerundio": {
+   "title": "Bezig zijn: „aan het”",
+   "summary": "Iets dat nu gebeurt.",
+   "when": [
+    "„Zijn” + „aan het” + heel werkwoord zegt dat iets bezig is.",
+    "Ook „zitten te”, „staan te” en „liggen te” kan."
+   ],
+   "form": [
+    [
+     "Vorm",
+     "ik ben aan het koken"
+    ],
+    [
+     "Met houding",
+     "hij zit te lezen · zij staat te wachten"
+    ]
+   ],
+   "why": [
+    "„Estoy trabajando” zeg je met „aan het”."
+   ]
+  },
+  "nl-kunnen": {
+   "title": "„Kunnen”",
+   "summary": "Kunnen en mogelijkheid.",
+   "when": [
+    "Het zegt dat je iets kunt. Het andere werkwoord staat als heel werkwoord aan het eind.",
+    "Bij „jij” zeg je „kun” of „kan”."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "ik kan · jij kunt · hij kan · wij kunnen"
+    ],
+    [
+     "Verleden tijd",
+     "ik kon · wij konden"
+    ]
+   ],
+   "why": [
+    "Na een modaal werkwoord komt geen „te”."
+   ]
+  },
+  "nl-mogen": {
+   "title": "„Mogen”",
+   "summary": "Toestemming.",
+   "when": [
+    "Je vraagt en geeft er toestemming mee, en je bestelt er iets mee.",
+    "Met „niet” betekent het dat iets verboden is."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "ik mag · jij mag · wij mogen"
+    ],
+    [
+     "Verleden tijd",
+     "ik mocht · wij mochten"
+    ]
+   ],
+   "why": [
+    "Voor toestemming gebruik je „mogen”."
+   ]
+  },
+  "nl-moeten": {
+   "title": "„Moeten” en „hoeven”",
+   "summary": "Verplichting en geen verplichting.",
+   "when": [
+    "„Moeten” is een verplichting. Is iets niet nodig, dan zeg je „niet hoeven te” of „geen ... hoeven te”.",
+    "„Hoeven” gebruik je alleen in ontkennende zinnen of met „alleen” en „maar”."
+   ],
+   "form": [
+    [
+     "Verplichting",
+     "ik moet werken"
+    ],
+    [
+     "Niet nodig",
+     "je hoeft niet te komen"
+    ]
+   ],
+   "why": [
+    "„No hace falta” is „niet hoeven te”."
+   ]
+  },
+  "nl-willen": {
+   "title": "„Willen”",
+   "summary": "Wensen en vragen.",
+   "when": [
+    "Het drukt een wens uit. In een winkel klinkt „ik wil graag” vriendelijker.",
+    "In het verleden en voor beleefdheid gebruik je „wilde” of „wou”."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "ik wil · jij wilt · hij wil · wij willen"
+    ],
+    [
+     "Verleden tijd",
+     "ik wilde · wij wilden"
+    ]
+   ],
+   "why": [
+    "Bij „hij” komt er geen „-t”."
+   ]
+  },
+  "nl-gustar": {
+   "title": "„Graag”, „houden van” en „leuk vinden”",
+   "summary": "Drie manieren om te zeggen dat je iets fijn vindt.",
+   "when": [
+    "Bij een werkwoord gebruik je „graag”: ik lees graag. Bij een ding „houden van” of „lekker vinden” (eten).",
+    "„Leuk vinden” gebruik je voor bezigheden, dingen en mensen; „liever” geeft een voorkeur aan."
+   ],
+   "form": [
+    [
+     "Bezigheid",
+     "ik zwem graag"
+    ],
+    [
+     "Ding",
+     "ik hou van muziek · ik vind kaas lekker"
+    ],
+    [
+     "Voorkeur",
+     "ik drink liever thee"
+    ]
+   ],
+   "why": [
+    "„Graag” staat bij een vervoegd werkwoord."
+   ]
+  },
+  "nl-cortesia": {
+   "title": "Beleefd vragen",
+   "summary": "Zinnen om iets netjes te vragen.",
+   "when": [
+    "Tegen onbekenden zeg je „u”, en „alstublieft” of „alsjeblieft” afhankelijk van de situatie.",
+    "„Zou u ... kunnen” en „ik zou graag” maken een vraag veel vriendelijker."
+   ],
+   "form": [
+    [
+     "Iets vragen",
+     "Mag ik ...? · Ik wil graag ..."
+    ],
+    [
+     "Formeler",
+     "Zou u mij kunnen helpen?"
+    ]
+   ],
+   "why": [
+    "Alleen de gebiedende wijs klinkt onbeleefd."
+   ]
+  },
+  "nl-laten": {
+   "title": "„Laten”",
+   "summary": "Toelaten, laten doen of voorstellen.",
+   "when": [
+    "„Laten” + heel werkwoord betekent toelaten of iemand anders iets laten doen.",
+    "Met „laten we” doe je een voorstel."
+   ],
+   "form": [
+    [
+     "Laten doen",
+     "ik laat mijn auto repareren"
+    ],
+    [
+     "Voorstellen",
+     "laten we gaan"
+    ]
+   ],
+   "why": [
+    "Bij „laten” staat het werkwoord aan het eind, zonder „te”."
+   ]
+  },
+  "nl-imperativo": {
+   "title": "De gebiedende wijs",
+   "summary": "Bevelen, aanwijzingen en adviezen.",
+   "when": [
+    "Je gebruikt de stam van het werkwoord: kom, wacht. Beleefd: komt u.",
+    "„Maar”, „even” en „eens” maken het vriendelijker."
+   ],
+   "form": [
+    [
+     "Informeel",
+     "kom hier · neem maar"
+    ],
+    [
+     "Formeel",
+     "gaat u zitten · volgt u mij"
+    ]
+   ],
+   "why": [
+    "Voor de gebiedende wijs gebruik je de stam."
+   ]
+  },
+  "nl-preguntas-si-no": {
+   "title": "Ja-neevragen",
+   "summary": "Het werkwoord staat vooraan.",
+   "when": [
+    "Je zet de persoonsvorm vooraan en daarna het onderwerp.",
+    "Je antwoordt met „ja” of „nee”; op een ontkennende vraag met „jawel”."
+   ],
+   "form": [
+    [
+     "Volgorde",
+     "persoonsvorm + onderwerp + rest"
+    ],
+    [
+     "Met jij",
+     "Werk jij? (zonder -t)"
+    ]
+   ],
+   "why": [
+    "In een vraag staat het werkwoord vooraan."
+   ]
+  },
+  "nl-preguntas-w": {
+   "title": "Vragen met een vraagwoord",
+   "summary": "Wie, wat, waar, wanneer.",
+   "when": [
+    "Eerst het vraagwoord, dan het werkwoord en dan het onderwerp.",
+    "„Welke” hoort bij de-woorden en meervoud, „welk” bij het-woorden."
+   ],
+   "form": [
+    [
+     "Vraagwoorden",
+     "wie · wat · waar · wanneer · hoe · waarom · hoeveel"
+    ],
+    [
+     "Welk",
+     "welke trein · welk perron"
+    ]
+   ],
+   "why": [
+    "Na het vraagwoord komt het werkwoord."
+   ]
+  },
+  "nl-preguntas-preposicion": {
+   "title": "Vragen met een voorzetsel",
+   "summary": "Waarop, waarmee, met wie.",
+   "when": [
+    "Voor dingen gebruik je „waar” + voorzetsel, vaak gescheiden: waar denk je aan?",
+    "Voor mensen: voorzetsel + „wie”: met wie?"
+   ],
+   "form": [
+    [
+     "Dingen",
+     "waarop · waarmee (bij met) · waarvoor"
+    ],
+    [
+     "Mensen",
+     "op wie · met wie · voor wie"
+    ]
+   ],
+   "why": [
+    "Voor dingen gebruik je „waar ... op”."
+   ]
+  },
+  "nl-preguntas-indirectas": {
+   "title": "Indirecte vragen",
+   "summary": "Het werkwoord gaat naar het eind.",
+   "when": [
+    "Binnen een andere zin is de vraag een bijzin.",
+    "Ja-neevragen beginnen dan met „of”."
+   ],
+   "form": [
+    [
+     "Met vraagwoord",
+     "Ik weet niet waar hij woont."
+    ],
+    [
+     "Ja of nee",
+     "Weet u of de winkel open is?"
+    ]
+   ],
+   "why": [
+    "In een bijzin staat het werkwoord aan het eind."
+   ]
+  },
+  "nl-negacion-niet": {
+   "title": "Ontkennen met „niet”",
+   "summary": "Voor werkwoorden, eigenschappen en bepaalde dingen.",
+   "when": [
+    "„Niet” staat meestal na een bepaald voorwerp en vóór eigenschappen, voorzetsels en deelwoorden.",
+    "Je hebt geen hulpwerkwoord nodig zoals in het Engels."
+   ],
+   "form": [
+    [
+     "Na het voorwerp",
+     "ik ken hem niet"
+    ],
+    [
+     "Voor de eigenschap",
+     "het is niet duur"
+    ]
+   ],
+   "why": [
+    "„Niet” staat niet voor de persoonsvorm."
+   ]
+  },
+  "nl-negacion-geen": {
+   "title": "Ontkennen met „geen”",
+   "summary": "Bij onbepaalde dingen.",
+   "when": [
+    "„Geen” gebruik je waar anders „een” of geen lidwoord staat.",
+    "Het betekent dat er nul van iets is."
+   ],
+   "form": [
+    [
+     "Met een",
+     "een auto → geen auto"
+    ],
+    [
+     "Zonder lidwoord",
+     "geld → geen geld"
+    ]
+   ],
+   "why": [
+    "„Niet een” wordt „geen”."
+   ]
+  },
+  "nl-negacion-otros": {
+   "title": "„Nooit”, „niets”, „niemand”",
+   "summary": "Andere ontkennende woorden.",
+   "when": [
+    "„Nooit”, „niets” of „niks”, „niemand”, „nergens”.",
+    "Je combineert ze niet met „niet”: één ontkenning is genoeg."
+   ],
+   "form": [
+    [
+     "Woorden",
+     "nooit · niets · niemand · nergens · niet meer · nog niet"
+    ],
+    [
+     "Tegenovergestelden",
+     "altijd · iets · iemand · ergens"
+    ]
+   ],
+   "why": [
+    "Gebruik geen dubbele ontkenning."
+   ]
+  },
+  "nl-verbo-segundo": {
+   "title": "Het werkwoord op de tweede plaats",
+   "summary": "De belangrijkste regel van de hoofdzin.",
+   "when": [
+    "De persoonsvorm is altijd het tweede zinsdeel.",
+    "Begin je met iets anders (tijd, plaats), dan komt het onderwerp na het werkwoord."
+   ],
+   "form": [
+    [
+     "Gewoon",
+     "Ik werk vandaag."
+    ],
+    [
+     "Inversie",
+     "Vandaag werk ik."
+    ]
+   ],
+   "why": [
+    "Het werkwoord moet op de tweede plaats."
+   ]
+  },
+  "nl-inversion": {
+   "title": "Inversie",
+   "summary": "Wanneer het onderwerp na het werkwoord komt.",
+   "when": [
+    "Er is inversie als de zin niet met het onderwerp begint, ook na een hele bijzin.",
+    "„En”, „maar”, „want” en „of” tellen niet als eerste zinsdeel."
+   ],
+   "form": [
+    [
+     "Na een bijwoord",
+     "Nu heb ik tijd."
+    ],
+    [
+     "Na een bijzin",
+     "Als het regent, blijf ik thuis."
+    ]
+   ],
+   "why": [
+    "Na de bijzin komt eerst het werkwoord."
+   ]
+  },
+  "nl-parentesis": {
+   "title": "De tang",
+   "summary": "De rest van het werkwoord aan het eind.",
+   "when": [
+    "De persoonsvorm staat op de tweede plaats; het hele werkwoord, het deelwoord of het voorvoegsel staat aan het eind.",
+    "Al het andere staat ertussen."
+   ],
+   "form": [
+    [
+     "Met modaal werkwoord",
+     "Ik wil morgen vroeg opstaan."
+    ],
+    [
+     "Perfectum",
+     "Ik heb een brood gekocht."
+    ]
+   ],
+   "why": [
+    "Het hele werkwoord sluit de zin af."
+   ]
+  },
+  "nl-subordinadas": {
+   "title": "De bijzin",
+   "summary": "Alle werkwoorden aan het eind.",
+   "when": [
+    "In de bijzin staat de persoonsvorm aan het eind, bij de andere werkwoorden.",
+    "Scheidbare werkwoorden schrijf je dan aan elkaar: dat ik opsta."
+   ],
+   "form": [
+    [
+     "Volgorde",
+     "voegwoord + onderwerp + ... + werkwoorden"
+    ],
+    [
+     "Twee werkwoorden",
+     "dat ik heb gewerkt · dat ik gewerkt heb"
+    ]
+   ],
+   "why": [
+    "Het werkwoord sluit de bijzin af."
+   ]
+  },
+  "nl-orden-complementos": {
+   "title": "De volgorde in het midden",
+   "summary": "Tijd, wijze en plaats.",
+   "when": [
+    "Meestal is de volgorde tijd, wijze, plaats.",
+    "Bekende informatie komt voor nieuwe: voornaamwoorden staan vlak bij het werkwoord."
+   ],
+   "form": [
+    [
+     "Volgorde",
+     "tijd · wijze · plaats"
+    ],
+    [
+     "Voornaamwoorden",
+     "Ik geef het hem morgen."
+    ]
+   ],
+   "why": [
+    "Tijd komt voor plaats."
+   ]
+  },
+  "nl-reflexivos": {
+   "title": "Wederkerende werkwoorden",
+   "summary": "„Zich” en de anderen.",
+   "when": [
+    "Het voornaamwoord verandert met de persoon en staat na het werkwoord.",
+    "Sommige werkwoorden die in het Spaans wederkerend zijn, zijn dat niet: opstaan, heten."
+   ],
+   "form": [
+    [
+     "Voornaamwoorden",
+     "me · je · zich · ons · je · zich"
+    ],
+    [
+     "Met u",
+     "u vergist zich"
+    ]
+   ],
+   "why": [
+    "„Opstaan” is niet wederkerend."
+   ]
+  },
+  "nl-zich-elkaar": {
+   "title": "„Zich” en „elkaar”",
+   "summary": "Zichzelf of de ander.",
+   "when": [
+    "„Elkaar” betekent dat de een iets voor de ander doet.",
+    "„Zichzelf” legt nadruk op de eigen persoon."
+   ],
+   "form": [
+    [
+     "Wederzijds",
+     "we helpen elkaar"
+    ],
+    [
+     "Met nadruk",
+     "hij wast zichzelf"
+    ]
+   ],
+   "why": [
+    "Tussen twee personen gebruik je „elkaar”."
+   ]
+  },
+  "nl-relativos": {
+   "title": "Betrekkelijke voornaamwoorden",
+   "summary": "„Die” en „dat”.",
+   "when": [
+    "„Die” verwijst naar de-woorden en meervoud, „dat” naar het-woorden.",
+    "De betrekkelijke zin is een bijzin: het werkwoord staat aan het eind."
+   ],
+   "form": [
+    [
+     "De-woorden",
+     "de man die daar staat"
+    ],
+    [
+     "Het-woorden",
+     "het boek dat ik lees"
+    ]
+   ],
+   "why": [
+    "„Kind” is een het-woord."
+   ]
+  },
+  "nl-relativos-preposicion": {
+   "title": "Betrekkelijke zinnen met voorzetsel en „wat”",
+   "summary": "„Waar” + voorzetsel, „met wie”, „wat”.",
+   "when": [
+    "Bij dingen gebruik je „waar” + voorzetsel, bij mensen voorzetsel + „wie”.",
+    "„Wat” gebruik je na „alles”, „iets”, „niets”, een overtreffende trap of een hele zin."
+   ],
+   "form": [
+    [
+     "Ding",
+     "de stoel waarop ik zit"
+    ],
+    [
+     "Persoon",
+     "de collega met wie ik werk"
+    ],
+    [
+     "Wat",
+     "alles wat ik heb"
+    ]
+   ],
+   "why": [
+    "Na „alles” komt „wat”."
+   ]
+  },
+  "nl-indefinidos": {
+   "title": "Onbepaalde voornaamwoorden",
+   "summary": "Iemand, iets, elk, alle, sommige.",
+   "when": [
+    "„Iemand”, „iets”, „elk” of „ieder”, „alle”, „sommige”.",
+    "Na „iets” en „niets” krijgt het bijvoeglijk naamwoord een „-s”: iets lekkers."
+   ],
+   "form": [
+    [
+     "Elk",
+     "elke dag · elk jaar"
+    ],
+    [
+     "Met -s",
+     "iets nieuws · niets bijzonders"
+    ]
+   ],
+   "why": [
+    "Na „iets” komt er een „-s” bij."
+   ]
+  },
+  "nl-er-lugar": {
+   "title": "„Er” als plaats",
+   "summary": "Daar, zonder nadruk.",
+   "when": [
+    "„Er” vervangt een plaats die al genoemd is en heeft geen nadruk; „daar” wel.",
+    "Het kan niet met nadruk vooraan staan: dan gebruik je „daar”."
+   ],
+   "form": [
+    [
+     "Midden in de zin",
+     "Ik woon er al jaren."
+    ],
+    [
+     "Vooraan",
+     "Daar woon ik."
+    ]
+   ],
+   "why": [
+    "„Er” staat bij de persoonsvorm."
+   ]
+  },
+  "nl-er-cantidad": {
+   "title": "„Er” bij hoeveelheden",
+   "summary": "Het woordje dat de telbare zaak vervangt.",
+   "when": [
+    "Noem je een aantal zonder het zelfstandig naamwoord te herhalen, dan heb je „er” nodig.",
+    "Het is als het Franse „en”."
+   ],
+   "form": [
+    [
+     "Aantal",
+     "Ik heb er drie."
+    ],
+    [
+     "Vraag",
+     "Hoeveel heb je er?"
+    ]
+   ],
+   "why": [
+    "Zonder zelfstandig naamwoord heb je „er” nodig."
+   ]
+  },
+  "nl-er-preposicion": {
+   "title": "„Er” + voorzetsel",
+   "summary": "Erop, ermee, ervan.",
+   "when": [
+    "Voor dingen zeg je niet voorzetsel + voornaamwoord, maar „er” + voorzetsel: erop.",
+    "Ze staan vaak gescheiden: ik wacht er al lang op. „Met” wordt „mee”."
+   ],
+   "form": [
+    [
+     "Dingen",
+     "erop · ermee · ervan · ervoor"
+    ],
+    [
+     "Met nadruk",
+     "daarop · daarmee · hierover"
+    ]
+   ],
+   "why": [
+    "Je zegt niet „op het”."
+   ]
+  },
+  "nl-verbos-preposicion": {
+   "title": "Werkwoorden met een vast voorzetsel",
+   "summary": "Wachten op, denken aan.",
+   "when": [
+    "Veel werkwoorden hebben een vast voorzetsel, dat vaak anders is dan in het Spaans.",
+    "Leer werkwoord en voorzetsel samen. De lijst staat op het tabblad met werkwoorden."
+   ],
+   "form": [
+    [
+     "Met dingen",
+     "ik wacht erop"
+    ],
+    [
+     "Met mensen",
+     "ik wacht op hem"
+    ]
+   ],
+   "why": [
+    "„Pensar en” is „denken aan”."
+   ]
+  },
+  "nl-comparativo": {
+   "title": "De vergrotende trap",
+   "summary": "Meer ... dan, net zo ... als.",
+   "when": [
+    "Je voegt „-er” toe en gebruikt „dan”. Na een „-r” komt „-der”: duurder.",
+    "Gelijkheid is „net zo ... als” of „even ... als”."
+   ],
+   "form": [
+    [
+     "Meer",
+     "groter dan · duurder dan"
+    ],
+    [
+     "Gelijk",
+     "net zo groot als"
+    ],
+    [
+     "Onregelmatig",
+     "goed → beter · veel → meer · weinig → minder · graag → liever"
+    ]
+   ],
+   "why": [
+    "Bij ongelijkheid gebruik je „dan”."
+   ]
+  },
+  "nl-superlativo": {
+   "title": "De overtreffende trap",
+   "summary": "Het meest ...",
+   "when": [
+    "Je voegt „-st” toe: de grootste stad. Zonder zelfstandig naamwoord: het grootst.",
+    "Woorden op „-s” of „-isch” krijgen vaak „meest”."
+   ],
+   "form": [
+    [
+     "Met zelfstandig naamwoord",
+     "de oudste kerk · het beste boek"
+    ],
+    [
+     "Los",
+     "Dit is het mooist."
+    ]
+   ],
+   "why": [
+    "Bij korte woorden gebruik je „-st”."
+   ]
+  },
+  "nl-prep-lugar": {
+   "title": "Voorzetsels van plaats",
+   "summary": "In, op, bij, naar, uit.",
+   "when": [
+    "„In”, „op”, „bij”, „naar”, „uit” en „van”.",
+    "„Thuis” is waar je woont; „naar huis” is de richting."
+   ],
+   "form": [
+    [
+     "Plaats",
+     "in · op · onder · naast · achter · voor · tussen"
+    ],
+    [
+     "Richting",
+     "naar · uit · van ... naar · door"
+    ]
+   ],
+   "why": [
+    "Richting geef je aan met „naar”."
+   ]
+  },
+  "nl-prep-tiempo": {
+   "title": "Voorzetsels van tijd",
+   "summary": "Om, op, in, over, sinds, geleden.",
+   "when": [
+    "„Om” voor tijdstippen, „op” voor dagen en data, „in” voor maanden, jaren en seizoenen.",
+    "„Over” gaat over de toekomst; „geleden” staat erachter; „sinds” betekent vanaf toen."
+   ],
+   "form": [
+    [
+     "Moment",
+     "om drie uur · op maandag · in mei"
+    ],
+    [
+     "Afstand",
+     "over een week · een week geleden · sinds 2020"
+    ]
+   ],
+   "why": [
+    "„Geleden” komt erachter."
+   ]
+  },
+  "nl-numeros-hora": {
+   "title": "Getallen en de klok",
+   "summary": "Eerst de eenheden, en „half” kijkt vooruit.",
+   "when": [
+    "Vanaf 21 zeg je eerst de eenheden: eenentwintig, vijfendertig.",
+    "„Half drie” is 2.30 uur. Verder zeg je „kwart over” en „kwart voor”."
+   ],
+   "form": [
+    [
+     "Getallen",
+     "drieënveertig · honderd · duizend"
+    ],
+    [
+     "Klok",
+     "Het is half drie. · kwart over vijf"
+    ]
+   ],
+   "why": [
+    "Het is een half uur vóór drie."
+   ]
+  },
+  "nl-om-te": {
+   "title": "„Om ... te”",
+   "summary": "Een doel en andere constructies met „te”.",
+   "when": [
+    "„Om ... te” + heel werkwoord drukt een doel uit. Het werkwoord staat aan het eind.",
+    "Ook na woorden als „moeilijk” of „leuk”."
+   ],
+   "form": [
+    [
+     "Doel",
+     "om brood te kopen"
+    ],
+    [
+     "Zonder",
+     "zonder iets te zeggen · in plaats van te werken"
+    ]
+   ],
+   "why": [
+    "Voor een doel gebruik je „om ... te”."
+   ]
+  },
+  "nl-infinitivo-te": {
+   "title": "Het hele werkwoord met en zonder „te”",
+   "summary": "Welke werkwoorden „te” nodig hebben.",
+   "when": [
+    "Met „te”: proberen, beginnen, hoeven, lijken, beloven, vergeten.",
+    "Zonder „te”: de modale werkwoorden en „gaan”, „komen”, „blijven”, „laten”, „zien” en „horen”."
+   ],
+   "form": [
+    [
+     "Met te",
+     "ik probeer te slapen"
+    ],
+    [
+     "Zonder te",
+     "ik blijf zitten · ik hoor hem zingen"
+    ]
+   ],
+   "why": [
+    "Na „gaan” komt geen „te”."
+   ]
+  },
+  "nl-condicional": {
+   "title": "„Zou”",
+   "summary": "Wat je zou doen.",
+   "when": [
+    "„Zou” (meervoud „zouden”) + heel werkwoord drukt een veronderstelling, advies of beleefdheid uit.",
+    "Het kan ook iets melden wat niet zeker is."
+   ],
+   "form": [
+    [
+     "Advies",
+     "ik zou gaan · je zou moeten rusten"
+    ],
+    [
+     "Gerucht",
+     "hij zou ziek zijn"
+    ]
+   ],
+   "why": [
+    "Bij iets onzekers gebruik je „zou”."
+   ]
+  },
+  "nl-conectores": {
+   "title": "„En”, „maar”, „of”, „dus”",
+   "summary": "Verbinden zonder de volgorde te veranderen.",
+   "when": [
+    "„En”, „maar”, „of”, „want” en „dus” veranderen de volgorde niet.",
+    "In elke zin blijft het werkwoord op de tweede plaats."
+   ],
+   "form": [
+    [
+     "Volgorde",
+     "zin + voegwoord + onderwerp + werkwoord"
+    ],
+    [
+     "Let op",
+     "„dus” kan ook met inversie: dus ga ik"
+    ]
+   ],
+   "why": [
+    "Na „maar” is er geen inversie."
+   ]
+  },
+  "nl-omdat-want": {
+   "title": "„Omdat”, „want” en „daarom”",
+   "summary": "Drie manieren om een reden te geven.",
+   "when": [
+    "Na „omdat” staat het werkwoord aan het eind; na „want” verandert er niets.",
+    "„Daarom” geeft een gevolg aan en zorgt voor inversie."
+   ],
+   "form": [
+    [
+     "omdat",
+     "omdat ik ziek ben"
+    ],
+    [
+     "want",
+     "want ik ben ziek"
+    ],
+    [
+     "daarom",
+     "daarom blijf ik thuis"
+    ]
+   ],
+   "why": [
+    "Na „omdat” staat het werkwoord achteraan."
+   ]
+  },
+  "nl-dat": {
+   "title": "Het voegwoord „dat”",
+   "summary": "Ik denk dat, ik hoop dat.",
+   "when": [
+    "Na „dat” komt wat je denkt, zegt of hoopt. Het werkwoord staat aan het eind.",
+    "Je kunt „dat” niet zomaar weglaten."
+   ],
+   "form": [
+    [
+     "Vorm",
+     "Ik hoop dat je komt."
+    ],
+    [
+     "Vooraan",
+     "Dat hij komt, is zeker."
+    ]
+   ],
+   "why": [
+    "„Dat” is nodig en het werkwoord gaat achteraan."
+   ]
+  },
+  "nl-temporales": {
+   "title": "Tijdbepalende bijzinnen",
+   "summary": "„Als”, „toen”, „wanneer”, „voordat”, „nadat”.",
+   "when": [
+    "„Toen” gebruik je voor één moment in het verleden, „als” voor nu, later of herhaling, „wanneer” vooral in vragen.",
+    "Ook „voordat”, „nadat”, „terwijl”, „totdat” en „zodra”."
+   ],
+   "form": [
+    [
+     "Verleden",
+     "toen ik klein was"
+    ],
+    [
+     "Herhaling of toekomst",
+     "als ik thuiskom"
+    ]
+   ],
+   "why": [
+    "Voor één moment in het verleden gebruik je „toen”."
+   ]
+  },
+  "nl-si-presente": {
+   "title": "Echte voorwaarden met „als”",
+   "summary": "Als dit gebeurt, gebeurt dat.",
+   "when": [
+    "„Als” + tegenwoordige tijd. De hoofdzin begint met het werkwoord, vaak met „dan”.",
+    "Je kunt „als” ook weglaten en met het werkwoord beginnen."
+   ],
+   "form": [
+    [
+     "Met als",
+     "Als het mooi is, gaan we fietsen."
+    ],
+    [
+     "Zonder als",
+     "Heb je tijd, bel me dan."
+    ]
+   ],
+   "why": [
+    "Na „als” gebruik je de tegenwoordige tijd, ook voor later."
+   ]
+  },
+  "nl-si-irreal": {
+   "title": "Onwerkelijke voorwaarden",
+   "summary": "Als ik tijd had, zou ik gaan.",
+   "when": [
+    "In de voorwaarde staat de verleden tijd, in het gevolg „zou” + heel werkwoord.",
+    "In spreektaal hoor je ook „zou” in beide delen."
+   ],
+   "form": [
+    [
+     "Vorm",
+     "Als ik ... had/was, zou ik ..."
+    ],
+    [
+     "Advies",
+     "Als ik jou was, ..."
+    ]
+   ],
+   "why": [
+    "Iets onwerkelijks krijgt de verleden tijd, met het werkwoord achteraan."
+   ]
+  },
+  "nl-si-pasado": {
+   "title": "Voorwaarden in het verleden",
+   "summary": "Had ik het maar geweten.",
+   "when": [
+    "In beide delen staat de voltooid verleden tijd: „had” of „was” + deelwoord.",
+    "Vaak laat je „als” weg en begin je met „had”."
+   ],
+   "form": [
+    [
+     "Met als",
+     "Als ik dat had geweten, was ik gekomen."
+    ],
+    [
+     "Zonder als",
+     "Had ik dat geweten, dan was ik gekomen."
+    ]
+   ],
+   "why": [
+    "In de hoofdzin is er inversie."
+   ]
+  },
+  "nl-concesivas": {
+   "title": "Toegeving",
+   "summary": "„Hoewel”, „ondanks”, „toch”.",
+   "when": [
+    "„Hoewel” begint een bijzin; „ondanks” staat bij een zelfstandig naamwoord.",
+    "„Toch” betekent desondanks; „al” + werkwoord kan ook „hoewel” betekenen."
+   ],
+   "form": [
+    [
+     "Zin",
+     "hoewel het regent"
+    ],
+    [
+     "Zelfstandig naamwoord",
+     "ondanks de regen"
+    ]
+   ],
+   "why": [
+    "„Ondanks” leidt geen zin in."
+   ]
+  },
+  "nl-conectores-avanzados": {
+   "title": "Verbindingswoorden",
+   "summary": "„Bovendien”, „echter”, „daarentegen”, „trouwens”.",
+   "when": [
+    "„Bovendien”, „echter” (formeel), „daarentegen”, „trouwens”, „dus”.",
+    "Staan ze vooraan, dan is er inversie."
+   ],
+   "form": [
+    [
+     "Toevoegen",
+     "bovendien · ook · daarnaast"
+    ],
+    [
+     "Tegenstellen",
+     "echter · toch · daarentegen"
+    ]
+   ],
+   "why": [
+    "Na „bovendien” komt inversie."
+   ]
+  },
+  "nl-doble-conector": {
+   "title": "Tweedelige voegwoorden",
+   "summary": "„Niet alleen ... maar ook”, „zowel ... als”.",
+   "when": [
+    "„Zowel ... als”, „niet alleen ... maar ook”, „noch ... noch”, „hoe ... hoe”.",
+    "Bij „hoe ... hoe” is het eerste deel een bijzin."
+   ],
+   "form": [
+    [
+     "Toevoegen",
+     "zowel Jan als Piet"
+    ],
+    [
+     "Verhouding",
+     "hoe eerder, hoe beter"
+    ]
+   ],
+   "why": [
+    "„Cuanto más” is „hoe ... hoe”."
+   ]
+  },
+  "nl-falsos-amigos": {
+   "title": "Valse vrienden",
+   "summary": "Woorden die misleiden.",
+   "when": [
+    "Sommige woorden lijken op Spaanse of Engelse woorden maar betekenen iets anders.",
+    "Leer het woord in een zin."
+   ],
+   "form": [
+    [
+     "Voorbeelden",
+     "bellen · brutaal · raar · slim · apart"
+    ],
+    [
+     "Winkels",
+     "winkel · tent"
+    ]
+   ],
+   "why": [
+    "„Slim” betekent intelligent, niet dun."
+   ]
+  },
+  "nl-kennen-weten": {
+   "title": "„Kennen” of „weten”",
+   "summary": "Twee soorten kennis.",
+   "when": [
+    "„Kennen” is bekend zijn met iemand of iets; „weten” is informatie hebben.",
+    "Voor een vaardigheid gebruik je „kunnen”."
+   ],
+   "form": [
+    [
+     "Kennen",
+     "ik ken die man"
+    ],
+    [
+     "Weten",
+     "ik weet waar hij woont"
+    ],
+    [
+     "Kunnen",
+     "ik kan zwemmen"
+    ]
+   ],
+   "why": [
+    "Voor een indirecte vraag gebruik je „weten”."
+   ]
+  },
+  "nl-zetten-leggen": {
+   "title": "„Zetten”, „leggen” en „stoppen”",
+   "summary": "Het werkwoord hangt af van de houding.",
+   "when": [
+    "„Zetten” is rechtop, „leggen” is plat, „stoppen” of „doen” is erin.",
+    "Daarna zeg je „staan”, „liggen” of „zitten”."
+   ],
+   "form": [
+    [
+     "Neerzetten",
+     "zetten → staan · leggen → liggen · stoppen → zitten"
+    ],
+    [
+     "Voorbeeld",
+     "een glas zetten · een boek leggen"
+    ]
+   ],
+   "why": [
+    "Wat plat is, „ligt”."
+   ]
+  },
+  "nl-errores-orden": {
+   "title": "Fouten in de woordvolgorde",
+   "summary": "Waar het werkwoord vaak verkeerd staat.",
+   "when": [
+    "De drie bekendste fouten: geen inversie, het werkwoord midden in de bijzin en het deelwoord niet achteraan.",
+    "Controleer altijd waar de persoonsvorm staat."
+   ],
+   "form": [
+    [
+     "Hoofdzin",
+     "werkwoord op de tweede plaats"
+    ],
+    [
+     "Bijzin",
+     "werkwoord aan het eind"
+    ]
+   ],
+   "why": [
+    "De inversie ontbreekt."
+   ]
+  },
+  "nl-errores-preposiciones": {
+   "title": "Lastige voorzetsels",
+   "summary": "Voorzetsels die anders zijn dan in het Spaans.",
+   "when": [
+    "Vertaal het voorzetsel niet woord voor woord.",
+    "Leer de hele combinatie: verliefd op, getrouwd met, goed in."
+   ],
+   "form": [
+    [
+     "Voorbeelden",
+     "goed in · bang voor · getrouwd met · trots op"
+    ],
+    [
+     "Vervoer",
+     "met de trein · te voet"
+    ]
+   ],
+   "why": [
+    "Vervoer gaat met „met”."
+   ]
+  },
+  "nl-doen-maken": {
+   "title": "„Doen” of „maken”",
+   "summary": "Twee soorten doen.",
+   "when": [
+    "„Maken” is iets creëren; „doen” is een activiteit uitvoeren.",
+    "Veel combinaties leer je uit je hoofd."
+   ],
+   "form": [
+    [
+     "maken",
+     "een foto maken · een fout maken · huiswerk maken"
+    ],
+    [
+     "doen",
+     "boodschappen doen · de was doen · pijn doen"
+    ]
+   ],
+   "why": [
+    "Een fout „maak” je."
+   ]
+  },
+  "nl-particulas": {
+   "title": "Modale partikels",
+   "summary": "„Maar”, „even”, „toch”, „wel”, „hoor”.",
+   "when": [
+    "Ze veranderen niet de inhoud maar de toon: verzachten, benadrukken of geruststellen.",
+    "„Maar” nodigt uit, „even” maakt iets klein, „toch” vraagt bevestiging, „hoor” stelt gerust."
+   ],
+   "form": [
+    [
+     "Verzachten",
+     "kom maar · wacht even"
+    ],
+    [
+     "Benadrukken",
+     "dat weet je toch? · ik kom wel"
+    ]
+   ],
+   "why": [
+    "„Even” klinkt natuurlijk."
+   ]
+  },
+  "nl-nominalizacion": {
+   "title": "Naamwoordstijl",
+   "summary": "„Het” + werkwoord en woorden op „-ing”.",
+   "when": [
+    "Een heel werkwoord met „het” werkt als zelfstandig naamwoord.",
+    "Veel formele woorden eindigen op „-ing” en zijn de-woorden."
+   ],
+   "form": [
+    [
+     "Werkwoord",
+     "het roken · bij het oversteken"
+    ],
+    [
+     "-ing",
+     "de verbetering · de beslissing"
+    ]
+   ],
+   "why": [
+    "Een werkwoord als naamwoord krijgt „het”."
+   ]
+  },
+  "nl-pasiva-impersonal": {
+   "title": "De onpersoonlijke lijdende vorm",
+   "summary": "„Er wordt ...”.",
+   "when": [
+    "„Er wordt” + deelwoord noemt een activiteit zonder doener.",
+    "In het Spaans is het vaak een vorm met „se”."
+   ],
+   "form": [
+    [
+     "Tegenwoordige tijd",
+     "er wordt gedanst"
+    ],
+    [
+     "Verleden tijd",
+     "er werd gelachen"
+    ]
+   ],
+   "why": [
+    "Zonder onderwerp gebruik je „er”."
+   ]
+  },
+  "nl-perfecto-modales": {
+   "title": "Het perfectum met twee hele werkwoorden",
+   "summary": "„Heb moeten werken”.",
+   "when": [
+    "Een modaal werkwoord, „laten”, „zien” of „horen” met een ander werkwoord krijgt twee hele werkwoorden, geen deelwoord.",
+    "Ze staan samen aan het eind."
+   ],
+   "form": [
+    [
+     "Modaal",
+     "ik heb moeten wachten"
+    ],
+    [
+     "laten",
+     "ik heb mijn fiets laten maken"
+    ]
+   ],
+   "why": [
+    "Gebruik geen deelwoord."
+   ]
+  },
+  "nl-er-futuro": {
+   "title": "„Er” als voorlopig onderwerp",
+   "summary": "Alle soorten „er”.",
+   "when": [
+    "Bij een onbepaald onderwerp staat „er” op zijn plaats en komt het onderwerp later.",
+    "Eén „er” kan twee functies tegelijk hebben."
+   ],
+   "form": [
+    [
+     "Voorlopig",
+     "Er staat iemand buiten."
+    ],
+    [
+     "Combinatie",
+     "Er zijn er twee."
+    ]
+   ],
+   "why": [
+    "Een onbepaald onderwerp vraagt „er”."
+   ]
+  },
+  "nl-registro": {
+   "title": "Formeel en informeel",
+   "summary": "Hoe je taal verandert met de situatie.",
+   "when": [
+    "In formele e-mails gebruik je „u”, „geachte” en „met vriendelijke groet”.",
+    "Onder vrienden: „hoi”, „groetjes” en veel partikels."
+   ],
+   "form": [
+    [
+     "Formeel",
+     "Geachte heer, mevrouw · Met vriendelijke groet"
+    ],
+    [
+     "Informeel",
+     "Hoi · Groetjes · Doei"
+    ]
+   ],
+   "why": [
+    "Meng de twee stijlen niet."
+   ]
+  },
+  "nl-conjuntivo": {
+   "title": "Resten van de aanvoegende wijs",
+   "summary": "„Leve”, „het zij zo”, „moge”.",
+   "when": [
+    "Het Nederlands heeft bijna geen aanvoegende wijs meer; er zijn vaste uitdrukkingen.",
+    "„Moge” drukt een plechtige wens uit."
+   ],
+   "form": [
+    [
+     "Uitdrukkingen",
+     "leve de koning · het zij zo · koste wat het kost"
+    ],
+    [
+     "Wens",
+     "moge hij rusten in vrede"
+    ]
+   ],
+   "why": [
+    "In de vaste uitdrukking staat „leve”."
+   ]
+  },
+  "nl-participios-construcciones": {
+   "title": "Deelwoordconstructies",
+   "summary": "„Al doende”, „gezien”, „rekening houdend met”.",
+   "when": [
+    "In formele teksten kan een deelwoord een hele zin vervangen.",
+    "Sommige werken als voorzetsel: gezien, uitgezonderd."
+   ],
+   "form": [
+    [
+     "Onvoltooid deelwoord",
+     "lachend · rekening houdend met"
+    ],
+    [
+     "Voorzetsel",
+     "gezien · uitgaande van"
+    ]
+   ],
+   "why": [
+    "Het onvoltooid deelwoord is niet voor een bezigheid met „zijn”."
+   ]
+  },
+  "nl-arcaismos": {
+   "title": "Oude naamvallen",
+   "summary": "„'s Avonds”, „des te beter”, „ter plaatse”.",
+   "when": [
+    "In tijdsaanduidingen en vaste uitdrukkingen zijn oude naamvallen bewaard.",
+    "„Ter” en „ten” zijn oude samentrekkingen."
+   ],
+   "form": [
+    [
+     "Tijd",
+     "'s morgens · 's avonds · 's zomers"
+    ],
+    [
+     "Uitdrukkingen",
+     "ten slotte · ter plekke · des te beter"
+    ]
+   ],
+   "why": [
+    "Een gewoonte zeg je met „'s avonds”."
+   ]
+  },
+  "nl-ironia": {
+   "title": "Ironie en afzwakking",
+   "summary": "„Niet verkeerd”, „best wel”.",
+   "when": [
+    "In het Nederlands prijs je vaak door het tegendeel te ontkennen: niet slecht.",
+    "„Best wel” en „nogal” veranderen de kracht, afhankelijk van de toon."
+   ],
+   "form": [
+    [
+     "Lof",
+     "niet verkeerd · niet slecht"
+    ],
+    [
+     "Sterkte",
+     "best wel · nogal · aardig wat"
+    ]
+   ],
+   "why": [
+    "Het is een ingetogen compliment."
+   ]
+  }
+ }
+}

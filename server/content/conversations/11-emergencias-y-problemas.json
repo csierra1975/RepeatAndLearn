@@ -5,20 +5,23 @@
    "es": "Denunciar un robo",
    "en": "Reporting a theft",
    "fr": "Déclarer un vol",
-   "de": "Einen Diebstahl anzeigen"
+   "de": "Einen Diebstahl anzeigen",
+   "nl": "Aangifte van diefstal"
   },
   "roles": {
    "a": {
     "es": "Afectado",
     "en": "Person affected",
     "fr": "Personne concernée",
-    "de": "Betroffener"
+    "de": "Betroffener",
+    "nl": "Slachtoffer"
    },
    "b": {
     "es": "Agente",
     "en": "Officer",
     "fr": "Agent",
-    "de": "Polizist"
+    "de": "Polizist",
+    "nl": "Agent"
    }
   },
   "lines": [
@@ -27,56 +30,64 @@
     "es": "Quiero poner una denuncia. Me han robado la cartera.",
     "en": "I want to report a crime. My wallet has been stolen.",
     "fr": "Je veux porter plainte. On m'a volé mon portefeuille.",
-    "de": "Ich möchte Anzeige erstatten. Man hat mir die Brieftasche gestohlen."
+    "de": "Ich möchte Anzeige erstatten. Man hat mir die Brieftasche gestohlen.",
+    "nl": "Ik wil aangifte doen. Mijn portemonnee is gestolen."
    },
    {
     "who": "b",
     "es": "¿Cuándo ha ocurrido?",
     "en": "When did it happen?",
     "fr": "Quand est-ce arrivé ?",
-    "de": "Wann ist es passiert?"
+    "de": "Wann ist es passiert?",
+    "nl": "Wanneer is het gebeurd?"
    },
    {
     "who": "a",
     "es": "Hace una media hora.",
     "en": "About half an hour ago.",
     "fr": "Il y a une demi-heure environ.",
-    "de": "Vor ungefähr einer halben Stunde."
+    "de": "Vor ungefähr einer halben Stunde.",
+    "nl": "Ongeveer een half uur geleden."
    },
    {
     "who": "b",
     "es": "¿Puede describir a la persona?",
     "en": "Can you describe the person?",
     "fr": "Pouvez-vous décrire la personne ?",
-    "de": "Können Sie die Person beschreiben?"
+    "de": "Können Sie die Person beschreiben?",
+    "nl": "Kunt u de persoon beschrijven?"
    },
    {
     "who": "a",
     "es": "Era un hombre alto, con una gorra negra.",
     "en": "It was a tall man, in a black cap.",
     "fr": "C'était un homme grand, avec une casquette noire.",
-    "de": "Es war ein großer Mann mit einer schwarzen Mütze."
+    "de": "Es war ein großer Mann mit einer schwarzen Mütze.",
+    "nl": "Het was een lange man met een zwarte pet."
    },
    {
     "who": "b",
     "es": "Firme aquí, por favor.",
     "en": "Sign here, please.",
     "fr": "Signez ici, s'il vous plaît.",
-    "de": "Unterschreiben Sie bitte hier."
+    "de": "Unterschreiben Sie bitte hier.",
+    "nl": "Tekent u hier, alstublieft."
    },
    {
     "who": "a",
     "es": "Necesito una copia de la denuncia para el seguro.",
     "en": "I need a copy of the report for the insurance.",
     "fr": "J'ai besoin d'une copie de la plainte pour l'assurance.",
-    "de": "Ich brauche eine Kopie der Anzeige für die Versicherung."
+    "de": "Ich brauche eine Kopie der Anzeige für die Versicherung.",
+    "nl": "Ik heb een kopie van de aangifte nodig voor de verzekering."
    },
    {
     "who": "b",
     "es": "Aquí la tiene.",
     "en": "Here you are.",
     "fr": "La voici.",
-    "de": "Hier ist sie."
+    "de": "Hier ist sie.",
+    "nl": "Alstublieft."
    }
   ]
  },
@@ -86,20 +97,23 @@
    "es": "Llamar a emergencias",
    "en": "Calling the emergency services",
    "fr": "Appeler les secours",
-   "de": "Den Notruf wählen"
+   "de": "Den Notruf wählen",
+   "nl": "Het alarmnummer bellen"
   },
   "roles": {
    "a": {
     "es": "Afectado",
     "en": "Person affected",
     "fr": "Personne concernée",
-    "de": "Betroffener"
+    "de": "Betroffener",
+    "nl": "Slachtoffer"
    },
    "b": {
     "es": "Agente",
     "en": "Officer",
     "fr": "Agent",
-    "de": "Notrufzentrale"
+    "de": "Notrufzentrale",
+    "nl": "Agent"
    }
   },
   "lines": [
@@ -108,56 +122,64 @@
     "es": "Emergencias, dígame.",
     "en": "Emergency services, go ahead.",
     "fr": "Les urgences, je vous écoute.",
-    "de": "Notruf, was ist passiert?"
+    "de": "Notruf, was ist passiert?",
+    "nl": "Alarmcentrale, zegt u het maar."
    },
    {
     "who": "a",
     "es": "Ha habido un accidente. Hay una persona herida.",
     "en": "There's been an accident. Someone is injured.",
     "fr": "Il y a eu un accident. Il y a un blessé.",
-    "de": "Es ist ein Unfall passiert. Es gibt eine verletzte Person."
+    "de": "Es ist ein Unfall passiert. Es gibt eine verletzte Person.",
+    "nl": "Er is een ongeluk gebeurd. Er is een gewonde."
    },
    {
     "who": "b",
     "es": "¿Cuál es la dirección exacta?",
     "en": "What's the exact address?",
     "fr": "Quelle est l'adresse exacte ?",
-    "de": "Wie lautet die genaue Adresse?"
+    "de": "Wie lautet die genaue Adresse?",
+    "nl": "Wat is het precieze adres?"
    },
    {
     "who": "a",
     "es": "Estamos en la calle Real, número diez.",
     "en": "We're at number ten, Real Street.",
     "fr": "Nous sommes au numéro dix de la rue Real.",
-    "de": "Wir sind in der Königstraße, Nummer zehn."
+    "de": "Wir sind in der Königstraße, Nummer zehn.",
+    "nl": "We zijn op de Koningsstraat, nummer tien."
    },
    {
     "who": "b",
     "es": "¿Está sangrando mucho?",
     "en": "Is there a lot of bleeding?",
     "fr": "Il saigne beaucoup ?",
-    "de": "Blutet er stark?"
+    "de": "Blutet er stark?",
+    "nl": "Bloedt hij erg?"
    },
    {
     "who": "a",
     "es": "No, pero creo que se ha roto el brazo.",
     "en": "No, but I think their arm is broken.",
     "fr": "Non, mais je crois que son bras est cassé.",
-    "de": "Nein, aber ich glaube, er hat sich den Arm gebrochen."
+    "de": "Nein, aber ich glaube, er hat sich den Arm gebrochen.",
+    "nl": "Nee, maar ik denk dat zijn arm gebroken is."
    },
    {
     "who": "b",
     "es": "No lo muevan. La ambulancia está en camino.",
     "en": "Don't move them. The ambulance is on its way.",
     "fr": "Ne le déplacez pas. L'ambulance arrive.",
-    "de": "Bewegen Sie ihn nicht. Der Krankenwagen ist unterwegs."
+    "de": "Bewegen Sie ihn nicht. Der Krankenwagen ist unterwegs.",
+    "nl": "Verplaats hem niet. De ambulance is onderweg."
    },
    {
     "who": "a",
     "es": "Gracias. No tarden, por favor.",
     "en": "Thank you. Please hurry.",
     "fr": "Merci. Faites vite, s'il vous plaît.",
-    "de": "Danke. Beeilen Sie sich bitte."
+    "de": "Danke. Beeilen Sie sich bitte.",
+    "nl": "Dank u. Komt u snel, alstublieft."
    }
   ]
  }

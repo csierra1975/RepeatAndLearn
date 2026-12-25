@@ -4,13 +4,15 @@
    "es": "Quería reservar una habitación doble.",
    "en": "I'd like to book a double room.",
    "fr": "Je voudrais réserver une chambre double.",
-   "de": "Ich möchte ein Doppelzimmer reservieren."
+   "de": "Ich möchte ein Doppelzimmer reservieren.",
+   "nl": "Ik wil graag een tweepersoonskamer reserveren."
   },
   {
    "es": "Quería reservar dos habitaciones.",
    "en": "I'd like to book two rooms.",
    "fr": "Je voudrais réserver deux chambres.",
-   "de": "Ich möchte zwei Zimmer reservieren."
+   "de": "Ich möchte zwei Zimmer reservieren.",
+   "nl": "Ik wil graag twee kamers reserveren."
   }
  ],
  "p0003": [
@@ -18,13 +20,15 @@
    "es": "Una habitación individual para una noche.",
    "en": "A single room for one night.",
    "fr": "Une chambre simple pour une nuit.",
-   "de": "Ein Einzelzimmer für eine Nacht."
+   "de": "Ein Einzelzimmer für eine Nacht.",
+   "nl": "Een eenpersoonskamer voor één nacht."
   },
   {
    "es": "Una habitación doble para una semana.",
    "en": "A double room for a week.",
    "fr": "Une chambre double pour une semaine.",
-   "de": "Ein Doppelzimmer für eine Woche."
+   "de": "Ein Doppelzimmer für eine Woche.",
+   "nl": "Een tweepersoonskamer voor een week."
   }
  ],
  "p0006": [
@@ -32,13 +36,15 @@
    "es": "¿Está incluido el aparcamiento?",
    "en": "Is parking included?",
    "fr": "Le parking est-il compris ?",
-   "de": "Ist der Parkplatz inbegriffen?"
+   "de": "Ist der Parkplatz inbegriffen?",
+   "nl": "Is parkeren inbegrepen?"
   },
   {
    "es": "¿Está incluida la cena?",
    "en": "Is dinner included?",
    "fr": "Le dîner est-il compris ?",
-   "de": "Ist das Abendessen inbegriffen?"
+   "de": "Ist das Abendessen inbegriffen?",
+   "nl": "Is het avondeten inbegrepen?"
   }
  ],
  "p0009": [
@@ -46,13 +52,15 @@
    "es": "¿Tienen piscina?",
    "en": "Do you have a swimming pool?",
    "fr": "Avez-vous une piscine ?",
-   "de": "Haben Sie ein Schwimmbad?"
+   "de": "Haben Sie ein Schwimmbad?",
+   "nl": "Hebt u een zwembad?"
   },
   {
    "es": "¿Tienen restaurante?",
    "en": "Do you have a restaurant?",
    "fr": "Avez-vous un restaurant ?",
-   "de": "Haben Sie ein Restaurant?"
+   "de": "Haben Sie ein Restaurant?",
+   "nl": "Hebt u een restaurant?"
   }
  ],
  "p0023": [
@@ -60,13 +68,15 @@
    "es": "¿A qué hora se sirve la cena?",
    "en": "What time is dinner served?",
    "fr": "À quelle heure est servi le dîner ?",
-   "de": "Um wie viel Uhr gibt es Abendessen?"
+   "de": "Um wie viel Uhr gibt es Abendessen?",
+   "nl": "Hoe laat is het avondeten?"
   },
   {
    "es": "¿A qué hora abre la piscina?",
    "en": "What time does the pool open?",
    "fr": "À quelle heure ouvre la piscine ?",
-   "de": "Um wie viel Uhr öffnet das Schwimmbad?"
+   "de": "Um wie viel Uhr öffnet das Schwimmbad?",
+   "nl": "Hoe laat gaat het zwembad open?"
   }
  ],
  "p0026": [
@@ -74,13 +84,15 @@
    "es": "¿Me pueden despertar a las seis y media?",
    "en": "Could you wake me at half past six?",
    "fr": "Pouvez-vous me réveiller à six heures et demie ?",
-   "de": "Können Sie mich um halb sieben wecken?"
+   "de": "Können Sie mich um halb sieben wecken?",
+   "nl": "Kunt u me om half zeven wekken?"
   },
   {
    "es": "¿Me pueden despertar a las ocho?",
    "en": "Could you wake me at eight?",
    "fr": "Pouvez-vous me réveiller à huit heures ?",
-   "de": "Können Sie mich um acht Uhr wecken?"
+   "de": "Können Sie mich um acht Uhr wecken?",
+   "nl": "Kunt u me om acht uur wekken?"
   }
  ],
  "p0032": [
@@ -88,13 +100,15 @@
    "es": "No funciona la televisión.",
    "en": "The television isn't working.",
    "fr": "La télévision ne marche pas.",
-   "de": "Der Fernseher funktioniert nicht."
+   "de": "Der Fernseher funktioniert nicht.",
+   "nl": "De televisie doet het niet."
   },
   {
    "es": "No funciona la ducha.",
    "en": "The shower isn't working.",
    "fr": "La douche ne marche pas.",
-   "de": "Die Dusche funktioniert nicht."
+   "de": "Die Dusche funktioniert nicht.",
+   "nl": "De douche doet het niet."
   }
  ],
  "p0035": [
@@ -102,13 +116,15 @@
    "es": "¿Me pueden traer otra almohada?",
    "en": "Could you bring me another pillow?",
    "fr": "Pouvez-vous m'apporter un autre oreiller ?",
-   "de": "Können Sie mir noch ein Kopfkissen bringen?"
+   "de": "Können Sie mir noch ein Kopfkissen bringen?",
+   "nl": "Kunt u me nog een kussen brengen?"
   },
   {
    "es": "¿Me pueden traer una manta?",
    "en": "Could you bring me a blanket?",
    "fr": "Pouvez-vous m'apporter une couverture ?",
-   "de": "Können Sie mir eine Decke bringen?"
+   "de": "Können Sie mir eine Decke bringen?",
+   "nl": "Kunt u me een deken brengen?"
   }
  ],
  "p0049": [
@@ -116,13 +132,15 @@
    "es": "¿Podemos dejar el equipaje hasta las seis?",
    "en": "Can we leave our luggage until six?",
    "fr": "Pouvons-nous laisser les bagages jusqu'à six heures ?",
-   "de": "Können wir das Gepäck bis sechs Uhr hier lassen?"
+   "de": "Können wir das Gepäck bis sechs Uhr hier lassen?",
+   "nl": "Mogen we de bagage tot zes uur hier laten?"
   },
   {
    "es": "¿Puedo dejar la maleta hasta mañana?",
    "en": "Can I leave my suitcase until tomorrow?",
    "fr": "Puis-je laisser ma valise jusqu'à demain ?",
-   "de": "Kann ich den Koffer bis morgen hier lassen?"
+   "de": "Kann ich den Koffer bis morgen hier lassen?",
+   "nl": "Mag ik de koffer tot morgen hier laten?"
   }
  ]
 }

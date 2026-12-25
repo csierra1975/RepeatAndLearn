@@ -1,0 +1,383 @@
+{
+ "id": "tiempos",
+ "name": "Los tiempos",
+ "summary": "Separables, perfecto, imperfecto, pasiva y futuro",
+ "topics": [
+  {
+   "id": "nl-separables",
+   "title": "Los verbos separables",
+   "level": "A2",
+   "summary": "El prefijo se va al final.",
+   "when": [
+    "En presente y pasado simple el prefijo se separa y va al final de la oración: {ik bel je op}.",
+    "En el participio {-ge-} se mete en medio ({opgebeld}) y con {te} se escribe {op te bellen}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{opstaan → ik sta om zeven uur op}"
+    ],
+    [
+     "Participio",
+     "{opgestaan · aangekomen · meegenomen}"
+    ],
+    [
+     "Con te",
+     "{om op te staan}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik bel je morgen op.",
+     "Te llamo mañana."
+    ],
+    [
+     "De trein komt om drie uur aan.",
+     "El tren llega a las tres."
+    ],
+    [
+     "Neem je paraplu mee.",
+     "Llévate el paraguas."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik opsta vroeg.",
+     "Ik sta vroeg op.",
+     "En la oración principal el prefijo va al final."
+    ]
+   ],
+   "related": [
+    "nl-perfecto-hebben",
+    "nl-om-te",
+    "nl-subordinadas"
+   ]
+  },
+  {
+   "id": "nl-perfecto-hebben",
+   "title": "El perfecto con hebben",
+   "level": "A2",
+   "summary": "El pasado que más se usa al hablar.",
+   "when": [
+    "Se forma con {hebben} en presente y el participio al final de la oración.",
+    "El participio regular lleva {ge-} y acaba en {-t} si la raíz termina en una consonante de {'t kofschip} (t, k, f, s, ch, p); si no, en {-d}."
+   ],
+   "form": [
+    [
+     "Con -t",
+     "{werken → gewerkt · fietsen → gefietst}"
+    ],
+    [
+     "Con -d",
+     "{wonen → gewoond · leven → geleefd}"
+    ],
+    [
+     "Sin ge-",
+     "{betalen → betaald · vertellen → verteld}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik heb in Gent gewoond.",
+     "He vivido en Gante."
+    ],
+    [
+     "Heb je al betaald?",
+     "¿Ya has pagado?"
+    ],
+    [
+     "We hebben de hele dag gewerkt.",
+     "Hemos trabajado todo el día."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik heb gewerkt de hele dag.",
+     "Ik heb de hele dag gewerkt.",
+     "El participio cierra la oración."
+    ]
+   ],
+   "related": [
+    "nl-perfecto-zijn",
+    "nl-imperfecto",
+    "nl-hebben"
+   ]
+  },
+  {
+   "id": "nl-perfecto-zijn",
+   "title": "El perfecto con zijn",
+   "level": "A2",
+   "summary": "Movimiento con destino y cambios de estado.",
+   "when": [
+    "Usan {zijn} los verbos de cambio de estado ({worden, beginnen, sterven}) y los de movimiento cuando hay un destino.",
+    "También {zijn, blijven, gaan} y {komen}."
+   ],
+   "form": [
+    [
+     "Siempre zijn",
+     "{ik ben geweest · ik ben gebleven · ik ben gekomen}"
+    ],
+    [
+     "Según el destino",
+     "{ik heb gefietst · ik ben naar huis gefietst}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ben naar Antwerpen gegaan.",
+     "He ido a Amberes."
+    ],
+    [
+     "De prijzen zijn gestegen.",
+     "Los precios han subido."
+    ],
+    [
+     "Zij is gisteren aangekomen.",
+     "Llegó ayer."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik heb naar huis gegaan.",
+     "Ik ben naar huis gegaan.",
+     "{Gaan} forma el perfecto con {zijn}."
+    ]
+   ],
+   "related": [
+    "nl-perfecto-hebben",
+    "nl-imperfecto"
+   ]
+  },
+  {
+   "id": "nl-imperfecto",
+   "title": "El pasado simple (imperfectum)",
+   "level": "B1",
+   "summary": "Para contar y describir lo de antes.",
+   "when": [
+    "Se usa en relatos, descripciones y costumbres pasadas.",
+    "Los regulares añaden {-te(n)} o {-de(n)} a la raíz, según {'t kofschip}."
+   ],
+   "form": [
+    [
+     "Con -te",
+     "{ik werkte · wij werkten}"
+    ],
+    [
+     "Con -de",
+     "{ik woonde · wij woonden}"
+    ],
+    [
+     "Irregulares",
+     "{was · had · ging · kwam · zag}"
+    ]
+   ],
+   "examples": [
+    [
+     "Vroeger woonde ik in een dorp.",
+     "Antes vivía en un pueblo."
+    ],
+    [
+     "Het regende de hele week.",
+     "Llovió toda la semana."
+    ],
+    [
+     "Ze had geen auto.",
+     "No tenía coche."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik werkde in een café.",
+     "Ik werkte in een café.",
+     "Tras {k} va {-te}."
+    ]
+   ],
+   "related": [
+    "nl-perfecto-hebben",
+    "nl-pluscuamperfecto",
+    "irregulares"
+   ]
+  },
+  {
+   "id": "nl-pluscuamperfecto",
+   "title": "El pluscuamperfecto",
+   "level": "B1",
+   "summary": "Lo que había pasado antes.",
+   "when": [
+    "Se forma con {had} o {was} y el participio.",
+    "Se elige {had} o {was} igual que en el perfecto."
+   ],
+   "form": [
+    [
+     "Con had",
+     "{ik had gegeten}"
+    ],
+    [
+     "Con was",
+     "{ik was vertrokken}"
+    ]
+   ],
+   "examples": [
+    [
+     "Toen ik kwam, was de trein al vertrokken.",
+     "Cuando llegué, el tren ya se había ido."
+    ],
+    [
+     "Ik had nog niet gegeten.",
+     "Todavía no había comido."
+    ],
+    [
+     "Ze hadden de tafel gereserveerd.",
+     "Habían reservado la mesa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik had naar huis gegaan.",
+     "Ik was naar huis gegaan.",
+     "{Gaan} usa {zijn}, también en pasado."
+    ]
+   ],
+   "related": [
+    "nl-imperfecto",
+    "nl-si-pasado"
+   ]
+  },
+  {
+   "id": "nl-futuro",
+   "title": "El futuro: gaan y zullen",
+   "level": "A2",
+   "summary": "Planes, promesas y predicciones.",
+   "when": [
+    "Para hablar del futuro basta muchas veces el presente con una palabra de tiempo.",
+    "{Gaan} + infinitivo expresa planes; {zullen} expresa promesas, propuestas o suposiciones."
+   ],
+   "form": [
+    [
+     "Plan",
+     "{ik ga morgen werken}"
+    ],
+    [
+     "Promesa o propuesta",
+     "{ik zal je bellen · zullen we gaan?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ga volgende week verhuizen.",
+     "Me voy a mudar la semana que viene."
+    ],
+    [
+     "Zal ik het raam openen?",
+     "¿Abro la ventana?"
+    ],
+    [
+     "Morgen kom ik terug.",
+     "Mañana vuelvo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ga te eten.",
+     "Ik ga eten.",
+     "Tras {gaan} el infinitivo va sin {te}."
+    ]
+   ],
+   "related": [
+    "nl-presente",
+    "nl-condicional",
+    "nl-om-te"
+   ]
+  },
+  {
+   "id": "nl-pasiva",
+   "title": "La pasiva",
+   "level": "B2",
+   "summary": "worden para la acción, zijn para el resultado.",
+   "when": [
+    "Con {worden} + participio se cuenta la acción; con {zijn} + participio, que ya está hecha.",
+    "El agente se introduce con {door}."
+   ],
+   "form": [
+    [
+     "Acción",
+     "{het wordt gemaakt · het werd gemaakt}"
+    ],
+    [
+     "Resultado",
+     "{het is gemaakt}"
+    ]
+   ],
+   "examples": [
+    [
+     "De brief wordt morgen verstuurd.",
+     "La carta se envía mañana."
+    ],
+    [
+     "Mijn fiets werd gestolen.",
+     "Me robaron la bici."
+    ],
+    [
+     "De winkel is gesloten.",
+     "La tienda está cerrada."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Het huis is gebouwd worden.",
+     "Het huis is gebouwd.",
+     "El perfecto de la pasiva es solo {zijn} + participio."
+    ]
+   ],
+   "related": [
+    "nl-perfecto-zijn",
+    "nl-pasiva-impersonal"
+   ]
+  },
+  {
+   "id": "nl-gerundio",
+   "title": "Estar haciendo: aan het",
+   "level": "A2",
+   "summary": "La acción en curso.",
+   "when": [
+    "{Zijn} + {aan het} + infinitivo dice que algo está ocurriendo.",
+    "También sirven {zitten te}, {staan te} y {liggen te}."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{ik ben aan het koken}"
+    ],
+    [
+     "Con postura",
+     "{hij zit te lezen · zij staat te wachten}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ben aan het werken.",
+     "Estoy trabajando."
+    ],
+    [
+     "De kinderen zijn aan het spelen.",
+     "Los niños están jugando."
+    ],
+    [
+     "Hij staat te wachten.",
+     "Está esperando."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ben werkend.",
+     "Ik ben aan het werken.",
+     "El español «estoy trabajando» se dice con {aan het}."
+    ]
+   ],
+   "related": [
+    "nl-presente",
+    "nl-zijn"
+   ]
+  }
+ ]
+}

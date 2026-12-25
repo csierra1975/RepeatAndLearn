@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { matchText } from '../src/grammar-match.js';
 import { frenchVerbs } from '../src/french.js';
+import { dutchBaseForms, dutchForms, dutchVerbs, stemOf } from '../src/dutch.js';
 import { germanBaseForms, germanVerbs } from '../src/german.js';
-import { germanExpressions, germanPrepositionVerbs, frenchExpressions, grammarItem, guides, idioms, irregulars, phonetics, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
+import { dutchExpressions, dutchPrepositionVerbs, germanExpressions, germanPrepositionVerbs, frenchExpressions, grammarItem, guides, idioms, irregulars, phonetics, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
 
 const targets = Object.keys(guides) as Target[];
 
@@ -97,6 +98,39 @@ describe('grammar content', () => {
       ['gefahren', 'fahren'], ['angerufen', 'anrufen'], ['fährt', 'fahren'], ['nimmst', 'nehmen'], ['gemacht', 'machen'],
       ['anzurufen', 'anrufen'], ['Züge', 'Zug'], ['Häuser', 'Haus'], ['Zimmern', 'Zimmer'], ['besucht', 'besuchen'], ['wartet', 'warten'],
     ] as const) assert.ok(germanBaseForms(word).includes(base), `${word}: ${germanBaseForms(word)}`);
+  });
+
+  it('has different Dutch verbs and expressions, each found in its own example', () => {
+    for (const [kind, list] of [['werkwoord', dutchPrepositionVerbs], ['uitdrukking', dutchExpressions]] as const) {
+      assert.equal(new Set(list.map((item) => item.id)).size, list.length);
+      const missed = list.filter((item) => !matchText(item.example, 'nl').expressions.some((found) => found.key === `${kind}:${item.id}`));
+      assert.deepEqual(missed.map((item) => item.text), []);
+    }
+    assert.ok(dutchVerbs.every((verb) => verb.present && verb.past && verb.plural && verb.participle && verb.meaning));
+    assert.equal(grammarItem('werkwoord:wachten-op')?.lang, 'nl');
+    assert.equal(grammarItem('topic:nl-zijn')?.text, 'El verbo zijn');
+  });
+
+  it('recognises what a Dutch sentence has to do with', () => {
+    const ids = (text: string) => matchText(text, 'nl').topics.map((topic) => topic.id);
+    assert.ok(ids('Als ik tijd had, zou ik komen.').includes('nl-si-irreal'));
+    assert.ok(ids('Als het regent, blijven we hier.').includes('nl-si-presente'));
+    assert.ok(ids('Ik heb mijn paspoort verloren.').includes('nl-perfecto-hebben'));
+    assert.ok(ids('We zijn naar Gent gevlogen.').includes('nl-perfecto-zijn'));
+    assert.ok(ids('Ik moet nu gaan.').includes('nl-moeten'));
+    assert.ok(ids('Mijn vlucht werd geannuleerd.').includes('nl-pasiva'));
+    assert.deepEqual(ids('Goedemorgen.'), []);
+  });
+
+  it('writes Dutch stems and guesses the base form of a word', () => {
+    for (const [verb, stem] of [['maken', 'maak'], ['bellen', 'bel'], ['leven', 'leef'], ['reizen', 'reis'], ['luisteren', 'luister'], ['reageren', 'reageer'], ['openen', 'open'], ['gaan', 'ga'], ['zien', 'zie']] as const) {
+      assert.equal(stemOf(verb), stem);
+    }
+    assert.ok(dutchForms('opbellen').joined.includes('opgebeld'));
+    for (const [word, base] of [
+      ['opgebeld', 'opbellen'], ['meegenomen', 'meenemen'], ['gewerkt', 'werken'], ['woont', 'wonen'], ['gegaan', 'gaan'],
+      ['bomen', 'boom'], ['bussen', 'bus'], ['huizen', 'huis'], ['brieven', 'brief'], ['huisje', 'huis'],
+    ] as const) assert.ok(dutchBaseForms(word).includes(base), `${word}: ${dutchBaseForms(word)}`);
   });
 
   it('resolves saved keys', () => {

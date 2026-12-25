@@ -4,13 +4,15 @@
    "es": "Llame a la policía.",
    "en": "Call the police.",
    "fr": "Appelez la police.",
-   "de": "Rufen Sie die Polizei."
+   "de": "Rufen Sie die Polizei.",
+   "nl": "Bel de politie."
   },
   {
    "es": "Llame a un médico.",
    "en": "Call a doctor.",
    "fr": "Appelez un médecin.",
-   "de": "Rufen Sie einen Arzt."
+   "de": "Rufen Sie einen Arzt.",
+   "nl": "Bel een dokter."
   }
  ],
  "p0010": [
@@ -18,13 +20,15 @@
    "es": "¿Dónde está la comisaría más cercana?",
    "en": "Where is the nearest police station?",
    "fr": "Où est le commissariat le plus proche ?",
-   "de": "Wo ist die nächste Polizeiwache?"
+   "de": "Wo ist die nächste Polizeiwache?",
+   "nl": "Waar is het dichtstbijzijnde politiebureau?"
   },
   {
    "es": "¿Dónde está la farmacia más cercana?",
    "en": "Where is the nearest chemist's?",
    "fr": "Où est la pharmacie la plus proche ?",
-   "de": "Wo ist die nächste Apotheke?"
+   "de": "Wo ist die nächste Apotheke?",
+   "nl": "Waar is de dichtstbijzijnde apotheek?"
   }
  ],
  "p0018": [
@@ -32,7 +36,8 @@
    "es": "Creo que me he roto la pierna.",
    "en": "I think I've broken my leg.",
    "fr": "Je crois que je me suis cassé la jambe.",
-   "de": "Ich glaube, ich habe mir das Bein gebrochen."
+   "de": "Ich glaube, ich habe mir das Bein gebrochen.",
+   "nl": "Ik denk dat ik mijn been gebroken heb."
   }
  ],
  "p0024": [
@@ -40,13 +45,15 @@
    "es": "Me han robado el móvil.",
    "en": "My phone has been stolen.",
    "fr": "On m'a volé mon portable.",
-   "de": "Man hat mir das Handy gestohlen."
+   "de": "Man hat mir das Handy gestohlen.",
+   "nl": "Mijn telefoon is gestolen."
   },
   {
    "es": "Me han robado la maleta.",
    "en": "My suitcase has been stolen.",
    "fr": "On m'a volé ma valise.",
-   "de": "Man hat mir den Koffer gestohlen."
+   "de": "Man hat mir den Koffer gestohlen.",
+   "nl": "Mijn koffer is gestolen."
   }
  ],
  "p0027": [
@@ -54,7 +61,8 @@
    "es": "He perdido las llaves.",
    "en": "I've lost my keys.",
    "fr": "J'ai perdu mes clés.",
-   "de": "Ich habe meine Schlüssel verloren."
+   "de": "Ich habe meine Schlüssel verloren.",
+   "nl": "Ik ben mijn sleutels kwijt."
   }
  ],
  "p0028": [
@@ -62,7 +70,8 @@
    "es": "Me he dejado el bolso en un taxi.",
    "en": "I've left my bag in a taxi.",
    "fr": "J'ai oublié mon sac dans un taxi.",
-   "de": "Ich habe meine Tasche in einem Taxi liegen lassen."
+   "de": "Ich habe meine Tasche in einem Taxi liegen lassen.",
+   "nl": "Ik heb mijn tas in een taxi laten liggen."
   }
  ],
  "p0031": [
@@ -70,7 +79,8 @@
    "es": "Hace una hora.",
    "en": "About an hour ago.",
    "fr": "Il y a une heure.",
-   "de": "Vor einer Stunde."
+   "de": "Vor einer Stunde.",
+   "nl": "Ongeveer een uur geleden."
   }
  ],
  "p0033": [
@@ -78,7 +88,8 @@
    "es": "Era una mujer baja, con un abrigo rojo.",
    "en": "It was a short woman, in a red coat.",
    "fr": "C'était une femme de petite taille, avec un manteau rouge.",
-   "de": "Es war eine kleine Frau mit einem roten Mantel."
+   "de": "Es war eine kleine Frau mit einem roten Mantel.",
+   "nl": "Het was een kleine vrouw met een rode jas."
   }
  ],
  "p0038": [
@@ -86,7 +97,8 @@
    "es": "Quiero anular mi móvil.",
    "en": "I want to block my phone.",
    "fr": "Je veux faire bloquer mon portable.",
-   "de": "Ich möchte mein Handy sperren lassen."
+   "de": "Ich möchte mein Handy sperren lassen.",
+   "nl": "Ik wil mijn telefoon blokkeren."
   }
  ]
 }

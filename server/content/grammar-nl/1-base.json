@@ -1,0 +1,577 @@
+{
+ "id": "base",
+ "name": "La base",
+ "summary": "zijn, hebben, artículos, género, plural y diminutivo",
+ "topics": [
+  {
+   "id": "nl-zijn",
+   "title": "El verbo zijn",
+   "level": "A1",
+   "summary": "Ser y estar, con un solo verbo.",
+   "when": [
+    "Para decir quién o qué es algo, cómo está y dónde está.",
+    "{Zijn} es muy irregular: conviene aprenderlo de memoria."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ik ben · jij bent · hij is · wij zijn}"
+    ],
+    [
+     "Pasado",
+     "{ik was · wij waren}"
+    ],
+    [
+     "Participio",
+     "{geweest}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ben Spaans.",
+     "Soy español."
+    ],
+    [
+     "Wij zijn thuis.",
+     "Estamos en casa."
+    ],
+    [
+     "Ben je moe?",
+     "¿Estás cansado?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ben honger.",
+     "Ik heb honger.",
+     "El hambre se «tiene», con {hebben}."
+    ]
+   ],
+   "related": [
+    "nl-hebben",
+    "nl-pronombres",
+    "nl-presente"
+   ]
+  },
+  {
+   "id": "nl-hebben",
+   "title": "El verbo hebben",
+   "level": "A1",
+   "summary": "Tener y auxiliar del pasado.",
+   "when": [
+    "Para decir lo que se tiene y algunas sensaciones, como el hambre o la sed.",
+    "También es el auxiliar de la mayoría de los verbos en pasado."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ik heb · jij hebt · hij heeft · wij hebben}"
+    ],
+    [
+     "Pasado",
+     "{ik had · wij hadden}"
+    ],
+    [
+     "Participio",
+     "{gehad}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik heb twee broers.",
+     "Tengo dos hermanos."
+    ],
+    [
+     "Heb je dorst?",
+     "¿Tienes sed?"
+    ],
+    [
+     "Zij heeft geen tijd.",
+     "No tiene tiempo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Hij hebt een hond.",
+     "Hij heeft een hond.",
+     "Con {hij}, {zij} y {het} es {heeft}."
+    ]
+   ],
+   "related": [
+    "nl-zijn",
+    "nl-perfecto-hebben",
+    "nl-negacion-geen"
+   ]
+  },
+  {
+   "id": "nl-pronombres",
+   "title": "Los pronombres personales",
+   "level": "A1",
+   "summary": "Yo, tú, él y los demás.",
+   "when": [
+    "El sujeto se dice siempre: no se puede omitir como en español.",
+    "{Jij} y {je} son de confianza; {u} es de cortesía."
+   ],
+   "form": [
+    [
+     "Sujeto",
+     "{ik · jij/je · u · hij · zij/ze · het · wij/we · jullie · zij/ze}"
+    ],
+    [
+     "Complemento",
+     "{mij/me · jou/je · u · hem · haar · ons · jullie · hen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Zij komt uit Madrid.",
+     "Ella es de Madrid."
+    ],
+    [
+     "Kunt u mij helpen?",
+     "¿Puede usted ayudarme?"
+    ],
+    [
+     "Ik zie hem morgen.",
+     "Lo veo mañana."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Woon in Utrecht.",
+     "Ik woon in Utrecht.",
+     "En neerlandés el sujeto es obligatorio."
+    ]
+   ],
+   "related": [
+    "nl-posesivos",
+    "nl-presente"
+   ]
+  },
+  {
+   "id": "nl-presente",
+   "title": "El presente",
+   "level": "A1",
+   "summary": "Cómo se conjuga un verbo regular.",
+   "when": [
+    "Se parte de la raíz: el infinitivo sin {-en}. Con {jij} y {hij} se añade {-t}; en plural se usa el infinitivo.",
+    "Si {jij} va detrás del verbo, la {-t} desaparece: {werk jij?}"
+   ],
+   "form": [
+    [
+     "Singular",
+     "{ik werk · jij werkt · hij werkt}"
+    ],
+    [
+     "Plural",
+     "{wij werken · jullie werken · zij werken}"
+    ],
+    [
+     "Ortografía",
+     "{wonen → ik woon · zitten → ik zit · leven → ik leef · reizen → ik reis}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik werk in een winkel.",
+     "Trabajo en una tienda."
+    ],
+    [
+     "Waar woon je?",
+     "¿Dónde vives?"
+    ],
+    [
+     "Zij leest de krant.",
+     "Ella lee el periódico."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Woont je hier?",
+     "Woon je hier?",
+     "Con {je} detrás del verbo no hay {-t}."
+    ]
+   ],
+   "related": [
+    "nl-ortografia",
+    "nl-pronombres",
+    "nl-futuro"
+   ]
+  },
+  {
+   "id": "nl-ortografia",
+   "title": "Vocales largas y consonantes dobles",
+   "level": "A1",
+   "summary": "Por qué maken da ik maak.",
+   "when": [
+    "Una vocal larga se escribe sencilla en sílaba abierta ({ma-ken}) y doble en sílaba cerrada ({maak}).",
+    "Tras vocal corta se dobla la consonante cuando sigue otra sílaba: {bus, bussen}."
+   ],
+   "form": [
+    [
+     "Vocal larga",
+     "{boom → bomen · maan → manen}"
+    ],
+    [
+     "Vocal corta",
+     "{bom → bommen · man → mannen}"
+    ],
+    [
+     "Final de palabra",
+     "{huizen → huis · brieven → brief}"
+    ]
+   ],
+   "examples": [
+    [
+     "De bomen zijn groen.",
+     "Los árboles están verdes."
+    ],
+    [
+     "Ik maak het eten klaar.",
+     "Preparo la comida."
+    ],
+    [
+     "Twee kopjes en drie glazen.",
+     "Dos tazas y tres vasos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik maken koffie.",
+     "Ik maak koffie.",
+     "Con {ik} se usa la raíz, con la vocal doble."
+    ]
+   ],
+   "related": [
+    "nl-presente",
+    "nl-plural"
+   ]
+  },
+  {
+   "id": "nl-articulos",
+   "title": "Los artículos de, het y een",
+   "level": "A1",
+   "summary": "Dos artículos definidos y uno indefinido.",
+   "when": [
+    "Las palabras de género común llevan {de}; las neutras, {het}. En plural siempre es {de}.",
+    "El género no se puede adivinar: hay que aprender cada palabra con su artículo."
+   ],
+   "form": [
+    [
+     "Definido",
+     "{de man · de vrouw · het kind · de kinderen}"
+    ],
+    [
+     "Indefinido",
+     "{een man · een kind}"
+    ],
+    [
+     "Siempre het",
+     "diminutivos, idiomas e infinitivos: het huisje, het Nederlands, het eten"
+    ]
+   ],
+   "examples": [
+    [
+     "De trein is te laat.",
+     "El tren llega tarde."
+    ],
+    [
+     "Het hotel is dichtbij.",
+     "El hotel está cerca."
+    ],
+    [
+     "Een kopje koffie, graag.",
+     "Una taza de café, por favor."
+    ]
+   ],
+   "mistakes": [
+    [
+     "De huis is groot.",
+     "Het huis is groot.",
+     "{Huis} es neutro: lleva {het}."
+    ]
+   ],
+   "related": [
+    "nl-plural",
+    "nl-demostrativos",
+    "nl-adjetivos"
+   ]
+  },
+  {
+   "id": "nl-plural",
+   "title": "El plural",
+   "level": "A1",
+   "summary": "Casi siempre en -en o en -s.",
+   "when": [
+    "La mayoría añade {-en}. Las que acaban en {-el}, {-er}, {-em}, {-je} o vocal suelen añadir {-s}.",
+    "Algunas son irregulares: {kind, kinderen}; {stad, steden}."
+   ],
+   "form": [
+    [
+     "Con -en",
+     "boek → boeken · tafel pero: tafels"
+    ],
+    [
+     "Con -s",
+     "{tafels · kamers · meisjes · foto's}"
+    ],
+    [
+     "Irregulares",
+     "{kinderen · eieren · steden · schepen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik koop twee kaartjes.",
+     "Compro dos entradas."
+    ],
+    [
+     "De winkels zijn open.",
+     "Las tiendas están abiertas."
+    ],
+    [
+     "Zij heeft drie kinderen.",
+     "Tiene tres hijos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Twee kinds.",
+     "Twee kinderen.",
+     "{Kind} tiene un plural irregular."
+    ]
+   ],
+   "related": [
+    "nl-ortografia",
+    "nl-articulos"
+   ]
+  },
+  {
+   "id": "nl-diminutivo",
+   "title": "El diminutivo",
+   "level": "A2",
+   "summary": "El -je que se usa a todas horas.",
+   "when": [
+    "Se forma con {-je}, {-tje}, {-pje}, {-etje} o {-kje}, y siempre es neutro: {het}.",
+    "No solo indica tamaño: también suaviza lo que se pide."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{huisje · tafeltje · boompje · bloemetje · koninkje}"
+    ],
+    [
+     "Plural",
+     "{huisjes · kopjes}"
+    ]
+   ],
+   "examples": [
+    [
+     "Mag ik een kopje thee?",
+     "¿Me pone una tacita de té?"
+    ],
+    [
+     "Wacht een momentje.",
+     "Espere un momentito."
+    ],
+    [
+     "Wat een leuk huisje!",
+     "¡Qué casita tan bonita!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "De meisje zingt.",
+     "Het meisje zingt.",
+     "Todos los diminutivos llevan {het}."
+    ]
+   ],
+   "related": [
+    "nl-articulos",
+    "nl-plural",
+    "nl-cortesia"
+   ]
+  },
+  {
+   "id": "nl-adjetivos",
+   "title": "El adjetivo",
+   "level": "A2",
+   "summary": "Cuándo lleva -e.",
+   "when": [
+    "Delante de un sustantivo casi siempre lleva {-e}: {de grote man}.",
+    "No la lleva ante una palabra neutra en singular con {een}, {geen} o sin artículo, ni después del verbo."
+   ],
+   "form": [
+    [
+     "Con -e",
+     "{de grote stad · het grote huis · mooie bloemen}"
+    ],
+    [
+     "Sin -e",
+     "{een groot huis · koud water · het huis is groot}"
+    ]
+   ],
+   "examples": [
+    [
+     "Dat is een mooi kind.",
+     "Es un niño guapo."
+    ],
+    [
+     "Ik wil de rode jas.",
+     "Quiero el abrigo rojo."
+    ],
+    [
+     "De soep is warm.",
+     "La sopa está caliente."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Een grote huis.",
+     "Een groot huis.",
+     "Con {een} y una palabra neutra no hay {-e}."
+    ]
+   ],
+   "related": [
+    "nl-articulos",
+    "nl-comparativo"
+   ]
+  },
+  {
+   "id": "nl-demostrativos",
+   "title": "Este y ese: deze, dit, die, dat",
+   "level": "A1",
+   "summary": "Cuatro demostrativos según el artículo.",
+   "when": [
+    "Con palabras {de} se usa {deze} (aquí) y {die} (allí); con palabras {het}, {dit} y {dat}.",
+    "{Dit is} y {dat is} presentan cualquier cosa, sea cual sea su género."
+   ],
+   "form": [
+    [
+     "De-woorden",
+     "{deze man · die man}"
+    ],
+    [
+     "Het-woorden",
+     "{dit huis · dat huis}"
+    ]
+   ],
+   "examples": [
+    [
+     "Hoeveel kost deze jas?",
+     "¿Cuánto cuesta este abrigo?"
+    ],
+    [
+     "Dit is mijn zus.",
+     "Esta es mi hermana."
+    ],
+    [
+     "Dat boek is van mij.",
+     "Ese libro es mío."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Deze huis is oud.",
+     "Dit huis is oud.",
+     "{Huis} es palabra {het}: lleva {dit}."
+    ]
+   ],
+   "related": [
+    "nl-articulos",
+    "nl-relativos"
+   ]
+  },
+  {
+   "id": "nl-posesivos",
+   "title": "Los posesivos",
+   "level": "A1",
+   "summary": "Mi, tu, su.",
+   "when": [
+    "Van delante del sustantivo y no cambian, salvo {ons}: {ons} con palabras {het} y {onze} con las demás.",
+    "Para decir de quién es algo también se usa {van}: {het huis van Jan}."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{mijn · jouw/je · uw · zijn · haar · ons/onze · jullie · hun}"
+    ],
+    [
+     "Con van",
+     "{de tas van mijn moeder}"
+    ]
+   ],
+   "examples": [
+    [
+     "Waar is mijn paspoort?",
+     "¿Dónde está mi pasaporte?"
+    ],
+    [
+     "Onze kamer is klein.",
+     "Nuestra habitación es pequeña."
+    ],
+    [
+     "Is dit uw koffer?",
+     "¿Es esta su maleta?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Onze huis.",
+     "Ons huis.",
+     "Con una palabra {het} en singular se usa {ons}."
+    ]
+   ],
+   "related": [
+    "nl-pronombres",
+    "nl-demostrativos"
+   ]
+  },
+  {
+   "id": "nl-er-hay",
+   "title": "Hay: er is y er zijn",
+   "level": "A1",
+   "summary": "Cómo decir que algo existe.",
+   "when": [
+    "{Er is} va con singular y {er zijn} con plural. Según la postura se dice {er staat}, {er ligt} o {er zit}.",
+    "En preguntas el orden cambia: {is er...?}"
+   ],
+   "form": [
+    [
+     "Afirmar",
+     "{er is een bank · er zijn twee bedden}"
+    ],
+    [
+     "Preguntar",
+     "{Is er wifi? · Zijn er nog kaartjes?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Er is een apotheek om de hoek.",
+     "Hay una farmacia a la vuelta."
+    ],
+    [
+     "Er staan twee stoelen op het balkon.",
+     "Hay dos sillas en el balcón."
+    ],
+    [
+     "Is er nog plaats?",
+     "¿Queda sitio?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Het is een bank in de straat.",
+     "Er is een bank in de straat.",
+     "«Hay» se dice {er is}, no {het is}."
+    ]
+   ],
+   "related": [
+    "nl-zijn",
+    "nl-er-cantidad",
+    "nl-negacion-geen"
+   ]
+  }
+ ]
+}

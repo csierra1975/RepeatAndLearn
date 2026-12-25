@@ -13,7 +13,8 @@
         "es": "Hola, ¿qué tal?",
         "en": "Hi, how are you?",
         "fr": "Salut, ça va ?",
-        "de": "Hallo, wie geht's?"
+        "de": "Hallo, wie geht's?",
+        "nl": "Hoi, hoe gaat het?"
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "Buenos días.",
         "en": "Good morning.",
         "fr": "Bonjour.",
-        "de": "Guten Morgen."
+        "de": "Guten Morgen.",
+        "nl": "Goedemorgen."
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "Muy bien, ¿y tú?",
         "en": "Very well, and you?",
         "fr": "Très bien, et toi ?",
-        "de": "Sehr gut, und dir?"
+        "de": "Sehr gut, und dir?",
+        "nl": "Heel goed, en met jou?"
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "Me llamo Carlos.",
         "en": "My name is Carlos.",
         "fr": "Je m'appelle Carlos.",
-        "de": "Ich heiße Carlos."
+        "de": "Ich heiße Carlos.",
+        "nl": "Ik heet Carlos."
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¿Cómo te llamas?",
         "en": "What's your name?",
         "fr": "Comment tu t'appelles ?",
-        "de": "Wie heißt du?"
+        "de": "Wie heißt du?",
+        "nl": "Hoe heet je?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "Encantado de conocerte.",
         "en": "Nice to meet you.",
         "fr": "Enchanté de faire ta connaissance.",
-        "de": "Freut mich, dich kennenzulernen."
+        "de": "Freut mich, dich kennenzulernen.",
+        "nl": "Aangenaam."
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "Igualmente.",
         "en": "Nice to meet you too.",
         "fr": "Moi aussi.",
-        "de": "Ebenfalls."
+        "de": "Ebenfalls.",
+        "nl": "Insgelijks."
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "Te presento a mi pareja.",
         "en": "This is my partner.",
         "fr": "Je te présente mon compagnon.",
-        "de": "Ich stelle dir meinen Partner vor."
+        "de": "Ich stelle dir meinen Partner vor.",
+        "nl": "Dit is mijn partner."
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿De dónde eres?",
         "en": "Where are you from?",
         "fr": "Tu viens d'où ?",
-        "de": "Woher kommst du?"
+        "de": "Woher kommst du?",
+        "nl": "Waar kom je vandaan?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "Soy de España.",
         "en": "I'm from Spain.",
         "fr": "Je viens d'Espagne.",
-        "de": "Ich komme aus Spanien."
+        "de": "Ich komme aus Spanien.",
+        "nl": "Ik kom uit Spanje."
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "¿Dónde vives?",
         "en": "Where do you live?",
         "fr": "Où est-ce que tu habites ?",
-        "de": "Wo wohnst du?"
+        "de": "Wo wohnst du?",
+        "nl": "Waar woon je?"
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "¿Cuánto tiempo llevas aquí?",
         "en": "How long have you been here?",
         "fr": "Tu es ici depuis combien de temps ?",
-        "de": "Wie lange bist du schon hier?"
+        "de": "Wie lange bist du schon hier?",
+        "nl": "Hoe lang ben je hier al?"
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "Cuánto tiempo sin verte.",
         "en": "I haven't seen you for ages.",
         "fr": "Ça fait longtemps qu'on ne s'est pas vus.",
-        "de": "Lange nicht gesehen."
+        "de": "Lange nicht gesehen.",
+        "nl": "Ik heb je in geen tijden gezien."
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "¿A qué te dedicas?",
         "en": "What do you do?",
         "fr": "Qu'est-ce que tu fais dans la vie ?",
-        "de": "Was machst du beruflich?"
+        "de": "Was machst du beruflich?",
+        "nl": "Wat voor werk doe je?"
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "Soy profesora.",
         "en": "I'm a teacher.",
         "fr": "Je suis professeure.",
-        "de": "Ich bin Lehrerin."
+        "de": "Ich bin Lehrerin.",
+        "nl": "Ik ben docent."
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Estoy jubilado.",
         "en": "I'm retired.",
         "fr": "Je suis à la retraite.",
-        "de": "Ich bin im Ruhestand."
+        "de": "Ich bin im Ruhestand.",
+        "nl": "Ik ben met pensioen."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "¿Tienes hijos?",
         "en": "Do you have any children?",
         "fr": "Tu as des enfants ?",
-        "de": "Hast du Kinder?"
+        "de": "Hast du Kinder?",
+        "nl": "Heb je kinderen?"
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Tengo dos hermanas.",
         "en": "I've got two sisters.",
         "fr": "J'ai deux sœurs.",
-        "de": "Ich habe zwei Schwestern."
+        "de": "Ich habe zwei Schwestern.",
+        "nl": "Ik heb twee zussen."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "Estoy aprendiendo inglés.",
         "en": "I'm learning English.",
         "fr": "J'apprends l'anglais.",
-        "de": "Ich lerne Englisch."
+        "de": "Ich lerne Englisch.",
+        "nl": "Ik leer Engels."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Hablo un poco, pero no mucho.",
         "en": "I speak a little, but not much.",
         "fr": "Je parle un peu, mais pas beaucoup.",
-        "de": "Ich spreche ein bisschen, aber nicht viel."
+        "de": "Ich spreche ein bisschen, aber nicht viel.",
+        "nl": "Ik spreek het een beetje, maar niet veel."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "¿Qué te gusta hacer en tu tiempo libre?",
         "en": "What do you like doing in your free time?",
         "fr": "Qu'est-ce que tu aimes faire pendant ton temps libre ?",
-        "de": "Was machst du gern in deiner Freizeit?"
+        "de": "Was machst du gern in deiner Freizeit?",
+        "nl": "Wat doe je graag in je vrije tijd?"
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "Me encanta viajar.",
         "en": "I love travelling.",
         "fr": "J'adore voyager.",
-        "de": "Ich reise sehr gern."
+        "de": "Ich reise sehr gern.",
+        "nl": "Ik ben dol op reizen."
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "Me gusta más el mar que la montaña.",
         "en": "I prefer the sea to the mountains.",
         "fr": "Je préfère la mer à la montagne.",
-        "de": "Das Meer gefällt mir besser als die Berge."
+        "de": "Das Meer gefällt mir besser als die Berge.",
+        "nl": "Ik heb liever de zee dan de bergen."
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "Juego al fútbol los sábados.",
         "en": "I play football on Saturdays.",
         "fr": "Je joue au foot le samedi.",
-        "de": "Ich spiele samstags Fußball."
+        "de": "Ich spiele samstags Fußball.",
+        "nl": "Ik voetbal op zaterdag."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "Hace un día estupendo.",
         "en": "It's a lovely day.",
         "fr": "Il fait un temps magnifique.",
-        "de": "Heute ist ein herrlicher Tag."
+        "de": "Heute ist ein herrlicher Tag.",
+        "nl": "Wat een mooie dag."
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "Menudo frío hace.",
         "en": "It's freezing, isn't it?",
         "fr": "Qu'est-ce qu'il fait froid !",
-        "de": "Ist das eine Kälte!"
+        "de": "Ist das eine Kälte!",
+        "nl": "Wat is het koud, hè?"
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "Parece que va a llover.",
         "en": "It looks like rain.",
         "fr": "On dirait qu'il va pleuvoir.",
-        "de": "Es sieht nach Regen aus."
+        "de": "Es sieht nach Regen aus.",
+        "nl": "Het lijkt te gaan regenen."
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "¿Qué tal el fin de semana?",
         "en": "How was your weekend?",
         "fr": "Comment s'est passé ton week-end ?",
-        "de": "Wie war dein Wochenende?"
+        "de": "Wie war dein Wochenende?",
+        "nl": "Hoe was je weekend?"
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "¿Tienes planes para las vacaciones?",
         "en": "Any plans for the holidays?",
         "fr": "Tu as des projets pour les vacances ?",
-        "de": "Hast du Pläne für den Urlaub?"
+        "de": "Hast du Pläne für den Urlaub?",
+        "nl": "Heb je plannen voor de vakantie?"
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "¿En serio?",
         "en": "Really?",
         "fr": "C'est vrai ?",
-        "de": "Im Ernst?"
+        "de": "Im Ernst?",
+        "nl": "Echt waar?"
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "¡Qué bien!",
         "en": "That's great!",
         "fr": "C'est super !",
-        "de": "Wie schön!"
+        "de": "Wie schön!",
+        "nl": "Wat leuk!"
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "¡Qué pena!",
         "en": "What a shame!",
         "fr": "Quel dommage !",
-        "de": "Wie schade!"
+        "de": "Wie schade!",
+        "nl": "Wat jammer!"
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "Yo pienso lo mismo.",
         "en": "I think so too.",
         "fr": "Je pense la même chose.",
-        "de": "Das sehe ich auch so."
+        "de": "Das sehe ich auch so.",
+        "nl": "Dat vind ik ook."
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "No estoy de acuerdo.",
         "en": "I don't agree.",
         "fr": "Je ne suis pas d'accord.",
-        "de": "Da bin ich anderer Meinung."
+        "de": "Da bin ich anderer Meinung.",
+        "nl": "Daar ben ik het niet mee eens."
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "Depende.",
         "en": "It depends.",
         "fr": "Ça dépend.",
-        "de": "Es kommt darauf an."
+        "de": "Es kommt darauf an.",
+        "nl": "Dat hangt ervan af."
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "¿Te apetece tomar algo?",
         "en": "Do you fancy a drink?",
         "fr": "Ça te dit de boire un verre ?",
-        "de": "Hast du Lust, etwas trinken zu gehen?"
+        "de": "Hast du Lust, etwas trinken zu gehen?",
+        "nl": "Heb je zin om iets te gaan drinken?"
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "¿Quedamos mañana?",
         "en": "Shall we meet tomorrow?",
         "fr": "On se voit demain ?",
-        "de": "Treffen wir uns morgen?"
+        "de": "Treffen wir uns morgen?",
+        "nl": "Zullen we morgen afspreken?"
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "¿A qué hora te viene bien?",
         "en": "What time suits you?",
         "fr": "À quelle heure ça t'arrange ?",
-        "de": "Um wie viel Uhr passt es dir?"
+        "de": "Um wie viel Uhr passt es dir?",
+        "nl": "Hoe laat komt het jou uit?"
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "Nos vemos a las ocho en la puerta.",
         "en": "See you at eight by the door.",
         "fr": "On se retrouve à huit heures devant la porte.",
-        "de": "Wir sehen uns um acht an der Tür."
+        "de": "Wir sehen uns um acht an der Tür.",
+        "nl": "Ik zie je om acht uur bij de deur."
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Me encantaría, gracias.",
         "en": "I'd love to, thanks.",
         "fr": "Avec grand plaisir, merci.",
-        "de": "Sehr gern, danke."
+        "de": "Sehr gern, danke.",
+        "nl": "Heel graag, dank je."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "Lo siento, ya tengo planes.",
         "en": "Sorry, I've already got plans.",
         "fr": "Désolé, j'ai déjà quelque chose de prévu.",
-        "de": "Tut mir leid, ich habe schon etwas vor."
+        "de": "Tut mir leid, ich habe schon etwas vor.",
+        "nl": "Sorry, ik heb al iets anders."
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Otro día será.",
         "en": "Maybe another time.",
         "fr": "Une autre fois.",
-        "de": "Ein andermal."
+        "de": "Ein andermal.",
+        "nl": "Misschien een andere keer."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "¿Me das tu número?",
         "en": "Can I have your number?",
         "fr": "Tu me donnes ton numéro ?",
-        "de": "Gibst du mir deine Nummer?"
+        "de": "Gibst du mir deine Nummer?",
+        "nl": "Mag ik je nummer?"
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "Gracias por invitarme.",
         "en": "Thanks for having me.",
         "fr": "Merci de m'avoir invité.",
-        "de": "Danke für die Einladung."
+        "de": "Danke für die Einladung.",
+        "nl": "Bedankt voor de uitnodiging."
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "Feliz cumpleaños.",
         "en": "Happy birthday.",
         "fr": "Joyeux anniversaire.",
-        "de": "Alles Gute zum Geburtstag."
+        "de": "Alles Gute zum Geburtstag.",
+        "nl": "Gefeliciteerd met je verjaardag."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "Enhorabuena.",
         "en": "Congratulations.",
         "fr": "Félicitations.",
-        "de": "Herzlichen Glückwunsch."
+        "de": "Herzlichen Glückwunsch.",
+        "nl": "Van harte gefeliciteerd."
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "Me tengo que ir.",
         "en": "I've got to go.",
         "fr": "Il faut que j'y aille.",
-        "de": "Ich muss los."
+        "de": "Ich muss los.",
+        "nl": "Ik moet ervandoor."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "Ha sido un placer.",
         "en": "It's been a pleasure.",
         "fr": "C'était un plaisir.",
-        "de": "Es war mir ein Vergnügen."
+        "de": "Es war mir ein Vergnügen.",
+        "nl": "Het was een genoegen."
       }
     },
     {
@@ -493,7 +541,8 @@
         "es": "Hasta luego, que tengas buen día.",
         "en": "See you later, have a nice day.",
         "fr": "À plus tard, bonne journée.",
-        "de": "Bis später, einen schönen Tag noch."
+        "de": "Bis später, einen schönen Tag noch.",
+        "nl": "Tot ziens, een fijne dag nog."
       }
     }
   ]

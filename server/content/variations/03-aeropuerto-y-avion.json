@@ -4,13 +4,15 @@
    "es": "Quiero facturar dos maletas.",
    "en": "I want to check in two suitcases.",
    "fr": "Je voudrais enregistrer deux valises.",
-   "de": "Ich möchte zwei Koffer aufgeben."
+   "de": "Ich möchte zwei Koffer aufgeben.",
+   "nl": "Ik wil twee koffers inchecken."
   },
   {
    "es": "Quiero facturar esta mochila.",
    "en": "I want to check in this backpack.",
    "fr": "Je voudrais enregistrer ce sac à dos.",
-   "de": "Ich möchte diesen Rucksack aufgeben."
+   "de": "Ich möchte diesen Rucksack aufgeben.",
+   "nl": "Ik wil deze rugzak inchecken."
   }
  ],
  "p0010": [
@@ -18,7 +20,8 @@
    "es": "Ventanilla, por favor.",
    "en": "Window, please.",
    "fr": "Côté hublot, s'il vous plaît.",
-   "de": "Am Fenster, bitte."
+   "de": "Am Fenster, bitte.",
+   "nl": "Aan het raam, alstublieft."
   }
  ],
  "p0022": [
@@ -26,13 +29,15 @@
    "es": "Me quedo diez días.",
    "en": "I'm staying for ten days.",
    "fr": "Je reste dix jours.",
-   "de": "Ich bleibe zehn Tage."
+   "de": "Ich bleibe zehn Tage.",
+   "nl": "Ik blijf tien dagen."
   },
   {
    "es": "Me quedo un mes.",
    "en": "I'm staying for a month.",
    "fr": "Je reste un mois.",
-   "de": "Ich bleibe einen Monat."
+   "de": "Ich bleibe einen Monat.",
+   "nl": "Ik blijf een maand."
   }
  ],
  "p0028": [
@@ -40,13 +45,15 @@
    "es": "El vuelo lleva media hora de retraso.",
    "en": "The flight is half an hour late.",
    "fr": "Le vol a une demi-heure de retard.",
-   "de": "Der Flug hat eine halbe Stunde Verspätung."
+   "de": "Der Flug hat eine halbe Stunde Verspätung.",
+   "nl": "De vlucht heeft een half uur vertraging."
   },
   {
    "es": "El vuelo lleva tres horas de retraso.",
    "en": "The flight is three hours late.",
    "fr": "Le vol a trois heures de retard.",
-   "de": "Der Flug hat drei Stunden Verspätung."
+   "de": "Der Flug hat drei Stunden Verspätung.",
+   "nl": "De vlucht heeft drie uur vertraging."
   }
  ],
  "p0041": [
@@ -54,13 +61,15 @@
    "es": "¿Me puede dar una almohada?",
    "en": "Can I have a pillow?",
    "fr": "Je peux avoir un oreiller ?",
-   "de": "Kann ich ein Kopfkissen haben?"
+   "de": "Kann ich ein Kopfkissen haben?",
+   "nl": "Mag ik een kussen?"
   },
   {
    "es": "¿Me puede dar un vaso de agua?",
    "en": "Can I have a glass of water?",
    "fr": "Je peux avoir un verre d'eau ?",
-   "de": "Kann ich ein Glas Wasser haben?"
+   "de": "Kann ich ein Glas Wasser haben?",
+   "nl": "Mag ik een glas water?"
   }
  ],
  "p0046": [
@@ -68,7 +77,8 @@
    "es": "Mi mochila no ha llegado.",
    "en": "My backpack hasn't arrived.",
    "fr": "Mon sac à dos n'est pas arrivé.",
-   "de": "Mein Rucksack ist nicht angekommen."
+   "de": "Mein Rucksack ist nicht angekommen.",
+   "nl": "Mijn rugzak is niet aangekomen."
   }
  ],
  "p0047": [
@@ -76,7 +86,8 @@
    "es": "Mi maleta está abierta.",
    "en": "My suitcase is open.",
    "fr": "Ma valise est ouverte.",
-   "de": "Mein Koffer ist offen."
+   "de": "Mein Koffer ist offen.",
+   "nl": "Mijn koffer is open."
   }
  ],
  "p0048": [
@@ -84,13 +95,15 @@
    "es": "Es una maleta negra, de tamaño grande.",
    "en": "It's a large black suitcase.",
    "fr": "C'est une grande valise noire.",
-   "de": "Es ist ein schwarzer Koffer, groß."
+   "de": "Es ist ein schwarzer Koffer, groß.",
+   "nl": "Het is een grote zwarte koffer."
   },
   {
    "es": "Es una mochila roja, pequeña.",
    "en": "It's a small red backpack.",
    "fr": "C'est un petit sac à dos rouge.",
-   "de": "Es ist ein roter Rucksack, klein."
+   "de": "Es ist ein roter Rucksack, klein.",
+   "nl": "Het is een kleine rode rugzak."
   }
  ],
  "p0025": [
@@ -98,7 +111,8 @@
    "es": "¿Cuál es la puerta de llegadas?",
    "en": "Which is the arrivals gate?",
    "fr": "Quelle est la porte d'arrivée ?",
-   "de": "Wo ist der Ankunftsbereich?"
+   "de": "Wo ist der Ankunftsbereich?",
+   "nl": "Wat is de gate van aankomst?"
   }
  ],
  "p0052": [
@@ -106,7 +120,8 @@
    "es": "¿Cómo se va al hotel desde aquí?",
    "en": "How do I get to the hotel from here?",
    "fr": "Comment aller à l'hôtel d'ici ?",
-   "de": "Wie kommt man von hier zum Hotel?"
+   "de": "Wie kommt man von hier zum Hotel?",
+   "nl": "Hoe kom ik van hier bij het hotel?"
   }
  ]
 }

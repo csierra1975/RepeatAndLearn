@@ -8,6 +8,7 @@ const HINTS = {
   en: { forms: 'Infinitivo, pasado y participio', search: 'Buscar: go, gone, ir…' },
   fr: { forms: 'Presente, participio, imperfecto, futuro y subjuntivo', search: 'Buscar: aller, vais, ir…' },
   de: { forms: 'Presente, pretérito, participio y Konjunktiv II', search: 'Buscar: gehen, ging, ir…' },
+  nl: { forms: 'Presente, imperfecto y participio', search: 'Buscar: gaan, ging, ir…' },
 };
 
 @Component({

@@ -5,20 +5,23 @@
    "es": "Comprar un billete",
    "en": "Buying a ticket",
    "fr": "Acheter un billet",
-   "de": "Eine Fahrkarte kaufen"
+   "de": "Eine Fahrkarte kaufen",
+   "nl": "Een kaartje kopen"
   },
   "roles": {
    "a": {
     "es": "Viajero",
     "en": "Traveller",
     "fr": "Voyageur",
-    "de": "Fahrgast"
+    "de": "Fahrgast",
+    "nl": "Reiziger"
    },
    "b": {
     "es": "Empleado",
     "en": "Staff member",
     "fr": "Employé",
-    "de": "Mitarbeiter"
+    "de": "Mitarbeiter",
+    "nl": "Medewerker"
    }
   },
   "lines": [
@@ -27,56 +30,64 @@
     "es": "Un billete para Sevilla, por favor.",
     "en": "A ticket to Seville, please.",
     "fr": "Un billet pour Séville, s'il vous plaît.",
-    "de": "Eine Fahrkarte nach Sevilla, bitte."
+    "de": "Eine Fahrkarte nach Sevilla, bitte.",
+    "nl": "Een kaartje naar Sevilla, alstublieft."
    },
    {
     "who": "b",
     "es": "¿Solo ida o ida y vuelta?",
     "en": "Single or return?",
     "fr": "Aller simple ou aller-retour ?",
-    "de": "Nur Hinfahrt oder Hin- und Rückfahrt?"
+    "de": "Nur Hinfahrt oder Hin- und Rückfahrt?",
+    "nl": "Enkele reis of retour?"
    },
    {
     "who": "a",
     "es": "Ida y vuelta, volviendo el domingo.",
     "en": "Return, coming back on Sunday.",
     "fr": "Aller-retour, retour dimanche.",
-    "de": "Hin und zurück, Rückfahrt am Sonntag."
+    "de": "Hin und zurück, Rückfahrt am Sonntag.",
+    "nl": "Retour, en zondag terug."
    },
    {
     "who": "b",
     "es": "Son cuarenta euros.",
     "en": "That's forty euros.",
     "fr": "Ça fait quarante euros.",
-    "de": "Das macht vierzig Euro."
+    "de": "Das macht vierzig Euro.",
+    "nl": "Dat is veertig euro."
    },
    {
     "who": "a",
     "es": "¿Hay descuento para estudiantes?",
     "en": "Is there a student discount?",
     "fr": "Y a-t-il une réduction pour les étudiants ?",
-    "de": "Gibt es eine Ermäßigung für Studenten?"
+    "de": "Gibt es eine Ermäßigung für Studenten?",
+    "nl": "Is er studentenkorting?"
    },
    {
     "who": "b",
     "es": "Sí, con el carné paga treinta.",
     "en": "Yes, with your card you pay thirty.",
     "fr": "Oui, avec la carte vous payez trente.",
-    "de": "Ja, mit Ausweis zahlen Sie dreißig."
+    "de": "Ja, mit Ausweis zahlen Sie dreißig.",
+    "nl": "Ja, met uw pas betaalt u dertig."
    },
    {
     "who": "a",
     "es": "¿De qué andén sale?",
     "en": "Which platform does it leave from?",
     "fr": "De quel quai part-il ?",
-    "de": "Von welchem Gleis fährt er ab?"
+    "de": "Von welchem Gleis fährt er ab?",
+    "nl": "Van welk spoor vertrekt de trein?"
    },
    {
     "who": "b",
     "es": "Del andén tres, dentro de diez minutos.",
     "en": "From platform three, in ten minutes.",
     "fr": "Du quai trois, dans dix minutes.",
-    "de": "Von Gleis drei, in zehn Minuten."
+    "de": "Von Gleis drei, in zehn Minuten.",
+    "nl": "Van spoor drie, over tien minuten."
    }
   ]
  },
@@ -86,20 +97,23 @@
    "es": "En el taxi",
    "en": "In the taxi",
    "fr": "Dans le taxi",
-   "de": "Im Taxi"
+   "de": "Im Taxi",
+   "nl": "In de taxi"
   },
   "roles": {
    "a": {
     "es": "Viajero",
     "en": "Traveller",
     "fr": "Voyageur",
-    "de": "Fahrgast"
+    "de": "Fahrgast",
+    "nl": "Reiziger"
    },
    "b": {
     "es": "Empleado",
     "en": "Staff member",
     "fr": "Employé",
-    "de": "Fahrer"
+    "de": "Fahrer",
+    "nl": "Medewerker"
    }
   },
   "lines": [
@@ -108,56 +122,64 @@
     "es": "Buenos días. ¿Adónde vamos?",
     "en": "Good morning. Where to?",
     "fr": "Bonjour. Où allons-nous ?",
-    "de": "Guten Tag. Wohin fahren wir?"
+    "de": "Guten Tag. Wohin fahren wir?",
+    "nl": "Goedemorgen. Waar wilt u naartoe?"
    },
    {
     "who": "a",
     "es": "A esta dirección, por favor.",
     "en": "To this address, please.",
     "fr": "À cette adresse, s'il vous plaît.",
-    "de": "Zu dieser Adresse, bitte."
+    "de": "Zu dieser Adresse, bitte.",
+    "nl": "Naar dit adres, alstublieft."
    },
    {
     "who": "b",
     "es": "Muy bien. Vamos allá.",
     "en": "Very well. Off we go.",
     "fr": "Très bien. C'est parti.",
-    "de": "Sehr gut. Los geht's."
+    "de": "Sehr gut. Los geht's.",
+    "nl": "Prima. Daar gaan we."
    },
    {
     "who": "a",
     "es": "¿Cuánto me costará más o menos?",
     "en": "About how much will it cost?",
     "fr": "Ça coûtera combien, à peu près ?",
-    "de": "Was wird es ungefähr kosten?"
+    "de": "Was wird es ungefähr kosten?",
+    "nl": "Hoeveel gaat het ongeveer kosten?"
    },
    {
     "who": "b",
     "es": "Unos quince euros.",
     "en": "About fifteen euros.",
     "fr": "Environ quinze euros.",
-    "de": "Etwa fünfzehn Euro."
+    "de": "Etwa fünfzehn Euro.",
+    "nl": "Ongeveer vijftien euro."
    },
    {
     "who": "a",
     "es": "Déjeme aquí, por favor.",
     "en": "Drop me here, please.",
     "fr": "Déposez-moi ici, s'il vous plaît.",
-    "de": "Lassen Sie mich bitte hier raus."
+    "de": "Lassen Sie mich bitte hier raus.",
+    "nl": "Laat me hier maar uitstappen."
    },
    {
     "who": "b",
     "es": "Son catorce euros.",
     "en": "That's fourteen euros.",
     "fr": "Ça fait quatorze euros.",
-    "de": "Das macht vierzehn Euro."
+    "de": "Das macht vierzehn Euro.",
+    "nl": "Dat is veertien euro."
    },
    {
     "who": "a",
     "es": "Aquí tiene. ¿Me da un recibo?",
     "en": "Here you are. Can I have a receipt?",
     "fr": "Voici. Je peux avoir un reçu ?",
-    "de": "Bitte sehr. Geben Sie mir eine Quittung?"
+    "de": "Bitte sehr. Geben Sie mir eine Quittung?",
+    "nl": "Alstublieft. Mag ik een bonnetje?"
    }
   ]
  }

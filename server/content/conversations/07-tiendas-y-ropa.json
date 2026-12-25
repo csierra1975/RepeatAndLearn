@@ -5,20 +5,23 @@
    "es": "Probarse una chaqueta",
    "en": "Trying on a jacket",
    "fr": "Essayer une veste",
-   "de": "Eine Jacke anprobieren"
+   "de": "Eine Jacke anprobieren",
+   "nl": "Een jas passen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
     "fr": "Client",
-    "de": "Kunde"
+    "de": "Kunde",
+    "nl": "Klant"
    },
    "b": {
     "es": "Dependiente",
     "en": "Shop assistant",
     "fr": "Vendeur",
-    "de": "Verkäufer"
+    "de": "Verkäufer",
+    "nl": "Verkoper"
    }
   },
   "lines": [
@@ -27,63 +30,72 @@
     "es": "¿En qué puedo ayudarle?",
     "en": "How can I help you?",
     "fr": "Puis-je vous aider ?",
-    "de": "Wie kann ich Ihnen helfen?"
+    "de": "Wie kann ich Ihnen helfen?",
+    "nl": "Waarmee kan ik u helpen?"
    },
    {
     "who": "a",
     "es": "Estoy buscando una chaqueta.",
     "en": "I'm looking for a jacket.",
     "fr": "Je cherche une veste.",
-    "de": "Ich suche eine Jacke."
+    "de": "Ich suche eine Jacke.",
+    "nl": "Ik zoek een jas."
    },
    {
     "who": "b",
     "es": "¿Qué talla usa?",
     "en": "What size are you?",
     "fr": "Quelle taille faites-vous ?",
-    "de": "Welche Größe tragen Sie?"
+    "de": "Welche Größe tragen Sie?",
+    "nl": "Welke maat hebt u?"
    },
    {
     "who": "a",
     "es": "Uso la talla mediana. ¿Me lo puedo probar?",
     "en": "I'm a medium. Can I try it on?",
     "fr": "Je fais du medium. Je peux l'essayer ?",
-    "de": "Ich trage Größe M. Kann ich sie anprobieren?"
+    "de": "Ich trage Größe M. Kann ich sie anprobieren?",
+    "nl": "Ik heb maat M. Mag ik hem passen?"
    },
    {
     "who": "b",
     "es": "Claro, los probadores están al fondo.",
     "en": "Of course, the fitting rooms are at the back.",
     "fr": "Bien sûr, les cabines sont au fond.",
-    "de": "Natürlich, die Umkleidekabinen sind ganz hinten."
+    "de": "Natürlich, die Umkleidekabinen sind ganz hinten.",
+    "nl": "Natuurlijk, de paskamers zijn achterin."
    },
    {
     "who": "a",
     "es": "Me queda grande.",
     "en": "It's too big for me.",
     "fr": "Il est trop grand pour moi.",
-    "de": "Sie ist mir zu groß."
+    "de": "Sie ist mir zu groß.",
+    "nl": "Hij is me te groot."
    },
    {
     "who": "b",
     "es": "Tome, una talla menos.",
     "en": "Here, one size smaller.",
     "fr": "Tenez, la taille en dessous.",
-    "de": "Nehmen Sie diese, eine Nummer kleiner."
+    "de": "Nehmen Sie diese, eine Nummer kleiner.",
+    "nl": "Alstublieft, een maat kleiner."
    },
    {
     "who": "a",
     "es": "Me lo llevo.",
     "en": "I'll take it.",
     "fr": "Je le prends.",
-    "de": "Ich nehme sie."
+    "de": "Ich nehme sie.",
+    "nl": "Ik neem hem."
    },
    {
     "who": "b",
     "es": "Pase por caja, por favor.",
     "en": "Please go to the till.",
     "fr": "Passez à la caisse, s'il vous plaît.",
-    "de": "Gehen Sie bitte zur Kasse."
+    "de": "Gehen Sie bitte zur Kasse.",
+    "nl": "U kunt naar de kassa gaan."
    }
   ]
  },
@@ -93,20 +105,23 @@
    "es": "Devolver una compra",
    "en": "Returning a purchase",
    "fr": "Rapporter un achat",
-   "de": "Einen Einkauf zurückgeben"
+   "de": "Einen Einkauf zurückgeben",
+   "nl": "Een aankoop terugbrengen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
     "fr": "Client",
-    "de": "Kunde"
+    "de": "Kunde",
+    "nl": "Klant"
    },
    "b": {
     "es": "Dependiente",
     "en": "Shop assistant",
     "fr": "Vendeur",
-    "de": "Verkäufer"
+    "de": "Verkäufer",
+    "nl": "Verkoper"
    }
   },
   "lines": [
@@ -115,56 +130,64 @@
     "es": "Buenos días. Quiero devolver esto.",
     "en": "Good morning. I want to return this.",
     "fr": "Bonjour. Je voudrais rapporter ceci.",
-    "de": "Guten Tag. Ich möchte das zurückgeben."
+    "de": "Guten Tag. Ich möchte das zurückgeben.",
+    "nl": "Goedemorgen. Ik wil dit terugbrengen."
    },
    {
     "who": "b",
     "es": "¿Qué le pasa?",
     "en": "What's wrong with it?",
     "fr": "Quel est le problème ?",
-    "de": "Was ist damit?"
+    "de": "Was ist damit?",
+    "nl": "Wat is er mis mee?"
    },
    {
     "who": "a",
     "es": "La cremallera está rota.",
     "en": "The zip is broken.",
     "fr": "La fermeture éclair est cassée.",
-    "de": "Der Reißverschluss ist kaputt."
+    "de": "Der Reißverschluss ist kaputt.",
+    "nl": "De rits is kapot."
    },
    {
     "who": "b",
     "es": "¿Tiene el tique de compra?",
     "en": "Do you have the receipt?",
     "fr": "Avez-vous le ticket de caisse ?",
-    "de": "Haben Sie den Kassenbon?"
+    "de": "Haben Sie den Kassenbon?",
+    "nl": "Hebt u het bonnetje?"
    },
    {
     "who": "a",
     "es": "Sí, aquí está. Lo compré ayer.",
     "en": "Yes, here it is. I bought it yesterday.",
     "fr": "Oui, le voici. Je l'ai acheté hier.",
-    "de": "Ja, hier ist er. Ich habe es gestern gekauft."
+    "de": "Ja, hier ist er. Ich habe es gestern gekauft.",
+    "nl": "Ja, hier is het. Ik heb het gisteren gekocht."
    },
    {
     "who": "b",
     "es": "¿Quiere otro igual o el dinero?",
     "en": "Would you like a replacement or your money back?",
     "fr": "Vous voulez un échange ou un remboursement ?",
-    "de": "Möchten Sie das gleiche noch einmal oder das Geld?"
+    "de": "Möchten Sie das gleiche noch einmal oder das Geld?",
+    "nl": "Wilt u een nieuwe of uw geld terug?"
    },
    {
     "who": "a",
     "es": "¿Me devuelven el dinero?",
     "en": "Can I get a refund?",
     "fr": "Vous me remboursez ?",
-    "de": "Bekomme ich mein Geld zurück?"
+    "de": "Bekomme ich mein Geld zurück?",
+    "nl": "Kan ik mijn geld terugkrijgen?"
    },
    {
     "who": "b",
     "es": "Sí, en la misma tarjeta.",
     "en": "Yes, to the same card.",
     "fr": "Oui, sur la même carte.",
-    "de": "Ja, auf dieselbe Karte."
+    "de": "Ja, auf dieselbe Karte.",
+    "nl": "Ja, op dezelfde pas."
    }
   ]
  }

@@ -4,7 +4,8 @@
    "es": "Me llamo Lucía.",
    "en": "My name is Lucía.",
    "fr": "Je m'appelle Lucía.",
-   "de": "Ich heiße Lucía."
+   "de": "Ich heiße Lucía.",
+   "nl": "Ik heet Lucía."
   }
  ],
  "p0010": [
@@ -12,13 +13,15 @@
    "es": "Soy de México.",
    "en": "I'm from Mexico.",
    "fr": "Je viens du Mexique.",
-   "de": "Ich komme aus Mexiko."
+   "de": "Ich komme aus Mexiko.",
+   "nl": "Ik kom uit Mexico."
   },
   {
    "es": "Soy de Argentina.",
    "en": "I'm from Argentina.",
    "fr": "Je viens d'Argentine.",
-   "de": "Ich komme aus Argentinien."
+   "de": "Ich komme aus Argentinien.",
+   "nl": "Ik kom uit Argentinië."
   }
  ],
  "p0015": [
@@ -26,7 +29,8 @@
    "es": "Soy enfermero.",
    "en": "I'm a nurse.",
    "fr": "Je suis infirmier.",
-   "de": "Ich bin Krankenpfleger."
+   "de": "Ich bin Krankenpfleger.",
+   "nl": "Ik ben verpleegkundige."
   }
  ],
  "p0018": [
@@ -34,7 +38,8 @@
    "es": "Tengo un hermano.",
    "en": "I have one brother.",
    "fr": "J'ai un frère.",
-   "de": "Ich habe einen Bruder."
+   "de": "Ich habe einen Bruder.",
+   "nl": "Ik heb een broer."
   }
  ],
  "p0019": [
@@ -42,7 +47,8 @@
    "es": "Estoy aprendiendo francés.",
    "en": "I'm learning French.",
    "fr": "J'apprends le français.",
-   "de": "Ich lerne Französisch."
+   "de": "Ich lerne Französisch.",
+   "nl": "Ik leer Frans."
   }
  ],
  "p0022": [
@@ -50,7 +56,8 @@
    "es": "Me encanta cocinar.",
    "en": "I love cooking.",
    "fr": "J'adore cuisiner.",
-   "de": "Ich koche sehr gern."
+   "de": "Ich koche sehr gern.",
+   "nl": "Ik ben dol op koken."
   }
  ],
  "p0024": [
@@ -58,7 +65,8 @@
    "es": "Juego al tenis los domingos.",
    "en": "I play tennis on Sundays.",
    "fr": "Je joue au tennis le dimanche.",
-   "de": "Ich spiele sonntags Tennis."
+   "de": "Ich spiele sonntags Tennis.",
+   "nl": "Ik tennis op zondag."
   }
  ],
  "p0026": [
@@ -66,7 +74,8 @@
    "es": "Menudo calor hace.",
    "en": "It's so hot.",
    "fr": "Qu'est-ce qu'il fait chaud.",
-   "de": "Ist das eine Hitze!"
+   "de": "Ist das eine Hitze!",
+   "nl": "Wat is het warm."
   }
  ],
  "p0037": [
@@ -74,7 +83,8 @@
    "es": "¿Quedamos el sábado?",
    "en": "Shall we meet on Saturday?",
    "fr": "On se voit samedi ?",
-   "de": "Treffen wir uns am Samstag?"
+   "de": "Treffen wir uns am Samstag?",
+   "nl": "Zullen we zaterdag afspreken?"
   }
  ],
  "p0039": [
@@ -82,7 +92,8 @@
    "es": "Nos vemos a las nueve en la plaza.",
    "en": "See you at nine in the square.",
    "fr": "On se retrouve à neuf heures sur la place.",
-   "de": "Wir sehen uns um neun auf dem Platz."
+   "de": "Wir sehen uns um neun auf dem Platz.",
+   "nl": "Ik zie je om negen uur op het plein."
   }
  ]
 }

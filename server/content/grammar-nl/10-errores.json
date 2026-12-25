@@ -1,0 +1,280 @@
+{
+ "id": "errores",
+ "name": "Errores típicos",
+ "summary": "Los tropiezos más habituales de quien habla español",
+ "topics": [
+  {
+   "id": "nl-falsos-amigos",
+   "title": "Falsos amigos",
+   "level": "B1",
+   "summary": "Palabras que engañan.",
+   "when": [
+    "Algunas palabras se parecen al español o al inglés y significan otra cosa.",
+    "Aprende la palabra dentro de una frase."
+   ],
+   "form": [
+    [
+     "Ejemplos",
+     "bellen (llamar) · brutaal (descarado) · rare (raro) · slim (listo) · apart (especial)"
+    ],
+    [
+     "Tiendas",
+     "winkel (tienda) · tent (tienda de campaña)"
+    ]
+   ],
+   "examples": [
+    [
+     "Zij is heel slim.",
+     "Ella es muy lista."
+    ],
+    [
+     "Ik bel je vanavond.",
+     "Te llamo esta noche."
+    ],
+    [
+     "Wat een brutaal kind.",
+     "Qué niño tan descarado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Zij is heel slim, dus heel dun.",
+     "Zij is slank.",
+     "{Slim} significa «listo», no «delgado»."
+    ]
+   ],
+   "related": [
+    "nl-kennen-weten"
+   ]
+  },
+  {
+   "id": "nl-kennen-weten",
+   "title": "kennen o weten",
+   "level": "A2",
+   "summary": "Las dos formas de «saber» y «conocer».",
+   "when": [
+    "{Kennen} es conocer a alguien o algo; {weten}, saber una información.",
+    "Para saber hacer algo se usa {kunnen}."
+   ],
+   "form": [
+    [
+     "Conocer",
+     "{ik ken die man}"
+    ],
+    [
+     "Saber",
+     "{ik weet waar hij woont}"
+    ],
+    [
+     "Saber hacer",
+     "{ik kan zwemmen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ken je deze stad?",
+     "¿Conoces esta ciudad?"
+    ],
+    [
+     "Ik weet het niet.",
+     "No lo sé."
+    ],
+    [
+     "Zij kan goed koken.",
+     "Sabe cocinar bien."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ken niet waar hij is.",
+     "Ik weet niet waar hij is.",
+     "Ante una pregunta indirecta va {weten}."
+    ]
+   ],
+   "related": [
+    "nl-kunnen",
+    "nl-preguntas-indirectas"
+   ]
+  },
+  {
+   "id": "nl-zetten-leggen",
+   "title": "Poner: zetten, leggen y stoppen",
+   "level": "B1",
+   "summary": "El verbo depende de la postura.",
+   "when": [
+    "{Zetten} (poner de pie), {leggen} (poner tumbado), {stoppen} o {doen} (meter).",
+    "Después están {staan, liggen, zitten}."
+   ],
+   "form": [
+    [
+     "Poner",
+     "{zetten → staan · leggen → liggen · stoppen → zitten}"
+    ],
+    [
+     "Ejemplo",
+     "{een glas zetten · een boek leggen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Zet de fles op tafel.",
+     "Pon la botella en la mesa."
+    ],
+    [
+     "Ik heb de krant op de bank gelegd.",
+     "He puesto el periódico en el sofá."
+    ],
+    [
+     "Het geld zit in mijn zak.",
+     "El dinero está en mi bolsillo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Het open boek staat op de grond.",
+     "Het open boek ligt op de grond.",
+     "Lo que está plano {ligt}."
+    ]
+   ],
+   "related": [
+    "nl-er-hay",
+    "nl-gerundio"
+   ]
+  },
+  {
+   "id": "nl-errores-orden",
+   "title": "El orden que se calca del español",
+   "level": "B1",
+   "summary": "Dónde suelen ir mal el verbo y el sujeto.",
+   "when": [
+    "Los tres fallos más comunes: no invertir, dejar el verbo en medio de la subordinada y separar mal el participio.",
+    "Revisa siempre dónde está el verbo conjugado."
+   ],
+   "form": [
+    [
+     "Principal",
+     "verbo en 2.ª posición"
+    ],
+    [
+     "Subordinada",
+     "verbo al final"
+    ]
+   ],
+   "examples": [
+    [
+     "Nu woon ik in Leiden.",
+     "Ahora vivo en Leiden."
+    ],
+    [
+     "Ik weet dat je dat kunt.",
+     "Sé que puedes hacerlo."
+    ],
+    [
+     "We hebben lekker gegeten.",
+     "Hemos comido bien."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Nu ik woon hier.",
+     "Nu woon ik hier.",
+     "Falta la inversión."
+    ]
+   ],
+   "related": [
+    "nl-verbo-segundo",
+    "nl-subordinadas",
+    "nl-parentesis"
+   ]
+  },
+  {
+   "id": "nl-errores-preposiciones",
+   "title": "Preposiciones que se traducen mal",
+   "level": "B2",
+   "summary": "Las que no coinciden con el español.",
+   "when": [
+    "No traduzcas la preposición palabra por palabra.",
+    "Aprende el bloque entero: {verliefd op}, {getrouwd met}, {goed in}."
+   ],
+   "form": [
+    [
+     "Ejemplos",
+     "{goed in · bang voor · getrouwd met · trots op}"
+    ],
+    [
+     "Transporte",
+     "{met de trein · te voet}"
+    ]
+   ],
+   "examples": [
+    [
+     "Hij is goed in wiskunde.",
+     "Se le dan bien las matemáticas."
+    ],
+    [
+     "Ze is getrouwd met een arts.",
+     "Está casada con un médico."
+    ],
+    [
+     "Ik ga met de fiets.",
+     "Voy en bici."
+    ]
+   ],
+   "mistakes": [
+    [
+     "In trein.",
+     "Met de trein.",
+     "El medio de transporte va con {met}."
+    ]
+   ],
+   "related": [
+    "nl-verbos-preposicion",
+    "nl-prep-lugar"
+   ]
+  },
+  {
+   "id": "nl-doen-maken",
+   "title": "doen o maken",
+   "level": "B1",
+   "summary": "Las dos formas de «hacer».",
+   "when": [
+    "{Maken} es crear o fabricar; {doen}, realizar una actividad.",
+    "Muchas combinaciones se aprenden de memoria."
+   ],
+   "form": [
+    [
+     "maken",
+     "{een foto maken · een fout maken · huiswerk maken}"
+    ],
+    [
+     "doen",
+     "{boodschappen doen · de was doen · pijn doen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Kunt u een foto van ons maken?",
+     "¿Puede hacernos una foto?"
+    ],
+    [
+     "Ik moet nog boodschappen doen.",
+     "Todavía tengo que hacer la compra."
+    ],
+    [
+     "Mijn voet doet pijn.",
+     "Me duele el pie."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik doe een fout.",
+     "Ik maak een fout.",
+     "Los errores se {maken}."
+    ]
+   ],
+   "related": [
+    "nl-zetten-leggen"
+   ]
+  }
+ ]
+}

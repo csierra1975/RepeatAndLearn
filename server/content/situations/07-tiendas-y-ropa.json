@@ -13,7 +13,8 @@
         "es": "¿En qué puedo ayudarle?",
         "en": "Can I help you?",
         "fr": "Je peux vous aider ?",
-        "de": "Wie kann ich Ihnen helfen?"
+        "de": "Wie kann ich Ihnen helfen?",
+        "nl": "Kan ik u helpen?"
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "Solo estoy mirando, gracias.",
         "en": "I'm just looking, thanks.",
         "fr": "Je regarde seulement, merci.",
-        "de": "Ich schaue mich nur um, danke."
+        "de": "Ich schaue mich nur um, danke.",
+        "nl": "Ik kijk alleen even, dank u."
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "Estoy buscando una chaqueta.",
         "en": "I'm looking for a jacket.",
         "fr": "Je cherche une veste.",
-        "de": "Ich suche eine Jacke."
+        "de": "Ich suche eine Jacke.",
+        "nl": "Ik zoek een jas."
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "Quería ver esos zapatos.",
         "en": "I'd like to see those shoes.",
         "fr": "Je voudrais voir ces chaussures.",
-        "de": "Ich möchte diese Schuhe ansehen."
+        "de": "Ich möchte diese Schuhe ansehen.",
+        "nl": "Ik wil die schoenen graag zien."
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "Es para un regalo.",
         "en": "It's for a present.",
         "fr": "C'est pour offrir.",
-        "de": "Es ist ein Geschenk."
+        "de": "Es ist ein Geschenk.",
+        "nl": "Het is voor een cadeau."
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "¿Dónde está la sección de niños?",
         "en": "Where's the children's section?",
         "fr": "Où est le rayon enfants ?",
-        "de": "Wo ist die Kinderabteilung?"
+        "de": "Wo ist die Kinderabteilung?",
+        "nl": "Waar is de kinderafdeling?"
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "¿A qué hora cierran?",
         "en": "What time do you close?",
         "fr": "À quelle heure fermez-vous ?",
-        "de": "Um wie viel Uhr schließen Sie?"
+        "de": "Um wie viel Uhr schließen Sie?",
+        "nl": "Hoe laat sluit u?"
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "¿Abren los domingos?",
         "en": "Are you open on Sundays?",
         "fr": "Êtes-vous ouverts le dimanche ?",
-        "de": "Haben Sie sonntags geöffnet?"
+        "de": "Haben Sie sonntags geöffnet?",
+        "nl": "Bent u op zondag open?"
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Qué talla usa?",
         "en": "What size are you?",
         "fr": "Quelle taille faites-vous ?",
-        "de": "Welche Größe tragen Sie?"
+        "de": "Welche Größe tragen Sie?",
+        "nl": "Welke maat hebt u?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "Uso la talla mediana.",
         "en": "I'm a medium.",
         "fr": "Je fais du M.",
-        "de": "Ich trage Größe M."
+        "de": "Ich trage Größe M.",
+        "nl": "Ik heb maat M."
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "¿Lo tienen en una talla más?",
         "en": "Do you have it in a size up?",
         "fr": "Vous l'avez dans la taille au-dessus ?",
-        "de": "Haben Sie das eine Nummer größer?"
+        "de": "Haben Sie das eine Nummer größer?",
+        "nl": "Hebt u een maat groter?"
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "¿Tienen este en azul?",
         "en": "Do you have this in blue?",
         "fr": "Vous avez celui-ci en bleu ?",
-        "de": "Haben Sie das in Blau?"
+        "de": "Haben Sie das in Blau?",
+        "nl": "Hebt u dit in het blauw?"
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "¿Hay otros colores?",
         "en": "Does it come in other colours?",
         "fr": "Est-ce qu'il existe dans d'autres couleurs ?",
-        "de": "Gibt es noch andere Farben?"
+        "de": "Gibt es noch andere Farben?",
+        "nl": "Is het er ook in andere kleuren?"
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "¿Me lo puedo probar?",
         "en": "Can I try it on?",
         "fr": "Je peux l'essayer ?",
-        "de": "Kann ich das anprobieren?"
+        "de": "Kann ich das anprobieren?",
+        "nl": "Mag ik het passen?"
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "¿Dónde están los probadores?",
         "en": "Where are the changing rooms?",
         "fr": "Où sont les cabines d'essayage ?",
-        "de": "Wo sind die Umkleidekabinen?"
+        "de": "Wo sind die Umkleidekabinen?",
+        "nl": "Waar zijn de paskamers?"
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Me queda grande.",
         "en": "It's too big for me.",
         "fr": "C'est trop grand pour moi.",
-        "de": "Das ist mir zu groß."
+        "de": "Das ist mir zu groß.",
+        "nl": "Het is me te groot."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Me queda un poco estrecho.",
         "en": "It's a bit tight.",
         "fr": "C'est un peu serré.",
-        "de": "Das ist mir ein bisschen zu eng."
+        "de": "Das ist mir ein bisschen zu eng.",
+        "nl": "Het zit een beetje strak."
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Las mangas son demasiado largas.",
         "en": "The sleeves are too long.",
         "fr": "Les manches sont trop longues.",
-        "de": "Die Ärmel sind zu lang."
+        "de": "Die Ärmel sind zu lang.",
+        "nl": "De mouwen zijn te lang."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "Te queda muy bien.",
         "en": "It really suits you.",
         "fr": "Ça te va très bien.",
-        "de": "Das steht dir sehr gut."
+        "de": "Das steht dir sehr gut.",
+        "nl": "Het staat u heel goed."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "No me convence.",
         "en": "I'm not sure about it.",
         "fr": "Je ne suis pas convaincu.",
-        "de": "Das überzeugt mich nicht."
+        "de": "Das überzeugt mich nicht.",
+        "nl": "Ik weet het niet zeker."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "Gasto un cuarenta y dos de zapato.",
         "en": "I take a size forty-two shoe.",
         "fr": "Je chausse du quarante-deux.",
-        "de": "Ich habe Schuhgröße zweiundvierzig."
+        "de": "Ich habe Schuhgröße zweiundvierzig.",
+        "nl": "Ik heb schoenmaat tweeënveertig."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "¿De qué material es?",
         "en": "What's it made of?",
         "fr": "C'est en quelle matière ?",
-        "de": "Aus welchem Material ist das?"
+        "de": "Aus welchem Material ist das?",
+        "nl": "Waar is het van gemaakt?"
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "¿Se puede lavar en la lavadora?",
         "en": "Is it machine washable?",
         "fr": "Est-ce que ça se lave en machine ?",
-        "de": "Kann man das in der Waschmaschine waschen?"
+        "de": "Kann man das in der Waschmaschine waschen?",
+        "nl": "Kan het in de wasmachine?"
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "¿Cuánto cuesta?",
         "en": "How much is it?",
         "fr": "Combien ça coûte ?",
-        "de": "Was kostet das?"
+        "de": "Was kostet das?",
+        "nl": "Hoeveel kost het?"
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "¿Qué precio tiene este?",
         "en": "How much is this one?",
         "fr": "Celui-ci est à quel prix ?",
-        "de": "Was ist der Preis von diesem hier?"
+        "de": "Was ist der Preis von diesem hier?",
+        "nl": "En deze, hoeveel kost die?"
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "Es un poco caro para mí.",
         "en": "It's a bit expensive for me.",
         "fr": "C'est un peu cher pour moi.",
-        "de": "Das ist mir ein bisschen zu teuer."
+        "de": "Das ist mir ein bisschen zu teuer.",
+        "nl": "Het is een beetje duur voor mij."
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "¿Tiene algo más barato?",
         "en": "Have you got anything cheaper?",
         "fr": "Vous avez quelque chose de moins cher ?",
-        "de": "Haben Sie etwas Günstigeres?"
+        "de": "Haben Sie etwas Günstigeres?",
+        "nl": "Hebt u iets goedkopers?"
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "¿Está rebajado?",
         "en": "Is it on sale?",
         "fr": "Est-ce que c'est en solde ?",
-        "de": "Ist das reduziert?"
+        "de": "Ist das reduziert?",
+        "nl": "Is het in de uitverkoop?"
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "Tiene un veinte por ciento de descuento.",
         "en": "It's twenty per cent off.",
         "fr": "Il y a vingt pour cent de réduction.",
-        "de": "Es gibt zwanzig Prozent Rabatt."
+        "de": "Es gibt zwanzig Prozent Rabatt.",
+        "nl": "Er zit twintig procent korting op."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "Me lo llevo.",
         "en": "I'll take it.",
         "fr": "Je le prends.",
-        "de": "Ich nehme es."
+        "de": "Ich nehme es.",
+        "nl": "Ik neem het."
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "Me lo voy a pensar.",
         "en": "I'll think about it.",
         "fr": "Je vais réfléchir.",
-        "de": "Ich überlege es mir noch."
+        "de": "Ich überlege es mir noch.",
+        "nl": "Ik denk er nog even over na."
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "Pase por caja, por favor.",
         "en": "Please pay at the till.",
         "fr": "Passez à la caisse, s'il vous plaît.",
-        "de": "Gehen Sie bitte zur Kasse."
+        "de": "Gehen Sie bitte zur Kasse.",
+        "nl": "U kunt bij de kassa betalen."
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "¿Con tarjeta o en efectivo?",
         "en": "Card or cash?",
         "fr": "Par carte ou en espèces ?",
-        "de": "Mit Karte oder bar?"
+        "de": "Mit Karte oder bar?",
+        "nl": "Met de pin of contant?"
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "¿Puedo pagar con el móvil?",
         "en": "Can I pay with my phone?",
         "fr": "Je peux payer avec mon téléphone ?",
-        "de": "Kann ich mit dem Handy bezahlen?"
+        "de": "Kann ich mit dem Handy bezahlen?",
+        "nl": "Kan ik met mijn telefoon betalen?"
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "¿Quiere una bolsa?",
         "en": "Would you like a bag?",
         "fr": "Vous voulez un sac ?",
-        "de": "Möchten Sie eine Tüte?"
+        "de": "Möchten Sie eine Tüte?",
+        "nl": "Wilt u een tas?"
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "¿Me lo envuelve para regalo?",
         "en": "Could you gift-wrap it?",
         "fr": "Vous pouvez me faire un paquet cadeau ?",
-        "de": "Können Sie es mir als Geschenk einpacken?"
+        "de": "Können Sie es mir als Geschenk einpacken?",
+        "nl": "Kunt u het als cadeau inpakken?"
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "Guarde el tique.",
         "en": "Keep your receipt.",
         "fr": "Gardez le ticket.",
-        "de": "Bewahren Sie den Kassenbon auf."
+        "de": "Bewahren Sie den Kassenbon auf.",
+        "nl": "Bewaar het bonnetje."
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Quiero devolver esto.",
         "en": "I'd like to return this.",
         "fr": "Je voudrais rendre cet article.",
-        "de": "Ich möchte das zurückgeben."
+        "de": "Ich möchte das zurückgeben.",
+        "nl": "Ik wil dit terugbrengen."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "¿Puedo cambiarlo por otra talla?",
         "en": "Can I exchange it for another size?",
         "fr": "Je peux l'échanger contre une autre taille ?",
-        "de": "Kann ich es gegen eine andere Größe umtauschen?"
+        "de": "Kann ich es gegen eine andere Größe umtauschen?",
+        "nl": "Kan ik het voor een andere maat ruilen?"
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Está defectuoso.",
         "en": "It's faulty.",
         "fr": "Il a un défaut.",
-        "de": "Es ist fehlerhaft."
+        "de": "Es ist fehlerhaft.",
+        "nl": "Het is kapot."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "Tiene una mancha.",
         "en": "It has a stain on it.",
         "fr": "Il y a une tache.",
-        "de": "Es hat einen Fleck."
+        "de": "Es hat einen Fleck.",
+        "nl": "Er zit een vlek op."
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "La cremallera está rota.",
         "en": "The zip is broken.",
         "fr": "La fermeture éclair est cassée.",
-        "de": "Der Reißverschluss ist kaputt."
+        "de": "Der Reißverschluss ist kaputt.",
+        "nl": "De rits is kapot."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "Lo compré ayer.",
         "en": "I bought it yesterday.",
         "fr": "Je l'ai acheté hier.",
-        "de": "Ich habe es gestern gekauft."
+        "de": "Ich habe es gestern gekauft.",
+        "nl": "Ik heb het gisteren gekocht."
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "¿Tiene el tique de compra?",
         "en": "Have you got the receipt?",
         "fr": "Vous avez le ticket de caisse ?",
-        "de": "Haben Sie den Kassenbon?"
+        "de": "Haben Sie den Kassenbon?",
+        "nl": "Hebt u het bonnetje?"
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "¿Me devuelven el dinero?",
         "en": "Can I get a refund?",
         "fr": "Est-ce que vous me remboursez ?",
-        "de": "Bekomme ich mein Geld zurück?"
+        "de": "Bekomme ich mein Geld zurück?",
+        "nl": "Krijg ik mijn geld terug?"
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "Le damos un vale.",
         "en": "We can give you a voucher.",
         "fr": "Nous vous donnons un avoir.",
-        "de": "Wir geben Ihnen einen Gutschein."
+        "de": "Wir geben Ihnen einen Gutschein.",
+        "nl": "We kunnen u een tegoedbon geven."
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "¿Cuántos días tengo para devolverlo?",
         "en": "How long do I have to return it?",
         "fr": "J'ai combien de jours pour le rendre ?",
-        "de": "Wie viele Tage habe ich Zeit, es zurückzugeben?"
+        "de": "Wie viele Tage habe ich Zeit, es zurückzugeben?",
+        "nl": "Binnen hoeveel dagen kan ik het terugbrengen?"
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "¿Pueden pedirlo a otra tienda?",
         "en": "Can you order it from another shop?",
         "fr": "Pouvez-vous le commander dans un autre magasin ?",
-        "de": "Können Sie es in einer anderen Filiale bestellen?"
+        "de": "Können Sie es in einer anderen Filiale bestellen?",
+        "nl": "Kunt u het bij een andere winkel bestellen?"
       }
     }
   ]

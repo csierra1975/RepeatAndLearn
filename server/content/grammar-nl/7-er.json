@@ -1,0 +1,189 @@
+{
+ "id": "er",
+ "name": "La palabra er",
+ "summary": "Lugar, cantidad y preposiciones",
+ "topics": [
+  {
+   "id": "nl-er-lugar",
+   "title": "er como lugar",
+   "level": "B1",
+   "summary": "Allí, sin insistir.",
+   "when": [
+    "{Er} sustituye a un lugar ya nombrado y no lleva acento; {daar} insiste más.",
+    "No puede ir al principio: ahí se usa {daar}."
+   ],
+   "form": [
+    [
+     "Dentro",
+     "{Ik woon er al jaren.}"
+    ],
+    [
+     "Al principio",
+     "{Daar woon ik.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ken je Delft? Ik werk er.",
+     "¿Conoces Delft? Trabajo allí."
+    ],
+    [
+     "We zijn er bijna.",
+     "Ya casi estamos."
+    ],
+    [
+     "Daar ben ik nooit geweest.",
+     "Allí no he estado nunca."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ben geweest er.",
+     "Ik ben er geweest.",
+     "{Er} va junto al verbo conjugado."
+    ]
+   ],
+   "related": [
+    "nl-er-hay",
+    "nl-er-cantidad",
+    "nl-er-preposicion"
+   ]
+  },
+  {
+   "id": "nl-er-cantidad",
+   "title": "er con cantidades",
+   "level": "B1",
+   "summary": "El «de ellos» que en español se calla.",
+   "when": [
+    "Si se da una cantidad sin repetir el sustantivo, hace falta {er}.",
+    "Equivale al «en» francés."
+   ],
+   "form": [
+    [
+     "Cantidad",
+     "{Ik heb er drie.}"
+    ],
+    [
+     "Pregunta",
+     "{Hoeveel heb je er?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Heb je kinderen? Ik heb er twee.",
+     "¿Tienes hijos? Tengo dos."
+    ],
+    [
+     "Koekjes? Ik neem er een.",
+     "¿Galletas? Cojo una."
+    ],
+    [
+     "Er zijn er nog veel.",
+     "Todavía quedan muchos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Kinderen? Ik heb twee.",
+     "Kinderen? Ik heb er twee.",
+     "Sin sustantivo hace falta {er}."
+    ]
+   ],
+   "related": [
+    "nl-er-hay",
+    "nl-er-lugar"
+   ]
+  },
+  {
+   "id": "nl-er-preposicion",
+   "title": "er + preposición",
+   "level": "B1",
+   "summary": "erop, ermee, ervan.",
+   "when": [
+    "Para cosas no se dice preposición + pronombre, sino {er} + preposición: {erop}.",
+    "Suelen separarse: {ik wacht er al lang op}. {Met} se convierte en {mee}."
+   ],
+   "form": [
+    [
+     "Cosas",
+     "{erop · ermee · ervan · ervoor}"
+    ],
+    [
+     "Con énfasis",
+     "{daarop · daarmee · hierover}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik denk er nog over na.",
+     "Todavía lo estoy pensando."
+    ],
+    [
+     "Daar ben ik het mee eens.",
+     "Con eso estoy de acuerdo."
+    ],
+    [
+     "Wat vind je ervan?",
+     "¿Qué te parece?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "De bus? Ik wacht op het.",
+     "De bus? Ik wacht erop.",
+     "No se dice {op het}."
+    ]
+   ],
+   "related": [
+    "nl-preguntas-preposicion",
+    "nl-verbos-preposicion",
+    "nl-er-futuro"
+   ]
+  },
+  {
+   "id": "nl-verbos-preposicion",
+   "title": "Verbos con preposición fija",
+   "level": "B1",
+   "summary": "wachten op, denken aan.",
+   "when": [
+    "Muchos verbos piden una preposición concreta, que rara vez coincide con la española.",
+    "Conviene aprender el verbo y la preposición juntos. La lista está en la pestaña de verbos."
+   ],
+   "form": [
+    [
+     "Con cosas",
+     "{ik wacht erop}"
+    ],
+    [
+     "Con personas",
+     "{ik wacht op hem}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik wacht op de tram.",
+     "Espero el tranvía."
+    ],
+    [
+     "Ze houdt van haar werk.",
+     "Le encanta su trabajo."
+    ],
+    [
+     "Denk je aan de sleutels?",
+     "¿Te acuerdas de las llaves?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik denk in jou.",
+     "Ik denk aan jou.",
+     "«Pensar en» es {denken aan}."
+    ]
+   ],
+   "related": [
+    "nl-er-preposicion",
+    "nl-preguntas-preposicion"
+   ]
+  }
+ ]
+}

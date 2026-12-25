@@ -13,7 +13,8 @@
         "es": "¡Socorro!",
         "en": "Help!",
         "fr": "Au secours !",
-        "de": "Hilfe!"
+        "de": "Hilfe!",
+        "nl": "Help!"
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "¡Ayúdeme, por favor!",
         "en": "Please help me!",
         "fr": "Aidez-moi, s'il vous plaît !",
-        "de": "Helfen Sie mir bitte!"
+        "de": "Helfen Sie mir bitte!",
+        "nl": "Help me, alstublieft!"
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "¡Cuidado!",
         "en": "Watch out!",
         "fr": "Attention !",
-        "de": "Vorsicht!"
+        "de": "Vorsicht!",
+        "nl": "Kijk uit!"
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "¡Fuego!",
         "en": "Fire!",
         "fr": "Au feu !",
-        "de": "Feuer!"
+        "de": "Feuer!",
+        "nl": "Brand!"
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¡Al ladrón!",
         "en": "Stop, thief!",
         "fr": "Au voleur !",
-        "de": "Haltet den Dieb!"
+        "de": "Haltet den Dieb!",
+        "nl": "Houd de dief!"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "Llame a una ambulancia.",
         "en": "Call an ambulance.",
         "fr": "Appelez une ambulance.",
-        "de": "Rufen Sie einen Krankenwagen."
+        "de": "Rufen Sie einen Krankenwagen.",
+        "nl": "Bel een ambulance."
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "Llamen a la policía.",
         "en": "Call the police.",
         "fr": "Appelez la police.",
-        "de": "Ruft die Polizei."
+        "de": "Ruft die Polizei.",
+        "nl": "Bel de politie."
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "Avisen a los bomberos.",
         "en": "Call the fire brigade.",
         "fr": "Prévenez les pompiers.",
-        "de": "Alarmieren Sie die Feuerwehr."
+        "de": "Alarmieren Sie die Feuerwehr.",
+        "nl": "Bel de brandweer."
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "Necesito un médico.",
         "en": "I need a doctor.",
         "fr": "J'ai besoin d'un médecin.",
-        "de": "Ich brauche einen Arzt."
+        "de": "Ich brauche einen Arzt.",
+        "nl": "Ik heb een dokter nodig."
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "¿Dónde está el hospital más cercano?",
         "en": "Where's the nearest hospital?",
         "fr": "Où est l'hôpital le plus proche ?",
-        "de": "Wo ist das nächste Krankenhaus?"
+        "de": "Wo ist das nächste Krankenhaus?",
+        "nl": "Waar is het dichtstbijzijnde ziekenhuis?"
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "¿Dónde está la salida de emergencia?",
         "en": "Where's the emergency exit?",
         "fr": "Où est la sortie de secours ?",
-        "de": "Wo ist der Notausgang?"
+        "de": "Wo ist der Notausgang?",
+        "nl": "Waar is de nooduitgang?"
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "Ha habido un accidente.",
         "en": "There's been an accident.",
         "fr": "Il y a eu un accident.",
-        "de": "Es ist ein Unfall passiert."
+        "de": "Es ist ein Unfall passiert.",
+        "nl": "Er is een ongeluk gebeurd."
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "Hay una persona herida.",
         "en": "Someone's been hurt.",
         "fr": "Il y a une personne blessée.",
-        "de": "Es gibt eine verletzte Person."
+        "de": "Es gibt eine verletzte Person.",
+        "nl": "Er is een gewonde."
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "No respira.",
         "en": "They're not breathing.",
         "fr": "Il ne respire pas.",
-        "de": "Er atmet nicht."
+        "de": "Er atmet nicht.",
+        "nl": "Hij ademt niet."
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "Se ha desmayado.",
         "en": "They've fainted.",
         "fr": "Il s'est évanoui.",
-        "de": "Sie ist ohnmächtig geworden."
+        "de": "Sie ist ohnmächtig geworden.",
+        "nl": "Hij is flauwgevallen."
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Está sangrando mucho.",
         "en": "They're bleeding heavily.",
         "fr": "Il saigne beaucoup.",
-        "de": "Er blutet stark."
+        "de": "Er blutet stark.",
+        "nl": "Hij bloedt hevig."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Me he caído.",
         "en": "I've had a fall.",
         "fr": "Je suis tombé.",
-        "de": "Ich bin hingefallen."
+        "de": "Ich bin hingefallen.",
+        "nl": "Ik ben gevallen."
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Creo que me he roto el brazo.",
         "en": "I think I've broken my arm.",
         "fr": "Je crois que je me suis cassé le bras.",
-        "de": "Ich glaube, ich habe mir den Arm gebrochen."
+        "de": "Ich glaube, ich habe mir den Arm gebrochen.",
+        "nl": "Ik denk dat ik mijn arm gebroken heb."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "No lo muevan.",
         "en": "Don't move him.",
         "fr": "Ne le bougez pas.",
-        "de": "Bewegen Sie ihn nicht."
+        "de": "Bewegen Sie ihn nicht.",
+        "nl": "Verplaats hem niet."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "¿Cuál es la dirección exacta?",
         "en": "What's the exact address?",
         "fr": "Quelle est l'adresse exacte ?",
-        "de": "Wie lautet die genaue Adresse?"
+        "de": "Wie lautet die genaue Adresse?",
+        "nl": "Wat is het precieze adres?"
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "Estamos en la calle Real, número diez.",
         "en": "We're at number ten, Real Street.",
         "fr": "Nous sommes au numéro dix de la rue Real.",
-        "de": "Wir sind in der Königstraße, Nummer zehn."
+        "de": "Wir sind in der Königstraße, Nummer zehn.",
+        "nl": "We zijn op de Koningsstraat, nummer tien."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "La ambulancia está en camino.",
         "en": "The ambulance is on its way.",
         "fr": "L'ambulance est en route.",
-        "de": "Der Krankenwagen ist unterwegs."
+        "de": "Der Krankenwagen ist unterwegs.",
+        "nl": "De ambulance is onderweg."
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "No cuelgue.",
         "en": "Stay on the line.",
         "fr": "Ne raccrochez pas.",
-        "de": "Legen Sie nicht auf."
+        "de": "Legen Sie nicht auf.",
+        "nl": "Blijf aan de lijn."
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "Me han robado la cartera.",
         "en": "My wallet has been stolen.",
         "fr": "On m'a volé mon portefeuille.",
-        "de": "Man hat mir die Brieftasche gestohlen."
+        "de": "Man hat mir die Brieftasche gestohlen.",
+        "nl": "Mijn portemonnee is gestolen."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "Me han quitado el bolso.",
         "en": "Someone's snatched my bag.",
         "fr": "On m'a arraché mon sac.",
-        "de": "Man hat mir die Handtasche weggerissen."
+        "de": "Man hat mir die Handtasche weggerissen.",
+        "nl": "Iemand heeft mijn tas weggerukt."
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "Han entrado en mi coche.",
         "en": "My car has been broken into.",
         "fr": "On a forcé ma voiture.",
-        "de": "Mein Auto wurde aufgebrochen."
+        "de": "Mein Auto wurde aufgebrochen.",
+        "nl": "Er is in mijn auto ingebroken."
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "He perdido el pasaporte.",
         "en": "I've lost my passport.",
         "fr": "J'ai perdu mon passeport.",
-        "de": "Ich habe meinen Pass verloren."
+        "de": "Ich habe meinen Pass verloren.",
+        "nl": "Ik ben mijn paspoort kwijt."
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "Me he dejado el móvil en un taxi.",
         "en": "I've left my phone in a taxi.",
         "fr": "J'ai oublié mon téléphone dans un taxi.",
-        "de": "Ich habe mein Handy in einem Taxi liegen lassen."
+        "de": "Ich habe mein Handy in einem Taxi liegen lassen.",
+        "nl": "Ik heb mijn telefoon in een taxi laten liggen."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "Quiero poner una denuncia.",
         "en": "I'd like to report a crime.",
         "fr": "Je voudrais porter plainte.",
-        "de": "Ich möchte Anzeige erstatten."
+        "de": "Ich möchte Anzeige erstatten.",
+        "nl": "Ik wil aangifte doen."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "¿Cuándo ha ocurrido?",
         "en": "When did it happen?",
         "fr": "Quand est-ce que c'est arrivé ?",
-        "de": "Wann ist es passiert?"
+        "de": "Wann ist es passiert?",
+        "nl": "Wanneer is het gebeurd?"
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "Hace una media hora.",
         "en": "About half an hour ago.",
         "fr": "Il y a environ une demi-heure.",
-        "de": "Vor ungefähr einer halben Stunde."
+        "de": "Vor ungefähr einer halben Stunde.",
+        "nl": "Ongeveer een half uur geleden."
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "¿Puede describir a la persona?",
         "en": "Can you describe the person?",
         "fr": "Pouvez-vous décrire la personne ?",
-        "de": "Können Sie die Person beschreiben?"
+        "de": "Können Sie die Person beschreiben?",
+        "nl": "Kunt u de persoon beschrijven?"
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "Era un hombre alto, con una gorra negra.",
         "en": "He was a tall man in a black cap.",
         "fr": "C'était un homme grand, avec une casquette noire.",
-        "de": "Es war ein großer Mann mit einer schwarzen Mütze."
+        "de": "Es war ein großer Mann mit einer schwarzen Mütze.",
+        "nl": "Het was een lange man met een zwarte pet."
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "¿Qué llevaba en el bolso?",
         "en": "What was in your bag?",
         "fr": "Qu'est-ce que vous aviez dans votre sac ?",
-        "de": "Was hatten Sie in der Tasche?"
+        "de": "Was hatten Sie in der Tasche?",
+        "nl": "Wat zat er in de tas?"
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "Necesito una copia de la denuncia para el seguro.",
         "en": "I need a copy of the report for my insurance.",
         "fr": "J'ai besoin d'une copie de la plainte pour l'assurance.",
-        "de": "Ich brauche eine Kopie der Anzeige für die Versicherung."
+        "de": "Ich brauche eine Kopie der Anzeige für die Versicherung.",
+        "nl": "Ik heb een kopie van de aangifte nodig voor de verzekering."
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "¿Dónde está la oficina de objetos perdidos?",
         "en": "Where's the lost property office?",
         "fr": "Où est le bureau des objets trouvés ?",
-        "de": "Wo ist das Fundbüro?"
+        "de": "Wo ist das Fundbüro?",
+        "nl": "Waar is het bureau voor gevonden voorwerpen?"
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "Tengo que llamar a mi embajada.",
         "en": "I need to contact my embassy.",
         "fr": "Je dois appeler mon ambassade.",
-        "de": "Ich muss meine Botschaft anrufen."
+        "de": "Ich muss meine Botschaft anrufen.",
+        "nl": "Ik moet contact opnemen met mijn ambassade."
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Quiero anular mi tarjeta.",
         "en": "I need to cancel my card.",
         "fr": "Je voudrais faire opposition sur ma carte.",
-        "de": "Ich möchte meine Karte sperren lassen."
+        "de": "Ich möchte meine Karte sperren lassen.",
+        "nl": "Ik moet mijn pas blokkeren."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "Mi hijo ha desaparecido.",
         "en": "My son is missing.",
         "fr": "Mon fils a disparu.",
-        "de": "Mein Sohn ist verschwunden."
+        "de": "Mein Sohn ist verschwunden.",
+        "nl": "Mijn zoon is zoekgeraakt."
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Huele a gas.",
         "en": "I can smell gas.",
         "fr": "Ça sent le gaz.",
-        "de": "Es riecht nach Gas."
+        "de": "Es riecht nach Gas.",
+        "nl": "Het ruikt naar gas."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "Se ha ido la luz.",
         "en": "There's been a power cut.",
         "fr": "Il y a une panne de courant.",
-        "de": "Der Strom ist ausgefallen."
+        "de": "Der Strom ist ausgefallen.",
+        "nl": "De stroom is uitgevallen."
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Me he quedado encerrado en el ascensor.",
         "en": "I'm stuck in the lift.",
         "fr": "Je suis bloqué dans l'ascenseur.",
-        "de": "Ich stecke im Aufzug fest."
+        "de": "Ich stecke im Aufzug fest.",
+        "nl": "Ik zit vast in de lift."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "Me está siguiendo una persona.",
         "en": "Someone is following me.",
         "fr": "Quelqu'un me suit.",
-        "de": "Jemand verfolgt mich."
+        "de": "Jemand verfolgt mich.",
+        "nl": "Iemand achtervolgt me."
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "Déjeme en paz.",
         "en": "Leave me alone.",
         "fr": "Laissez-moi tranquille.",
-        "de": "Lassen Sie mich in Ruhe."
+        "de": "Lassen Sie mich in Ruhe.",
+        "nl": "Laat me met rust."
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "No he sido yo.",
         "en": "It wasn't me.",
         "fr": "Ce n'est pas moi.",
-        "de": "Ich war es nicht."
+        "de": "Ich war es nicht.",
+        "nl": "Ik heb het niet gedaan."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "Necesito un intérprete.",
         "en": "I need an interpreter.",
         "fr": "J'ai besoin d'un interprète.",
-        "de": "Ich brauche einen Dolmetscher."
+        "de": "Ich brauche einen Dolmetscher.",
+        "nl": "Ik heb een tolk nodig."
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "No entiendo lo que me dice.",
         "en": "I don't understand what you're saying.",
         "fr": "Je ne comprends pas ce que vous me dites.",
-        "de": "Ich verstehe nicht, was Sie mir sagen."
+        "de": "Ich verstehe nicht, was Sie mir sagen.",
+        "nl": "Ik begrijp niet wat u zegt."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "Quiero hablar con un abogado.",
         "en": "I want to speak to a lawyer.",
         "fr": "Je veux parler à un avocat.",
-        "de": "Ich möchte mit einem Anwalt sprechen."
+        "de": "Ich möchte mit einem Anwalt sprechen.",
+        "nl": "Ik wil een advocaat spreken."
       }
     }
   ]
