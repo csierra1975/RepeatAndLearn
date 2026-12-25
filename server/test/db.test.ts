@@ -46,3 +46,40 @@ test('makes the only account there was the first superadministrator, and only th
     await server.end();
   }
 });
+
+test('deleting a book takes everything that points at it', async () => {
+  const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
+  url.pathname = '/repeat_links_test';
+  const server = new pg.Client({ connectionString: new URL('/postgres', url).href });
+  await server.connect();
+  try {
+    await server.query('DROP DATABASE IF EXISTS repeat_links_test');
+    const db = await openDb(url.href);
+    // Every column named after a book, or after what hangs from one, and what happens to its row.
+    const { rows } = await db.query(`
+      SELECT c.table_name || '.' || c.column_name AS "column", k.confdeltype AS action
+      FROM information_schema.columns c
+      LEFT JOIN pg_constraint k ON k.contype = 'f' AND k.conrelid = format('%I.%I', c.table_schema, c.table_name)::regclass
+        AND k.conkey = ARRAY[c.ordinal_position::smallint]
+      WHERE c.table_schema = current_schema() AND c.column_name IN ('book_id', 'phrase_id', 'run_id', 'market_id', 'review_id')
+      ORDER BY 1`);
+    await db.end();
+    assert.ok(rows.length > 10);
+    assert.deepEqual(
+      rows.filter((row) => row.action !== 'c'),
+      [
+        // Other people's copies of a book of the market stay, without the original.
+        { column: 'books.market_id', action: 'n' },
+        // What was hidden by an administrator is remembered on purpose, so it is not published again.
+        { column: 'hidden_books.market_id', action: null },
+        { column: 'hidden_reviews.market_id', action: null },
+        { column: 'hidden_reviews.review_id', action: null },
+        // A word of the vocabulary stays, without the phrase it was found in.
+        { column: 'words.phrase_id', action: 'n' },
+      ],
+    );
+  } finally {
+    await server.query('DROP DATABASE IF EXISTS repeat_links_test');
+    await server.end();
+  }
+});
