@@ -85,7 +85,7 @@ function germanNumber(value: number): string {
 
 /** Other ways of writing what sounds the same, once accents are gone. */
 const GERMAN_SAME: Record<string, string> = {
-  ein: 'eins', hundert: 'einhundert', tausend: 'eintausend', euros: 'euro', km: 'kilometer', kg: 'kilo', kilogramm: 'kilo',
+  ein: 'eins', euros: 'euro', km: 'kilometer', kg: 'kilo', kilogramm: 'kilo',
   g: 'gramm', dr: 'doktor', nr: 'nummer', str: 'strasse', okay: 'ok',
 };
 const germanPlain = (text: string) => plain(text).replace(/ß/g, 'ss');
@@ -93,13 +93,18 @@ const germanPlain = (text: string) => plain(text).replace(/ß/g, 'ss');
 /** Whisper writes «17», «10:30 Uhr» or «23,50 €» for what the phrase has in letters. */
 function germanPieces(word: string): string[] {
   const text = word
+    // «1.000» is one number.
+    .replace(/(?<=\d)\.(?=\d{3}(?!\d))/g, '')
     .replace(/€/g, ' euro ')
     .replace(/%/g, ' prozent ')
     // «10:30» and «10.30 Uhr»; «um 5 Uhr» is left as it is.
     .replace(/(\d{1,2})(?::|\.(?=\d\d))(\d\d)/g, (_, hours, minutes) => `${hours} ${Number(minutes) ? Number(minutes) : ''}`);
   return (text.match(/\d+|\p{L}+/gu) ?? []).map((piece) => {
+    // The digit 1 stays as it is: it may stand for «eins», «ein», «eine»…
+    if (piece === '1') return piece;
     const said = germanPlain(/^\d+$/.test(piece) && Number(piece) < 1_000_000 ? germanNumber(Number(piece)) : piece);
-    return GERMAN_SAME[said] ?? said;
+    // «hundert» and «einhundert» are the same number.
+    return (GERMAN_SAME[said] ?? said).replace(/^eins?(?=hundert|tausend)/, '');
   });
 }
 
@@ -166,7 +171,7 @@ export function compare(target: string, heard: string, lang: string): { score: n
   const same = (i: number, j: number) =>
     wanted[i]!.piece === said[j] ||
     // The digit 1 may stand for «un» or «une».
-    ['1 un', '1 une', 'un 1', 'une 1'].includes(`${wanted[i]!.piece} ${said[j]}`) || (wanted[i]!.name && collapse(wanted[i]!.piece) === collapse(said[j]!));
+    ['1 un', '1 une', 'un 1', 'une 1', 'eins 1', 'eine 1', 'einen 1', 'einem 1', 'einer 1', 'eines 1'].includes(`${wanted[i]!.piece} ${said[j]}`) || (wanted[i]!.name && collapse(wanted[i]!.piece) === collapse(said[j]!));
 
   // Longest common subsequence: words must be there and in order.
   const table = Array.from({ length: wanted.length + 1 }, () => new Array<number>(said.length + 1).fill(0));

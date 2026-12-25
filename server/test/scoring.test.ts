@@ -33,6 +33,10 @@ describe('scoring', () => {
       ['Der Zug fährt um Viertel nach acht.', 'Der Zug fährt um 8.15.'],
       ['Ich habe fünf Jahre als Kellner gearbeitet.', 'Ich habe 5 Jahre als Kellner gearbeitet.'],
       ['Ein Dutzend Eier.', '1 Dutzend Eier.'],
+      ['Ich habe eine Katze.', 'Ich habe 1 Katze.'],
+      ['Es ist ein Uhr.', 'Es ist 1 Uhr.'],
+      ['Das kostet tausend Euro.', 'Das kostet 1.000 Euro.'],
+      ['Zimmer einhunderteins.', 'Zimmer 101.'],
       ['Wir sind in der Königstraße.', 'Wir sind in der Königstrasse'],
     ] as const) assert.equal(compare(phrase, heard, 'de').score, 100, `${phrase} / ${heard}`);
     assert.ok(compare('Ich habe einen Bruder.', 'Ich habe eine Bruder.', 'de').score < 100);
