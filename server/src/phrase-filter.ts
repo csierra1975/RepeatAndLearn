@@ -1,5 +1,5 @@
-// What a phrase has to pass to be saved: first the lists of restricted words, then, if an administrator
-// has turned it on, a model that judges the whole sentence. The switch is kept in the database.
+// What a phrase has to pass to be saved: first the lists of restricted words, then, if
+// the superadministrator has turned it on, a model that judges the whole sentence. The switch is kept in the database.
 import type { FastifyInstance } from 'fastify';
 import type { Administrators } from './admin.js';
 import type { Db } from './db.js';
@@ -52,14 +52,14 @@ export function phraseFilter(db: Db, moderator: Moderator | null) {
 
 export type PhraseFilter = ReturnType<typeof phraseFilter>;
 
-export function phraseFilterRoutes(app: FastifyInstance, filter: PhraseFilter, { needAdmin }: Administrators) {
+export function phraseFilterRoutes(app: FastifyInstance, filter: PhraseFilter, { needSuperadmin }: Administrators) {
   // Public: the privacy page says who receives the phrases, only while they are sent.
   app.get('/api/phrase-filter', { config: { public: true } }, async () => ({
     provider: (await filter.active()) ? filter.provider : null,
   }));
 
   app.get('/api/admin/phrase-filter', async (request) => {
-    await needAdmin(request.userId);
+    await needSuperadmin(request.userId);
     return { provider: filter.provider, enabled: await filter.active() };
   });
 
@@ -67,7 +67,7 @@ export function phraseFilterRoutes(app: FastifyInstance, filter: PhraseFilter, {
     '/api/admin/phrase-filter',
     { schema: { body: { type: 'object', required: ['enabled'], additionalProperties: false, properties: { enabled: { type: 'boolean' } } } } },
     async (request, reply) => {
-      await needAdmin(request.userId);
+      await needSuperadmin(request.userId);
       await filter.turn(request.body.enabled);
       reply.code(204);
     },

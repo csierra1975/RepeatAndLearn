@@ -51,7 +51,7 @@ export interface AppOptions {
   secureCookie?: boolean;
   /** Emails of accounts that are always administrators, besides those made in the app. */
   admins?: string[];
-  /** Judges whether phrases are appropriate, once an administrator turns it on. */
+  /** Judges whether phrases are appropriate, once the superadministrator turns it on. */
   moderator?: Moderator | null;
   /** Behind a proxy such as Caddy: takes the visitor's address from it. */
   trustProxy?: boolean;

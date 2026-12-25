@@ -123,8 +123,9 @@ export class AdminPage {
   /** The tab and the search, from the address. */
   readonly ver = input<string>();
   readonly q = input<string>();
-  protected readonly tabs = TABS;
-  protected readonly current = computed(() => (TABS.some((tab) => tab.id === this.ver()) ? this.ver()! : 'usuarios'));
+  /** Setting up the app is only for the superadministrator. */
+  protected readonly tabs = TABS.filter((tab) => tab.id !== 'filtro' || inject(Session).profile()?.superadmin);
+  protected readonly current = computed(() => (this.tabs.some((tab) => tab.id === this.ver()) ? this.ver()! : 'usuarios'));
   protected readonly text = signal('');
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly books = signal<AdminBook[]>([]);

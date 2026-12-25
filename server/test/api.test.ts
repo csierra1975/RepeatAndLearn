@@ -272,9 +272,9 @@ describe('books', () => {
     assert.equal((await call('GET', '/api/books', cookie)).body.length, 1);
   });
 
-  it('asks the model about the phrases only once an administrator turns it on', async (t) => {
+  it('asks the model about the phrases only once the superadministrator turns it on', async (t) => {
     const admin = await register('frases-admin@example.com');
-    await db.query('UPDATE users SET admin = true WHERE email = $1', ['frases-admin@example.com']);
+    await db.query('UPDATE users SET superadmin = true WHERE email = $1', ['frases-admin@example.com']);
     const cookie = await register('frases@example.com');
     const { body: created } = await call('POST', '/api/books', cookie, { baseLanguage: 'es', phrases: ['Hola'] });
     const book = `/api/books/${created.bookId}`;
@@ -282,7 +282,11 @@ describe('books', () => {
 
     assert.equal((await add('Ojalá te mueras')).status, 200);
     assert.deepEqual(moderation.seen, []);
+    // Nor is it for an administrator, who only looks after what people publish.
+    await db.query('UPDATE users SET admin = true WHERE email = $1', ['frases@example.com']);
+    assert.equal((await call('GET', '/api/admin/phrase-filter', cookie)).status, 404);
     assert.equal((await call('PUT', '/api/admin/phrase-filter', cookie, { enabled: true })).status, 404);
+    await db.query('UPDATE users SET admin = false WHERE email = $1', ['frases@example.com']);
     assert.equal((await call('PUT', '/api/admin/phrase-filter', admin, { enabled: true })).status, 204);
     assert.equal((await call('GET', '/api/phrase-filter')).body.provider, 'Modelo de prueba');
 
