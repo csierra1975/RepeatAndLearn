@@ -304,7 +304,9 @@ input:not([type='file']), textarea, select {
   border: 1.5px solid var(--field); border-radius: 12px;
   background: var(--card); color: var(--ink); font: inherit;
 }
-input:user-invalid { border-color: var(--bad); }
+input:user-invalid, textarea:user-invalid, .unfilled input:not([type='checkbox']), :root .unfilled button.chip { border-color: var(--bad); }
+input:user-invalid:focus-visible, textarea:user-invalid:focus-visible, .unfilled :focus-visible { outline-color: var(--bad); }
+.unfilled > :is(span, legend) { color: var(--bad); }
 textarea { width: 100%; line-height: 1.6; resize: vertical; }
 input[type='file'] { max-width: 100%; font: inherit; font-size: 1rem; }
 
@@ -434,6 +436,7 @@ app-line-chart { display: block; }
 
 /* Cuaderno: rounded cards with a soft shadow, and keys that stand out from the page. */
 :root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation), a.button, a.link) { border-width: 0; box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); }
+:root[data-theme='cuaderno'] .unfilled button.chip { box-shadow: 0 0 0 1.5px var(--bad), 0 4px 0 var(--edge); }
 :root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation, .primary, .play, [aria-pressed='true']), a.button:not(.primary, .on, [aria-current='page']), a.link) { background: var(--card); }
 :root[data-theme='cuaderno'] :is(.trainer button.play, .advice .button) { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 var(--accent-edge); }
 :root[data-theme='cuaderno'] .trainer button.link { border-color: var(--line); color: var(--ink); }

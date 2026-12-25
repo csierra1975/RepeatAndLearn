@@ -5,6 +5,15 @@ import { BookTranslate } from '../book-translate';
 import { CourseHelp } from '../course-help';
 import { bookName, levelName } from '../book-name';
 
+type Missing = 'language' | 'title' | 'books';
+
+/** How to say that each part is missing, and the control that gets the focus. */
+const MISSING: Record<Missing, { text: string; control: string }> = {
+  language: { text: 'elegir el idioma', control: 'button.chip' },
+  title: { text: 'escribir un título', control: '[name=title]' },
+  books: { text: 'elegir al menos un libro', control: '.choice input' },
+};
+
 /** Creates an aprendizaje, or changes the title and books of the one in the address. */
 @Component({
   imports: [BookTranslate, CourseHelp, RouterLink],
@@ -15,7 +24,7 @@ import { bookName, levelName } from '../book-name';
       <app-course-help />
       <form class="stack" novalidate (submit)="save($event)">
         @if (!id()) {
-          <fieldset class="stack">
+          <fieldset class="stack" [class.unfilled]="lacks('language')" [attr.aria-describedby]="lacks('language') ? 'language-missing' : null">
             <legend>¿Qué idioma quieres aprender?</legend>
             <div class="row">
               @for (option of targets(); track option.code) {
@@ -23,11 +32,14 @@ import { bookName, levelName } from '../book-name';
                   (click)="choose(option.code)">{{ option.name }}</button>
               }
             </div>
+            @if (lacks('language')) { <p id="language-missing" class="error">Elige un idioma.</p> }
           </fieldset>
         }
-        <label class="field">
+        <label class="field" [class.unfilled]="lacks('title')">
           <span>Título</span>
-          <input name="title" maxlength="200" [value]="title()" (input)="title.set($any($event.target).value)" />
+          <input name="title" maxlength="200" aria-required="true" [attr.aria-invalid]="lacks('title') || null"
+            [value]="title()" (input)="title.set($any($event.target).value)" />
+          @if (lacks('title')) { <span class="error">Escribe un título.</span> }
         </label>
         <label class="inline">
           <span>Nivel</span>
@@ -35,8 +47,9 @@ import { bookName, levelName } from '../book-name';
             @for (option of levels; track option) { <option [value]="option" [selected]="option === level()">{{ levelName(option) }}</option> }
           </select>
         </label>
+        @if (lacks('books')) { <p id="books-missing" class="error">Elige al menos un libro.</p> }
         @for (group of groups(); track group.name) {
-          <fieldset class="stack">
+          <fieldset class="stack" [class.unfilled]="lacks('books')" [attr.aria-describedby]="lacks('books') ? 'books-missing' : null">
             <legend>{{ group.name }}</legend>
             @if (group.books.length > 1) {
               <button type="button" class="link back" (click)="toggleAll(group.books)">
@@ -77,7 +90,7 @@ import { bookName, levelName } from '../book-name';
             </ul>
           </div>
         }
-        <p role="alert" class="error">{{ error() }}</p>
+        <p role="alert" class="error">{{ missingText() || error() }}</p>
         <button class="primary start" [disabled]="busy()">
           {{ id() ? 'Guardar' : 'Crear el aprendizaje' }}
         </button>
@@ -114,6 +127,20 @@ export class CourseFormPage implements OnInit {
   private readonly situations = signal<Book[]>([]);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  /** What is still to be filled in. It is only marked once the person has tried to save. */
+  private readonly missing = computed(() => {
+    const missing: Missing[] = [];
+    if (!this.language()) missing.push('language');
+    if (!this.title().trim()) missing.push('title');
+    if (!this.id() && !this.chosen().size) missing.push('books');
+    return missing;
+  });
+  private readonly tried = signal(false);
+  protected readonly missingText = computed(() =>
+    this.tried() && this.missing().length
+      ? `Te falta ${new Intl.ListFormat('es').format(this.missing().map((part) => MISSING[part].text))}.`
+      : '',
+  );
   protected readonly name = bookName;
   protected readonly levelName = levelName;
   protected readonly targets = computed(() =>
@@ -130,6 +157,10 @@ export class CourseFormPage implements OnInit {
   private readonly before = signal<ReadonlySet<string>>(new Set());
   protected readonly untranslated = computed(() => this.own().filter((book) => !this.available(book)));
   protected readonly languageName = computed(() => this.session.languageName(this.language()).toLowerCase());
+
+  protected lacks(part: Missing) {
+    return this.tried() && this.missing().includes(part);
+  }
 
   /** Whether a book has something in the language to learn. The ready-made ones always can be chosen. */
   private available(book: Book) {
@@ -227,12 +258,15 @@ export class CourseFormPage implements OnInit {
     event.preventDefault();
     const id = this.id();
     const bookIds = [...this.chosen()];
-    const missing = [
-      !this.language() && 'elegir el idioma',
-      !this.title().trim() && 'escribir un título',
-      !id && !bookIds.length && 'elegir al menos un libro',
-    ].filter(Boolean);
-    if (missing.length) return this.error.set(`Te falta ${new Intl.ListFormat('es').format(missing as string[])}.`);
+    this.tried.set(true);
+    const [first] = this.missing();
+    if (first) {
+      this.error.set('');
+      const control = (event.target as HTMLFormElement).querySelector<HTMLElement>(MISSING[first].control);
+      control?.focus({ preventScroll: true });
+      control?.scrollIntoView({ block: 'center' });
+      return;
+    }
     if (id && !bookIds.length) return this.emptyDialog().nativeElement.showModal();
     const level = this.level();
     void this.run(async () => {
