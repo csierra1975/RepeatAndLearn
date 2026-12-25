@@ -791,7 +791,7 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
 .row.book-actions { gap: 10px; }
 .book-actions :is(button, .button) { flex: 1 1 auto; padding: 0 12px; }
 /* Deleting takes only the room it needs, so it does not stand out over the rest. */
-@media (min-width: 701px) { .book-actions app-book-delete > button { flex-grow: 0; } }
+@media (min-width: 701px) { .book-actions button.danger:not(.primary) { flex-grow: 0; } }
 
 /* Inside a card, the cards of books stand out by their background. */
 .panel .progress-card:not(.marcha, .repasado, .superado), .panel .market-card { background: var(--bg); }
