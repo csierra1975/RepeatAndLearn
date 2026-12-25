@@ -6,7 +6,9 @@ import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import type { Phrase } from './format.js';
 import type { Moderator } from './moderation.js';
-import { checkWords, refuse } from './restricted.js';
+import { checkWords, refuse, restrictedWord } from './restricted.js';
+import { record } from './moderation-records.js';
+import { readSetting, saveSetting } from './settings.js';
 
 const SETTING = 'phrase-filter';
 const BATCH = 32;
@@ -14,8 +16,7 @@ const BATCH = 32;
 export function phraseFilter(db: Db, moderator: Moderator | null) {
   async function active() {
     if (!moderator) return false;
-    const { rows } = await db.query('SELECT value FROM settings WHERE name = $1', [SETTING]);
-    return rows[0]?.value === true;
+    return (await readSetting(db, SETTING)) === true;
   }
 
   return {
@@ -23,11 +24,30 @@ export function phraseFilter(db: Db, moderator: Moderator | null) {
     active,
     async turn(on: boolean) {
       if (on && !moderator) throw new AppError(400, 'Antes hay que configurar un proveedor en el servidor (MODERATION_PROVIDER).');
-      await db.query(
-        `INSERT INTO settings (name, value) VALUES ($1, to_jsonb($2::boolean))
-         ON CONFLICT (name) DO UPDATE SET value = excluded.value`,
-        [SETTING, on],
-      );
+      await saveSetting(db, SETTING, on);
+    },
+    /**
+     * The same for what others read besides phrases: names, descriptions and reviews. `languages` are those
+     * it is likely to be written in.
+     */
+    async checkText(languages: string[], ...texts: string[]) {
+      const written = texts.filter(Boolean);
+      const refused = (word?: string) =>
+        new AppError(400, `Este texto no es apropiado para el contenido de la aplicación${word ? `, por «${word}»` : ''}. Cámbialo y vuelve a intentarlo.`);
+      for (const text of written) {
+        for (const lang of new Set(languages)) {
+          const word = restrictedWord(lang, text);
+          if (word) throw refused(word);
+        }
+      }
+      if (!written.length || !(await active())) return;
+      let flagged: boolean[] = [];
+      try {
+        flagged = await moderator!.flagged(written);
+      } catch (error) {
+        console.error('Texts saved without being judged:', error);
+      }
+      if (flagged.some(Boolean)) throw refused();
     },
     /** Refuses the phrases that are not appropriate. Not to be called inside a transaction: it can take seconds. */
     async check(phrases: Phrase[]) {
@@ -52,7 +72,7 @@ export function phraseFilter(db: Db, moderator: Moderator | null) {
 
 export type PhraseFilter = ReturnType<typeof phraseFilter>;
 
-export function phraseFilterRoutes(app: FastifyInstance, filter: PhraseFilter, { needSuperadmin }: Administrators) {
+export function phraseFilterRoutes(app: FastifyInstance, db: Db, filter: PhraseFilter, { needSuperadmin }: Administrators) {
   // Public: the privacy page says who receives the phrases, only while they are sent.
   app.get('/api/phrase-filter', { config: { public: true } }, async () => ({
     provider: (await filter.active()) ? filter.provider : null,
@@ -69,6 +89,7 @@ export function phraseFilterRoutes(app: FastifyInstance, filter: PhraseFilter, {
     async (request, reply) => {
       await needSuperadmin(request.userId);
       await filter.turn(request.body.enabled);
+      await record(db, request.userId, request.body.enabled ? 'filter-on' : 'filter-off');
       reply.code(204);
     },
   );

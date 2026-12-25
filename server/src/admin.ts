@@ -3,6 +3,8 @@ import type { FastifyInstance } from 'fastify';
 import type { Db, Tx } from './db.js';
 import { AppError } from './errors.js';
 import { cleanText } from './format.js';
+import { record } from './moderation-records.js';
+import { maxBooks, saveSetting } from './settings.js';
 
 const PAGE = 30;
 
@@ -94,7 +96,7 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       if (admin !== undefined) await needSuperadmin(request.userId);
       // So nobody locks themselves out.
       if (id === request.userId) throw new AppError(400, 'No puedes cambiar tus propios permisos.');
-      const { rows } = await db.query('SELECT 1 FROM users WHERE id = $1', [id]);
+      const { rows } = await db.query('SELECT blocked_at IS NOT NULL AS blocked FROM users WHERE id = $1', [id]);
       if (!rows[0]) throw new AppError(404, 'Esa cuenta ya no está.');
       const target = await roles(id);
       if (target.superadmin) throw new AppError(400, 'A un superadministrador no se le puede cambiar desde aquí.');
@@ -108,20 +110,62 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
          WHERE id = $1`,
         [id, admin ?? null, blocked ?? null],
       );
+      if (admin !== undefined && admin !== target.admin) await record(db, request.userId, admin ? 'admin-on' : 'admin-off', { userId: id });
+      if (blocked !== undefined && blocked !== rows[0].blocked) await record(db, request.userId, blocked ? 'block' : 'unblock', { userId: id });
       reply.code(204);
     },
   );
+
+  // How the app is set up, besides the filter of the phrases.
+  app.get('/api/admin/settings', async (request) => {
+    await needSuperadmin(request.userId);
+    return { maxBooks: await maxBooks(db) };
+  });
+
+  app.put<{ Body: { maxBooks: number } }>(
+    '/api/admin/settings',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['maxBooks'],
+          additionalProperties: false,
+          properties: { maxBooks: { type: 'integer', minimum: 1, maximum: 1000 } },
+        },
+      },
+    },
+    async (request, reply) => {
+      await needSuperadmin(request.userId);
+      const value = request.body.maxBooks;
+      if (value !== (await maxBooks(db))) {
+        await saveSetting(db, 'max-books', value);
+        await record(db, request.userId, 'max-books', { detail: String(value) });
+      }
+      reply.code(204);
+    },
+  );
+
+  app.get<{ Querystring: { page: number } }>('/api/admin/history', { schema: { querystring: listQuery } }, async (request) => {
+    await needSuperadmin(request.userId);
+    const { rows } = await db.query(
+      `SELECT h.id::int AS id, h.action, h.detail, h.created_at AS at, a.email AS actor, u.email AS target
+       FROM admin_actions h LEFT JOIN users a ON a.id = h.actor_id LEFT JOIN users u ON u.id = h.user_id
+       ORDER BY h.id DESC LIMIT $1 OFFSET $2`,
+      [PAGE + 1, (request.query.page - 1) * PAGE],
+    );
+    return { actions: rows.slice(0, PAGE), more: rows.length > PAGE };
+  });
 
   // Every book that has been published, also those its author or an administrator has taken out.
   app.get<List>('/api/admin/books', { schema: { querystring: listQuery } }, async (request) => {
     await needAdmin(request.userId);
     const { rows } = await db.query(
       `SELECT m.id AS "marketId", m.title, m.description, m.published, m.removed, m.phrase_count AS "phraseCount",
-         u.public_name AS author, u.email AS "authorEmail"
+         u.public_name AS author, u.email AS "authorEmail", m.author_id = $4 AS own
        FROM market_books m JOIN users u ON u.id = m.author_id
        WHERE lower(m.title) LIKE $1 OR lower(u.public_name) LIKE $1 OR u.email LIKE $1
        ORDER BY m.updated_at DESC, m.id LIMIT $2 OFFSET $3`,
-      [pattern(request.query.q), PAGE + 1, (request.query.page - 1) * PAGE],
+      [pattern(request.query.q), PAGE + 1, (request.query.page - 1) * PAGE, request.userId],
     );
     return { books: rows.slice(0, PAGE), more: rows.length > PAGE };
   });

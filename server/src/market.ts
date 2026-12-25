@@ -9,6 +9,8 @@ import { AppError } from './errors.js';
 import { LEVELS, cleanText } from './format.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
+import { needNotHidden, record, rememberHidden, type Action } from './moderation-records.js';
+import type { PhraseFilter } from './phrase-filter.js';
 import type { TranslationQueue } from './translations.js';
 
 export const KINDS = ['personalizado', 'situacion'] as const;
@@ -186,9 +188,11 @@ export interface MarketOptions {
   mailer: Mailer;
   /** Public address of the app, for the link in those emails. */
   appUrl: string;
+  /** Judges what others will read. */
+  filter: PhraseFilter;
 }
 
-export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, { admins, mailer, appUrl }: MarketOptions) {
+export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, { admins, mailer, appUrl, filter }: MarketOptions) {
   const { isAdmin, needAdmin } = admins;
   // Each one is an email to every administrator.
   const reports = limiter(10, 24 * 60, 'Has enviado muchas denuncias hoy. Las miraremos; puedes enviar más mañana.');
@@ -315,11 +319,20 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     return { listing: { ...shown, changes, levelChanged: shown.level !== book.level }, blocked };
   }
 
+  /** The name, description or review a person writes, and their public name if it comes with it. */
+  async function checkTexts(userId: string, bookLanguage: string, ...texts: (string | undefined)[]) {
+    const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [userId]);
+    await filter.checkText([rows[0].base, bookLanguage], ...texts.map((text) => cleanText(text ?? '')));
+  }
+
   /** Puts in the market the book as it is now. Reviews stay, also after it has been unpublished. */
-  async function publishContent(tx: Tx, marketId: string, book: { id: string; level: string }) {
-    const { rows } = await tx.query('SELECT content, level FROM market_books WHERE id = $1 FOR UPDATE', [marketId]);
+  async function publishContent(
+    tx: Tx, userId: string, marketId: string, book: { id: string; level: string; baseLanguage: string }, title?: string,
+  ) {
+    const { rows } = await tx.query('SELECT title, content, level FROM market_books WHERE id = $1 FOR UPDATE', [marketId]);
     const phrases = await currentPhrases(tx, book.id);
     checkPhrases(phrases);
+    await needNotHidden(tx, userId, { title: title ?? rows[0].title, baseLanguage: book.baseLanguage, content: phrases });
     const { added, changed, removed } = compare(rows[0].content, phrases, true);
     if (!added.length && !changed.length && !removed.length && rows[0].level === book.level) return;
     await tx.query(
@@ -348,6 +361,9 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     async (request) => {
       const { title, description } = checkDetails(request.body);
       const { kind, publicName } = request.body;
+      const own = await ownBook(db, request.userId, request.params.id);
+      await needCanPublish(db, request.userId);
+      await checkTexts(request.userId, own.baseLanguage, title, description, publicName);
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         await needCanPublish(tx, request.userId);
@@ -362,7 +378,8 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         const before = rows[0];
         if (before?.removed) throw new AppError(403, 'Este libro está oculto en el market mientras se revisa: no se puede volver a publicar.');
         if (before) {
-          if (!before.published) await publishContent(tx, before.id, book);
+          if (!before.published) await publishContent(tx, request.userId, before.id, book, title);
+          else await needNotHidden(tx, request.userId, { title, baseLanguage: book.baseLanguage, content: [] });
           await tx.query('UPDATE market_books SET title = $2, description = $3, kind = $4, published = true WHERE id = $1', [
             before.id, title, description, kind,
           ]);
@@ -370,6 +387,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         }
         const phrases = await currentPhrases(tx, book.id);
         checkPhrases(phrases);
+        await needNotHidden(tx, request.userId, { title, baseLanguage: book.baseLanguage, content: phrases });
         await tx.query(
           `INSERT INTO market_books (book_id, author_id, title, description, kind, level, base_language, content, phrase_count, languages)
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
@@ -392,7 +410,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     await transaction(db, async (tx) => {
       await needCanPublish(tx, request.userId);
       const { book, marketId } = await published(tx, request.userId, request.params.id);
-      await publishContent(tx, marketId, book);
+      await publishContent(tx, request.userId, marketId, book);
     });
     return ownListing(request.userId, request.params.id);
   });
@@ -512,6 +530,8 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     async (request, reply) => {
       const found = await listing(request.userId, request.params.id);
       if (found.author_id === request.userId) throw new AppError(403, 'No puedes valorar tu propio libro.');
+      await needCanPublish(db, request.userId);
+      await checkTexts(request.userId, found.base_language, request.body.comment, request.body.publicName);
       await transaction(db, async (tx) => {
         const { rows } = await tx.query(
           `SELECT coalesce((SELECT market_version FROM books WHERE market_id = $1 AND owner_id = $2),
@@ -604,16 +624,17 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
   app.get('/api/market-reports', async (request) => {
     await needAdmin(request.userId);
     const { rows } = await db.query(
-      `SELECT m.id AS "marketId", NULL AS "reviewId", m.title, a.public_name AS author, a.email AS "authorEmail", m.description AS text, m.removed,
+      `SELECT m.id AS "marketId", NULL AS "reviewId", m.title, a.public_name AS author, a.email AS "authorEmail", m.description AS text, m.removed, m.author_id = $1 AS own,
          (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL) AS reasons
        FROM market_books m JOIN users a ON a.id = m.author_id
        WHERE m.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL)
        UNION ALL
-       SELECT m.id, v.id::text, m.title, u.public_name, u.email, v.comment, v.removed,
+       SELECT m.id, v.id::text, m.title, u.public_name, u.email, v.comment, v.removed, v.user_id = $1,
          (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.review_id = v.id)
        FROM market_reviews v JOIN market_books m ON m.id = v.market_id JOIN users u ON u.id = v.user_id
        WHERE v.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.review_id = v.id)
        ORDER BY removed, title`,
+      [request.userId],
     );
     return rows;
   });
@@ -638,9 +659,26 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     async (request, reply) => {
       await needAdmin(request.userId);
       const { marketId, reviewId, remove } = request.body;
+      const { superadmin } = await admins.roles(request.userId);
       await transaction(db, async (tx) => {
-        if (reviewId) await tx.query('UPDATE market_reviews SET removed = $3 WHERE id = $1 AND market_id = $2', [reviewId, marketId, remove]);
-        else await tx.query('UPDATE market_books SET removed = $2 WHERE id = $1', [marketId, remove]);
+        const { rows } = reviewId
+          ? await tx.query(
+              `SELECT v.user_id AS owner, v.removed, m.title FROM market_reviews v JOIN market_books m ON m.id = v.market_id
+               WHERE v.id = $1 AND v.market_id = $2 FOR UPDATE OF v`,
+              [reviewId, marketId],
+            )
+          : await tx.query('SELECT author_id AS owner, removed, title FROM market_books WHERE id = $1 FOR UPDATE', [marketId]);
+        const target = rows[0];
+        if (!target) return;
+        // Nobody decides about their own, except who has nobody above.
+        if (target.owner === request.userId && !superadmin) throw new AppError(403, 'Es tuyo: lo tiene que decidir otra persona que administre.');
+        if (reviewId) await tx.query('UPDATE market_reviews SET removed = $2 WHERE id = $1', [reviewId, remove]);
+        else {
+          await tx.query('UPDATE market_books SET removed = $2 WHERE id = $1', [marketId, remove]);
+          await rememberHidden(tx, marketId, remove);
+        }
+        const done = remove ? 'hidden' : target.removed ? 'shown' : 'kept';
+        await record(tx, request.userId, `${reviewId ? 'review' : 'book'}-${done}` as Action, { userId: target.owner, detail: target.title });
         await tx.query('DELETE FROM market_reports WHERE market_id = $1 AND review_id IS NOT DISTINCT FROM $2::bigint', [marketId, reviewId ?? null]);
       });
       reply.code(204);

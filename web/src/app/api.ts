@@ -555,6 +555,8 @@ export interface Report {
   text: string;
   removed: boolean;
   reasons: string[];
+  /** About the person looking. */
+  own: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -614,6 +616,18 @@ export interface AdminBook {
   phraseCount: number;
   author: string | null;
   authorEmail: string;
+  own: boolean;
+}
+
+/** A line of the history of the administration. */
+export interface AdminAction {
+  id: number;
+  action: string;
+  detail: string;
+  at: string;
+  /** Null when that account has been deleted. */
+  actor: string | null;
+  target: string | null;
 }
 
 export interface PhraseFilter {
@@ -632,6 +646,10 @@ export class Administration {
     firstValueFrom(this.http.patch(`/api/admin/users/${id}`, changes));
   phraseFilter = () => firstValueFrom(this.http.get<PhraseFilter>('/api/admin/phrase-filter'));
   turnPhraseFilter = (enabled: boolean) => firstValueFrom(this.http.put('/api/admin/phrase-filter', { enabled }));
+  settings = () => firstValueFrom(this.http.get<{ maxBooks: number }>('/api/admin/settings'));
+  saveSettings = (maxBooks: number) => firstValueFrom(this.http.put('/api/admin/settings', { maxBooks }));
+  history = (page: number) =>
+    firstValueFrom(this.http.get<{ actions: AdminAction[]; more: boolean }>('/api/admin/history', { params: { page } }));
   books = (q: string, page: number) =>
     firstValueFrom(this.http.get<{ books: AdminBook[]; more: boolean }>('/api/admin/books', { params: { q, page } }));
 }

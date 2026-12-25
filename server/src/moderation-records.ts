@@ -1,0 +1,74 @@
+// What has to be remembered when somebody deletes what was hidden or their blocked account, and who
+// decided what. Emails are kept only as fingerprints.
+import { createHash } from 'node:crypto';
+import type { Db, Tx } from './db.js';
+import { AppError } from './errors.js';
+import { phraseKey } from './format.js';
+
+const fingerprint = (text: string) => createHash('sha256').update(text).digest('hex');
+
+export type Action =
+  | 'block' | 'unblock' | 'admin-on' | 'admin-off'
+  | 'book-hidden' | 'book-shown' | 'book-kept' | 'review-hidden' | 'review-shown' | 'review-kept'
+  | 'filter-on' | 'filter-off' | 'max-books';
+
+/** Adds a line to the history of the administration. */
+export async function record(db: Db | Tx, actorId: string, action: Action, about: { userId?: string; detail?: string } = {}) {
+  await db.query('INSERT INTO admin_actions (actor_id, action, user_id, detail) VALUES ($1, $2, $3, $4)', [
+    actorId, action, about.userId ?? null, about.detail ?? '',
+  ]);
+}
+
+/** Called before an account goes: a block stays with its email. */
+export async function rememberBlock(db: Db | Tx, userId: string) {
+  const { rows } = await db.query('SELECT email FROM users WHERE id = $1 AND blocked_at IS NOT NULL', [userId]);
+  if (rows[0]) await db.query('INSERT INTO blocked_emails (email_hash) VALUES ($1) ON CONFLICT DO NOTHING', [fingerprint(rows[0].email)]);
+}
+
+/** Called when an account is made: blocks it again if that email was blocked. */
+export async function restoreBlock(db: Db | Tx, userId: string, email: string) {
+  const { rowCount } = await db.query('DELETE FROM blocked_emails WHERE email_hash = $1', [fingerprint(email)]);
+  if (rowCount) await db.query('UPDATE users SET blocked_at = now() WHERE id = $1', [userId]);
+}
+
+const titleKey = (title: string) => fingerprint(phraseKey(title));
+const phraseKeys = (content: { text: Record<string, string> }[], base: string) =>
+  [...new Set(content.flatMap(({ text }) => (text[base] ? [fingerprint(phraseKey(text[base]))] : [])))];
+
+/** Keeps enough of a hidden book to know it again, also after it has been deleted; or forgets it. */
+export async function rememberHidden(tx: Tx, marketId: string, hidden: boolean) {
+  await tx.query('DELETE FROM hidden_books WHERE market_id = $1', [marketId]);
+  if (!hidden) return;
+  const { rows } = await tx.query(
+    `SELECT m.title, m.base_language AS base, m.content, u.email FROM market_books m JOIN users u ON u.id = m.author_id WHERE m.id = $1`,
+    [marketId],
+  );
+  const book = rows[0];
+  if (!book) return;
+  await tx.query('INSERT INTO hidden_books (market_id, email_hash, title_hash, phrase_hashes) VALUES ($1, $2, $3, $4)', [
+    marketId, fingerprint(book.email), titleKey(book.title), phraseKeys(book.content, book.base),
+  ]);
+}
+
+/** Refuses to publish again, as another book, what has been hidden: the same name or half of its phrases. */
+export async function needNotHidden(
+  tx: Tx,
+  userId: string,
+  book: { title: string; baseLanguage: string; content: { text: Record<string, string> }[] },
+) {
+  const { rows } = await tx.query(
+    `SELECT h.title_hash AS title, h.phrase_hashes AS phrases FROM hidden_books h
+     JOIN users u ON u.id = $1 AND h.email_hash = encode(sha256(convert_to(u.email, 'UTF8')), 'hex')`,
+    [userId],
+  );
+  const title = titleKey(book.title);
+  const phrases = phraseKeys(book.content, book.baseLanguage);
+  const same = rows.some((hidden: { title: string; phrases: string[] }) => {
+    if (hidden.title === title) return true;
+    const known = new Set(hidden.phrases);
+    const shared = phrases.filter((phrase) => known.has(phrase)).length;
+    // Adding other phrases, or taking some out, does not make it another book.
+    return shared >= Math.min(3, known.size) && (shared * 2 >= phrases.length || shared * 2 >= known.size);
+  });
+  if (same) throw new AppError(403, 'Ese libro es como uno tuyo que está oculto mientras se revisa: no se puede publicar.');
+}

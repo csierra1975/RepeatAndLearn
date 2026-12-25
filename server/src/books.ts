@@ -3,6 +3,7 @@ import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { limiter } from './limits.js';
+import { maxBooks } from './settings.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
 import { markPhrases } from './notebook.js';
@@ -42,9 +43,6 @@ interface Book {
   /** Taken from the market: the person has it, but cannot change its phrases. */
   copied: boolean;
 }
-
-/** Books an account can have, its own and those of the market. */
-const MAX_BOOKS = 300;
 
 const BOOK_COLUMNS = `b.id, b.collection, b.title, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
   b.closed, b.targets, b.owner_id IS NULL AS standard, b.copied`;
@@ -109,7 +107,10 @@ async function collectionName(db: Db | Tx, userId: string, name: string): Promis
 /** Whether there is room for one more book. */
 export async function needRoom(tx: Tx, userId: string) {
   const { rows } = await tx.query('SELECT count(*)::int AS total FROM books WHERE owner_id = $1', [userId]);
-  if (rows[0].total >= MAX_BOOKS) throw new AppError(400, `Ya tienes ${MAX_BOOKS} libros, que es el máximo. Borra alguno para añadir otro.`);
+  const max = await maxBooks(tx);
+  if (rows[0].total >= max) {
+    throw new AppError(400, `Ya tienes ${rows[0].total} libros y el máximo es ${max}. Borra alguno para añadir otro.`);
+  }
 }
 
 type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied'> & { closed?: boolean; targets?: string[] };

@@ -1,18 +1,38 @@
+import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, errorMessage } from '../api';
+import { AdminAction, AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, errorMessage } from '../api';
 import { Reports } from '../reports';
 
 const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
   { id: 'libros', name: 'Libros' },
   { id: 'denuncias', name: 'Denuncias' },
-  { id: 'filtro', name: 'Filtro' },
+  { id: 'historial', name: 'Historial' },
+  { id: 'configuracion', name: 'Configuración' },
 ];
+/** What only the superadministrator sees. */
+const SUPERADMIN_TABS = ['historial', 'configuracion'];
+
+const ACTIONS: Record<string, string> = {
+  block: 'Bloqueó una cuenta',
+  unblock: 'Desbloqueó una cuenta',
+  'admin-on': 'Hizo administrador',
+  'admin-off': 'Quitó el permiso de administrador',
+  'book-hidden': 'Ocultó un libro',
+  'book-shown': 'Volvió a mostrar un libro',
+  'book-kept': 'Dejó un libro denunciado como estaba',
+  'review-hidden': 'Ocultó una reseña',
+  'review-shown': 'Volvió a mostrar una reseña',
+  'review-kept': 'Dejó una reseña denunciada como estaba',
+  'filter-on': 'Activó el filtro de frases',
+  'filter-off': 'Desactivó el filtro de frases',
+  'max-books': 'Cambió el máximo de libros por persona',
+};
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
 @Component({
-  imports: [Reports, RouterLink],
+  imports: [DatePipe, Reports, RouterLink],
   template: `
     <div class="page narrow-page">
       <a class="button go-back" routerLink="/cuenta">Volver a mi cuenta</a>
@@ -25,7 +45,39 @@ const TABS = [
       </nav>
       @if (current() === 'denuncias') {
         <app-reports />
-      } @else if (current() === 'filtro') {
+      } @else if (current() === 'historial') {
+        <p role="alert" class="error">{{ error() }}</p>
+        <ul class="entries">
+          @for (entry of history(); track entry.id) {
+            <li>
+              <div class="stack grow">
+                <strong>{{ actions[entry.action] ?? entry.action }}{{ entry.detail ? ': ' + entry.detail : '' }}</strong>
+                @if (entry.target) { <span>{{ entry.target }}</span> }
+                <span class="hint">{{ entry.at | date: 'd/M/yyyy, H:mm' }} · {{ entry.actor ?? 'Cuenta borrada' }}</span>
+              </div>
+            </li>
+          } @empty {
+            @if (!busy()) { <li>Todavía no hay nada anotado.</li> }
+          }
+        </ul>
+        @if (more()) { <button type="button" class="start" [disabled]="busy()" (click)="load(true)">Ver más</button> }
+      } @else if (current() === 'configuracion') {
+        <p role="alert" class="error">{{ error() }}</p>
+        <section class="stack" aria-labelledby="books-title">
+          <h2 id="books-title">Libros por persona</h2>
+          @if (maxBooks(); as max) {
+            <form class="stack" (submit)="saveMaxBooks($event)">
+              <label class="field">
+                <span>Máximo de libros que puede tener una persona, contando los que añade del market</span>
+                <input name="max" type="number" inputmode="numeric" min="1" max="1000" required [value]="max" (input)="saved.set(false)" />
+              </label>
+              <p class="hint">Si alguien ya tiene más, los conserva, pero no puede añadir otros.</p>
+              <button class="primary start" [disabled]="busy()">Guardar</button>
+              <p role="status">{{ saved() ? 'Guardado.' : '' }}</p>
+            </form>
+          }
+        </section>
+        <h2>Filtro de frases</h2>
         <p>Las palabrotas y los insultos se bloquean siempre. Este segundo filtro pregunta además a un modelo si cada frase es apropiada, aunque no lleve ninguna mala palabra.</p>
         <p role="alert" class="error">{{ error() }}</p>
         @if (filter(); as state) {
@@ -34,7 +86,7 @@ const TABS = [
               <input type="checkbox" [checked]="state.enabled" [disabled]="busy()" (change)="turn($any($event.target))" />
               <span>Revisar las frases con {{ state.provider }}</span>
             </label>
-            <p class="hint">Al activarlo, las frases que se añaden o se corrigen se envían a ese proveedor, y la página de privacidad lo dice.</p>
+            <p class="hint">Al activarlo, las frases que se añaden o se corrigen, y lo que se publica en el market, se envían a ese proveedor, y la página de privacidad lo dice.</p>
           } @else {
             <p class="callout">Está desactivado. Para poder activarlo hay que configurar antes un proveedor en el servidor, con la variable MODERATION_PROVIDER.</p>
           }
@@ -100,9 +152,13 @@ const TABS = [
                   <div class="row">
                     <a class="link" [routerLink]="['/market', book.marketId]">Ver el libro</a>
                     <a class="link" routerLink="/admin" [queryParams]="{ q: book.authorEmail }">Ver su cuenta</a>
-                    <button type="button" [class.primary]="!book.removed" [disabled]="busy()" (click)="remove(book, !book.removed)">
-                      {{ book.removed ? 'Volver a mostrar' : 'Ocultar del market' }}
-                    </button>
+                    @if (book.own && !session.profile()?.superadmin) {
+                      <span class="hint">Es tuyo: lo tiene que decidir otra persona.</span>
+                    } @else {
+                      <button type="button" [class.primary]="!book.removed" [disabled]="busy()" (click)="remove(book, !book.removed)">
+                        {{ book.removed ? 'Volver a mostrar' : 'Ocultar del market' }}
+                      </button>
+                    }
                   </div>
                 </div>
               </li>
@@ -124,12 +180,16 @@ export class AdminPage {
   readonly ver = input<string>();
   readonly q = input<string>();
   /** Setting up the app is only for the superadministrator. */
-  protected readonly tabs = TABS.filter((tab) => tab.id !== 'filtro' || inject(Session).profile()?.superadmin);
+  protected readonly tabs = TABS.filter((tab) => !SUPERADMIN_TABS.includes(tab.id) || inject(Session).profile()?.superadmin);
   protected readonly current = computed(() => (this.tabs.some((tab) => tab.id === this.ver()) ? this.ver()! : 'usuarios'));
   protected readonly text = signal('');
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly books = signal<AdminBook[]>([]);
   protected readonly filter = signal<PhraseFilter | null>(null);
+  protected readonly history = signal<AdminAction[]>([]);
+  protected readonly maxBooks = signal<number | null>(null);
+  protected readonly saved = signal(false);
+  protected readonly actions = ACTIONS;
   protected readonly more = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -160,13 +220,16 @@ export class AdminPage {
   protected async load(next = false) {
     const tab = this.current();
     if (tab === 'denuncias') return;
-    if (tab === 'filtro') {
+    if (tab === 'configuracion') {
       // An answer on its way for another tab no longer counts.
       this.asked++;
       this.busy.set(false);
       this.error.set('');
+      this.saved.set(false);
       try {
-        this.filter.set(await this.admin.phraseFilter());
+        const [filter, settings] = await Promise.all([this.admin.phraseFilter(), this.admin.settings()]);
+        this.filter.set(filter);
+        this.maxBooks.set(settings.maxBooks);
       } catch (error) {
         this.error.set(errorMessage(error));
       }
@@ -177,7 +240,12 @@ export class AdminPage {
     this.busy.set(true);
     this.error.set('');
     try {
-      if (tab === 'usuarios') {
+      if (tab === 'historial') {
+        const found = await this.admin.history(page);
+        if (asked !== this.asked) return;
+        this.history.update((history) => (next ? [...history, ...found.actions] : found.actions));
+        this.more.set(found.more);
+      } else if (tab === 'usuarios') {
         const found = await this.admin.users(this.text(), page);
         if (asked !== this.asked) return;
         this.users.update((users) => (next ? [...users, ...found.users] : found.users));
@@ -219,6 +287,22 @@ export class AdminPage {
         throw error;
       }
     });
+  }
+
+  protected async saveMaxBooks(event: Event) {
+    event.preventDefault();
+    const max = Number(new FormData(event.target as HTMLFormElement).get('max'));
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await this.admin.saveSettings(max);
+      this.maxBooks.set(max);
+      this.saved.set(true);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected change(user: AdminUser, changes: { admin?: boolean; blocked?: boolean }) {
