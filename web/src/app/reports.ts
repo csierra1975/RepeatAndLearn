@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Market, Report, errorMessage } from './api';
+import { Market, Report, Session, errorMessage } from './api';
 
 /** What people have reported in the market and what has been taken down. */
 @Component({
@@ -22,9 +22,11 @@ import { Market, Report, errorMessage } from './api';
                 <a class="link start" routerLink="/admin" [queryParams]="{ q: report.authorEmail }">Ver la cuenta de {{ report.authorEmail }}</a>
                 @if (report.text) { <p>{{ report.text }}</p> }
                 @for (reason of report.reasons; track $index) { <p class="hint">Denuncia: {{ reason }}</p> }
+                @if (report.own && !session.profile()?.superadmin) { <p class="hint">Es tuyo: lo tiene que decidir otra persona.</p> }
                 <div class="row">
                   @if (!report.reviewId) { <a class="link" [routerLink]="['/market', report.marketId]">Ver el libro</a> }
-                  @if (report.removed) {
+                  @if (report.own && !session.profile()?.superadmin) {
+                  } @else if (report.removed) {
                     <button type="button" (click)="settle(report, false)">Volver a mostrar</button>
                   } @else {
                     <button type="button" class="primary" (click)="settle(report, true)">Ocultar</button>
@@ -43,6 +45,7 @@ import { Market, Report, errorMessage } from './api';
 })
 export class Reports {
   private readonly market = inject(Market);
+  protected readonly session = inject(Session);
   protected readonly reports = signal<Report[] | null>(null);
   protected readonly error = signal('');
 

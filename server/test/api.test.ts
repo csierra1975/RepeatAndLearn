@@ -25,6 +25,8 @@ const moderator = {
 before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
   await db.query('DELETE FROM users');
+  // What outlives the accounts.
+  await db.query('TRUNCATE hidden_books, blocked_emails, admin_actions, settings');
   // Books of situations have no owner, and translations made for them in an earlier run would stay.
   await db.query('DELETE FROM books WHERE owner_id IS NULL');
   // A fake voice: the real one needs Piper and its models.
@@ -266,11 +268,11 @@ describe('sessions and limits', () => {
 
     await db.query(
       `INSERT INTO books (owner_id, collection, level, base_language, phrases_per_page)
-       SELECT id, 'Muchos', 'medio', 'es', 25 FROM users, generate_series(1, 300) WHERE email = 'mucho@example.com'`,
+       SELECT id, 'Muchos', 'medio', 'es', 25 FROM users, generate_series(1, 50) WHERE email = 'mucho@example.com'`,
     );
     const full = await call('POST', '/api/books', cookie, newBook(['Hola']));
     assert.equal(full.status, 400);
-    assert.match(full.body.message, /300 libros/);
+    assert.match(full.body.message, /máximo es 50/);
   });
 });
 
@@ -1422,5 +1424,139 @@ describe('the market', () => {
     const copy = (await call('GET', `/api/books/${copyId}`, ben)).body;
     assert.deepEqual([copy.copied, copy.author, copy.phraseCount], [true, null, 3]);
     assert.equal((await call('DELETE', `/api/books/${copyId}`, ben)).status, 204);
+  });
+});
+
+describe('configuration and moderation', () => {
+  const signIn = async (email: string) => {
+    const { response } = await call('POST', '/api/auth/login', undefined, { email, password });
+    return `session=${response.cookies.find((c) => c.name === 'session')!.value}`;
+  };
+  const account = async (email: string) => (await call('GET', `/api/admin/users?q=${email}`, boss)).body.users[0];
+  const publish = (cookie: string, bookId: string, title: string, extra = {}) =>
+    call('PUT', `/api/books/${bookId}/market`, cookie, { title, description: 'Frases de viaje', kind: 'personalizado', ...extra });
+  const makeBook = async (cookie: string, phrases: string[]) => {
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(phrases))).body;
+    await translated(cookie, bookId, 'en');
+    return bookId as string;
+  };
+  const marketIdOf = async (cookie: string, bookId: string) => (await call('GET', `/api/books/${bookId}/market`, cookie)).body.listing.id;
+  const PHRASES = ['Billete de ida', 'Billete de vuelta', 'Puerta de embarque', 'Equipaje de mano'];
+  let boss: string;
+
+  before(async () => {
+    await db.query("DELETE FROM users WHERE email = 'market-admin@example.com'");
+    await db.query("DELETE FROM settings WHERE name = 'phrase-filter'");
+    boss = await register('market-admin@example.com');
+  });
+
+  it('lets only the superadministrator change how many books a person can have', async () => {
+    const cookie = await register('tope@example.com');
+    assert.equal((await call('GET', '/api/admin/settings', cookie)).status, 404);
+    assert.equal((await call('PUT', '/api/admin/settings', cookie, { maxBooks: 9 })).status, 404);
+    assert.equal((await call('GET', '/api/admin/settings', boss)).body.maxBooks, 50);
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 0 })).status, 400);
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 1 })).status, 204);
+    assert.equal((await call('POST', '/api/books', cookie, newBook(['Uno']))).status, 201);
+    const full = await call('POST', '/api/books', cookie, newBook(['Dos']));
+    assert.equal(full.status, 400);
+    assert.match(full.body.message, /máximo es 1/);
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50 })).status, 204);
+    assert.equal((await call('POST', '/api/books', cookie, newBook(['Dos']))).status, 201);
+  });
+
+  it('judges what others read in the market, and the public name', async () => {
+    const cookie = await register('textos@example.com');
+    const bookId = await makeBook(cookie, ['Buenos días']);
+    for (const bad of [{ title: 'Para gilipollas' }, { description: 'Eres un gilipollas' }, { publicName: 'Gilipollas' }]) {
+      const { status, body } = await call('PUT', `/api/books/${bookId}/market`, cookie,
+        { title: 'Saludos', description: 'Para saludar', kind: 'personalizado', publicName: 'Teo', ...bad });
+      assert.equal(status, 400, JSON.stringify(bad));
+      assert.match(body.message, /no es apropiado/);
+    }
+    assert.equal((await call('PATCH', '/api/me', cookie, { publicName: 'Gilipollas' })).status, 400);
+    assert.equal((await publish(cookie, bookId, 'Saludos', { publicName: 'Teo' })).status, 200);
+    const other = await register('opina@example.com');
+    const marketId = await marketIdOf(cookie, bookId);
+    await call('POST', `/api/market/${marketId}/copy`, other);
+    const review = (comment: string) => call('PUT', `/api/market/${marketId}/review`, other, { stars: 1, comment, publicName: 'Uxue' });
+    assert.equal((await review('Menudo gilipollas')).status, 400);
+    assert.equal((await review('No me ha servido')).status, 204);
+  });
+
+  it('knows a hidden book again, also deleted and published as another one', async () => {
+    const cookie = await register('esquiva@example.com');
+    const bookId = await makeBook(cookie, PHRASES);
+    assert.equal((await publish(cookie, bookId, 'En el aeropuerto', { publicName: 'Vera' })).status, 200);
+    const marketId = await marketIdOf(cookie, bookId);
+    await call('POST', '/api/market-reports', boss, { marketId, remove: true });
+    await call('DELETE', `/api/books/${bookId}`, cookie);
+
+    const again = await makeBook(cookie, PHRASES);
+    assert.equal((await publish(cookie, again, 'Otro nombre')).status, 403);
+    const same = await makeBook(cookie, ['Nada que ver']);
+    assert.equal((await publish(cookie, same, 'En el aeropuerto')).status, 403);
+    // Not after deleting the account either.
+    await call('DELETE', '/api/me', cookie, { password });
+    const back = await register('esquiva@example.com');
+    const third = await makeBook(back, PHRASES);
+    assert.equal((await publish(back, third, 'Vuelos', { publicName: 'Vera' })).status, 403);
+    const fine = await makeBook(back, ['La cuenta, por favor', 'Una mesa para dos']);
+    assert.equal((await publish(back, fine, 'En el restaurante', { publicName: 'Vera' })).status, 200);
+    // Another person is not stopped.
+    const stranger = await register('otra-persona@example.com');
+    assert.equal((await publish(stranger, await makeBook(stranger, PHRASES), 'Mi aeropuerto', { publicName: 'Wen' })).status, 200);
+    // Showing a hidden book again, while it is still there, forgets it.
+    const shown = await marketIdOf(back, fine);
+    await call('POST', '/api/market-reports', boss, { marketId: shown, remove: true });
+    const copy = await makeBook(back, ['La cuenta, por favor', 'Una mesa para dos']);
+    assert.equal((await publish(back, copy, 'Cenar fuera')).status, 403);
+    await call('POST', '/api/market-reports', boss, { marketId: shown, remove: false });
+    assert.equal((await publish(back, copy, 'Cenar fuera')).status, 200);
+  });
+
+  it('keeps a block after the account is deleted, and stops the name from changing', async () => {
+    const cookie = await register('bloqueo@example.com');
+    const { id } = await account('bloqueo@example.com');
+    await call('PATCH', `/api/admin/users/${id}`, boss, { blocked: true });
+    assert.equal((await call('PATCH', '/api/me', cookie, { publicName: 'Nuevo nombre' })).status, 403);
+    await call('DELETE', '/api/me', cookie, { password });
+    const back = await register('bloqueo@example.com');
+    assert.equal((await call('GET', '/api/me', back)).body.blocked, true);
+    await call('PATCH', `/api/admin/users/${(await account('bloqueo@example.com')).id}`, boss, { blocked: false });
+    await call('DELETE', '/api/me', back, { password });
+    assert.equal((await call('GET', '/api/me', await register('bloqueo@example.com'))).body.blocked, false);
+  });
+
+  it('does not let an administrator decide about their own, and notes what is decided', async () => {
+    const cookie = await register('juez@example.com');
+    const { id } = await account('juez@example.com');
+    await call('PATCH', `/api/admin/users/${id}`, boss, { admin: true });
+    const bookId = await makeBook(cookie, ['Orden en la sala']);
+    await publish(cookie, bookId, 'Juicios', { publicName: 'Xoel' });
+    const marketId = await marketIdOf(cookie, bookId);
+    const settle = (as: string, remove: boolean) => call('POST', '/api/market-reports', as, { marketId, remove });
+    assert.equal((await settle(boss, true)).status, 204);
+    assert.equal((await settle(cookie, false)).status, 403);
+    assert.equal((await call('GET', '/api/market-reports', cookie)).body.find((r: { marketId: string }) => r.marketId === marketId).own, true);
+    assert.equal((await settle(boss, false)).status, 204);
+
+    assert.equal((await call('GET', '/api/admin/history', cookie)).status, 404);
+    const { actions } = (await call('GET', '/api/admin/history', boss)).body;
+    assert.deepEqual(
+      actions.slice(0, 3).map((a: { action: string; actor: string; target: string; detail: string }) => [a.action, a.actor, a.target, a.detail]),
+      [
+        ['book-shown', 'market-admin@example.com', 'juez@example.com', 'Juicios'],
+        ['book-hidden', 'market-admin@example.com', 'juez@example.com', 'Juicios'],
+        ['admin-on', 'market-admin@example.com', 'juez@example.com', ''],
+      ],
+    );
+  });
+
+  it('asks the browser to load only from this server', async () => {
+    const { response } = await call('GET', '/api/languages');
+    assert.match(String(response.headers['content-security-policy']), /default-src 'self'/);
+    // Without HTTPS, nothing is said about it.
+    assert.equal(response.headers['strict-transport-security'], undefined);
   });
 });

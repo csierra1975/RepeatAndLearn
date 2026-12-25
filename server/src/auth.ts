@@ -9,6 +9,9 @@ import { AppError } from './errors.js';
 import { limiter, visitor } from './limits.js';
 import { LANGUAGE_PATTERN } from './format.js';
 import type { Mailer } from './mail.js';
+import { needCanPublish } from './admin.js';
+import { rememberBlock, restoreBlock } from './moderation-records.js';
+import type { PhraseFilter } from './phrase-filter.js';
 
 const COOKIE = 'session';
 const SESSION_DAYS = 30;
@@ -68,9 +71,10 @@ export interface AuthOptions {
   /** Public address of the app, used in emailed links. Never taken from the request. */
   appUrl: string;
   admins: Administrators;
+  filter: PhraseFilter;
 }
 
-export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins }: AuthOptions) {
+export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins, filter }: AuthOptions) {
   const tooMany = `Demasiados intentos. Espera ${LOCK_MINUTES} minutos.`;
   const tooManyMails = 'Has pedido demasiados correos. Espera una hora y vuelve a intentarlo.';
   // Wrong passwords: for one account, for all those tried from one place, and once inside.
@@ -220,6 +224,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         await useLanguages(tx, made[0].id, asked.speak, asked.learn);
         await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [made[0].id, asked.speak]);
         await tx.query('DELETE FROM registrations WHERE email = $1', [asked.email]);
+        await restoreBlock(tx, made[0].id, asked.email);
         return made[0].id as string;
       });
       await startSession(reply, userId, asked.remember);
@@ -357,6 +362,12 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     async (request, reply) => {
       const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword, publicName } =
         request.body;
+      // Judged before anything is changed. A blocked person's name is not changed for another one.
+      if (publicName !== undefined) {
+        await needCanPublish(db, request.userId);
+        const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
+        await filter.checkText([rows[0].base], publicName);
+      }
       if (password !== undefined) {
         checkNewPassword(password);
         await checkPassword(request.userId, currentPassword ?? '');
@@ -411,6 +422,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     },
     async (request, reply) => {
       await checkPassword(request.userId, request.body.password);
+      await rememberBlock(db, request.userId);
       await db.query('DELETE FROM users WHERE id = $1', [request.userId]);
       reply.clearCookie(COOKIE, cookieOptions).code(204);
     },

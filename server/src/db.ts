@@ -350,6 +350,28 @@ CREATE TABLE IF NOT EXISTS settings (
   name text PRIMARY KEY,
   value jsonb NOT NULL
 );
+-- Who did what in the administration.
+CREATE TABLE IF NOT EXISTS admin_actions (
+  id bigserial PRIMARY KEY,
+  actor_id uuid REFERENCES users ON DELETE SET NULL,
+  action text NOT NULL,
+  user_id uuid REFERENCES users ON DELETE SET NULL,
+  detail text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- Fingerprints of the emails of blocked accounts that have been deleted, and of hidden books, so neither
+-- comes back as new.
+CREATE TABLE IF NOT EXISTS blocked_emails (
+  email_hash text PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS hidden_books (
+  market_id uuid PRIMARY KEY,
+  email_hash text NOT NULL,
+  title_hash text NOT NULL,
+  phrase_hashes text[] NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
 CREATE TABLE IF NOT EXISTS practice_days (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,

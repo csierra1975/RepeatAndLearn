@@ -30,6 +30,17 @@ import { transcriptionRoutes } from './transcription.js';
 import { translationQueue } from './translations.js';
 import type { Translator } from './translator.js';
 
+const CONTENT_POLICY = [
+  "default-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "media-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join('; ');
+
 declare module 'fastify' {
   interface FastifyContextConfig {
     public?: boolean;
@@ -81,16 +92,20 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
     reply.header('x-content-type-options', 'nosniff');
     reply.header('x-frame-options', 'DENY');
     reply.header('referrer-policy', 'same-origin');
+    // Everything comes from this server. Angular writes the styles of its components into the page.
+    reply.header('content-security-policy', CONTENT_POLICY);
+    // Only when served over HTTPS, which is also when the cookie asks for it.
+    if (secureCookie) reply.header('strict-transport-security', 'max-age=31536000');
     if (request.url.startsWith('/api/')) reply.header('cache-control', 'no-store');
   });
 
   await app.register(cookie);
   const staff = administrators(db, admins);
-  authRoutes(app, db, { secureCookie, mailer, appUrl, admins: staff });
+  const filter = phraseFilter(db, moderator);
+  authRoutes(app, db, { secureCookie, mailer, appUrl, admins: staff, filter });
   adminRoutes(app, db, staff, admins);
   const translations = translationQueue(db, translator);
-  const filter = phraseFilter(db, moderator);
-  phraseFilterRoutes(app, filter, staff);
+  phraseFilterRoutes(app, db, filter, staff);
   bookRoutes(app, db, speech, translations, translator, filter);
   practiceRoutes(app, db, recognizer, translator);
   // Written by hand beside the books of situations.
@@ -107,7 +122,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
-  marketRoutes(app, db, translations, { admins: staff, mailer, appUrl });
+  marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
   if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {
     await translations.close();
