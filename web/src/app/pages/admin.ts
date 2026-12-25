@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AdminAction, AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, errorMessage } from '../api';
+import { AdminAction, AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, Settings, errorMessage } from '../api';
 import { Reports } from '../reports';
 
 const TABS = [
@@ -28,6 +28,7 @@ const ACTIONS: Record<string, string> = {
   'filter-on': 'Activó el filtro de frases',
   'filter-off': 'Desactivó el filtro de frases',
   'max-books': 'Cambió el máximo de libros por persona',
+  'new-account-days': 'Cambió los días de espera de las cuentas nuevas',
 };
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
@@ -64,14 +65,19 @@ const ACTIONS: Record<string, string> = {
       } @else if (current() === 'configuracion') {
         <p role="alert" class="error">{{ error() }}</p>
         <section class="stack" aria-labelledby="books-title">
-          <h2 id="books-title">Libros por persona</h2>
-          @if (maxBooks(); as max) {
-            <form class="stack" (submit)="saveMaxBooks($event)">
+          <h2 id="books-title">Límites</h2>
+          @if (settings(); as current) {
+            <form class="stack" (submit)="saveSettings($event)">
               <label class="field">
                 <span>Máximo de libros que puede tener una persona, contando los que añade del market</span>
-                <input name="max" type="number" inputmode="numeric" min="1" max="1000" required [value]="max" (input)="saved.set(false)" />
+                <input name="max" type="number" inputmode="numeric" min="1" max="1000" required [value]="current.maxBooks" (input)="saved.set(false)" />
               </label>
               <p class="hint">Si alguien ya tiene más, los conserva, pero no puede añadir otros.</p>
+              <label class="field">
+                <span>Días que debe tener una cuenta para publicar o valorar en el market</span>
+                <input name="days" type="number" inputmode="numeric" min="0" max="90" required [value]="current.newAccountDays" (input)="saved.set(false)" />
+              </label>
+              <p class="hint">Con 0 no hay espera. Con uno o más días, crear otra cuenta para saltarse un bloqueo cuesta más.</p>
               <button class="primary start" [disabled]="busy()">Guardar</button>
               <p role="status">{{ saved() ? 'Guardado.' : '' }}</p>
             </form>
@@ -186,7 +192,7 @@ export class AdminPage {
   protected readonly books = signal<AdminBook[]>([]);
   protected readonly filter = signal<PhraseFilter | null>(null);
   protected readonly history = signal<AdminAction[]>([]);
-  protected readonly maxBooks = signal<number | null>(null);
+  protected readonly settings = signal<Settings | null>(null);
   protected readonly saved = signal(false);
   protected readonly actions = ACTIONS;
   protected readonly more = signal(false);
@@ -228,7 +234,7 @@ export class AdminPage {
       try {
         const [filter, settings] = await Promise.all([this.admin.phraseFilter(), this.admin.settings()]);
         this.filter.set(filter);
-        this.maxBooks.set(settings.maxBooks);
+        this.settings.set(settings);
       } catch (error) {
         this.error.set(errorMessage(error));
       }
@@ -288,14 +294,15 @@ export class AdminPage {
     });
   }
 
-  protected async saveMaxBooks(event: Event) {
+  protected async saveSettings(event: Event) {
     event.preventDefault();
-    const max = Number(new FormData(event.target as HTMLFormElement).get('max'));
+    const data = new FormData(event.target as HTMLFormElement);
+    const settings = { maxBooks: Number(data.get('max')), newAccountDays: Number(data.get('days')) };
     this.busy.set(true);
     this.error.set('');
     try {
-      await this.admin.saveSettings(max);
-      this.maxBooks.set(max);
+      await this.admin.saveSettings(settings);
+      this.settings.set(settings);
       this.saved.set(true);
     } catch (error) {
       this.error.set(errorMessage(error));

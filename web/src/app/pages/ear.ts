@@ -162,7 +162,7 @@ export class EarPage implements OnInit {
         const data = await this.books.phrases(this.id(), page, true);
         this.data.set(data);
         const book = this.book()!;
-        rememberPractice(this.session.profile()!.email, {
+        rememberPractice(this.session.profile()!.id, {
           bookId: book.id,
           title: book.standard ? book.title : bookName(book),
           mode: 'oido',

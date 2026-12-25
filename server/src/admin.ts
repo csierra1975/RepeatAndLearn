@@ -4,7 +4,7 @@ import type { Db, Tx } from './db.js';
 import { AppError } from './errors.js';
 import { cleanText } from './format.js';
 import { record } from './moderation-records.js';
-import { maxBooks, saveSetting } from './settings.js';
+import { maxBooks, newAccountDays, saveSetting } from './settings.js';
 
 const PAGE = 30;
 
@@ -47,6 +47,16 @@ export async function needCanPublish(db: Db | Tx, userId: string) {
   const { rows } = await db.query('SELECT blocked_at FROM users WHERE id = $1', [userId]);
   if (rows[0]?.blocked_at) {
     throw new AppError(403, 'Tu cuenta está bloqueada para publicar mientras revisamos la situación.');
+  }
+}
+
+/** Before publishing or reviewing: an account that has just been made may have to wait. */
+export async function needOldEnough(db: Db | Tx, userId: string) {
+  const days = await newAccountDays(db);
+  if (!days) return;
+  const { rows } = await db.query('SELECT 1 FROM users WHERE id = $1 AND created_at > now() - make_interval(days => $2)', [userId, days]);
+  if (rows.length) {
+    throw new AppError(403, `Las cuentas nuevas pueden publicar y valorar cuando pasan ${days === 1 ? 'un día' : `${days} días`}.`);
   }
 }
 
@@ -110,6 +120,8 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
          WHERE id = $1`,
         [id, admin ?? null, blocked ?? null],
       );
+      // Their open sessions were started without the second step.
+      if (admin && !target.admin) await db.query('DELETE FROM sessions WHERE user_id = $1', [id]);
       if (admin !== undefined && admin !== target.admin) await record(db, request.userId, admin ? 'admin-on' : 'admin-off', { userId: id });
       if (blocked !== undefined && blocked !== rows[0].blocked) await record(db, request.userId, blocked ? 'block' : 'unblock', { userId: id });
       reply.code(204);
@@ -119,10 +131,10 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
   // How the app is set up, besides the filter of the phrases.
   app.get('/api/admin/settings', async (request) => {
     await needSuperadmin(request.userId);
-    return { maxBooks: await maxBooks(db) };
+    return { maxBooks: await maxBooks(db), newAccountDays: await newAccountDays(db) };
   });
 
-  app.put<{ Body: { maxBooks: number } }>(
+  app.put<{ Body: { maxBooks: number; newAccountDays?: number } }>(
     '/api/admin/settings',
     {
       schema: {
@@ -130,7 +142,10 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
           type: 'object',
           required: ['maxBooks'],
           additionalProperties: false,
-          properties: { maxBooks: { type: 'integer', minimum: 1, maximum: 1000 } },
+          properties: {
+            maxBooks: { type: 'integer', minimum: 1, maximum: 1000 },
+            newAccountDays: { type: 'integer', minimum: 0, maximum: 90 },
+          },
         },
       },
     },
@@ -140,6 +155,11 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       if (value !== (await maxBooks(db))) {
         await saveSetting(db, 'max-books', value);
         await record(db, request.userId, 'max-books', { detail: String(value) });
+      }
+      const days = request.body.newAccountDays;
+      if (days !== undefined && days !== (await newAccountDays(db))) {
+        await saveSetting(db, 'new-account-days', days);
+        await record(db, request.userId, 'new-account-days', { detail: String(days) });
       }
       reply.code(204);
     },

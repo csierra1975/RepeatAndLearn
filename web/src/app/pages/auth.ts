@@ -14,6 +14,18 @@ import { Session, errorMessage } from '../api';
           <p class="hint">Si no lo ves en unos minutos, mira en el correo no deseado o comprueba que la dirección está bien.</p>
         </div>
         <button type="button" class="link back" (click)="sentTo.set('')">Volver</button>
+      } @else if (codeToken()) {
+        <h1>Escribe el código</h1>
+        <p>Como administras, te hemos enviado un código de seis cifras por correo. Sirve durante 10 minutos.</p>
+        <form (submit)="enterCode($event)" class="stack">
+          <label class="field">
+            <span>Código</span>
+            <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required />
+          </label>
+          <p role="alert" class="error">{{ error() }}</p>
+          <button class="primary" [disabled]="busy()">Entrar</button>
+        </form>
+        <button type="button" class="link back" (click)="codeToken.set(''); error.set('')">Volver</button>
       } @else {
         <h1>{{ creating() ? 'Crear cuenta' : 'Entrar' }}</h1>
         <p>Aprende idiomas repitiendo frases en voz alta, con gramática, un cuaderno para tus dudas y vocabulario, y estadísticas de tu progreso.</p>
@@ -71,6 +83,8 @@ export class AuthPage {
   protected readonly creating = signal(false);
   /** Where the link to finish creating the account has been sent. */
   protected readonly sentTo = signal('');
+  /** Set while the second step of who administers is pending. */
+  protected readonly codeToken = signal('');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
 
@@ -81,6 +95,21 @@ export class AuthPage {
   protected swap() {
     this.creating.update((value) => !value);
     this.error.set('');
+  }
+
+  protected async enterCode(event: Event) {
+    event.preventDefault();
+    const code = String(new FormData(event.target as HTMLFormElement).get('code'));
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await this.session.signInWithCode(this.codeToken(), code);
+      await this.router.navigateByUrl('/');
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected async submit(event: Event) {
@@ -97,8 +126,9 @@ export class AuthPage {
         this.sentTo.set(email);
         return;
       }
-      await this.session.signIn(email, password, remember);
-      await this.router.navigateByUrl('/');
+      const token = await this.session.signIn(email, password, remember);
+      if (token) this.codeToken.set(token);
+      else await this.router.navigateByUrl('/');
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {

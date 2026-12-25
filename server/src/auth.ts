@@ -1,4 +1,4 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, randomInt } from 'node:crypto';
 import argon2 from 'argon2';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Administrators } from './admin.js';
@@ -18,6 +18,7 @@ const SESSION_DAYS = 30;
 const LOCK_MINUTES = 15;
 const RESET_MINUTES = 60;
 const CONFIRM_HOURS = 24;
+const CODE_MINUTES = 10;
 const THEMES = ['entrenador', 'cuaderno', 'pista'];
 const MODES = ['dia', 'noche', 'auto'];
 const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
@@ -85,6 +86,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   const mailsFrom = limiter(20, 60, tooManyMails);
   const registrationsTo = limiter(5, 60, tooManyMails);
   const resetsTo = limiter(1, 1);
+  // Codes of the second step: how many are sent, and how many tries one has.
+  const codesTo = limiter(5, 60, tooManyMails);
+  const codeTries = limiter(5, CODE_MINUTES, 'Demasiados intentos. Vuelve a entrar para recibir otro código.');
   /** Compared when there is no account, so the answer takes as long as when there is one. */
   const nobody = argon2.hash(randomBytes(32), { type: argon2.argon2id });
 
@@ -105,6 +109,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     await db.query('DELETE FROM sessions WHERE last_used_at <= now() - make_interval(days => $1)', [SESSION_DAYS]);
     await db.query('DELETE FROM password_resets WHERE expires_at <= now()');
     await db.query('DELETE FROM registrations WHERE expires_at <= now()');
+    await db.query('DELETE FROM login_codes WHERE expires_at <= now()');
     const token = randomBytes(32).toString('base64url');
     await db.query('INSERT INTO sessions (token_hash, user_id, remember) VALUES ($1, $2, $3)', [hashToken(token), userId, remember]);
     sendCookie(reply, token, remember);
@@ -112,7 +117,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT u.email, u.public_name AS "publicName", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
+      `SELECT u.id, u.email, u.public_name AS "publicName", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
               u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
@@ -250,8 +255,55 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       }
       failures.forget(key);
       failuresFrom.giveBack(from);
+      // Who administers can do more harm with a stolen password, so it is not enough.
+      if (await admins.isAdmin(rows[0].id)) return askCode(request, rows[0].id, email, request.body.remember ?? false);
       await startSession(reply, rows[0].id, request.body.remember ?? false);
       return profile(rows[0].id);
+    },
+  );
+
+  async function askCode(request: FastifyRequest, userId: string, email: string, remember: boolean) {
+    codesTo.use(email);
+    const token = randomBytes(32).toString('base64url');
+    const code = String(randomInt(1_000_000)).padStart(6, '0');
+    await db.query('DELETE FROM login_codes WHERE user_id = $1', [userId]);
+    await db.query(
+      `INSERT INTO login_codes (token_hash, user_id, code_hash, remember, expires_at)
+       VALUES ($1, $2, $3, $4, now() + make_interval(mins => $5))`,
+      // Hashed with the token, which is not kept, so the six figures cannot be tried against the database.
+      [hashToken(token), userId, hashToken(`${token} ${code}`), remember, CODE_MINUTES],
+    );
+    sendMail(request, email, 'Tu código para entrar en RepeatAndLearn',
+      `Tu código es ${code}. Sirve durante ${CODE_MINUTES} minutos.\n\nSi no has sido tú, cambia tu contraseña: alguien la sabe.`);
+    return { codeToken: token };
+  }
+
+  app.post<{ Body: { token: string; code: string } }>(
+    '/api/auth/login/code',
+    {
+      config: { public: true },
+      schema: {
+        body: {
+          type: 'object',
+          required: ['token', 'code'],
+          additionalProperties: false,
+          properties: { token: { type: 'string', maxLength: 100 }, code: { type: 'string', maxLength: 20 } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const tokenHash = hashToken(request.body.token);
+      codeTries.use(tokenHash);
+      const right = hashToken(`${request.body.token} ${request.body.code.replace(/\s/g, '')}`);
+      // Deleting and reading in one step means a code works only once.
+      const { rows } = await db.query(
+        'DELETE FROM login_codes WHERE token_hash = $1 AND code_hash = $2 AND expires_at > now() RETURNING user_id, remember',
+        [tokenHash, right],
+      );
+      if (!rows[0]) throw new AppError(401, 'El código no es correcto o ha caducado.');
+      codeTries.forget(tokenHash);
+      await startSession(reply, rows[0].user_id, rows[0].remember);
+      return profile(rows[0].user_id);
     },
   );
 
@@ -306,6 +358,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
       await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [rows[0].user_id, hash]);
       await db.query('DELETE FROM sessions WHERE user_id = $1', [rows[0].user_id]);
+      await db.query('DELETE FROM login_codes WHERE user_id = $1', [rows[0].user_id]);
       reply.code(204);
     },
   );
@@ -375,6 +428,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [request.userId, hash]);
         await db.query('DELETE FROM sessions WHERE user_id = $1', [request.userId]);
         await db.query('DELETE FROM password_resets WHERE user_id = $1', [request.userId]);
+        await db.query('DELETE FROM login_codes WHERE user_id = $1', [request.userId]);
         await startSession(reply, request.userId, request.remember);
       }
       // Another pair of languages is another aprendizaje; the same pair the other way round is not.
