@@ -71,7 +71,7 @@ export class LegalNoticePage {
       <p>Quienes administran dejan anotado lo que deciden (bloquear, ocultar, cambiar permisos o ajustes), para poder revisarlo.</p>
 
       <h2>Cuánto tiempo</h2>
-      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De un libro que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
+      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De una reseña oculta guardamos una huella del correo de quien la escribió. De un libro que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
 
       <h2>Tus derechos</h2>
       <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus libros los puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
@@ -110,7 +110,7 @@ export class PrivacyPage {
             <tr><td>self-grade, cards</td><td>Recordar si te pones nota al practicar y qué lado de las tarjetas ves primero</td><td>Hasta que lo borras</td></tr>
             <tr><td>grammar-lang</td><td>Recordar en qué idioma lees la gramática</td><td>Hasta que lo borras</td></tr>
             <tr><td>help-…</td><td>Recordar qué explicaciones has cerrado</td><td>Hasta que lo borras</td></tr>
-            <tr><td>last-practice:…</td><td>Recordar, con tu correo en el nombre, el libro y la página que practicabas, para continuar desde ahí</td><td>Hasta que lo borras</td></tr>
+            <tr><td>last-practice:…</td><td>Recordar, con el identificador de tu cuenta en el nombre, el libro y la página que practicabas, para continuar desde ahí</td><td>Hasta que lo borras</td></tr>
           </tbody>
         </table>
       </div>

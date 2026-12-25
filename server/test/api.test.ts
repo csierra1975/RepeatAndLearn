@@ -26,7 +26,7 @@ before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
   await db.query('DELETE FROM users');
   // What outlives the accounts.
-  await db.query('TRUNCATE hidden_books, blocked_emails, admin_actions, settings');
+  await db.query('TRUNCATE hidden_books, hidden_reviews, blocked_emails, admin_actions, settings');
   // Books of situations have no owner, and translations made for them in an earlier run would stay.
   await db.query('DELETE FROM books WHERE owner_id IS NULL');
   // A fake voice: the real one needs Piper and its models.
@@ -74,6 +74,14 @@ async function askAccount(body: object & { email: string }) {
 }
 const confirmed = async (body: object & { email: string }) =>
   call('POST', '/api/auth/register/confirm', undefined, { token: await askAccount(body), password });
+
+/** Enters as who administers does: with the password and the code sent by email. */
+async function signInWithCode(email: string) {
+  const { body } = await call('POST', '/api/auth/login', undefined, { email, password: 'una-clave-bien-larga' });
+  const code = mails.at(-1)!.text.match(/\b\d{6}\b/)![0];
+  const { response } = await call('POST', '/api/auth/login/code', undefined, { token: body.codeToken, code });
+  return `session=${response.cookies.find((c) => c.name === 'session')!.value}`;
+}
 
 async function register(email: string) {
   const { status, response } = await confirmed({ email });
@@ -219,7 +227,7 @@ describe('confirming the email', () => {
 describe('sessions and limits', () => {
   it('asks for a session in every route, however its address is written', async () => {
     const PUBLIC = ['/api/languages', '/api/phrase-filter', '/api/auth/register', '/api/auth/register/confirm', '/api/auth/login',
-      '/api/auth/logout', '/api/auth/password-reset', '/api/auth/password-reset/confirm'];
+      '/api/auth/logout', '/api/auth/login/code', '/api/auth/password-reset', '/api/auth/password-reset/confirm'];
     const root = new URL('../src/', import.meta.url);
     const routes: [Method, string][] = [];
     for (const file of await readdir(root)) {
@@ -1357,9 +1365,7 @@ describe('the market', () => {
   });
 
   it('lets an administrator make others administrators and stop someone from publishing', async () => {
-    const boss = (await call('POST', '/api/auth/login', undefined, { email: 'market-admin@example.com', password: 'una-clave-bien-larga' }))
-      .response.cookies.find((c) => c.name === 'session')!.value;
-    const admin = `session=${boss}`;
+    const admin = await signInWithCode('market-admin@example.com');
     const account = async (email: string, as = admin) => (await call('GET', `/api/admin/users?q=${email}`, as)).body.users[0];
     const change = (id: string, body: object, as = admin) => call('PATCH', `/api/admin/users/${id}`, as, body);
     const anaId = (await account('market-ana@')).id;
@@ -1401,6 +1407,7 @@ describe('the market', () => {
 
     // Ben becomes an administrator: gets the reports too, and cannot be blocked while being one.
     assert.equal((await change(benId, { admin: true })).status, 204);
+    ben = await signInWithCode('market-ben@example.com');
     assert.equal((await call('GET', '/api/me', ben)).body.admin, true);
     assert.equal((await change(benId, { blocked: true })).status, 400);
     // An administrator blocks and hides, but names nobody and leaves the superadministrator alone.
@@ -1428,10 +1435,6 @@ describe('the market', () => {
 });
 
 describe('configuration and moderation', () => {
-  const signIn = async (email: string) => {
-    const { response } = await call('POST', '/api/auth/login', undefined, { email, password });
-    return `session=${response.cookies.find((c) => c.name === 'session')!.value}`;
-  };
   const account = async (email: string) => (await call('GET', `/api/admin/users?q=${email}`, boss)).body.users[0];
   const publish = (cookie: string, bookId: string, title: string, extra = {}) =>
     call('PUT', `/api/books/${bookId}/market`, cookie, { title, description: 'Frases de viaje', kind: 'personalizado', ...extra });
@@ -1529,9 +1532,10 @@ describe('configuration and moderation', () => {
   });
 
   it('does not let an administrator decide about their own, and notes what is decided', async () => {
-    const cookie = await register('juez@example.com');
+    await register('juez@example.com');
     const { id } = await account('juez@example.com');
     await call('PATCH', `/api/admin/users/${id}`, boss, { admin: true });
+    const cookie = await signInWithCode('juez@example.com');
     const bookId = await makeBook(cookie, ['Orden en la sala']);
     await publish(cookie, bookId, 'Juicios', { publicName: 'Xoel' });
     const marketId = await marketIdOf(cookie, bookId);
@@ -1551,6 +1555,69 @@ describe('configuration and moderation', () => {
         ['admin-on', 'market-admin@example.com', 'juez@example.com', ''],
       ],
     );
+  });
+
+  it('does not let a hidden review be written again from a new account with the same email', async () => {
+    const author = await register('resenado@example.com');
+    const bookId = await makeBook(author, ['Mapa del metro']);
+    assert.equal((await publish(author, bookId, 'El metro', { publicName: 'Yago' })).status, 200);
+    const marketId = await marketIdOf(author, bookId);
+    const review = async (cookie: string) => {
+      await call('POST', `/api/market/${marketId}/copy`, cookie);
+      return call('PUT', `/api/market/${marketId}/review`, cookie, { stars: 1, comment: 'Mal', publicName: 'Zoe' });
+    };
+    const cookie = await register('pesada@example.com');
+    assert.equal((await review(cookie)).status, 204);
+    const reviewId = String((await db.query('SELECT id FROM market_reviews WHERE market_id = $1', [marketId])).rows[0].id);
+    await call('POST', '/api/market-reports', boss, { marketId, reviewId, remove: true });
+    await call('DELETE', '/api/me', cookie, { password });
+    assert.equal((await review(await register('pesada@example.com'))).status, 403);
+  });
+
+  it('can make new accounts wait before they publish or review', async () => {
+    const cookie = await register('nueva@example.com');
+    const bookId = await makeBook(cookie, ['Primer día']);
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50, newAccountDays: 2 })).status, 204);
+    const soon = await publish(cookie, bookId, 'Estreno', { publicName: 'Abril' });
+    assert.equal(soon.status, 403);
+    assert.match(soon.body.message, /2 días/);
+    await db.query("UPDATE users SET created_at = now() - interval '3 days' WHERE email = 'nueva@example.com'");
+    assert.equal((await publish(cookie, bookId, 'Estreno', { publicName: 'Abril' })).status, 200);
+    await call('PUT', '/api/admin/settings', boss, { maxBooks: 50, newAccountDays: 0 });
+  });
+
+  it('does not export a book copied from the market', async () => {
+    const author = await register('autora-copia@example.com');
+    const bookId = await makeBook(author, ['Solo para practicar']);
+    await publish(author, bookId, 'Prestado', { publicName: 'Bruna' });
+    const reader = await register('copiona@example.com');
+    const copy = (await call('POST', `/api/market/${await marketIdOf(author, bookId)}/copy`, reader)).body.bookId;
+    assert.equal((await call('GET', `/api/books/${copy}/export`, reader)).status, 403);
+    assert.equal((await call('GET', `/api/books/${bookId}/export`, author)).status, 200);
+  });
+
+  it('says what is wrong with a null character', async () => {
+    const cookie = await register('nulo@example.com');
+    assert.equal((await call('POST', '/api/books', cookie, newBook(['a\u0000b']))).status, 400);
+    assert.equal((await call('GET', '/api/admin/users?q=%00', boss)).status, 400);
+  });
+
+  it('asks who administers for a code sent to their email', async () => {
+    const cookie = await register('segundo@example.com');
+    await call('PATCH', `/api/admin/users/${(await account('segundo@example.com')).id}`, boss, { admin: true });
+    // Being made administrator ends the sessions started with the password alone.
+    assert.equal((await call('GET', '/api/me', cookie)).status, 401);
+    const first = await call('POST', '/api/auth/login', undefined, { email: 'segundo@example.com', password });
+    assert.equal(first.status, 200);
+    assert.equal(first.response.cookies.length, 0);
+    const code = mails.at(-1)!.text.match(/\b\d{6}\b/)![0];
+    const enter = (value: string) => call('POST', '/api/auth/login/code', undefined, { token: first.body.codeToken, code: value });
+    assert.equal((await enter(code === '000000' ? '111111' : '000000')).status, 401);
+    const done = await enter(code);
+    assert.equal(done.status, 200);
+    assert.ok(done.response.cookies.some((c) => c.name === 'session'));
+    // Once only.
+    assert.equal((await enter(code)).status, 401);
   });
 
   it('asks the browser to load only from this server', async () => {

@@ -17,6 +17,12 @@ export async function saveSetting(db: Db | Tx, name: string, value: boolean | nu
   );
 }
 
+/** Days an account must have before it publishes or reviews, so opening another one is not for free. */
+export async function newAccountDays(db: Db | Tx): Promise<number> {
+  const value = await readSetting(db, 'new-account-days');
+  return typeof value === 'number' ? value : 0;
+}
+
 export async function maxBooks(db: Db | Tx): Promise<number> {
   const value = await readSetting(db, 'max-books');
   return typeof value === 'number' ? value : MAX_BOOKS;

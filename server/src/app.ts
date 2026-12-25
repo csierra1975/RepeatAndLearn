@@ -72,12 +72,19 @@ export interface AppOptions {
 }
 
 export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, admins = [], moderator = null, secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
-  const app = Fastify({ logger, trustProxy, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
+  // What is searched for can be an email: the address is logged without it.
+  const requestLog = {
+    req: (request: { method: string; url: string; ip: string }) => ({ method: request.method, url: request.url.split('?')[0], remoteAddress: request.ip }),
+  };
+  const app = Fastify({ logger: logger && { serializers: requestLog }, trustProxy, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
 
   app.setErrorHandler((error: Error & { statusCode?: number; validation?: unknown }, request, reply) => {
     if (error instanceof AppError) return reply.code(error.statusCode).send({ message: error.message });
+    // PostgreSQL does not keep the null character, in text or in JSON.
+    const code = (error as { code?: string }).code;
+    if (code === '22021' || code === '22P05') return reply.code(400).send({ message: 'El texto lleva un carácter que no se puede guardar.' });
     const status = error.statusCode ?? 500;
     if (status >= 500) {
       request.log.error(error);

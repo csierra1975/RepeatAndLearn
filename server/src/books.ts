@@ -753,6 +753,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
 
   app.get<{ Params: { id: string } }>('/api/books/:id/export', async (request, reply) => {
     const book = await readableBook(db, request.userId, request.params.id);
+    if (book.copied) throw new AppError(403, 'Un libro del market no se puede exportar: es de quien lo publicó.');
     const phrases = await readPhrases(db, book, null);
     const file: BookFile = {
       formatVersion: 1,

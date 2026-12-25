@@ -2,14 +2,14 @@
 // What is published is a version of the book: its author goes on changing the book, and nobody sees it
 // until the changes are published. Copies keep their own version until the person asks for the new one.
 import type { FastifyInstance } from 'fastify';
-import { needCanPublish, type Administrators } from './admin.js';
+import { needCanPublish, needOldEnough, type Administrators } from './admin.js';
 import { UUID, listBooks, needRoom, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LEVELS, cleanText } from './format.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
-import { needNotHidden, record, rememberHidden, type Action } from './moderation-records.js';
+import { needNoHiddenReview, needNotHidden, record, rememberHidden, rememberHiddenReview, type Action } from './moderation-records.js';
 import type { PhraseFilter } from './phrase-filter.js';
 import type { TranslationQueue } from './translations.js';
 
@@ -385,6 +385,8 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
           ]);
           return;
         }
+        // Who administers need not wait.
+        if (!(await isAdmin(request.userId))) await needOldEnough(tx, request.userId);
         const phrases = await currentPhrases(tx, book.id);
         checkPhrases(phrases);
         await needNotHidden(tx, request.userId, { title, baseLanguage: book.baseLanguage, content: phrases });
@@ -540,6 +542,8 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         );
         if (!rows[0].version) throw new AppError(403, 'Añade el libro a los tuyos antes de valorarlo.');
         await needCanPublish(tx, request.userId);
+        await needNoHiddenReview(tx, request.userId, found.id);
+        if (!(await isAdmin(request.userId))) await needOldEnough(tx, request.userId);
         await needPublicName(tx, request.userId, request.body.publicName);
         await tx.query(
           `INSERT INTO market_reviews (market_id, user_id, stars, comment, version) VALUES ($1, $2, $3, $4, $5)
@@ -672,7 +676,10 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         if (!target) return;
         // Nobody decides about their own, except who has nobody above.
         if (target.owner === request.userId && !superadmin) throw new AppError(403, 'Es tuyo: lo tiene que decidir otra persona que administre.');
-        if (reviewId) await tx.query('UPDATE market_reviews SET removed = $2 WHERE id = $1', [reviewId, remove]);
+        if (reviewId) {
+          await tx.query('UPDATE market_reviews SET removed = $2 WHERE id = $1', [reviewId, remove]);
+          await rememberHiddenReview(tx, reviewId, remove);
+        }
         else {
           await tx.query('UPDATE market_books SET removed = $2 WHERE id = $1', [marketId, remove]);
           await rememberHidden(tx, marketId, remove);

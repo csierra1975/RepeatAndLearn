@@ -20,6 +20,7 @@ export interface RhythmSettings {
   rest: number;
 }
 export interface Profile extends RhythmSettings, Look {
+  id: string;
   email: string;
   /** The name others see in the market; null until the person gives one. */
   publicName: string | null;
@@ -316,8 +317,13 @@ export class Session {
     return this.languages().find((language) => language.code === code)?.name ?? code;
   }
 
+  /** Returns, for who administers, the token to enter with once they have the code sent to their email. */
   signIn(email: string, password: string, remember: boolean) {
     return this.enter('login', { email, password, remember });
+  }
+
+  async signInWithCode(token: string, code: string) {
+    await this.enter('login/code', { token, code });
   }
 
   /** Asks for an account: it is made when the link sent to that email is opened. */
@@ -330,11 +336,13 @@ export class Session {
     return this.enter('register/confirm', { token, password });
   }
 
-  private async enter(way: 'login' | 'register/confirm', body: object) {
-    const profile = await firstValueFrom(this.http.post<Profile>(`/api/auth/${way}`, body));
+  private async enter(way: 'login' | 'login/code' | 'register/confirm', body: object): Promise<string | null> {
+    const answer = await firstValueFrom(this.http.post<Profile | { codeToken: string }>(`/api/auth/${way}`, body));
+    if ('codeToken' in answer) return answer.codeToken;
     this.learnings.set([]);
     this.course.set(null);
-    this.profile.set(profile);
+    this.profile.set(answer);
+    return null;
   }
 
   async signOut() {
@@ -619,6 +627,12 @@ export interface AdminBook {
   own: boolean;
 }
 
+export interface Settings {
+  maxBooks: number;
+  /** Days an account must have before it publishes or reviews. */
+  newAccountDays: number;
+}
+
 /** A line of the history of the administration. */
 export interface AdminAction {
   id: number;
@@ -646,8 +660,8 @@ export class Administration {
     firstValueFrom(this.http.patch(`/api/admin/users/${id}`, changes));
   phraseFilter = () => firstValueFrom(this.http.get<PhraseFilter>('/api/admin/phrase-filter'));
   turnPhraseFilter = (enabled: boolean) => firstValueFrom(this.http.put('/api/admin/phrase-filter', { enabled }));
-  settings = () => firstValueFrom(this.http.get<{ maxBooks: number }>('/api/admin/settings'));
-  saveSettings = (maxBooks: number) => firstValueFrom(this.http.put('/api/admin/settings', { maxBooks }));
+  settings = () => firstValueFrom(this.http.get<Settings>('/api/admin/settings'));
+  saveSettings = (settings: Settings) => firstValueFrom(this.http.put('/api/admin/settings', settings));
   history = (page: number) =>
     firstValueFrom(this.http.get<{ actions: AdminAction[]; more: boolean }>('/api/admin/history', { params: { page } }));
   books = (q: string, page: number) =>

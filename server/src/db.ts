@@ -372,6 +372,20 @@ CREATE TABLE IF NOT EXISTS hidden_books (
   phrase_hashes text[] NOT NULL,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS hidden_reviews (
+  review_id bigint PRIMARY KEY,
+  market_id uuid NOT NULL,
+  email_hash text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- The second step of who administers: a code sent by email.
+CREATE TABLE IF NOT EXISTS login_codes (
+  token_hash text PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  code_hash text NOT NULL,
+  remember boolean NOT NULL,
+  expires_at timestamptz NOT NULL
+);
 CREATE TABLE IF NOT EXISTS practice_days (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,

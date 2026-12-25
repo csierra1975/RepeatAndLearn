@@ -10,7 +10,7 @@ const fingerprint = (text: string) => createHash('sha256').update(text).digest('
 export type Action =
   | 'block' | 'unblock' | 'admin-on' | 'admin-off'
   | 'book-hidden' | 'book-shown' | 'book-kept' | 'review-hidden' | 'review-shown' | 'review-kept'
-  | 'filter-on' | 'filter-off' | 'max-books';
+  | 'filter-on' | 'filter-off' | 'max-books' | 'new-account-days';
 
 /** Adds a line to the history of the administration. */
 export async function record(db: Db | Tx, actorId: string, action: Action, about: { userId?: string; detail?: string } = {}) {
@@ -48,6 +48,28 @@ export async function rememberHidden(tx: Tx, marketId: string, hidden: boolean) 
   await tx.query('INSERT INTO hidden_books (market_id, email_hash, title_hash, phrase_hashes) VALUES ($1, $2, $3, $4)', [
     marketId, fingerprint(book.email), titleKey(book.title), phraseKeys(book.content, book.base),
   ]);
+}
+
+/** The same for a review: who wrote it cannot write another one after deleting the account. */
+export async function rememberHiddenReview(tx: Tx, reviewId: string, hidden: boolean) {
+  await tx.query('DELETE FROM hidden_reviews WHERE review_id = $1', [reviewId]);
+  if (!hidden) return;
+  await tx.query(
+    `INSERT INTO hidden_reviews (review_id, market_id, email_hash)
+     SELECT v.id, v.market_id, encode(sha256(convert_to(u.email, 'UTF8')), 'hex')
+     FROM market_reviews v JOIN users u ON u.id = v.user_id WHERE v.id = $1`,
+    [reviewId],
+  );
+}
+
+export async function needNoHiddenReview(tx: Tx, userId: string, marketId: string) {
+  // Whoever still has the hidden one can go on correcting it: it stays hidden.
+  const { rows } = await tx.query(
+    `SELECT 1 FROM hidden_reviews h JOIN users u ON u.id = $1 AND h.email_hash = encode(sha256(convert_to(u.email, 'UTF8')), 'hex')
+     WHERE h.market_id = $2 AND NOT EXISTS (SELECT 1 FROM market_reviews WHERE market_id = $2 AND user_id = $1)`,
+    [userId, marketId],
+  );
+  if (rows.length) throw new AppError(403, 'Tu reseña de este libro está oculta: no se puede escribir otra.');
 }
 
 /** Refuses to publish again, as another book, what has been hidden: the same name or half of its phrases. */

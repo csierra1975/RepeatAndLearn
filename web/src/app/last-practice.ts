@@ -8,19 +8,19 @@ export interface LastPractice {
   course?: string;
 }
 
-const key = (email: string) => `last-practice:${email}`;
+const key = (userId: string) => `last-practice:${userId}`;
 
-export function rememberPractice(email: string, last: LastPractice) {
+export function rememberPractice(userId: string, last: LastPractice) {
   try {
-    localStorage.setItem(key(email), JSON.stringify(last));
+    localStorage.setItem(key(userId), JSON.stringify(last));
   } catch {
     // Without storage there is nothing to go on from.
   }
 }
 
-export function lastPractice(email: string): LastPractice | null {
+export function lastPractice(userId: string): LastPractice | null {
   try {
-    return JSON.parse(localStorage.getItem(key(email)) ?? 'null') as LastPractice | null;
+    return JSON.parse(localStorage.getItem(key(userId)) ?? 'null') as LastPractice | null;
   } catch {
     return null;
   }

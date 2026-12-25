@@ -114,7 +114,7 @@ export class LibraryPage {
   protected readonly notebook = signal<Summary | null>(null);
   private readonly progress = signal<CourseProgress[]>([]);
   protected readonly error = signal('');
-  protected readonly last: LastPractice | null = lastPractice(this.session.profile()!.email);
+  protected readonly last: LastPractice | null = lastPractice(this.session.profile()!.id);
   private readonly far = computed(
     () =>
       new Map(

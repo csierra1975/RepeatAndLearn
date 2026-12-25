@@ -677,7 +677,7 @@ export class PracticePage implements OnInit {
     );
     if (this.order() === 'ordered') {
       const data = this.data()!;
-      rememberPractice(this.session.profile()!.email, {
+      rememberPractice(this.session.profile()!.id, {
         bookId: book.id,
         title: book.standard ? book.title : bookName(book),
         mode: 'repetir',

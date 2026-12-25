@@ -6,7 +6,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros, salvo los que publica en el market.
 - Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Por cada denuncia llega un correo a todos los administradores.
-- Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador, ve el historial de lo que se ha decidido y, en «Configuración», cambia el máximo de libros por persona (50 de inicio) y activa el filtro de frases. Un administrador no decide sobre sus propios libros ni reseñas. Los textos del market y los nombres públicos pasan el mismo filtro que las frases. Un libro oculto no se puede publicar de nuevo como otro, y el bloqueo sigue aunque se borre la cuenta y se cree otra con el mismo correo. Al actualizar, si había una sola cuenta, queda como superadministradora; las cuentas de `ADMIN_EMAILS` también lo son.
+- Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador, ve el historial de lo que se ha decidido y, en «Configuración», cambia el máximo de libros por persona (50 de inicio) y activa el filtro de frases. Un administrador no decide sobre sus propios libros ni reseñas, y para entrar necesita, además de la contraseña, un código que se envía a su correo. En «Configuración» también se puede hacer esperar unos días a las cuentas nuevas antes de publicar o valorar. Los libros copiados del market no se pueden exportar. Los textos del market y los nombres públicos pasan el mismo filtro que las frases. Un libro oculto no se puede publicar de nuevo como otro, y el bloqueo sigue aunque se borre la cuenta y se cree otra con el mismo correo. Al actualizar, si había una sola cuenta, queda como superadministradora; las cuentas de `ADMIN_EMAILS` también lo son.
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés o alemán), y se elige al crearla.
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.
@@ -120,16 +120,22 @@ docker compose up -d --build
 sh scripts/backup.sh         # copia de la base de datos
 ```
 
+Para actualizar, con las imágenes base y sus arreglos de seguridad al día:
+
+```sh
+git pull && docker compose pull --ignore-buildable && docker compose build --pull && docker compose up -d
+```
+
 Con todo cargado usa unos 2,5 GB de memoria, y unos 350 MB más por cada par de idiomas que se traduzca. Con 512 MB solo para el servidor de Node, traducir lo tumba.
 
 ## Copias de seguridad
 
 ```sh
 npm run backup                                  # guarda la base de datos en backups/
-npm run restore -- backups/repeat-FECHA.dump    # la sustituye por una copia, con la aplicación parada
+npm run restore -- backups/repeat-FECHA.dump.gpg    # la sustituye por una copia, con la aplicación parada
 ```
 
-La copia incluye cuentas, libros y progreso. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
+La copia incluye cuentas, libros y progreso. Se cifra con `BACKUP_PASSPHRASE` (en `.env`), que hay que guardar también en otro sitio. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
 
 ## Pruebas
 
