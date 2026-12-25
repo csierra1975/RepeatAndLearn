@@ -264,6 +264,62 @@ CREATE TABLE IF NOT EXISTS words (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS words_once ON words (learning_id, lang, lower(word));
+-- The market: books people publish for everybody. What others see and copy is the version published, in
+-- «content», not the book its author goes on changing.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS public_name text;
+CREATE UNIQUE INDEX IF NOT EXISTS users_public_name ON users (lower(public_name));
+CREATE TABLE IF NOT EXISTS market_books (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  book_id uuid NOT NULL UNIQUE REFERENCES books ON DELETE CASCADE,
+  author_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  title text NOT NULL,
+  description text NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('personalizado', 'situacion')),
+  level text NOT NULL,
+  base_language text NOT NULL,
+  -- [{ id, text, automatic }]: «id» never changes nor is used again, so copies know which phrase is which.
+  content jsonb NOT NULL,
+  phrase_count int NOT NULL,
+  -- How many phrases are in each language.
+  languages jsonb NOT NULL,
+  version int NOT NULL DEFAULT 1,
+  published boolean NOT NULL DEFAULT true,
+  -- Taken down by whoever runs the app: its author cannot publish it again.
+  removed boolean NOT NULL DEFAULT false,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS market_books_author ON market_books (author_id);
+-- A copy of a book of the market: it is practised like any other but its phrases cannot be changed. It
+-- stays when the original goes away.
+ALTER TABLE books ADD COLUMN IF NOT EXISTS copied boolean NOT NULL DEFAULT false;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS market_id uuid REFERENCES market_books ON DELETE SET NULL;
+ALTER TABLE books ADD COLUMN IF NOT EXISTS market_version int;
+-- The version the person chose not to update to, so it is not offered again.
+ALTER TABLE books ADD COLUMN IF NOT EXISTS market_skipped int;
+CREATE UNIQUE INDEX IF NOT EXISTS books_copy_once ON books (market_id, owner_id);
+CREATE TABLE IF NOT EXISTS market_reviews (
+  id bigserial PRIMARY KEY,
+  market_id uuid NOT NULL REFERENCES market_books ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  stars int NOT NULL CHECK (stars BETWEEN 1 AND 5),
+  comment text NOT NULL DEFAULT '',
+  -- The version of the book it is about.
+  version int NOT NULL,
+  removed boolean NOT NULL DEFAULT false,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (market_id, user_id)
+);
+-- What people report, of a book or of one of its reviews, until it is looked at.
+CREATE TABLE IF NOT EXISTS market_reports (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  market_id uuid NOT NULL REFERENCES market_books ON DELETE CASCADE,
+  review_id bigint REFERENCES market_reviews ON DELETE CASCADE,
+  reason text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS market_reports_once ON market_reports (user_id, market_id, coalesce(review_id, 0));
 CREATE TABLE IF NOT EXISTS practice_days (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,

@@ -19,7 +19,7 @@ import { Progress } from '../progress';
       @if (book(); as current) {
         <div>
           <h1>{{ current.standard ? current.title : name(current) }}</h1>
-          <p class="hint">{{ current.phraseCount }} frases</p>
+          <p class="hint">{{ current.phraseCount }} frases@if (current.author) { · de {{ current.author }} }</p>
           <app-language-pair (changed)="reload()" />
         </div>
         <h2>¿Qué quieres hacer?</h2>
@@ -60,7 +60,8 @@ import { Progress } from '../progress';
         </ul>
         <div class="row between">
           <a class="link" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()">Ver estadísticas</a>
-          <a class="link" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
+          <a class="link" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard || current.copied ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
+          @if (current.copied && current.published) { <a class="link" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
         </div>
       }
     </div>

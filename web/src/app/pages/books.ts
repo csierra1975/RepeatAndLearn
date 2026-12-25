@@ -1,46 +1,77 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book, Books, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
+import { MarketList } from '../market-list';
 
-/** Every book: the person's own, by collection, and those of situations. Choosing one leads to practising it. */
+const TABS = [
+  { id: 'mios', name: 'Mis libros' },
+  { id: 'situaciones', name: 'Situaciones' },
+  { id: 'market', name: 'Market' },
+];
+
+/** Every book: the person's own and those taken from the market, those of situations and the market. */
 @Component({
-  imports: [RouterLink],
+  imports: [MarketList, RouterLink],
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
+      <div class="row between">
+        <h1>Libros</h1>
+        <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a>
+      </div>
+      <nav class="tabs" aria-label="Clases de libros">
+        @for (option of tabs; track option.id) {
+          <a class="button chip" [class.on]="current() === option.id" [attr.aria-current]="current() === option.id ? 'page' : null"
+            routerLink="/libros" [queryParams]="{ ver: option.id === 'mios' ? null : option.id }">{{ option.name }}</a>
+        }
+      </nav>
       <p role="alert" class="error">{{ error() }}</p>
-      @if (books(); as mine) {
-        <section class="stack" aria-labelledby="books-title">
-          <div class="row between">
-            <h1 id="books-title">Mis libros</h1>
-            <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a>
-          </div>
-          @if (!mine.length) {
-            <p class="hint">Crea tu primer libro con las frases que quieras aprender, una a una o desde un fichero.</p>
+      @if (current() === 'market') {
+        <app-market-list />
+      } @else if (current() === 'situaciones') {
+        <ul class="compact">
+          @for (book of situations(); track book.id) {
+            <li><a [routerLink]="['/libros', book.id, 'elegir']"><strong>{{ book.title }}</strong> <span class="hint">{{ book.phraseCount }} frases</span></a></li>
           }
-          @for (group of collections(); track group.name) {
-            @if (collections().length > 1) { <h3>{{ group.name }}</h3> }
+        </ul>
+      } @else if (books(); as mine) {
+        @if (!mine.length) {
+          <p class="hint">Crea tu primer libro con las frases que quieras aprender, una a una o desde un fichero, o añade uno del market.</p>
+        }
+        @if (own().length) {
+          <section class="stack" aria-labelledby="own-title">
+            <h2 id="own-title">Creados por mí</h2>
+            @for (group of collections(); track group.name) {
+              @if (collections().length > 1) { <h3>{{ group.name }}</h3> }
+              <ul class="books">
+                @for (book of group.books; track book.id) {
+                  <li>
+                    <a class="book small-book" [class]="book.level" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
+                      <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'sin cerrar' }}</span>
+                        @if (book.published) { <span class="badge good">Publicado</span> }</span>
+                      <span class="book-title">{{ name(book) }}</span>
+                      <span>{{ summary(book) }}</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+          </section>
+        }
+        @if (copies().length) {
+          <section class="stack" aria-labelledby="copies-title">
+            <h2 id="copies-title">Añadidos del market</h2>
             <ul class="books">
-              @for (book of group.books; track book.id) {
+              @for (book of copies(); track book.id) {
                 <li>
-                  <a class="book small-book" [class]="book.level" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
-                    <span>{{ book.closed ? levelName(book.level) : 'sin cerrar' }}</span>
+                  <a class="book small-book" [class]="book.level" [routerLink]="['/libros', book.id, book.hasUpdate ? 'editar' : 'elegir']">
+                    <span class="badges"><span class="badge">{{ levelName(book.level) }}</span>
+                      @if (book.hasUpdate) { <span class="badge warn">Hay cambios</span> }</span>
                     <span class="book-title">{{ name(book) }}</span>
-                    <span>{{ summary(book) }}</span>
+                    <span>@if (book.author) { De {{ book.author }} · }{{ summary(book) }}</span>
                   </a>
                 </li>
-              }
-            </ul>
-          }
-        </section>
-
-        @if (situations().length) {
-          <section class="stack" aria-labelledby="situations-title">
-            <h2 id="situations-title">Libros de situaciones</h2>
-            <ul class="compact">
-              @for (book of situations(); track book.id) {
-                <li><a [routerLink]="['/libros', book.id, 'elegir']"><strong>{{ book.title }}</strong> <span class="hint">{{ book.phraseCount }} frases</span></a></li>
               }
             </ul>
           </section>
@@ -51,15 +82,21 @@ import { bookName, levelName } from '../book-name';
 })
 export class BooksPage {
   protected readonly session = inject(Session);
+  /** Which tab, from the address. */
+  readonly ver = input<string>();
+  protected readonly tabs = TABS;
+  protected readonly current = computed(() => (TABS.some((tab) => tab.id === this.ver()) ? this.ver()! : 'mios'));
   protected readonly books = signal<Book[] | null>(null);
   protected readonly situations = signal<Book[]>([]);
   protected readonly error = signal('');
   protected readonly name = bookName;
   protected readonly levelName = levelName;
+  protected readonly own = computed(() => (this.books() ?? []).filter((book) => !book.copied));
+  protected readonly copies = computed(() => (this.books() ?? []).filter((book) => book.copied));
   /** The server sends books ordered by collection and number, so grouping keeps that order. */
   protected readonly collections = computed(() => {
     const groups = new Map<string, Book[]>();
-    for (const book of this.books() ?? []) groups.set(book.collection, [...(groups.get(book.collection) ?? []), book]);
+    for (const book of this.own()) groups.set(book.collection, [...(groups.get(book.collection) ?? []), book]);
     return [...groups].map(([name, books]) => ({ name, books }));
   });
 

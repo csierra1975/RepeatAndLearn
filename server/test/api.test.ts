@@ -30,7 +30,7 @@ before(async () => {
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
-  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir });
+  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'] });
 });
 after(async () => {
   await app.close();
@@ -1023,5 +1023,150 @@ describe('conversations', () => {
     const summary = (await call('GET', `${url}/summary`, cookie)).body;
     assert.deepEqual([summary.total, summary.heard, summary.good], [2, 1, 1]);
     assert.equal((await call('GET', `${url}/saludo/0/audio`, cookie)).response.body, 'en:Hello.');
+  });
+});
+
+describe('the market', () => {
+  let ana: string;
+  let ben: string;
+  let cora: string;
+  let bookId: string;
+  let marketId: string;
+  let copyId: string;
+
+  const details = { title: 'En la peluquería', description: 'Pedir cita y explicar el corte.', kind: 'situacion' };
+  const publish = (cookie: string, id: string, body: object = {}) =>
+    call('PUT', `/api/books/${id}/market`, cookie, { ...details, ...body });
+  const sources = async (cookie: string, id: string) => (await textsOf(cookie, id)).map((text: Record<string, string>) => text['es']);
+  const found = async (cookie: string, query = '') => (await call('GET', `/api/market${query}`, cookie)).body.books;
+
+  it('needs a public name and a name that says something, and never shows the email', async () => {
+    ana = await register('market-ana@example.com');
+    ben = await register('market-ben@example.com');
+    cora = await register('market-cora@example.com');
+    bookId = (await call('POST', '/api/books', ana, newBook(['Solo las puntas.', 'Más corto.', '¿Cuánto es?']))).body.bookId;
+    await translated(ana, bookId, 'en');
+    assert.match((await publish(ana, bookId)).body.message, /nombre público/);
+    assert.equal((await publish(ana, bookId, { publicName: 'market-ana@example.com' })).status, 400);
+    assert.match((await publish(ana, bookId, { publicName: 'Ana', title: 'Libro 1' })).body.message, /Libro 1/);
+    const done = await publish(ana, bookId, { publicName: 'Ana' });
+    assert.equal(done.status, 200);
+    assert.equal(done.body.listing.changes, 0);
+    assert.equal((await call('PATCH', '/api/me', ben, { publicName: 'ANA' })).status, 409);
+
+    const [book] = await found(ben, '?q=peluqueria');
+    assert.deepEqual([book.title, book.author, book.phraseCount, book.ratings, book.copyId], [details.title, 'Ana', 3, 0, null]);
+    marketId = book.id;
+    assert.doesNotMatch(JSON.stringify((await call('GET', `/api/market/${marketId}`, ben)).body), /market-ana@/);
+    assert.equal((await found(ben, '?kind=personalizado')).length, 0);
+    assert.equal((await found(ben, '?q=%25')).length, 0);
+    // Publishing does not open the book itself to others.
+    assert.equal((await call('GET', `/api/books/${bookId}`, ben)).status, 404);
+  });
+
+  it('gives others a copy they can practise but not change', async () => {
+    assert.equal((await call('POST', `/api/market/${marketId}/copy`, ana)).status, 400);
+    const made = await call('POST', `/api/market/${marketId}/copy`, ben);
+    assert.equal(made.status, 201);
+    copyId = made.body.bookId;
+    assert.equal((await call('POST', `/api/market/${marketId}/copy`, ben)).status, 409);
+    assert.deepEqual(await sources(ben, copyId), ['Solo las puntas.', 'Más corto.', '¿Cuánto es?']);
+    const copy = (await call('GET', `/api/books/${copyId}`, ben)).body;
+    assert.deepEqual([copy.copied, copy.author, copy.title, copy.hasUpdate, copy.standard], [true, 'Ana', details.title, false, false]);
+    for (const [method, url, payload] of [
+      ['POST', `/api/books/${copyId}/phrases`, { phrases: ['Otra'] }],
+      ['PATCH', `/api/books/${copyId}`, { title: 'Mío' }],
+      ['PUT', `/api/books/${copyId}/market`, details],
+    ] as const) {
+      assert.equal((await call(method, url, ben, payload)).status, 403);
+    }
+    assert.equal((await call('PATCH', `/api/books/${copyId}`, ben, { phrasesPerPage: 10 })).status, 200);
+  });
+
+  it('keeps changes to itself until they are published, then offers them to the copies', async () => {
+    const before = (await call('GET', `/api/books/${copyId}/phrases`, ben)).body.phrases;
+    assert.equal((await call('PUT', `/api/favorites/phrases/${before[1].phraseId}`, ben)).status, 204);
+
+    const codes = (await call('GET', `/api/books/${bookId}/phrases`, ana)).body.phrases.map((p: { id: string }) => p.id);
+    await call('DELETE', `/api/books/${bookId}/phrases/${codes[2]}`, ana);
+    await call('PATCH', `/api/books/${bookId}/phrases/${codes[1]}`, ana, { lang: 'es', text: 'Más corto por los lados.' });
+    await call('POST', `/api/books/${bookId}/phrases`, ana, { phrases: ['Cubre las canas.'] });
+    await translated(ana, bookId, 'en');
+    assert.equal((await call('GET', `/api/books/${bookId}/market`, ana)).body.listing.changes, 3);
+    assert.equal((await call('GET', `/api/books/${copyId}/update`, ben)).body.update, null);
+
+    assert.equal((await call('POST', `/api/books/${bookId}/market/changes`, ana)).body.listing.changes, 0);
+    assert.equal((await call('GET', `/api/books/${copyId}`, ben)).body.hasUpdate, true);
+    const { update } = (await call('GET', `/api/books/${copyId}/update`, ben)).body;
+    assert.deepEqual(update.counts, { added: 1, changed: 1, removed: 1 });
+    assert.equal(update.added[0].es, 'Cubre las canas.');
+
+    // Leaving it as it is: not offered again.
+    await call('POST', `/api/books/${copyId}/update`, ben, { version: update.version, accept: false });
+    assert.equal((await call('GET', `/api/books/${copyId}`, ben)).body.hasUpdate, false);
+    assert.equal((await sources(ben, copyId)).length, 3);
+    // It can still be taken from the page of the book.
+    const taken = await call('POST', `/api/books/${copyId}/update`, ben, { version: update.version, accept: true });
+    assert.equal(taken.status, 200);
+    assert.deepEqual(await sources(ben, copyId), ['Solo las puntas.', 'Más corto por los lados.', 'Cubre las canas.']);
+    const after = (await call('GET', `/api/books/${copyId}/phrases`, ben)).body.phrases;
+    assert.equal(after[1].phraseId, before[1].phraseId);
+    assert.equal(after[1].favorite, true);
+    assert.equal(after[1].text.en, 'en: Más corto por los lados.');
+    assert.equal((await call('GET', `/api/books/${copyId}/update`, ben)).body.update, null);
+  });
+
+  it('takes one review from each person who has the book', async () => {
+    const review = (cookie: string, body: object) => call('PUT', `/api/market/${marketId}/review`, cookie, body);
+    assert.equal((await review(ana, { stars: 5 })).status, 403);
+    assert.equal((await review(cora, { stars: 1, publicName: 'Cora' })).status, 403);
+    assert.equal((await review(ben, { stars: 6, publicName: 'Ben' })).status, 400);
+    assert.equal((await review(ben, { stars: 2, comment: 'Corto', publicName: 'Ben' })).status, 204);
+    assert.equal((await review(ben, { stars: 4, comment: 'Muy útil' })).status, 204);
+    const { body } = await call('GET', `/api/market/${marketId}`, cora);
+    assert.deepEqual([body.average, body.ratings, body.stars[1]], [4, 1, { stars: 4, total: 1 }]);
+    const listed = (await call('GET', `/api/market/${marketId}/reviews`, cora)).body.reviews;
+    assert.deepEqual([listed[0].author, listed[0].comment, listed[0].outdated, listed[0].own], ['Ben', 'Muy útil', false, false]);
+  });
+
+  it('keeps copies and reviews when the book is unpublished', async () => {
+    await call('DELETE', `/api/books/${bookId}/market`, ana);
+    assert.equal((await found(cora)).length, 0);
+    assert.equal((await call('GET', `/api/market/${marketId}`, cora)).status, 404);
+    assert.equal((await call('POST', `/api/market/${marketId}/copy`, cora)).status, 404);
+    assert.equal((await sources(ben, copyId)).length, 3);
+    await publish(ana, bookId);
+    assert.equal((await found(cora))[0].ratings, 1);
+  });
+
+  it('lets only who looks after the market take down what is reported', async () => {
+    const reviewId = (await call('GET', `/api/market/${marketId}/reviews`, cora)).body.reviews[0].id;
+    for (let i = 0; i < 2; i++) {
+      assert.equal((await call('POST', `/api/market/${marketId}/report`, cora, { reason: 'Ofende' })).status, 204);
+      assert.equal((await call('POST', `/api/market/${marketId}/report`, cora, { reason: 'Falso', reviewId })).status, 204);
+    }
+    assert.equal((await call('GET', '/api/market-reports', cora)).status, 404);
+    assert.equal((await call('POST', '/api/market-reports', cora, { marketId, remove: true })).status, 404);
+
+    const boss = await register('market-admin@example.com');
+    assert.equal((await call('GET', '/api/me', boss)).body.admin, true);
+    const reports = (await call('GET', '/api/market-reports', boss)).body;
+    assert.deepEqual(reports.map((r: { reasons: string[] }) => r.reasons), [['Ofende'], ['Falso']]);
+
+    await call('POST', '/api/market-reports', boss, { marketId, reviewId, remove: true });
+    assert.equal((await call('GET', `/api/market/${marketId}`, cora)).body.ratings, 0);
+    await call('DELETE', `/api/market/${marketId}/review`, ben);
+    assert.equal((await call('GET', `/api/market/${marketId}`, ben)).body.review.removed, true);
+    await call('POST', '/api/market-reports', boss, { marketId, remove: true });
+    assert.equal((await found(cora)).length, 0);
+    assert.equal((await publish(ana, bookId)).status, 403);
+    assert.equal((await sources(ben, copyId)).length, 3);
+  });
+
+  it('leaves the copy when the author deletes the book', async () => {
+    await call('DELETE', `/api/books/${bookId}`, ana);
+    const copy = (await call('GET', `/api/books/${copyId}`, ben)).body;
+    assert.deepEqual([copy.copied, copy.author, copy.phraseCount], [true, null, 3]);
+    assert.equal((await call('DELETE', `/api/books/${copyId}`, ben)).status, 204);
   });
 });

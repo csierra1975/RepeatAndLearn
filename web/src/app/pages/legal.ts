@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Document } from '../document';
 import { CONTACT_EMAIL, OWNER } from '../owner';
 
-const UPDATED = '24 de diciembre de 2026';
+const UPDATED = '25 de diciembre de 2026';
 
 @Component({
   imports: [Document, RouterLink],
@@ -17,7 +17,7 @@ const UPDATED = '24 de diciembre de 2026';
         <li><strong>Correo:</strong> <a [href]="'mailto:' + email">{{ email }}</a></li>
       </ul>
       <h2>Contenidos</h2>
-      <p>Los libros de situaciones y la guía de gramática forman parte de la aplicación. Los libros que escribes o importas son tuyos. Lo que viene de otros proyectos está en <a routerLink="/creditos">créditos y licencias</a>.</p>
+      <p>Los libros de situaciones y la guía de gramática forman parte de la aplicación. Los libros que escribes o importas son tuyos. Los del market los publican quienes usan la aplicación y responden de ellos; puedes denunciarlos desde su ficha. Lo que viene de otros proyectos está en <a routerLink="/creditos">créditos y licencias</a>.</p>
       <p>Si crees que algo de la aplicación vulnera tus derechos, escríbenos y lo revisaremos.</p>
       <h2>Más información</h2>
       <p>El uso de la aplicación se rige por las <a routerLink="/condiciones">condiciones de uso</a>. En <a routerLink="/privacidad">privacidad</a> y <a routerLink="/cookies">cookies</a> explicamos qué guardamos. Se aplica la ley española.</p>
@@ -43,6 +43,7 @@ export class LegalNoticePage {
       <ul>
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
         <li><strong>Lo que escribes:</strong> tus libros, aprendizajes, notas, vocabulario y favoritas.</li>
+        <li><strong>Lo del market:</strong> tu nombre público, los libros que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
         <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
         <li><strong>Lo que se te oye decir, por escrito:</strong> solo si activas «Corregir mi voz».</li>
         <li><strong>Datos técnicos:</strong> el servidor anota las peticiones que recibe, con la dirección IP, para encontrar fallos y evitar abusos.</li>
@@ -58,11 +59,14 @@ export class LegalNoticePage {
       </ul>
       <p>El correo solo se usa para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
 
+      <h2>Lo que ven los demás</h2>
+      <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nombre público. Tu correo no se enseña a nadie. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quien cuida del market ve lo que se denuncia.</p>
+
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>
 
       <h2>Cuánto tiempo</h2>
-      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas y progreso. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Las sesiones caducan a los 30 días sin usarse.</p>
+      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Las sesiones caducan a los 30 días sin usarse.</p>
 
       <h2>Tus derechos</h2>
       <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus libros los puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
@@ -121,6 +125,13 @@ export class CookiesPage {
       </ul>
       <h2>Lo que escribes</h2>
       <p>Tus libros y notas son tuyos. Nos permites guardarlos y tratarlos solo para darte el servicio, por ejemplo para traducirlos o leerlos en voz alta. No importes textos que no tengas derecho a usar.</p>
+      <h2>El market</h2>
+      <ul>
+        <li>Al publicar un libro permites que otras personas lo vean, lo copien a su cuenta y lo usen para practicar. Las copias se quedan con ellas aunque lo despubliques o lo borres.</li>
+        <li>Publica solo textos que tengas derecho a compartir, sin datos personales tuyos ni de otros.</li>
+        <li>No publiques contenidos ni reseñas ilegales, ofensivos, engañosos o publicitarios, ni te valores con otras cuentas.</li>
+        <li>Podemos retirar libros y reseñas que no lo cumplan. Puedes denunciarlos desde la ficha de cada libro.</li>
+      </ul>
       <h2>Lo que no se puede hacer</h2>
       <p>Usar la aplicación para algo ilegal, intentar entrar en cuentas de otras personas o sobrecargar el servicio. Podemos cerrar las cuentas que lo hagan.</p>
       <h2>Traducciones, voces y notas</h2>

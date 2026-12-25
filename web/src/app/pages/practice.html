@@ -32,7 +32,7 @@
       <p class="notice">
         Solo se practican las frases traducidas al {{ session.languageName(otherLanguage()).toLowerCase() }}:
         {{ current.languages[otherLanguage()] ?? 0 }} de {{ current.phraseCount }}.
-        @if (!current.standard) { <a [routerLink]="['/libros', current.id, 'editar']">Traducir las demás en el libro</a> }
+        @if (!current.standard && !current.copied) { <a [routerLink]="['/libros', current.id, 'editar']">Traducir las demás en el libro</a> }
       </p>
     }
   }
@@ -74,7 +74,7 @@
                 <span class="hint">traducción automática</span>
               }
               <app-transcription [text]="target" [lang]="learn()" />
-            } @else if (!mixed() && !book()?.standard) {
+            } @else if (!mixed() && !book()?.standard && !book()?.copied) {
               <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
                 <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
               </button>
@@ -112,7 +112,7 @@
                 <button type="button" (click)="lookInGrammar(phrase, target)">Ver en la gramática</button>
                 }
               }
-              @if (!mixed() && !book()?.standard) {
+              @if (!mixed() && !book()?.standard && !book()?.copied) {
                 <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>
                 <button type="button" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
               }

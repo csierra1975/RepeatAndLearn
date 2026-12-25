@@ -19,6 +19,7 @@ export interface SavedPhrase extends Phrase {
   bookId: string;
   bookTitle: string;
   bookNumber: number;
+  bookCopied: boolean;
   page: number;
 }
 /** A favourite from somewhere else, such as the grammar guide. */

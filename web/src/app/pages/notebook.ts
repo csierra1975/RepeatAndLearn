@@ -120,7 +120,7 @@ export class NotebookPage {
   }
 
   protected where(phrase: SavedPhrase): string {
-    return `${bookName({ number: phrase.bookNumber, title: phrase.bookTitle })} · página ${phrase.page}`;
+    return `${bookName({ number: phrase.bookNumber, title: phrase.bookTitle, copied: phrase.bookCopied })} · página ${phrase.page}`;
   }
 
   protected original(phrase: SavedPhrase): string {

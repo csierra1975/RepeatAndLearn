@@ -21,6 +21,10 @@ export interface RhythmSettings {
 }
 export interface Profile extends RhythmSettings, Look {
   email: string;
+  /** The name others see in the market; null until the person gives one. */
+  publicName: string | null;
+  /** Looks after what is reported in the market. */
+  admin: boolean;
   /** The language the person speaks, the same for every aprendizaje. */
   baseLanguage: string;
   /** The direction being practised: the languages of the active aprendizaje, either way round. */
@@ -68,6 +72,15 @@ export interface Book {
   targets: string[];
   /** A ready-made book of situations. */
   standard: boolean;
+  /** Taken from the market: its phrases cannot be changed. */
+  copied: boolean;
+  /** The book of the market it is a copy of, or that it is published as. */
+  marketId: string | null;
+  /** Who wrote a copy, while their book is still there. */
+  author: string | null;
+  published: boolean;
+  /** Its author has published changes that have not been taken or turned down. */
+  hasUpdate: boolean;
 }
 export interface Phrase {
   id: string;
@@ -339,6 +352,11 @@ export class Session {
     await firstValueFrom(this.http.patch('/api/me', changes));
   }
 
+  /** Only asked for while the person has no public name. */
+  async setPublicName(publicName: string) {
+    this.profile.set(await firstValueFrom(this.http.patch<Profile>('/api/me', { publicName })));
+  }
+
   async setDailyGoal(dailyGoal: number) {
     this.profile.update((profile) => profile && { ...profile, dailyGoal });
     await firstValueFrom(this.http.patch('/api/me', { dailyGoal }));
@@ -436,6 +454,124 @@ export class Books {
     firstValueFrom(this.http.post<TranslationStatus>(`/api/books/${id}/languages`, { lang }));
   translation = (id: string, lang: string) =>
     firstValueFrom(this.http.get<TranslationStatus>(`/api/books/${id}/languages/${lang}`));
+}
+
+export type Kind = 'personalizado' | 'situacion';
+export const KINDS: { id: Kind; name: string; what: string }[] = [
+  { id: 'personalizado', name: 'Personalizado', what: 'Frases sueltas' },
+  { id: 'situacion', name: 'Situación', what: 'Un tema o un lugar' },
+];
+export type MarketSort = 'valorados' | 'recientes' | 'usados';
+export type ReviewSort = 'recientes' | 'mejores' | 'peores';
+export interface MarketBook {
+  id: string;
+  title: string;
+  description: string;
+  kind: Kind;
+  level: Level;
+  baseLanguage: string;
+  phraseCount: number;
+  languages: Record<string, number>;
+  updatedAt: string;
+  author: string;
+  own: boolean;
+  /** The person's copy, when they have one. */
+  copyId: string | null;
+  average: number | null;
+  ratings: number;
+}
+export interface MarketDetail extends MarketBook {
+  visible: boolean;
+  removed: boolean;
+  sample: Record<string, string>[];
+  /** Phrases with a translation nobody has checked. */
+  automatic: number;
+  stars: { stars: number; total: number }[];
+  review: { stars: number; comment: string; removed: boolean } | null;
+}
+export interface MarketReview {
+  id: string;
+  stars: number;
+  comment: string;
+  updatedAt: string;
+  author: string;
+  own: boolean;
+  /** About a version older than the current one. */
+  outdated: boolean;
+}
+export interface Listing {
+  id: string;
+  title: string;
+  description: string;
+  kind: Kind;
+  published: boolean;
+  removed: boolean;
+  average: number | null;
+  ratings: number;
+  copies: number;
+  /** Phrases changed since the published version. */
+  changes: number;
+  levelChanged: boolean;
+}
+export interface ListingDetails {
+  title: string;
+  description: string;
+  kind: Kind;
+  publicName?: string;
+}
+export interface BookUpdate {
+  version: number;
+  author: string;
+  counts: { added: number; changed: number; removed: number };
+  added: Record<string, string>[];
+  changed: { texts: { lang: string; before: string | null; after: string | null }[] }[];
+  removed: Record<string, string>[];
+}
+export interface Report {
+  marketId: string;
+  reviewId: string | null;
+  title: string;
+  author: string;
+  text: string;
+  removed: boolean;
+  reasons: string[];
+}
+
+@Injectable({ providedIn: 'root' })
+export class Market {
+  private readonly http = inject(HttpClient);
+  private readonly of = (id: string) => `/api/market/${encodeURIComponent(id)}`;
+
+  list = (filters: { q: string; kind: string; level: string; sort: MarketSort; page: number }) =>
+    firstValueFrom(
+      this.http.get<{ books: MarketBook[]; total: number; page: number; pages: number }>('/api/market', {
+        // An empty filter is not sent.
+        params: Object.fromEntries(Object.entries(filters).filter(([, value]) => value !== '')),
+      }),
+    );
+  get = (id: string) => firstValueFrom(this.http.get<MarketDetail>(this.of(id)));
+  reviews = (id: string, sort: ReviewSort, page: number) =>
+    firstValueFrom(this.http.get<{ reviews: MarketReview[]; more: boolean }>(`${this.of(id)}/reviews`, { params: { sort, page } }));
+  copy = (id: string) => firstValueFrom(this.http.post<{ bookId: string }>(`${this.of(id)}/copy`, {}));
+  review = (id: string, review: { stars: number; comment: string; publicName?: string }) =>
+    firstValueFrom(this.http.put(`${this.of(id)}/review`, review));
+  removeReview = (id: string) => firstValueFrom(this.http.delete(`${this.of(id)}/review`));
+  report = (id: string, reason: string, reviewId?: string) =>
+    firstValueFrom(this.http.post(`${this.of(id)}/report`, { reason, ...(reviewId && { reviewId }) }));
+
+  listing = (bookId: string) => firstValueFrom(this.http.get<{ listing: Listing | null }>(`/api/books/${bookId}/market`));
+  publish = (bookId: string, details: ListingDetails) =>
+    firstValueFrom(this.http.put<{ listing: Listing }>(`/api/books/${bookId}/market`, details));
+  publishChanges = (bookId: string) =>
+    firstValueFrom(this.http.post<{ listing: Listing }>(`/api/books/${bookId}/market/changes`, {}));
+  unpublish = (bookId: string) => firstValueFrom(this.http.delete<{ listing: Listing }>(`/api/books/${bookId}/market`));
+  update = (bookId: string) => firstValueFrom(this.http.get<{ update: BookUpdate | null }>(`/api/books/${bookId}/update`));
+  answerUpdate = (bookId: string, version: number, accept: boolean) =>
+    firstValueFrom(this.http.post<Book>(`/api/books/${bookId}/update`, { version, accept }));
+
+  reports = () => firstValueFrom(this.http.get<Report[]>('/api/market-reports'));
+  settle = ({ marketId, reviewId }: Report, remove: boolean) =>
+    firstValueFrom(this.http.post('/api/market-reports', { marketId, remove, ...(reviewId && { reviewId }) }));
 }
 
 @Injectable({ providedIn: 'root' })

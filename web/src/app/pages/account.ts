@@ -27,6 +27,17 @@ import { Look, MODES, THEMES } from '../look';
         </div>
       </section>
 
+      <form class="stack" (submit)="rename($event)" aria-labelledby="name-title">
+        <h2 id="name-title">Tu nombre en el market</h2>
+        <label class="field">
+          <span>Lo ven los demás junto a tus libros publicados y tus reseñas. Tu correo no se enseña nunca.</span>
+          <input name="name" minlength="2" maxlength="40" required autocomplete="nickname" [value]="session.profile()?.publicName ?? ''" />
+        </label>
+        <p role="status">{{ renamed() }}</p>
+        <button class="start">Guardar el nombre</button>
+      </form>
+      @if (session.profile()?.admin) { <a class="link" routerLink="/denuncias">Denuncias del market</a> }
+
       <p>Tu idioma: <strong>{{ session.languageName(session.profile()?.baseLanguage ?? '') }}</strong></p>
 
       <label class="inline">
@@ -55,7 +66,7 @@ import { Look, MODES, THEMES } from '../look';
 
       <form class="stack" (submit)="remove($event)" aria-labelledby="delete-title">
         <h2 id="delete-title">Borrar la cuenta</h2>
-        <p>Se borran tu cuenta y todos tus libros. No se puede deshacer.</p>
+        <p>Se borran tu cuenta, todos tus libros, también del market, y tus reseñas. Quien haya añadido un libro tuyo conserva su copia. No se puede deshacer.</p>
         <label class="field">
           <span>Escribe tu contraseña para confirmarlo</span>
           <input name="password" type="password" autocomplete="current-password" required />
@@ -70,6 +81,7 @@ export class AccountPage {
   protected readonly session = inject(Session);
   private readonly router = inject(Router);
   protected readonly changed = signal('');
+  protected readonly renamed = signal('');
   protected readonly error = signal('');
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
@@ -102,6 +114,14 @@ export class AccountPage {
     } catch (error) {
       this.error.set(errorMessage(error));
     }
+  }
+
+  protected rename(event: Event) {
+    this.renamed.set('');
+    void this.submit(event, async (data) => {
+      await this.session.setPublicName(String(data.get('name')));
+      this.renamed.set('Nombre guardado.');
+    });
   }
 
   protected change(event: Event) {

@@ -37,11 +37,13 @@ interface Book {
   targets: string[];
   /** A ready-made book of situations, which nobody can change. */
   standard: boolean;
+  /** Taken from the market: the person has it, but cannot change its phrases. */
+  copied: boolean;
 }
 
 const BOOK_COLUMNS = `b.id, b.collection, b.title, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
-  b.closed, b.targets, b.owner_id IS NULL AS standard`;
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+  b.closed, b.targets, b.owner_id IS NULL AS standard, b.copied`;
+export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const nameSchema = { type: 'string', maxLength: MAX_NAME_LENGTH } as const;
 const levelSchema = { type: 'string', enum: LEVELS } as const;
@@ -59,7 +61,7 @@ const targetsSchema = {
 } as const;
 
 /** Returns the book if the person can read it: their own, or one of the books of situations. */
-async function readableBook(db: Db | Tx, userId: string, bookId: string): Promise<Book> {
+export async function readableBook(db: Db | Tx, userId: string, bookId: string): Promise<Book> {
   if (UUID.test(bookId)) {
     const { rows } = await db.query(
       `SELECT ${BOOK_COLUMNS} FROM books b WHERE b.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL)`,
@@ -70,13 +72,17 @@ async function readableBook(db: Db | Tx, userId: string, bookId: string): Promis
   throw new AppError(404, 'No encontramos ese libro.');
 }
 
-/** Returns the book only if it belongs to the person asking; `lock` serialises writes to it. */
-async function ownBook(db: Db | Tx, userId: string, bookId: string, lock = false): Promise<Book> {
+/**
+ * Returns the book only if the person can change it: it is theirs and does not come from the market,
+ * unless `copies` says that does not matter. `lock` serialises writes to it.
+ */
+export async function ownBook(db: Db | Tx, userId: string, bookId: string, lock = false, copies = false): Promise<Book> {
   if (UUID.test(bookId)) {
     const { rows } = await db.query(
       `SELECT ${BOOK_COLUMNS} FROM books b WHERE b.id = $1 AND b.owner_id = $2 ${lock ? 'FOR UPDATE' : ''}`,
       [bookId, userId],
     );
+    if (rows[0]?.copied && !copies) throw new AppError(403, 'Los libros del market no se pueden cambiar.');
     if (rows[0]) return rows[0];
     if ((await readableBook(db, userId, bookId)).standard) {
       throw new AppError(403, 'Los libros de situaciones no se pueden cambiar.');
@@ -89,13 +95,13 @@ async function ownBook(db: Db | Tx, userId: string, bookId: string, lock = false
 async function collectionName(db: Db | Tx, userId: string, name: string): Promise<string> {
   const clean = cleanText(name) || DEFAULT_COLLECTION;
   const { rows } = await db.query(
-    'SELECT collection FROM books WHERE owner_id = $1 AND lower(collection) = lower($2) LIMIT 1',
+    'SELECT collection FROM books WHERE owner_id = $1 AND NOT copied AND lower(collection) = lower($2) LIMIT 1',
     [userId, clean],
   );
   return rows[0]?.collection ?? clean;
 }
 
-type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard'> & { closed?: boolean; targets?: string[] };
+type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied'> & { closed?: boolean; targets?: string[] };
 
 async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> {
   const targets = [...new Set(book.targets ?? [])].filter((lang) => lang !== book.baseLanguage);
@@ -251,6 +257,9 @@ export async function listBooks(
 ) {
   const { rows } = await db.query(
     `SELECT ${BOOK_COLUMNS}, b.number,
+       m.id AS "marketId", CASE WHEN b.copied THEN a.public_name END AS author,
+       coalesce(m.published AND NOT m.removed, false) AS published,
+       coalesce(b.copied AND m.published AND NOT m.removed AND m.version > greatest(b.market_version, b.market_skipped), false) AS "hasUpdate",
        (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS "phraseCount",
        (SELECT coalesce(jsonb_object_agg(x.lang, x.total), '{}') FROM (
           SELECT t.lang, count(*)::int AS total FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
@@ -261,12 +270,14 @@ export async function listBooks(
           WHERE p.book_id = b.id AND v.due <= $3::date) AS due
      FROM (
        SELECT *, (row_number() OVER (
-         PARTITION BY collection
+         PARTITION BY copied, collection
          ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
        FROM books WHERE owner_id = $1
        UNION ALL
        SELECT *, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
      ) b
+     LEFT JOIN market_books m ON m.id = b.market_id OR (m.book_id = b.id AND NOT b.copied)
+     LEFT JOIN users a ON a.id = m.author_id
      WHERE CASE WHEN $2::uuid IS NULL THEN (b.owner_id IS NULL) = $4 ELSE b.id = $2 END
      ORDER BY lower(b.collection), b.number`,
     [userId, bookId, day, standard],
@@ -499,7 +510,10 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       },
     },
     async (request) => {
-      await ownBook(db, request.userId, request.params.id);
+      // A book of the market can be paged differently, but the rest is its author's.
+      const { title: newTitle, collection: newCollection, level: newLevel } = request.body;
+      const pagesOnly = newTitle === undefined && newCollection === undefined && newLevel === undefined;
+      await ownBook(db, request.userId, request.params.id, false, pagesOnly);
       const title = request.body.title === undefined ? null : cleanText(request.body.title);
       const collection =
         request.body.collection === undefined
@@ -516,7 +530,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
   );
 
   app.delete<{ Params: { id: string } }>('/api/books/:id', async (request, reply) => {
-    await ownBook(db, request.userId, request.params.id);
+    await ownBook(db, request.userId, request.params.id, false, true);
     await db.query('DELETE FROM books WHERE id = $1', [request.params.id]);
     reply.code(204);
   });

@@ -108,7 +108,7 @@ export class CommonOptions {
           <a class="button option" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="query()" tip="Practicar este libro de otra manera">
             <app-icon [path]="icons.mode" /><span class="long">Cambiar de modo</span><span class="short">Modo</span>
           </a>
-          @if (!current.standard) {
+          @if (!current.standard && !current.copied) {
             <a class="button option" [routerLink]="['/libros', current.id, 'editar']" tip="Cambiar las frases y los datos del libro">
               <app-icon [path]="icons.edit" />Editar
             </a>
