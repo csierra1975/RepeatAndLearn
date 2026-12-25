@@ -10,6 +10,16 @@ import { openDb, type Db } from '../src/db.js';
 let db: Db;
 const mails: { to: string; text: string }[] = [];
 let app: FastifyInstance;
+// A fake second filter: it dislikes wishing death, and can be made to fail.
+const moderation = { down: false, seen: [] as string[] };
+const moderator = {
+  name: 'Modelo de prueba',
+  async flagged(texts: string[]) {
+    if (moderation.down) throw new Error('down');
+    moderation.seen.push(...texts);
+    return texts.map((text) => text.includes('te mueras'));
+  },
+};
 
 before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
@@ -30,7 +40,7 @@ before(async () => {
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
-  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'] });
+  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
 after(async () => {
   await app.close();
@@ -240,6 +250,64 @@ describe('books', () => {
     assert.equal((await call('PATCH', url, cookie, { lang: 'es', text: 'adiós' })).status, 409);
     const page = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body;
     assert.deepEqual(page.phrases[0].text, { es: 'Hola', en: 'Hello' });
+  });
+
+  it('refuses phrases with restricted words, however they arrive, and saves nothing', async () => {
+    const cookie = await register('palabras@example.com');
+    const { body: created } = await call('POST', '/api/books', cookie, { baseLanguage: 'es', phrases: ['Hola', 'Buenos días'] });
+    const book = `/api/books/${created.bookId}`;
+    const refused = async (method: Method, url: string, payload: object) => {
+      const { status, body } = await call(method, url, cookie, payload);
+      assert.equal(status, 400, url);
+      assert.match(body.message, /no (es apropiada|son apropiadas) para el contenido/);
+    };
+    await refused('POST', '/api/books', { baseLanguage: 'es', phrases: ['Vete a la mierda'] });
+    await refused('POST', `${book}/phrases`, { entries: [{ text: { es: 'Qué cabrones' } }] });
+    await refused('POST', `${book}/phrases`, { entries: [{ text: { es: 'Vete', en: 'Fuck off' } }] });
+    await refused('PATCH', `${book}/phrases/p0001`, { lang: 'es', text: 'Hola, puta' });
+    await refused('PATCH', `${book}/phrases/p0001`, { lang: 'en', text: 'Hello, bitches' });
+    await refused('POST', '/api/imports', { content: 'Buenas noches\nEres un gilipollas', format: 'txt', bookId: created.bookId });
+    const { body: page } = await call('GET', `${book}/phrases`, cookie);
+    assert.deepEqual(page.phrases.map((phrase: { text: { es: string } }) => phrase.text.es), ['Hola', 'Buenos días']);
+    assert.equal((await call('GET', '/api/books', cookie)).body.length, 1);
+  });
+
+  it('asks the model about the phrases only once the superadministrator turns it on', async (t) => {
+    const admin = await register('frases-admin@example.com');
+    await db.query('UPDATE users SET superadmin = true WHERE email = $1', ['frases-admin@example.com']);
+    const cookie = await register('frases@example.com');
+    const { body: created } = await call('POST', '/api/books', cookie, { baseLanguage: 'es', phrases: ['Hola'] });
+    const book = `/api/books/${created.bookId}`;
+    const add = (text: string) => call('POST', `${book}/phrases`, cookie, { entries: [{ text: { es: text } }] });
+
+    assert.equal((await add('Ojalá te mueras')).status, 200);
+    assert.deepEqual(moderation.seen, []);
+    // Nor is it for an administrator, who only looks after what people publish.
+    await db.query('UPDATE users SET admin = true WHERE email = $1', ['frases@example.com']);
+    assert.equal((await call('GET', '/api/admin/phrase-filter', cookie)).status, 404);
+    assert.equal((await call('PUT', '/api/admin/phrase-filter', cookie, { enabled: true })).status, 404);
+    await db.query('UPDATE users SET admin = false WHERE email = $1', ['frases@example.com']);
+    assert.equal((await call('PUT', '/api/admin/phrase-filter', admin, { enabled: true })).status, 204);
+    assert.equal((await call('GET', '/api/phrase-filter')).body.provider, 'Modelo de prueba');
+
+    const refused = await add('Que te mueras ya');
+    assert.equal(refused.status, 400);
+    assert.match(refused.body.message, /^Esta frase no es apropiada/);
+    assert.equal((await call('PATCH', `${book}/phrases/p0001`, cookie, { lang: 'es', text: 'Ojalá te mueras pronto' })).status, 400);
+    const several = await call('POST', '/api/imports', cookie, { content: 'Adiós\nQue te mueras', format: 'txt', bookId: created.bookId });
+    assert.match(several.body.message, /la 2\./);
+    assert.equal((await add('Buenas tardes')).status, 200);
+
+    // The service being down stops nobody.
+    moderation.down = true;
+    t.mock.method(console, 'error', () => {});
+    assert.equal((await add('Que te mueras de risa')).status, 200);
+    moderation.down = false;
+
+    assert.equal((await call('PUT', '/api/admin/phrase-filter', admin, { enabled: false })).status, 204);
+    assert.equal((await call('GET', '/api/phrase-filter')).body.provider, null);
+    // Later tests count the administrators.
+    await db.query('DELETE FROM users WHERE email = $1', ['frases-admin@example.com']);
   });
 
   it('gives the audio of a phrase only to its owner', async () => {
@@ -1146,9 +1214,11 @@ describe('the market', () => {
       assert.equal((await call('POST', `/api/market/${marketId}/report`, cora, { reason: 'Falso', reviewId })).status, 204);
     }
     // Who looks after the market gets one email for each, not one for each time it is sent.
+    await new Promise((resolve) => setTimeout(resolve, 200));
     const sent = mails.filter((mail) => mail.to === 'market-admin@example.com');
     assert.equal(sent.length, 2);
-    assert.match(sent[0]!.text, /el libro «En la peluquería»[\s\S]*Ofende[\s\S]*https:\/\/app\.example\/denuncias/);
+    assert.match(sent[0]!.text, /Libro «En la peluquería», de Ana \(market-ana@example\.com\)[\s\S]*Motivo: Ofende[\s\S]*Lo denuncia: market-cora@example\.com[\s\S]*https:\/\/app\.example\/admin\?ver=denuncias/);
+    assert.match(sent[1]!.text, /Reseña de Ben \(market-ben@example\.com\)[\s\S]*Muy útil[\s\S]*Motivo: Falso/);
     assert.equal((await call('GET', '/api/market-reports', cora)).status, 404);
     assert.equal((await call('POST', '/api/market-reports', cora, { marketId, remove: true })).status, 404);
 
@@ -1165,6 +1235,69 @@ describe('the market', () => {
     assert.equal((await found(cora)).length, 0);
     assert.equal((await publish(ana, bookId)).status, 403);
     assert.equal((await sources(ben, copyId)).length, 3);
+  });
+
+  it('lets an administrator make others administrators and stop someone from publishing', async () => {
+    const boss = (await call('POST', '/api/auth/login', undefined, { email: 'market-admin@example.com', password: 'una-clave-bien-larga' }))
+      .response.cookies.find((c) => c.name === 'session')!.value;
+    const admin = `session=${boss}`;
+    const account = async (email: string, as = admin) => (await call('GET', `/api/admin/users?q=${email}`, as)).body.users[0];
+    const change = (id: string, body: object, as = admin) => call('PATCH', `/api/admin/users/${id}`, as, body);
+    const anaId = (await account('market-ana@')).id;
+    const benId = (await account('market-ben@')).id;
+    const own = await account('market-admin@');
+    assert.deepEqual([own.admin, own.superadmin, own.own], [true, true, true]);
+    assert.equal((await call('GET', '/api/admin/users', cora)).status, 404);
+    assert.equal((await call('GET', '/api/admin/books', cora)).status, 404);
+    assert.equal((await change(anaId, { blocked: true }, cora)).status, 404);
+    assert.equal((await change(own.id, { blocked: true })).status, 400);
+
+    const otherId = (await call('POST', '/api/books', ana, newBook(['Hola.']))).body.bookId;
+    await translated(ana, otherId, 'en');
+    const other = { title: 'Saludar', description: 'Saludos.', kind: 'situacion' };
+    assert.equal((await publish(ana, otherId, other)).status, 200);
+    assert.equal((await change(anaId, { blocked: true })).status, 204);
+    assert.equal((await call('GET', '/api/me', ana)).body.blocked, true);
+    assert.equal((await call('GET', `/api/books/${otherId}/market`, ana)).body.blocked, true);
+    assert.match((await publish(ana, otherId, other)).body.message, /bloqueada/);
+    assert.equal((await call('POST', `/api/books/${otherId}/market/changes`, ana)).status, 403);
+    // What was published stays until it is taken down, which is another decision.
+    const listed = (await call('GET', '/api/admin/books?q=saludar', admin)).body.books;
+    assert.deepEqual([listed[0].authorEmail, listed[0].published, listed[0].removed], ['market-ana@example.com', true, false]);
+    assert.equal((await found(cora)).length, 1);
+    assert.equal((await call('POST', '/api/market-reports', admin, { marketId: listed[0].marketId, remove: true })).status, 204);
+    assert.equal((await found(cora)).length, 0);
+    assert.equal((await call('GET', `/api/market/${listed[0].marketId}`, cora)).status, 404);
+
+    // A blocked person cannot write reviews either.
+    assert.equal((await change(benId, { blocked: true })).status, 204);
+    const third = (await call('POST', '/api/books', cora, newBook(['Adiós.']))).body.bookId;
+    await translated(cora, third, 'en');
+    assert.equal((await publish(cora, third, { title: 'Despedirse', publicName: 'Cora' })).status, 200);
+    const [despedida] = await found(ben);
+    assert.equal((await call('POST', `/api/market/${despedida.id}/copy`, ben)).status, 201);
+    assert.equal((await call('PUT', `/api/market/${despedida.id}/review`, ben, { stars: 1 })).status, 403);
+    assert.equal((await change(benId, { blocked: false })).status, 204);
+    assert.equal((await call('PUT', `/api/market/${despedida.id}/review`, ben, { stars: 5 })).status, 204);
+
+    // Ben becomes an administrator: gets the reports too, and cannot be blocked while being one.
+    assert.equal((await change(benId, { admin: true })).status, 204);
+    assert.equal((await call('GET', '/api/me', ben)).body.admin, true);
+    assert.equal((await change(benId, { blocked: true })).status, 400);
+    // An administrator blocks and hides, but names nobody and leaves the superadministrator alone.
+    assert.equal((await call('GET', '/api/me', ben)).body.superadmin, false);
+    assert.equal((await change(anaId, { admin: true }, ben)).status, 404);
+    assert.equal((await change(own.id, { admin: false }, ben)).status, 404);
+    assert.equal((await change(own.id, { blocked: true }, ben)).status, 400);
+    assert.equal((await change(anaId, { blocked: false }, ben)).status, 204);
+    mails.length = 0;
+    await call('POST', `/api/market/${despedida.id}/report`, ana, { reason: 'Prueba' });
+    for (let i = 0; i < 100 && mails.length < 2; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+    assert.deepEqual(mails.map((mail) => mail.to).sort(), ['market-admin@example.com', 'market-ben@example.com']);
+    assert.equal((await change(benId, { admin: false })).status, 204);
+    assert.equal((await call('GET', '/api/admin/users', ben)).status, 404);
+    await call('DELETE', `/api/books/${third}`, cora);
+    await call('DELETE', `/api/books/${otherId}`, ana);
   });
 
   it('leaves the copy when the author deletes the book', async () => {

@@ -12,6 +12,9 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
       <a class="button go-back" routerLink="/">Volver al inicio</a>
       <h1>Mi cuenta</h1>
       <p>{{ session.profile()?.email }}</p>
+      @if (session.profile()?.blocked) {
+        <p class="callout">Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus libros. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</p>
+      }
 
       <section class="stack" aria-labelledby="look-title">
         <h2 id="look-title">Aspecto</h2>
@@ -40,7 +43,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <p role="alert" class="error">{{ errorIn('name') }}</p>
         <button class="start">Guardar el nombre</button>
       </form>
-      @if (session.profile()?.admin) { <a class="link" routerLink="/denuncias">Denuncias del market</a> }
+      @if (session.profile()?.admin) { <a class="button start" routerLink="/admin">Administración</a> }
 
       <p>Tu idioma: <strong>{{ session.languageName(session.profile()?.baseLanguage ?? '') }}</strong></p>
 

@@ -5,11 +5,14 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 ## Qué hay hecho
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros, salvo los que publica en el market.
-- Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Las denuncias las revisan las cuentas de `ADMIN_EMAILS`, desde «Mi cuenta», y les llega un correo por cada una.
+- Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Por cada denuncia llega un correo a todos los administradores.
+- Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador. Al actualizar, si había una sola cuenta, queda como superadministradora; las cuentas de `ADMIN_EMAILS` también lo son.
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés o alemán), y se elige al crearla.
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.
 - Libros propios: se escriben frase a frase (con la traducción a mano o con el botón «Traducir») o se importan, quedan sin cerrar hasta que se les pone nivel (inicial, medio o avanzado), y entonces se traduce lo que falte.
+- Una frase con palabrotas o insultos no se puede añadir, corregir ni importar. Las listas, una por idioma, están en `server/src/restricted-words.ts`; plurales, femeninos y palabras disimuladas (`p.u.t.a`, `m1erda`) se detectan solos. Lo que ya estaba guardado no se revisa.
+- Segundo filtro, desactivado: un modelo dice si la frase es apropiada aunque no tenga malas palabras. Hace falta un proveedor en `MODERATION_PROVIDER` (ver `.env.example`) y que el superadministrador lo active en «Administración». Si el proveedor falla o se supera su cupo, la frase se guarda sin revisar y queda anotado en el registro.
 - Las traducciones automáticas quedan sin validar hasta que se marcan o se corrigen.
 - 16 libros de situaciones (760 frases en español, inglés y francés, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`; al alemán los traduce el sistema, sin validar.
 - Importar texto, JSON, Excel o CSV, y exportar en JSON.
@@ -59,7 +62,7 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 - Decidir cuánto tiempo se guardan las copias de seguridad y los registros del servidor, y decirlo en la página de privacidad.
 - Elegir el alojamiento y el proveedor de correo, firmar con ellos el contrato de protección de datos y nombrarlos en la página de privacidad.
 - Servir la aplicación con HTTPS y poner `COOKIE_SECURE=true`.
-- Registrar la cuenta que revisará las denuncias del market y ponerla en `ADMIN_EMAILS`.
+- Registrar la cuenta del superadministrador y ponerla en `ADMIN_EMAILS`.
 
 Si algún día se cobra, se pone publicidad o se añade analítica, hay que cambiar los textos legales: el aviso legal necesitará nombre, NIF y domicilio, y las cookies que no sean necesarias, un aviso para aceptarlas o rechazarlas.
 

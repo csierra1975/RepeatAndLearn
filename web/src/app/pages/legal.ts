@@ -1,5 +1,5 @@
 // The legal pages. They describe what the app really stores: change them when that changes.
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Document } from '../document';
 import { CONTACT_EMAIL, OWNER } from '../owner';
@@ -60,10 +60,13 @@ export class LegalNoticePage {
       <p>El correo solo se usa para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
-      <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nombre público. Tu correo no se enseña a nadie. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quien cuida del market ve lo que se denuncia.</p>
+      <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nombre público. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nombre público de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>
+      @if (filter(); as provider) {
+        <p>Para comprobar que las frases que añades o corriges son apropiadas, las enviamos a {{ provider }}, sin tu nombre ni tu correo. Lo hacemos por nuestro interés legítimo en que no haya contenidos ofensivos. No escribas datos personales en las frases.</p>
+      }
 
       <h2>Cuánto tiempo</h2>
       <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Las sesiones caducan a los 30 días sin usarse.</p>
@@ -77,6 +80,15 @@ export class LegalNoticePage {
   `,
 })
 export class PrivacyPage {
+  /** Who receives the phrases, only while the second filter is on. */
+  protected readonly filter = signal<string | null>(null);
+
+  constructor() {
+    fetch('/api/phrase-filter')
+      .then((response) => response.json())
+      .then(({ provider }) => this.filter.set(provider), () => {});
+  }
+
   protected readonly updated = UPDATED;
   protected readonly owner = OWNER;
   protected readonly email = CONTACT_EMAIL;
@@ -130,7 +142,7 @@ export class CookiesPage {
         <li>Al publicar un libro permites que otras personas lo vean, lo copien a su cuenta y lo usen para practicar. Las copias se quedan con ellas aunque lo despubliques o lo borres.</li>
         <li>Publica solo textos que tengas derecho a compartir, sin datos personales tuyos ni de otros.</li>
         <li>No publiques contenidos ni reseñas ilegales, ofensivos, engañosos o publicitarios, ni te valores con otras cuentas.</li>
-        <li>Podemos retirar libros y reseñas que no lo cumplan. Puedes denunciarlos desde la ficha de cada libro.</li>
+        <li>Podemos ocultar libros y reseñas que no lo cumplan, y bloquear a una cuenta para que no publique mientras se revisa una denuncia o si incumple estas condiciones. Puedes denunciar desde la ficha de cada libro.</li>
       </ul>
       <h2>Lo que no se puede hacer</h2>
       <p>Usar la aplicación para algo ilegal, intentar entrar en cuentas de otras personas o sobrecargar el servicio. Podemos cerrar las cuentas que lo hagan.</p>

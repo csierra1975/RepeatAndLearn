@@ -320,6 +320,24 @@ CREATE TABLE IF NOT EXISTS market_reports (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS market_reports_once ON market_reports (user_id, market_id, coalesce(review_id, 0));
+-- Who administers the app, and who may not publish while something is looked at. An administrator looks at
+-- reports, blocks people and hides books; a superadministrator also names administrators and sets up the app.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS admin boolean NOT NULL DEFAULT false;
+-- The account there was when these roles appeared, if it was the only one, is the first superadministrator:
+-- this runs once, with the column. ADMIN_EMAILS names more.
+DO $$ BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                 WHERE table_schema = current_schema() AND table_name = 'users' AND column_name = 'superadmin') THEN
+    ALTER TABLE users ADD COLUMN superadmin boolean NOT NULL DEFAULT false;
+    UPDATE users SET superadmin = true WHERE (SELECT count(*) FROM users) = 1;
+  END IF;
+END $$;
+ALTER TABLE users ADD COLUMN IF NOT EXISTS blocked_at timestamptz;
+-- What an administrator turns on and off from the app.
+CREATE TABLE IF NOT EXISTS settings (
+  name text PRIMARY KEY,
+  value jsonb NOT NULL
+);
 CREATE TABLE IF NOT EXISTS practice_days (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,

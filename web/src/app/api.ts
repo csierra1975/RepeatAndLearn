@@ -23,8 +23,12 @@ export interface Profile extends RhythmSettings, Look {
   email: string;
   /** The name others see in the market; null until the person gives one. */
   publicName: string | null;
-  /** Looks after what is reported in the market. */
+  /** Can enter the administration. */
   admin: boolean;
+  /** Also names administrators and sets up the app. */
+  superadmin: boolean;
+  /** Cannot publish while something of theirs is looked at. */
+  blocked: boolean;
   /** The language the person speaks, the same for every aprendizaje. */
   baseLanguage: string;
   /** The direction being practised: the languages of the active aprendizaje, either way round. */
@@ -532,6 +536,7 @@ export interface Report {
   reviewId: string | null;
   title: string;
   author: string;
+  authorEmail: string;
   text: string;
   removed: boolean;
   reasons: string[];
@@ -559,7 +564,7 @@ export class Market {
   report = (id: string, reason: string, reviewId?: string) =>
     firstValueFrom(this.http.post(`${this.of(id)}/report`, { reason, ...(reviewId && { reviewId }) }));
 
-  listing = (bookId: string) => firstValueFrom(this.http.get<{ listing: Listing | null }>(`/api/books/${bookId}/market`));
+  listing = (bookId: string) => firstValueFrom(this.http.get<{ listing: Listing | null; blocked: boolean }>(`/api/books/${bookId}/market`));
   publish = (bookId: string, details: ListingDetails) =>
     firstValueFrom(this.http.put<{ listing: Listing }>(`/api/books/${bookId}/market`, details));
   publishChanges = (bookId: string) =>
@@ -570,8 +575,50 @@ export class Market {
     firstValueFrom(this.http.post<Book>(`/api/books/${bookId}/update`, { version, accept }));
 
   reports = () => firstValueFrom(this.http.get<Report[]>('/api/market-reports'));
-  settle = ({ marketId, reviewId }: Report, remove: boolean) =>
+  settle = ({ marketId, reviewId }: { marketId: string; reviewId?: string | null }, remove: boolean) =>
     firstValueFrom(this.http.post('/api/market-reports', { marketId, remove, ...(reviewId && { reviewId }) }));
+}
+
+export interface AdminUser {
+  id: string;
+  email: string;
+  publicName: string | null;
+  createdAt: string;
+  admin: boolean;
+  superadmin: boolean;
+  own: boolean;
+  blocked: boolean;
+  published: number;
+}
+export interface AdminBook {
+  marketId: string;
+  title: string;
+  description: string;
+  published: boolean;
+  removed: boolean;
+  phraseCount: number;
+  author: string | null;
+  authorEmail: string;
+}
+
+export interface PhraseFilter {
+  /** Who would receive the phrases; null while the server has none configured. */
+  provider: string | null;
+  enabled: boolean;
+}
+
+@Injectable({ providedIn: 'root' })
+export class Administration {
+  private readonly http = inject(HttpClient);
+
+  users = (q: string, page: number) =>
+    firstValueFrom(this.http.get<{ users: AdminUser[]; more: boolean }>('/api/admin/users', { params: { q, page } }));
+  change = (id: string, changes: { admin?: boolean; blocked?: boolean }) =>
+    firstValueFrom(this.http.patch(`/api/admin/users/${id}`, changes));
+  phraseFilter = () => firstValueFrom(this.http.get<PhraseFilter>('/api/admin/phrase-filter'));
+  turnPhraseFilter = (enabled: boolean) => firstValueFrom(this.http.put('/api/admin/phrase-filter', { enabled }));
+  books = (q: string, page: number) =>
+    firstValueFrom(this.http.get<{ books: AdminBook[]; more: boolean }>('/api/admin/books', { params: { q, page } }));
 }
 
 @Injectable({ providedIn: 'root' })

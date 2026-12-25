@@ -36,7 +36,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
           </div>
         }
       </nav>
-      @if (!dialog()) { <p role="alert" class="error">{{ error() }}</p> }
+      @if (!dialog() && !errorIn()) { <p role="alert" class="error">{{ error() }}</p> }
       <p role="status" class="notice-line">{{ notice() }}</p>
 
       @if (book(); as current) {
@@ -115,6 +115,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                     </select>
                   </label>
                 }
+                @if (errorIn() === 'add') { <p role="alert" class="error">{{ error() }}</p> }
                 <button class="primary start" [disabled]="busy() || !source().trim()">Añadir la frase</button>
               </form>
             </div>
@@ -184,9 +185,10 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                         </select>
                       </label>
                     }
+                    @if (errorIn() === 'edit') { <p role="alert" class="error">{{ error() }}</p> }
                     <div class="row">
                       <button class="primary" [disabled]="busy()">Guardar</button>
-                      <button type="button" (click)="editing.set('')">Cancelar</button>
+                      <button type="button" (click)="cancelEdit()">Cancelar</button>
                     </div>
                   </form>
                 } @else {
@@ -339,6 +341,8 @@ export class BookPage implements OnInit {
   protected readonly jobs = signal<{ lang: string; status: TranslationStatus }[]>([]);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
+  /** The form whose saving failed, which shows the error itself: the top of the page can be far away. */
+  protected readonly errorIn = signal<'' | 'add' | 'edit'>('');
   /** Why the chosen file was not read, said next to where it was chosen. */
   protected readonly importError = signal('');
   protected readonly notice = signal('');
@@ -411,8 +415,9 @@ export class BookPage implements OnInit {
     void this.run(() => this.load(page));
   }
 
-  private async run(work: () => Promise<unknown>) {
+  private async run(work: () => Promise<unknown>, form: '' | 'add' | 'edit' = '') {
     this.busy.set(true);
+    this.errorIn.set(form);
     this.error.set('');
     try {
       await work();
@@ -446,6 +451,7 @@ export class BookPage implements OnInit {
   /** Has the server translate what the book lacks in a language; from then on it is kept complete. */
   protected async fill(lang: string) {
     this.error.set('');
+    this.errorIn.set('');
     this.filling.update((langs) => [...langs, lang]);
     try {
       let status = await this.books.translate(this.id(), lang);
@@ -492,10 +498,11 @@ export class BookPage implements OnInit {
       await this.load(1);
       if (this.data()!.pages > 1) await this.load(this.data()!.pages);
       await this.market()?.refresh();
-    });
+    }, 'add');
   }
 
   protected edit(phrase: Phrase) {
+    this.error.set('');
     this.editExtra.set([]);
     this.edited.set(
       Object.fromEntries(
@@ -503,6 +510,11 @@ export class BookPage implements OnInit {
       ),
     );
     this.editing.set(phrase.id);
+  }
+
+  protected cancelEdit() {
+    this.editing.set('');
+    this.error.set('');
   }
 
   protected correct(event: Event, phrase: Phrase) {
@@ -521,7 +533,7 @@ export class BookPage implements OnInit {
       }
       this.editing.set('');
       await this.reload();
-    });
+    }, 'edit');
   }
 
   protected validate(phrase: Phrase, lang: string) {

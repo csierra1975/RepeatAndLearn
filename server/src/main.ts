@@ -3,6 +3,7 @@ import { buildApp } from './app.js';
 import { openDb } from './db.js';
 import { wikdictDictionary } from './dictionary.js';
 import { smtpMailer } from './mail.js';
+import { moderatorFrom } from './moderation.js';
 import { whisperRecognizer } from './recognizer.js';
 import { piperSpeech } from './speech.js';
 import { opusTranslator } from './translator.js';
@@ -21,6 +22,7 @@ const app = await buildApp({
   mailer: smtpMailer(env('SMTP_URL', 'smtp://127.0.0.1:1125'), env('MAIL_FROM', 'RepeatAndLearn <no-reply@localhost>')),
   appUrl: env('APP_URL', `http://localhost:${port}`),
   logger: true,
+  moderator: moderatorFrom(process.env),
   situationsDir: fromHere('../content/situations'),
   admins: env('ADMIN_EMAILS', '').split(',').map((email) => email.trim().toLowerCase()).filter(Boolean),
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
