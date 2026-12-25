@@ -2,6 +2,7 @@
 // What is published is a version of the book: its author goes on changing the book, and nobody sees it
 // until the changes are published. Copies keep their own version until the person asks for the new one.
 import type { FastifyInstance } from 'fastify';
+import { needCanPublish, type Administrators } from './admin.js';
 import { UUID, listBooks, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
@@ -179,18 +180,15 @@ const detailsProperties = {
 } as const;
 
 export interface MarketOptions {
-  /** Emails of the accounts that look after the market; reports are sent to them. */
-  admins: string[];
+  /** Those who look after the market; reports are sent to them. */
+  admins: Administrators;
   mailer: Mailer;
   /** Public address of the app, for the link in those emails. */
   appUrl: string;
 }
 
 export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, { admins, mailer, appUrl }: MarketOptions) {
-  async function isAdmin(userId: string) {
-    const { rows } = await db.query('SELECT email FROM users WHERE id = $1', [userId]);
-    return admins.includes(rows[0]?.email);
-  }
+  const { isAdmin, needAdmin } = admins;
 
   /** A book of the market the person can see: what is not published, only its author and who looks after the market. */
   async function listing(userId: string, id: string) {
@@ -305,11 +303,13 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
        WHERE m.book_id = $1 GROUP BY m.id`,
       [book.id],
     );
-    if (!rows[0]) return { listing: null };
+    const { rows: user } = await db.query('SELECT blocked_at IS NOT NULL AS blocked FROM users WHERE id = $1', [userId]);
+    const { blocked } = user[0];
+    if (!rows[0]) return { listing: null, blocked };
     const { content, ...shown } = rows[0];
     const { added, changed, removed } = compare(content, await currentPhrases(db, book.id), true);
     const changes = added.length + changed.length + removed.length;
-    return { listing: { ...shown, changes, levelChanged: shown.level !== book.level } };
+    return { listing: { ...shown, changes, levelChanged: shown.level !== book.level }, blocked };
   }
 
   /** Puts in the market the book as it is now. Reviews stay, also after it has been unpublished. */
@@ -347,6 +347,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       const { kind, publicName } = request.body;
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
+        await needCanPublish(tx, request.userId);
         if (!book.closed) throw new AppError(400, 'Cierra el libro antes de publicarlo.');
         await needPublicName(tx, request.userId, publicName);
         const { rows: same } = await tx.query(
@@ -386,6 +387,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
 
   app.post<{ Params: { id: string } }>('/api/books/:id/market/changes', async (request) => {
     await transaction(db, async (tx) => {
+      await needCanPublish(tx, request.userId);
       const { book, marketId } = await published(tx, request.userId, request.params.id);
       await publishContent(tx, marketId, book);
     });
@@ -513,6 +515,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
           [found.id, request.userId],
         );
         if (!rows[0].version) throw new AppError(403, 'Añade el libro a los tuyos antes de valorarlo.');
+        await needCanPublish(tx, request.userId);
         await needPublicName(tx, request.userId, request.body.publicName);
         await tx.query(
           `INSERT INTO market_reviews (market_id, user_id, stars, comment, version) VALUES ($1, $2, $3, $4, $5)
@@ -563,30 +566,45 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       );
       // One email for each new report, not for writing it again. The person does not wait for it.
       if (saved[0].fresh) {
-        const what = reviewId ? 'una reseña del libro' : 'el libro';
-        const text = `Han denunciado ${what} «${found.title}».\n\nMotivo: ${reason}\n\nRevísalo aquí: ${appUrl}/denuncias\n`;
-        for (const email of admins) {
-          mailer.send(email, 'Denuncia en el market de RepeatAndLearn', text).catch((error) => request.log.error(error));
-        }
+        tellAdmins(request.userId, found, reviewId, reason).catch((error) => request.log.error(error));
       }
       reply.code(204);
     },
   );
 
-  async function needAdmin(userId: string) {
-    if (!(await isAdmin(userId))) throw new AppError(404, 'No encontramos lo que buscas.');
+  /** The email of a report: what was reported, who wrote it, who reports it and why. */
+  async function tellAdmins(reporterId: string, book: { id: string; title: string; description: string; author_id: string }, reviewId: string | null, reason: string) {
+    const person = async (id: string) => {
+      const { rows } = await db.query('SELECT public_name AS name, email FROM users WHERE id = $1', [id]);
+      return rows[0]?.name ? `${rows[0].name} (${rows[0].email})` : (rows[0]?.email as string);
+    };
+    let reported = `Libro «${book.title}», de ${await person(book.author_id)}\nDescripción: ${book.description}`;
+    if (reviewId) {
+      const { rows } = await db.query('SELECT user_id, stars, comment FROM market_reviews WHERE id = $1', [reviewId]);
+      reported = `Reseña de ${await person(rows[0].user_id)} en el libro «${book.title}»\n` +
+        `Estrellas: ${rows[0].stars}\nReseña: ${rows[0].comment || '(sin texto)'}`;
+    }
+    const text = [
+      `Han denunciado ${reviewId ? 'una reseña' : 'un libro'} del market.`,
+      reported,
+      `Motivo: ${reason}\nLo denuncia: ${await person(reporterId)}`,
+      `Para retirarlo o bloquear a quien lo publicó, entra en la administración: ${appUrl}/admin?ver=denuncias`,
+    ].join('\n\n');
+    for (const email of await admins.emails()) {
+      await mailer.send(email, 'Denuncia en el market de RepeatAndLearn', `${text}\n`).catch((error) => app.log.error(error));
+    }
   }
 
   // What is reported and what has been taken down, a book or a review in each line.
   app.get('/api/market-reports', async (request) => {
     await needAdmin(request.userId);
     const { rows } = await db.query(
-      `SELECT m.id AS "marketId", NULL AS "reviewId", m.title, a.public_name AS author, m.description AS text, m.removed,
+      `SELECT m.id AS "marketId", NULL AS "reviewId", m.title, a.public_name AS author, a.email AS "authorEmail", m.description AS text, m.removed,
          (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL) AS reasons
        FROM market_books m JOIN users a ON a.id = m.author_id
        WHERE m.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL)
        UNION ALL
-       SELECT m.id, v.id::text, m.title, u.public_name, v.comment, v.removed,
+       SELECT m.id, v.id::text, m.title, u.public_name, u.email, v.comment, v.removed,
          (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.review_id = v.id)
        FROM market_reviews v JOIN market_books m ON m.id = v.market_id JOIN users u ON u.id = v.user_id
        WHERE v.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.review_id = v.id)

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import cookie from '@fastify/cookie';
 import staticFiles from '@fastify/static';
 import Fastify from 'fastify';
+import { adminRoutes, administrators } from './admin.js';
 import { authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
 import { noDictionary, type Dictionary } from './dictionary.js';
@@ -46,7 +47,7 @@ export interface AppOptions {
   /** Folder with the ready-made books of situations. */
   situationsDir?: string;
   secureCookie?: boolean;
-  /** Emails of the accounts that look at what is reported in the market. */
+  /** Emails of accounts that are always administrators, besides those made in the app. */
   admins?: string[];
   /** Behind a proxy such as Caddy: takes the visitor's address from it. */
   trustProxy?: boolean;
@@ -80,7 +81,9 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   });
 
   await app.register(cookie);
-  authRoutes(app, db, { secureCookie, mailer, appUrl, admins });
+  const staff = administrators(db, admins);
+  authRoutes(app, db, { secureCookie, mailer, appUrl, admins: staff });
+  adminRoutes(app, db, staff, admins);
   const translations = translationQueue(db, translator);
   bookRoutes(app, db, speech, translations, translator);
   practiceRoutes(app, db, recognizer, translator);
@@ -98,7 +101,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
-  marketRoutes(app, db, translations, { admins, mailer, appUrl });
+  marketRoutes(app, db, translations, { admins: staff, mailer, appUrl });
   if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {
     await translations.close();

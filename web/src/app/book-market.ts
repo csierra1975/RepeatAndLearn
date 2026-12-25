@@ -23,18 +23,23 @@ import { Stars, oneDecimal } from './stars';
         }
         <a class="link start" [routerLink]="['/market', current.id]">Ver la ficha y las reseñas</a>
       }
+      @if (blocked()) {
+        <p class="callout">Tu cuenta está bloqueada para publicar mientras revisamos la situación.</p>
+      }
       @if (listing()?.removed) {
         <p class="callout">Este libro se retiró del market y no se puede volver a publicar.</p>
       } @else if (listing()?.published) {
         @if (pending()) { <p class="callout">{{ pendingText() }} En el market sigue la versión anterior.</p> }
         <div class="row">
-          @if (pending()) { <button type="button" class="primary" [disabled]="busy()" (click)="publishChanges()">Publicar los cambios</button> }
-          <button type="button" (click)="open()">Editar nombre y descripción</button>
+          @if (!blocked()) {
+            @if (pending()) { <button type="button" class="primary" [disabled]="busy()" (click)="publishChanges()">Publicar los cambios</button> }
+            <button type="button" (click)="open()">Editar nombre y descripción</button>
+          }
           <button type="button" class="link" [disabled]="busy()" (click)="unpublish()">Despublicar</button>
         </div>
       } @else {
         <p>{{ listing() ? 'Lo quitaste del market: ahora solo lo ves tú.' : 'Solo tú ves este libro.' }}</p>
-        <button type="button" class="primary start" [disabled]="!loaded() || !book().closed" (click)="open()">Publicar en el market</button>
+        <button type="button" class="primary start" [disabled]="!loaded() || !book().closed || blocked()" (click)="open()">Publicar en el market</button>
         @if (!book().closed) { <span class="hint">Ciérralo antes de publicarlo.</span> }
       }
     </section>
@@ -89,6 +94,7 @@ export class BookMarket implements OnInit {
   protected readonly mark = oneDecimal;
   protected readonly listing = signal<Listing | null>(null);
   protected readonly loaded = signal(false);
+  protected readonly blocked = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly kind = computed<Kind>(() => this.listing()?.kind ?? 'personalizado');
@@ -109,7 +115,9 @@ export class BookMarket implements OnInit {
 
   async refresh() {
     try {
-      this.listing.set((await this.market.listing(this.book().id)).listing);
+      const found = await this.market.listing(this.book().id);
+      this.listing.set(found.listing);
+      this.blocked.set(found.blocked);
       this.loaded.set(true);
     } catch (error) {
       this.error.set(errorMessage(error));

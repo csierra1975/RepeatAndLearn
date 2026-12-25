@@ -1,6 +1,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import argon2 from 'argon2';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import type { Administrators } from './admin.js';
 import { transaction, type Db } from './db.js';
 import { setPublicName } from './market.js';
 import { useLanguages } from './learnings.js';
@@ -59,8 +60,7 @@ export interface AuthOptions {
   mailer: Mailer;
   /** Public address of the app, used in emailed links. Never taken from the request. */
   appUrl: string;
-  /** Emails of the accounts that look after the market. */
-  admins: string[];
+  admins: Administrators;
 }
 
 export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins }: AuthOptions) {
@@ -93,11 +93,11 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     const { rows } = await db.query(
       `SELECT u.email, u.public_name AS "publicName", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
-              u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
+              u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
-    return { ...rows[0], admin: admins.includes(rows[0].email) };
+    return { ...rows[0], admin: await admins.isAdmin(userId) };
   }
 
   async function checkPassword(userId: string, password: string) {
