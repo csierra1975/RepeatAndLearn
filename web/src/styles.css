@@ -768,6 +768,16 @@ button.danger, button.link.danger, button.option.danger { border-color: var(--ba
 button.primary.danger, :root[data-theme] dialog button.primary.danger { background: var(--bad); border-color: var(--bad); color: var(--bg); }
 
 /* The same bar and the same file button as the rest of the app. */
+/* The title only takes the focus so that it is read aloud: it is not something to press. */
+dialog h2[tabindex='-1']:focus { outline: none; }
+/* The page is blocked at once, but it is only told when it takes long enough to be noticed. */
+dialog.wait, dialog.wait::backdrop { animation: wait-in 0.15s 0.25s backwards; }
+@keyframes wait-in { from { opacity: 0; } }
+.wait progress { background: linear-gradient(90deg, transparent, var(--brand), transparent) 0 / 40% 100% no-repeat color-mix(in srgb, var(--ink) 10%, transparent); animation: wait-run 1.2s linear infinite; }
+@keyframes wait-run { from { background-position: -70% 0; } to { background-position: 170% 0; } }
+@media (prefers-reduced-motion: reduce) { .wait progress { animation: none; background-position: 50% 0; } }
+.translate-percent { font: 700 3rem/1 var(--text); text-align: center; font-variant-numeric: tabular-nums; }
+.missing { display: grid; gap: 6px; padding-left: 20px; overflow-wrap: anywhere; }
 progress { width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 10%, transparent); }
 progress::-webkit-progress-bar { background: transparent; }
 progress::-webkit-progress-value { background: var(--brand); }

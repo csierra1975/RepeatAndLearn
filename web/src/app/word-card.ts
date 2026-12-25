@@ -42,7 +42,7 @@ import { Picked } from './words';
               <input name="word" required maxlength="60" [value]="saveWord()" [lang]="learn()" />
               <input name="meaning" required maxlength="300" [value]="saveMeaning()" [lang]="speak()" aria-label="Significado" />
             </label>
-            <button class="primary">Añadir a vocabulario</button>
+            <button class="primary" [disabled]="busy()">Añadir a vocabulario</button>
           </form>
         }
         <p role="alert" class="error">{{ error() }}</p>
@@ -57,6 +57,7 @@ export class WordCard {
   protected readonly picked = signal<Picked | null>(null);
   protected readonly found = signal<Lookup | null>(null);
   protected readonly error = signal('');
+  protected readonly busy = signal(false);
   /** The word in the vocabulary, when what would be saved is already there. */
   protected readonly already = computed(() => {
     const word = this.picked();
@@ -106,12 +107,16 @@ export class WordCard {
 
   protected async save(event: Event) {
     event.preventDefault();
+    if (this.busy()) return;
     const form = new FormData(event.target as HTMLFormElement);
     this.error.set('');
+    this.busy.set(true);
     try {
       await this.notebook.addWord(String(form.get('word')), this.learn(), String(form.get('meaning')), this.phraseId);
     } catch (error) {
       this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
     }
   }
 }

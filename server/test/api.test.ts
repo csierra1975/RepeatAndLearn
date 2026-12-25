@@ -550,6 +550,9 @@ describe('translation and files', () => {
     await translated(cookie, bookId, 'en');
     const book = (await call('GET', `/api/books/${bookId}`, cookie)).body;
     assert.deepEqual([book.targets, book.languages.fr, book.phraseCount], [['en'], 1, 2]);
+    const missing = (lang: string, who = cookie) => call('GET', `/api/books/${bookId}/languages/${lang}/missing`, who);
+    assert.deepEqual([(await missing('fr')).body, (await missing('en')).body], [['Hola'], []]);
+    assert.equal((await missing('fr', await register('partial-other@example.com'))).status, 404);
 
     await call('PATCH', '/api/me', cookie, { learnLanguage: 'fr' });
     const all = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body;

@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild, viewChildren } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
   Book, Books, Courses, ImportFile, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
@@ -6,8 +6,10 @@ import {
 import { BookDelete } from '../book-delete';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
+import { BookTranslate } from '../book-translate';
 import { Pagination } from '../pagination';
 import { Draft, TranslationField } from '../translation-fields';
+import { Wait } from '../wait';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const EMPTY: Draft = { text: '', automatic: false };
@@ -23,7 +25,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
 
 /** A book: writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [BookDelete, BookMarket, BookUpdateNotice, Pagination, RouterLink, TranslationField],
+  imports: [BookDelete, BookMarket, BookTranslate, BookUpdateNotice, Pagination, RouterLink, TranslationField, Wait],
   template: `
     <div class="page">
       <nav class="row between">
@@ -74,24 +76,23 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
               <div class="row between">
                 <span><strong>{{ session.languageName(lang) }}: {{ percent(lang) }} %</strong>&ngsp;
                   <span class="hint">{{ current.languages[lang] ?? 0 }} de {{ current.phraseCount }}</span></span>
-                @if (filling().includes(lang)) {
-                  <span role="status" class="hint">Traduciendo…</span>
-                } @else if ((current.languages[lang] ?? 0) < current.phraseCount) {
-                  <button type="button" (click)="fill(lang)">Traducir las que faltan</button>
+                @if ((current.languages[lang] ?? 0) < current.phraseCount) {
+                  <button type="button" (click)="translate.start(lang)">Traducir las que faltan</button>
                 }
               </div>
               <progress [value]="current.languages[lang] ?? 0" [max]="current.phraseCount"
                 [attr.aria-label]="'Traducido al ' + session.languageName(lang).toLowerCase()"></progress>
             }
-            @if (others(languages()).length) {
-              <label class="inline">
-                <span>Traducir todo el libro a otro idioma</span>
-                <select (change)="fillNew($any($event.target))">
-                  <option value="">Elige idioma</option>
-                  @for (other of others(languages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
-                </select>
-              </label>
-            }
+            <label class="inline">
+              <span>Traducir todo el libro a otro idioma</span>
+              <select (change)="translate.ask($any($event.target).value)">
+                <option value="" disabled [selected]="!translate.lang()">Elige idioma</option>
+                @for (other of others([]); track other.code) {
+                  <option [value]="other.code" [selected]="translate.lang() === other.code">{{ other.name }}{{ current.languages[other.code] === current.phraseCount ? ' (ya traducido)' : '' }}</option>
+                }
+              </select>
+            </label>
+            <app-book-translate #translate [book]="current" (changed)="reloadAll()" />
             <span class="hint">En un aprendizaje de un idioma solo salen las frases traducidas a él.</span>
           </section>
         }
@@ -119,7 +120,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                   </label>
                 }
                 @if (errorIn() === 'add') { <p role="alert" class="error">{{ error() }}</p> }
-                <button class="primary start" [disabled]="busy() || !source().trim()">Añadir la frase</button>
+                <button class="primary start" [disabled]="busy() || translatingPhrase() || !source().trim()">Añadir la frase</button>
               </form>
             </div>
             <section class="stack side" aria-labelledby="import-title">
@@ -188,7 +189,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                     }
                     @if (errorIn() === 'edit') { <p role="alert" class="error">{{ error() }}</p> }
                     <div class="row">
-                      <button class="primary" [disabled]="busy()">Guardar</button>
+                      <button class="primary" [disabled]="busy() || translatingPhrase()">Guardar</button>
                       <button type="button" (click)="cancelEdit()">Cancelar</button>
                     </div>
                   </form>
@@ -274,6 +275,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
       }
     </dialog>
 
+    <app-wait [text]="waiting()" />
+
     <dialog #leaveElement closedby="any" aria-labelledby="leave-title" (close)="answerLeave(false)">
       <div class="stack">
         <h2 id="leave-title">El libro sigue en borrador</h2>
@@ -319,6 +322,7 @@ export class BookPage implements OnInit {
   protected readonly levels: Level[] = LEVELS;
   protected readonly pageSizes = PAGE_SIZES;
   private readonly market = viewChild(BookMarket);
+  private readonly translation = viewChild(BookTranslate);
   protected readonly name = bookName;
   protected readonly levelName = levelName;
   protected readonly book = signal<Book | null>(null);
@@ -331,6 +335,10 @@ export class BookPage implements OnInit {
   protected readonly dialog = signal<Dialog | null>(null);
   protected readonly jobs = signal<{ lang: string; status: TranslationStatus }[]>([]);
   protected readonly busy = signal(false);
+  /** What the page is blocked for, if it is. */
+  protected readonly waiting = signal('');
+  private readonly fields = viewChildren(TranslationField);
+  protected readonly translatingPhrase = computed(() => this.fields().some((field) => field.busy()));
   protected readonly error = signal('');
   /** The form whose saving failed, which shows the error itself: the top of the page can be far away. */
   protected readonly errorIn = signal<'' | 'add' | 'edit'>('');
@@ -357,8 +365,6 @@ export class BookPage implements OnInit {
       `  { ${codes.slice(0, count).map((code, i) => `"${code}": "${rows[line]![i]}"`).join(', ')} }`;
     return { rows, table: rows.map((row) => row.join(';')).join('\n'), json: `[\n${entry(1, 2)},\n${entry(2, 3)}\n]` };
   });
-  /** Languages being translated at the person's request. */
-  protected readonly filling = signal<string[]>([]);
   private gone = false;
 
   constructor() {
@@ -366,7 +372,18 @@ export class BookPage implements OnInit {
   }
 
   ngOnInit() {
-    void this.run(() => this.load(1));
+    void this.run(async () => {
+      await this.load(1);
+      this.followTranslation();
+    });
+  }
+
+  /** Blocks the page if the server is translating the book. */
+  private followTranslation() {
+    const book = this.book()!;
+    const missing = this.languages().filter((lang) => (book.languages[lang] ?? 0) < book.phraseCount);
+    // Not waited for: the page is not busy while a translation is followed.
+    setTimeout(() => void this.translation()?.resume(missing).catch(() => {}));
   }
 
   /** Asked by the router: a book left without closing is easy not to notice. */
@@ -431,34 +448,6 @@ export class BookPage implements OnInit {
   protected percent(lang: string) {
     const book = this.book()!;
     return Math.floor((100 * (book.languages[lang] ?? 0)) / book.phraseCount);
-  }
-
-  protected fillNew(select: HTMLSelectElement) {
-    const lang = select.value;
-    select.value = '';
-    if (lang) void this.fill(lang);
-  }
-
-  /** Has the server translate what the book lacks in a language; from then on it is kept complete. */
-  protected async fill(lang: string) {
-    this.error.set('');
-    this.errorIn.set('');
-    this.filling.update((langs) => [...langs, lang]);
-    try {
-      let status = await this.books.translate(this.id(), lang);
-      while (status.status !== 'done' && !this.gone) {
-        if (status.status === 'error') throw new ShownError(status.message);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        status = await this.books.translation(this.id(), lang);
-        await this.reload();
-        if (status.status === 'pending') status = await this.books.translate(this.id(), lang);
-      }
-      if (!this.gone) await this.reload();
-    } catch (error) {
-      this.error.set(errorMessage(error));
-    } finally {
-      this.filling.update((langs) => langs.filter((other) => other !== lang));
-    }
   }
 
   protected others(shown: string[]) {
@@ -541,13 +530,14 @@ export class BookPage implements OnInit {
     this.importError.set('');
     if (!file) return;
     if (file.size > MAX_BYTES) return this.importError.set('El fichero supera los 5 MB.');
+    this.waiting.set('Leyendo el fichero…');
     void this.run(async () => {
       try {
         this.review.set(await this.books.reviewImport(await this.read(file)));
       } catch (error) {
         this.importError.set(errorMessage(error));
       }
-    });
+    }).finally(() => this.waiting.set(''));
     // The same file can be chosen again once it is corrected.
     field.value = '';
   }
@@ -574,13 +564,15 @@ export class BookPage implements OnInit {
   }
 
   protected confirm(found: Review) {
+    this.waiting.set('Importando las frases…');
     void this.run(async () => {
       const result = await this.books.confirmImport(found.importId);
       this.review.set(null);
       this.notice.set(`Frases añadidas: ${result.added}.`);
       await this.load(1);
       await this.market()?.refresh();
-    });
+      this.followTranslation();
+    }).finally(() => this.waiting.set(''));
   }
 
   protected open(dialog: Dialog) {

@@ -18,7 +18,7 @@ import { Session, errorMessage } from '../api';
             <input name="password" type="password" autocomplete="new-password" minlength="12" required />
           </label>
           <p role="alert" class="error">{{ error() }}</p>
-          <button class="primary">Guardar</button>
+          <button class="primary" [disabled]="busy()">Guardar</button>
         </form>
         <a class="link back" routerLink="/olvidada">Pedir otro enlace</a>
       }
@@ -30,10 +30,13 @@ export class ResetPage {
   private readonly token = inject(ActivatedRoute).snapshot.fragment ?? '';
   protected readonly done = signal(false);
   protected readonly error = signal('');
+  protected readonly busy = signal(false);
 
   protected async save(event: Event) {
     event.preventDefault();
+    if (this.busy()) return;
     const password = String(new FormData(event.target as HTMLFormElement).get('password'));
+    this.busy.set(true);
     try {
       await this.session.resetPassword(this.token, password);
       // Any open session of this account has been closed by the server.
@@ -41,6 +44,8 @@ export class ResetPage {
       this.done.set(true);
     } catch (error) {
       this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
     }
   }
 }

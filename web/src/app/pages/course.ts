@@ -82,7 +82,7 @@ import { TodayReview } from '../today-review';
         <p>Dejarás de ver sus estadísticas. Los libros y el cuaderno no se borran.</p>
         <div class="row end">
           <button type="button" (click)="confirmDelete.close()">Cancelar</button>
-          <button type="button" class="primary danger" (click)="remove()">Borrar el aprendizaje</button>
+          <button type="button" class="primary danger" [disabled]="removing()" (click)="remove()">Borrar el aprendizaje</button>
         </div>
       </div>
     </dialog>
@@ -103,6 +103,7 @@ export class CoursePage implements OnInit {
   protected readonly states = STATES;
   protected readonly stateOf = stateOf;
   protected readonly error = signal('');
+  protected readonly removing = signal(false);
   protected readonly name = bookName;
   protected readonly levelName = levelName;
 
@@ -154,10 +155,12 @@ export class CoursePage implements OnInit {
   }
 
   protected remove() {
+    if (this.removing()) return;
+    this.removing.set(true);
     void this.attempt(async () => {
       await this.courses.remove(this.id());
       this.session.course.set(null);
       await this.router.navigateByUrl('/');
-    });
+    }).finally(() => this.removing.set(false));
   }
 }

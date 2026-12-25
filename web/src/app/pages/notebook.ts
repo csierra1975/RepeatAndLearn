@@ -228,11 +228,16 @@ export class NotebookPage {
     this.open({ kind: 'delete', title: '¿Borrar esta nota?', detail: note.content, work: () => this.notebook.removeNote(note.id) });
   }
 
+  /** So that pressing twice does not save it twice. */
+  protected readonly saving = signal(false);
+
   protected async submit(event: Event) {
     event.preventDefault();
     const form = new FormData(event.target as HTMLFormElement);
     const value = String(form.get('value') ?? '');
     const dialog = this.dialog()!;
+    if (this.saving()) return;
+    this.saving.set(true);
     const done = await this.attempt(() => {
       switch (dialog.kind) {
         case 'phrase-note':
@@ -247,6 +252,7 @@ export class NotebookPage {
           return dialog.work();
       }
     });
+    this.saving.set(false);
     if (!done) return;
     this.close();
     await this.load();
