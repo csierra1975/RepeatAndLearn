@@ -1178,7 +1178,7 @@ describe('the market', () => {
     const anaId = (await account('market-ana@')).id;
     const benId = (await account('market-ben@')).id;
     const own = await account('market-admin@');
-    assert.deepEqual([own.admin, own.fixed, own.own], [true, true, true]);
+    assert.deepEqual([own.admin, own.superadmin, own.own], [true, true, true]);
     assert.equal((await call('GET', '/api/admin/users', cora)).status, 404);
     assert.equal((await call('GET', '/api/admin/books', cora)).status, 404);
     assert.equal((await change(anaId, { blocked: true }, cora)).status, 404);
@@ -1216,7 +1216,12 @@ describe('the market', () => {
     assert.equal((await change(benId, { admin: true })).status, 204);
     assert.equal((await call('GET', '/api/me', ben)).body.admin, true);
     assert.equal((await change(benId, { blocked: true })).status, 400);
-    assert.equal((await change(own.id, { admin: false }, ben)).status, 400);
+    // An administrator blocks and hides, but names nobody and leaves the superadministrator alone.
+    assert.equal((await call('GET', '/api/me', ben)).body.superadmin, false);
+    assert.equal((await change(anaId, { admin: true }, ben)).status, 404);
+    assert.equal((await change(own.id, { admin: false }, ben)).status, 404);
+    assert.equal((await change(own.id, { blocked: true }, ben)).status, 400);
+    assert.equal((await change(anaId, { blocked: false }, ben)).status, 204);
     mails.length = 0;
     await call('POST', `/api/market/${despedida.id}/report`, ana, { reason: 'Prueba' });
     for (let i = 0; i < 100 && mails.length < 2; i++) await new Promise((resolve) => setTimeout(resolve, 10));

@@ -25,7 +25,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
             <p class="hint">De {{ current.author }} · {{ current.phraseCount === 1 ? '1 frase' : current.phraseCount + ' frases' }} · {{ languages(current) }} · actualizado el {{ day(current.updatedAt) }}</p>
             @if (current.automatic) { <p class="hint">{{ current.automatic === 1 ? '1 frase tiene' : current.automatic + ' frases tienen' }} traducciones automáticas sin revisar.</p> }
             @if (!current.visible) {
-              <p class="callout">{{ current.removed ? 'Este libro se retiró del market.' : 'No está publicado: ahora solo lo ves tú.' }}</p>
+              <p class="callout">{{ current.removed ? 'Este libro está oculto en el market mientras se revisa.' : 'No está publicado: ahora solo lo ves tú.' }}</p>
             }
             <div class="row">
               @if (current.own) {
@@ -41,7 +41,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
               }
               @if (!current.own) { <button type="button" class="link" (click)="open({ kind: 'report' })">Denunciar</button> }
             </div>
-            @if (current.review?.removed) { <p class="hint">Tu reseña de este libro se retiró.</p> }
+            @if (current.review?.removed) { <p class="hint">Tu reseña de este libro está oculta.</p> }
             <div class="panel">
               <h2>Algunas frases</h2>
               <ul class="preview">

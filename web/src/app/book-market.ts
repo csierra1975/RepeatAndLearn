@@ -27,7 +27,7 @@ import { Stars, oneDecimal } from './stars';
         <p class="callout">Tu cuenta está bloqueada para publicar mientras revisamos la situación.</p>
       }
       @if (listing()?.removed) {
-        <p class="callout">Este libro se retiró del market y no se puede volver a publicar.</p>
+        <p class="callout">Este libro está oculto en el market mientras se revisa.</p>
       } @else if (listing()?.published) {
         @if (pending()) { <p class="callout">{{ pendingText() }} En el market sigue la versión anterior.</p> }
         <div class="row">

@@ -25,6 +25,8 @@ export interface Profile extends RhythmSettings, Look {
   publicName: string | null;
   /** Can enter the administration. */
   admin: boolean;
+  /** Also names administrators and sets up the app. */
+  superadmin: boolean;
   /** Cannot publish while something of theirs is looked at. */
   blocked: boolean;
   /** The language the person speaks, the same for every aprendizaje. */
@@ -583,8 +585,7 @@ export interface AdminUser {
   publicName: string | null;
   createdAt: string;
   admin: boolean;
-  /** Administrator by the server's configuration: it cannot be taken away here. */
-  fixed: boolean;
+  superadmin: boolean;
   own: boolean;
   blocked: boolean;
   published: number;

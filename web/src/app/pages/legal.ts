@@ -130,7 +130,7 @@ export class CookiesPage {
         <li>Al publicar un libro permites que otras personas lo vean, lo copien a su cuenta y lo usen para practicar. Las copias se quedan con ellas aunque lo despubliques o lo borres.</li>
         <li>Publica solo textos que tengas derecho a compartir, sin datos personales tuyos ni de otros.</li>
         <li>No publiques contenidos ni reseñas ilegales, ofensivos, engañosos o publicitarios, ni te valores con otras cuentas.</li>
-        <li>Podemos retirar libros y reseñas que no lo cumplan, y bloquear a una cuenta para que no publique mientras se revisa una denuncia o si incumple estas condiciones. Puedes denunciar desde la ficha de cada libro.</li>
+        <li>Podemos ocultar libros y reseñas que no lo cumplan, y bloquear a una cuenta para que no publique mientras se revisa una denuncia o si incumple estas condiciones. Puedes denunciar desde la ficha de cada libro.</li>
       </ul>
       <h2>Lo que no se puede hacer</h2>
       <p>Usar la aplicación para algo ilegal, intentar entrar en cuentas de otras personas o sobrecargar el servicio. Podemos cerrar las cuentas que lo hagan.</p>

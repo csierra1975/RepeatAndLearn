@@ -16,7 +16,7 @@ import { Market, Report, errorMessage } from './api';
               <div class="stack grow">
                 <span class="badges">
                   <span class="badge">{{ report.reviewId ? 'Reseña' : 'Libro' }}</span>
-                  @if (report.removed) { <span class="badge warn">Retirado</span> }
+                  @if (report.removed) { <span class="badge warn">Oculto</span> }
                 </span>
                 <strong>{{ report.title }} · {{ report.author }}</strong>
                 <a class="link start" routerLink="/admin" [queryParams]="{ q: report.authorEmail }">Ver la cuenta de {{ report.authorEmail }}</a>
@@ -25,9 +25,9 @@ import { Market, Report, errorMessage } from './api';
                 <div class="row">
                   @if (!report.reviewId) { <a class="link" [routerLink]="['/market', report.marketId]">Ver el libro</a> }
                   @if (report.removed) {
-                    <button type="button" (click)="settle(report, false)">Restaurar</button>
+                    <button type="button" (click)="settle(report, false)">Volver a mostrar</button>
                   } @else {
-                    <button type="button" class="primary" (click)="settle(report, true)">Retirar</button>
+                    <button type="button" class="primary" (click)="settle(report, true)">Ocultar</button>
                     <button type="button" (click)="settle(report, false)">Dejarlo como está</button>
                   }
                 </div>

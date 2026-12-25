@@ -36,28 +36,29 @@ const TABS = [
                 <div class="stack grow">
                   <span class="badges">
                     @if (user.own) { <span class="badge">Tú</span> }
-                    @if (user.admin) { <span class="badge good">Administrador</span> }
+                    @if (user.superadmin) { <span class="badge good">Superadministrador</span> }
+                    @else if (user.admin) { <span class="badge good">Administrador</span> }
                     @if (user.blocked) { <span class="badge warn">Bloqueado</span> }
                   </span>
                   <strong>{{ user.email }}</strong>
                   <span class="hint">{{ user.publicName ?? 'Sin nombre público' }} · {{ user.published === 1 ? '1 libro publicado' : user.published + ' libros publicados' }}</span>
                   @if (asking() === user.id) {
-                    <p>Podrá bloquear cuentas, retirar libros y hacer administradores a otros.</p>
+                    <p>Recibirá las denuncias, y podrá bloquear cuentas y ocultar libros.</p>
                     <div class="row">
                       <button type="button" class="primary" [disabled]="busy()" (click)="change(user, { admin: true })">Sí, hacer administrador</button>
                       <button type="button" (click)="asking.set('')">Cancelar</button>
                     </div>
-                  } @else if (!user.own) {
+                  } @else if (!user.own && !user.superadmin) {
                     <div class="row">
                       @if (!user.admin) {
                         <button type="button" [disabled]="busy()" (click)="change(user, { blocked: !user.blocked })">
                           {{ user.blocked ? 'Desbloquear' : 'Bloquear' }}
                         </button>
-                        <button type="button" class="link" (click)="asking.set(user.id)">Hacer administrador</button>
-                      } @else if (!user.fixed) {
+                        @if (session.profile()?.superadmin) {
+                          <button type="button" class="link" (click)="asking.set(user.id)">Hacer administrador</button>
+                        }
+                      } @else if (session.profile()?.superadmin) {
                         <button type="button" [disabled]="busy()" (click)="change(user, { admin: false })">Quitar administrador</button>
-                      } @else {
-                        <span class="hint">Fijado en la configuración del servidor.</span>
                       }
                       @if (user.published) {
                         <a class="link" routerLink="/admin" [queryParams]="{ ver: 'libros', q: user.email }">Ver sus libros</a>
@@ -74,7 +75,7 @@ const TABS = [
               <li>
                 <div class="stack grow">
                   <span class="badges">
-                    @if (book.removed) { <span class="badge warn">Retirado</span> }
+                    @if (book.removed) { <span class="badge warn">Oculto</span> }
                     @else if (book.published) { <span class="badge good">Publicado</span> }
                     @else { <span class="badge">Despublicado por su autor</span> }
                   </span>
@@ -85,7 +86,7 @@ const TABS = [
                     <a class="link" [routerLink]="['/market', book.marketId]">Ver el libro</a>
                     <a class="link" routerLink="/admin" [queryParams]="{ q: book.authorEmail }">Ver su cuenta</a>
                     <button type="button" [class.primary]="!book.removed" [disabled]="busy()" (click)="remove(book, !book.removed)">
-                      {{ book.removed ? 'Restaurar' : 'Retirar del market' }}
+                      {{ book.removed ? 'Volver a mostrar' : 'Ocultar del market' }}
                     </button>
                   </div>
                 </div>
@@ -101,6 +102,7 @@ const TABS = [
   `,
 })
 export class AdminPage {
+  protected readonly session = inject(Session);
   private readonly admin = inject(Administration);
   private readonly market = inject(Market);
   /** The tab and the search, from the address. */
@@ -121,7 +123,7 @@ export class AdminPage {
   private asked = 0;
 
   constructor() {
-    inject(Session).course.set(null);
+    this.session.course.set(null);
     effect(() => {
       this.current();
       const q = this.q() ?? '';
