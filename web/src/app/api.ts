@@ -111,9 +111,6 @@ export interface PhrasePage {
 export interface Added {
   bookId: string;
   added: number;
-  duplicates: number;
-  /** Translations gained by phrases that were already there. */
-  completed: number;
 }
 export interface Entry {
   text: Record<string, string>;
@@ -237,8 +234,6 @@ export interface Review {
   phrases: number;
   collection: string;
   translated: number;
-  duplicates: number;
-  completed: number;
 }
 
 /** Error whose message is written for the person using the app. */

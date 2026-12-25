@@ -129,11 +129,9 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
               <p role="alert" class="error">{{ importError() }}</p>
               @if (review(); as found) {
                 <div class="notice stack" role="status">
-                  <span>Frases nuevas: {{ found.phrases }}. Con traducción: {{ found.translated }}.
-                    Repetidas: {{ found.duplicates }}.
-                    @if (found.completed) { Traducciones que se añaden a frases que ya estaban: {{ found.completed }}. }</span>
-                  <button type="button" class="primary" [disabled]="busy() || (!found.phrases && !found.completed)"
-                    (click)="confirm(found)">Importar</button>
+                  <span>Frases del fichero: {{ found.phrases }}. Con traducción: {{ found.translated }}.
+                    @if (current.phraseCount) { Se añaden a continuación de las que ya hay en el libro ({{ current.phraseCount }}). }</span>
+                  <button type="button" class="primary" [disabled]="busy() || !found.phrases" (click)="confirm(found)">Importar</button>
                 </div>
               }
               <div class="notice stack format-note" role="note" aria-labelledby="format-title">
@@ -487,8 +485,8 @@ export class BookPage implements OnInit {
       automatic: written.filter((lang) => this.draft(lang).automatic),
     };
     void this.run(async () => {
-      const result = await this.books.addEntries(book.id, [entry]);
-      this.notice.set(result.added ? '' : 'Esa frase ya estaba en el libro.');
+      await this.books.addEntries(book.id, [entry]);
+      this.notice.set('');
       this.source.set('');
       this.added.set({});
       // The new phrase is at the end.
@@ -583,7 +581,7 @@ export class BookPage implements OnInit {
     void this.run(async () => {
       const result = await this.books.confirmImport(found.importId);
       this.review.set(null);
-      this.notice.set(`Frases añadidas: ${result.added}. Repetidas: ${result.duplicates}.`);
+      this.notice.set(`Frases añadidas: ${result.added}.`);
       await this.load(1);
       await this.market()?.refresh();
     });

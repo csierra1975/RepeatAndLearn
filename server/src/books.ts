@@ -21,7 +21,6 @@ import {
   MAX_PHRASE_LENGTH,
   cleanText,
   parseBookFile,
-  phraseKey,
   type BookFile,
   type Level,
   type Phrase,
@@ -130,81 +129,16 @@ async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> 
   return rows[0];
 }
 
-/** Which phrases would be added to a book, leaving out the ones already in it or repeated. */
-async function newPhrases(db: Db | Tx, bookId: string | null, baseLanguage: string, phrases: Phrase[]) {
-  const keys = new Set<string>();
-  const codes = new Set<string>();
-  let position = 0;
-  if (bookId) {
-    const { rows } = await db.query(
-      `SELECT p.code, p.position, t.content FROM phrases p
-       JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $2 WHERE p.book_id = $1`,
-      [bookId, baseLanguage],
-    );
-    for (const row of rows) {
-      keys.add(phraseKey(row.content));
-      codes.add(row.code);
-      position = Math.max(position, row.position);
-    }
-  }
-  const existing = keys.size;
-  const repeated: Phrase[] = [];
-  const added = phrases.filter((phrase) => {
-    const key = phraseKey(phrase.text[baseLanguage]!);
-    if (keys.has(key)) {
-      repeated.push(phrase);
-      return false;
-    }
-    keys.add(key);
-    return true;
-  });
-  return { added, repeated, duplicates: phrases.length - added.length, existing, codes, position };
-}
-
-/**
- * What a phrase already in the book gains from being written again: the languages it lacked, and
- * validated translations in place of machine ones. What a person wrote is never replaced.
- */
-async function newTexts(db: Db | Tx, bookId: string, baseLanguage: string, repeated: Phrase[]) {
-  if (!repeated.length) return [];
-  const { rows } = await db.query(
-    `SELECT p.id::text AS id, t.lang, t.content, t.automatic FROM phrases p
-     JOIN phrase_texts t ON t.phrase_id = p.id WHERE p.book_id = $1`,
-    [bookId],
-  );
-  const byKey = new Map(rows.filter((row) => row.lang === baseLanguage).map((row) => [phraseKey(row.content), row.id as string]));
-  const validated = new Map(rows.map((row) => [`${row.id} ${row.lang}`, !row.automatic as boolean]));
-  const found = new Map<string, { id: string; lang: string; content: string; automatic: boolean }>();
-  for (const phrase of repeated) {
-    const id = byKey.get(phraseKey(phrase.text[baseLanguage]!));
-    if (!id) continue;
-    for (const [lang, content] of Object.entries(phrase.text)) {
-      const automatic = phrase.automatic?.includes(lang) ?? false;
-      const before = validated.get(`${id} ${lang}`);
-      if (lang === baseLanguage || before || (before === false && automatic)) continue;
-      found.set(`${id} ${lang}`, { id, lang, content, automatic });
-    }
-  }
-  return [...found.values()];
-}
-
-/** Appends phrases at the end of the book. They have already passed the filter. */
+/** Appends phrases at the end of the book, all of them, also the ones it already has. They have already passed the filter. */
 async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
-  const found = await newPhrases(tx, book.id, book.baseLanguage, phrases);
-  const { added, duplicates, codes } = found;
-  const gained = await newTexts(tx, book.id, book.baseLanguage, found.repeated);
-  await tx.query(
-    `INSERT INTO phrase_texts (phrase_id, lang, content, automatic)
-     SELECT r.id::bigint, r.lang, r.content, r.automatic
-     FROM jsonb_to_recordset($1::jsonb) AS r(id text, lang text, content text, automatic boolean)
-     ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = excluded.automatic`,
-    [JSON.stringify(gained)],
-  );
-  if (found.existing + added.length > MAX_PHRASES) {
+  const { rows: existing } = await tx.query('SELECT code, position FROM phrases WHERE book_id = $1', [book.id]);
+  if (existing.length + phrases.length > MAX_PHRASES) {
     throw new AppError(400, `Un libro admite como máximo ${MAX_PHRASES} frases.`);
   }
+  const codes = existing.map((row) => row.code as string);
+  const last = existing.reduce((max, row) => Math.max(max, row.position), 0);
   // Ids from the file are kept when free; the rest get the next p0001, p0002...
-  const taken = new Set([...codes, ...added.flatMap((phrase) => phrase.id ?? [])]);
+  const taken = new Set([...codes, ...phrases.flatMap((phrase) => phrase.id ?? [])]);
   let next = 0;
   const freshCode = () => {
     let code: string;
@@ -213,10 +147,10 @@ async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
     return code;
   };
   const used = new Set(codes);
-  const rows = added.map((phrase, index) => {
+  const rows = phrases.map((phrase, index) => {
     const code = phrase.id && !used.has(phrase.id) ? phrase.id : freshCode();
     used.add(code);
-    return { code, position: found.position + index + 1, phrase };
+    return { code, position: last + index + 1, phrase };
   });
   const texts = rows.flatMap(({ code, phrase }) =>
     Object.entries(phrase.text).map(([lang, content]) => ({
@@ -238,7 +172,7 @@ async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
      JOIN phrases p ON p.book_id = $1 AND p.code = r.code`,
     [book.id, JSON.stringify(texts)],
   );
-  return { added: added.length, duplicates, completed: gained.length };
+  return { added: phrases.length };
 }
 
 /** Keeps the phrases that have a text in each of those languages; with none, all of them. */
@@ -663,14 +597,6 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         ]);
         if (!rows[0]) throw new AppError(404, 'No encontramos esa frase.');
         if (lang === book.baseLanguage) {
-          const others = await tx.query(
-            `SELECT t.content FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $2
-             WHERE p.book_id = $1 AND p.id <> $3`,
-            [book.id, lang, rows[0].id],
-          );
-          if (others.rows.some((row) => phraseKey(row.content) === phraseKey(text))) {
-            throw new AppError(409, 'Esa frase ya está en el libro.');
-          }
           // Machine translations of the old text are made again.
           await tx.query(
             `DELETE FROM phrase_texts WHERE phrase_id = $1 AND automatic AND EXISTS (
@@ -809,8 +735,6 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       };
     }
     await filter.check(file.phrases);
-    const { added, repeated, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
-    const gained = book ? await newTexts(db, book.id, file.baseLanguage, repeated) : [];
     await db.query(`DELETE FROM imports WHERE owner_id = $1 OR created_at < now() - interval '1 hour'`, [
       userId,
     ]);
@@ -826,11 +750,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       title: file.title ?? '',
       level: file.level,
       baseLanguage: file.baseLanguage,
-      phrases: added.length,
-      translated: added.filter((phrase) => Object.keys(phrase.text).length > 1).length,
-      duplicates,
-      /** Translations that phrases already in the book would gain. */
-      completed: gained.length,
+      phrases: file.phrases.length,
+      translated: file.phrases.filter((phrase) => Object.keys(phrase.text).length > 1).length,
     };
   }
 
