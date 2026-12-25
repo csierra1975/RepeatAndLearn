@@ -1,10 +1,11 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Course, Courses, Session, errorMessage } from '../api';
+import { bookName } from '../book-name';
 import { CourseHelp } from '../course-help';
 import { Help } from '../help';
 import { ICONS, Icon } from '../icon';
-import { LastPractice, lastPractice } from '../last-practice';
+import { LastPractice, forgetPractice, lastPractice, stillThere } from '../last-practice';
 import { Notebook, Summary } from '../notebook';
 import { CourseProgress, Progress, stateOf, sum } from '../progress';
 import { Tip } from '../tip';
@@ -38,7 +39,7 @@ import { TodayReview } from '../today-review';
           </app-help>
         }
 
-        @if (last; as go) {
+        @if (last(); as go) {
           <section class="today continue" aria-label="Continuar donde lo dejaste">
             <div>
               <p class="small">Continuar donde lo dejaste</p>
@@ -114,7 +115,7 @@ export class LibraryPage {
   protected readonly notebook = signal<Summary | null>(null);
   private readonly progress = signal<CourseProgress[]>([]);
   protected readonly error = signal('');
-  protected readonly last: LastPractice | null = lastPractice(this.session.profile()!.id);
+  protected readonly last = signal<LastPractice | null>(null);
   private readonly far = computed(
     () =>
       new Map(
@@ -131,6 +132,7 @@ export class LibraryPage {
     const firstBook = this.router.currentNavigation()?.extras.state?.['firstBook'] === true;
     Promise.all([books.list(), books.situations(), inject(Courses).list(), inject(Progress).courses(), inject(Notebook).summary()]).then(
       ([mine, situations, courses, progress, notebook]) => {
+        this.last.set(this.whereLeft([...mine, ...situations], courses));
         this.books.set(mine);
         this.situations.set(situations);
         this.courses.set(courses);
@@ -141,6 +143,17 @@ export class LibraryPage {
       },
       (error) => this.error.set(errorMessage(error)),
     );
+  }
+
+  /** Where the person was, unless that book has been deleted; with the name the book has now. */
+  private whereLeft(books: Book[], courses: Course[]): LastPractice | null {
+    const user = this.session.profile()!.id;
+    const last = stillThere(lastPractice(user), books, courses);
+    if (!last) {
+      forgetPractice(user);
+      return null;
+    }
+    return { ...last, title: bookName(books.find((book) => book.id === last.bookId)!) };
   }
 
   protected changed(books: Book[]) {
