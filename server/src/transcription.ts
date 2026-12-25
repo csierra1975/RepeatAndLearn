@@ -1,5 +1,6 @@
 // The phonetics of any sentence, such as the ones of a book.
 import type { FastifyInstance } from 'fastify';
+import { limiter } from './limits.js';
 import type { Speech } from './speech.js';
 
 /** The voice writes English with more symbols than the 44 sounds of the guide, so it is brought to them. */
@@ -40,6 +41,7 @@ const KEPT = 5000;
 
 export function transcriptionRoutes(app: FastifyInstance, voice: Speech) {
   const known = new Map<string, string>();
+  const asked = limiter(60, 1);
 
   app.post<{ Body: { lang: string; texts: string[] } }>(
     '/api/transcriptions',
@@ -61,6 +63,7 @@ export function transcriptionRoutes(app: FastifyInstance, voice: Speech) {
       const found = new Map(texts.map((text) => [text, known.get(key(text))]));
       const missing = [...found].filter(([, ipa]) => ipa === undefined).map(([text]) => text);
       if (missing.length) {
+        asked.use(request.userId);
         const said = await voice.phonemes(lang, missing);
         missing.forEach((text, i) => {
           const ipa = transcription(lang, said[i] ?? '');

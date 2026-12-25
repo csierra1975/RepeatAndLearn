@@ -57,7 +57,7 @@ export class LegalNoticePage {
         <li><strong>Darte el servicio que pides</strong> al crear la cuenta y al activar la corrección de voz: es necesario para cumplir las condiciones de uso.</li>
         <li><strong>Mantener la aplicación segura</strong> con los datos técnicos: es nuestro interés legítimo.</li>
       </ul>
-      <p>El correo solo se usa para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
+      <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
       <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nombre público. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nombre público de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
@@ -69,7 +69,7 @@ export class LegalNoticePage {
       }
 
       <h2>Cuánto tiempo</h2>
-      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Las sesiones caducan a los 30 días sin usarse.</p>
+      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
 
       <h2>Tus derechos</h2>
       <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus libros los puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>

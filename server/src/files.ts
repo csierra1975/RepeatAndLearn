@@ -1,6 +1,6 @@
 // Reads text, CSV and Excel files into the single book format.
-import { readSheet } from 'read-excel-file/node';
 import { AppError } from './errors.js';
+import { readExcel } from './excel.js';
 import { LANGUAGES, MAX_FILE_BYTES, MAX_PHRASES, MAX_PHRASE_LENGTH, cleanText, type Phrase } from './format.js';
 
 export type TableFormat = 'txt' | 'csv' | 'xlsx';
@@ -115,11 +115,7 @@ export async function readPhraseFile(
   if (bytes.length > MAX_FILE_BYTES) throw new AppError(400, 'El fichero supera los 5 MB.');
   let rows: string[][];
   if (format === 'xlsx') {
-    try {
-      rows = (await readSheet(bytes)).map((row) => row.map((cell) => String(cell ?? '')));
-    } catch {
-      throw new AppError(400, 'No se ha podido leer el fichero Excel.');
-    }
+    rows = await readExcel(bytes);
   } else {
     const text = decode(bytes).replace(/^\uFEFF/, '');
     // Without the header, every line of a text file is one phrase, commas and semicolons included.

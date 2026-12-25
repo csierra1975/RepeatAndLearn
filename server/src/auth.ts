@@ -4,17 +4,17 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Administrators } from './admin.js';
 import { transaction, type Db } from './db.js';
 import { setPublicName } from './market.js';
-import { useLanguages } from './learnings.js';
+import { needLanguages, useLanguages } from './learnings.js';
 import { AppError } from './errors.js';
+import { limiter, visitor } from './limits.js';
 import { LANGUAGE_PATTERN } from './format.js';
 import type { Mailer } from './mail.js';
 
 const COOKIE = 'session';
 const SESSION_DAYS = 30;
-const MAX_FAILURES = 5;
-const LOCK_MS = 15 * 60 * 1000;
+const LOCK_MINUTES = 15;
 const RESET_MINUTES = 60;
-const RESEND_MS = 60 * 1000;
+const CONFIRM_HOURS = 24;
 const THEMES = ['entrenador', 'cuaderno', 'pista'];
 const MODES = ['dia', 'noche', 'auto'];
 const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
@@ -51,6 +51,13 @@ const registration = {
   },
 } as const;
 
+const tokenAndPassword = {
+  type: 'object',
+  required: ['token', 'password'],
+  additionalProperties: false,
+  properties: { token: { type: 'string', maxLength: 100 }, password: { type: 'string', maxLength: 200 } },
+} as const;
+
 function checkNewPassword(password: string) {
   if (password.length < 12) throw new AppError(400, 'La contraseña debe tener al menos 12 caracteres.');
 }
@@ -64,9 +71,18 @@ export interface AuthOptions {
 }
 
 export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins }: AuthOptions) {
-  const lastReset = new Map<string, number>();
-  // Failed attempts per email and address, kept in memory: enough for a single server.
-  const failures = new Map<string, { count: number; until: number }>();
+  const tooMany = `Demasiados intentos. Espera ${LOCK_MINUTES} minutos.`;
+  const tooManyMails = 'Has pedido demasiados correos. Espera una hora y vuelve a intentarlo.';
+  // Wrong passwords: for one account, for all those tried from one place, and once inside.
+  const failures = limiter(5, LOCK_MINUTES, tooMany);
+  const failuresFrom = limiter(30, LOCK_MINUTES, tooMany);
+  const wrongPasswords = limiter(5, LOCK_MINUTES, tooMany);
+  // Emails asked for: from one place, and to one address.
+  const mailsFrom = limiter(20, 60, tooManyMails);
+  const registrationsTo = limiter(5, 60, tooManyMails);
+  const resetsTo = limiter(1, 1);
+  /** Compared when there is no account, so the answer takes as long as when there is one. */
+  const nobody = argon2.hash(randomBytes(32), { type: argon2.argon2id });
 
   const cookieOptions = {
     path: '/',
@@ -84,6 +100,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     // Sessions and links nobody can use any more are not kept.
     await db.query('DELETE FROM sessions WHERE last_used_at <= now() - make_interval(days => $1)', [SESSION_DAYS]);
     await db.query('DELETE FROM password_resets WHERE expires_at <= now()');
+    await db.query('DELETE FROM registrations WHERE expires_at <= now()');
     const token = randomBytes(32).toString('base64url');
     await db.query('INSERT INTO sessions (token_hash, user_id, remember) VALUES ($1, $2, $3)', [hashToken(token), userId, remember]);
     sendCookie(reply, token, remember);
@@ -101,18 +118,21 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   }
 
   async function checkPassword(userId: string, password: string) {
+    wrongPasswords.use(userId);
     const { rows } = await db.query('SELECT password_hash FROM users WHERE id = $1', [userId]);
     if (!rows[0] || !(await argon2.verify(rows[0].password_hash, password))) {
       throw new AppError(403, 'La contraseña actual no es correcta.');
     }
+    wrongPasswords.forget(userId);
   }
 
   app.decorateRequest('userId', '');
   app.decorateRequest('remember', false);
 
-  // Every API route needs a session unless it is declared public.
+  // Every API route needs a session unless it is declared public. It is the route that counts, not the address
+  // as it was written: «/%61pi/me» is also «/api/me».
   app.addHook('onRequest', async (request: FastifyRequest, reply) => {
-    if (!request.url.startsWith('/api/') || request.routeOptions.config.public) return;
+    if (!request.routeOptions.url?.startsWith('/api/') || request.routeOptions.config.public) return;
     const token = request.cookies[COOKIE];
     if (token) {
       const { rows } = await db.query(
@@ -131,6 +151,12 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     throw new AppError(401, 'Entra en tu cuenta para continuar.');
   });
 
+  // Not awaited where it is used: the answer must take as long whether or not the account exists.
+  function sendMail(request: FastifyRequest, to: string, subject: string, text: string) {
+    mailer.send(to, subject, text).catch((error) => request.log.error(error, 'No se ha podido enviar el correo'));
+  }
+
+  // Always answers the same, so it cannot be used to find out who has an account.
   app.post<{ Body: { email: string; password: string; remember?: boolean; baseLanguage?: string; speakLanguage?: string; learnLanguage?: string } }>(
     '/api/auth/register',
     { config: { public: true }, schema: { body: registration } },
@@ -138,20 +164,65 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       const email = normalizeEmail(request.body.email);
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new AppError(400, 'El correo no es válido.');
       checkNewPassword(request.body.password);
-      const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
       const speakLanguage = request.body.baseLanguage ?? request.body.speakLanguage ?? 'es';
       const learnLanguage = request.body.learnLanguage ?? (speakLanguage === 'en' ? 'es' : 'en');
+      needLanguages(speakLanguage, learnLanguage);
+      mailsFrom.use(visitor(request.ip));
+      registrationsTo.use(email);
+      const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
+      reply.code(202);
+      const { rows } = await db.query('SELECT 1 FROM users WHERE email = $1', [email]);
+      if (rows[0]) {
+        sendMail(request, email, 'Ya tienes una cuenta en RepeatAndLearn',
+          `Alguien ha intentado crear una cuenta con este correo, pero ya tienes una.\n\nPara entrar: ${appUrl}/entrar\nSi has olvidado la contraseña: ${appUrl}/olvidada\n\nSi no has sido tú, no hagas nada.`);
+        return { sent: true };
+      }
+      const token = randomBytes(32).toString('base64url');
+      await db.query(
+        `INSERT INTO registrations (token_hash, email, password_hash, speak_language, learn_language, remember, expires_at)
+         VALUES ($1, $2, $3, $4, $5, $6, now() + make_interval(hours => $7))`,
+        [hashToken(token), email, hash, speakLanguage, learnLanguage, request.body.remember ?? false, CONFIRM_HOURS],
+      );
+      sendMail(request, email, 'Confirma tu correo para entrar en RepeatAndLearn',
+        `Para terminar de crear tu cuenta, abre este enlace antes de ${CONFIRM_HOURS} horas y escribe la contraseña que has elegido:\n\n${appUrl}/confirmar#${token}\n\nSi no has sido tú, no hagas nada: no se creará ninguna cuenta.`);
+      return { sent: true };
+    },
+  );
+
+  // The password is asked for again: whoever opens the link must also be who chose it. Otherwise, opening one
+  // that somebody else asked for would give them an account with this email.
+  app.post<{ Body: { token: string; password: string } }>(
+    '/api/auth/register/confirm',
+    { config: { public: true }, schema: { body: tokenAndPassword } },
+    async (request, reply) => {
+      const from = visitor(request.ip);
+      const tokenHash = hashToken(request.body.token);
+      const { rows } = await db.query(
+        `SELECT email, password_hash AS hash, speak_language AS speak, learn_language AS learn, remember
+         FROM registrations WHERE token_hash = $1 AND expires_at > now()`,
+        [tokenHash],
+      );
+      const asked = rows[0];
+      if (!asked) throw new AppError(400, 'El enlace ha caducado o ya se ha usado. Entra en tu cuenta o vuelve a crearla.');
+      failuresFrom.use(from);
+      failures.use(tokenHash);
+      if (!(await argon2.verify(asked.hash, request.body.password))) {
+        throw new AppError(403, 'Esa no es la contraseña que elegiste al crear la cuenta.');
+      }
+      failuresFrom.giveBack(from);
+      failures.forget(tokenHash);
       const userId = await transaction(db, async (tx) => {
-        const { rows } = await tx.query(
+        const { rows: made } = await tx.query(
           'INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id',
-          [email, hash],
+          [asked.email, asked.hash],
         );
-        if (!rows[0]) throw new AppError(409, 'Ya existe una cuenta con ese correo.');
-        await useLanguages(tx, rows[0].id, speakLanguage, learnLanguage);
-        await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [rows[0].id, speakLanguage]);
-        return rows[0].id as string;
+        if (!made[0]) throw new AppError(409, 'Ya existe una cuenta con ese correo.');
+        await useLanguages(tx, made[0].id, asked.speak, asked.learn);
+        await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [made[0].id, asked.speak]);
+        await tx.query('DELETE FROM registrations WHERE email = $1', [asked.email]);
+        return made[0].id as string;
       });
-      await startSession(reply, userId, request.body.remember ?? false);
+      await startSession(reply, userId, asked.remember);
       reply.code(201);
       return profile(userId);
     },
@@ -162,20 +233,18 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     { config: { public: true }, schema: { body: credentials } },
     async (request, reply) => {
       const email = normalizeEmail(request.body.email);
-      const key = `${request.ip} ${email}`;
-      const now = Date.now();
-      let attempt = failures.get(key);
-      if (attempt && attempt.until <= now) attempt = undefined;
-      if (attempt && attempt.count >= MAX_FAILURES) {
-        throw new AppError(429, 'Demasiados intentos. Espera 15 minutos.');
-      }
-      // Count before verifying, so parallel attempts cannot skip the limit.
-      failures.set(key, { count: (attempt?.count ?? 0) + 1, until: now + LOCK_MS });
+      const from = visitor(request.ip);
+      const key = `${from} ${email}`;
+      // Counted before verifying, so parallel attempts cannot skip the limit.
+      failures.use(key);
+      failuresFrom.use(from);
       const { rows } = await db.query('SELECT id, password_hash FROM users WHERE email = $1', [email]);
-      if (!rows[0] || !(await argon2.verify(rows[0].password_hash, request.body.password))) {
-        throw new AppError(401, 'El correo o la contraseña no son correctos.');
+      const right = await argon2.verify(rows[0]?.password_hash ?? (await nobody), request.body.password);
+      if (!rows[0] || !right) {
+        throw new AppError(401, 'El correo o la contraseña no son correctos. Si acabas de crear la cuenta, abre antes el enlace que te hemos enviado.');
       }
-      failures.delete(key);
+      failures.forget(key);
+      failuresFrom.giveBack(from);
       await startSession(reply, rows[0].id, request.body.remember ?? false);
       return profile(rows[0].id);
     },
@@ -197,9 +266,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     },
     async (request, reply) => {
       const email = normalizeEmail(request.body.email);
+      mailsFrom.use(visitor(request.ip));
       reply.code(204);
-      if ((lastReset.get(email) ?? 0) > Date.now() - RESEND_MS) return;
-      lastReset.set(email, Date.now());
+      if (!resetsTo.take(email)) return;
       const { rows } = await db.query('SELECT id FROM users WHERE email = $1', [email]);
       if (!rows[0]) return;
       const token = randomBytes(32).toString('base64url');
@@ -209,15 +278,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
          VALUES ($1, $2, now() + make_interval(mins => $3))`,
         [hashToken(token), rows[0].id, RESET_MINUTES],
       );
-      // Not awaited: the answer must take as long whether or not the account exists.
       // The token goes after "#", which browsers never send to a server, so it stays out of logs.
-      mailer
-        .send(
-          email,
-          'Cambia tu contraseña de RepeatAndLearn',
-          `Para elegir una contraseña nueva, abre este enlace antes de una hora:\n\n${appUrl}/restablecer#${token}\n\nSi no lo has pedido, no hagas nada.`,
-        )
-        .catch((error) => request.log.error(error, 'No se ha podido enviar el correo'));
+      sendMail(request, email, 'Cambia tu contraseña de RepeatAndLearn',
+        `Para elegir una contraseña nueva, abre este enlace antes de una hora:\n\n${appUrl}/restablecer#${token}\n\nSi no lo has pedido, no hagas nada.`);
     },
   );
 
@@ -225,24 +288,17 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     '/api/auth/password-reset/confirm',
     {
       config: { public: true },
-      schema: {
-        body: {
-          type: 'object',
-          required: ['token', 'password'],
-          additionalProperties: false,
-          properties: { token: { type: 'string', maxLength: 100 }, password: { type: 'string', maxLength: 200 } },
-        },
-      },
+      schema: { body: tokenAndPassword },
     },
     async (request, reply) => {
       checkNewPassword(request.body.password);
-      const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
       // Deleting and reading in one step means a link works only once.
       const { rows } = await db.query(
         'DELETE FROM password_resets WHERE token_hash = $1 AND expires_at > now() RETURNING user_id',
         [hashToken(request.body.token)],
       );
       if (!rows[0]) throw new AppError(400, 'El enlace ha caducado o ya se ha usado. Pide otro.');
+      const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
       await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [rows[0].user_id, hash]);
       await db.query('DELETE FROM sessions WHERE user_id = $1', [rows[0].user_id]);
       reply.code(204);

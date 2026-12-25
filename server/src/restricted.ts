@@ -1,4 +1,5 @@
 // Finds words that cannot appear in a phrase, also when they are disguised: «PUTA», «p.u.t.a», «m1erda», «f*ck».
+import { setImmediate } from 'node:timers/promises';
 import { AppError } from './errors.js';
 import type { Phrase } from './format.js';
 import { ALLOWED, RESTRICTED, variants } from './restricted-words.js';
@@ -100,15 +101,26 @@ export function restrictedWord(lang: string, text: string): string | null {
   return null;
 }
 
+/** How long the words are looked at before letting the server attend to somebody else. */
+const TURN_MS = 20;
+
 /** Refuses the phrases that have a restricted word in any of their languages. */
-export function checkWords(phrases: Phrase[]) {
-  const found = phrases.flatMap(({ text }, index) => {
+export async function checkWords(phrases: Phrase[]) {
+  const found: { number: number; word: string }[] = [];
+  let since = performance.now();
+  for (const [index, { text }] of phrases.entries()) {
     for (const [lang, content] of Object.entries(text)) {
+      if (performance.now() - since > TURN_MS) {
+        await setImmediate();
+        since = performance.now();
+      }
       const word = restrictedWord(lang, content);
-      if (word) return [{ number: index + 1, word }];
+      if (word) {
+        found.push({ number: index + 1, word });
+        break;
+      }
     }
-    return [];
-  });
+  }
   refuse(phrases.length, found);
 }
 

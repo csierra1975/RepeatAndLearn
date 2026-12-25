@@ -31,6 +31,18 @@ CREATE TABLE IF NOT EXISTS password_resets (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   expires_at timestamptz NOT NULL
 );
+-- Accounts asked for and not confirmed yet. There is no account until the emailed link is opened and the
+-- password written again, so nobody has one with an email that is not theirs.
+CREATE TABLE IF NOT EXISTS registrations (
+  token_hash text PRIMARY KEY,
+  email text NOT NULL,
+  password_hash text NOT NULL,
+  speak_language text NOT NULL,
+  learn_language text NOT NULL,
+  remember boolean NOT NULL,
+  expires_at timestamptz NOT NULL
+);
+CREATE INDEX IF NOT EXISTS registrations_email ON registrations (email);
 CREATE TABLE IF NOT EXISTS books (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   owner_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,

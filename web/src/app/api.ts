@@ -316,10 +316,25 @@ export class Session {
     return this.languages().find((language) => language.code === code)?.name ?? code;
   }
 
-  async signIn(mode: 'login' | 'register', email: string, password: string, options: { remember: boolean; baseLanguage?: string }) {
+  signIn(email: string, password: string, remember: boolean) {
+    return this.enter('login', { email, password, remember });
+  }
+
+  /** Asks for an account: it is made when the link sent to that email is opened. */
+  async register(email: string, password: string, options: { remember: boolean; baseLanguage: string }) {
+    await firstValueFrom(this.http.post('/api/auth/register', { email, password, ...options }));
+  }
+
+  /** Makes the account, with the token of the email and the password chosen on asking for it. */
+  confirmAccount(token: string, password: string) {
+    return this.enter('register/confirm', { token, password });
+  }
+
+  private async enter(way: 'login' | 'register/confirm', body: object) {
+    const profile = await firstValueFrom(this.http.post<Profile>(`/api/auth/${way}`, body));
     this.learnings.set([]);
     this.course.set(null);
-    this.profile.set(await firstValueFrom(this.http.post<Profile>(`/api/auth/${mode}`, { email, password, ...options })));
+    this.profile.set(profile);
   }
 
   async signOut() {

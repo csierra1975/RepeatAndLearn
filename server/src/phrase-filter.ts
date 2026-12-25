@@ -31,7 +31,7 @@ export function phraseFilter(db: Db, moderator: Moderator | null) {
     },
     /** Refuses the phrases that are not appropriate. Not to be called inside a transaction: it can take seconds. */
     async check(phrases: Phrase[]) {
-      checkWords(phrases);
+      await checkWords(phrases);
       if (!phrases.length || !(await active())) return;
       const texts = phrases.flatMap(({ text }, index) => Object.values(text).map((content) => ({ content, index })));
       const bad = new Set<number>();

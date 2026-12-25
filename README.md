@@ -21,7 +21,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
 - Explicaciones cortas en el inicio y en la práctica, que se cierran con «Entendido», y ayudas en los botones (al pasar el ratón o al mantener pulsado). Al sonar la respuesta de una frase se muestra su texto.
 - Orden al azar, con todo el libro o una cantidad de frases.
-- Voz gratuita con Piper. Los audios se guardan en `data/audio`.
+- Voz gratuita con Piper. Los audios se guardan en `data/audio`, hasta 2 GB (`AUDIO_MAX_MB`): al pasarse se borran los que hace más que no se escuchan.
 - Corrección de voz opcional con Whisper: nota por frase, lo que se ha oído y las palabras que faltan. Las grabaciones no se guardan.
 - Con «Solo escuchar» no hay notas: las estadísticas solo cuentan, aparte, las veces que se hace entera cada página.
 - Estadísticas de cada aprendizaje, de cada libro y de cada página: cómo vas, qué frases se te resisten y qué practicar. Páginas superadas y repaso de cada día.
@@ -36,6 +36,8 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
 - Pie de página con ayuda, contacto, créditos y páginas legales (aviso legal, privacidad, cookies y condiciones), que se leen también sin cuenta. No sale mientras se practica.
 - Sin publicidad, analítica ni conexiones del navegador con terceros, así que no hace falta aviso de cookies. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».
+- Al crear una cuenta hay que confirmar el correo: se abre el enlace que llega y se escribe otra vez la contraseña elegida. Hasta entonces la cuenta no existe.
+- Límites de uso, en memoria: intentos de contraseña, correos pedidos, voz, traducción, importaciones y denuncias, y 300 libros por cuenta (`server/src/limits.ts`). Los ficheros Excel se leen en un proceso aparte, con memoria y tiempo limitados.
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
 - Gramática inglesa explicada en español o en inglés, por ficha o por párrafo: temas de A1 a C2, 150 phrasal verbs, idioms y verbos irregulares, con audio, notas y repaso con tarjetas. Desde una frase inglesa de un libro se puede ver qué tiene que ver con la guía (por patrones, sin ningún modelo). El contenido está en `server/content/grammar` y todavía no lo ha revisado nadie más.
 - Fonética inglesa: los 44 sonidos del inglés británico, con un dibujo de la boca de lado y de frente, cómo se pronuncia y audio, y la transcripción de cada phrasal verb e idiom. Están en `server/content/phonetics.json` y `server/content/grammar/pronunciation.json`; las transcripciones se han contrastado palabra por palabra con dos diccionarios británicos, y los dibujos y las explicaciones no los ha revisado nadie más.
@@ -68,7 +70,6 @@ Si algún día se cobra, se pone publicidad o se añade analítica, hay que camb
 
 ## Mejoras para el futuro
 
-- Comprobar el correo al registrarse, con un enlace, y limitar cuántas cuentas se crean desde un mismo sitio.
 - Descargar todos los datos de la cuenta de una vez; ahora se exporta libro a libro.
 
 - Usar DeepL, que traduce algo mejor, con una clave gratuita y un cupo por persona. El traductor está detrás de una interfaz (`server/src/translator.ts`), así que solo hay que añadir otra implementación.
@@ -103,7 +104,7 @@ La primera vez, `npm run services` construye la imagen de voz y descarga sus mod
 | `piper` | Lee las frases en voz alta | `localhost:8102` |
 | `mail` | Servidor de correo de pruebas (Mailpit) | SMTP `localhost:1125`, buzón en http://localhost:8125 |
 
-El correo de pruebas **no entrega nada a internet**: los mensajes, como el enlace para recuperar la contraseña, se leen en http://localhost:8125. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
+El correo de pruebas **no entrega nada a internet**: los mensajes, como los enlaces para confirmar la cuenta o recuperar la contraseña, se leen en http://localhost:8125. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
 
 Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean y se ponen al día solas al arrancar, y también los libros de situaciones. `docker compose down` para los contenedores y conserva los datos.
 
