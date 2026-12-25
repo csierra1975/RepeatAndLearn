@@ -242,6 +242,26 @@ describe('books', () => {
     assert.deepEqual(page.phrases[0].text, { es: 'Hola', en: 'Hello' });
   });
 
+  it('refuses phrases with restricted words, however they arrive, and saves nothing', async () => {
+    const cookie = await register('palabras@example.com');
+    const { body: created } = await call('POST', '/api/books', cookie, { baseLanguage: 'es', phrases: ['Hola', 'Buenos días'] });
+    const book = `/api/books/${created.bookId}`;
+    const refused = async (method: Method, url: string, payload: object) => {
+      const { status, body } = await call(method, url, cookie, payload);
+      assert.equal(status, 400, url);
+      assert.match(body.message, /no (es apropiada|son apropiadas) para el contenido/);
+    };
+    await refused('POST', '/api/books', { baseLanguage: 'es', phrases: ['Vete a la mierda'] });
+    await refused('POST', `${book}/phrases`, { entries: [{ text: { es: 'Qué cabrones' } }] });
+    await refused('POST', `${book}/phrases`, { entries: [{ text: { es: 'Vete', en: 'Fuck off' } }] });
+    await refused('PATCH', `${book}/phrases/p0001`, { lang: 'es', text: 'Hola, puta' });
+    await refused('PATCH', `${book}/phrases/p0001`, { lang: 'en', text: 'Hello, bitches' });
+    await refused('POST', '/api/imports', { content: 'Buenas noches\nEres un gilipollas', format: 'txt', bookId: created.bookId });
+    const { body: page } = await call('GET', `${book}/phrases`, cookie);
+    assert.deepEqual(page.phrases.map((phrase: { text: { es: string } }) => phrase.text.es), ['Hola', 'Buenos días']);
+    assert.equal((await call('GET', '/api/books', cookie)).body.length, 1);
+  });
+
   it('gives the audio of a phrase only to its owner', async () => {
     const cookie = await register('audio@example.com');
     const other = await register('audio2@example.com');

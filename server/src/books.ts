@@ -5,6 +5,7 @@ import { AppError } from './errors.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
 import { markPhrases } from './notebook.js';
+import { checkWords } from './restricted.js';
 import type { TranslationQueue } from './translations.js';
 import type { Translator } from './translator.js';
 import {
@@ -177,6 +178,7 @@ async function newTexts(db: Db | Tx, bookId: string, baseLanguage: string, repea
 
 /** Appends phrases at the end of the book. */
 async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
+  checkWords(phrases);
   const found = await newPhrases(tx, book.id, book.baseLanguage, phrases);
   const { added, duplicates, codes } = found;
   const gained = await newTexts(tx, book.id, book.baseLanguage, found.repeated);
@@ -630,6 +632,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const { lang } = request.body;
       const text = cleanText(request.body.text);
       if (!text) throw new AppError(400, 'La frase no puede quedar vacía.');
+      checkWords([{ text: { [lang]: text } }]);
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         const { rows } = await tx.query('SELECT id FROM phrases WHERE book_id = $1 AND code = $2', [
@@ -802,6 +805,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           phrases,
         };
       }
+      checkWords(file.phrases);
       const { added, repeated, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
       const gained = book ? await newTexts(db, book.id, file.baseLanguage, repeated) : [];
       await db.query(`DELETE FROM imports WHERE owner_id = $1 OR created_at < now() - interval '1 hour'`, [

@@ -10,6 +10,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.
 - Libros propios: se escriben frase a frase (con la traducción a mano o con el botón «Traducir») o se importan, quedan sin cerrar hasta que se les pone nivel (inicial, medio o avanzado), y entonces se traduce lo que falte.
+- Una frase con palabrotas o insultos no se puede añadir, corregir ni importar. Las listas, una por idioma, están en `server/src/restricted-words.ts`; plurales, femeninos y palabras disimuladas (`p.u.t.a`, `m1erda`) se detectan solos. Lo que ya estaba guardado no se revisa.
 - Las traducciones automáticas quedan sin validar hasta que se marcan o se corrigen.
 - 16 libros de situaciones (760 frases en español, inglés y francés, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`; al alemán los traduce el sistema, sin validar.
 - Importar texto, JSON, Excel o CSV, y exportar en JSON.
