@@ -87,8 +87,8 @@ export class CommonOptions {
     <div class="practice-top">
       <div>
         <nav>
-          @if (session.course(); as course) {
-            <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+          @if (book(); as current) {
+            <a class="button go-back" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="query()">Volver al libro</a>
           } @else {
             <a class="button go-back" [routerLink]="back().link">{{ back().name }}</a>
           }
@@ -104,9 +104,6 @@ export class CommonOptions {
         @if (book(); as current) {
           <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">
             <app-icon [path]="icons.stats" /><span class="long">Estadísticas</span><span class="short">Progreso</span>
-          </a>
-          <a class="button option" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="query()" tip="Practicar este libro de otra manera">
-            <app-icon [path]="icons.mode" /><span class="long">Cambiar de modo</span><span class="short">Modo</span>
           </a>
           @if (!current.standard && !current.copied) {
             <a class="button option" [routerLink]="['/libros', current.id, 'editar']" tip="Cambiar las frases y los datos del libro">
@@ -204,7 +201,7 @@ export class PracticeTop {
   /** The title, when it is not the book's. */
   readonly heading = input<string>();
   readonly detail = input('');
-  /** Where to go back to without an aprendizaje. */
+  /** Where to go back to when what is practised is not one book. */
   readonly back = input({ link: '/', name: 'Volver al inicio' });
   readonly groups = input.required<OptionGroup[]>();
   readonly error = input('');

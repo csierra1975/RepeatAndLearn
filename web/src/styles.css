@@ -438,7 +438,7 @@ app-line-chart { display: block; }
 
 /* Cuaderno: rounded cards with a soft shadow, and keys that stand out from the page. */
 :root[data-theme='cuaderno'] :is(button:not(.link, .round, .translation), a.button) { border-width: 0; box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); }
-:root[data-theme='cuaderno'] :is(button:not(.link, .round, .translation, .primary, .play, [aria-pressed='true']), a.button:not(.primary)) { background: var(--card); }
+:root[data-theme='cuaderno'] :is(button:not(.link, .round, .translation, .primary, .play, [aria-pressed='true']), a.button:not(.primary, .on, [aria-current='page'])) { background: var(--card); }
 :root[data-theme='cuaderno'] :is(.trainer button.play, .advice .button) { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 var(--accent-edge); }
 :root[data-theme='cuaderno'] .trainer button.link { color: var(--link); }
 :root[data-theme='cuaderno'] :is(.trainer, .advice, .summary) { box-shadow: 0 0 0 1px var(--line), 0 14px 28px -16px rgb(0 0 0 / 0.3); }
@@ -620,6 +620,8 @@ app-nav { order: -1; }
   .tabbar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; gap: 0; padding: 0 0 env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid var(--line); }
   .tabbar a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 0; border-radius: 0; font-size: 12px; }
   .tabbar a.on { background: none; }
+  .tabbar a.wide-only { display: none; }
+  .tabbar a.on-narrow { color: var(--link); font-weight: 800; }
   app-root:has(.tabbar) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   html:has(.tabbar) { scroll-padding-bottom: 70px; }
 }

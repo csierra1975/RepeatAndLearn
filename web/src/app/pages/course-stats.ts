@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { BookState, CourseStats, Courses, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
 import { ChartPoint, LineChart } from '../line-chart';
+import { BookProgress, Progress } from '../progress';
 import { plural, shortDay, sparkLine } from './stats';
 
 type BookRow = CourseStats['books'][number];
@@ -100,6 +101,9 @@ export class CourseStatsPage implements OnInit {
   readonly id = input.required<string>();
   protected readonly states = STATES;
   protected readonly stats = signal<CourseStats | null>(null);
+  private readonly progress = inject(Progress);
+  /** Pages gone through, listening or speaking: the same count the aprendizaje shows. */
+  private readonly gone = signal<BookProgress[]>([]);
   protected readonly error = signal('');
 
   protected readonly pair = computed(() => {
@@ -136,9 +140,12 @@ export class CourseStatsPage implements OnInit {
   ngOnInit() {
     this.courses
       .enter(this.id())
-      .then(() => this.courses.stats(this.id()))
+      .then(() => Promise.all([this.courses.stats(this.id()), this.progress.courses()]))
       .then(
-        (stats) => this.stats.set(stats),
+        ([stats, progress]) => {
+          this.gone.set(progress.find((course) => course.id === this.id())?.books ?? []);
+          this.stats.set(stats);
+        },
         (error) => this.error.set(errorMessage(error)),
       );
   }
@@ -153,9 +160,11 @@ export class CourseStatsPage implements OnInit {
 
   protected detail(book: BookRow) {
     if (!book.total) return 'Sin frases traducidas';
-    const pages = `${book.pagesDone} de ${plural(book.pageCount, 'página hecha', 'páginas hechas')}`;
+    const done = this.gone().find((one) => one.id === book.id)?.done ?? 0;
+    const pages = `${done} de ${plural(book.pageCount, 'página hecha', 'páginas hechas')}`;
     return [
       pages,
+      ...(book.pagesDone ? [`${book.pagesDone} con nota`] : []),
       ...(book.attempts ? [plural(book.attempts, 'intento', 'intentos')] : []),
       ...(book.listens ? [plural(book.listens, 'página escuchada', 'páginas escuchadas')] : []),
       ...(book.pagesMastered ? [plural(book.pagesMastered, 'superada', 'superadas')] : []),

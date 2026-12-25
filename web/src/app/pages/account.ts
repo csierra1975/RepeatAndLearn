@@ -3,6 +3,8 @@ import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 import { Look, MODES, THEMES } from '../look';
 
+type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
+
 @Component({
   imports: [RouterLink],
   template: `
@@ -25,6 +27,7 @@ import { Look, MODES, THEMES } from '../look';
               (click)="setLook({ mode: mode.id })">{{ mode.name }}</button>
           }
         </div>
+        <p role="alert" class="error">{{ errorIn('look') }}</p>
       </section>
 
       <form class="stack" (submit)="rename($event)" aria-labelledby="name-title">
@@ -34,6 +37,7 @@ import { Look, MODES, THEMES } from '../look';
           <input name="name" minlength="2" maxlength="40" required autocomplete="nickname" [value]="session.profile()?.publicName ?? ''" />
         </label>
         <p role="status">{{ renamed() }}</p>
+        <p role="alert" class="error">{{ errorIn('name') }}</p>
         <button class="start">Guardar el nombre</button>
       </form>
       @if (session.profile()?.admin) { <a class="link" routerLink="/denuncias">Denuncias del market</a> }
@@ -48,6 +52,7 @@ import { Look, MODES, THEMES } from '../look';
           }
         </select>
       </label>
+      <p role="alert" class="error">{{ errorIn('goal') }}</p>
 
       <form class="stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>
@@ -61,6 +66,7 @@ import { Look, MODES, THEMES } from '../look';
           <input name="password" type="password" autocomplete="new-password" minlength="12" required />
         </label>
         <p role="status">{{ changed() }}</p>
+        <p role="alert" class="error">{{ errorIn('password') }}</p>
         <button class="primary">Cambiar la contraseña</button>
       </form>
 
@@ -71,9 +77,9 @@ import { Look, MODES, THEMES } from '../look';
           <span>Escribe tu contraseña para confirmarlo</span>
           <input name="password" type="password" autocomplete="current-password" required />
         </label>
+        <p role="alert" class="error">{{ errorIn('delete') }}</p>
         <button>Borrar mi cuenta</button>
       </form>
-      <p role="alert" class="error">{{ error() }}</p>
     </div>
   `,
 })
@@ -82,43 +88,55 @@ export class AccountPage {
   private readonly router = inject(Router);
   protected readonly changed = signal('');
   protected readonly renamed = signal('');
-  protected readonly error = signal('');
+  private readonly problem = signal({ at: '', text: '' });
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
   protected readonly goals = [10, 20, 30, 50, 100];
 
+  protected errorIn(part: Part) {
+    return this.problem().at === part ? this.problem().text : '';
+  }
+
+  private fail(at: Part, error: unknown) {
+    this.problem.set({ at, text: errorMessage(error) });
+  }
+
+  private clear() {
+    this.problem.set({ at: '', text: '' });
+  }
+
   protected async setGoal(event: Event) {
-    this.error.set('');
+    this.clear();
     try {
       await this.session.setDailyGoal(Number((event.target as HTMLSelectElement).value));
     } catch (error) {
-      this.error.set(errorMessage(error));
+      this.fail('goal', error);
     }
   }
 
   protected async setLook(changes: Partial<Look>) {
-    this.error.set('');
+    this.clear();
     try {
       await this.session.setLook(changes);
     } catch (error) {
-      this.error.set(errorMessage(error));
+      this.fail('look', error);
     }
   }
 
-  private async submit(event: Event, work: (data: FormData) => Promise<unknown>) {
+  private async submit(part: Part, event: Event, work: (data: FormData) => Promise<unknown>) {
     event.preventDefault();
-    this.error.set('');
+    this.clear();
     this.changed.set('');
     try {
       await work(new FormData(event.target as HTMLFormElement));
     } catch (error) {
-      this.error.set(errorMessage(error));
+      this.fail(part, error);
     }
   }
 
   protected rename(event: Event) {
     this.renamed.set('');
-    void this.submit(event, async (data) => {
+    void this.submit('name', event, async (data) => {
       await this.session.setPublicName(String(data.get('name')));
       this.renamed.set('Nombre guardado.');
     });
@@ -126,7 +144,7 @@ export class AccountPage {
 
   protected change(event: Event) {
     const form = event.target as HTMLFormElement;
-    void this.submit(event, async (data) => {
+    void this.submit('password', event, async (data) => {
       await this.session.changePassword(String(data.get('current')), String(data.get('password')));
       form.reset();
       this.changed.set('Contraseña cambiada.');
@@ -134,7 +152,7 @@ export class AccountPage {
   }
 
   protected remove(event: Event) {
-    void this.submit(event, async (data) => {
+    void this.submit('delete', event, async (data) => {
       await this.session.deleteAccount(String(data.get('password')));
       await this.router.navigateByUrl('/entrar');
     });
