@@ -1,14 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Market, Report, errorMessage } from '../api';
+import { Market, Report, errorMessage } from './api';
 
-/** For who looks after the market: what people have reported and what has been taken down. */
+/** What people have reported in the market and what has been taken down. */
 @Component({
+  selector: 'app-reports',
   imports: [RouterLink],
   template: `
-    <div class="page narrow-page">
-      <a class="button go-back" routerLink="/cuenta">Volver a mi cuenta</a>
-      <h1>Denuncias del market</h1>
+    <div class="stack">
       <p role="alert" class="error">{{ error() }}</p>
       @if (reports(); as list) {
         <ul class="entries">
@@ -17,17 +16,18 @@ import { Market, Report, errorMessage } from '../api';
               <div class="stack grow">
                 <span class="badges">
                   <span class="badge">{{ report.reviewId ? 'Reseña' : 'Libro' }}</span>
-                  @if (report.removed) { <span class="badge warn">Retirado</span> }
+                  @if (report.removed) { <span class="badge warn">Oculto</span> }
                 </span>
                 <strong>{{ report.title }} · {{ report.author }}</strong>
+                <a class="link start" routerLink="/admin" [queryParams]="{ q: report.authorEmail }">Ver la cuenta de {{ report.authorEmail }}</a>
                 @if (report.text) { <p>{{ report.text }}</p> }
                 @for (reason of report.reasons; track $index) { <p class="hint">Denuncia: {{ reason }}</p> }
                 <div class="row">
                   @if (!report.reviewId) { <a class="link" [routerLink]="['/market', report.marketId]">Ver el libro</a> }
                   @if (report.removed) {
-                    <button type="button" (click)="settle(report, false)">Restaurar</button>
+                    <button type="button" (click)="settle(report, false)">Volver a mostrar</button>
                   } @else {
-                    <button type="button" class="primary" (click)="settle(report, true)">Retirar</button>
+                    <button type="button" class="primary" (click)="settle(report, true)">Ocultar</button>
                     <button type="button" (click)="settle(report, false)">Dejarlo como está</button>
                   }
                 </div>
@@ -41,7 +41,7 @@ import { Market, Report, errorMessage } from '../api';
     </div>
   `,
 })
-export class ReportsPage {
+export class Reports {
   private readonly market = inject(Market);
   protected readonly reports = signal<Report[] | null>(null);
   protected readonly error = signal('');

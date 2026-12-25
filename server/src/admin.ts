@@ -1,0 +1,128 @@
+// Administration: who can publish, who else administers and which books stay in the market.
+import type { FastifyInstance } from 'fastify';
+import type { Db, Tx } from './db.js';
+import { AppError } from './errors.js';
+import { cleanText } from './format.js';
+
+const PAGE = 30;
+
+/**
+ * Who administers. An administrator, marked in the database, looks after what people publish. A
+ * superadministrator also names administrators and sets up the app: it is marked in the database or has
+ * its email in ADMIN_EMAILS, so there is always a way back in. Neither is made one from the screen.
+ */
+export function administrators(db: Db, configured: string[]) {
+  async function roles(userId: string) {
+    const { rows } = await db.query(
+      `SELECT admin OR superadmin OR email = ANY($2::text[]) AS admin, superadmin OR email = ANY($2::text[]) AS superadmin
+       FROM users WHERE id = $1`,
+      [userId, configured],
+    );
+    return { admin: !!rows[0]?.admin, superadmin: !!rows[0]?.superadmin };
+  }
+  const isAdmin = async (userId: string) => (await roles(userId)).admin;
+  // To whoever may not, what is only for them does not exist.
+  const need = async (allowed: Promise<boolean>) => {
+    if (!(await allowed)) throw new AppError(404, 'No encontramos lo que buscas.');
+  };
+  return {
+    roles,
+    isAdmin,
+    needAdmin: (userId: string) => need(isAdmin(userId)),
+    needSuperadmin: (userId: string) => need(roles(userId).then((found) => found.superadmin)),
+    /** Where the reports are sent. */
+    async emails(): Promise<string[]> {
+      const { rows } = await db.query('SELECT email FROM users WHERE admin OR superadmin');
+      return [...new Set([...configured, ...rows.map((row) => row.email as string)])];
+    },
+  };
+}
+
+export type Administrators = ReturnType<typeof administrators>;
+
+/** A blocked person goes on using the app, but nothing new of theirs is shown to others. */
+export async function needCanPublish(db: Db | Tx, userId: string) {
+  const { rows } = await db.query('SELECT blocked_at FROM users WHERE id = $1', [userId]);
+  if (rows[0]?.blocked_at) {
+    throw new AppError(403, 'Tu cuenta está bloqueada para publicar mientras revisamos la situación.');
+  }
+}
+
+const listQuery = {
+  type: 'object',
+  properties: { q: { type: 'string', maxLength: 254 }, page: { type: 'integer', minimum: 1, maximum: 10000, default: 1 } },
+} as const;
+
+/** A search as a LIKE pattern, where what the person writes is only text. */
+const pattern = (q = '') => `%${cleanText(q).toLowerCase().replace(/[\\%_]/g, '\\$&')}%`;
+
+export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, needSuperadmin }: Administrators, configured: string[]) {
+  type List = { Querystring: { q?: string; page: number } };
+
+  app.get<List>('/api/admin/users', { schema: { querystring: listQuery } }, async (request) => {
+    await needAdmin(request.userId);
+    const { rows } = await db.query(
+      `SELECT u.id, u.email, u.public_name AS "publicName", u.created_at AS "createdAt",
+         u.admin OR u.superadmin OR u.email = ANY($1::text[]) AS admin,
+         u.superadmin OR u.email = ANY($1::text[]) AS superadmin, u.id = $2 AS own,
+         u.blocked_at IS NOT NULL AS blocked,
+         (SELECT count(*)::int FROM market_books m WHERE m.author_id = u.id AND m.published AND NOT m.removed) AS published
+       FROM users u WHERE u.email LIKE $3 OR lower(u.public_name) LIKE $3
+       ORDER BY u.blocked_at DESC NULLS LAST, superadmin DESC, admin DESC, u.email LIMIT $4 OFFSET $5`,
+      [configured, request.userId, pattern(request.query.q), PAGE + 1, (request.query.page - 1) * PAGE],
+    );
+    return { users: rows.slice(0, PAGE), more: rows.length > PAGE };
+  });
+
+  app.patch<{ Params: { id: string }; Body: { admin?: boolean; blocked?: boolean } }>(
+    '/api/admin/users/:id',
+    {
+      schema: {
+        params: { type: 'object', properties: { id: { type: 'string', format: 'uuid' } } },
+        body: {
+          type: 'object',
+          minProperties: 1,
+          additionalProperties: false,
+          properties: { admin: { type: 'boolean' }, blocked: { type: 'boolean' } },
+        },
+      },
+    },
+    async (request, reply) => {
+      await needAdmin(request.userId);
+      const { id } = request.params;
+      const { admin, blocked } = request.body;
+      if (admin !== undefined) await needSuperadmin(request.userId);
+      // So nobody locks themselves out.
+      if (id === request.userId) throw new AppError(400, 'No puedes cambiar tus propios permisos.');
+      const { rows } = await db.query('SELECT 1 FROM users WHERE id = $1', [id]);
+      if (!rows[0]) throw new AppError(404, 'Esa cuenta ya no está.');
+      const target = await roles(id);
+      if (target.superadmin) throw new AppError(400, 'A un superadministrador no se le puede cambiar desde aquí.');
+      if (blocked && (admin ?? target.admin)) {
+        throw new AppError(400, 'A un administrador no se le puede bloquear.');
+      }
+      // Who becomes an administrator stops being blocked.
+      await db.query(
+        `UPDATE users SET admin = coalesce($2, admin),
+           blocked_at = CASE WHEN $2 OR $3 = false THEN NULL WHEN $3 THEN coalesce(blocked_at, now()) ELSE blocked_at END
+         WHERE id = $1`,
+        [id, admin ?? null, blocked ?? null],
+      );
+      reply.code(204);
+    },
+  );
+
+  // Every book that has been published, also those its author or an administrator has taken out.
+  app.get<List>('/api/admin/books', { schema: { querystring: listQuery } }, async (request) => {
+    await needAdmin(request.userId);
+    const { rows } = await db.query(
+      `SELECT m.id AS "marketId", m.title, m.description, m.published, m.removed, m.phrase_count AS "phraseCount",
+         u.public_name AS author, u.email AS "authorEmail"
+       FROM market_books m JOIN users u ON u.id = m.author_id
+       WHERE lower(m.title) LIKE $1 OR lower(u.public_name) LIKE $1 OR u.email LIKE $1
+       ORDER BY m.updated_at DESC, m.id LIMIT $2 OFFSET $3`,
+      [pattern(request.query.q), PAGE + 1, (request.query.page - 1) * PAGE],
+    );
+    return { books: rows.slice(0, PAGE), more: rows.length > PAGE };
+  });
+}
