@@ -277,10 +277,14 @@ button:active:not(:disabled), a.button:active { transform: translateY(1px); }
 .start { align-self: flex-start; }
 /* Faded as well: round, pressed-key and panel buttons keep their own fill. */
 button:disabled { background: var(--off); border-color: var(--off); color: var(--muted); opacity: 0.5; cursor: default; }
+/* Every action looks like a button, the small ones too. Only links inside a sentence stay underlined. */
 button.link, a.link {
-  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0;
-  color: var(--link); font-size: 15px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px;
+  border: 1.5px solid var(--line); border-radius: 14px;
+  background: var(--card); color: var(--ink); font-size: 15px; font-weight: 600; text-decoration: none;
 }
+/* The phonetics under a word are text that can be asked about, not an action. */
+button.link.ipa { min-height: 44px; padding: 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
 .back { align-self: flex-start; }
 button.chip { border-radius: 22px; border-color: var(--field); }
 button.chip::first-letter { text-transform: uppercase; }
@@ -358,7 +362,7 @@ app-help, app-course-help { display: block; }
 .trainer button.answer { align-self: flex-start; gap: 12px; color: var(--panel-answer); font-size: 24px; font-weight: 600; }
 .trainer button.answer .eye { color: var(--on-panel); }
 .trainer .veil { background: color-mix(in srgb, var(--on-panel) 22%, transparent); }
-.trainer button.link { align-self: flex-start; color: var(--on-panel); font-size: 17px; }
+.trainer button.link { align-self: flex-start; border-color: var(--panel-line); background: transparent; color: var(--on-panel); font-size: 17px; }
 .trainer button { border-color: var(--panel-line); color: var(--on-panel); }
 .trainer button.play { min-height: 56px; border: 0; background: var(--accent); color: var(--on-accent); font-size: 18px; font-weight: 700; }
 .trainer button:disabled { background: var(--panel-chip); }
@@ -437,15 +441,15 @@ app-line-chart { display: block; }
 .marks span { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-size: 15px; font-weight: 700; }
 
 /* Cuaderno: rounded cards with a soft shadow, and keys that stand out from the page. */
-:root[data-theme='cuaderno'] :is(button:not(.link, .round, .translation), a.button) { border-width: 0; box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); }
-:root[data-theme='cuaderno'] :is(button:not(.link, .round, .translation, .primary, .play, [aria-pressed='true']), a.button:not(.primary, .on, [aria-current='page'])) { background: var(--card); }
+:root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation), a.button, a.link) { border-width: 0; box-shadow: 0 0 0 1px var(--line), 0 4px 0 var(--edge); }
+:root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation, .primary, .play, [aria-pressed='true']), a.button:not(.primary, .on, [aria-current='page']), a.link) { background: var(--card); }
 :root[data-theme='cuaderno'] :is(.trainer button.play, .advice .button) { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 0 var(--accent-edge); }
-:root[data-theme='cuaderno'] .trainer button.link { color: var(--link); }
+:root[data-theme='cuaderno'] .trainer button.link { border-color: var(--line); color: var(--ink); }
 :root[data-theme='cuaderno'] :is(.trainer, .advice, .summary) { box-shadow: 0 0 0 1px var(--line), 0 14px 28px -16px rgb(0 0 0 / 0.3); }
 :root[data-theme='cuaderno'] :is(.advice li, .words span:not(.missed)) { color: var(--ink); }
 
 /* Pista: square corners and condensed capitals for titles and figures. */
-:root[data-theme='pista'] :is(button:not(.round), a.button, button.round, input, select, textarea, dialog, .book, .trainer, .advice, .summary, .phrases li, .help, .tip, .state, .marks span, .advice li, .words span) { border-radius: 4px; }
+:root[data-theme='pista'] :is(button:not(.round), a.button, a.link, button.round, input, select, textarea, dialog, .book, .trainer, .advice, .summary, .phrases li, .help, .tip, .state, .marks span, .advice li, .words span) { border-radius: 4px; }
 :root[data-theme='pista'] :is(h1, h2, .book-title, .big) { text-transform: uppercase; font-weight: 800; letter-spacing: -0.005em; line-height: 1.02; }
 :root[data-theme='pista'] h1 { font-size: clamp(36px, 6vw, 54px); }
 :root[data-theme='pista'] h2 { font-size: 24px; }
@@ -462,7 +466,7 @@ app-line-chart { display: block; }
   .page { padding: 12px 14px 48px; gap: 14px; }
   .page.narrow { padding-top: 24px; }
   .page > nav { gap: 0; }
-  .page > nav .row { gap: 0 12px; }
+  .page > nav .row { gap: 8px; }
   :is(.page > nav, header) :is(a.link, button.link) { min-height: 36px; font-size: 13px; }
   h1, h1.hero { font-size: 28px; }
   :root[data-theme='pista'] :is(h1, h1.hero) { font-size: 36px; }
