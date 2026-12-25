@@ -71,16 +71,21 @@ import { TodayReview } from '../today-review';
         </ul>
         <div class="row">
           <a class="link" [routerLink]="['/aprendizajes', current.id, 'editar']">Editar: título, nivel o libros</a>
-          @if (deleting()) {
-            <span>Dejarás de ver sus estadísticas. Los libros y el cuaderno no se borran.</span>
-            <button type="button" (click)="deleting.set(false)">Cancelar</button>
-            <button type="button" (click)="remove()">Borrar el aprendizaje</button>
-          } @else {
-            <button type="button" class="link" (click)="deleting.set(true)">Borrar el aprendizaje</button>
-          }
+          <button type="button" class="link danger" (click)="confirmDelete.showModal()">Borrar el aprendizaje</button>
         </div>
       }
     </div>
+
+    <dialog #confirmDelete closedby="any" aria-labelledby="delete-course-title">
+      <div class="stack">
+        <h2 id="delete-course-title">¿Borrar este aprendizaje?</h2>
+        <p>Dejarás de ver sus estadísticas. Los libros y el cuaderno no se borran.</p>
+        <div class="row end">
+          <button type="button" (click)="confirmDelete.close()">Cancelar</button>
+          <button type="button" class="primary danger" (click)="remove()">Borrar el aprendizaje</button>
+        </div>
+      </div>
+    </dialog>
   `,
 })
 export class CoursePage implements OnInit {
@@ -92,7 +97,6 @@ export class CoursePage implements OnInit {
   protected readonly course = signal<Course | null>(null);
   protected readonly books = signal<Book[]>([]);
   protected readonly notebook = signal<Summary | null>(null);
-  protected readonly deleting = signal(false);
   private readonly progressApi = inject(Progress);
   private readonly progress = signal<BookProgress[]>([]);
   protected readonly total = computed(() => sum(this.progress()));

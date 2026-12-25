@@ -5,12 +5,34 @@ import { Session } from './api';
 import { Footer } from './footer';
 import { AppNav } from './nav';
 
+/**
+ * Puts the focus on the title of the page just opened, so a screen reader says where one is. The title
+ * can take a moment, while what it names is fetched. Whoever has already moved somewhere is left there.
+ */
+function focusTitle() {
+  const content = document.getElementById('contenido');
+  if (!content) return;
+  const before = document.activeElement;
+  const until = Date.now() + 3000;
+  const look = () => {
+    const now = document.activeElement;
+    if (now !== before && now !== document.body) return;
+    const title = content.querySelector<HTMLElement>('h1');
+    if (title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    } else if (Date.now() < until) setTimeout(look, 100);
+  };
+  setTimeout(look);
+}
+
 @Component({
   imports: [AppNav, Footer, RouterOutlet],
   selector: 'app-root',
   template: `
+    <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
     @if (session.profile()) { <app-nav /> }
-    <main><router-outlet /></main>
+    <main id="contenido" tabindex="-1"><router-outlet /></main>
     @if (footer()) { <app-footer /> }
   `,
 })
@@ -31,7 +53,13 @@ export class App {
       const path = event.urlAfterRedirects.split(/[?#]/)[0]!;
       const back = this.router.currentNavigation()?.trigger === 'popstate';
       if (this.path && path !== this.path && !back) scrollTo(0, 0);
+      if (this.path && path !== this.path) focusTitle();
       this.path = path;
     });
+  }
+
+  protected skip(event: Event) {
+    event.preventDefault();
+    document.getElementById('contenido')!.focus();
   }
 }

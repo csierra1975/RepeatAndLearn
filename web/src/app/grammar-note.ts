@@ -12,12 +12,7 @@ import { Tip } from './tip';
         [attr.aria-label]="(all.has(item()) ? 'Editar la nota: ' : 'Añadir una nota: ') + name()"
         [attr.aria-expanded]="notes().editing().has(item())"
         [tip]="all.has(item()) ? 'Editar tu nota' : 'Añadir una nota'">
-        <!-- A sheet with a pencil. -->
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6" />
-          <path d="M18.4 2.6a2 2 0 0 1 3 3L12.5 14.5l-4 1 1-4z" />
-        </svg>
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" /></svg>
       </button>
     }
   `,

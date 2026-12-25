@@ -92,7 +92,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
                 <span><strong [lang]="lang">{{ item.text }}</strong> <span class="badge">{{ item.level }}</span></span>
                 @if (item.ipa) {
                   <button type="button" class="link ipa" [attr.aria-expanded]="opened() === item.key"
-                    [attr.aria-label]="'Sonidos de ' + item.text" (click)="opened.set(opened() === item.key ? null : item.key)">{{ item.ipa }}</button>
+                    [attr.aria-label]="item.ipa + ', sonidos de ' + item.text" (click)="opened.set(opened() === item.key ? null : item.key)">{{ item.ipa }}</button>
                 }
                 <span>{{ item.meaning }}@if (item.type) { · <span class="hint">{{ item.type }}</span> }</span>
                 <span class="hint"><span [lang]="lang">{{ item.example }}</span> · {{ item.es }}</span>

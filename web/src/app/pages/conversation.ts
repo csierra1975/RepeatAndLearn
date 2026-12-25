@@ -1,6 +1,7 @@
 import { Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Book, Books, Courses, Grade, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
+import { focusNext } from '../focus';
 import { Notebook } from '../notebook';
 import { CommonOptions, PracticeTop } from '../practice-top';
 import { Transcription } from '../transcriptions';
@@ -39,13 +40,13 @@ import { Dialogue, EarMark, Progress } from '../progress';
                   <app-transcription [text]="line.target" [lang]="learn()" />
                   <span class="hint" [lang]="speak()">{{ line.source }}</span>
                 </div>
-                <button type="button" class="icon" aria-label="Escuchar" (click)="play($index)">▶</button>
+                <button type="button" class="round" [attr.aria-label]="'Escuchar: ' + line.target" (click)="play($index)">▶</button>
               </li>
             }
           </ol>
           </div>
           @if (turn(); as mine) {
-            <section class="trainer ear" aria-label="Tu turno">
+            <section class="trainer ear" aria-label="Tu turno" tabindex="-1">
               <p>Te toca. Di en {{ session.languageName(learn()).toLowerCase() }}:</p>
               <p class="big" [lang]="speak()">{{ mine.source }}</p>
               @if (!revealed()) {
@@ -72,11 +73,11 @@ import { Dialogue, EarMark, Progress } from '../progress';
                   @if (result.words.length && result.grade !== 'bien') {
                     <button type="button" (click)="judge('bien')">Lo que he escrito también vale</button>
                   }
-                  <button type="button" class="play" (click)="next()">Seguir</button>
+                  <button type="button" class="play" data-next (click)="next()">Seguir</button>
                 } @else {
                   <p>¿Te había salido?</p>
                   <div class="row">
-                    <button type="button" (click)="judge('bien')">Sí</button>
+                    <button type="button" data-next (click)="judge('bien')">Sí</button>
                     <button type="button" (click)="judge('casi')">Casi</button>
                     <button type="button" (click)="judge('repetir')">No</button>
                   </div>
@@ -198,6 +199,7 @@ export class ConversationPage implements OnInit {
     let at = this.index();
     while (at < lines.length && lines[at]!.who !== this.role()) this.queue.push(at++);
     this.index.set(at);
+    focusNext('.trainer.ear, main section.panel button');
     if (this.audio.paused) this.playQueued();
   }
 
@@ -224,6 +226,7 @@ export class ConversationPage implements OnInit {
   protected reveal() {
     this.hush();
     this.revealed.set(true);
+    focusNext('.trainer [data-next]');
   }
 
   protected check(event: Event) {
@@ -260,6 +263,7 @@ export class ConversationPage implements OnInit {
       this.hush();
       this.mark.set(result);
       this.revealed.set(true);
+      focusNext('.trainer [data-next]');
     });
     this.sending = false;
     return sent;

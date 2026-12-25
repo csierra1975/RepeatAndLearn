@@ -348,7 +348,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         await needCanPublish(tx, request.userId);
-        if (!book.closed) throw new AppError(400, 'Cierra el libro antes de publicarlo.');
+        if (!book.closed) throw new AppError(400, 'Marca el libro como listo antes de publicarlo.');
         await needPublicName(tx, request.userId, publicName);
         const { rows: same } = await tx.query(
           `SELECT 1 FROM market_books m WHERE author_id = $1 AND book_id <> $2 AND ${VISIBLE} AND lower(title) = lower($3)`,

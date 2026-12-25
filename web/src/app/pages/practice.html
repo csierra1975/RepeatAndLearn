@@ -39,98 +39,6 @@
 
   @if (data(); as page) {
     <div class="practice">
-    <div class="list stack">
-    <h2>Frases</h2>
-    <p class="hint"><span class="mouse">Ctrl + clic en una palabra</span><span class="touch">Mantén pulsada una palabra</span> para ver qué significa.</p>
-
-    <ol class="phrases">
-      @for (phrase of page.phrases; track phrase.id) {
-        @let source = phrase.text[speak()];
-        @let target = phrase.text[learn()];
-        <li [id]="'phrase-' + phrase.id" [class.current]="playback().step && current()?.id === phrase.id">
-          <button type="button" class="round" [disabled]="!playable().has(phrase.id)" (click)="toggleRow(phrase.id)"
-            [tip]="isSounding(phrase.id) ? 'Pausar' : 'Reproducir solo esta frase'"
-            [attr.aria-label]="(isSounding(phrase.id) ? 'Pausar: ' : 'Reproducir: ') + (source ?? original(phrase))">
-            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
-              <path [attr.d]="isSounding(phrase.id) ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 3l12 7-12 7z'" fill="currentColor" />
-            </svg>
-          </button>
-          <div class="phrase">
-            <span class="source">
-              <app-words [text]="source ?? original(phrase)" [lang]="source ? speak() : (book()?.baseLanguage ?? speak())"
-                (pick)="card.open($event, phrase.phraseId)" />
-            </span>
-            @if (target) {
-              <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)"
-                [tip]="shown().has(phrase.id) ? 'Ocultar la traducción' : 'Mostrar la traducción'">
-                @if (shown().has(phrase.id)) {
-                  <span><app-words [text]="target" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></span>
-                } @else {
-                  <span aria-hidden="true"><span class="veil">{{ target }}</span></span>
-                }
-                <ng-container *ngTemplateOutlet="eye; context: { hidden: !shown().has(phrase.id) }" />
-              </button>
-              @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
-                <span class="hint">traducción automática</span>
-              }
-              <app-transcription [text]="target" [lang]="learn()" />
-            } @else if (!mixed() && !book()?.standard && !book()?.copied) {
-              <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
-                <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
-              </button>
-            }
-            @if (phrase.note && notes().has(phrase.id)) {
-              <span class="phrase-note" [id]="'nota-' + phrase.id">{{ phrase.note }}
-                <button type="button" class="link" (click)="open({ kind: 'note', phrase })">Editar la nota</button></span>
-            }
-          </div>
-          @if (result(phrase.id); as mark) {
-            <strong class="score" [class]="mark.grade" tip="Tu nota en esta frase, de 0 a 100" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
-          }
-          <button type="button" class="round star" [attr.aria-pressed]="phrase.favorite" (click)="toggleFavorite(phrase)"
-            [attr.aria-label]="(phrase.favorite ? 'Quitar de favoritas: ' : 'Añadir a favoritas: ') + (source ?? original(phrase))"
-            [tip]="phrase.favorite ? 'Quitar de tus favoritas' : 'Guardar en las favoritas de tu cuaderno'">
-            <svg width="18" height="18" viewBox="0 0 20 20" [attr.fill]="phrase.favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
-              <path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" />
-            </svg>
-          </button>
-          <!-- With a note the button stands out, also on a narrow screen, and shows or hides it. -->
-          <button type="button" class="round note-button" [class.wide-only]="!phrase.note" [class.has-note]="phrase.note"
-            (click)="pressNote(phrase)" [attr.aria-expanded]="phrase.note ? notes().has(phrase.id) : null"
-            [attr.aria-label]="(phrase.note ? 'Ver la nota: ' : 'Escribir una nota: ') + (source ?? original(phrase))"
-            [tip]="!phrase.note ? 'Anotar una duda o un comentario' : notes().has(phrase.id) ? 'Ocultar tu nota' : 'Ver tu nota'">
-            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" />
-            </svg>
-          </button>
-          <details class="menu" (focusout)="closeMenu($event)">
-            <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" tip="Más opciones de esta frase">⋯</summary>
-            <div (click)="closeMenu($event, true)">
-              @if (!phrase.note) { <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button> }
-              @if (session.grammar(); as target) {
-                @if (phrase.text[target]) {
-                <button type="button" (click)="lookInGrammar(phrase, target)">Ver en la gramática</button>
-                }
-              }
-              @if (!mixed() && !book()?.standard && !book()?.copied) {
-                <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>
-                <button type="button" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
-              }
-            </div>
-          </details>
-        </li>
-      }
-    </ol>
-
-    @if (page.pages > 1) {
-      <nav class="row center" aria-label="Páginas">
-        <button type="button" [disabled]="page.page === 1" (click)="goTo(page.page - 1)">Anterior</button>
-        <span>Página {{ page.page }} de {{ page.pages }}</span>
-        <button type="button" [disabled]="page.page === page.pages" (click)="goTo(page.page + 1)">Siguiente</button>
-      </nav>
-    }
-    </div>
-
     <section class="trainer" aria-label="Entrenador">
       @let state = playback();
       @let phrase = current();
@@ -238,6 +146,100 @@
         <p>{{ missing() === 1 ? '1 frase sin traducción no suena.' : missing() + ' frases sin traducción no suenan.' }}</p>
       }
     </section>
+    <div class="list stack">
+    <h2>Frases</h2>
+    <p class="hint"><span class="mouse">Ctrl + clic en una palabra</span><span class="touch">Mantén pulsada una palabra</span> para ver qué significa.</p>
+
+    <ol class="phrases">
+      @for (phrase of page.phrases; track phrase.id) {
+        @let source = phrase.text[speak()];
+        @let target = phrase.text[learn()];
+        <li [id]="'phrase-' + phrase.id" [class.current]="playback().step && current()?.id === phrase.id">
+          <button type="button" class="round" [disabled]="!playable().has(phrase.id)" (click)="toggleRow(phrase.id)"
+            [tip]="isSounding(phrase.id) ? 'Pausar' : 'Reproducir solo esta frase'"
+            [attr.aria-label]="(isSounding(phrase.id) ? 'Pausar: ' : 'Reproducir: ') + (source ?? original(phrase))">
+            <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true">
+              <path [attr.d]="isSounding(phrase.id) ? 'M5 3h4v14H5zM11 3h4v14h-4z' : 'M5 3l12 7-12 7z'" fill="currentColor" />
+            </svg>
+          </button>
+          <div class="phrase">
+            <span class="source">
+              <app-words [text]="source ?? original(phrase)" [lang]="source ? speak() : (book()?.baseLanguage ?? speak())"
+                (pick)="card.open($event, phrase.phraseId)" />
+            </span>
+            @if (target) {
+              <button type="button" class="translation" [attr.aria-expanded]="shown().has(phrase.id)" (click)="reveal(phrase.id)"
+                [attr.aria-label]="shown().has(phrase.id) ? null : 'Mostrar la traducción de: ' + (source ?? original(phrase))"
+                [tip]="shown().has(phrase.id) ? 'Ocultar la traducción' : 'Mostrar la traducción'">
+                @if (shown().has(phrase.id)) {
+                  <span><app-words [text]="target" [lang]="learn()" (pick)="card.open($event, phrase.phraseId)" /></span>
+                } @else {
+                  <span aria-hidden="true"><span class="veil">{{ target }}</span></span>
+                }
+                <ng-container *ngTemplateOutlet="eye; context: { hidden: !shown().has(phrase.id) }" />
+              </button>
+              @if (shown().has(phrase.id) && phrase.automatic.includes(learn())) {
+                <span class="hint">traducción automática</span>
+              }
+              <app-transcription [text]="target" [lang]="learn()" />
+            } @else if (!mixed() && !book()?.standard && !book()?.copied) {
+              <button type="button" class="translation" (click)="open({ kind: 'edit', phrase })">
+                <span class="underline">Escribir la traducción en {{ session.languageName(learn()).toLowerCase() }}</span>
+              </button>
+            }
+            @if (phrase.note && notes().has(phrase.id)) {
+              <span class="phrase-note" [id]="'nota-' + phrase.id">{{ phrase.note }}
+                <button type="button" class="link" (click)="open({ kind: 'note', phrase })">Editar la nota</button></span>
+            }
+          </div>
+          @if (result(phrase.id); as mark) {
+            <strong class="score" [class]="mark.grade" tip="Tu nota en esta frase, de 0 a 100" [attr.aria-label]="mark.score + ' puntos, ' + mark.grade">{{ mark.score }}</strong>
+          }
+          <button type="button" class="round star" [attr.aria-pressed]="phrase.favorite" (click)="toggleFavorite(phrase)"
+            [attr.aria-label]="(phrase.favorite ? 'Quitar de favoritas: ' : 'Añadir a favoritas: ') + (source ?? original(phrase))"
+            [tip]="phrase.favorite ? 'Quitar de tus favoritas' : 'Guardar en las favoritas de tu cuaderno'">
+            <svg width="18" height="18" viewBox="0 0 20 20" [attr.fill]="phrase.favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 2.5l2.3 4.8 5.2.7-3.8 3.6.9 5.2L10 14.3l-4.6 2.5.9-5.2L2.5 8l5.2-.7z" />
+            </svg>
+          </button>
+          <!-- With a note the button stands out, also on a narrow screen, and shows or hides it. -->
+          <button type="button" class="round note-button" [class.wide-only]="!phrase.note" [class.has-note]="phrase.note"
+            (click)="pressNote(phrase)" [attr.aria-expanded]="phrase.note ? notes().has(phrase.id) : null"
+            [attr.aria-label]="(phrase.note ? 'Ver la nota: ' : 'Escribir una nota: ') + (source ?? original(phrase))"
+            [tip]="!phrase.note ? 'Anotar una duda o un comentario' : notes().has(phrase.id) ? 'Ocultar tu nota' : 'Ver tu nota'">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" />
+            </svg>
+          </button>
+          <details class="menu" (focusout)="closeMenu($event)">
+            <summary class="round" [attr.aria-label]="'Más: ' + (source ?? original(phrase))" tip="Más opciones de esta frase">⋯</summary>
+            <div (click)="closeMenu($event, true)">
+              <button type="button" (click)="open({ kind: 'words', phrase })">Significado de las palabras</button>
+              @if (!phrase.note) { <button type="button" class="narrow-only" (click)="open({ kind: 'note', phrase })">Nota</button> }
+              @if (session.grammar(); as target) {
+                @if (phrase.text[target]) {
+                <button type="button" (click)="lookInGrammar(phrase, target)">Ver en la gramática</button>
+                }
+              }
+              @if (!mixed() && !book()?.standard && !book()?.copied) {
+                <button type="button" (click)="open({ kind: 'edit', phrase })">Corregir</button>
+                <button type="button" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
+              }
+            </div>
+          </details>
+        </li>
+      }
+    </ol>
+
+    @if (page.pages > 1) {
+      <nav class="row center" aria-label="Páginas">
+        <button type="button" [disabled]="page.page === 1" (click)="goTo(page.page - 1)">Anterior</button>
+        <span>Página {{ page.page }} de {{ page.pages }}</span>
+        <button type="button" [disabled]="page.page === page.pages" (click)="goTo(page.page + 1)">Siguiente</button>
+      </nav>
+    }
+    </div>
+
     </div>
 
     @if (summary(); as done) {
@@ -285,6 +287,16 @@
           <h2 id="dialog-title">¿Borrar esta frase?</h2>
           <p>{{ original(current.phrase) }}</p>
         }
+        @case ('words') {
+          <h2 id="dialog-title">Significado de las palabras</h2>
+          @for (line of wordLines(current.phrase); track line.lang) {
+            <div class="row" role="group" [attr.aria-label]="session.languageName(line.lang)">
+              @for (word of line.words; track word) {
+                <button type="button" [lang]="line.lang" (click)="askWord($event, word, line.lang, current.phrase)">{{ word }}</button>
+              }
+            </div>
+          }
+        }
         @case ('grammar') {
           <h2 id="dialog-title">En la gramática</h2>
           <p class="hint" lang="en">{{ current.text }}</p>
@@ -308,9 +320,9 @@
       }
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
-        <button type="button" (click)="close()">{{ current.kind === 'grammar' ? 'Cerrar' : 'Cancelar' }}</button>
-        @if (current.kind !== 'resume' && current.kind !== 'grammar') {
-          <button class="primary">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
+        <button type="button" (click)="close()">{{ current.kind === 'grammar' || current.kind === 'words' ? 'Cerrar' : 'Cancelar' }}</button>
+        @if (current.kind !== 'resume' && current.kind !== 'grammar' && current.kind !== 'words') {
+          <button class="primary" [class.danger]="current.kind === 'delete-phrase'">{{ current.kind === 'delete-phrase' ? 'Borrar' : 'Guardar' }}</button>
         }
       </div>
     </form>

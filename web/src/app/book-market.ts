@@ -40,7 +40,7 @@ import { Stars, oneDecimal } from './stars';
       } @else {
         <p>{{ listing() ? 'Lo quitaste del market: ahora solo lo ves tú.' : 'Solo tú ves este libro.' }}</p>
         <button type="button" class="primary start" [disabled]="!loaded() || !book().closed || blocked()" (click)="open()">Publicar en el market</button>
-        @if (!book().closed) { <span class="hint">Ciérralo antes de publicarlo.</span> }
+        @if (!book().closed) { <span class="hint">Márcalo como listo antes de publicarlo.</span> }
       }
     </section>
 

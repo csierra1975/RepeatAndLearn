@@ -56,6 +56,7 @@ type Dialog =
   | { kind: 'note'; phrase: Phrase }
   /** After one phrase alone: go on from the next one, or start again? */
   | { kind: 'resume'; next: number }
+  | { kind: 'words'; phrase: Phrase }
   | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
@@ -68,6 +69,7 @@ export class PracticePage implements OnInit {
   private readonly books = inject(Books);
   private readonly router = inject(Router);
   private readonly notebook = inject(Notebook);
+  private readonly wordCard = viewChild.required(WordCard);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
 
   readonly id = input('');
@@ -624,6 +626,19 @@ export class PracticePage implements OnInit {
   }
 
   /** The text to show when a phrase has none in the language spoken. */
+  /** The words of a phrase in the two languages practised, to ask about them without Ctrl or a long press. */
+  protected wordLines(phrase: Phrase) {
+    return [this.speak(), this.learn()]
+      .map((lang) => ({ lang, words: [...new Set(phrase.text[lang]?.match(/[\p{L}\p{M}]+(?:['’-][\p{L}\p{M}]+)*/gu) ?? [])] }))
+      .filter((line) => line.words.length);
+  }
+
+  protected askWord(event: Event, word: string, lang: string, phrase: Phrase) {
+    const { left, bottom } = (event.target as HTMLElement).getBoundingClientRect();
+    this.close();
+    void this.wordCard().open({ word, lang, x: left, y: bottom }, phrase.phraseId);
+  }
+
   protected original(phrase: Phrase): string {
     return phrase.text[this.book()?.baseLanguage ?? ''] ?? Object.values(phrase.text)[0] ?? '';
   }

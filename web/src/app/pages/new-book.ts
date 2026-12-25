@@ -8,7 +8,7 @@ import { Books, Session, errorMessage } from '../api';
   template: `
     <div class="page narrow">
       <a class="button go-back" routerLink="/libros">Volver a los libros</a>
-      <h1>Nuevo libro</h1>
+      <h1>Crear un libro</h1>
       <form class="stack" (submit)="create($event)">
         <p>Las frases van en {{ session.languageName(base()).toLowerCase() }}. ¿A qué idiomas quieres traducirlas?</p>
         <div class="row" role="group" aria-label="Idiomas a los que traducir">

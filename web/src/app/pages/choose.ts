@@ -31,14 +31,14 @@ import { Progress } from '../progress';
           </li>
           <li>
             <a [routerLink]="['/libros', current.id, 'oido']" [queryParams]="query()">
-              <span class="row between"><strong>Oído</strong><span class="badge">nuevo</span></span>
+              <strong>Oído</strong>
               <span class="hint">La oyes en {{ session.languageName(session.profile()!.learnLanguage).toLowerCase() }}, sin texto, y compruebas si la entiendes.</span>
             </a>
           </li>
           @if (varied()) {
             <li>
               <a [routerLink]="['/libros', current.id, 'variaciones']" [queryParams]="query()">
-                <span class="row between"><strong>Variaciones</strong><span class="badge">nuevo</span></span>
+                <strong>Variaciones</strong>
                 <span class="hint">Cambias una parte de la frase para construir otras.</span>
               </a>
             </li>
@@ -46,7 +46,7 @@ import { Progress } from '../progress';
           @if (spoken()) {
             <li>
               <a [routerLink]="['/libros', current.id, 'conversacion']" [queryParams]="query()">
-                <span class="row between"><strong>Conversación</strong><span class="badge">nuevo</span></span>
+                <strong>Conversación</strong>
                 <span class="hint">Un diálogo: la app dice un papel y tú el otro.</span>
               </a>
             </li>

@@ -103,7 +103,7 @@ export class CommonOptions {
         </button>
         @if (book(); as current) {
           <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso en este libro dentro del aprendizaje y las frases que más te cuestan">
-            <app-icon [path]="icons.stats" /><span class="long">Estadísticas</span><span class="short">Progreso</span>
+            <app-icon [path]="icons.stats" />Estadísticas
           </a>
           @if (!current.standard && !current.copied) {
             <a class="button option" [routerLink]="['/libros', current.id, 'editar']" tip="Cambiar las frases y los datos del libro">

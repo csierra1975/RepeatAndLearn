@@ -443,7 +443,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         const { rows } = await tx.query('SELECT 1 FROM phrases WHERE book_id = $1 LIMIT 1', [book.id]);
-        if (!rows.length) throw new AppError(400, 'Añade alguna frase antes de cerrar el libro.');
+        if (!rows.length) throw new AppError(400, 'Añade alguna frase antes de marcar el libro como listo.');
         await tx.query('UPDATE books SET closed = true, level = $2 WHERE id = $1', [book.id, request.body.level]);
       });
       await translateMissing(request.userId, request.params.id);

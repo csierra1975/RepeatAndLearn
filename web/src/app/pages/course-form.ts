@@ -8,14 +8,25 @@ import { bookName, levelName } from '../book-name';
 @Component({
   imports: [CourseHelp, RouterLink],
   template: `
-    <div class="page">
+    <div class="page narrow-page">
       <a class="button go-back" [routerLink]="id() ? ['/aprendizajes', id()] : ['/']">Volver</a>
       <h1>{{ id() ? 'Cambiar el aprendizaje' : 'Nuevo aprendizaje' }}</h1>
       <app-course-help />
-      <form class="stack" (submit)="save($event)">
+      <form class="stack" novalidate (submit)="save($event)">
+        @if (!id()) {
+          <fieldset class="stack">
+            <legend>¿Qué idioma quieres aprender?</legend>
+            <div class="row">
+              @for (option of targets(); track option.code) {
+                <button type="button" class="chip" [attr.aria-pressed]="language() === option.code"
+                  (click)="choose(option.code)">{{ option.name }}</button>
+              }
+            </div>
+          </fieldset>
+        }
         <label class="field">
           <span>Título</span>
-          <input name="title" maxlength="200" required [value]="title()" (input)="title.set($any($event.target).value)" />
+          <input name="title" maxlength="200" [value]="title()" (input)="title.set($any($event.target).value)" />
         </label>
         <label class="inline">
           <span>Nivel</span>
@@ -23,14 +34,6 @@ import { bookName, levelName } from '../book-name';
             @for (option of levels; track option) { <option [value]="option" [selected]="option === level()">{{ levelName(option) }}</option> }
           </select>
         </label>
-        @if (!id()) {
-          <div class="row" role="group" aria-label="Idioma que quieres aprender">
-            @for (option of targets(); track option.code) {
-              <button type="button" class="chip" [attr.aria-pressed]="language() === option.code"
-                (click)="choose(option.code)">{{ option.name }}</button>
-            }
-          </div>
-        }
         @for (group of groups(); track group.name) {
           <fieldset class="stack">
             <legend>{{ group.name }}</legend>
@@ -63,18 +66,17 @@ import { bookName, levelName } from '../book-name';
         }
         @if (unclosed().length) {
           <div class="stack">
-            <p class="hint">Estos libros tuyos están sin cerrar. Ciérralos para poder elegirlos.</p>
+            <p class="hint">Estos libros tuyos están en borrador. Márcalos como listos para poder elegirlos.</p>
             <ul class="compact">
               @for (book of unclosed(); track book.id) {
                 <li><a [routerLink]="['/libros', book.id, 'editar']"><strong>{{ name(book) }}</strong>
-                  <span class="hint">sin cerrar · {{ book.phraseCount }} frases</span></a></li>
+                  <span class="hint">borrador · {{ book.phraseCount }} frases</span></a></li>
               }
             </ul>
           </div>
         }
-        @if (!chosen().size) { <p class="hint">No hay ningún libro elegido.</p> }
         <p role="alert" class="error">{{ error() }}</p>
-        <button class="primary start" [disabled]="busy() || !title().trim() || !language() || (!id() && !chosen().size)">
+        <button class="primary start" [disabled]="busy()">
           {{ id() ? 'Guardar' : 'Crear el aprendizaje' }}
         </button>
       </form>
@@ -86,7 +88,7 @@ import { bookName, levelName } from '../book-name';
         <p>Si no añades ninguno, borramos este aprendizaje y dejarás de ver sus estadísticas. Tus libros y tu cuaderno no se borran.</p>
         <div class="row end">
           <button type="button" (click)="emptyDialog.close()">Elegir libros</button>
-          <button type="button" class="primary" [disabled]="busy()" (click)="remove()">Borrar el aprendizaje</button>
+          <button type="button" class="primary danger" [disabled]="busy()" (click)="remove()">Borrar el aprendizaje</button>
         </div>
       </div>
     </dialog>
@@ -226,6 +228,12 @@ export class CourseFormPage implements OnInit {
     event.preventDefault();
     const id = this.id();
     const bookIds = [...this.chosen()];
+    const missing = [
+      !this.language() && 'elegir el idioma',
+      !this.title().trim() && 'escribir un título',
+      !id && !bookIds.length && 'elegir al menos un libro',
+    ].filter(Boolean);
+    if (missing.length) return this.error.set(`Te falta ${new Intl.ListFormat('es').format(missing as string[])}.`);
     if (id && !bookIds.length) return this.emptyDialog().nativeElement.showModal();
     const level = this.level();
     void this.run(async () => {
