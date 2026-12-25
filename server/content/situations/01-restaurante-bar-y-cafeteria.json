@@ -12,7 +12,8 @@
       "text": {
         "es": "Quería reservar una mesa para dos.",
         "en": "I'd like to book a table for two.",
-        "fr": "Je voudrais réserver une table pour deux."
+        "fr": "Je voudrais réserver une table pour deux.",
+        "de": "Ich möchte einen Tisch für zwei Personen reservieren."
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "¿Tienen mesa libre para esta noche?",
         "en": "Do you have a table free tonight?",
-        "fr": "Avez-vous une table libre pour ce soir ?"
+        "fr": "Avez-vous une table libre pour ce soir ?",
+        "de": "Haben Sie heute Abend noch einen Tisch frei?"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "¿Se puede reservar para el sábado a las nueve?",
         "en": "Can I book for Saturday at nine?",
-        "fr": "Est-ce qu'on peut réserver pour samedi à neuf heures ?"
+        "fr": "Est-ce qu'on peut réserver pour samedi à neuf heures ?",
+        "de": "Kann man für Samstag um neun Uhr reservieren?"
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "Tenemos una reserva a nombre de García.",
         "en": "We have a booking under the name García.",
-        "fr": "Nous avons une réservation au nom de García."
+        "fr": "Nous avons une réservation au nom de García.",
+        "de": "Wir haben eine Reservierung auf den Namen García."
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "No tenemos reserva. ¿Hay sitio?",
         "en": "We haven't booked. Is there any room?",
-        "fr": "Nous n'avons pas réservé. Est-ce qu'il y a de la place ?"
+        "fr": "Nous n'avons pas réservé. Est-ce qu'il y a de la place ?",
+        "de": "Wir haben nicht reserviert. Ist noch Platz?"
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "Somos cuatro y un bebé.",
         "en": "There are four of us and a baby.",
-        "fr": "Nous sommes quatre, avec un bébé."
+        "fr": "Nous sommes quatre, avec un bébé.",
+        "de": "Wir sind zu viert und haben ein Baby dabei."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "¿Cuánto hay que esperar?",
         "en": "How long is the wait?",
-        "fr": "Il y a combien de temps d'attente ?"
+        "fr": "Il y a combien de temps d'attente ?",
+        "de": "Wie lange muss man warten?"
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "¿Podemos sentarnos en la terraza?",
         "en": "Can we sit outside?",
-        "fr": "Est-ce qu'on peut s'asseoir en terrasse ?"
+        "fr": "Est-ce qu'on peut s'asseoir en terrasse ?",
+        "de": "Können wir uns auf die Terrasse setzen?"
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "¿Nos puede dar una mesa junto a la ventana?",
         "en": "Could we have a table by the window?",
-        "fr": "Pouvez-vous nous donner une table près de la fenêtre ?"
+        "fr": "Pouvez-vous nous donner une table près de la fenêtre ?",
+        "de": "Können Sie uns einen Tisch am Fenster geben?"
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "¿Tienen una trona?",
         "en": "Do you have a high chair?",
-        "fr": "Avez-vous une chaise haute ?"
+        "fr": "Avez-vous une chaise haute ?",
+        "de": "Haben Sie einen Kinderstuhl?"
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "¿Cuántos son?",
         "en": "How many of you are there?",
-        "fr": "Vous êtes combien ?"
+        "fr": "Vous êtes combien ?",
+        "de": "Wie viele Personen sind Sie?"
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "Síganme, por favor.",
         "en": "Follow me, please.",
-        "fr": "Suivez-moi, s'il vous plaît."
+        "fr": "Suivez-moi, s'il vous plaît.",
+        "de": "Folgen Sie mir bitte."
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "¿Nos trae la carta, por favor?",
         "en": "Could we have the menu, please?",
-        "fr": "Pouvez-vous nous apporter la carte, s'il vous plaît ?"
+        "fr": "Pouvez-vous nous apporter la carte, s'il vous plaît ?",
+        "de": "Bringen Sie uns bitte die Speisekarte?"
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "¿Tienen menú del día?",
         "en": "Do you have a set menu for today?",
-        "fr": "Avez-vous un menu du jour ?"
+        "fr": "Avez-vous un menu du jour ?",
+        "de": "Haben Sie ein Tagesmenü?"
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "¿Qué nos recomienda?",
         "en": "What do you recommend?",
-        "fr": "Qu'est-ce que vous nous conseillez ?"
+        "fr": "Qu'est-ce que vous nous conseillez ?",
+        "de": "Was empfehlen Sie uns?"
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "¿Cuál es la especialidad de la casa?",
         "en": "What's the house speciality?",
-        "fr": "Quelle est la spécialité de la maison ?"
+        "fr": "Quelle est la spécialité de la maison ?",
+        "de": "Was ist die Spezialität des Hauses?"
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "¿Qué lleva este plato?",
         "en": "What's in this dish?",
-        "fr": "Qu'est-ce qu'il y a dans ce plat ?"
+        "fr": "Qu'est-ce qu'il y a dans ce plat ?",
+        "de": "Was ist in diesem Gericht drin?"
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "¿Pica mucho?",
         "en": "Is it very spicy?",
-        "fr": "C'est très épicé ?"
+        "fr": "C'est très épicé ?",
+        "de": "Ist das sehr scharf?"
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "¿Tienen platos vegetarianos?",
         "en": "Do you have any vegetarian dishes?",
-        "fr": "Avez-vous des plats végétariens ?"
+        "fr": "Avez-vous des plats végétariens ?",
+        "de": "Haben Sie vegetarische Gerichte?"
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "Soy alérgico a los frutos secos.",
         "en": "I'm allergic to nuts.",
-        "fr": "Je suis allergique aux fruits à coque."
+        "fr": "Je suis allergique aux fruits à coque.",
+        "de": "Ich bin allergisch gegen Nüsse."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "No puedo tomar gluten.",
         "en": "I can't eat gluten.",
-        "fr": "Je ne peux pas manger de gluten."
+        "fr": "Je ne peux pas manger de gluten.",
+        "de": "Ich darf kein Gluten essen."
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "¿Esto lleva leche?",
         "en": "Does this contain milk?",
-        "fr": "Est-ce qu'il y a du lait dedans ?"
+        "fr": "Est-ce qu'il y a du lait dedans ?",
+        "de": "Ist da Milch drin?"
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "¿La ración es para compartir?",
         "en": "Is this portion for sharing?",
-        "fr": "Est-ce que la portion est à partager ?"
+        "fr": "Est-ce que la portion est à partager ?",
+        "de": "Ist die Portion zum Teilen?"
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Necesitamos unos minutos más.",
         "en": "We need a few more minutes.",
-        "fr": "Il nous faut encore quelques minutes."
+        "fr": "Il nous faut encore quelques minutes.",
+        "de": "Wir brauchen noch ein paar Minuten."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "¿Ya saben lo que van a tomar?",
         "en": "Are you ready to order?",
-        "fr": "Vous avez choisi ?"
+        "fr": "Vous avez choisi ?",
+        "de": "Wissen Sie schon, was Sie nehmen?"
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "¿Qué van a beber?",
         "en": "What would you like to drink?",
-        "fr": "Qu'est-ce que vous voulez boire ?"
+        "fr": "Qu'est-ce que vous voulez boire ?",
+        "de": "Was möchten Sie trinken?"
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "De primero quiero la sopa.",
         "en": "I'll have the soup to start.",
-        "fr": "En entrée, je vais prendre la soupe."
+        "fr": "En entrée, je vais prendre la soupe.",
+        "de": "Als Vorspeise möchte ich die Suppe."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "Para mí, el pescado.",
         "en": "The fish for me, please.",
-        "fr": "Pour moi, le poisson."
+        "fr": "Pour moi, le poisson.",
+        "de": "Für mich den Fisch."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "¿Me pone un café con leche?",
         "en": "Can I have a white coffee, please?",
-        "fr": "Je peux avoir un café au lait ?"
+        "fr": "Je peux avoir un café au lait ?",
+        "de": "Kann ich einen Milchkaffee haben?"
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "Una caña y una copa de vino tinto.",
         "en": "A small beer and a glass of red wine.",
-        "fr": "Un demi et un verre de vin rouge."
+        "fr": "Un demi et un verre de vin rouge.",
+        "de": "Ein kleines Bier und ein Glas Rotwein."
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "Una botella de agua sin gas.",
         "en": "A bottle of still water.",
-        "fr": "Une bouteille d'eau plate."
+        "fr": "Une bouteille d'eau plate.",
+        "de": "Eine Flasche stilles Wasser."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "¿Nos puede traer agua del grifo?",
         "en": "Could we have some tap water?",
-        "fr": "Pouvez-vous nous apporter une carafe d'eau ?"
+        "fr": "Pouvez-vous nous apporter une carafe d'eau ?",
+        "de": "Können Sie uns Leitungswasser bringen?"
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "La carne, poco hecha, por favor.",
         "en": "I'd like the meat rare, please.",
-        "fr": "La viande saignante, s'il vous plaît."
+        "fr": "La viande saignante, s'il vous plaît.",
+        "de": "Das Fleisch bitte blutig."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "Al punto.",
         "en": "Medium, please.",
-        "fr": "À point."
+        "fr": "À point.",
+        "de": "Medium, bitte."
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Muy hecha.",
         "en": "Well done.",
-        "fr": "Bien cuite."
+        "fr": "Bien cuite.",
+        "de": "Gut durchgebraten."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "¿Puede cambiar las patatas por ensalada?",
         "en": "Can I have salad instead of chips?",
-        "fr": "Pouvez-vous remplacer les frites par de la salade ?"
+        "fr": "Pouvez-vous remplacer les frites par de la salade ?",
+        "de": "Können Sie die Pommes durch Salat ersetzen?"
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "Sin cebolla, por favor.",
         "en": "No onion, please.",
-        "fr": "Sans oignon, s'il vous plaît."
+        "fr": "Sans oignon, s'il vous plaît.",
+        "de": "Ohne Zwiebeln, bitte."
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "¿Algo más?",
         "en": "Anything else?",
-        "fr": "Autre chose ?"
+        "fr": "Autre chose ?",
+        "de": "Sonst noch etwas?"
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Nada más, gracias.",
         "en": "That's all, thank you.",
-        "fr": "C'est tout, merci."
+        "fr": "C'est tout, merci.",
+        "de": "Nichts weiter, danke."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "¿Para tomar aquí o para llevar?",
         "en": "Eat in or take away?",
-        "fr": "Sur place ou à emporter ?"
+        "fr": "Sur place ou à emporter ?",
+        "de": "Zum Hieressen oder zum Mitnehmen?"
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "¿Nos trae más pan?",
         "en": "Could we have some more bread?",
-        "fr": "Pouvez-vous nous apporter encore du pain ?"
+        "fr": "Pouvez-vous nous apporter encore du pain ?",
+        "de": "Bringen Sie uns noch etwas Brot?"
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "Me falta un tenedor.",
         "en": "I haven't got a fork.",
-        "fr": "Il me manque une fourchette."
+        "fr": "Il me manque une fourchette.",
+        "de": "Mir fehlt eine Gabel."
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "Perdone, esto no es lo que he pedido.",
         "en": "Excuse me, this isn't what I ordered.",
-        "fr": "Excusez-moi, ce n'est pas ce que j'ai commandé."
+        "fr": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
+        "de": "Entschuldigung, das habe ich nicht bestellt."
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "La comida está fría.",
         "en": "The food is cold.",
-        "fr": "Le plat est froid."
+        "fr": "Le plat est froid.",
+        "de": "Das Essen ist kalt."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "Todavía estamos esperando las bebidas.",
         "en": "We're still waiting for our drinks.",
-        "fr": "Nous attendons toujours les boissons."
+        "fr": "Nous attendons toujours les boissons.",
+        "de": "Wir warten immer noch auf die Getränke."
       }
     },
     {
@@ -417,7 +462,8 @@
       "text": {
         "es": "¿Todo bien?",
         "en": "Is everything all right?",
-        "fr": "Tout se passe bien ?"
+        "fr": "Tout se passe bien ?",
+        "de": "Ist alles in Ordnung?"
       }
     },
     {
@@ -426,7 +472,8 @@
       "text": {
         "es": "Todo está muy rico, gracias.",
         "en": "Everything is delicious, thank you.",
-        "fr": "Tout est délicieux, merci."
+        "fr": "Tout est délicieux, merci.",
+        "de": "Alles ist sehr lecker, danke."
       }
     },
     {
@@ -435,7 +482,8 @@
       "text": {
         "es": "¿Dónde está el baño?",
         "en": "Where's the toilet?",
-        "fr": "Où sont les toilettes ?"
+        "fr": "Où sont les toilettes ?",
+        "de": "Wo ist die Toilette?"
       }
     },
     {
@@ -444,7 +492,8 @@
       "text": {
         "es": "¿Qué hay de postre?",
         "en": "What's for dessert?",
-        "fr": "Qu'est-ce que vous avez comme desserts ?"
+        "fr": "Qu'est-ce que vous avez comme desserts ?",
+        "de": "Was gibt es zum Nachtisch?"
       }
     },
     {
@@ -453,7 +502,8 @@
       "text": {
         "es": "Solo un café, gracias.",
         "en": "Just a coffee, thanks.",
-        "fr": "Juste un café, merci."
+        "fr": "Juste un café, merci.",
+        "de": "Nur einen Kaffee, danke."
       }
     },
     {
@@ -462,7 +512,8 @@
       "text": {
         "es": "La cuenta, por favor.",
         "en": "The bill, please.",
-        "fr": "L'addition, s'il vous plaît."
+        "fr": "L'addition, s'il vous plaît.",
+        "de": "Die Rechnung, bitte."
       }
     },
     {
@@ -471,7 +522,8 @@
       "text": {
         "es": "¿Nos cobra cuando pueda?",
         "en": "Could we pay when you have a moment?",
-        "fr": "On peut payer quand vous aurez un moment ?"
+        "fr": "On peut payer quand vous aurez un moment ?",
+        "de": "Können wir zahlen, wenn Sie Zeit haben?"
       }
     },
     {
@@ -480,7 +532,8 @@
       "text": {
         "es": "¿Se puede pagar con tarjeta?",
         "en": "Can I pay by card?",
-        "fr": "Est-ce qu'on peut payer par carte ?"
+        "fr": "Est-ce qu'on peut payer par carte ?",
+        "de": "Kann man mit Karte zahlen?"
       }
     },
     {
@@ -489,7 +542,8 @@
       "text": {
         "es": "¿Podemos pagar por separado?",
         "en": "Can we pay separately?",
-        "fr": "Est-ce qu'on peut payer séparément ?"
+        "fr": "Est-ce qu'on peut payer séparément ?",
+        "de": "Können wir getrennt zahlen?"
       }
     },
     {
@@ -498,7 +552,8 @@
       "text": {
         "es": "Creo que hay un error en la cuenta.",
         "en": "I think there's a mistake in the bill.",
-        "fr": "Je crois qu'il y a une erreur dans l'addition."
+        "fr": "Je crois qu'il y a une erreur dans l'addition.",
+        "de": "Ich glaube, in der Rechnung ist ein Fehler."
       }
     },
     {
@@ -507,7 +562,8 @@
       "text": {
         "es": "¿Está incluido el servicio?",
         "en": "Is service included?",
-        "fr": "Est-ce que le service est compris ?"
+        "fr": "Est-ce que le service est compris ?",
+        "de": "Ist die Bedienung inbegriffen?"
       }
     },
     {
@@ -516,7 +572,8 @@
       "text": {
         "es": "Quédese con el cambio.",
         "en": "Keep the change.",
-        "fr": "Gardez la monnaie."
+        "fr": "Gardez la monnaie.",
+        "de": "Der Rest ist für Sie."
       }
     },
     {
@@ -525,7 +582,8 @@
       "text": {
         "es": "Invito yo.",
         "en": "It's my treat.",
-        "fr": "C'est moi qui invite."
+        "fr": "C'est moi qui invite.",
+        "de": "Ich lade euch ein."
       }
     }
   ]

@@ -12,7 +12,8 @@
       "text": {
         "es": "Quería pedir cita con el médico.",
         "en": "I'd like to make an appointment with the doctor.",
-        "fr": "Je voudrais prendre rendez-vous avec le médecin."
+        "fr": "Je voudrais prendre rendez-vous avec le médecin.",
+        "de": "Ich möchte einen Termin beim Arzt vereinbaren."
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "¿Me puede dar hora para mañana?",
         "en": "Could I get an appointment for tomorrow?",
-        "fr": "Pouvez-vous me donner un rendez-vous pour demain ?"
+        "fr": "Pouvez-vous me donner un rendez-vous pour demain ?",
+        "de": "Können Sie mir einen Termin für morgen geben?"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "Es bastante urgente.",
         "en": "It's quite urgent.",
-        "fr": "C'est assez urgent."
+        "fr": "C'est assez urgent.",
+        "de": "Es ist ziemlich dringend."
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "¿Tienen algo por la tarde?",
         "en": "Do you have anything in the afternoon?",
-        "fr": "Avez-vous quelque chose l'après-midi ?"
+        "fr": "Avez-vous quelque chose l'après-midi ?",
+        "de": "Haben Sie am Nachmittag etwas frei?"
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "El jueves a las diez y media me viene bien.",
         "en": "Thursday at half past ten suits me.",
-        "fr": "Jeudi à dix heures et demie, ça me va."
+        "fr": "Jeudi à dix heures et demie, ça me va.",
+        "de": "Donnerstag um halb elf passt mir gut."
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "A esa hora no puedo.",
         "en": "I can't make that time.",
-        "fr": "Je ne peux pas à cette heure-là."
+        "fr": "Je ne peux pas à cette heure-là.",
+        "de": "Um diese Zeit kann ich nicht."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "Necesito cambiar la cita.",
         "en": "I need to change my appointment.",
-        "fr": "Je dois changer mon rendez-vous."
+        "fr": "Je dois changer mon rendez-vous.",
+        "de": "Ich muss den Termin verschieben."
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "Quiero anular mi cita.",
         "en": "I'd like to cancel my appointment.",
-        "fr": "Je voudrais annuler mon rendez-vous."
+        "fr": "Je voudrais annuler mon rendez-vous.",
+        "de": "Ich möchte meinen Termin absagen."
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "¿Es la primera vez que viene?",
         "en": "Is this your first visit?",
-        "fr": "C'est la première fois que vous venez ?"
+        "fr": "C'est la première fois que vous venez ?",
+        "de": "Sind Sie zum ersten Mal hier?"
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "¿Tiene seguro médico?",
         "en": "Do you have health insurance?",
-        "fr": "Avez-vous une assurance maladie ?"
+        "fr": "Avez-vous une assurance maladie ?",
+        "de": "Sind Sie krankenversichert?"
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "Tengo cita a las cinco.",
         "en": "I have an appointment at five.",
-        "fr": "J'ai rendez-vous à cinq heures."
+        "fr": "J'ai rendez-vous à cinq heures.",
+        "de": "Ich habe um fünf Uhr einen Termin."
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "Siéntese en la sala de espera.",
         "en": "Please take a seat in the waiting room.",
-        "fr": "Asseyez-vous dans la salle d'attente."
+        "fr": "Asseyez-vous dans la salle d'attente.",
+        "de": "Nehmen Sie im Wartezimmer Platz."
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "¿Qué le pasa?",
         "en": "What seems to be the problem?",
-        "fr": "Qu'est-ce qui vous arrive ?"
+        "fr": "Qu'est-ce qui vous arrive ?",
+        "de": "Was fehlt Ihnen?"
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "No me encuentro bien.",
         "en": "I don't feel well.",
-        "fr": "Je ne me sens pas bien."
+        "fr": "Je ne me sens pas bien.",
+        "de": "Mir geht es nicht gut."
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Me duele la cabeza.",
         "en": "I've got a headache.",
-        "fr": "J'ai mal à la tête."
+        "fr": "J'ai mal à la tête.",
+        "de": "Ich habe Kopfschmerzen."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Me duele mucho el estómago.",
         "en": "I've got a bad stomach ache.",
-        "fr": "J'ai très mal au ventre."
+        "fr": "J'ai très mal au ventre.",
+        "de": "Ich habe starke Magenschmerzen."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "Me duele la garganta al tragar.",
         "en": "My throat hurts when I swallow.",
-        "fr": "J'ai mal à la gorge quand j'avale."
+        "fr": "J'ai mal à la gorge quand j'avale.",
+        "de": "Ich habe Halsschmerzen beim Schlucken."
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "Tengo un dolor en la espalda.",
         "en": "I have a pain in my back.",
-        "fr": "J'ai une douleur dans le dos."
+        "fr": "J'ai une douleur dans le dos.",
+        "de": "Ich habe Schmerzen im Rücken."
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "Tengo fiebre desde ayer.",
         "en": "I've had a temperature since yesterday.",
-        "fr": "J'ai de la fièvre depuis hier."
+        "fr": "J'ai de la fièvre depuis hier.",
+        "de": "Ich habe seit gestern Fieber."
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "Tengo tos y mocos.",
         "en": "I've got a cough and a runny nose.",
-        "fr": "Je tousse et j'ai le nez qui coule."
+        "fr": "Je tousse et j'ai le nez qui coule.",
+        "de": "Ich habe Husten und Schnupfen."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "Estoy muy resfriado.",
         "en": "I've got a bad cold.",
-        "fr": "J'ai un gros rhume."
+        "fr": "J'ai un gros rhume.",
+        "de": "Ich bin stark erkältet."
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "Tengo náuseas.",
         "en": "I feel nauseous.",
-        "fr": "J'ai des nausées."
+        "fr": "J'ai des nausées.",
+        "de": "Mir ist übel."
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "He vomitado dos veces.",
         "en": "I've been sick twice.",
-        "fr": "J'ai vomi deux fois."
+        "fr": "J'ai vomi deux fois.",
+        "de": "Ich habe mich zweimal übergeben."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Tengo diarrea.",
         "en": "I've got diarrhoea.",
-        "fr": "J'ai la diarrhée."
+        "fr": "J'ai la diarrhée.",
+        "de": "Ich habe Durchfall."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "Me mareo cuando me levanto.",
         "en": "I feel dizzy when I stand up.",
-        "fr": "J'ai la tête qui tourne quand je me lève."
+        "fr": "J'ai la tête qui tourne quand je me lève.",
+        "de": "Mir wird schwindelig, wenn ich aufstehe."
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "No puedo dormir.",
         "en": "I can't sleep.",
-        "fr": "Je n'arrive pas à dormir."
+        "fr": "Je n'arrive pas à dormir.",
+        "de": "Ich kann nicht schlafen."
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "Me ha salido un sarpullido.",
         "en": "I've come out in a rash.",
-        "fr": "J'ai des boutons qui sont apparus."
+        "fr": "J'ai des boutons qui sont apparus.",
+        "de": "Ich habe einen Ausschlag bekommen."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "Me he torcido el tobillo.",
         "en": "I've twisted my ankle.",
-        "fr": "Je me suis tordu la cheville."
+        "fr": "Je me suis tordu la cheville.",
+        "de": "Ich habe mir den Knöchel verstaucht."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "Me cuesta respirar.",
         "en": "I'm having trouble breathing.",
-        "fr": "J'ai du mal à respirer."
+        "fr": "J'ai du mal à respirer.",
+        "de": "Ich bekomme schwer Luft."
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "¿Desde cuándo le pasa?",
         "en": "How long have you had this?",
-        "fr": "Depuis quand avez-vous cela ?"
+        "fr": "Depuis quand avez-vous cela ?",
+        "de": "Seit wann haben Sie das?"
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "¿Dónde le duele exactamente?",
         "en": "Where exactly does it hurt?",
-        "fr": "Où avez-vous mal exactement ?"
+        "fr": "Où avez-vous mal exactement ?",
+        "de": "Wo genau tut es weh?"
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "¿Es un dolor constante o va y viene?",
         "en": "Is the pain constant or does it come and go?",
-        "fr": "Est-ce que la douleur est constante ou est-ce qu'elle va et vient ?"
+        "fr": "Est-ce que la douleur est constante ou est-ce qu'elle va et vient ?",
+        "de": "Ist der Schmerz ständig da oder kommt und geht er?"
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "¿Tiene alguna alergia?",
         "en": "Do you have any allergies?",
-        "fr": "Avez-vous des allergies ?"
+        "fr": "Avez-vous des allergies ?",
+        "de": "Haben Sie eine Allergie?"
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "Soy alérgico a la penicilina.",
         "en": "I'm allergic to penicillin.",
-        "fr": "Je suis allergique à la pénicilline."
+        "fr": "Je suis allergique à la pénicilline.",
+        "de": "Ich bin allergisch gegen Penicillin."
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "¿Toma algún medicamento?",
         "en": "Are you taking any medication?",
-        "fr": "Prenez-vous des médicaments ?"
+        "fr": "Prenez-vous des médicaments ?",
+        "de": "Nehmen Sie Medikamente?"
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "Tomo pastillas para la tensión.",
         "en": "I take tablets for my blood pressure.",
-        "fr": "Je prends des comprimés pour la tension."
+        "fr": "Je prends des comprimés pour la tension.",
+        "de": "Ich nehme Tabletten gegen Bluthochdruck."
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "Soy diabético.",
         "en": "I'm diabetic.",
-        "fr": "Je suis diabétique."
+        "fr": "Je suis diabétique.",
+        "de": "Ich bin Diabetiker."
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "Estoy embarazada.",
         "en": "I'm pregnant.",
-        "fr": "Je suis enceinte."
+        "fr": "Je suis enceinte.",
+        "de": "Ich bin schwanger."
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Respire hondo.",
         "en": "Take a deep breath.",
-        "fr": "Respirez profondément."
+        "fr": "Respirez profondément.",
+        "de": "Atmen Sie tief ein."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Abra la boca.",
         "en": "Open your mouth.",
-        "fr": "Ouvrez la bouche."
+        "fr": "Ouvrez la bouche.",
+        "de": "Machen Sie den Mund auf."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Túmbese en la camilla.",
         "en": "Lie down on the couch.",
-        "fr": "Allongez-vous sur la table d'examen."
+        "fr": "Allongez-vous sur la table d'examen.",
+        "de": "Legen Sie sich auf die Liege."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "Le voy a tomar la tensión.",
         "en": "I'm going to take your blood pressure.",
-        "fr": "Je vais vous prendre la tension."
+        "fr": "Je vais vous prendre la tension.",
+        "de": "Ich messe Ihren Blutdruck."
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "¿Es grave?",
         "en": "Is it serious?",
-        "fr": "C'est grave ?"
+        "fr": "C'est grave ?",
+        "de": "Ist es schlimm?"
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "No es nada grave.",
         "en": "It's nothing serious.",
-        "fr": "Ce n'est rien de grave."
+        "fr": "Ce n'est rien de grave.",
+        "de": "Es ist nichts Schlimmes."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "Tiene una infección.",
         "en": "You have an infection.",
-        "fr": "Vous avez une infection."
+        "fr": "Vous avez une infection.",
+        "de": "Sie haben eine Infektion."
       }
     },
     {
@@ -417,7 +462,8 @@
       "text": {
         "es": "Le voy a recetar un antibiótico.",
         "en": "I'm going to prescribe an antibiotic.",
-        "fr": "Je vais vous prescrire un antibiotique."
+        "fr": "Je vais vous prescrire un antibiotique.",
+        "de": "Ich verschreibe Ihnen ein Antibiotikum."
       }
     },
     {
@@ -426,7 +472,8 @@
       "text": {
         "es": "Tome una pastilla cada ocho horas.",
         "en": "Take one tablet every eight hours.",
-        "fr": "Prenez un comprimé toutes les huit heures."
+        "fr": "Prenez un comprimé toutes les huit heures.",
+        "de": "Nehmen Sie alle acht Stunden eine Tablette."
       }
     },
     {
@@ -435,7 +482,8 @@
       "text": {
         "es": "Tiene que guardar reposo.",
         "en": "You need to rest.",
-        "fr": "Vous devez vous reposer."
+        "fr": "Vous devez vous reposer.",
+        "de": "Sie müssen sich schonen."
       }
     },
     {
@@ -444,7 +492,8 @@
       "text": {
         "es": "Beba mucha agua.",
         "en": "Drink plenty of water.",
-        "fr": "Buvez beaucoup d'eau."
+        "fr": "Buvez beaucoup d'eau.",
+        "de": "Trinken Sie viel Wasser."
       }
     },
     {
@@ -453,7 +502,8 @@
       "text": {
         "es": "Hay que hacerle un análisis de sangre.",
         "en": "You need a blood test.",
-        "fr": "Il faut vous faire une prise de sang."
+        "fr": "Il faut vous faire une prise de sang.",
+        "de": "Wir müssen eine Blutuntersuchung machen."
       }
     },
     {
@@ -462,7 +512,8 @@
       "text": {
         "es": "Le mando al especialista.",
         "en": "I'm referring you to a specialist.",
-        "fr": "Je vous envoie chez un spécialiste."
+        "fr": "Je vous envoie chez un spécialiste.",
+        "de": "Ich überweise Sie zum Facharzt."
       }
     },
     {
@@ -471,7 +522,8 @@
       "text": {
         "es": "Vuelva si no mejora.",
         "en": "Come back if you don't get any better.",
-        "fr": "Revenez si ça ne va pas mieux."
+        "fr": "Revenez si ça ne va pas mieux.",
+        "de": "Kommen Sie wieder, wenn es nicht besser wird."
       }
     },
     {
@@ -480,7 +532,8 @@
       "text": {
         "es": "¿Me puede dar un justificante?",
         "en": "Could I have a sick note?",
-        "fr": "Pouvez-vous me donner un certificat médical ?"
+        "fr": "Pouvez-vous me donner un certificat médical ?",
+        "de": "Können Sie mir eine Bescheinigung ausstellen?"
       }
     },
     {
@@ -489,7 +542,8 @@
       "text": {
         "es": "¿Cuándo tendré los resultados?",
         "en": "When will I get the results?",
-        "fr": "Quand est-ce que j'aurai les résultats ?"
+        "fr": "Quand est-ce que j'aurai les résultats ?",
+        "de": "Wann bekomme ich die Ergebnisse?"
       }
     }
   ]

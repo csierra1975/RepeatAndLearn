@@ -14,7 +14,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Una frase con palabrotas o insultos no se puede añadir, corregir ni importar. Las listas, una por idioma, están en `server/src/restricted-words.ts`; plurales, femeninos y palabras disimuladas (`p.u.t.a`, `m1erda`) se detectan solos. Las que no significan nada inocente en otro idioma se detectan en cualquiera; las demás, solo en el suyo. Lo que ya estaba guardado no se revisa.
 - Segundo filtro, desactivado: un modelo dice si la frase es apropiada aunque no tenga malas palabras. Hace falta un proveedor en `MODERATION_PROVIDER` (ver `.env.example`) y que el superadministrador lo active en «Mi cuenta > Configuración». Si el proveedor falla o se supera su cupo, la frase se guarda sin revisar y queda anotado en el registro.
 - Las traducciones automáticas quedan sin validar hasta que se marcan o se corrigen.
-- 16 libros de situaciones (760 frases en español, inglés y francés, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`; al alemán los traduce el sistema, sin validar.
+- 16 libros de situaciones (760 frases en español, inglés, francés y alemán, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`.
 - Importar texto, JSON, Excel o CSV, y exportar en JSON.
 - Traducción automática entre español, inglés, francés y alemán con Opus-MT en el propio servidor. Se traduce en segundo plano y nunca pisa lo que hayas corregido.
 - Páginas de 10, 25 o 50 frases, con la traducción oculta.
@@ -29,7 +29,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Significado de una palabra: Ctrl + clic en ordenador o mantenerla pulsada en el móvil. Se escucha, también despacio, y se guarda en el vocabulario. Las palabras guardadas se ven subrayadas con puntos y llevan a él. Los significados salen de [WikDict](https://www.wikdict.com) (datos de Wiktionary, licencia CC BY-SA), que se consulta en el propio servidor; lo que no esté se traduce automáticamente.
 - Repaso de hoy (fallos, favoritas y palabras), objetivo diario y racha.
 - Menú fijo (Inicio, Repaso, Cuaderno y Gramática), «Continuar donde lo dejaste» y porcentaje hecho de cada aprendizaje y libro, con cuatro estados: nuevo, en marcha, repasado y superado.
-- Al elegir un libro se escoge el modo: «Repetir» u «Oído» (escuchar sin texto y escribir lo que se oye o decir si se ha entendido). Cada modo tiene sus estadísticas. Los libros de situaciones tienen además «Variaciones» (cambiar una parte de la frase) y «Conversación» (diálogos a dos papeles), en español, inglés y francés, redactados por Claude en `server/content/variations` y `server/content/conversations`.
+- Al elegir un libro se escoge el modo: «Repetir» u «Oído» (escuchar sin texto y escribir lo que se oye o decir si se ha entendido). Cada modo tiene sus estadísticas. Los libros de situaciones tienen además «Variaciones» (cambiar una parte de la frase) y «Conversación» (diálogos a dos papeles), en español, inglés, francés y alemán, redactados por Claude en `server/content/variations` y `server/content/conversations`.
 - En los cuatro modos, todas las opciones están arriba, en grupos de botones iguales (en el móvil, un botón por grupo que abre las suyas), y los avisos salen justo debajo.
 - Con «Solo escuchar» se puede activar «Ponerme nota»: tras cada frase se dice si ha salido, y eso decide cuándo vuelve cada una en el repaso, sin contar en las estadísticas.
 - Las tarjetas de vocabulario se pueden ver empezando por la palabra o por el significado.
@@ -43,6 +43,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Fonética inglesa: los 44 sonidos del inglés británico, con un dibujo de la boca de lado y de frente, cómo se pronuncia y audio, y la transcripción de cada phrasal verb e idiom. Están en `server/content/phonetics.json` y `server/content/grammar/pronunciation.json`; las transcripciones se han contrastado palabra por palabra con dos diccionarios británicos, y los dibujos y las explicaciones no los ha revisado nadie más.
 - En las frases de los libros, el botón «Fonética» (apagado de inicio) pone debajo de cada traducción cómo suena. La saca el contenedor `piper` de la misma pronunciación con la que lee, sin revisar; tras actualizar hay que reconstruirlo (`npm run services`).
 - Gramática francesa, explicada en español o en francés: 80 temas de A1 a C2, 65 verbos con preposición, 50 expresiones y 50 verbos irregulares conjugados, con lo mismo que la inglesa. Se muestra la del idioma del aprendizaje. El contenido está en `server/content/grammar-fr`.
+- Gramática alemana, explicada en español o en alemán: 99 temas de A1 a C2, 58 verbos con preposición, 50 expresiones y 62 verbos irregulares, con lo mismo que las otras. El contenido está en `server/content/grammar-de` y todavía no lo ha revisado nadie que hable alemán, igual que las frases.
 
 La primera palabra que se consulta en cada par de idiomas descarga su diccionario (de 7 a 28 MB) en `data/dictionaries`.
 

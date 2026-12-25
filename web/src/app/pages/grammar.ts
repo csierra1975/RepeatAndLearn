@@ -35,6 +35,15 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
     search: 'Buscar: subjuntivo, être, partitivo…',
     verbs: 'Conjugación, con audio',
   },
+  de: {
+    title: 'Gramática alemana',
+    tabs: {
+      verb: { name: 'Verbos con preposición', search: 'Buscar: warten, soñar…' },
+      redewendung: { name: 'Expresiones', search: 'Buscar: Daumen, avisar…' },
+    },
+    search: 'Buscar: dativo, weil, Perfekt…',
+    verbs: 'Presente, pasado y participio, con audio',
+  },
 };
 
 @Component({

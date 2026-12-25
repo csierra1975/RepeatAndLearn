@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { matchText } from '../src/grammar-match.js';
 import { frenchVerbs } from '../src/french.js';
-import { frenchExpressions, grammarItem, guides, idioms, irregulars, phonetics, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
+import { germanBaseForms, germanVerbs } from '../src/german.js';
+import { germanExpressions, germanPrepositionVerbs, frenchExpressions, grammarItem, guides, idioms, irregulars, phonetics, phrasals, prepositionVerbs, type Target } from '../src/grammar.js';
 
 const targets = Object.keys(guides) as Target[];
 
@@ -37,8 +38,9 @@ describe('grammar content', () => {
     }
   });
 
-  it('keeps the ids of the two guides apart', () => {
-    assert.deepEqual([...guides.fr.topics.keys()].filter((id) => guides.en.topics.has(id)), []);
+  it('keeps the ids of the guides apart', () => {
+    const ids = targets.flatMap((lang) => [...guides[lang].topics.keys()]);
+    assert.equal(new Set(ids).size, ids.length);
   });
 
   it('has different French verbs and expressions, each found in its own example', () => {
@@ -66,6 +68,35 @@ describe('grammar content', () => {
     assert.ok(!ids('Vous devez changer de train.').includes('fr-imperatif'));
     assert.ok(!ids('Je voudrais changer de forfait.').includes('fr-imparfait'));
     assert.deepEqual(ids('Bonjour.'), []);
+  });
+
+  it('has different German verbs and expressions, each found in its own example', () => {
+    for (const [kind, list] of [['verb', germanPrepositionVerbs], ['redewendung', germanExpressions]] as const) {
+      assert.equal(new Set(list.map((item) => item.id)).size, list.length);
+      const missed = list.filter((item) => !matchText(item.example, 'de').expressions.some((found) => found.key === `${kind}:${item.id}`));
+      assert.deepEqual(missed.map((item) => item.text), []);
+    }
+    assert.ok(germanVerbs.every((verb) => verb.present && verb.preterite && verb.participle && verb.meaning));
+    assert.equal(grammarItem('verb:warten-auf')?.lang, 'de');
+    assert.equal(grammarItem('topic:de-sein')?.text, 'El verbo sein');
+  });
+
+  it('recognises what a German sentence has to do with', () => {
+    const ids = (text: string) => matchText(text, 'de').topics.map((topic) => topic.id);
+    assert.ok(ids('Wenn ich Zeit hätte, würde ich kommen.').includes('de-si-irreal'));
+    assert.ok(ids('Wenn es regnet, bleiben wir hier.').includes('de-si-presente'));
+    assert.ok(ids('Ich habe meinen Pass verloren.').includes('de-perfecto-haben'));
+    assert.ok(ids('Wir sind nach Wien geflogen.').includes('de-perfecto-sein'));
+    assert.ok(ids('Ich muss jetzt gehen.').includes('de-muessen'));
+    assert.ok(ids('Mein Flug wurde gestrichen.').includes('de-pasiva'));
+    assert.deepEqual(ids('Guten Morgen.'), []);
+  });
+
+  it('guesses the base form of a German word', () => {
+    for (const [word, base] of [
+      ['gefahren', 'fahren'], ['angerufen', 'anrufen'], ['fährt', 'fahren'], ['nimmst', 'nehmen'], ['gemacht', 'machen'],
+      ['anzurufen', 'anrufen'], ['Züge', 'Zug'], ['Häuser', 'Haus'], ['Zimmern', 'Zimmer'], ['besucht', 'besuchen'], ['wartet', 'warten'],
+    ] as const) assert.ok(germanBaseForms(word).includes(base), `${word}: ${germanBaseForms(word)}`);
   });
 
   it('resolves saved keys', () => {

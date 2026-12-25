@@ -278,11 +278,11 @@ export class Session {
   /** The aprendizaje the person is inside, to find the way back to it. */
   readonly course = signal<Course | null>(null);
   readonly learning = computed(() => this.learnings().find((learning) => learning.id === this.profile()?.learningId) ?? null);
-  /** The language of the grammar guide, for those who speak Spanish and learn English or French. */
+  /** The language of the grammar guide, for those who speak Spanish and learn English, French or German. */
   readonly grammar = computed<Target | null>(() => {
     const learning = this.learning();
     const target = learning?.targetLanguage;
-    return learning?.baseLanguage === 'es' && (target === 'en' || target === 'fr') ? target : null;
+    return learning?.baseLanguage === 'es' && (target === 'en' || target === 'fr' || target === 'de') ? target : null;
   });
 
   constructor() {

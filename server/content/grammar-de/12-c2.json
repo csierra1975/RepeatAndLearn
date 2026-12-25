@@ -1,0 +1,235 @@
+{
+ "id": "c2",
+ "name": "Maestría",
+ "summary": "registro formal y matices",
+ "topics": [
+  {
+   "id": "de-konjunktiv-ii-matices",
+   "title": "Matices del Konjunktiv II",
+   "level": "C2",
+   "summary": "fast, beinahe, als ob.",
+   "when": [
+    "{Fast} o {beinahe} + Konjunktiv II: algo que casi ocurre.",
+    "{Als ob} compara con algo irreal."
+   ],
+   "form": [
+    [
+     "Casi",
+     "{Ich wäre fast gefallen.}"
+    ],
+    [
+     "Como si",
+     "{Er tut, als ob er nichts wüsste.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich hätte beinahe den Termin vergessen.",
+     "Casi se me olvida la cita."
+    ],
+    [
+     "Er sieht aus, als ob er krank wäre.",
+     "Parece como si estuviera enfermo."
+    ],
+    [
+     "Sie tut, als wäre nichts passiert.",
+     "Hace como si no hubiera pasado nada."
+    ],
+    [
+     "Das dürfte genügen.",
+     "Con eso debería bastar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Als ob er ist reich.",
+     "Als ob er reich wäre.",
+     "Tras {als ob}, Konjunktiv II."
+    ],
+    [
+     "Ich habe fast gefallen.",
+     "Ich wäre fast gefallen.",
+     "Algo que casi pasa: {wäre} o {hätte}."
+    ]
+   ],
+   "related": [
+    "de-konjunktiv-ii",
+    "de-si-pasado"
+   ]
+  },
+  {
+   "id": "de-modales-suposicion",
+   "title": "Modales para suponer",
+   "level": "C2",
+   "summary": "muss, dürfte, soll, will.",
+   "when": [
+    "Los modales expresan cuánto se cree algo.",
+    "{Soll} repite un rumor; {will}, lo que alguien afirma de sí mismo."
+   ],
+   "form": [
+    [
+     "Casi seguro",
+     "{er muss}"
+    ],
+    [
+     "Probable",
+     "{er dürfte}"
+    ],
+    [
+     "Rumor",
+     "{er soll}"
+    ],
+    [
+     "Lo afirma él",
+     "{er will}"
+    ]
+   ],
+   "examples": [
+    [
+     "Er muss zu Hause sein.",
+     "Tiene que estar en casa."
+    ],
+    [
+     "Das dürfte stimmen.",
+     "Probablemente sea cierto."
+    ],
+    [
+     "Er soll sehr reich sein.",
+     "Dicen que es muy rico."
+    ],
+    [
+     "Sie will nichts gesehen haben.",
+     "Asegura no haber visto nada."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er soll gesagt, dass …",
+     "Er soll gesagt haben, dass …",
+     "Para el pasado, participio + {haben}."
+    ],
+    [
+     "Er will reich sein.",
+     "Er soll reich sein.",
+     "El rumor es {soll}."
+    ]
+   ],
+   "related": [
+    "de-koennen",
+    "de-futuro-perfecto"
+   ]
+  },
+  {
+   "id": "de-registro",
+   "title": "El registro formal",
+   "level": "C2",
+   "summary": "Cartas y correos.",
+   "when": [
+    "El correo formal tiene fórmulas fijas.",
+    "Tras el saludo, coma y minúscula."
+   ],
+   "form": [
+    [
+     "Saludo",
+     "{Sehr geehrte Damen und Herren,}"
+    ],
+    [
+     "Despedida",
+     "{Mit freundlichen Grüßen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Vielen Dank für Ihre Nachricht.",
+     "Muchas gracias por su mensaje."
+    ],
+    [
+     "Ich wende mich an Sie, weil ich eine Frage habe.",
+     "Me dirijo a usted porque tengo una pregunta."
+    ],
+    [
+     "Für Rückfragen stehe ich Ihnen gern zur Verfügung.",
+     "Quedo a su disposición para cualquier duda."
+    ],
+    [
+     "Ich freue mich auf Ihre Antwort.",
+     "Quedo a la espera de su respuesta."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Hallo Herr Direktor, was geht?",
+     "Sehr geehrter Herr Direktor,",
+     "El registro debe ser formal."
+    ],
+    [
+     "Mit freundliche Grüße.",
+     "Mit freundlichen Grüßen.",
+     "{Mit} pide dativo."
+    ]
+   ],
+   "related": [
+    "de-cortesia",
+    "de-nominalizacion"
+   ]
+  },
+  {
+   "id": "de-funktionsverben",
+   "title": "Verbo + nombre fijos",
+   "level": "C2",
+   "summary": "eine Entscheidung treffen.",
+   "when": [
+    "El verbo pierde su sentido y el nombre lleva el significado.",
+    "Son habituales en el lenguaje formal."
+   ],
+   "form": [
+    [
+     "Decidir",
+     "{eine Entscheidung treffen}"
+    ],
+    [
+     "Preguntar",
+     "{eine Frage stellen}"
+    ],
+    [
+     "Despedirse",
+     "{Abschied nehmen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wir müssen eine Entscheidung treffen.",
+     "Tenemos que tomar una decisión."
+    ],
+    [
+     "Darf ich eine Frage stellen?",
+     "¿Puedo hacer una pregunta?"
+    ],
+    [
+     "Die neue Regel tritt morgen in Kraft.",
+     "La nueva norma entra en vigor mañana."
+    ],
+    [
+     "Er hat mir Bescheid gegeben.",
+     "Me ha avisado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Eine Frage machen.",
+     "Eine Frage stellen.",
+     "Las preguntas se «ponen»."
+    ],
+    [
+     "Eine Entscheidung machen.",
+     "Eine Entscheidung treffen.",
+     "Las decisiones se «encuentran»."
+    ]
+   ],
+   "related": [
+    "de-nominalizacion",
+    "de-registro"
+   ]
+  }
+ ]
+}

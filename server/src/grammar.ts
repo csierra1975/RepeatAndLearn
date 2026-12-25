@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { AppError } from './errors.js';
 import { frenchVerbs } from './french.js';
+import { germanVerbs } from './german.js';
 import type { Speech } from './speech.js';
 
 export interface Topic {
@@ -26,13 +27,13 @@ interface Block {
 
 const TYPES = { s: 'separable', i: 'inseparable', n: 'sin complemento' } as const;
 /** The languages with a guide. */
-export type Target = 'en' | 'fr';
+export type Target = 'en' | 'fr' | 'de';
 export type Lang = 'es' | Target;
 
 // The same relative path from src (development, tests) and from dist.
 const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(`../content/${path}.json`, import.meta.url), 'utf8'));
 const slug = (text: string) =>
-  text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/[^a-z]+/g, '-');
+  text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/œ/g, 'oe').replace(/ß/g, 'ss').replace(/[^a-z]+/g, '-');
 /** In the Spanish texts, {braces} mark the words of the other language, so that they are read with its voice. */
 const plain = (text: string) => text.replace(/[{}]/g, '');
 
@@ -45,7 +46,7 @@ interface Original {
 /** What is read aloud: the pieces of a paragraph, each with the voice of its language. */
 function spoken(text: string, lang: Lang, target: Target): [Lang, string][] {
   const parts = lang === 'es' ? text.split(/[{}]/).map((part, i): [Lang, string] => [i % 2 ? target : 'es', part]) : [[lang, text] as [Lang, string]];
-  const plus = { es: ' más ', en: ' plus ', fr: ' plus ' };
+  const plus = { es: ' más ', en: ' plus ', fr: ' plus ', de: ' plus ' };
   return parts
     .map(([voice, part]): [Lang, string] => [
       voice,
@@ -60,7 +61,7 @@ function spoken(text: string, lang: Lang, target: Target): [Lang, string][] {
     .filter(([, part]) => /[\p{L}\p{N}]/u.test(part));
 }
 
-const IRREGULAR: Record<Lang, string> = { es: 'Verbos irregulares', en: 'Irregular verbs', fr: 'Verbes irréguliers' };
+const IRREGULAR: Record<Lang, string> = { es: 'Verbos irregulares', en: 'Irregular verbs', fr: 'Verbes irréguliers', de: 'Unregelmäßige Verben' };
 
 function guideOf(target: Target, folder: string, names: string[], originalName: string) {
   const original = read<Original>(`${folder}/${originalName}`);
@@ -143,6 +144,9 @@ export const guides = {
   fr: guideOf('fr', 'grammar-fr', [
     '1-base', '2-tiempos', '3-modales', '4-preguntas', '5-pronombres', '6-condicion', '7-estructuras', '8-enlazar', '9-errores', '10-b2', '11-c1', '12-c2',
   ], 'francais'),
+  de: guideOf('de', 'grammar-de', [
+    '1-base', '2-tiempos', '3-casos', '4-modales', '5-preguntas', '6-orden', '7-condicional', '8-estructuras', '9-enlazar', '10-errores', '11-c1', '12-c2',
+  ], 'deutsch'),
 };
 /** The ids of the topics are different in each guide, so an id is enough to find one. */
 const guideWith = (id: string) => Object.values(guides).find((guide) => guide.topics.has(id));
@@ -197,6 +201,14 @@ export const frenchExpressions = read<[string, string, string, string, string][]
   ([text, level, meaning, example, es]) => ({ id: slug(text), text, level, meaning, example, es }),
 );
 
+/** The German ones: verbs that ask for a preposition of their own, each with the case it takes. */
+export const germanPrepositionVerbs = read<[string, string, string, string, string, string][]>('grammar-de/verben-mit-praepositionen').map(
+  ([text, level, grammaticalCase, meaning, example, es]) => ({ id: slug(text), text, level, type: `con ${grammaticalCase === 'Dativ' ? 'dativo' : 'acusativo'}`, meaning, example, es }),
+);
+export const germanExpressions = read<[string, string, string, string, string][]>('grammar-de/redewendungen').map(
+  ([text, level, meaning, example, es]) => ({ id: slug(text), text, level, meaning, example, es }),
+);
+
 export interface Expression {
   id: string;
   text: string;
@@ -213,6 +225,8 @@ const LISTS: Record<string, { lang: Target; origin: string; items: Expression[] 
   idiom: { lang: 'en', origin: 'Gramática · idioms', items: idioms },
   verbe: { lang: 'fr', origin: 'Gramática · verbos con preposición', items: prepositionVerbs },
   expression: { lang: 'fr', origin: 'Gramática · expresiones', items: frenchExpressions },
+  verb: { lang: 'de', origin: 'Gramática · verbos con preposición', items: germanPrepositionVerbs },
+  redewendung: { lang: 'de', origin: 'Gramática · expresiones', items: germanExpressions },
 };
 const expressionByKey = new Map<string, Expression & { lang: Target; origin: string }>(
   Object.entries(LISTS).flatMap(([kind, { lang, origin, items }]) => items.map((item) => [`${kind}:${item.id}`, { ...item, lang, origin }] as const)),
@@ -249,9 +263,21 @@ const verbLists: Record<Target, { id: string; title: string; lines: [string, str
     meaning: verb.meaning,
     spoken: `${verb.infinitive}. ${verb.present.replaceAll(' ·', ',')}. ${verb.participle}.`,
   })),
+  de: germanVerbs.map((verb) => ({
+    id: slug(verb.infinitive),
+    title: verb.infinitive,
+    lines: [
+      ['Presente', `er ${verb.present}`],
+      ['Pretérito', `er ${verb.preterite}`],
+      ['Participio', `${verb.participle} (con ${verb.auxiliary})`],
+      ['Konjunktiv II', `er ${verb.subjunctive}`],
+    ],
+    meaning: verb.meaning,
+    spoken: `${verb.infinitive}. er ${verb.present}, er ${verb.preterite}, ${verb.auxiliary === 'sein' ? 'er ist' : 'er hat'} ${verb.participle}.`,
+  })),
 };
 
-const langQuery = { querystring: { type: 'object', properties: { lang: { type: 'string', enum: ['en', 'fr'], default: 'en' } } } } as const;
+const langQuery = { querystring: { type: 'object', properties: { lang: { type: 'string', enum: ['en', 'fr', 'de'], default: 'en' } } } } as const;
 type InLang = { Querystring: { lang: Target } };
 
 export function grammarRoutes(app: FastifyInstance, voice: Speech) {

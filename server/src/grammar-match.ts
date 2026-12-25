@@ -1,5 +1,6 @@
 // Which parts of the guide a sentence has to do with. It is done with patterns, without any
 // model: it points to what is clearly there and will miss some things.
+import { matchGerman } from './grammar-match-de.js';
 import { matchFrench } from './grammar-match-fr.js';
 import { guides, idioms, irregulars, phrasals, type Target } from './grammar.js';
 
@@ -86,6 +87,7 @@ const idiomPatterns = idioms.map((idiom) => {
 
 export function matchText(text: string, lang: Target = 'en') {
   if (lang === 'fr') return matchFrench(text);
+  if (lang === 'de') return matchGerman(text);
   const clean = text.replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
   const found = RULES.filter(([, pattern]) => pattern.test(clean)).map(([id]) => id);
   return {

@@ -12,7 +12,8 @@
       "text": {
         "es": "¡Socorro!",
         "en": "Help!",
-        "fr": "Au secours !"
+        "fr": "Au secours !",
+        "de": "Hilfe!"
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "¡Ayúdeme, por favor!",
         "en": "Please help me!",
-        "fr": "Aidez-moi, s'il vous plaît !"
+        "fr": "Aidez-moi, s'il vous plaît !",
+        "de": "Helfen Sie mir bitte!"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "¡Cuidado!",
         "en": "Watch out!",
-        "fr": "Attention !"
+        "fr": "Attention !",
+        "de": "Vorsicht!"
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "¡Fuego!",
         "en": "Fire!",
-        "fr": "Au feu !"
+        "fr": "Au feu !",
+        "de": "Feuer!"
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "¡Al ladrón!",
         "en": "Stop, thief!",
-        "fr": "Au voleur !"
+        "fr": "Au voleur !",
+        "de": "Haltet den Dieb!"
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "Llame a una ambulancia.",
         "en": "Call an ambulance.",
-        "fr": "Appelez une ambulance."
+        "fr": "Appelez une ambulance.",
+        "de": "Rufen Sie einen Krankenwagen."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "Llamen a la policía.",
         "en": "Call the police.",
-        "fr": "Appelez la police."
+        "fr": "Appelez la police.",
+        "de": "Ruft die Polizei."
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "Avisen a los bomberos.",
         "en": "Call the fire brigade.",
-        "fr": "Prévenez les pompiers."
+        "fr": "Prévenez les pompiers.",
+        "de": "Alarmieren Sie die Feuerwehr."
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "Necesito un médico.",
         "en": "I need a doctor.",
-        "fr": "J'ai besoin d'un médecin."
+        "fr": "J'ai besoin d'un médecin.",
+        "de": "Ich brauche einen Arzt."
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "¿Dónde está el hospital más cercano?",
         "en": "Where's the nearest hospital?",
-        "fr": "Où est l'hôpital le plus proche ?"
+        "fr": "Où est l'hôpital le plus proche ?",
+        "de": "Wo ist das nächste Krankenhaus?"
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "¿Dónde está la salida de emergencia?",
         "en": "Where's the emergency exit?",
-        "fr": "Où est la sortie de secours ?"
+        "fr": "Où est la sortie de secours ?",
+        "de": "Wo ist der Notausgang?"
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "Ha habido un accidente.",
         "en": "There's been an accident.",
-        "fr": "Il y a eu un accident."
+        "fr": "Il y a eu un accident.",
+        "de": "Es ist ein Unfall passiert."
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "Hay una persona herida.",
         "en": "Someone's been hurt.",
-        "fr": "Il y a une personne blessée."
+        "fr": "Il y a une personne blessée.",
+        "de": "Es gibt eine verletzte Person."
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "No respira.",
         "en": "They're not breathing.",
-        "fr": "Il ne respire pas."
+        "fr": "Il ne respire pas.",
+        "de": "Er atmet nicht."
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Se ha desmayado.",
         "en": "They've fainted.",
-        "fr": "Il s'est évanoui."
+        "fr": "Il s'est évanoui.",
+        "de": "Sie ist ohnmächtig geworden."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Está sangrando mucho.",
         "en": "They're bleeding heavily.",
-        "fr": "Il saigne beaucoup."
+        "fr": "Il saigne beaucoup.",
+        "de": "Er blutet stark."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "Me he caído.",
         "en": "I've had a fall.",
-        "fr": "Je suis tombé."
+        "fr": "Je suis tombé.",
+        "de": "Ich bin hingefallen."
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "Creo que me he roto el brazo.",
         "en": "I think I've broken my arm.",
-        "fr": "Je crois que je me suis cassé le bras."
+        "fr": "Je crois que je me suis cassé le bras.",
+        "de": "Ich glaube, ich habe mir den Arm gebrochen."
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "No lo muevan.",
         "en": "Don't move him.",
-        "fr": "Ne le bougez pas."
+        "fr": "Ne le bougez pas.",
+        "de": "Bewegen Sie ihn nicht."
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "¿Cuál es la dirección exacta?",
         "en": "What's the exact address?",
-        "fr": "Quelle est l'adresse exacte ?"
+        "fr": "Quelle est l'adresse exacte ?",
+        "de": "Wie lautet die genaue Adresse?"
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "Estamos en la calle Real, número diez.",
         "en": "We're at number ten, Real Street.",
-        "fr": "Nous sommes au numéro dix de la rue Real."
+        "fr": "Nous sommes au numéro dix de la rue Real.",
+        "de": "Wir sind in der Königstraße, Nummer zehn."
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "La ambulancia está en camino.",
         "en": "The ambulance is on its way.",
-        "fr": "L'ambulance est en route."
+        "fr": "L'ambulance est en route.",
+        "de": "Der Krankenwagen ist unterwegs."
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "No cuelgue.",
         "en": "Stay on the line.",
-        "fr": "Ne raccrochez pas."
+        "fr": "Ne raccrochez pas.",
+        "de": "Legen Sie nicht auf."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Me han robado la cartera.",
         "en": "My wallet has been stolen.",
-        "fr": "On m'a volé mon portefeuille."
+        "fr": "On m'a volé mon portefeuille.",
+        "de": "Man hat mir die Brieftasche gestohlen."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "Me han quitado el bolso.",
         "en": "Someone's snatched my bag.",
-        "fr": "On m'a arraché mon sac."
+        "fr": "On m'a arraché mon sac.",
+        "de": "Man hat mir die Handtasche weggerissen."
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "Han entrado en mi coche.",
         "en": "My car has been broken into.",
-        "fr": "On a forcé ma voiture."
+        "fr": "On a forcé ma voiture.",
+        "de": "Mein Auto wurde aufgebrochen."
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "He perdido el pasaporte.",
         "en": "I've lost my passport.",
-        "fr": "J'ai perdu mon passeport."
+        "fr": "J'ai perdu mon passeport.",
+        "de": "Ich habe meinen Pass verloren."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "Me he dejado el móvil en un taxi.",
         "en": "I've left my phone in a taxi.",
-        "fr": "J'ai oublié mon téléphone dans un taxi."
+        "fr": "J'ai oublié mon téléphone dans un taxi.",
+        "de": "Ich habe mein Handy in einem Taxi liegen lassen."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "Quiero poner una denuncia.",
         "en": "I'd like to report a crime.",
-        "fr": "Je voudrais porter plainte."
+        "fr": "Je voudrais porter plainte.",
+        "de": "Ich möchte Anzeige erstatten."
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "¿Cuándo ha ocurrido?",
         "en": "When did it happen?",
-        "fr": "Quand est-ce que c'est arrivé ?"
+        "fr": "Quand est-ce que c'est arrivé ?",
+        "de": "Wann ist es passiert?"
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "Hace una media hora.",
         "en": "About half an hour ago.",
-        "fr": "Il y a environ une demi-heure."
+        "fr": "Il y a environ une demi-heure.",
+        "de": "Vor ungefähr einer halben Stunde."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "¿Puede describir a la persona?",
         "en": "Can you describe the person?",
-        "fr": "Pouvez-vous décrire la personne ?"
+        "fr": "Pouvez-vous décrire la personne ?",
+        "de": "Können Sie die Person beschreiben?"
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Era un hombre alto, con una gorra negra.",
         "en": "He was a tall man in a black cap.",
-        "fr": "C'était un homme grand, avec une casquette noire."
+        "fr": "C'était un homme grand, avec une casquette noire.",
+        "de": "Es war ein großer Mann mit einer schwarzen Mütze."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "¿Qué llevaba en el bolso?",
         "en": "What was in your bag?",
-        "fr": "Qu'est-ce que vous aviez dans votre sac ?"
+        "fr": "Qu'est-ce que vous aviez dans votre sac ?",
+        "de": "Was hatten Sie in der Tasche?"
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Necesito una copia de la denuncia para el seguro.",
         "en": "I need a copy of the report for my insurance.",
-        "fr": "J'ai besoin d'une copie de la plainte pour l'assurance."
+        "fr": "J'ai besoin d'une copie de la plainte pour l'assurance.",
+        "de": "Ich brauche eine Kopie der Anzeige für die Versicherung."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "¿Dónde está la oficina de objetos perdidos?",
         "en": "Where's the lost property office?",
-        "fr": "Où est le bureau des objets trouvés ?"
+        "fr": "Où est le bureau des objets trouvés ?",
+        "de": "Wo ist das Fundbüro?"
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "Tengo que llamar a mi embajada.",
         "en": "I need to contact my embassy.",
-        "fr": "Je dois appeler mon ambassade."
+        "fr": "Je dois appeler mon ambassade.",
+        "de": "Ich muss meine Botschaft anrufen."
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "Quiero anular mi tarjeta.",
         "en": "I need to cancel my card.",
-        "fr": "Je voudrais faire opposition sur ma carte."
+        "fr": "Je voudrais faire opposition sur ma carte.",
+        "de": "Ich möchte meine Karte sperren lassen."
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Mi hijo ha desaparecido.",
         "en": "My son is missing.",
-        "fr": "Mon fils a disparu."
+        "fr": "Mon fils a disparu.",
+        "de": "Mein Sohn ist verschwunden."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Huele a gas.",
         "en": "I can smell gas.",
-        "fr": "Ça sent le gaz."
+        "fr": "Ça sent le gaz.",
+        "de": "Es riecht nach Gas."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Se ha ido la luz.",
         "en": "There's been a power cut.",
-        "fr": "Il y a une panne de courant."
+        "fr": "Il y a une panne de courant.",
+        "de": "Der Strom ist ausgefallen."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "Me he quedado encerrado en el ascensor.",
         "en": "I'm stuck in the lift.",
-        "fr": "Je suis bloqué dans l'ascenseur."
+        "fr": "Je suis bloqué dans l'ascenseur.",
+        "de": "Ich stecke im Aufzug fest."
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "Me está siguiendo una persona.",
         "en": "Someone is following me.",
-        "fr": "Quelqu'un me suit."
+        "fr": "Quelqu'un me suit.",
+        "de": "Jemand verfolgt mich."
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "Déjeme en paz.",
         "en": "Leave me alone.",
-        "fr": "Laissez-moi tranquille."
+        "fr": "Laissez-moi tranquille.",
+        "de": "Lassen Sie mich in Ruhe."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "No he sido yo.",
         "en": "It wasn't me.",
-        "fr": "Ce n'est pas moi."
+        "fr": "Ce n'est pas moi.",
+        "de": "Ich war es nicht."
       }
     },
     {
@@ -417,7 +462,8 @@
       "text": {
         "es": "Necesito un intérprete.",
         "en": "I need an interpreter.",
-        "fr": "J'ai besoin d'un interprète."
+        "fr": "J'ai besoin d'un interprète.",
+        "de": "Ich brauche einen Dolmetscher."
       }
     },
     {
@@ -426,7 +472,8 @@
       "text": {
         "es": "No entiendo lo que me dice.",
         "en": "I don't understand what you're saying.",
-        "fr": "Je ne comprends pas ce que vous me dites."
+        "fr": "Je ne comprends pas ce que vous me dites.",
+        "de": "Ich verstehe nicht, was Sie mir sagen."
       }
     },
     {
@@ -435,7 +482,8 @@
       "text": {
         "es": "Quiero hablar con un abogado.",
         "en": "I want to speak to a lawyer.",
-        "fr": "Je veux parler à un avocat."
+        "fr": "Je veux parler à un avocat.",
+        "de": "Ich möchte mit einem Anwalt sprechen."
       }
     }
   ]

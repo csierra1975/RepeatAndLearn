@@ -4,18 +4,21 @@
   "title": {
    "es": "Llegar sin reserva",
    "en": "Arriving without a booking",
-   "fr": "Arriver sans réservation"
+   "fr": "Arriver sans réservation",
+   "de": "Ohne Reservierung ankommen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Gast"
    },
    "b": {
     "es": "Camarero",
     "en": "Waiter",
-    "fr": "Serveur"
+    "fr": "Serveur",
+    "de": "Kellner"
    }
   },
   "lines": [
@@ -23,55 +26,64 @@
     "who": "b",
     "es": "Buenas noches. ¿Tienen reserva?",
     "en": "Good evening. Do you have a booking?",
-    "fr": "Bonsoir. Vous avez réservé ?"
+    "fr": "Bonsoir. Vous avez réservé ?",
+    "de": "Guten Abend. Haben Sie reserviert?"
    },
    {
     "who": "a",
     "es": "No tenemos reserva. ¿Hay sitio?",
     "en": "We haven't booked. Is there any room?",
-    "fr": "Nous n'avons pas réservé. Est-ce qu'il y a de la place ?"
+    "fr": "Nous n'avons pas réservé. Est-ce qu'il y a de la place ?",
+    "de": "Wir haben nicht reserviert. Ist noch Platz?"
    },
    {
     "who": "b",
     "es": "¿Cuántos son?",
     "en": "How many of you are there?",
-    "fr": "Vous êtes combien ?"
+    "fr": "Vous êtes combien ?",
+    "de": "Wie viele Personen sind Sie?"
    },
    {
     "who": "a",
     "es": "Somos cuatro y un bebé.",
     "en": "There are four of us and a baby.",
-    "fr": "Nous sommes quatre, avec un bébé."
+    "fr": "Nous sommes quatre, avec un bébé.",
+    "de": "Wir sind zu viert und haben ein Baby dabei."
    },
    {
     "who": "b",
     "es": "Muy bien. Tienen que esperar diez minutos.",
     "en": "Very well. There's a ten minute wait.",
-    "fr": "Très bien. Il y a dix minutes d’attente."
+    "fr": "Très bien. Il y a dix minutes d’attente.",
+    "de": "Sehr gut. Sie müssen zehn Minuten warten."
    },
    {
     "who": "a",
     "es": "¿Podemos sentarnos en la terraza?",
     "en": "Can we sit outside?",
-    "fr": "Est-ce qu'on peut s'asseoir en terrasse ?"
+    "fr": "Est-ce qu'on peut s'asseoir en terrasse ?",
+    "de": "Können wir uns auf die Terrasse setzen?"
    },
    {
     "who": "b",
     "es": "Claro que sí. Síganme, por favor.",
     "en": "Of course. Follow me, please.",
-    "fr": "Bien sûr. Suivez-moi, s'il vous plaît."
+    "fr": "Bien sûr. Suivez-moi, s'il vous plaît.",
+    "de": "Natürlich. Folgen Sie mir bitte."
    },
    {
     "who": "a",
     "es": "Gracias. ¿Tienen una trona?",
     "en": "Thank you. Do you have a high chair?",
-    "fr": "Merci. Avez-vous une chaise haute ?"
+    "fr": "Merci. Avez-vous une chaise haute ?",
+    "de": "Danke. Haben Sie einen Kinderstuhl?"
    },
    {
     "who": "b",
     "es": "Sí, ahora mismo se la traigo.",
     "en": "Yes, I'll bring it right away.",
-    "fr": "Oui, je vous l’apporte tout de suite."
+    "fr": "Oui, je vous l’apporte tout de suite.",
+    "de": "Ja, ich bringe ihn Ihnen sofort."
    }
   ]
  },
@@ -80,18 +92,21 @@
   "title": {
    "es": "Pedir la comida",
    "en": "Ordering the meal",
-   "fr": "Commander le repas"
+   "fr": "Commander le repas",
+   "de": "Das Essen bestellen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Gast"
    },
    "b": {
     "es": "Camarero",
     "en": "Waiter",
-    "fr": "Serveur"
+    "fr": "Serveur",
+    "de": "Kellner"
    }
   },
   "lines": [
@@ -99,61 +114,71 @@
     "who": "b",
     "es": "¿Ya saben lo que van a tomar?",
     "en": "Are you ready to order?",
-    "fr": "Vous avez choisi ?"
+    "fr": "Vous avez choisi ?",
+    "de": "Wissen Sie schon, was Sie nehmen?"
    },
    {
     "who": "a",
     "es": "¿Qué nos recomienda?",
     "en": "What do you recommend?",
-    "fr": "Qu'est-ce que vous nous conseillez ?"
+    "fr": "Qu'est-ce que vous nous conseillez ?",
+    "de": "Was empfehlen Sie uns?"
    },
    {
     "who": "b",
     "es": "Hoy el pescado está muy bueno.",
     "en": "The fish is very good today.",
-    "fr": "Aujourd'hui, le poisson est très bon."
+    "fr": "Aujourd'hui, le poisson est très bon.",
+    "de": "Heute ist der Fisch sehr gut."
    },
    {
     "who": "a",
     "es": "De primero quiero la sopa.",
     "en": "I'll have the soup to start.",
-    "fr": "En entrée, je vais prendre la soupe."
+    "fr": "En entrée, je vais prendre la soupe.",
+    "de": "Als Vorspeise möchte ich die Suppe."
    },
    {
     "who": "b",
     "es": "¿Y de segundo?",
     "en": "And for your main course?",
-    "fr": "Et comme plat ?"
+    "fr": "Et comme plat ?",
+    "de": "Und als Hauptgang?"
    },
    {
     "who": "a",
     "es": "Para mí, el pescado.",
     "en": "The fish for me, please.",
-    "fr": "Pour moi, le poisson."
+    "fr": "Pour moi, le poisson.",
+    "de": "Für mich den Fisch."
    },
    {
     "who": "b",
     "es": "¿Qué van a beber?",
     "en": "What would you like to drink?",
-    "fr": "Qu'est-ce que vous voulez boire ?"
+    "fr": "Qu'est-ce que vous voulez boire ?",
+    "de": "Was möchten Sie trinken?"
    },
    {
     "who": "a",
     "es": "Una botella de agua sin gas.",
     "en": "A bottle of still water.",
-    "fr": "Une bouteille d'eau plate."
+    "fr": "Une bouteille d'eau plate.",
+    "de": "Eine Flasche stilles Wasser."
    },
    {
     "who": "b",
     "es": "¿Algo más?",
     "en": "Anything else?",
-    "fr": "Autre chose ?"
+    "fr": "Autre chose ?",
+    "de": "Sonst noch etwas?"
    },
    {
     "who": "a",
     "es": "Nada más, gracias.",
     "en": "That's all, thank you.",
-    "fr": "C'est tout, merci."
+    "fr": "C'est tout, merci.",
+    "de": "Nichts weiter, danke."
    }
   ]
  },
@@ -162,18 +187,21 @@
   "title": {
    "es": "Un problema en la mesa",
    "en": "A problem at the table",
-   "fr": "Un problème à table"
+   "fr": "Un problème à table",
+   "de": "Ein Problem am Tisch"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Gast"
    },
    "b": {
     "es": "Camarero",
     "en": "Waiter",
-    "fr": "Serveur"
+    "fr": "Serveur",
+    "de": "Kellner"
    }
   },
   "lines": [
@@ -181,49 +209,57 @@
     "who": "b",
     "es": "¿Todo bien?",
     "en": "Is everything all right?",
-    "fr": "Tout se passe bien ?"
+    "fr": "Tout se passe bien ?",
+    "de": "Ist alles in Ordnung?"
    },
    {
     "who": "a",
     "es": "Perdone, esto no es lo que he pedido.",
     "en": "Excuse me, this isn't what I ordered.",
-    "fr": "Excusez-moi, ce n'est pas ce que j'ai commandé."
+    "fr": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
+    "de": "Entschuldigung, das habe ich nicht bestellt."
    },
    {
     "who": "b",
     "es": "Lo siento mucho. ¿Qué había pedido?",
     "en": "I'm very sorry. What did you order?",
-    "fr": "Je suis vraiment désolé. Qu’aviez-vous commandé ?"
+    "fr": "Je suis vraiment désolé. Qu’aviez-vous commandé ?",
+    "de": "Das tut mir sehr leid. Was hatten Sie bestellt?"
    },
    {
     "who": "a",
     "es": "El pescado. Y la comida está fría.",
     "en": "The fish. And the food is cold.",
-    "fr": "Le poisson. Et le plat est froid."
+    "fr": "Le poisson. Et le plat est froid.",
+    "de": "Den Fisch. Und das Essen ist kalt."
    },
    {
     "who": "b",
     "es": "Ahora mismo se lo cambio.",
     "en": "I'll change it right away.",
-    "fr": "Je vous le change tout de suite."
+    "fr": "Je vous le change tout de suite.",
+    "de": "Ich tausche es sofort um."
    },
    {
     "who": "a",
     "es": "Gracias. ¿Nos trae más pan?",
     "en": "Thank you. Could we have some more bread?",
-    "fr": "Merci. Pouvez-vous nous apporter encore du pain ?"
+    "fr": "Merci. Pouvez-vous nous apporter encore du pain ?",
+    "de": "Danke. Bringen Sie uns noch etwas Brot?"
    },
    {
     "who": "b",
     "es": "Por supuesto. ¿Necesitan algo más?",
     "en": "Of course. Do you need anything else?",
-    "fr": "Bien sûr. Il vous faut autre chose ?"
+    "fr": "Bien sûr. Il vous faut autre chose ?",
+    "de": "Natürlich. Brauchen Sie sonst noch etwas?"
    },
    {
     "who": "a",
     "es": "Sí, me falta un tenedor.",
     "en": "Yes, I haven't got a fork.",
-    "fr": "Oui, il me manque une fourchette."
+    "fr": "Oui, il me manque une fourchette.",
+    "de": "Ja, mir fehlt eine Gabel."
    }
   ]
  },
@@ -232,18 +268,21 @@
   "title": {
    "es": "Postre y cuenta",
    "en": "Dessert and the bill",
-   "fr": "Le dessert et l’addition"
+   "fr": "Le dessert et l’addition",
+   "de": "Nachtisch und Rechnung"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Gast"
    },
    "b": {
     "es": "Camarero",
     "en": "Waiter",
-    "fr": "Serveur"
+    "fr": "Serveur",
+    "de": "Kellner"
    }
   },
   "lines": [
@@ -251,55 +290,64 @@
     "who": "b",
     "es": "¿Van a querer postre?",
     "en": "Would you like any dessert?",
-    "fr": "Vous prendrez un dessert ?"
+    "fr": "Vous prendrez un dessert ?",
+    "de": "Möchten Sie einen Nachtisch?"
    },
    {
     "who": "a",
     "es": "Solo un café, gracias.",
     "en": "Just a coffee, thanks.",
-    "fr": "Juste un café, merci."
+    "fr": "Juste un café, merci.",
+    "de": "Nur einen Kaffee, danke."
    },
    {
     "who": "b",
     "es": "Muy bien. ¿Algo más?",
     "en": "Very well. Anything else?",
-    "fr": "Très bien. Autre chose ?"
+    "fr": "Très bien. Autre chose ?",
+    "de": "Sehr gern. Sonst noch etwas?"
    },
    {
     "who": "a",
     "es": "La cuenta, por favor.",
     "en": "The bill, please.",
-    "fr": "L'addition, s'il vous plaît."
+    "fr": "L'addition, s'il vous plaît.",
+    "de": "Die Rechnung, bitte."
    },
    {
     "who": "b",
     "es": "Aquí tiene.",
     "en": "Here you are.",
-    "fr": "Voici."
+    "fr": "Voici.",
+    "de": "Bitte sehr."
    },
    {
     "who": "a",
     "es": "Creo que hay un error en la cuenta.",
     "en": "I think there's a mistake in the bill.",
-    "fr": "Je crois qu'il y a une erreur dans l'addition."
+    "fr": "Je crois qu'il y a une erreur dans l'addition.",
+    "de": "Ich glaube, in der Rechnung ist ein Fehler."
    },
    {
     "who": "b",
     "es": "Es verdad, perdone. Ya está corregida.",
     "en": "You're right, I'm sorry. It's been corrected now.",
-    "fr": "C’est vrai, excusez-moi. C’est corrigé."
+    "fr": "C’est vrai, excusez-moi. C’est corrigé.",
+    "de": "Stimmt, entschuldigen Sie. Ich habe sie schon korrigiert."
    },
    {
     "who": "a",
     "es": "¿Se puede pagar con tarjeta?",
     "en": "Can I pay by card?",
-    "fr": "Est-ce qu'on peut payer par carte ?"
+    "fr": "Est-ce qu'on peut payer par carte ?",
+    "de": "Kann man mit Karte zahlen?"
    },
    {
     "who": "b",
     "es": "Sí, claro.",
     "en": "Yes, of course.",
-    "fr": "Oui, bien sûr."
+    "fr": "Oui, bien sûr.",
+    "de": "Ja, natürlich."
    }
   ]
  }

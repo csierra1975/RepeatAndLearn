@@ -3,81 +3,94 @@
   {
    "es": "Un billete para Valencia, por favor.",
    "en": "A ticket to Valencia, please.",
-   "fr": "Un billet pour Valence, s'il vous plaît."
+   "fr": "Un billet pour Valence, s'il vous plaît.",
+   "de": "Eine Fahrkarte nach Valencia, bitte."
   },
   {
    "es": "Dos billetes para Sevilla, por favor.",
    "en": "Two tickets to Seville, please.",
-   "fr": "Deux billets pour Séville, s'il vous plaît."
+   "fr": "Deux billets pour Séville, s'il vous plaît.",
+   "de": "Zwei Fahrkarten nach Sevilla, bitte."
   }
  ],
  "p0005": [
   {
    "es": "¿Hay descuento para niños?",
    "en": "Is there a discount for children?",
-   "fr": "Y a-t-il une réduction pour les enfants ?"
+   "fr": "Y a-t-il une réduction pour les enfants ?",
+   "de": "Gibt es eine Ermäßigung für Kinder?"
   },
   {
    "es": "¿Hay descuento para jubilados?",
    "en": "Is there a discount for pensioners?",
-   "fr": "Y a-t-il une réduction pour les retraités ?"
+   "fr": "Y a-t-il une réduction pour les retraités ?",
+   "de": "Gibt es eine Ermäßigung für Rentner?"
   }
  ],
  "p0011": [
   {
    "es": "¿A qué hora sale el próximo autobús?",
    "en": "What time is the next bus?",
-   "fr": "À quelle heure part le prochain bus ?"
+   "fr": "À quelle heure part le prochain bus ?",
+   "de": "Um wie viel Uhr fährt der nächste Bus?"
   },
   {
    "es": "¿A qué hora sale el último tren?",
    "en": "What time does the last train leave?",
-   "fr": "À quelle heure part le dernier train ?"
+   "fr": "À quelle heure part le dernier train ?",
+   "de": "Um wie viel Uhr fährt der letzte Zug?"
   }
  ],
  "p0016": [
   {
    "es": "¿Qué autobús va al aeropuerto?",
    "en": "Which bus goes to the airport?",
-   "fr": "Quel bus va à l'aéroport ?"
+   "fr": "Quel bus va à l'aéroport ?",
+   "de": "Welcher Bus fährt zum Flughafen?"
   },
   {
    "es": "¿Qué autobús va a la playa?",
    "en": "Which bus goes to the beach?",
-   "fr": "Quel bus va à la plage ?"
+   "fr": "Quel bus va à la plage ?",
+   "de": "Welcher Bus fährt zum Strand?"
   }
  ],
  "p0027": [
   {
    "es": "Me bajo en la próxima.",
    "en": "I'm getting off at the next one.",
-   "fr": "Je descends à la prochaine."
+   "fr": "Je descends à la prochaine.",
+   "de": "Ich steige an der nächsten Haltestelle aus."
   }
  ],
  "p0035": [
   {
    "es": "Lléveme a la estación, por favor.",
    "en": "Take me to the station, please.",
-   "fr": "Emmenez-moi à la gare, s'il vous plaît."
+   "fr": "Emmenez-moi à la gare, s'il vous plaît.",
+   "de": "Bringen Sie mich bitte zum Bahnhof."
   },
   {
    "es": "Lléveme al hotel, por favor.",
    "en": "Take me to the hotel, please.",
-   "fr": "Emmenez-moi à l'hôtel, s'il vous plaît."
+   "fr": "Emmenez-moi à l'hôtel, s'il vous plaît.",
+   "de": "Bringen Sie mich bitte zum Hotel."
   }
  ],
  "p0040": [
   {
    "es": "Gire a la derecha en la esquina.",
    "en": "Turn right at the corner.",
-   "fr": "Tournez à droite au coin de la rue."
+   "fr": "Tournez à droite au coin de la rue.",
+   "de": "Biegen Sie an der Ecke rechts ab."
   }
  ],
  "p0042": [
   {
    "es": "¿Puede esperarme diez minutos?",
    "en": "Can you wait for me for ten minutes?",
-   "fr": "Pouvez-vous m'attendre dix minutes ?"
+   "fr": "Pouvez-vous m'attendre dix minutes ?",
+   "de": "Können Sie zehn Minuten auf mich warten?"
   }
  ]
 }

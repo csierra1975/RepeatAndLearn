@@ -1,0 +1,494 @@
+{
+ "id": "modales",
+ "name": "Modales y cortesía",
+ "summary": "können, müssen, dürfen, wollen, sollen",
+ "topics": [
+  {
+   "id": "de-orden-infinitivo",
+   "title": "El infinitivo al final",
+   "level": "A1",
+   "summary": "El paréntesis de la frase alemana.",
+   "when": [
+    "El verbo conjugado va segundo y el infinitivo cierra la frase.",
+    "Todo lo demás queda en medio."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Ich muss morgen früh arbeiten.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich kann heute nicht kommen.",
+     "Hoy no puedo ir."
+    ],
+    [
+     "Wir wollen ein Auto mieten.",
+     "Queremos alquilar un coche."
+    ],
+    [
+     "Du sollst mehr Wasser trinken.",
+     "Deberías beber más agua."
+    ],
+    [
+     "Darf ich hier parken?",
+     "¿Puedo aparcar aquí?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich kann kommen nicht.",
+     "Ich kann nicht kommen.",
+     "El infinitivo va al final."
+    ],
+    [
+     "Ich will zu schlafen.",
+     "Ich will schlafen.",
+     "Tras un modal no va {zu}."
+    ]
+   ],
+   "related": [
+    "de-koennen",
+    "de-futuro"
+   ]
+  },
+  {
+   "id": "de-koennen",
+   "title": "Können",
+   "level": "A1",
+   "summary": "Poder y saber.",
+   "when": [
+    "Para capacidad y posibilidad.",
+    "También para pedir algo."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich kann · du kannst · er kann · wir können · ihr könnt}"
+    ],
+    [
+     "Pasado",
+     "{ich konnte}"
+    ],
+    [
+     "Cortés",
+     "{Könnten Sie …?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich kann gut schwimmen.",
+     "Sé nadar bien."
+    ],
+    [
+     "Kannst du mir helfen?",
+     "¿Puedes ayudarme?"
+    ],
+    [
+     "Könnten Sie das wiederholen?",
+     "¿Podría repetirlo?"
+    ],
+    [
+     "Man kann mit Karte zahlen.",
+     "Se puede pagar con tarjeta."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er kannt.",
+     "Er kann.",
+     "Con {er} el modal no lleva {-t}."
+    ],
+    [
+     "Ich kann zu kommen.",
+     "Ich kann kommen.",
+     "Sin {zu}."
+    ]
+   ],
+   "related": [
+    "de-orden-infinitivo",
+    "de-duerfen"
+   ]
+  },
+  {
+   "id": "de-muessen",
+   "title": "Müssen",
+   "level": "A1",
+   "summary": "Tener que.",
+   "when": [
+    "Para obligación y necesidad.",
+    "{Nicht müssen} es «no hace falta», no «no deber»."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich muss · du musst · er muss · wir müssen · ihr müsst}"
+    ],
+    [
+     "Pasado",
+     "{ich musste}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich muss jetzt gehen.",
+     "Ahora tengo que irme."
+    ],
+    [
+     "Sie müssen umsteigen.",
+     "Tiene que hacer transbordo."
+    ],
+    [
+     "Du musst nicht warten.",
+     "No hace falta que esperes."
+    ],
+    [
+     "Wir mussten zahlen.",
+     "Tuvimos que pagar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Du musst nicht rauchen.",
+     "Du darfst nicht rauchen.",
+     "La prohibición es {nicht dürfen}."
+    ],
+    [
+     "Er musst.",
+     "Er muss.",
+     "Sin {-t} con {er}."
+    ]
+   ],
+   "related": [
+    "de-koennen",
+    "de-sollen"
+   ]
+  },
+  {
+   "id": "de-duerfen",
+   "title": "Dürfen",
+   "level": "A2",
+   "summary": "Permiso y prohibición.",
+   "when": [
+    "Para pedir y dar permiso.",
+    "Con {nicht}, prohibición."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich darf · du darfst · er darf · wir dürfen · ihr dürft}"
+    ],
+    [
+     "Pasado",
+     "{ich durfte}"
+    ]
+   ],
+   "examples": [
+    [
+     "Darf ich das Fenster öffnen?",
+     "¿Puedo abrir la ventana?"
+    ],
+    [
+     "Hier darf man nicht rauchen.",
+     "Aquí no se puede fumar."
+    ],
+    [
+     "Ich darf kein Gluten essen.",
+     "No puedo comer gluten."
+    ],
+    [
+     "Was darf es sein?",
+     "¿Qué le pongo?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Kann ich? — Nein, du musst nicht.",
+     "Nein, du darfst nicht.",
+     "Para negar permiso, {nicht dürfen}."
+    ],
+    [
+     "Er darft.",
+     "Er darf.",
+     "Sin {-t} con {er}."
+    ]
+   ],
+   "related": [
+    "de-koennen",
+    "de-muessen"
+   ]
+  },
+  {
+   "id": "de-wollen",
+   "title": "Wollen",
+   "level": "A2",
+   "summary": "Querer.",
+   "when": [
+    "Para planes e intenciones.",
+    "Para pedir algo suena brusco: mejor {ich möchte}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich will · du willst · er will · wir wollen · ihr wollt}"
+    ],
+    [
+     "Pasado",
+     "{ich wollte}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich will Deutsch lernen.",
+     "Quiero aprender alemán."
+    ],
+    [
+     "Willst du mitkommen?",
+     "¿Quieres venir?"
+    ],
+    [
+     "Wir wollten dich anrufen.",
+     "Queríamos llamarte."
+    ],
+    [
+     "Er will nicht warten.",
+     "No quiere esperar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich will ein Bier.",
+     "Ich möchte ein Bier.",
+     "En un bar, {möchte} es más educado."
+    ],
+    [
+     "Er willt.",
+     "Er will.",
+     "Sin {-t} con {er}."
+    ]
+   ],
+   "related": [
+    "de-moechten",
+    "de-futuro"
+   ]
+  },
+  {
+   "id": "de-moechten",
+   "title": "Ich möchte",
+   "level": "A1",
+   "summary": "La forma amable de pedir.",
+   "when": [
+    "Significa «quisiera» o «me gustaría».",
+    "Puede ir con un nombre o con un infinitivo."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{ich möchte · du möchtest · er möchte · wir möchten · ihr möchtet}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich möchte einen Kaffee.",
+     "Quisiera un café."
+    ],
+    [
+     "Möchten Sie bezahlen?",
+     "¿Desea pagar?"
+    ],
+    [
+     "Wir möchten ein Zimmer reservieren.",
+     "Querríamos reservar una habitación."
+    ],
+    [
+     "Was möchtest du trinken?",
+     "¿Qué quieres beber?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich möchte zu zahlen.",
+     "Ich möchte zahlen.",
+     "Sin {zu}."
+    ],
+    [
+     "Er möchtet.",
+     "Er möchte.",
+     "Con {er}, sin {-t}."
+    ]
+   ],
+   "related": [
+    "de-wollen",
+    "de-cortesia"
+   ]
+  },
+  {
+   "id": "de-sollen",
+   "title": "Sollen",
+   "level": "B1",
+   "summary": "Deber, según otro.",
+   "when": [
+    "Para encargos y lo que alguien espera de ti.",
+    "{Solltest} sirve para aconsejar."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich soll · du sollst · er soll · wir sollen · ihr sollt}"
+    ],
+    [
+     "Consejo",
+     "{du solltest}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich soll dich grüßen.",
+     "Me han dicho que te salude."
+    ],
+    [
+     "Soll ich das Fenster schließen?",
+     "¿Cierro la ventana?"
+    ],
+    [
+     "Du solltest zum Arzt gehen.",
+     "Deberías ir al médico."
+    ],
+    [
+     "Was soll ich machen?",
+     "¿Qué hago?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Soll ich zu helfen?",
+     "Soll ich helfen?",
+     "Sin {zu}."
+    ],
+    [
+     "Du sollst zum Arzt gehen, denke ich.",
+     "Du solltest zum Arzt gehen.",
+     "Un consejo propio va con {solltest}."
+    ]
+   ],
+   "related": [
+    "de-muessen",
+    "de-konjunktiv-consejos"
+   ]
+  },
+  {
+   "id": "de-cortesia",
+   "title": "Pedir con cortesía",
+   "level": "B1",
+   "summary": "würde, könnte, hätte.",
+   "when": [
+    "El Konjunktiv II suaviza las peticiones.",
+    "Añade {bitte} y, si hace falta, {Entschuldigung}."
+   ],
+   "form": [
+    [
+     "Poder",
+     "{Könnten Sie …?}"
+    ],
+    [
+     "Tener",
+     "{Hätten Sie …?}"
+    ],
+    [
+     "Hacer",
+     "{Würden Sie …?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Könnten Sie mir bitte helfen?",
+     "¿Podría ayudarme, por favor?"
+    ],
+    [
+     "Hätten Sie einen Moment Zeit?",
+     "¿Tendría un momento?"
+    ],
+    [
+     "Würden Sie das bitte wiederholen?",
+     "¿Le importaría repetirlo?"
+    ],
+    [
+     "Ich hätte gern ein Kilo Äpfel.",
+     "Quería un kilo de manzanas."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Geben Sie mir Wasser.",
+     "Könnten Sie mir bitte Wasser geben?",
+     "El imperativo solo puede sonar seco."
+    ],
+    [
+     "Ich habe gern einen Tee.",
+     "Ich hätte gern einen Tee.",
+     "Para pedir, {hätte gern}."
+    ]
+   ],
+   "related": [
+    "de-moechten",
+    "de-konjunktiv-ii",
+    "de-du-sie"
+   ]
+  },
+  {
+   "id": "de-es-gibt",
+   "title": "Es gibt",
+   "level": "A1",
+   "summary": "Hay.",
+   "when": [
+    "Para decir que algo existe o hay.",
+    "Lo que hay va en acusativo."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{es gibt}"
+    ],
+    [
+     "Pasado",
+     "{es gab}"
+    ]
+   ],
+   "examples": [
+    [
+     "Gibt es hier eine Apotheke?",
+     "¿Hay una farmacia aquí?"
+    ],
+    [
+     "Es gibt keinen Aufzug.",
+     "No hay ascensor."
+    ],
+    [
+     "Es gibt viele Restaurants.",
+     "Hay muchos restaurantes."
+    ],
+    [
+     "Was gibt es zum Nachtisch?",
+     "¿Qué hay de postre?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Es gibt ein Parkplatz.",
+     "Es gibt einen Parkplatz.",
+     "Va en acusativo."
+    ],
+    [
+     "Es geben viele Leute.",
+     "Es gibt viele Leute.",
+     "Es siempre {es gibt}, en singular."
+    ]
+   ],
+   "related": [
+    "de-acusativo",
+    "de-negacion-kein"
+   ]
+  }
+ ]
+}

@@ -4,18 +4,21 @@
   "title": {
    "es": "Dejar un recado",
    "en": "Leaving a message",
-   "fr": "Laisser un message"
+   "fr": "Laisser un message",
+   "de": "Eine Nachricht hinterlassen"
   },
   "roles": {
    "a": {
     "es": "Quien llama",
     "en": "Caller",
-    "fr": "Appelant"
+    "fr": "Appelant",
+    "de": "Anrufer"
    },
    "b": {
     "es": "Quien contesta",
     "en": "Person answering",
-    "fr": "Correspondant"
+    "fr": "Correspondant",
+    "de": "Angerufener"
    }
   },
   "lines": [
@@ -23,49 +26,57 @@
     "who": "b",
     "es": "¿Dígame?",
     "en": "Hello?",
-    "fr": "Allô ?"
+    "fr": "Allô ?",
+    "de": "Hallo?"
    },
    {
     "who": "a",
     "es": "Soy Laura, de la agencia. ¿Podría hablar con el señor López?",
     "en": "This is Laura, from the agency. Could I speak to Mr López?",
-    "fr": "C'est Laura, de l'agence. Pourrais-je parler à monsieur López ?"
+    "fr": "C'est Laura, de l'agence. Pourrais-je parler à monsieur López ?",
+    "de": "Hier ist Laura von der Agentur. Könnte ich mit Herrn López sprechen?"
    },
    {
     "who": "b",
     "es": "Ahora mismo no está. ¿Quiere dejar un recado?",
     "en": "He isn't here right now. Would you like to leave a message?",
-    "fr": "Il n'est pas là pour le moment. Voulez-vous laisser un message ?"
+    "fr": "Il n'est pas là pour le moment. Voulez-vous laisser un message ?",
+    "de": "Er ist gerade nicht da. Möchten Sie eine Nachricht hinterlassen?"
    },
    {
     "who": "a",
     "es": "Sí. ¿Puede pedirle que me llame?",
     "en": "Yes. Can you ask him to call me?",
-    "fr": "Oui. Pouvez-vous lui demander de me rappeler ?"
+    "fr": "Oui. Pouvez-vous lui demander de me rappeler ?",
+    "de": "Ja. Können Sie ihn bitten, mich zurückzurufen?"
    },
    {
     "who": "b",
     "es": "Claro. ¿Cuál es su número?",
     "en": "Of course. What's your number?",
-    "fr": "Bien sûr. Quel est votre numéro ?"
+    "fr": "Bien sûr. Quel est votre numéro ?",
+    "de": "Natürlich. Wie ist Ihre Nummer?"
    },
    {
     "who": "a",
     "es": "Mi número es el seis, cero, cero.",
     "en": "My number is six, zero, zero.",
-    "fr": "Mon numéro est le six, zéro, zéro."
+    "fr": "Mon numéro est le six, zéro, zéro.",
+    "de": "Meine Nummer ist sechs, null, null."
    },
    {
     "who": "b",
     "es": "Muy bien, se lo diré.",
     "en": "Very well, I'll tell him.",
-    "fr": "Très bien, je le lui dirai."
+    "fr": "Très bien, je le lui dirai.",
+    "de": "Sehr gut, ich sage es ihm."
    },
    {
     "who": "a",
     "es": "Muchas gracias. Adiós.",
     "en": "Thank you very much. Goodbye.",
-    "fr": "Merci beaucoup. Au revoir."
+    "fr": "Merci beaucoup. Au revoir.",
+    "de": "Vielen Dank. Auf Wiederhören."
    }
   ]
  },
@@ -74,18 +85,21 @@
   "title": {
    "es": "Reclamar una factura",
    "en": "Querying a bill",
-   "fr": "Contester une facture"
+   "fr": "Contester une facture",
+   "de": "Eine Rechnung reklamieren"
   },
   "roles": {
    "a": {
     "es": "Quien llama",
     "en": "Caller",
-    "fr": "Appelant"
+    "fr": "Appelant",
+    "de": "Anrufer"
    },
    "b": {
     "es": "Quien contesta",
     "en": "Person answering",
-    "fr": "Correspondant"
+    "fr": "Correspondant",
+    "de": "Kundendienst"
    }
   },
   "lines": [
@@ -93,49 +107,57 @@
     "who": "b",
     "es": "Buenos días, ¿en qué puedo ayudarle?",
     "en": "Good morning, how can I help you?",
-    "fr": "Bonjour, que puis-je faire pour vous ?"
+    "fr": "Bonjour, que puis-je faire pour vous ?",
+    "de": "Guten Tag, wie kann ich Ihnen helfen?"
    },
    {
     "who": "a",
     "es": "Llamo por un problema con mi factura.",
     "en": "I'm calling about a problem with my bill.",
-    "fr": "J'appelle à propos d'un problème de facture."
+    "fr": "J'appelle à propos d'un problème de facture.",
+    "de": "Ich rufe wegen eines Problems mit meiner Rechnung an."
    },
    {
     "who": "b",
     "es": "¿Me da su número de cliente?",
     "en": "Can I have your customer number?",
-    "fr": "Votre numéro de client, s'il vous plaît ?"
+    "fr": "Votre numéro de client, s'il vous plaît ?",
+    "de": "Nennen Sie mir bitte Ihre Kundennummer."
    },
    {
     "who": "a",
     "es": "Un momento. Me han cobrado de más.",
     "en": "One moment. I've been overcharged.",
-    "fr": "Un instant. On m'a trop facturé."
+    "fr": "Un instant. On m'a trop facturé.",
+    "de": "Einen Moment. Man hat mir zu viel berechnet."
    },
    {
     "who": "b",
     "es": "Lo vamos a revisar. No cuelgue, por favor.",
     "en": "We'll check it. Please hold.",
-    "fr": "Nous allons vérifier. Ne quittez pas, s'il vous plaît."
+    "fr": "Nous allons vérifier. Ne quittez pas, s'il vous plaît.",
+    "de": "Wir werden das prüfen. Bleiben Sie bitte dran."
    },
    {
     "who": "a",
     "es": "No le oigo bien.",
     "en": "I can't hear you very well.",
-    "fr": "Je vous entends mal."
+    "fr": "Je vous entends mal.",
+    "de": "Ich höre Sie schlecht."
    },
    {
     "who": "b",
     "es": "Decía que le devolveremos el dinero.",
     "en": "I was saying we'll refund you.",
-    "fr": "Je disais que nous allons vous rembourser."
+    "fr": "Je disais que nous allons vous rembourser.",
+    "de": "Ich sagte, wir erstatten Ihnen das Geld."
    },
    {
     "who": "a",
     "es": "Perfecto, muchas gracias.",
     "en": "Perfect, thank you very much.",
-    "fr": "Parfait, merci beaucoup."
+    "fr": "Parfait, merci beaucoup.",
+    "de": "Wunderbar, vielen Dank."
    }
   ]
  }

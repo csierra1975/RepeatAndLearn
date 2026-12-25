@@ -3,78 +3,90 @@
   {
    "es": "¿Cómo se va al aeropuerto?",
    "en": "How do I get to the airport?",
-   "fr": "Comment aller à l'aéroport ?"
+   "fr": "Comment aller à l'aéroport ?",
+   "de": "Wie kommt man zum Flughafen?"
   },
   {
    "es": "¿Cómo se va al centro?",
    "en": "How do I get to the centre?",
-   "fr": "Comment aller au centre-ville ?"
+   "fr": "Comment aller au centre-ville ?",
+   "de": "Wie kommt man ins Zentrum?"
   }
  ],
  "p0005": [
   {
    "es": "¿Dónde está la parada de autobús?",
    "en": "Where is the bus stop?",
-   "fr": "Où est l'arrêt de bus ?"
+   "fr": "Où est l'arrêt de bus ?",
+   "de": "Wo ist die Bushaltestelle?"
   },
   {
    "es": "¿Dónde está la oficina de turismo?",
    "en": "Where is the tourist office?",
-   "fr": "Où est l'office de tourisme ?"
+   "fr": "Où est l'office de tourisme ?",
+   "de": "Wo ist das Touristenbüro?"
   }
  ],
  "p0006": [
   {
    "es": "¿Hay un cajero por aquí cerca?",
    "en": "Is there a cash machine near here?",
-   "fr": "Y a-t-il un distributeur près d'ici ?"
+   "fr": "Y a-t-il un distributeur près d'ici ?",
+   "de": "Gibt es hier in der Nähe einen Geldautomaten?"
   },
   {
    "es": "¿Hay un supermercado por aquí cerca?",
    "en": "Is there a supermarket near here?",
-   "fr": "Y a-t-il un supermarché près d'ici ?"
+   "fr": "Y a-t-il un supermarché près d'ici ?",
+   "de": "Gibt es hier in der Nähe einen Supermarkt?"
   }
  ],
  "p0008": [
   {
    "es": "Estoy buscando el hotel.",
    "en": "I'm looking for the hotel.",
-   "fr": "Je cherche l'hôtel."
+   "fr": "Je cherche l'hôtel.",
+   "de": "Ich suche das Hotel."
   }
  ],
  "p0016": [
   {
    "es": "Gire a la derecha en el semáforo.",
    "en": "Turn right at the traffic lights.",
-   "fr": "Tournez à droite au feu."
+   "fr": "Tournez à droite au feu.",
+   "de": "Biegen Sie an der Ampel rechts ab."
   }
  ],
  "p0017": [
   {
    "es": "Tome la primera calle a la izquierda.",
    "en": "Take the first street on the left.",
-   "fr": "Prenez la première rue à gauche."
+   "fr": "Prenez la première rue à gauche.",
+   "de": "Nehmen Sie die erste Straße links."
   }
  ],
  "p0022": [
   {
    "es": "Está enfrente de la estación.",
    "en": "It's opposite the station.",
-   "fr": "C'est en face de la gare."
+   "fr": "C'est en face de la gare.",
+   "de": "Es ist gegenüber dem Bahnhof."
   }
  ],
  "p0023": [
   {
    "es": "Está al lado del museo.",
    "en": "It's next to the museum.",
-   "fr": "C'est à côté du musée."
+   "fr": "C'est à côté du musée.",
+   "de": "Es ist neben dem Museum."
   }
  ],
  "p0028": [
   {
    "es": "Son unos cinco minutos andando.",
    "en": "It's about a five minute walk.",
-   "fr": "C'est à environ cinq minutes à pied."
+   "fr": "C'est à environ cinq minutes à pied.",
+   "de": "Es sind ungefähr fünf Minuten zu Fuß."
   }
  ]
 }

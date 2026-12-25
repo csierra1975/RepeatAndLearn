@@ -3,80 +3,92 @@
   {
    "es": "Estoy buscando un abrigo.",
    "en": "I'm looking for a coat.",
-   "fr": "Je cherche un manteau."
+   "fr": "Je cherche un manteau.",
+   "de": "Ich suche einen Mantel."
   },
   {
    "es": "Estoy buscando unos pantalones.",
    "en": "I'm looking for some trousers.",
-   "fr": "Je cherche un pantalon."
+   "fr": "Je cherche un pantalon.",
+   "de": "Ich suche eine Hose."
   }
  ],
  "p0012": [
   {
    "es": "¿Tienen este en negro?",
    "en": "Do you have this one in black?",
-   "fr": "Avez-vous celui-ci en noir ?"
+   "fr": "Avez-vous celui-ci en noir ?",
+   "de": "Haben Sie das in Schwarz?"
   },
   {
    "es": "¿Tienen este en rojo?",
    "en": "Do you have this one in red?",
-   "fr": "Avez-vous celui-ci en rouge ?"
+   "fr": "Avez-vous celui-ci en rouge ?",
+   "de": "Haben Sie das in Rot?"
   }
  ],
  "p0016": [
   {
    "es": "Me queda pequeño.",
    "en": "It's too small for me.",
-   "fr": "Il est trop petit pour moi."
+   "fr": "Il est trop petit pour moi.",
+   "de": "Das ist mir zu klein."
   }
  ],
  "p0017": [
   {
    "es": "Me queda un poco corto.",
    "en": "It's a bit short on me.",
-   "fr": "Il est un peu court pour moi."
+   "fr": "Il est un peu court pour moi.",
+   "de": "Das ist mir ein bisschen zu kurz."
   }
  ],
  "p0018": [
   {
    "es": "Las mangas son demasiado cortas.",
    "en": "The sleeves are too short.",
-   "fr": "Les manches sont trop courtes."
+   "fr": "Les manches sont trop courtes.",
+   "de": "Die Ärmel sind zu kurz."
   }
  ],
  "p0021": [
   {
    "es": "Gasto un treinta y ocho de zapato.",
    "en": "I take a size thirty-eight shoe.",
-   "fr": "Je chausse du trente-huit."
+   "fr": "Je chausse du trente-huit.",
+   "de": "Ich habe Schuhgröße achtunddreißig."
   }
  ],
  "p0029": [
   {
    "es": "Tiene un cincuenta por ciento de descuento.",
    "en": "It's fifty per cent off.",
-   "fr": "Il y a cinquante pour cent de réduction."
+   "fr": "Il y a cinquante pour cent de réduction.",
+   "de": "Es gibt fünfzig Prozent Rabatt."
   }
  ],
  "p0039": [
   {
    "es": "¿Puedo cambiarlo por otro color?",
    "en": "Can I exchange it for another colour?",
-   "fr": "Puis-je l'échanger contre une autre couleur ?"
+   "fr": "Puis-je l'échanger contre une autre couleur ?",
+   "de": "Kann ich es gegen eine andere Farbe umtauschen?"
   }
  ],
  "p0043": [
   {
    "es": "Lo compré la semana pasada.",
    "en": "I bought it last week.",
-   "fr": "Je l'ai acheté la semaine dernière."
+   "fr": "Je l'ai acheté la semaine dernière.",
+   "de": "Ich habe es letzte Woche gekauft."
   }
  ],
  "p0011": [
   {
    "es": "¿Lo tienen en una talla menos?",
    "en": "Do you have it a size smaller?",
-   "fr": "L'avez-vous dans la taille en dessous ?"
+   "fr": "L'avez-vous dans la taille en dessous ?",
+   "de": "Haben Sie das eine Nummer kleiner?"
   }
  ]
 }

@@ -1,0 +1,339 @@
+{
+ "id": "c1",
+ "name": "Avanzado",
+ "summary": "estilo indirecto, participios y nominalización",
+ "topics": [
+  {
+   "id": "de-discurso-indirecto",
+   "title": "El estilo indirecto",
+   "level": "C1",
+   "summary": "Contar lo que otro dijo.",
+   "when": [
+    "Al hablar basta {dass} con indicativo.",
+    "Cambian los pronombres, los lugares y los tiempos."
+   ],
+   "form": [
+    [
+     "Directo",
+     "{Er sagt: „Ich bin krank.“}"
+    ],
+    [
+     "Indirecto",
+     "{Er sagt, dass er krank ist.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Sie sagt, dass sie später kommt.",
+     "Dice que vendrá más tarde."
+    ],
+    [
+     "Er meinte, er habe keine Zeit.",
+     "Dijo que no tenía tiempo."
+    ],
+    [
+     "Man hat mir gesagt, ich solle warten.",
+     "Me dijeron que esperara."
+    ],
+    [
+     "Er fragte, ob ich bleibe.",
+     "Preguntó si me quedaba."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er sagt, dass ich bin krank.",
+     "Er sagt, dass er krank ist.",
+     "Cambia el pronombre y el verbo va al final."
+    ],
+    [
+     "Er fragt, dass ich komme.",
+     "Er fragt, ob ich komme.",
+     "Las preguntas van con {ob}."
+    ]
+   ],
+   "related": [
+    "de-dass",
+    "de-konjunktiv-i"
+   ]
+  },
+  {
+   "id": "de-konjunktiv-i",
+   "title": "El Konjunktiv I",
+   "level": "C1",
+   "summary": "El de las noticias.",
+   "when": [
+    "Marca que se repiten palabras de otro, sin afirmarlas.",
+    "Si coincide con el indicativo, se usa el Konjunktiv II."
+   ],
+   "form": [
+    [
+     "sein",
+     "{er sei · sie seien}"
+    ],
+    [
+     "haben",
+     "{er habe}"
+    ],
+    [
+     "Otros",
+     "{er komme · er wisse}"
+    ]
+   ],
+   "examples": [
+    [
+     "Der Minister sagt, er sei zufrieden.",
+     "El ministro dice que está satisfecho."
+    ],
+    [
+     "Die Firma erklärt, sie habe keine Fehler gemacht.",
+     "La empresa declara que no ha cometido errores."
+    ],
+    [
+     "Er behauptet, er wisse nichts davon.",
+     "Afirma no saber nada de eso."
+    ],
+    [
+     "Sie hätten keine Zeit, sagen sie.",
+     "Dicen que no tienen tiempo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er sagt, er seit krank.",
+     "Er sagt, er sei krank.",
+     "La forma es {sei}."
+    ],
+    [
+     "Er sagt, er komm.",
+     "Er sagt, er komme.",
+     "El Konjunktiv I añade {-e}."
+    ]
+   ],
+   "related": [
+    "de-discurso-indirecto",
+    "de-konjunktiv-ii"
+   ]
+  },
+  {
+   "id": "de-participio-atributo",
+   "title": "El participio como adjetivo",
+   "level": "C1",
+   "summary": "der wartende Zug.",
+   "when": [
+    "El participio I (infinitivo + d) indica una acción en curso.",
+    "El participio II, una ya terminada. Resume una frase de relativo."
+   ],
+   "form": [
+    [
+     "Participio I",
+     "{das spielende Kind}"
+    ],
+    [
+     "Participio II",
+     "{die reservierten Plätze}"
+    ]
+   ],
+   "examples": [
+    [
+     "Die wartenden Gäste sind unruhig.",
+     "Los clientes que esperan están inquietos."
+    ],
+    [
+     "Das gestern gekaufte Hemd ist zu klein.",
+     "La camisa comprada ayer es pequeña."
+    ],
+    [
+     "Bitte benutzen Sie das beigefügte Formular.",
+     "Utilice el formulario adjunto."
+    ],
+    [
+     "Die steigenden Preise sind ein Problem.",
+     "La subida de los precios es un problema."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Die wartende Plätze.",
+     "Die reservierten Plätze.",
+     "El participio II expresa el resultado."
+    ],
+    [
+     "Das spielend Kind.",
+     "Das spielende Kind.",
+     "Lleva terminación de adjetivo."
+    ]
+   ],
+   "related": [
+    "de-adjetivos",
+    "de-relativos"
+   ]
+  },
+  {
+   "id": "de-nominalizacion",
+   "title": "La nominalización",
+   "level": "C1",
+   "summary": "Convertir verbos en nombres.",
+   "when": [
+    "Es propia del alemán escrito y formal.",
+    "El infinitivo como nombre es neutro: {das Rauchen}."
+   ],
+   "form": [
+    [
+     "Verbo",
+     "{ankommen → die Ankunft}"
+    ],
+    [
+     "Infinitivo",
+     "{essen → das Essen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das Rauchen ist hier verboten.",
+     "Aquí está prohibido fumar."
+    ],
+    [
+     "Nach der Ankunft rufe ich an.",
+     "Al llegar, llamo."
+    ],
+    [
+     "Beim Kochen höre ich Musik.",
+     "Mientras cocino escucho música."
+    ],
+    [
+     "Zur Verbesserung der Aussprache lese ich laut.",
+     "Para mejorar la pronunciación leo en voz alta."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Beim kochen.",
+     "Beim Kochen.",
+     "Como nombre, con mayúscula."
+    ],
+    [
+     "Die Rauchen ist verboten.",
+     "Das Rauchen ist verboten.",
+     "El infinitivo sustantivado es neutro."
+    ]
+   ],
+   "related": [
+    "de-compuestos",
+    "de-prep-genitivo"
+   ]
+  },
+  {
+   "id": "de-prep-genitivo",
+   "title": "Preposiciones de genitivo",
+   "level": "B2",
+   "summary": "wegen, während, trotz, statt.",
+   "when": [
+    "Son propias del registro cuidado.",
+    "Al hablar se oyen mucho con dativo."
+   ],
+   "form": [
+    [
+     "Preposiciones",
+     "{wegen · während · trotz · statt · innerhalb · außerhalb}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wegen des Wetters fällt das Spiel aus.",
+     "Por el tiempo se suspende el partido."
+    ],
+    [
+     "Während der Reise habe ich viel gelesen.",
+     "Durante el viaje leí mucho."
+    ],
+    [
+     "Innerhalb einer Woche bekommen Sie Antwort.",
+     "En el plazo de una semana tendrá respuesta."
+    ],
+    [
+     "Statt eines Briefes schrieb er eine E-Mail.",
+     "En vez de una carta escribió un correo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Während dem Essen.",
+     "Während des Essens.",
+     "En lo escrito, genitivo."
+    ],
+    [
+     "Wegen die Arbeit.",
+     "Wegen der Arbeit.",
+     "Genitivo femenino: {der}."
+    ]
+   ],
+   "related": [
+    "de-genitivo",
+    "de-concesivas"
+   ]
+  },
+  {
+   "id": "de-doble-conector",
+   "title": "Conectores dobles",
+   "level": "B2",
+   "summary": "je … desto, entweder … oder.",
+   "when": [
+    "Unen dos elementos y dan precisión.",
+    "{Je} lleva el verbo al final; {desto} lo lleva detrás del comparativo."
+   ],
+   "form": [
+    [
+     "Proporción",
+     "{je … desto}"
+    ],
+    [
+     "Alternativa",
+     "{entweder … oder}"
+    ],
+    [
+     "Suma",
+     "{sowohl … als auch · nicht nur … sondern auch}"
+    ],
+    [
+     "Ni",
+     "{weder … noch}"
+    ]
+   ],
+   "examples": [
+    [
+     "Je mehr ich übe, desto besser spreche ich.",
+     "Cuanto más practico, mejor hablo."
+    ],
+    [
+     "Entweder du kommst oder du bleibst.",
+     "O vienes o te quedas."
+    ],
+    [
+     "Er spricht sowohl Deutsch als auch Englisch.",
+     "Habla tanto alemán como inglés."
+    ],
+    [
+     "Ich habe weder Zeit noch Lust.",
+     "No tengo ni tiempo ni ganas."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je mehr ich übe, ich spreche besser.",
+     "Je mehr ich übe, desto besser spreche ich.",
+     "La segunda parte empieza por {desto} + comparativo."
+    ],
+    [
+     "Weder Zeit oder Geld.",
+     "Weder Zeit noch Geld.",
+     "La pareja de {weder} es {noch}."
+    ]
+   ],
+   "related": [
+    "de-conectores",
+    "de-comparativo"
+   ]
+  }
+ ]
+}

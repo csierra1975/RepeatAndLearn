@@ -1,0 +1,347 @@
+{
+ "id": "enlazar",
+ "name": "Enlazar y matizar",
+ "summary": "conectores, partículas y cantidades",
+ "topics": [
+  {
+   "id": "de-conectores",
+   "title": "Und, aber, oder, sondern",
+   "level": "A2",
+   "summary": "Unir frases sin mover el verbo.",
+   "when": [
+    "Estas conjunciones no cuentan como posición: el orden no cambia.",
+    "{Sondern} corrige una negación: «sino»."
+   ],
+   "form": [
+    [
+     "Conjunciones",
+     "{und · oder · aber · denn · sondern}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich bin müde, aber ich komme.",
+     "Estoy cansado, pero voy."
+    ],
+    [
+     "Nicht heute, sondern morgen.",
+     "No hoy, sino mañana."
+    ],
+    [
+     "Kaffee oder Tee?",
+     "¿Café o té?"
+    ],
+    [
+     "Er kocht und sie liest.",
+     "Él cocina y ella lee."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Aber ich komme nicht kann.",
+     "Aber ich kann nicht kommen.",
+     "{Aber} no manda el verbo al final."
+    ],
+    [
+     "Nicht rot, aber blau.",
+     "Nicht rot, sondern blau.",
+     "Para corregir, {sondern}."
+    ]
+   ],
+   "related": [
+    "de-weil-denn",
+    "de-conectores-avanzados"
+   ]
+  },
+  {
+   "id": "de-conectores-avanzados",
+   "title": "Außerdem, trotzdem, dagegen",
+   "level": "B2",
+   "summary": "Adverbios que enlazan.",
+   "when": [
+    "Ocupan la primera posición y el verbo va justo detrás.",
+    "Dan estructura a un discurso."
+   ],
+   "form": [
+    [
+     "Añadir",
+     "{außerdem · zudem}"
+    ],
+    [
+     "Contraste",
+     "{trotzdem · dagegen · jedoch}"
+    ],
+    [
+     "Consecuencia",
+     "{also · daher · deshalb}"
+    ]
+   ],
+   "examples": [
+    [
+     "Es regnet, trotzdem gehe ich spazieren.",
+     "Llueve; aun así salgo a pasear."
+    ],
+    [
+     "Außerdem ist es zu teuer.",
+     "Además, es demasiado caro."
+    ],
+    [
+     "Er ist krank, daher bleibt er im Bett.",
+     "Está enfermo, por eso guarda cama."
+    ],
+    [
+     "Sie liebt Sport, er dagegen nicht.",
+     "A ella le encanta el deporte; a él, en cambio, no."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Trotzdem ich gehe.",
+     "Trotzdem gehe ich.",
+     "Tras el adverbio va el verbo."
+    ],
+    [
+     "Also gut, ich also komme.",
+     "Also komme ich.",
+     "{Also} significa «así que», no «también»."
+    ]
+   ],
+   "related": [
+    "de-conectores",
+    "de-concesivas"
+   ]
+  },
+  {
+   "id": "de-concesivas",
+   "title": "Obwohl y trotz",
+   "level": "B1",
+   "summary": "Aunque, a pesar de.",
+   "when": [
+    "{Obwohl} introduce una frase con el verbo al final.",
+    "{Trotz} va con un nombre en genitivo."
+   ],
+   "form": [
+    [
+     "Frase",
+     "{obwohl es regnet}"
+    ],
+    [
+     "Nombre",
+     "{trotz des Regens}"
+    ]
+   ],
+   "examples": [
+    [
+     "Obwohl er müde ist, arbeitet er weiter.",
+     "Aunque está cansado, sigue trabajando."
+    ],
+    [
+     "Trotz des Regens gehen wir.",
+     "A pesar de la lluvia, vamos."
+    ],
+    [
+     "Ich nehme es, obwohl es teuer ist.",
+     "Me lo llevo aunque es caro."
+    ],
+    [
+     "Sie kam, obwohl sie krank war.",
+     "Vino a pesar de estar enferma."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Obwohl er ist müde.",
+     "Obwohl er müde ist.",
+     "El verbo al final."
+    ],
+    [
+     "Trotzdem es regnet.",
+     "Obwohl es regnet.",
+     "{Trotzdem} es «aun así», no «aunque»."
+    ]
+   ],
+   "related": [
+    "de-subordinadas",
+    "de-conectores-avanzados"
+   ]
+  },
+  {
+   "id": "de-particulas",
+   "title": "Las partículas modales",
+   "level": "B1",
+   "summary": "doch, mal, ja, denn.",
+   "when": [
+    "No cambian el significado, pero dan tono.",
+    "Hacen que suene natural y cercano."
+   ],
+   "form": [
+    [
+     "Suavizar",
+     "{mal}"
+    ],
+    [
+     "Insistir",
+     "{doch}"
+    ],
+    [
+     "Interés",
+     "{denn}"
+    ],
+    [
+     "Obvio",
+     "{ja}"
+    ]
+   ],
+   "examples": [
+    [
+     "Komm doch mit!",
+     "¡Ven, anda!"
+    ],
+    [
+     "Schau mal!",
+     "¡Mira!"
+    ],
+    [
+     "Was machst du denn hier?",
+     "¿Pero qué haces aquí?"
+    ],
+    [
+     "Das ist ja toll!",
+     "¡Qué bien!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Mal komm.",
+     "Komm mal.",
+     "La partícula va detrás del verbo."
+    ],
+    [
+     "Denn was machst du?",
+     "Was machst du denn?",
+     "{Denn} como partícula va en medio."
+    ]
+   ],
+   "related": [
+    "de-cortesia",
+    "de-imperativo"
+   ]
+  },
+  {
+   "id": "de-cantidad",
+   "title": "Viel, wenig, einige",
+   "level": "A2",
+   "summary": "Las cantidades.",
+   "when": [
+    "Sin artículo, {viel} y {wenig} no cambian en singular.",
+    "Tras una medida, el producto va sin preposición."
+   ],
+   "form": [
+    [
+     "No contable",
+     "{viel Zeit · wenig Geld}"
+    ],
+    [
+     "Contable",
+     "{viele Leute · einige Tage}"
+    ],
+    [
+     "Medidas",
+     "{ein Kilo Äpfel · eine Tasse Kaffee}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich habe nicht viel Zeit.",
+     "No tengo mucho tiempo."
+    ],
+    [
+     "Es gibt viele Touristen.",
+     "Hay muchos turistas."
+    ],
+    [
+     "Ein Glas Wasser, bitte.",
+     "Un vaso de agua, por favor."
+    ],
+    [
+     "Noch ein bisschen, bitte.",
+     "Un poco más, por favor."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ein Glas von Wasser.",
+     "Ein Glas Wasser.",
+     "No se pone {von}."
+    ],
+    [
+     "Viele Geld.",
+     "Viel Geld.",
+     "{Geld} no es contable."
+    ]
+   ],
+   "related": [
+    "de-negacion-kein",
+    "de-plural"
+   ]
+  },
+  {
+   "id": "de-von",
+   "title": "Von y aus",
+   "level": "A2",
+   "summary": "De.",
+   "when": [
+    "{Aus} para el origen y el material.",
+    "{Von} para el punto de partida, el autor y la pertenencia."
+   ],
+   "form": [
+    [
+     "Origen",
+     "{aus Spanien}"
+    ],
+    [
+     "Material",
+     "{aus Holz}"
+    ],
+    [
+     "De alguien",
+     "{ein Freund von mir}"
+    ]
+   ],
+   "examples": [
+    [
+     "Der Tisch ist aus Holz.",
+     "La mesa es de madera."
+    ],
+    [
+     "Ich komme gerade vom Arzt.",
+     "Vengo del médico."
+    ],
+    [
+     "Das ist ein Freund von mir.",
+     "Es un amigo mío."
+    ],
+    [
+     "Ein Film von Fatih Akin.",
+     "Una película de Fatih Akin."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich komme von Spanien.",
+     "Ich komme aus Spanien.",
+     "El país de origen es con {aus}."
+    ],
+    [
+     "Ein Ring von Gold.",
+     "Ein Ring aus Gold.",
+     "El material es {aus}."
+    ]
+   ],
+   "related": [
+    "de-genitivo",
+    "de-prep-dativo"
+   ]
+  }
+ ]
+}

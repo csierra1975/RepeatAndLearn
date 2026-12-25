@@ -3,76 +3,88 @@
   {
    "es": "Lo necesito para dos días.",
    "en": "I need it for two days.",
-   "fr": "J'en ai besoin pour deux jours."
+   "fr": "J'en ai besoin pour deux jours.",
+   "de": "Ich brauche es für zwei Tage."
   },
   {
    "es": "Lo necesito para una semana.",
    "en": "I need it for a week.",
-   "fr": "J'en ai besoin pour une semaine."
+   "fr": "J'en ai besoin pour une semaine.",
+   "de": "Ich brauche es für eine Woche."
   }
  ],
  "p0006": [
   {
    "es": "¿Tienen coches eléctricos?",
    "en": "Do you have electric cars?",
-   "fr": "Avez-vous des voitures électriques ?"
+   "fr": "Avez-vous des voitures électriques ?",
+   "de": "Haben Sie Elektroautos?"
   },
   {
    "es": "¿Tienen coches grandes?",
    "en": "Do you have large cars?",
-   "fr": "Avez-vous de grandes voitures ?"
+   "fr": "Avez-vous de grandes voitures ?",
+   "de": "Haben Sie große Autos?"
   }
  ],
  "p0014": [
   {
    "es": "Necesito un GPS.",
    "en": "I need a satnav.",
-   "fr": "J'ai besoin d'un GPS."
+   "fr": "J'ai besoin d'un GPS.",
+   "de": "Ich brauche ein Navi."
   },
   {
    "es": "Necesito una baca.",
    "en": "I need a roof rack.",
-   "fr": "J'ai besoin d'une galerie de toit."
+   "fr": "J'ai besoin d'une galerie de toit.",
+   "de": "Ich brauche einen Dachträger."
   }
  ],
  "p0016": [
   {
    "es": "Este coche tiene un golpe.",
    "en": "This car has a dent.",
-   "fr": "Cette voiture a une bosse."
+   "fr": "Cette voiture a une bosse.",
+   "de": "Dieses Auto hat eine Delle."
   }
  ],
  "p0024": [
   {
    "es": "¿Dónde hay un taller?",
    "en": "Where is there a garage?",
-   "fr": "Où y a-t-il un garagiste ?"
+   "fr": "Où y a-t-il un garagiste ?",
+   "de": "Wo gibt es eine Werkstatt?"
   }
  ],
  "p0026": [
   {
    "es": "Treinta euros de gasoil.",
    "en": "Thirty euros of diesel.",
-   "fr": "Trente euros de gazole."
+   "fr": "Trente euros de gazole.",
+   "de": "Für dreißig Euro Diesel."
   },
   {
    "es": "Cuarenta euros de gasolina.",
    "en": "Forty euros of petrol.",
-   "fr": "Quarante euros d'essence."
+   "fr": "Quarante euros d'essence.",
+   "de": "Für vierzig Euro Benzin."
   }
  ],
  "p0028": [
   {
    "es": "He repostado en el surtidor cinco.",
    "en": "I filled up at pump five.",
-   "fr": "J'ai pris du carburant à la pompe cinq."
+   "fr": "J'ai pris du carburant à la pompe cinq.",
+   "de": "Ich habe an Zapfsäule fünf getankt."
   }
  ],
  "p0038": [
   {
    "es": "Se ha encendido una luz amarilla.",
    "en": "A yellow light has come on.",
-   "fr": "Un voyant jaune s'est allumé."
+   "fr": "Un voyant jaune s'est allumé.",
+   "de": "Eine gelbe Lampe leuchtet."
   }
  ]
 }

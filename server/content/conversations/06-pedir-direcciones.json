@@ -4,18 +4,21 @@
   "title": {
    "es": "Buscar el museo",
    "en": "Looking for the museum",
-   "fr": "Chercher le musée"
+   "fr": "Chercher le musée",
+   "de": "Das Museum suchen"
   },
   "roles": {
    "a": {
     "es": "Turista",
     "en": "Tourist",
-    "fr": "Touriste"
+    "fr": "Touriste",
+    "de": "Tourist"
    },
    "b": {
     "es": "Vecino",
     "en": "Local",
-    "fr": "Passant"
+    "fr": "Passant",
+    "de": "Anwohner"
    }
   },
   "lines": [
@@ -23,49 +26,57 @@
     "who": "a",
     "es": "Perdone, ¿me puede ayudar?",
     "en": "Excuse me, can you help me?",
-    "fr": "Excusez-moi, pouvez-vous m'aider ?"
+    "fr": "Excusez-moi, pouvez-vous m'aider ?",
+    "de": "Entschuldigung, können Sie mir helfen?"
    },
    {
     "who": "b",
     "es": "Claro. Dígame.",
     "en": "Of course. Go ahead.",
-    "fr": "Bien sûr. Dites-moi."
+    "fr": "Bien sûr. Dites-moi.",
+    "de": "Natürlich. Was gibt es?"
    },
    {
     "who": "a",
     "es": "Estoy buscando el museo.",
     "en": "I'm looking for the museum.",
-    "fr": "Je cherche le musée."
+    "fr": "Je cherche le musée.",
+    "de": "Ich suche das Museum."
    },
    {
     "who": "b",
     "es": "Siga todo recto y gire a la derecha.",
     "en": "Go straight on and turn right.",
-    "fr": "Allez tout droit et tournez à droite."
+    "fr": "Allez tout droit et tournez à droite.",
+    "de": "Gehen Sie immer geradeaus und dann rechts."
    },
    {
     "who": "a",
     "es": "¿Está muy lejos?",
     "en": "Is it very far?",
-    "fr": "C'est très loin ?"
+    "fr": "C'est très loin ?",
+    "de": "Ist es sehr weit?"
    },
    {
     "who": "b",
     "es": "No, son unos diez minutos andando.",
     "en": "No, it's about ten minutes on foot.",
-    "fr": "Non, c'est à environ dix minutes à pied."
+    "fr": "Non, c'est à environ dix minutes à pied.",
+    "de": "Nein, es sind ungefähr zehn Minuten zu Fuß."
    },
    {
     "who": "a",
     "es": "Muchas gracias por su ayuda.",
     "en": "Thank you very much for your help.",
-    "fr": "Merci beaucoup pour votre aide."
+    "fr": "Merci beaucoup pour votre aide.",
+    "de": "Vielen Dank für Ihre Hilfe."
    },
    {
     "who": "b",
     "es": "De nada, que vaya bien.",
     "en": "You're welcome, take care.",
-    "fr": "De rien, bonne continuation."
+    "fr": "De rien, bonne continuation.",
+    "de": "Gern geschehen, alles Gute."
    }
   ]
  },
@@ -74,18 +85,21 @@
   "title": {
    "es": "Perdido en la ciudad",
    "en": "Lost in town",
-   "fr": "Perdu en ville"
+   "fr": "Perdu en ville",
+   "de": "In der Stadt verlaufen"
   },
   "roles": {
    "a": {
     "es": "Turista",
     "en": "Tourist",
-    "fr": "Touriste"
+    "fr": "Touriste",
+    "de": "Tourist"
    },
    "b": {
     "es": "Vecino",
     "en": "Local",
-    "fr": "Passant"
+    "fr": "Passant",
+    "de": "Anwohner"
    }
   },
   "lines": [
@@ -93,49 +107,57 @@
     "who": "a",
     "es": "Me he perdido. No soy de aquí.",
     "en": "I'm lost. I'm not from here.",
-    "fr": "Je me suis perdu. Je ne suis pas d'ici."
+    "fr": "Je me suis perdu. Je ne suis pas d'ici.",
+    "de": "Ich habe mich verlaufen. Ich bin nicht von hier."
    },
    {
     "who": "b",
     "es": "¿Adónde quiere ir?",
     "en": "Where do you want to go?",
-    "fr": "Où voulez-vous aller ?"
+    "fr": "Où voulez-vous aller ?",
+    "de": "Wohin möchten Sie?"
    },
    {
     "who": "a",
     "es": "¿Cómo se va a la plaza Mayor?",
     "en": "How do I get to the Plaza Mayor?",
-    "fr": "Comment aller à la Plaza Mayor ?"
+    "fr": "Comment aller à la Plaza Mayor ?",
+    "de": "Wie kommt man zur Plaza Mayor?"
    },
    {
     "who": "b",
     "es": "Cruce la calle y tome la segunda a la izquierda.",
     "en": "Cross the road and take the second on the left.",
-    "fr": "Traversez la rue et prenez la deuxième à gauche."
+    "fr": "Traversez la rue et prenez la deuxième à gauche.",
+    "de": "Überqueren Sie die Straße und nehmen Sie die zweite links."
    },
    {
     "who": "a",
     "es": "¿Puede hablar más despacio?",
     "en": "Can you speak more slowly?",
-    "fr": "Pouvez-vous parler plus lentement ?"
+    "fr": "Pouvez-vous parler plus lentement ?",
+    "de": "Können Sie bitte langsamer sprechen?"
    },
    {
     "who": "b",
     "es": "Perdone. La segunda calle, a la izquierda.",
     "en": "Sorry. The second street, on the left.",
-    "fr": "Pardon. La deuxième rue, à gauche."
+    "fr": "Pardon. La deuxième rue, à gauche.",
+    "de": "Entschuldigung. Die zweite Straße, links."
    },
    {
     "who": "a",
     "es": "¿Me lo puede señalar en el mapa?",
     "en": "Can you show me on the map?",
-    "fr": "Pouvez-vous me le montrer sur la carte ?"
+    "fr": "Pouvez-vous me le montrer sur la carte ?",
+    "de": "Können Sie es mir auf dem Stadtplan zeigen?"
    },
    {
     "who": "b",
     "es": "Mire, está aquí, detrás de la iglesia.",
     "en": "Look, it's here, behind the church.",
-    "fr": "Regardez, c'est ici, derrière l'église."
+    "fr": "Regardez, c'est ici, derrière l'église.",
+    "de": "Schauen Sie, es ist hier, hinter der Kirche."
    }
   ]
  }

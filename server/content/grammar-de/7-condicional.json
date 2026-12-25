@@ -1,0 +1,331 @@
+{
+ "id": "condicional",
+ "name": "La condición y el Konjunktiv II",
+ "summary": "si tengo, si tuviera, ojalá",
+ "topics": [
+  {
+   "id": "de-si-presente",
+   "title": "Wenn: condición real",
+   "level": "A2",
+   "summary": "Si llueve, me quedo.",
+   "when": [
+    "Para condiciones posibles, en presente.",
+    "La subordinada con {wenn} lleva el verbo al final."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Wenn …, (dann) + Verb …}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wenn es regnet, bleiben wir zu Hause.",
+     "Si llueve, nos quedamos en casa."
+    ],
+    [
+     "Wenn du willst, helfe ich dir.",
+     "Si quieres, te ayudo."
+    ],
+    [
+     "Komm vorbei, wenn du Zeit hast.",
+     "Pásate si tienes tiempo."
+    ],
+    [
+     "Wenn er anruft, sag mir Bescheid.",
+     "Si llama, avísame."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ob es regnet, bleibe ich.",
+     "Wenn es regnet, bleibe ich.",
+     "{Ob} es «si» de duda, no de condición."
+    ],
+    [
+     "Wenn es regnet, wir bleiben.",
+     "Wenn es regnet, bleiben wir.",
+     "La principal empieza por el verbo."
+    ]
+   ],
+   "related": [
+    "de-subordinadas",
+    "de-temporales"
+   ]
+  },
+  {
+   "id": "de-konjunktiv-ii",
+   "title": "El Konjunktiv II",
+   "level": "B1",
+   "summary": "Lo irreal: wäre, hätte, würde.",
+   "when": [
+    "Para lo irreal, los deseos y la cortesía.",
+    "La mayoría de verbos usa {würde} + infinitivo."
+   ],
+   "form": [
+    [
+     "sein",
+     "{ich wäre · du wärst · er wäre}"
+    ],
+    [
+     "haben",
+     "{ich hätte · du hättest · er hätte}"
+    ],
+    [
+     "Modales",
+     "{könnte · müsste · dürfte · sollte}"
+    ],
+    [
+     "Resto",
+     "{würde + Infinitiv}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich würde gern reisen.",
+     "Me gustaría viajar."
+    ],
+    [
+     "Das wäre toll.",
+     "Sería estupendo."
+    ],
+    [
+     "Ich hätte eine Frage.",
+     "Tendría una pregunta."
+    ],
+    [
+     "An deiner Stelle würde ich warten.",
+     "Yo que tú esperaría."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich würde sein froh.",
+     "Ich wäre froh.",
+     "{Sein} y {haben} tienen forma propia."
+    ],
+    [
+     "Wenn ich habe Zeit, würde ich …",
+     "Wenn ich Zeit hätte, würde ich …",
+     "Lo irreal pide Konjunktiv II en las dos partes."
+    ]
+   ],
+   "related": [
+    "de-si-irreal",
+    "de-cortesia"
+   ]
+  },
+  {
+   "id": "de-si-irreal",
+   "title": "Si tuviera…",
+   "level": "B1",
+   "summary": "Condición irreal en el presente.",
+   "when": [
+    "Para situaciones imaginarias o improbables.",
+    "Las dos partes van en Konjunktiv II."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Wenn ich … hätte, würde ich …}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wenn ich Geld hätte, würde ich ein Haus kaufen.",
+     "Si tuviera dinero, compraría una casa."
+    ],
+    [
+     "Wenn ich du wäre, würde ich gehen.",
+     "Si yo fuera tú, me iría."
+    ],
+    [
+     "Es wäre schön, wenn du kommen könntest.",
+     "Estaría bien que pudieras venir."
+    ],
+    [
+     "Was würdest du machen, wenn du frei hättest?",
+     "¿Qué harías si tuvieras libre?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wenn ich würde Geld haben.",
+     "Wenn ich Geld hätte.",
+     "Con {haben} se dice {hätte}."
+    ],
+    [
+     "Wenn ich bin du.",
+     "Wenn ich du wäre.",
+     "Irreal: {wäre}."
+    ]
+   ],
+   "related": [
+    "de-konjunktiv-ii",
+    "de-si-pasado"
+   ]
+  },
+  {
+   "id": "de-si-pasado",
+   "title": "Si hubiera…",
+   "level": "B2",
+   "summary": "Condición irreal en el pasado.",
+   "when": [
+    "Para lo que ya no se puede cambiar.",
+    "Se forma con {hätte} o {wäre} y el participio."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Wenn ich … gewusst hätte, wäre ich … gekommen.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wenn ich das gewusst hätte, wäre ich gekommen.",
+     "Si lo hubiera sabido, habría ido."
+    ],
+    [
+     "Wenn er früher gefahren wäre, hätte er den Zug erreicht.",
+     "Si hubiera salido antes, habría cogido el tren."
+    ],
+    [
+     "Das hätte ich nicht gedacht.",
+     "No lo habría pensado."
+    ],
+    [
+     "Du hättest anrufen sollen.",
+     "Deberías haber llamado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wenn ich hätte gewusst.",
+     "Wenn ich gewusst hätte.",
+     "El auxiliar va al final."
+    ],
+    [
+     "Ich würde gekommen.",
+     "Ich wäre gekommen.",
+     "El pasado irreal usa {wäre} o {hätte}."
+    ]
+   ],
+   "related": [
+    "de-si-irreal",
+    "de-pluscuamperfecto"
+   ]
+  },
+  {
+   "id": "de-deseos",
+   "title": "Deseos",
+   "level": "B2",
+   "summary": "Ojalá.",
+   "when": [
+    "Con {doch}, {nur} o {bloß} expresan deseo o pesar.",
+    "Se puede omitir {wenn} y empezar por el verbo."
+   ],
+   "form": [
+    [
+     "Con wenn",
+     "{Wenn ich nur mehr Zeit hätte!}"
+    ],
+    [
+     "Sin wenn",
+     "{Hätte ich nur mehr Zeit!}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wenn er doch nur anrufen würde!",
+     "¡Ojalá llamara!"
+    ],
+    [
+     "Wäre ich bloß zu Hause geblieben!",
+     "¡Ojalá me hubiera quedado en casa!"
+    ],
+    [
+     "Ich wünschte, ich könnte Klavier spielen.",
+     "Ojalá supiera tocar el piano."
+    ],
+    [
+     "Wenn es doch schon Freitag wäre!",
+     "¡Ojalá fuera ya viernes!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wenn ich nur habe Zeit!",
+     "Wenn ich nur Zeit hätte!",
+     "El deseo va en Konjunktiv II."
+    ],
+    [
+     "Hätte nur ich Zeit!",
+     "Hätte ich nur Zeit!",
+     "El sujeto va tras el verbo."
+    ]
+   ],
+   "related": [
+    "de-konjunktiv-ii",
+    "de-si-pasado"
+   ]
+  },
+  {
+   "id": "de-konjunktiv-consejos",
+   "title": "Aconsejar y proponer",
+   "level": "B1",
+   "summary": "Du solltest, wir könnten.",
+   "when": [
+    "El Konjunktiv II suaviza consejos y propuestas.",
+    "{Wie wäre es mit…?} propone algo."
+   ],
+   "form": [
+    [
+     "Consejo",
+     "{Du solltest …}"
+    ],
+    [
+     "Propuesta",
+     "{Wir könnten …}"
+    ],
+    [
+     "Invitación",
+     "{Wie wäre es mit …?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Du solltest mehr schlafen.",
+     "Deberías dormir más."
+    ],
+    [
+     "Wir könnten ins Kino gehen.",
+     "Podríamos ir al cine."
+    ],
+    [
+     "Wie wäre es mit einem Kaffee?",
+     "¿Qué tal un café?"
+    ],
+    [
+     "Ich würde das nicht machen.",
+     "Yo no lo haría."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wie wäre es zu morgen?",
+     "Wie wäre es mit morgen?",
+     "Para proponer, {wäre}."
+    ],
+    [
+     "Du sollst mehr schlafen.",
+     "Du solltest mehr schlafen.",
+     "{Sollst} suena a orden."
+    ]
+   ],
+   "related": [
+    "de-sollen",
+    "de-konjunktiv-ii"
+   ]
+  }
+ ]
+}

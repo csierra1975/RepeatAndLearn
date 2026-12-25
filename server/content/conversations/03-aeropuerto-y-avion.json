@@ -4,18 +4,21 @@
   "title": {
    "es": "En el mostrador",
    "en": "At the check-in desk",
-   "fr": "Au comptoir d'enregistrement"
+   "fr": "Au comptoir d'enregistrement",
+   "de": "Am Schalter"
   },
   "roles": {
    "a": {
     "es": "Pasajero",
     "en": "Passenger",
-    "fr": "Passager"
+    "fr": "Passager",
+    "de": "Fluggast"
    },
    "b": {
     "es": "Empleado",
     "en": "Staff member",
-    "fr": "Employé"
+    "fr": "Employé",
+    "de": "Mitarbeiter"
    }
   },
   "lines": [
@@ -23,55 +26,64 @@
     "who": "b",
     "es": "¿Su pasaporte y su billete, por favor?",
     "en": "Your passport and ticket, please?",
-    "fr": "Votre passeport et votre billet, s'il vous plaît ?"
+    "fr": "Votre passeport et votre billet, s'il vous plaît ?",
+    "de": "Ihren Pass und Ihr Ticket, bitte."
    },
    {
     "who": "a",
     "es": "Aquí tiene. Quiero facturar esta maleta.",
     "en": "Here you are. I want to check in this suitcase.",
-    "fr": "Voici. Je voudrais enregistrer cette valise."
+    "fr": "Voici. Je voudrais enregistrer cette valise.",
+    "de": "Bitte sehr. Ich möchte diesen Koffer aufgeben."
    },
    {
     "who": "b",
     "es": "¿Ha hecho usted mismo la maleta?",
     "en": "Did you pack the suitcase yourself?",
-    "fr": "Avez-vous fait votre valise vous-même ?"
+    "fr": "Avez-vous fait votre valise vous-même ?",
+    "de": "Haben Sie den Koffer selbst gepackt?"
    },
    {
     "who": "a",
     "es": "Sí, la he hecho yo.",
     "en": "Yes, I packed it myself.",
-    "fr": "Oui, je l'ai faite moi-même."
+    "fr": "Oui, je l'ai faite moi-même.",
+    "de": "Ja, ich habe ihn selbst gepackt."
    },
    {
     "who": "b",
     "es": "¿Prefiere ventanilla o pasillo?",
     "en": "Window or aisle?",
-    "fr": "Hublot ou couloir ?"
+    "fr": "Hublot ou couloir ?",
+    "de": "Möchten Sie lieber am Fenster oder am Gang sitzen?"
    },
    {
     "who": "a",
     "es": "Pasillo, por favor.",
     "en": "Aisle, please.",
-    "fr": "Côté couloir, s'il vous plaît."
+    "fr": "Côté couloir, s'il vous plaît.",
+    "de": "Am Gang, bitte."
    },
    {
     "who": "b",
     "es": "Aquí tiene su tarjeta de embarque.",
     "en": "Here's your boarding pass.",
-    "fr": "Voici votre carte d'embarquement."
+    "fr": "Voici votre carte d'embarquement.",
+    "de": "Hier ist Ihre Bordkarte."
    },
    {
     "who": "a",
     "es": "¿Cuál es la puerta de embarque?",
     "en": "Which is the boarding gate?",
-    "fr": "Quelle est la porte d'embarquement ?"
+    "fr": "Quelle est la porte d'embarquement ?",
+    "de": "Welches ist das Gate?"
    },
    {
     "who": "b",
     "es": "La doce. El embarque empieza a las cinco.",
     "en": "Gate twelve. Boarding starts at five.",
-    "fr": "La douze. L'embarquement commence à cinq heures."
+    "fr": "La douze. L'embarquement commence à cinq heures.",
+    "de": "Nummer zwölf. Das Boarding beginnt um fünf."
    }
   ]
  },
@@ -80,18 +92,21 @@
   "title": {
    "es": "La maleta no llega",
    "en": "The suitcase hasn't arrived",
-   "fr": "La valise n'est pas arrivée"
+   "fr": "La valise n'est pas arrivée",
+   "de": "Der Koffer kommt nicht an"
   },
   "roles": {
    "a": {
     "es": "Pasajero",
     "en": "Passenger",
-    "fr": "Passager"
+    "fr": "Passager",
+    "de": "Fluggast"
    },
    "b": {
     "es": "Empleado",
     "en": "Staff member",
-    "fr": "Employé"
+    "fr": "Employé",
+    "de": "Mitarbeiter"
    }
   },
   "lines": [
@@ -99,49 +114,57 @@
     "who": "a",
     "es": "Perdone, mi maleta no ha llegado.",
     "en": "Excuse me, my suitcase hasn't arrived.",
-    "fr": "Excusez-moi, ma valise n'est pas arrivée."
+    "fr": "Excusez-moi, ma valise n'est pas arrivée.",
+    "de": "Entschuldigung, mein Koffer ist nicht angekommen."
    },
    {
     "who": "b",
     "es": "¿Cómo es su maleta?",
     "en": "What does your suitcase look like?",
-    "fr": "Comment est votre valise ?"
+    "fr": "Comment est votre valise ?",
+    "de": "Wie sieht Ihr Koffer aus?"
    },
    {
     "who": "a",
     "es": "Es una maleta azul, de tamaño mediano.",
     "en": "It's a medium-sized blue suitcase.",
-    "fr": "C'est une valise bleue de taille moyenne."
+    "fr": "C'est une valise bleue de taille moyenne.",
+    "de": "Es ist ein blauer Koffer, mittelgroß."
    },
    {
     "who": "b",
     "es": "Rellene este formulario, por favor.",
     "en": "Please fill in this form.",
-    "fr": "Remplissez ce formulaire, s'il vous plaît."
+    "fr": "Remplissez ce formulaire, s'il vous plaît.",
+    "de": "Füllen Sie bitte dieses Formular aus."
    },
    {
     "who": "a",
     "es": "¿Cuándo la tendré?",
     "en": "When will I get it?",
-    "fr": "Quand est-ce que je l'aurai ?"
+    "fr": "Quand est-ce que je l'aurai ?",
+    "de": "Wann bekomme ich ihn?"
    },
    {
     "who": "b",
     "es": "La enviaremos a su hotel mañana.",
     "en": "We'll send it to your hotel tomorrow.",
-    "fr": "Nous l'enverrons à votre hôtel demain."
+    "fr": "Nous l'enverrons à votre hôtel demain.",
+    "de": "Wir schicken ihn morgen in Ihr Hotel."
    },
    {
     "who": "a",
     "es": "¿Tengo derecho a una compensación?",
     "en": "Am I entitled to compensation?",
-    "fr": "Ai-je droit à une indemnisation ?"
+    "fr": "Ai-je droit à une indemnisation ?",
+    "de": "Habe ich Anspruch auf eine Entschädigung?"
    },
    {
     "who": "b",
     "es": "Sí, guarde los tiques de lo que compre.",
     "en": "Yes, keep the receipts for anything you buy.",
-    "fr": "Oui, gardez les tickets de vos achats."
+    "fr": "Oui, gardez les tickets de vos achats.",
+    "de": "Ja, bewahren Sie die Kassenbons von Ihren Einkäufen auf."
    }
   ]
  }

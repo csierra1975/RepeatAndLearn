@@ -1,0 +1,335 @@
+{
+ "id": "preguntas",
+ "name": "Preguntas y negación",
+ "summary": "W-Fragen, sí o no, nicht y kein",
+ "topics": [
+  {
+   "id": "de-preguntas-si-no",
+   "title": "Preguntas de sí o no",
+   "level": "A1",
+   "summary": "El verbo va primero.",
+   "when": [
+    "El verbo conjugado abre la pregunta.",
+    "A una pregunta negativa se contradice con {doch}."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Verb + Subjekt + …?}"
+    ],
+    [
+     "Respuestas",
+     "{ja · nein · doch}"
+    ]
+   ],
+   "examples": [
+    [
+     "Kommst du mit?",
+     "¿Vienes?"
+    ],
+    [
+     "Haben Sie Zeit?",
+     "¿Tiene tiempo?"
+    ],
+    [
+     "Ist das Zimmer frei?",
+     "¿Está libre la habitación?"
+    ],
+    [
+     "Kommst du nicht? — Doch!",
+     "¿No vienes? — ¡Que sí!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Du kommst morgen, ist es?",
+     "Kommst du morgen?",
+     "Basta con poner el verbo delante."
+    ],
+    [
+     "Hast du keine Zeit? — Ja, ich habe.",
+     "Doch, ich habe Zeit.",
+     "Para contradecir un «no», {doch}."
+    ]
+   ],
+   "related": [
+    "de-preguntas-w",
+    "de-verbo-segundo"
+   ]
+  },
+  {
+   "id": "de-preguntas-w",
+   "title": "Preguntas con W",
+   "level": "A1",
+   "summary": "wer, was, wo, wann, wie, warum.",
+   "when": [
+    "La palabra interrogativa va primero y el verbo segundo.",
+    "{Wo} es dónde, {wohin} adónde y {woher} de dónde."
+   ],
+   "form": [
+    [
+     "Persona",
+     "{wer · wen · wem}"
+    ],
+    [
+     "Lugar",
+     "{wo · wohin · woher}"
+    ],
+    [
+     "Otras",
+     "{was · wann · wie · warum · wie viel · wie lange}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wo ist der Ausgang?",
+     "¿Dónde está la salida?"
+    ],
+    [
+     "Wie viel kostet das?",
+     "¿Cuánto cuesta?"
+    ],
+    [
+     "Woher kommen Sie?",
+     "¿De dónde es usted?"
+    ],
+    [
+     "Wann fährt der letzte Zug?",
+     "¿Cuándo sale el último tren?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wo du wohnst?",
+     "Wo wohnst du?",
+     "El verbo va en segundo lugar."
+    ],
+    [
+     "Wer wohnst du?",
+     "Wo wohnst du?",
+     "{Wer} es «quién» y {wo} es «dónde»."
+    ]
+   ],
+   "related": [
+    "de-preguntas-si-no",
+    "de-preguntas-indirectas"
+   ]
+  },
+  {
+   "id": "de-preguntas-preposicion",
+   "title": "Preguntar con preposición",
+   "level": "B1",
+   "summary": "worauf, womit, mit wem.",
+   "when": [
+    "Para cosas se une {wo(r)-} a la preposición.",
+    "Para personas, preposición + {wem} o {wen}."
+   ],
+   "form": [
+    [
+     "Cosas",
+     "{worauf · womit · wovon · woran}"
+    ],
+    [
+     "Personas",
+     "{auf wen · mit wem · von wem}"
+    ]
+   ],
+   "examples": [
+    [
+     "Worauf wartest du?",
+     "¿A qué esperas?"
+    ],
+    [
+     "Auf wen wartest du?",
+     "¿A quién esperas?"
+    ],
+    [
+     "Womit fahren wir?",
+     "¿En qué vamos?"
+    ],
+    [
+     "Mit wem sprechen Sie?",
+     "¿Con quién habla?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Was wartest du auf?",
+     "Worauf wartest du?",
+     "La preposición no se queda al final."
+    ],
+    [
+     "Womit sprichst du?",
+     "Mit wem sprichst du?",
+     "Con personas, {mit wem}."
+    ]
+   ],
+   "related": [
+    "de-preguntas-w",
+    "de-prep-doble"
+   ]
+  },
+  {
+   "id": "de-negacion-kein",
+   "title": "Negar con kein",
+   "level": "A1",
+   "summary": "Ningún, nada de.",
+   "when": [
+    "{Kein} niega un nombre con {ein} o sin artículo.",
+    "Se declina como {ein} y tiene plural."
+   ],
+   "form": [
+    [
+     "Formas",
+     "{kein · keine · keinen · keinem}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich habe kein Geld.",
+     "No tengo dinero."
+    ],
+    [
+     "Wir haben keine Kinder.",
+     "No tenemos hijos."
+    ],
+    [
+     "Er trinkt keinen Alkohol.",
+     "No bebe alcohol."
+    ],
+    [
+     "Das ist kein Problem.",
+     "No es ningún problema."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe nicht ein Auto.",
+     "Ich habe kein Auto.",
+     "{Nicht ein} pasa a {kein}."
+    ],
+    [
+     "Ich habe kein Zeit.",
+     "Ich habe keine Zeit.",
+     "{Zeit} es femenino."
+    ]
+   ],
+   "related": [
+    "de-negacion-nicht",
+    "de-articulos"
+   ]
+  },
+  {
+   "id": "de-negacion-nicht",
+   "title": "Negar con nicht",
+   "level": "A1",
+   "summary": "Dónde se pone.",
+   "when": [
+    "{Nicht} niega verbos, adjetivos y nombres con artículo determinado.",
+    "Suele ir al final, pero delante de adjetivos, lugares y el segundo verbo."
+   ],
+   "form": [
+    [
+     "Frase entera",
+     "{Ich komme nicht.}"
+    ],
+    [
+     "Adjetivo",
+     "{Das ist nicht teuer.}"
+    ],
+    [
+     "Lugar",
+     "{Er ist nicht hier.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich verstehe das nicht.",
+     "No lo entiendo."
+    ],
+    [
+     "Der Aufzug funktioniert nicht.",
+     "El ascensor no funciona."
+    ],
+    [
+     "Das Wetter ist nicht schön.",
+     "No hace buen tiempo."
+    ],
+    [
+     "Wir gehen nicht ins Kino.",
+     "No vamos al cine."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich nicht verstehe.",
+     "Ich verstehe nicht.",
+     "{Nicht} va después del verbo."
+    ],
+    [
+     "Ich komme kein.",
+     "Ich komme nicht.",
+     "{Kein} solo acompaña a nombres."
+    ]
+   ],
+   "related": [
+    "de-negacion-kein",
+    "de-orden-infinitivo"
+   ]
+  },
+  {
+   "id": "de-negacion-otros",
+   "title": "Nie, nichts, niemand",
+   "level": "A2",
+   "summary": "Nunca, nada, nadie.",
+   "when": [
+    "Con una sola palabra negativa basta: no se añade {nicht}.",
+    "{Noch nicht} es «todavía no» y {nicht mehr} «ya no»."
+   ],
+   "form": [
+    [
+     "Palabras",
+     "{nie · nichts · niemand · nirgends}"
+    ],
+    [
+     "Tiempo",
+     "{noch nicht · nicht mehr}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich war noch nie in Berlin.",
+     "Nunca he estado en Berlín."
+    ],
+    [
+     "Ich habe nichts bestellt.",
+     "No he pedido nada."
+    ],
+    [
+     "Niemand ist da.",
+     "No hay nadie."
+    ],
+    [
+     "Ich rauche nicht mehr.",
+     "Ya no fumo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe nicht nichts gesagt.",
+     "Ich habe nichts gesagt.",
+     "No hay doble negación."
+    ],
+    [
+     "Ich bin noch nie nicht dort gewesen.",
+     "Ich bin noch nie dort gewesen.",
+     "Basta {nie}."
+    ]
+   ],
+   "related": [
+    "de-negacion-nicht",
+    "de-negacion-kein"
+   ]
+  }
+ ]
+}

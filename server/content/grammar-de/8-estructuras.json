@@ -1,0 +1,651 @@
+{
+ "id": "estructuras",
+ "name": "Las estructuras",
+ "summary": "reflexivos, pasiva, relativos y comparaciones",
+ "topics": [
+  {
+   "id": "de-reflexivos",
+   "title": "Los verbos reflexivos",
+   "level": "A2",
+   "summary": "sich freuen, sich setzen.",
+   "when": [
+    "El pronombre reflexivo concuerda con el sujeto.",
+    "Si hay otro objeto, va en dativo: {Ich wasche mir die Hände}."
+   ],
+   "form": [
+    [
+     "Acusativo",
+     "{mich · dich · sich · uns · euch · sich}"
+    ],
+    [
+     "Dativo",
+     "{mir · dir · sich · uns · euch · sich}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich freue mich auf den Urlaub.",
+     "Tengo ganas de las vacaciones."
+    ],
+    [
+     "Setzen Sie sich, bitte.",
+     "Siéntese, por favor."
+    ],
+    [
+     "Wir treffen uns um acht.",
+     "Quedamos a las ocho."
+    ],
+    [
+     "Ich putze mir die Zähne.",
+     "Me lavo los dientes."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich freue sich.",
+     "Ich freue mich.",
+     "Con {ich}, el reflexivo es {mich}."
+    ],
+    [
+     "Ich wasche mich die Hände.",
+     "Ich wasche mir die Hände.",
+     "Con otro objeto, dativo."
+    ]
+   ],
+   "related": [
+    "de-acusativo",
+    "de-dativo"
+   ]
+  },
+  {
+   "id": "de-adjetivos",
+   "title": "La terminación del adjetivo",
+   "level": "A2",
+   "summary": "Con der y con ein.",
+   "when": [
+    "Delante de un nombre el adjetivo lleva terminación.",
+    "Después de {sein} no lleva ninguna."
+   ],
+   "form": [],
+   "examples": [
+    [
+     "Das ist ein schönes Hotel.",
+     "Es un hotel bonito."
+    ],
+    [
+     "Ich nehme den roten Wein.",
+     "Tomo el vino tinto."
+    ],
+    [
+     "Er hat eine neue Wohnung.",
+     "Tiene un piso nuevo."
+    ],
+    [
+     "Das Zimmer ist klein.",
+     "La habitación es pequeña."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ein gut Wein.",
+     "Ein guter Wein.",
+     "El adjetivo marca el género."
+    ],
+    [
+     "Das Haus ist schönes.",
+     "Das Haus ist schön.",
+     "Tras {sein}, sin terminación."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-adjetivos-fuerte"
+   ],
+   "table": {
+    "head": [
+     "Caso",
+     "Masculino",
+     "Femenino",
+     "Neutro",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nom. con der",
+      "der gute",
+      "die gute",
+      "das gute",
+      "die guten"
+     ],
+     [
+      "Nom. con ein",
+      "ein guter",
+      "eine gute",
+      "ein gutes",
+      "keine guten"
+     ],
+     [
+      "Acusativo",
+      "den guten",
+      "die gute",
+      "das gute",
+      "die guten"
+     ],
+     [
+      "Dativo",
+      "dem guten",
+      "der guten",
+      "dem guten",
+      "den guten"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "de-adjetivos-fuerte",
+   "title": "El adjetivo sin artículo",
+   "level": "B1",
+   "summary": "guter Wein, kaltes Wasser.",
+   "when": [
+    "Sin artículo, el adjetivo toma la terminación que tendría {der, die, das}.",
+    "Es habitual con comida, materiales y en saludos."
+   ],
+   "form": [
+    [
+     "Nominativo",
+     "{guter · gute · gutes · gute}"
+    ],
+    [
+     "Acusativo",
+     "{guten · gute · gutes · gute}"
+    ],
+    [
+     "Dativo",
+     "{gutem · guter · gutem · guten}"
+    ]
+   ],
+   "examples": [
+    [
+     "Guten Morgen!",
+     "¡Buenos días!"
+    ],
+    [
+     "Ich trinke gern kaltes Wasser.",
+     "Me gusta beber agua fría."
+    ],
+    [
+     "Frisches Brot schmeckt gut.",
+     "El pan fresco está rico."
+    ],
+    [
+     "Mit freundlichen Grüßen.",
+     "Un cordial saludo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Gute Tag.",
+     "Guten Tag.",
+     "{Tag} es masculino y va en acusativo."
+    ],
+    [
+     "Mit kalte Milch.",
+     "Mit kalter Milch.",
+     "Dativo femenino: {-er}."
+    ]
+   ],
+   "related": [
+    "de-adjetivos"
+   ]
+  },
+  {
+   "id": "de-comparativo",
+   "title": "El comparativo",
+   "level": "A2",
+   "summary": "Más, menos, igual.",
+   "when": [
+    "Se añade {-er} y muchas veces diéresis.",
+    "«Que» es {als}; «igual que», {so … wie}."
+   ],
+   "form": [
+    [
+     "Regular",
+     "{klein → kleiner}"
+    ],
+    [
+     "Con diéresis",
+     "{alt → älter · groß → größer}"
+    ],
+    [
+     "Irregular",
+     "{gut → besser · viel → mehr · gern → lieber}"
+    ]
+   ],
+   "examples": [
+    [
+     "Berlin ist größer als Bonn.",
+     "Berlín es más grande que Bonn."
+    ],
+    [
+     "Er ist so alt wie ich.",
+     "Tiene la misma edad que yo."
+    ],
+    [
+     "Heute ist es wärmer.",
+     "Hoy hace más calor."
+    ],
+    [
+     "Haben Sie etwas Billigeres?",
+     "¿Tiene algo más barato?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Mehr groß.",
+     "Größer.",
+     "No se usa {mehr} para comparar adjetivos."
+    ],
+    [
+     "Größer wie ich.",
+     "Größer als ich.",
+     "Para desigualdad, {als}."
+    ]
+   ],
+   "related": [
+    "de-superlativo"
+   ]
+  },
+  {
+   "id": "de-superlativo",
+   "title": "El superlativo",
+   "level": "B1",
+   "summary": "El más.",
+   "when": [
+    "{Am …-sten} solo, o {der …-ste} delante de un nombre.",
+    "Tras {t}, {d}, {s} o {z} se añade {-esten}."
+   ],
+   "form": [
+    [
+     "Solo",
+     "{am schnellsten}"
+    ],
+    [
+     "Con nombre",
+     "{der schnellste Zug}"
+    ],
+    [
+     "Irregular",
+     "{am besten · am meisten · am liebsten · am nächsten}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das ist der beste Weg.",
+     "Es el mejor camino."
+    ],
+    [
+     "Wo ist die nächste Haltestelle?",
+     "¿Dónde está la parada más cercana?"
+    ],
+    [
+     "Am liebsten trinke ich Tee.",
+     "Lo que más me gusta beber es té."
+    ],
+    [
+     "Der Zug ist am schnellsten.",
+     "El tren es lo más rápido."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Der am besten Wein.",
+     "Der beste Wein.",
+     "Delante del nombre no va {am}."
+    ],
+    [
+     "Am gutesten.",
+     "Am besten.",
+     "{Gut} es irregular."
+    ]
+   ],
+   "related": [
+    "de-comparativo",
+    "de-adjetivos"
+   ]
+  },
+  {
+   "id": "de-pasiva",
+   "title": "La voz pasiva",
+   "level": "B1",
+   "summary": "werden + participio.",
+   "when": [
+    "Importa la acción, no quién la hace.",
+    "El agente va con {von} + dativo."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{Das Haus wird gebaut.}"
+    ],
+    [
+     "Pasado",
+     "{Das Haus wurde gebaut.}"
+    ],
+    [
+     "Perfecto",
+     "{Das Haus ist gebaut worden.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Mein Flug wurde gestrichen.",
+     "Cancelaron mi vuelo."
+    ],
+    [
+     "Hier wird Deutsch gesprochen.",
+     "Aquí se habla alemán."
+    ],
+    [
+     "Das Auto wird repariert.",
+     "Están reparando el coche."
+    ],
+    [
+     "Er wurde von der Polizei angehalten.",
+     "Lo paró la policía."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Das Haus ist gebaut geworden.",
+     "Das Haus ist gebaut worden.",
+     "En pasiva el participio es {worden}."
+    ],
+    [
+     "Das Fenster wird von Stein gebrochen.",
+     "Das Fenster wird durch einen Stein zerbrochen.",
+     "Para el medio se usa {durch}."
+    ]
+   ],
+   "related": [
+    "de-werden",
+    "de-participio",
+    "de-pasiva-estado"
+   ]
+  },
+  {
+   "id": "de-pasiva-estado",
+   "title": "La pasiva de estado",
+   "level": "B2",
+   "summary": "sein + participio.",
+   "when": [
+    "Describe el resultado, no la acción.",
+    "{Die Tür ist geschlossen}: ya está cerrada."
+   ],
+   "form": [
+    [
+     "Acción",
+     "{Die Tür wird geschlossen.}"
+    ],
+    [
+     "Estado",
+     "{Die Tür ist geschlossen.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das Geschäft ist geöffnet.",
+     "La tienda está abierta."
+    ],
+    [
+     "Alles ist schon bezahlt.",
+     "Ya está todo pagado."
+    ],
+    [
+     "Der Tisch ist gedeckt.",
+     "La mesa está puesta."
+    ],
+    [
+     "Das Frühstück ist inbegriffen.",
+     "El desayuno está incluido."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Die Tür wird seit gestern geschlossen.",
+     "Die Tür ist seit gestern geschlossen.",
+     "Un estado va con {sein}."
+    ],
+    [
+     "Ich bin geboren worden in …",
+     "Ich bin in … geboren.",
+     "Se dice {ich bin geboren}."
+    ]
+   ],
+   "related": [
+    "de-pasiva"
+   ]
+  },
+  {
+   "id": "de-relativos",
+   "title": "Las frases de relativo",
+   "level": "B1",
+   "summary": "der, die, das como «que».",
+   "when": [
+    "El pronombre toma el género del nombre y el caso de su función.",
+    "El verbo va al final."
+   ],
+   "form": [
+    [
+     "Nominativo",
+     "{der · die · das · die}"
+    ],
+    [
+     "Acusativo",
+     "{den · die · das · die}"
+    ],
+    [
+     "Dativo",
+     "{dem · der · dem · denen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Der Mann, der dort steht, ist mein Chef.",
+     "El hombre que está ahí es mi jefe."
+    ],
+    [
+     "Das Buch, das ich lese, ist spannend.",
+     "El libro que leo es emocionante."
+    ],
+    [
+     "Die Frau, der ich helfe, ist alt.",
+     "La mujer a la que ayudo es mayor."
+    ],
+    [
+     "Der Film, den wir gesehen haben, war gut.",
+     "La película que vimos fue buena."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Der Mann, der ich kenne.",
+     "Der Mann, den ich kenne.",
+     "Es objeto directo: acusativo."
+    ],
+    [
+     "Das Kind, das spielt im Garten.",
+     "Das Kind, das im Garten spielt.",
+     "El verbo al final."
+    ]
+   ],
+   "related": [
+    "de-relativos-prep",
+    "de-subordinadas"
+   ]
+  },
+  {
+   "id": "de-relativos-prep",
+   "title": "Relativos con preposición y genitivo",
+   "level": "B2",
+   "summary": "mit dem, dessen, deren, wo.",
+   "when": [
+    "La preposición va delante del pronombre.",
+    "{Dessen} y {deren} significan «cuyo»."
+   ],
+   "form": [
+    [
+     "Preposición",
+     "{mit dem · in der · für die}"
+    ],
+    [
+     "Posesión",
+     "{dessen · deren}"
+    ],
+    [
+     "Lugar",
+     "{wo}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das ist der Kollege, mit dem ich arbeite.",
+     "Es el compañero con el que trabajo."
+    ],
+    [
+     "Die Stadt, in der ich wohne, ist klein.",
+     "La ciudad en la que vivo es pequeña."
+    ],
+    [
+     "Die Frau, deren Auto kaputt ist, wartet.",
+     "La mujer cuyo coche está averiado espera."
+    ],
+    [
+     "Der Ort, wo wir uns trafen.",
+     "El sitio donde nos conocimos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Der Freund, den ich mit reise.",
+     "Der Freund, mit dem ich reise.",
+     "La preposición no se deja al final."
+    ],
+    [
+     "Der Mann, sein Auto kaputt ist.",
+     "Der Mann, dessen Auto kaputt ist.",
+     "«Cuyo» es {dessen} o {deren}."
+    ]
+   ],
+   "related": [
+    "de-relativos",
+    "de-genitivo"
+   ]
+  },
+  {
+   "id": "de-lassen",
+   "title": "Lassen",
+   "level": "B1",
+   "summary": "Hacer que otro haga; dejar.",
+   "when": [
+    "{Lassen} + infinitivo: encargar algo.",
+    "También permitir o dejar en un sitio."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich lasse · du lässt · er lässt}"
+    ],
+    [
+     "Encargar",
+     "{Ich lasse das Auto reparieren.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich lasse mir die Haare schneiden.",
+     "Me corto el pelo (en la peluquería)."
+    ],
+    [
+     "Lass mich in Ruhe.",
+     "Déjame en paz."
+    ],
+    [
+     "Lass uns gehen!",
+     "¡Vámonos!"
+    ],
+    [
+     "Ich habe mein Handy zu Hause gelassen.",
+     "Me he dejado el móvil en casa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich mache das Auto reparieren.",
+     "Ich lasse das Auto reparieren.",
+     "«Hacer reparar» es {reparieren lassen}."
+    ],
+    [
+     "Ich lasse das Auto zu reparieren.",
+     "Ich lasse das Auto reparieren.",
+     "Sin {zu}."
+    ]
+   ],
+   "related": [
+    "de-orden-infinitivo"
+   ]
+  },
+  {
+   "id": "de-compuestos",
+   "title": "Las palabras compuestas",
+   "level": "B1",
+   "summary": "Varias palabras en una.",
+   "when": [
+    "El alemán une nombres; el último manda.",
+    "A veces se añade una {-s-} o una {-n-} en la unión."
+   ],
+   "form": [
+    [
+     "Ejemplo",
+     "{die Hand + der Schuh → der Handschuh}"
+    ],
+    [
+     "Con unión",
+     "{die Arbeit + die Zeit → die Arbeitszeit}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wo ist die Bushaltestelle?",
+     "¿Dónde está la parada del autobús?"
+    ],
+    [
+     "Ich brauche eine Fahrkarte.",
+     "Necesito un billete."
+    ],
+    [
+     "Die Kreditkarte ist abgelaufen.",
+     "La tarjeta de crédito ha caducado."
+    ],
+    [
+     "Er ist im Schlafzimmer.",
+     "Está en el dormitorio."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Die Bus Haltestelle.",
+     "Die Bushaltestelle.",
+     "Se escriben juntas."
+    ],
+    [
+     "Das Kreditkarte.",
+     "Die Kreditkarte.",
+     "Manda {die Karte}."
+    ]
+   ],
+   "related": [
+    "de-genero"
+   ]
+  }
+ ]
+}

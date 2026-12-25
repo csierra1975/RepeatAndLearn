@@ -1,0 +1,738 @@
+{
+ "id": "casos",
+ "name": "Los casos",
+ "summary": "nominativo, acusativo, dativo, genitivo y preposiciones",
+ "topics": [
+  {
+   "id": "de-nominativo",
+   "title": "El nominativo",
+   "level": "A1",
+   "summary": "El caso del sujeto.",
+   "when": [
+    "El sujeto va en nominativo.",
+    "También lo que sigue a {sein}, {werden} y {bleiben}."
+   ],
+   "form": [
+    [
+     "Pregunta",
+     "{Wer? Was?}"
+    ],
+    [
+     "Artículos",
+     "{der · die · das · die}"
+    ]
+   ],
+   "examples": [
+    [
+     "Der Kellner bringt die Karte.",
+     "El camarero trae la carta."
+    ],
+    [
+     "Das ist ein guter Wein.",
+     "Es un buen vino."
+    ],
+    [
+     "Wer kommt mit?",
+     "¿Quién viene?"
+    ],
+    [
+     "Er bleibt mein Freund.",
+     "Sigue siendo mi amigo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Das ist einen Hund.",
+     "Das ist ein Hund.",
+     "Tras {sein} va el nominativo."
+    ],
+    [
+     "Den Mann ist hier.",
+     "Der Mann ist hier.",
+     "El sujeto va en nominativo."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-acusativo"
+   ]
+  },
+  {
+   "id": "de-acusativo",
+   "title": "El acusativo",
+   "level": "A1",
+   "summary": "El objeto directo.",
+   "when": [
+    "Lo que recibe la acción va en acusativo.",
+    "Solo cambia el masculino: {den}, {einen}."
+   ],
+   "form": [
+    [
+     "Pregunta",
+     "{Wen? Was?}"
+    ],
+    [
+     "Artículos",
+     "{den · die · das · die}"
+    ],
+    [
+     "Pronombres",
+     "{mich · dich · ihn · sie · es · uns · euch}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich nehme den Fisch.",
+     "Tomo el pescado."
+    ],
+    [
+     "Haben Sie einen Stadtplan?",
+     "¿Tiene un plano?"
+    ],
+    [
+     "Ich sehe dich morgen.",
+     "Te veo mañana."
+    ],
+    [
+     "Wir brauchen ein Zimmer.",
+     "Necesitamos una habitación."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe ein Termin.",
+     "Ich habe einen Termin.",
+     "Masculino en acusativo: {einen}."
+    ],
+    [
+     "Ich liebe du.",
+     "Ich liebe dich.",
+     "El objeto toma la forma de acusativo."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-nominativo",
+    "de-dativo",
+    "de-prep-acusativo"
+   ]
+  },
+  {
+   "id": "de-dativo",
+   "title": "El dativo",
+   "level": "A2",
+   "summary": "A quién o para quién.",
+   "when": [
+    "El destinatario de la acción va en dativo.",
+    "En plural el nombre añade {-n}: {den Kindern}."
+   ],
+   "form": [
+    [
+     "Pregunta",
+     "{Wem?}"
+    ],
+    [
+     "Artículos",
+     "{dem · der · dem · den}"
+    ],
+    [
+     "Pronombres",
+     "{mir · dir · ihm · ihr · uns · euch · ihnen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich gebe dem Kind ein Eis.",
+     "Le doy un helado al niño."
+    ],
+    [
+     "Können Sie mir helfen?",
+     "¿Puede ayudarme?"
+    ],
+    [
+     "Das gehört meiner Mutter.",
+     "Esto es de mi madre."
+    ],
+    [
+     "Ich spiele mit den Kindern.",
+     "Juego con los niños."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich helfe dich.",
+     "Ich helfe dir.",
+     "{Helfen} pide dativo."
+    ],
+    [
+     "Mit die Kinder.",
+     "Mit den Kindern.",
+     "{Mit} pide dativo, y el plural añade {-n}."
+    ]
+   ],
+   "related": [
+    "de-acusativo",
+    "de-verbos-dativo",
+    "de-prep-dativo",
+    "de-orden-objetos"
+   ]
+  },
+  {
+   "id": "de-genitivo",
+   "title": "El genitivo",
+   "level": "B1",
+   "summary": "De quién es.",
+   "when": [
+    "Indica posesión o relación, sobre todo al escribir.",
+    "Al hablar se prefiere muchas veces {von} + dativo."
+   ],
+   "form": [
+    [
+     "Artículos",
+     "{des · der · des · der}"
+    ],
+    [
+     "Nombre masculino y neutro",
+     "{des Mannes · des Kindes · des Autos}"
+    ],
+    [
+     "Nombres propios",
+     "{Annas Wohnung}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das Auto meines Vaters ist alt.",
+     "El coche de mi padre es viejo."
+    ],
+    [
+     "Die Adresse der Firma ist neu.",
+     "La dirección de la empresa es nueva."
+    ],
+    [
+     "Am Ende des Monats.",
+     "A final de mes."
+    ],
+    [
+     "Das ist Peters Tasche.",
+     "Es el bolso de Peter."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Das Auto des Vater.",
+     "Das Auto des Vaters.",
+     "El masculino añade {-s} o {-es}."
+    ],
+    [
+     "Anna's Haus.",
+     "Annas Haus.",
+     "En alemán no lleva apóstrofo."
+    ]
+   ],
+   "related": [
+    "de-dativo",
+    "de-von",
+    "de-prep-genitivo"
+   ]
+  },
+  {
+   "id": "de-verbos-dativo",
+   "title": "Verbos con dativo",
+   "level": "A2",
+   "summary": "helfen, danken, gefallen…",
+   "when": [
+    "Algunos verbos piden dativo aunque en español no.",
+    "Conviene aprenderlos en bloque."
+   ],
+   "form": [
+    [
+     "Verbos",
+     "{helfen · danken · gefallen · gehören · passen · schmecken · antworten · gratulieren · folgen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich danke Ihnen.",
+     "Se lo agradezco."
+    ],
+    [
+     "Die Jacke passt mir.",
+     "La chaqueta me queda bien."
+    ],
+    [
+     "Schmeckt es dir?",
+     "¿Te gusta?"
+    ],
+    [
+     "Folgen Sie mir.",
+     "Sígame."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich danke Sie.",
+     "Ich danke Ihnen.",
+     "{Danken} pide dativo."
+    ],
+    [
+     "Ich gratuliere dich.",
+     "Ich gratuliere dir.",
+     "{Gratulieren} pide dativo."
+    ]
+   ],
+   "related": [
+    "de-dativo",
+    "de-gustar"
+   ]
+  },
+  {
+   "id": "de-gustar",
+   "title": "Decir lo que gusta",
+   "level": "A2",
+   "summary": "gern, mögen y gefallen.",
+   "when": [
+    "{Gern} acompaña a un verbo: {Ich lese gern}.",
+    "{Mögen} va con cosas y personas; {gefallen} con lo que agrada a la vista."
+   ],
+   "form": [
+    [
+     "Actividad",
+     "{Ich schwimme gern.}"
+    ],
+    [
+     "Cosa",
+     "{Ich mag Kaffee.}"
+    ],
+    [
+     "Impresión",
+     "{Die Stadt gefällt mir.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich koche gern.",
+     "Me gusta cocinar."
+    ],
+    [
+     "Magst du Fisch?",
+     "¿Te gusta el pescado?"
+    ],
+    [
+     "Das Hotel gefällt uns.",
+     "Nos gusta el hotel."
+    ],
+    [
+     "Ich trinke lieber Tee.",
+     "Prefiero beber té."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich gern schwimme.",
+     "Ich schwimme gern.",
+     "{Gern} va después del verbo."
+    ],
+    [
+     "Mir mag der Kaffee.",
+     "Ich mag Kaffee.",
+     "Con {mögen}, quien disfruta es el sujeto."
+    ]
+   ],
+   "related": [
+    "de-verbos-dativo",
+    "de-orden-infinitivo"
+   ]
+  },
+  {
+   "id": "de-prep-acusativo",
+   "title": "Preposiciones de acusativo",
+   "level": "A2",
+   "summary": "durch, für, gegen, ohne, um.",
+   "when": [
+    "Estas preposiciones van siempre con acusativo.",
+    "{Bis} también, normalmente sin artículo."
+   ],
+   "form": [
+    [
+     "Preposiciones",
+     "{durch · für · gegen · ohne · um · bis · entlang}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das ist für dich.",
+     "Es para ti."
+    ],
+    [
+     "Wir gehen durch den Park.",
+     "Atravesamos el parque."
+    ],
+    [
+     "Einen Kaffee ohne Zucker.",
+     "Un café sin azúcar."
+    ],
+    [
+     "Haben Sie etwas gegen Husten?",
+     "¿Tiene algo para la tos?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Für mir.",
+     "Für mich.",
+     "{Für} pide acusativo."
+    ],
+    [
+     "Ohne dem Hund.",
+     "Ohne den Hund.",
+     "{Ohne} pide acusativo."
+    ]
+   ],
+   "related": [
+    "de-acusativo",
+    "de-prep-dativo",
+    "de-prep-doble"
+   ]
+  },
+  {
+   "id": "de-prep-dativo",
+   "title": "Preposiciones de dativo",
+   "level": "A2",
+   "summary": "aus, bei, mit, nach, seit, von, zu.",
+   "when": [
+    "Van siempre con dativo.",
+    "Se contraen: {zum}, {zur}, {beim}, {vom}."
+   ],
+   "form": [
+    [
+     "Preposiciones",
+     "{aus · bei · mit · nach · seit · von · zu · gegenüber}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich fahre mit dem Bus.",
+     "Voy en autobús."
+    ],
+    [
+     "Wie komme ich zum Bahnhof?",
+     "¿Cómo llego a la estación?"
+    ],
+    [
+     "Er wohnt bei seinen Eltern.",
+     "Vive con sus padres."
+    ],
+    [
+     "Ich lerne seit einem Jahr Deutsch.",
+     "Aprendo alemán desde hace un año."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Mit der Auto.",
+     "Mit dem Auto.",
+     "{Auto} es neutro y {mit} pide dativo."
+    ],
+    [
+     "Ich gehe zu Hause.",
+     "Ich gehe nach Hause.",
+     "Hacia casa es {nach Hause}; en casa, {zu Hause}."
+    ]
+   ],
+   "related": [
+    "de-dativo",
+    "de-prep-acusativo",
+    "de-prep-doble"
+   ]
+  },
+  {
+   "id": "de-prep-doble",
+   "title": "Preposiciones de dos casos",
+   "level": "A2",
+   "summary": "Acusativo si hay movimiento, dativo si no.",
+   "when": [
+    "Si se va hacia un sitio, acusativo: {wohin?}",
+    "Si se está en un sitio, dativo: {wo?}"
+   ],
+   "form": [
+    [
+     "Preposiciones",
+     "{an · auf · hinter · in · neben · über · unter · vor · zwischen}"
+    ],
+    [
+     "Movimiento",
+     "{Ich gehe in die Küche.}"
+    ],
+    [
+     "Posición",
+     "{Ich bin in der Küche.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Stell die Tasche auf den Tisch.",
+     "Pon el bolso en la mesa."
+    ],
+    [
+     "Die Tasche ist auf dem Tisch.",
+     "El bolso está en la mesa."
+    ],
+    [
+     "Wir gehen ins Kino.",
+     "Vamos al cine."
+    ],
+    [
+     "Das Bild hängt an der Wand.",
+     "El cuadro está en la pared."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich bin in die Küche.",
+     "Ich bin in der Küche.",
+     "Sin movimiento hacia un sitio, dativo."
+    ],
+    [
+     "Ich gehe in dem Park.",
+     "Ich gehe in den Park.",
+     "Hacia dentro, acusativo."
+    ]
+   ],
+   "related": [
+    "de-acusativo",
+    "de-dativo",
+    "de-prep-lugar"
+   ]
+  },
+  {
+   "id": "de-prep-lugar",
+   "title": "Ir y estar en sitios",
+   "level": "A2",
+   "summary": "nach, zu, in, bei.",
+   "when": [
+    "Ciudades y países sin artículo: {nach}.",
+    "Edificios y personas: {zu}; dentro: {in}."
+   ],
+   "form": [
+    [
+     "Hacia",
+     "{nach Berlin · zum Arzt · ins Museum}"
+    ],
+    [
+     "En",
+     "{in Berlin · beim Arzt · im Museum}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich fliege nach Deutschland.",
+     "Vuelo a Alemania."
+    ],
+    [
+     "Ich muss zum Arzt.",
+     "Tengo que ir al médico."
+    ],
+    [
+     "Wir sind im Hotel.",
+     "Estamos en el hotel."
+    ],
+    [
+     "Er ist beim Friseur.",
+     "Está en la peluquería."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich fahre zu Berlin.",
+     "Ich fahre nach Berlin.",
+     "Con ciudades, {nach}."
+    ],
+    [
+     "Ich bin zu Arzt.",
+     "Ich bin beim Arzt.",
+     "Estar en casa de alguien es {bei}."
+    ]
+   ],
+   "related": [
+    "de-prep-doble",
+    "de-prep-dativo",
+    "de-paises"
+   ]
+  },
+  {
+   "id": "de-paises",
+   "title": "Países e idiomas",
+   "level": "A2",
+   "summary": "Cuáles llevan artículo.",
+   "when": [
+    "La mayoría de países no lleva artículo.",
+    "Algunos sí: {die Schweiz}, {die Türkei}, {die USA}."
+   ],
+   "form": [
+    [
+     "Sin artículo",
+     "{Spanien · Deutschland · Österreich}"
+    ],
+    [
+     "Con artículo",
+     "{die Schweiz · die Türkei · die Niederlande}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich komme aus Spanien.",
+     "Soy de España."
+    ],
+    [
+     "Sie lebt in der Schweiz.",
+     "Vive en Suiza."
+    ],
+    [
+     "Wir fliegen in die USA.",
+     "Volamos a Estados Unidos."
+    ],
+    [
+     "Sprechen Sie Spanisch?",
+     "¿Habla español?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich fahre nach die Schweiz.",
+     "Ich fahre in die Schweiz.",
+     "Con artículo se usa {in}."
+    ],
+    [
+     "Ich spreche deutsche.",
+     "Ich spreche Deutsch.",
+     "El idioma va con mayúscula y sin terminación."
+    ]
+   ],
+   "related": [
+    "de-prep-lugar",
+    "de-adjetivos-gentilicios"
+   ]
+  },
+  {
+   "id": "de-adjetivos-gentilicios",
+   "title": "Nacionalidades",
+   "level": "A2",
+   "summary": "Persona y adjetivo.",
+   "when": [
+    "La nacionalidad de una persona es un nombre.",
+    "El adjetivo va en minúscula."
+   ],
+   "form": [
+    [
+     "Hombre",
+     "{Spanier · Deutscher · Franzose}"
+    ],
+    [
+     "Mujer",
+     "{Spanierin · Deutsche · Französin}"
+    ],
+    [
+     "Adjetivo",
+     "{spanisch · deutsch · französisch}"
+    ]
+   ],
+   "examples": [
+    [
+     "Er ist Deutscher.",
+     "Es alemán."
+    ],
+    [
+     "Sie ist Spanierin.",
+     "Es española."
+    ],
+    [
+     "Ich mag die spanische Küche.",
+     "Me gusta la cocina española."
+    ],
+    [
+     "Das ist ein deutsches Auto.",
+     "Es un coche alemán."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er ist deutsch.",
+     "Er ist Deutscher.",
+     "De personas se usa el nombre."
+    ],
+    [
+     "Die Spanische Küche.",
+     "Die spanische Küche.",
+     "El adjetivo va en minúscula."
+    ]
+   ],
+   "related": [
+    "de-paises",
+    "de-adjetivos"
+   ]
+  },
+  {
+   "id": "de-preposiciones-tiempo",
+   "title": "Preposiciones de tiempo",
+   "level": "A2",
+   "summary": "um, am, im.",
+   "when": [
+    "{Um} para las horas, {am} para días, {im} para meses y estaciones.",
+    "Para una duración, {seit}, {für} o sin preposición."
+   ],
+   "form": [
+    [
+     "Hora",
+     "{um acht Uhr}"
+    ],
+    [
+     "Día",
+     "{am Montag}"
+    ],
+    [
+     "Mes",
+     "{im Juni}"
+    ],
+    [
+     "Desde hace",
+     "{seit zwei Jahren}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wir sehen uns am Freitag.",
+     "Nos vemos el viernes."
+    ],
+    [
+     "Im Sommer ist es heiß.",
+     "En verano hace calor."
+    ],
+    [
+     "Der Laden öffnet um neun.",
+     "La tienda abre a las nueve."
+    ],
+    [
+     "Ich war vor einer Woche dort.",
+     "Estuve allí hace una semana."
+    ]
+   ],
+   "mistakes": [
+    [
+     "In Montag.",
+     "Am Montag.",
+     "Con días, {am}."
+    ],
+    [
+     "Seit zwei Jahre.",
+     "Seit zwei Jahren.",
+     "{Seit} pide dativo."
+    ]
+   ],
+   "related": [
+    "de-numeros-hora",
+    "de-prep-dativo"
+   ]
+  }
+ ]
+}

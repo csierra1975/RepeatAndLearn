@@ -124,7 +124,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   transcriptionRoutes(app, speech);
   app.get<{ Querystring: { text: string; lang: Target } }>(
     '/api/grammar/match',
-    { schema: { querystring: { type: 'object', required: ['text'], properties: { text: { type: 'string', maxLength: 500 }, lang: { type: 'string', enum: ['en', 'fr'], default: 'en' } } } } },
+    { schema: { querystring: { type: 'object', required: ['text'], properties: { text: { type: 'string', maxLength: 500 }, lang: { type: 'string', enum: ['en', 'fr', 'de'], default: 'en' } } } } },
     async (request) => matchText(request.query.text, request.query.lang),
   );
   learningRoutes(app, db);

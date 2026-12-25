@@ -1,0 +1,2396 @@
+{
+ "blocks": {
+  "base": "Die Grundlagen",
+  "tiempos": "Die Zeiten",
+  "casos": "Die Fälle",
+  "modales": "Modalverben und Höflichkeit",
+  "preguntas": "Fragen und Verneinung",
+  "orden": "Die Wortstellung",
+  "condicional": "Bedingung und Konjunktiv II",
+  "estructuras": "Die Strukturen",
+  "enlazar": "Verbinden und nuancieren",
+  "errores": "Häufige Fehler",
+  "c1": "Fortgeschritten",
+  "c2": "Meisterschaft"
+ },
+ "topics": {
+  "de-sein": {
+   "title": "Das Verb „sein“",
+   "summary": "Ein einziges Verb für „ser“ und „estar“.",
+   "when": [
+    "Man sagt damit, wer jemand ist, wie es ihm geht und wo er ist.",
+    "„Sein“ ist sehr unregelmäßig: Man lernt es am besten auswendig."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich bin · du bist · er ist · wir sind · ihr seid · sie sind"
+    ],
+    [
+     "Präteritum",
+     "ich war · du warst · er war · wir waren · ihr wart · sie waren"
+    ],
+    [
+     "Partizip II",
+     "gewesen"
+    ]
+   ],
+   "why": [
+    "Berufe stehen ohne Artikel.",
+    "Bei Kälte und Wärme sagt man „mir ist“."
+   ]
+  },
+  "de-haben": {
+   "title": "Das Verb „haben“",
+   "summary": "Besitz und Hilfsverb der Vergangenheit.",
+   "when": [
+    "Man sagt damit, was man besitzt, und manche Empfindungen.",
+    "Außerdem ist es das Hilfsverb der meisten Verben im Perfekt."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich habe · du hast · er hat · wir haben · ihr habt · sie haben"
+    ],
+    [
+     "Präteritum",
+     "ich hatte · du hattest · er hatte · wir hatten · ihr hattet · sie hatten"
+    ],
+    [
+     "Partizip II",
+     "gehabt"
+    ]
+   ],
+   "why": [
+    "Das Alter sagt man mit „sein“.",
+    "Was man hat, steht im Akkusativ."
+   ]
+  },
+  "de-pronombres-sujeto": {
+   "title": "Die Personalpronomen",
+   "summary": "Wer etwas tut.",
+   "when": [
+    "Im Deutschen lässt man das Subjekt fast nie weg.",
+    "„Sie“ mit großem S ist die Höflichkeitsform."
+   ],
+   "form": [
+    [
+     "Singular",
+     "ich · du · er · sie · es"
+    ],
+    [
+     "Plural",
+     "wir · ihr · sie · Sie"
+    ]
+   ],
+   "why": [
+    "Das Subjekt darf nicht fehlen.",
+    "Das Pronomen richtet sich nach dem Genus, auch bei Sachen."
+   ]
+  },
+  "de-du-sie": {
+   "title": "Du oder Sie",
+   "summary": "Duzen und siezen.",
+   "when": [
+    "Man duzt Freunde, Familie und Kinder.",
+    "Man siezt fremde Erwachsene, in Geschäften und im formellen Beruf."
+   ],
+   "form": [
+    [
+     "Informell",
+     "du kommst · ihr kommt"
+    ],
+    [
+     "Höflich",
+     "Sie kommen"
+    ]
+   ],
+   "why": [
+    "„Sie“ und „du“ mischt man nicht: Zu „Sie“ gehört „Ihr“.",
+    "Das höfliche „Sie“ steht mit dem Verb im Plural."
+   ]
+  },
+  "de-articulos": {
+   "title": "Der, die, das",
+   "summary": "Die Artikel und die drei Genera.",
+   "when": [
+    "Jedes Nomen ist maskulin, feminin oder neutral.",
+    "Man lernt ein Nomen immer mit seinem Artikel."
+   ],
+   "form": [],
+   "why": [
+    "Wörter auf „-chen“ sind neutral.",
+    "Das Genus ist oft anders als im Spanischen."
+   ],
+   "table": {
+    "head": [
+     "Kasus",
+     "Maskulin",
+     "Feminin",
+     "Neutrum",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativ",
+      "der / ein",
+      "die / eine",
+      "das / ein",
+      "die"
+     ],
+     [
+      "Akkusativ",
+      "den / einen",
+      "die / eine",
+      "das / ein",
+      "die"
+     ],
+     [
+      "Dativ",
+      "dem / einem",
+      "der / einer",
+      "dem / einem",
+      "den"
+     ],
+     [
+      "Genitiv",
+      "des / eines",
+      "der / einer",
+      "des / eines",
+      "der"
+     ]
+    ]
+   }
+  },
+  "de-genero": {
+   "title": "Das Genus erkennen",
+   "summary": "Endungen, die helfen.",
+   "when": [
+    "Viele Endungen zeigen das Genus.",
+    "Bei Komposita bestimmt das letzte Wort das Genus."
+   ],
+   "form": [
+    [
+     "Feminin",
+     "-ung · -heit · -keit · -schaft · -ion · -tät"
+    ],
+    [
+     "Neutrum",
+     "-chen · -lein · -um · -ment"
+    ],
+    [
+     "Maskulin",
+     "-er (Personen) · -ling · -ismus"
+    ]
+   ],
+   "why": [
+    "Wörter auf „-ung“ sind feminin.",
+    "Das Kompositum schreibt man zusammen; das letzte Wort bestimmt das Genus."
+   ]
+  },
+  "de-plural": {
+   "title": "Der Plural",
+   "summary": "Mehrere Arten, ihn zu bilden.",
+   "when": [
+    "Es gibt keine einzige Regel: Man lernt jedes Nomen mit seinem Plural.",
+    "Im Plural ist der Artikel immer „die“."
+   ],
+   "form": [
+    [
+     "-e",
+     "der Tag → die Tage"
+    ],
+    [
+     "-er mit Umlaut",
+     "das Buch → die Bücher"
+    ],
+    [
+     "-(e)n",
+     "die Frau → die Frauen"
+    ],
+    [
+     "-s",
+     "das Auto → die Autos"
+    ],
+    [
+     "ohne Endung",
+     "das Fenster → die Fenster"
+    ]
+   ],
+   "why": [
+    "Das Plural-s haben nur wenige, vor allem Fremdwörter.",
+    "Währungen und Maße bleiben meist im Singular."
+   ]
+  },
+  "de-posesivos": {
+   "title": "Die Possessivartikel",
+   "summary": "Mein, dein, sein.",
+   "when": [
+    "Man dekliniert sie wie „ein“.",
+    "„Sein“ gehört zu „er“, „ihr“ zu „sie“."
+   ],
+   "form": [
+    [
+     "Singular",
+     "mein · dein · sein · ihr"
+    ],
+    [
+     "Plural",
+     "unser · euer · ihr · Ihr"
+    ]
+   ],
+   "why": [
+    "Bei femininen Nomen kommt „-e“ dazu.",
+    "Ist die Besitzerin eine Frau, heißt es „ihr“."
+   ]
+  },
+  "de-demostrativos": {
+   "title": "Dieser, jeder, welcher",
+   "summary": "Zeigen, verallgemeinern, fragen.",
+   "when": [
+    "Sie haben dieselben Endungen wie „der, die, das“.",
+    "Mündlich sagt man oft „der da“."
+   ],
+   "form": [
+    [
+     "Nah",
+     "dieser · diese · dieses"
+    ],
+    [
+     "Jeder",
+     "jeder · jede · jedes"
+    ],
+    [
+     "Frage",
+     "welcher · welche · welches"
+    ]
+   ],
+   "why": [
+    "Bei neutralen Nomen heißt es „dieses“.",
+    "„Jeder“ steht im Singular."
+   ]
+  },
+  "de-numeros-hora": {
+   "title": "Zahlen und Uhrzeit",
+   "summary": "Zählen und nach der Zeit fragen.",
+   "when": [
+    "Die Einer kommen vor den Zehnern: „einundzwanzig“.",
+    "„Halb neun“ ist 8.30 Uhr."
+   ],
+   "form": [
+    [
+     "Uhrzeit",
+     "Es ist drei Uhr."
+    ],
+    [
+     "Viertel",
+     "Viertel nach · Viertel vor"
+    ],
+    [
+     "Halb",
+     "halb neun"
+    ]
+   ],
+   "why": [
+    "„Halb“ zählt zur nächsten Stunde.",
+    "Zuerst der Einer, alles zusammen."
+   ]
+  },
+  "de-presente": {
+   "title": "Das Präsens",
+   "summary": "Endungen und Vokalwechsel.",
+   "when": [
+    "Für Gegenwart, Gewohnheiten und oft auch die Zukunft.",
+    "Manche Verben wechseln den Vokal bei „du“ und „er“."
+   ],
+   "form": [
+    [
+     "Regelmäßig",
+     "ich komme · du kommst · er kommt · wir kommen · ihr kommt · sie kommen"
+    ],
+    [
+     "a → ä",
+     "du fährst · er fährt"
+    ],
+    [
+     "e → i",
+     "du sprichst · er spricht"
+    ]
+   ],
+   "why": [
+    "„Sprechen“ wechselt von e zu i.",
+    "Es gibt keine Verlaufsform wie im Spanischen."
+   ]
+  },
+  "de-separables": {
+   "title": "Trennbare Verben",
+   "summary": "Die Vorsilbe geht ans Ende.",
+   "when": [
+    "Im Präsens und Imperativ wird die Vorsilbe getrennt.",
+    "Im Partizip steht „ge“ in der Mitte: „angekommen“."
+   ],
+   "form": [
+    [
+     "Vorsilben",
+     "ab- · an- · auf- · aus- · ein- · mit- · vor- · zu- · zurück-"
+    ],
+    [
+     "Präsens",
+     "Ich stehe um sieben auf."
+    ],
+    [
+     "Partizip II",
+     "aufgestanden"
+    ]
+   ],
+   "why": [
+    "Die Vorsilbe steht am Satzende.",
+    "„ge“ steht zwischen Vorsilbe und Verb."
+   ]
+  },
+  "de-imperativo": {
+   "title": "Der Imperativ",
+   "summary": "Bitten und auffordern.",
+   "when": [
+    "Für Anweisungen, Bitten und Ratschläge.",
+    "Mit „bitte“ klingt es viel freundlicher."
+   ],
+   "form": [
+    [
+     "Sie",
+     "Kommen Sie! Warten Sie!"
+    ],
+    [
+     "du",
+     "Komm! Warte! Nimm!"
+    ],
+    [
+     "ihr",
+     "Kommt! Wartet!"
+    ]
+   ],
+   "why": [
+    "Der Wechsel e → i bleibt im Imperativ.",
+    "Bei „du“ und „ihr“ steht kein Pronomen."
+   ]
+  },
+  "de-perfecto-haben": {
+   "title": "Das Perfekt mit „haben“",
+   "summary": "Die Vergangenheit beim Sprechen.",
+   "when": [
+    "Es ist die häufigste Vergangenheit im Gespräch.",
+    "„Haben“ steht an zweiter Stelle, das Partizip am Ende."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "haben + … + Partizip II"
+    ],
+    [
+     "Beispiel",
+     "Ich habe gestern gearbeitet."
+    ]
+   ],
+   "why": [
+    "Das Partizip steht am Ende.",
+    "Das konjugierte Verb steht an zweiter Stelle."
+   ]
+  },
+  "de-perfecto-sein": {
+   "title": "Das Perfekt mit „sein“",
+   "summary": "Bewegung und Veränderung.",
+   "when": [
+    "Bei Verben der Ortsveränderung.",
+    "Auch bei Zustandswechsel sowie bei „sein“ und „bleiben“."
+   ],
+   "form": [
+    [
+     "Bewegung",
+     "gegangen · gefahren · geflogen · gekommen"
+    ],
+    [
+     "Veränderung",
+     "aufgestanden · eingeschlafen · geworden"
+    ]
+   ],
+   "why": [
+    "Verben der Bewegung stehen mit „sein“.",
+    "„Bleiben“ bildet das Perfekt mit „sein“."
+   ]
+  },
+  "de-participio": {
+   "title": "Das Partizip II",
+   "summary": "So wird es gebildet.",
+   "when": [
+    "Regelmäßige Verben: „ge-…-t“; unregelmäßige meist „-en“.",
+    "Ohne „ge-“: Verben auf „-ieren“ und mit untrennbarer Vorsilbe."
+   ],
+   "form": [
+    [
+     "Regelmäßig",
+     "gemacht · gekauft"
+    ],
+    [
+     "Unregelmäßig",
+     "gesehen · geschrieben"
+    ],
+    [
+     "Ohne ge-",
+     "studiert · besucht · verstanden"
+    ]
+   ],
+   "why": [
+    "„be-, ver-, er-“ haben kein „ge“.",
+    "Verben auf „-ieren“ haben kein „ge“."
+   ]
+  },
+  "de-preterito": {
+   "title": "Das Präteritum",
+   "summary": "Die Vergangenheit beim Erzählen.",
+   "when": [
+    "Man benutzt es vor allem beim Schreiben und Erzählen.",
+    "Mündlich ist es bei „sein“, „haben“ und Modalverben üblich."
+   ],
+   "form": [
+    [
+     "Regelmäßig",
+     "ich machte · du machtest · er machte · wir machten"
+    ],
+    [
+     "Unregelmäßig",
+     "ich ging · du gingst · er ging · wir gingen"
+    ]
+   ],
+   "why": [
+    "„Gehen“ ist unregelmäßig.",
+    "Regelmäßige Verben bekommen „-te“."
+   ]
+  },
+  "de-futuro": {
+   "title": "Das Futur",
+   "summary": "„werden“ + Infinitiv oder einfach Präsens.",
+   "when": [
+    "Mit einer Zeitangabe reicht das Präsens.",
+    "„werden“ + Infinitiv für Versprechen und Vermutungen."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "werden + … + Infinitiv"
+    ],
+    [
+     "Präsens",
+     "ich werde · du wirst · er wird · wir werden"
+    ]
+   ],
+   "why": [
+    "„will“ heißt „querer“ und bildet kein Futur.",
+    "Der Infinitiv steht am Ende."
+   ]
+  },
+  "de-werden": {
+   "title": "Das Verb „werden“",
+   "summary": "Veränderung.",
+   "when": [
+    "Allein bedeutet es eine Veränderung.",
+    "Außerdem bildet es Futur und Passiv."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich werde · du wirst · er wird · wir werden · ihr werdet"
+    ],
+    [
+     "Perfekt",
+     "ich bin … geworden"
+    ]
+   ],
+   "why": [
+    "„bekommen“ heißt „recibir“.",
+    "Ein Hilfsverb reicht."
+   ]
+  },
+  "de-pluscuamperfecto": {
+   "title": "Das Plusquamperfekt",
+   "summary": "Vorzeitigkeit in der Vergangenheit.",
+   "when": [
+    "Für etwas, das vor etwas anderem Vergangenen geschah.",
+    "Man bildet es mit „hatte“ oder „war“ und Partizip II."
+   ],
+   "form": [
+    [
+     "Mit haben",
+     "ich hatte … gemacht"
+    ],
+    [
+     "Mit sein",
+     "ich war … gegangen"
+    ]
+   ],
+   "why": [
+    "Bei Bewegung benutzt man „sein“.",
+    "Nach „nachdem“ steht die Vorzeitigkeit."
+   ]
+  },
+  "de-futuro-perfecto": {
+   "title": "Das Futur II",
+   "summary": "Abgeschlossen in der Zukunft.",
+   "when": [
+    "Für etwas, das in der Zukunft abgeschlossen ist.",
+    "Oft drückt es eine Vermutung über die Vergangenheit aus."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "werden + Partizip II + haben / sein"
+    ],
+    [
+     "Vermutung",
+     "Er wird es vergessen haben."
+    ]
+   ],
+   "why": [
+    "Das Hilfsverb ist dasselbe wie im Perfekt.",
+    "„haben“ steht am Ende."
+   ]
+  },
+  "de-nominativo": {
+   "title": "Der Nominativ",
+   "summary": "Der Fall des Subjekts.",
+   "when": [
+    "Das Subjekt steht im Nominativ.",
+    "Auch nach „sein, werden, bleiben“."
+   ],
+   "form": [
+    [
+     "Frage",
+     "Wer? Was?"
+    ],
+    [
+     "Artikel",
+     "der · die · das · die"
+    ]
+   ],
+   "why": [
+    "Nach „sein“ steht der Nominativ.",
+    "Das Subjekt steht im Nominativ."
+   ]
+  },
+  "de-acusativo": {
+   "title": "Der Akkusativ",
+   "summary": "Das direkte Objekt.",
+   "when": [
+    "Das direkte Objekt steht im Akkusativ.",
+    "Nur das Maskulinum ändert sich: „den, einen“."
+   ],
+   "form": [
+    [
+     "Frage",
+     "Wen? Was?"
+    ],
+    [
+     "Artikel",
+     "den · die · das · die"
+    ],
+    [
+     "Pronomen",
+     "mich · dich · ihn · sie · es · uns · euch"
+    ]
+   ],
+   "why": [
+    "Maskulin im Akkusativ: „einen“.",
+    "Das Objekt steht im Akkusativ."
+   ]
+  },
+  "de-dativo": {
+   "title": "Der Dativ",
+   "summary": "Wem?",
+   "when": [
+    "Der Empfänger steht im Dativ.",
+    "Im Plural bekommt das Nomen ein „-n“."
+   ],
+   "form": [
+    [
+     "Frage",
+     "Wem?"
+    ],
+    [
+     "Artikel",
+     "dem · der · dem · den"
+    ],
+    [
+     "Pronomen",
+     "mir · dir · ihm · ihr · uns · euch · ihnen"
+    ]
+   ],
+   "why": [
+    "„helfen“ verlangt den Dativ.",
+    "„mit“ verlangt den Dativ."
+   ]
+  },
+  "de-genitivo": {
+   "title": "Der Genitiv",
+   "summary": "Wessen?",
+   "when": [
+    "Er zeigt Besitz oder Zugehörigkeit, vor allem schriftlich.",
+    "Mündlich sagt man oft „von“ + Dativ."
+   ],
+   "form": [
+    [
+     "Artikel",
+     "des · der · des · der"
+    ],
+    [
+     "Maskulin und Neutrum",
+     "des Mannes · des Kindes · des Autos"
+    ],
+    [
+     "Eigennamen",
+     "Annas Wohnung"
+    ]
+   ],
+   "why": [
+    "Maskulin bekommt „-s“ oder „-es“.",
+    "Im Deutschen steht kein Apostroph."
+   ]
+  },
+  "de-verbos-dativo": {
+   "title": "Verben mit Dativ",
+   "summary": "helfen, danken, gefallen …",
+   "when": [
+    "Manche Verben verlangen den Dativ.",
+    "Man lernt sie am besten zusammen."
+   ],
+   "form": [
+    [
+     "Verben",
+     "helfen · danken · gefallen · gehören · passen · schmecken · antworten · gratulieren · folgen"
+    ]
+   ],
+   "why": [
+    "„danken“ verlangt den Dativ.",
+    "„gratulieren“ verlangt den Dativ."
+   ]
+  },
+  "de-gustar": {
+   "title": "Vorlieben ausdrücken",
+   "summary": "gern, mögen und gefallen.",
+   "when": [
+    "„gern“ steht bei einem Verb.",
+    "„mögen“ bei Sachen und Personen, „gefallen“ beim Eindruck."
+   ],
+   "form": [
+    [
+     "Tätigkeit",
+     "Ich schwimme gern."
+    ],
+    [
+     "Sache",
+     "Ich mag Kaffee."
+    ],
+    [
+     "Eindruck",
+     "Die Stadt gefällt mir."
+    ]
+   ],
+   "why": [
+    "„gern“ steht nach dem Verb.",
+    "Bei „mögen“ ist die Person Subjekt."
+   ]
+  },
+  "de-prep-acusativo": {
+   "title": "Präpositionen mit Akkusativ",
+   "summary": "durch, für, gegen, ohne, um.",
+   "when": [
+    "Sie stehen immer mit dem Akkusativ.",
+    "„bis“ auch, meist ohne Artikel."
+   ],
+   "form": [
+    [
+     "Präpositionen",
+     "durch · für · gegen · ohne · um · bis · entlang"
+    ]
+   ],
+   "why": [
+    "„für“ verlangt den Akkusativ.",
+    "„ohne“ verlangt den Akkusativ."
+   ]
+  },
+  "de-prep-dativo": {
+   "title": "Präpositionen mit Dativ",
+   "summary": "aus, bei, mit, nach, seit, von, zu.",
+   "when": [
+    "Sie stehen immer mit dem Dativ.",
+    "Sie verschmelzen: „zum, zur, beim, vom“."
+   ],
+   "form": [
+    [
+     "Präpositionen",
+     "aus · bei · mit · nach · seit · von · zu · gegenüber"
+    ]
+   ],
+   "why": [
+    "„mit“ verlangt den Dativ.",
+    "Richtung: „nach Hause“; Ort: „zu Hause“."
+   ]
+  },
+  "de-prep-doble": {
+   "title": "Wechselpräpositionen",
+   "summary": "Wohin: Akkusativ. Wo: Dativ.",
+   "when": [
+    "Bei Richtung steht der Akkusativ: „wohin?“",
+    "Bei Position steht der Dativ: „wo?“"
+   ],
+   "form": [
+    [
+     "Präpositionen",
+     "an · auf · hinter · in · neben · über · unter · vor · zwischen"
+    ],
+    [
+     "Wohin?",
+     "Ich gehe in die Küche."
+    ],
+    [
+     "Wo?",
+     "Ich bin in der Küche."
+    ]
+   ],
+   "why": [
+    "Bei Position steht der Dativ.",
+    "Bei Richtung steht der Akkusativ."
+   ]
+  },
+  "de-prep-lugar": {
+   "title": "Orte und Richtungen",
+   "summary": "nach, zu, in, bei.",
+   "when": [
+    "Städte und Länder ohne Artikel: „nach“.",
+    "Gebäude und Personen: „zu“; hinein: „in“."
+   ],
+   "form": [
+    [
+     "Wohin?",
+     "nach Berlin · zum Arzt · ins Museum"
+    ],
+    [
+     "Wo?",
+     "in Berlin · beim Arzt · im Museum"
+    ]
+   ],
+   "why": [
+    "Bei Städten steht „nach“.",
+    "Aufenthalt bei Personen: „bei“."
+   ]
+  },
+  "de-paises": {
+   "title": "Länder und Sprachen",
+   "summary": "Welche einen Artikel haben.",
+   "when": [
+    "Die meisten Länder stehen ohne Artikel.",
+    "Einige haben einen Artikel."
+   ],
+   "form": [
+    [
+     "Ohne Artikel",
+     "Spanien · Deutschland · Österreich"
+    ],
+    [
+     "Mit Artikel",
+     "die Schweiz · die Türkei · die Niederlande"
+    ]
+   ],
+   "why": [
+    "Mit Artikel benutzt man „in“.",
+    "Sprachen schreibt man groß und ohne Endung."
+   ]
+  },
+  "de-adjetivos-gentilicios": {
+   "title": "Nationalitäten",
+   "summary": "Personen und Adjektive.",
+   "when": [
+    "Die Nationalität einer Person ist ein Nomen.",
+    "Das Adjektiv schreibt man klein."
+   ],
+   "form": [
+    [
+     "Mann",
+     "Spanier · Deutscher · Franzose"
+    ],
+    [
+     "Frau",
+     "Spanierin · Deutsche · Französin"
+    ],
+    [
+     "Adjektiv",
+     "spanisch · deutsch · französisch"
+    ]
+   ],
+   "why": [
+    "Bei Personen nimmt man das Nomen.",
+    "Adjektive schreibt man klein."
+   ]
+  },
+  "de-preposiciones-tiempo": {
+   "title": "Zeitpräpositionen",
+   "summary": "um, am, im.",
+   "when": [
+    "„um“ für Uhrzeiten, „am“ für Tage, „im“ für Monate und Jahreszeiten.",
+    "Für die Dauer: „seit“, „für“ oder ohne Präposition."
+   ],
+   "form": [
+    [
+     "Uhrzeit",
+     "um acht Uhr"
+    ],
+    [
+     "Tag",
+     "am Montag"
+    ],
+    [
+     "Monat",
+     "im Juni"
+    ],
+    [
+     "Seit",
+     "seit zwei Jahren"
+    ]
+   ],
+   "why": [
+    "Bei Tagen steht „am“.",
+    "„seit“ verlangt den Dativ."
+   ]
+  },
+  "de-orden-infinitivo": {
+   "title": "Die Satzklammer",
+   "summary": "Der Infinitiv steht am Ende.",
+   "when": [
+    "Das konjugierte Verb steht an Position zwei, der Infinitiv am Ende.",
+    "Alles andere steht dazwischen."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Ich muss morgen früh arbeiten."
+    ]
+   ],
+   "why": [
+    "Der Infinitiv steht am Ende.",
+    "Nach Modalverben steht kein „zu“."
+   ]
+  },
+  "de-koennen": {
+   "title": "Können",
+   "summary": "Fähigkeit und Möglichkeit.",
+   "when": [
+    "Für Fähigkeit und Möglichkeit.",
+    "Auch für Bitten."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich kann · du kannst · er kann · wir können · ihr könnt"
+    ],
+    [
+     "Präteritum",
+     "ich konnte"
+    ],
+    [
+     "Höflich",
+     "Könnten Sie …?"
+    ]
+   ],
+   "why": [
+    "Modalverben haben bei „er“ kein „-t“.",
+    "Ohne „zu“."
+   ]
+  },
+  "de-muessen": {
+   "title": "Müssen",
+   "summary": "Notwendigkeit.",
+   "when": [
+    "Für Pflicht und Notwendigkeit.",
+    "„nicht müssen“ heißt „es ist nicht nötig“."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich muss · du musst · er muss · wir müssen · ihr müsst"
+    ],
+    [
+     "Präteritum",
+     "ich musste"
+    ]
+   ],
+   "why": [
+    "Ein Verbot heißt „nicht dürfen“.",
+    "Bei „er“ ohne „-t“."
+   ]
+  },
+  "de-duerfen": {
+   "title": "Dürfen",
+   "summary": "Erlaubnis und Verbot.",
+   "when": [
+    "Um Erlaubnis zu bitten und zu geben.",
+    "Mit „nicht“ ein Verbot."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich darf · du darfst · er darf · wir dürfen · ihr dürft"
+    ],
+    [
+     "Präteritum",
+     "ich durfte"
+    ]
+   ],
+   "why": [
+    "Für ein Verbot „nicht dürfen“.",
+    "Bei „er“ ohne „-t“."
+   ]
+  },
+  "de-wollen": {
+   "title": "Wollen",
+   "summary": "Wunsch und Absicht.",
+   "when": [
+    "Für Pläne und Absichten.",
+    "Bei Bitten klingt es direkt: besser „ich möchte“."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich will · du willst · er will · wir wollen · ihr wollt"
+    ],
+    [
+     "Präteritum",
+     "ich wollte"
+    ]
+   ],
+   "why": [
+    "Höflicher ist „möchte“.",
+    "Bei „er“ ohne „-t“."
+   ]
+  },
+  "de-moechten": {
+   "title": "Ich möchte",
+   "summary": "Höflich bestellen.",
+   "when": [
+    "Es drückt einen höflichen Wunsch aus.",
+    "Mit Nomen oder Infinitiv."
+   ],
+   "form": [
+    [
+     "Formen",
+     "ich möchte · du möchtest · er möchte · wir möchten · ihr möchtet"
+    ]
+   ],
+   "why": [
+    "Ohne „zu“.",
+    "Bei „er“ ohne „-t“."
+   ]
+  },
+  "de-sollen": {
+   "title": "Sollen",
+   "summary": "Auftrag und Rat.",
+   "when": [
+    "Für Aufträge und Erwartungen anderer.",
+    "„solltest“ gibt einen Rat."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich soll · du sollst · er soll · wir sollen · ihr sollt"
+    ],
+    [
+     "Rat",
+     "du solltest"
+    ]
+   ],
+   "why": [
+    "Ohne „zu“.",
+    "Ein eigener Rat steht mit „solltest“."
+   ]
+  },
+  "de-cortesia": {
+   "title": "Höfliche Bitten",
+   "summary": "würde, könnte, hätte.",
+   "when": [
+    "Der Konjunktiv II macht Bitten höflich.",
+    "Man fügt „bitte“ und eventuell „Entschuldigung“ hinzu."
+   ],
+   "form": [
+    [
+     "Können",
+     "Könnten Sie …?"
+    ],
+    [
+     "Haben",
+     "Hätten Sie …?"
+    ],
+    [
+     "Würde",
+     "Würden Sie …?"
+    ]
+   ],
+   "why": [
+    "Der Imperativ allein klingt unfreundlich.",
+    "Beim Bestellen „hätte gern“."
+   ]
+  },
+  "de-es-gibt": {
+   "title": "Es gibt",
+   "summary": "Etwas ist vorhanden.",
+   "when": [
+    "Man sagt damit, dass etwas existiert.",
+    "Danach steht der Akkusativ."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "es gibt"
+    ],
+    [
+     "Präteritum",
+     "es gab"
+    ]
+   ],
+   "why": [
+    "Danach steht der Akkusativ.",
+    "Immer „es gibt“."
+   ]
+  },
+  "de-preguntas-si-no": {
+   "title": "Ja-Nein-Fragen",
+   "summary": "Das Verb steht vorn.",
+   "when": [
+    "Das konjugierte Verb steht am Anfang.",
+    "Auf eine negative Frage antwortet man mit „doch“."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Verb + Subjekt + …?"
+    ],
+    [
+     "Antworten",
+     "ja · nein · doch"
+    ]
+   ],
+   "why": [
+    "Das Verb steht einfach vorn.",
+    "Widerspruch gegen „nicht/kein“: „doch“."
+   ]
+  },
+  "de-preguntas-w": {
+   "title": "W-Fragen",
+   "summary": "wer, was, wo, wann, wie, warum.",
+   "when": [
+    "Das Fragewort steht vorn, das Verb an zweiter Stelle.",
+    "„wo“ fragt nach dem Ort, „wohin“ nach dem Ziel, „woher“ nach der Herkunft."
+   ],
+   "form": [
+    [
+     "Person",
+     "wer · wen · wem"
+    ],
+    [
+     "Ort",
+     "wo · wohin · woher"
+    ],
+    [
+     "Andere",
+     "was · wann · wie · warum · wie viel · wie lange"
+    ]
+   ],
+   "why": [
+    "Das Verb steht an zweiter Stelle.",
+    "„wer“ ist eine Person, „wo“ ein Ort."
+   ]
+  },
+  "de-preguntas-preposicion": {
+   "title": "Fragen mit Präposition",
+   "summary": "worauf, womit, mit wem.",
+   "when": [
+    "Bei Sachen: „wo(r)-“ + Präposition.",
+    "Bei Personen: Präposition + „wem/wen“."
+   ],
+   "form": [
+    [
+     "Sachen",
+     "worauf · womit · wovon · woran"
+    ],
+    [
+     "Personen",
+     "auf wen · mit wem · von wem"
+    ]
+   ],
+   "why": [
+    "Die Präposition bleibt nicht am Ende.",
+    "Bei Personen „mit wem“."
+   ]
+  },
+  "de-negacion-kein": {
+   "title": "Verneinung mit „kein“",
+   "summary": "Vor Nomen.",
+   "when": [
+    "„kein“ verneint Nomen mit „ein“ oder ohne Artikel.",
+    "Man dekliniert es wie „ein“, auch im Plural."
+   ],
+   "form": [
+    [
+     "Formen",
+     "kein · keine · keinen · keinem"
+    ]
+   ],
+   "why": [
+    "Aus „nicht ein“ wird „kein“.",
+    "„Zeit“ ist feminin."
+   ]
+  },
+  "de-negacion-nicht": {
+   "title": "Verneinung mit „nicht“",
+   "summary": "Die Stellung.",
+   "when": [
+    "„nicht“ verneint Verben, Adjektive und bestimmte Nomen.",
+    "Meist am Ende, aber vor Adjektiven, Ortsangaben und dem zweiten Verb."
+   ],
+   "form": [
+    [
+     "Satz",
+     "Ich komme nicht."
+    ],
+    [
+     "Adjektiv",
+     "Das ist nicht teuer."
+    ],
+    [
+     "Ort",
+     "Er ist nicht hier."
+    ]
+   ],
+   "why": [
+    "„nicht“ steht nach dem Verb.",
+    "„kein“ steht nur bei Nomen."
+   ]
+  },
+  "de-negacion-otros": {
+   "title": "Nie, nichts, niemand",
+   "summary": "Weitere Verneinungen.",
+   "when": [
+    "Ein Negationswort genügt.",
+    "„noch nicht“ und „nicht mehr“."
+   ],
+   "form": [
+    [
+     "Wörter",
+     "nie · nichts · niemand · nirgends"
+    ],
+    [
+     "Zeit",
+     "noch nicht · nicht mehr"
+    ]
+   ],
+   "why": [
+    "Keine doppelte Verneinung.",
+    "„nie“ genügt."
+   ]
+  },
+  "de-verbo-segundo": {
+   "title": "Das Verb an zweiter Stelle",
+   "summary": "Die wichtigste Regel.",
+   "when": [
+    "Im Hauptsatz steht das konjugierte Verb an zweiter Stelle.",
+    "Beginnt man anders, steht das Subjekt hinter dem Verb."
+   ],
+   "form": [
+    [
+     "Subjekt zuerst",
+     "Ich komme morgen."
+    ],
+    [
+     "Zeit zuerst",
+     "Morgen komme ich."
+    ]
+   ],
+   "why": [
+    "Das Verb steht an zweiter Stelle.",
+    "Das Subjekt folgt dem Verb."
+   ]
+  },
+  "de-subordinadas": {
+   "title": "Nebensätze",
+   "summary": "Das Verb steht am Ende.",
+   "when": [
+    "Nach „weil, dass, wenn, ob“ steht das Verb am Ende.",
+    "Vor dem Nebensatz steht ein Komma."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "…, weil ich keine Zeit habe."
+    ],
+    [
+     "Nebensatz zuerst",
+     "Wenn ich Zeit habe, komme ich."
+    ]
+   ],
+   "why": [
+    "Das Verb steht am Ende.",
+    "Danach beginnt der Hauptsatz mit dem Verb."
+   ]
+  },
+  "de-weil-denn": {
+   "title": "Weil, denn, deshalb",
+   "summary": "Grund und Folge.",
+   "when": [
+    "„weil“: Verb am Ende; „denn“: normale Stellung.",
+    "Nach „deshalb“ folgt direkt das Verb."
+   ],
+   "form": [
+    [
+     "weil",
+     "…, weil ich müde bin."
+    ],
+    [
+     "denn",
+     "…, denn ich bin müde."
+    ],
+    [
+     "deshalb",
+     "…, deshalb gehe ich ins Bett."
+    ]
+   ],
+   "why": [
+    "„denn“ ändert die Stellung nicht.",
+    "Nach „deshalb“ steht das Verb."
+   ]
+  },
+  "de-dass": {
+   "title": "Dass",
+   "summary": "Inhaltssätze.",
+   "when": [
+    "Er leitet ein, was man denkt, sagt oder fühlt.",
+    "„dass“ mit zwei s; „das“ ist Artikel oder Pronomen."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Ich hoffe, dass du kommst."
+    ]
+   ],
+   "why": [
+    "Die Konjunktion schreibt man mit „ss“.",
+    "Das Verb steht am Ende."
+   ]
+  },
+  "de-preguntas-indirectas": {
+   "title": "Indirekte Fragen",
+   "summary": "Wissen Sie, wo …?",
+   "when": [
+    "Es sind Nebensätze mit dem Verb am Ende.",
+    "Ja-Nein-Fragen werden mit „ob“ eingeleitet."
+   ],
+   "form": [
+    [
+     "Mit W-Wort",
+     "Wissen Sie, wo der Bahnhof ist?"
+    ],
+    [
+     "Mit ob",
+     "Ich frage, ob es frei ist."
+    ]
+   ],
+   "why": [
+    "Das Verb steht am Ende.",
+    "Nach dem Zeitpunkt fragt man mit „wann“."
+   ]
+  },
+  "de-temporales": {
+   "title": "Temporale Nebensätze",
+   "summary": "wenn, als, während, bevor, nachdem.",
+   "when": [
+    "„als“ für einmal in der Vergangenheit, „wenn“ sonst.",
+    "„wann“ nur in Fragen."
+   ],
+   "form": [
+    [
+     "Einmal früher",
+     "als"
+    ],
+    [
+     "Immer wenn",
+     "wenn"
+    ],
+    [
+     "Andere",
+     "während · bevor · nachdem · bis · seit"
+    ]
+   ],
+   "why": [
+    "Einmal in der Vergangenheit: „als“.",
+    "„wann“ ist ein Fragewort."
+   ]
+  },
+  "de-zu-infinitivo": {
+   "title": "Infinitiv mit „zu“",
+   "summary": "Es ist schwer, … zu lernen.",
+   "when": [
+    "Nach vielen Verben, Adjektiven und Nomen steht „zu“ + Infinitiv.",
+    "Bei trennbaren Verben steht „zu“ in der Mitte."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Ich versuche, früh zu kommen."
+    ],
+    [
+     "Trennbar",
+     "Vergiss nicht anzurufen."
+    ]
+   ],
+   "why": [
+    "Hier braucht man „zu“.",
+    "„zu“ steht nach der Vorsilbe."
+   ]
+  },
+  "de-um-zu": {
+   "title": "Um … zu, ohne … zu",
+   "summary": "Zweck und fehlende Handlung.",
+   "when": [
+    "„um … zu“ drückt den Zweck aus, bei gleichem Subjekt.",
+    "„ohne … zu“ und „anstatt … zu“."
+   ],
+   "form": [
+    [
+     "Zweck",
+     "um … zu"
+    ],
+    [
+     "Ohne",
+     "ohne … zu"
+    ]
+   ],
+   "why": [
+    "Zweck: „um … zu“.",
+    "Der Infinitiv steht am Ende."
+   ]
+  },
+  "de-damit": {
+   "title": "Damit",
+   "summary": "Zweck mit anderem Subjekt.",
+   "when": [
+    "Man benutzt es bei verschiedenen Subjekten.",
+    "Das Verb steht am Ende, ohne Konjunktiv."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "…, damit du es verstehst."
+    ]
+   ],
+   "why": [
+    "Bei anderem Subjekt „damit“.",
+    "Das Verb steht am Ende."
+   ]
+  },
+  "de-orden-objetos": {
+   "title": "Zwei Objekte",
+   "summary": "Dativ und Akkusativ.",
+   "when": [
+    "Bei zwei Nomen steht der Dativ zuerst.",
+    "Bei zwei Pronomen steht der Akkusativ zuerst."
+   ],
+   "form": [
+    [
+     "Nomen",
+     "Ich gebe dem Mann den Schlüssel."
+    ],
+    [
+     "Pronomen",
+     "Ich gebe ihn ihm."
+    ]
+   ],
+   "why": [
+    "Bei Pronomen zuerst der Akkusativ.",
+    "Bei Nomen zuerst der Dativ."
+   ]
+  },
+  "de-orden-complementos": {
+   "title": "Temporal, kausal, modal, lokal",
+   "summary": "Die Reihenfolge im Mittelfeld.",
+   "when": [
+    "Üblich ist: wann, warum, wie, wo.",
+    "Zur Betonung kann man umstellen."
+   ],
+   "form": [
+    [
+     "Reihenfolge",
+     "Ich fahre heute mit dem Zug nach Köln."
+    ]
+   ],
+   "why": [
+    "Zeit vor Ort.",
+    "Zuerst „wann“."
+   ]
+  },
+  "de-si-presente": {
+   "title": "Reale Bedingung",
+   "summary": "Wenn es regnet, bleibe ich.",
+   "when": [
+    "Für mögliche Bedingungen im Präsens.",
+    "Im „wenn“-Satz steht das Verb am Ende."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Wenn …, (dann) + Verb …"
+    ]
+   ],
+   "why": [
+    "„ob“ ist keine Bedingung.",
+    "Der Hauptsatz beginnt mit dem Verb."
+   ]
+  },
+  "de-konjunktiv-ii": {
+   "title": "Der Konjunktiv II",
+   "summary": "Irreales: wäre, hätte, würde.",
+   "when": [
+    "Für Irreales, Wünsche und Höflichkeit.",
+    "Die meisten Verben benutzen „würde“ + Infinitiv."
+   ],
+   "form": [
+    [
+     "sein",
+     "ich wäre · du wärst · er wäre"
+    ],
+    [
+     "haben",
+     "ich hätte · du hättest · er hätte"
+    ],
+    [
+     "Modalverben",
+     "könnte · müsste · dürfte · sollte"
+    ],
+    [
+     "Andere",
+     "würde + Infinitiv"
+    ]
+   ],
+   "why": [
+    "„sein“ und „haben“ haben eigene Formen.",
+    "Irreales steht in beiden Teilen im Konjunktiv II."
+   ]
+  },
+  "de-si-irreal": {
+   "title": "Irreale Bedingung",
+   "summary": "Wenn ich Zeit hätte …",
+   "when": [
+    "Für vorgestellte oder unwahrscheinliche Situationen.",
+    "Beide Teile stehen im Konjunktiv II."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Wenn ich … hätte, würde ich …"
+    ]
+   ],
+   "why": [
+    "Bei „haben“ sagt man „hätte“.",
+    "Irreal: „wäre“."
+   ]
+  },
+  "de-si-pasado": {
+   "title": "Irreal in der Vergangenheit",
+   "summary": "Wenn ich das gewusst hätte …",
+   "when": [
+    "Für etwas, das man nicht mehr ändern kann.",
+    "Mit „hätte“ oder „wäre“ und Partizip II."
+   ],
+   "form": [
+    [
+     "Bildung",
+     "Wenn ich … gewusst hätte, wäre ich … gekommen."
+    ]
+   ],
+   "why": [
+    "Das Hilfsverb steht am Ende.",
+    "Vergangenheit: „wäre“ oder „hätte“."
+   ]
+  },
+  "de-deseos": {
+   "title": "Wunschsätze",
+   "summary": "Wenn … doch nur …!",
+   "when": [
+    "Mit „doch, nur, bloß“.",
+    "„wenn“ kann wegfallen."
+   ],
+   "form": [
+    [
+     "Mit wenn",
+     "Wenn ich nur mehr Zeit hätte!"
+    ],
+    [
+     "Ohne wenn",
+     "Hätte ich nur mehr Zeit!"
+    ]
+   ],
+   "why": [
+    "Wünsche stehen im Konjunktiv II.",
+    "Das Subjekt folgt dem Verb."
+   ]
+  },
+  "de-konjunktiv-consejos": {
+   "title": "Rat und Vorschlag",
+   "summary": "Du solltest, wir könnten.",
+   "when": [
+    "Der Konjunktiv II macht Ratschläge sanft.",
+    "„Wie wäre es mit …?“ macht einen Vorschlag."
+   ],
+   "form": [
+    [
+     "Rat",
+     "Du solltest …"
+    ],
+    [
+     "Vorschlag",
+     "Wir könnten …"
+    ],
+    [
+     "Angebot",
+     "Wie wäre es mit …?"
+    ]
+   ],
+   "why": [
+    "Für Vorschläge „wäre“.",
+    "„sollst“ klingt wie ein Befehl."
+   ]
+  },
+  "de-reflexivos": {
+   "title": "Reflexive Verben",
+   "summary": "sich freuen, sich setzen.",
+   "when": [
+    "Das Reflexivpronomen richtet sich nach dem Subjekt.",
+    "Mit zweitem Objekt steht der Dativ."
+   ],
+   "form": [
+    [
+     "Akkusativ",
+     "mich · dich · sich · uns · euch · sich"
+    ],
+    [
+     "Dativ",
+     "mir · dir · sich · uns · euch · sich"
+    ]
+   ],
+   "why": [
+    "Zu „ich“ gehört „mich“.",
+    "Mit Objekt steht der Dativ."
+   ]
+  },
+  "de-adjetivos": {
+   "title": "Adjektivendungen",
+   "summary": "Mit bestimmtem und unbestimmtem Artikel.",
+   "when": [
+    "Vor einem Nomen bekommt das Adjektiv eine Endung.",
+    "Nach „sein“ hat es keine Endung."
+   ],
+   "form": [],
+   "why": [
+    "Das Adjektiv zeigt das Genus.",
+    "Nach „sein“ ohne Endung."
+   ],
+   "table": {
+    "head": [
+     "Kasus",
+     "Maskulin",
+     "Feminin",
+     "Neutrum",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nom. mit der",
+      "der gute",
+      "die gute",
+      "das gute",
+      "die guten"
+     ],
+     [
+      "Nom. mit ein",
+      "ein guter",
+      "eine gute",
+      "ein gutes",
+      "keine guten"
+     ],
+     [
+      "Akkusativ",
+      "den guten",
+      "die gute",
+      "das gute",
+      "die guten"
+     ],
+     [
+      "Dativ",
+      "dem guten",
+      "der guten",
+      "dem guten",
+      "den guten"
+     ]
+    ]
+   }
+  },
+  "de-adjetivos-fuerte": {
+   "title": "Adjektive ohne Artikel",
+   "summary": "guter Wein, kaltes Wasser.",
+   "when": [
+    "Ohne Artikel übernimmt das Adjektiv dessen Endung.",
+    "Häufig bei Essen, Stoffen und Grüßen."
+   ],
+   "form": [
+    [
+     "Nominativ",
+     "guter · gute · gutes · gute"
+    ],
+    [
+     "Akkusativ",
+     "guten · gute · gutes · gute"
+    ],
+    [
+     "Dativ",
+     "gutem · guter · gutem · guten"
+    ]
+   ],
+   "why": [
+    "„Tag“ steht im Akkusativ.",
+    "Dativ feminin: „-er“."
+   ]
+  },
+  "de-comparativo": {
+   "title": "Der Komparativ",
+   "summary": "Mehr, weniger, gleich.",
+   "when": [
+    "Man hängt „-er“ an, oft mit Umlaut.",
+    "Ungleich: „als“; gleich: „so … wie“."
+   ],
+   "form": [
+    [
+     "Regelmäßig",
+     "klein → kleiner"
+    ],
+    [
+     "Mit Umlaut",
+     "alt → älter · groß → größer"
+    ],
+    [
+     "Unregelmäßig",
+     "gut → besser · viel → mehr · gern → lieber"
+    ]
+   ],
+   "why": [
+    "Man steigert nicht mit „mehr“.",
+    "Bei Ungleichheit „als“."
+   ]
+  },
+  "de-superlativo": {
+   "title": "Der Superlativ",
+   "summary": "Am meisten.",
+   "when": [
+    "„am …sten“ allein, „der …ste“ vor Nomen.",
+    "Nach t, d, s, z: „-esten“."
+   ],
+   "form": [
+    [
+     "Allein",
+     "am schnellsten"
+    ],
+    [
+     "Mit Nomen",
+     "der schnellste Zug"
+    ],
+    [
+     "Unregelmäßig",
+     "am besten · am meisten · am liebsten · am nächsten"
+    ]
+   ],
+   "why": [
+    "Vor Nomen ohne „am“.",
+    "„gut“ ist unregelmäßig."
+   ]
+  },
+  "de-pasiva": {
+   "title": "Das Passiv",
+   "summary": "werden + Partizip II.",
+   "when": [
+    "Wichtig ist die Handlung, nicht der Täter.",
+    "Der Täter steht mit „von“ + Dativ."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "Das Haus wird gebaut."
+    ],
+    [
+     "Präteritum",
+     "Das Haus wurde gebaut."
+    ],
+    [
+     "Perfekt",
+     "Das Haus ist gebaut worden."
+    ]
+   ],
+   "why": [
+    "Im Passiv heißt es „worden“.",
+    "Mittel: „durch“."
+   ]
+  },
+  "de-pasiva-estado": {
+   "title": "Zustandspassiv",
+   "summary": "sein + Partizip II.",
+   "when": [
+    "Es beschreibt das Ergebnis.",
+    "„Die Tür ist geschlossen“: Sie ist zu."
+   ],
+   "form": [
+    [
+     "Vorgang",
+     "Die Tür wird geschlossen."
+    ],
+    [
+     "Zustand",
+     "Die Tür ist geschlossen."
+    ]
+   ],
+   "why": [
+    "Zustände stehen mit „sein“.",
+    "Man sagt „ich bin geboren“."
+   ]
+  },
+  "de-relativos": {
+   "title": "Relativsätze",
+   "summary": "der, die, das als Relativpronomen.",
+   "when": [
+    "Genus vom Nomen, Kasus von der Funktion.",
+    "Das Verb steht am Ende."
+   ],
+   "form": [
+    [
+     "Nominativ",
+     "der · die · das · die"
+    ],
+    [
+     "Akkusativ",
+     "den · die · das · die"
+    ],
+    [
+     "Dativ",
+     "dem · der · dem · denen"
+    ]
+   ],
+   "why": [
+    "Objekt: Akkusativ.",
+    "Das Verb steht am Ende."
+   ]
+  },
+  "de-relativos-prep": {
+   "title": "Relativsätze mit Präposition",
+   "summary": "mit dem, dessen, deren, wo.",
+   "when": [
+    "Die Präposition steht vor dem Pronomen.",
+    "„dessen“ und „deren“ zeigen Besitz."
+   ],
+   "form": [
+    [
+     "Präposition",
+     "mit dem · in der · für die"
+    ],
+    [
+     "Besitz",
+     "dessen · deren"
+    ],
+    [
+     "Ort",
+     "wo"
+    ]
+   ],
+   "why": [
+    "Die Präposition steht vorn.",
+    "Besitz: „dessen/deren“."
+   ]
+  },
+  "de-lassen": {
+   "title": "Lassen",
+   "summary": "Veranlassen und erlauben.",
+   "when": [
+    "„lassen“ + Infinitiv: etwas veranlassen.",
+    "Auch erlauben oder zurücklassen."
+   ],
+   "form": [
+    [
+     "Präsens",
+     "ich lasse · du lässt · er lässt"
+    ],
+    [
+     "Auftrag",
+     "Ich lasse das Auto reparieren."
+    ]
+   ],
+   "why": [
+    "Veranlassen: „lassen“.",
+    "Ohne „zu“."
+   ]
+  },
+  "de-compuestos": {
+   "title": "Komposita",
+   "summary": "Zusammengesetzte Wörter.",
+   "when": [
+    "Das letzte Wort ist das Grundwort.",
+    "Manchmal steht ein Fugen-s oder Fugen-n."
+   ],
+   "form": [
+    [
+     "Beispiel",
+     "die Hand + der Schuh → der Handschuh"
+    ],
+    [
+     "Mit Fuge",
+     "die Arbeit + die Zeit → die Arbeitszeit"
+    ]
+   ],
+   "why": [
+    "Man schreibt sie zusammen.",
+    "„die Karte“ bestimmt das Genus."
+   ]
+  },
+  "de-conectores": {
+   "title": "Und, aber, oder, sondern",
+   "summary": "Sätze verbinden.",
+   "when": [
+    "Diese Konjunktionen zählen nicht als Position.",
+    "„sondern“ korrigiert eine Verneinung."
+   ],
+   "form": [
+    [
+     "Konjunktionen",
+     "und · oder · aber · denn · sondern"
+    ]
+   ],
+   "why": [
+    "Nach „aber“ normale Stellung.",
+    "Korrektur: „sondern“."
+   ]
+  },
+  "de-conectores-avanzados": {
+   "title": "Konnektoren",
+   "summary": "außerdem, trotzdem, dagegen, also.",
+   "when": [
+    "Sie stehen an Position eins, dann folgt das Verb.",
+    "Sie gliedern einen Text."
+   ],
+   "form": [
+    [
+     "Ergänzen",
+     "außerdem · zudem"
+    ],
+    [
+     "Gegensatz",
+     "trotzdem · dagegen · jedoch"
+    ],
+    [
+     "Folge",
+     "also · daher · deshalb"
+    ]
+   ],
+   "why": [
+    "Danach folgt das Verb.",
+    "„also“ bedeutet Folge."
+   ]
+  },
+  "de-concesivas": {
+   "title": "Konzessive Sätze",
+   "summary": "obwohl und trotz.",
+   "when": [
+    "„obwohl“: Nebensatz.",
+    "„trotz“ steht mit dem Genitiv."
+   ],
+   "form": [
+    [
+     "Satz",
+     "obwohl es regnet"
+    ],
+    [
+     "Nomen",
+     "trotz des Regens"
+    ]
+   ],
+   "why": [
+    "Das Verb steht am Ende.",
+    "„trotzdem“ ist kein Nebensatz."
+   ]
+  },
+  "de-particulas": {
+   "title": "Modalpartikeln",
+   "summary": "doch, mal, ja, denn.",
+   "when": [
+    "Sie ändern die Bedeutung nicht, aber den Ton.",
+    "Sie klingen natürlich."
+   ],
+   "form": [
+    [
+     "Abschwächen",
+     "mal"
+    ],
+    [
+     "Drängen",
+     "doch"
+    ],
+    [
+     "Interesse",
+     "denn"
+    ],
+    [
+     "Bekanntes",
+     "ja"
+    ]
+   ],
+   "why": [
+    "Partikeln stehen nach dem Verb.",
+    "Als Partikel steht „denn“ im Satz."
+   ]
+  },
+  "de-cantidad": {
+   "title": "Mengenangaben",
+   "summary": "viel, wenig, einige.",
+   "when": [
+    "„viel“ und „wenig“ sind im Singular meist unverändert.",
+    "Nach Maßangaben steht kein „von“."
+   ],
+   "form": [
+    [
+     "Unzählbar",
+     "viel Zeit · wenig Geld"
+    ],
+    [
+     "Zählbar",
+     "viele Leute · einige Tage"
+    ],
+    [
+     "Maße",
+     "ein Kilo Äpfel · eine Tasse Kaffee"
+    ]
+   ],
+   "why": [
+    "Ohne „von“.",
+    "„Geld“ ist unzählbar."
+   ]
+  },
+  "de-von": {
+   "title": "Von und aus",
+   "summary": "Herkunft und Zugehörigkeit.",
+   "when": [
+    "„aus“ für Herkunft und Material.",
+    "„von“ für Ausgangspunkt, Urheber und Zugehörigkeit."
+   ],
+   "form": [
+    [
+     "Herkunft",
+     "aus Spanien"
+    ],
+    [
+     "Material",
+     "aus Holz"
+    ],
+    [
+     "Von jemandem",
+     "ein Freund von mir"
+    ]
+   ],
+   "why": [
+    "Herkunftsland: „aus“.",
+    "Material: „aus“."
+   ]
+  },
+  "de-err-kennen-wissen": {
+   "title": "Kennen oder wissen",
+   "summary": "Zwei Verben des Wissens.",
+   "when": [
+    "„kennen“: Personen, Orte, Dinge.",
+    "„wissen“: Fakten, oft mit Nebensatz."
+   ],
+   "form": [
+    [
+     "kennen",
+     "ich kenne · du kennst"
+    ],
+    [
+     "wissen",
+     "ich weiß · du weißt · er weiß"
+    ]
+   ],
+   "why": [
+    "Personen „kennt“ man.",
+    "Vor Nebensätzen „wissen“."
+   ]
+  },
+  "de-err-sagen-sprechen": {
+   "title": "Sagen, sprechen, erzählen",
+   "summary": "Verben des Sprechens.",
+   "when": [
+    "„sagen“: etwas äußern; „sprechen“: Sprache, Gespräch.",
+    "„erzählen“: eine Geschichte."
+   ],
+   "form": [
+    [
+     "sagen",
+     "Sag mir die Wahrheit."
+    ],
+    [
+     "sprechen",
+     "Ich spreche Spanisch."
+    ],
+    [
+     "erzählen",
+     "Erzähl mal!"
+    ]
+   ],
+   "why": [
+    "Sprachen „spricht“ man.",
+    "Eine Information „sagt“ man."
+   ]
+  },
+  "de-err-bringen-nehmen": {
+   "title": "Bringen, holen, nehmen",
+   "summary": "Richtung beachten.",
+   "when": [
+    "„bringen“: hinbringen; „holen“: herholen.",
+    "„nehmen“ und „mitnehmen“."
+   ],
+   "form": [
+    [
+     "bringen",
+     "Ich bringe dir einen Kaffee."
+    ],
+    [
+     "holen",
+     "Ich hole Brot."
+    ],
+    [
+     "nehmen",
+     "Ich nehme den Bus."
+    ]
+   ],
+   "why": [
+    "Verkehrsmittel „nimmt“ man.",
+    "Für andere: „mitbringen“."
+   ]
+  },
+  "de-err-falsos-amigos": {
+   "title": "Falsche Freunde",
+   "summary": "Irreführende Wörter.",
+   "when": [
+    "Sie ähneln Wörtern aus anderen Sprachen, bedeuten aber anderes.",
+    "Man lernt sie am besten mit Beispielen."
+   ],
+   "form": [
+    [
+     "das Gymnasium",
+     "eine Schule, kein Fitnessstudio"
+    ],
+    [
+     "bekommen",
+     "erhalten, nicht „werden“"
+    ],
+    [
+     "die Karte",
+     "Speisekarte, Bankkarte, Landkarte"
+    ],
+    [
+     "also",
+     "Folge, nicht „auch“"
+    ]
+   ],
+   "why": [
+    "Sport macht man im Fitnessstudio.",
+    "„también“ heißt „auch“."
+   ]
+  },
+  "de-err-man": {
+   "title": "Man oder Mann",
+   "summary": "Das unpersönliche „man“.",
+   "when": [
+    "„man“ steht mit dem Verb im Singular.",
+    "„der Mann“ ist eine männliche Person."
+   ],
+   "form": [
+    [
+     "Unpersönlich",
+     "man kann · man muss"
+    ]
+   ],
+   "why": [
+    "„man“ verlangt den Singular.",
+    "Das Pronomen hat ein n."
+   ]
+  },
+  "de-err-mayusculas": {
+   "title": "Groß- und Kleinschreibung",
+   "summary": "ß, ä, ö, ü.",
+   "when": [
+    "Alle Nomen schreibt man groß.",
+    "Der Umlaut ändert Klang und manchmal Bedeutung."
+   ],
+   "form": [
+    [
+     "Langer Vokal",
+     "die Straße · der Fuß"
+    ],
+    [
+     "Umlaut",
+     "schon / schön · Mutter / Mütter"
+    ]
+   ],
+   "why": [
+    "Nomen schreibt man groß.",
+    "„schon“ und „schön“ sind verschieden."
+   ]
+  },
+  "de-discurso-indirecto": {
+   "title": "Die indirekte Rede",
+   "summary": "Berichten, was jemand gesagt hat.",
+   "when": [
+    "Mündlich reicht „dass“ mit Indikativ.",
+    "Pronomen, Orts- und Zeitangaben ändern sich."
+   ],
+   "form": [
+    [
+     "Direkt",
+     "Er sagt: „Ich bin krank.“"
+    ],
+    [
+     "Indirekt",
+     "Er sagt, dass er krank ist."
+    ]
+   ],
+   "why": [
+    "Pronomen ändern sich, Verb am Ende.",
+    "Fragen mit „ob“."
+   ]
+  },
+  "de-konjunktiv-i": {
+   "title": "Der Konjunktiv I",
+   "summary": "Die Sprache der Nachrichten.",
+   "when": [
+    "Er zeigt, dass man fremde Aussagen wiedergibt.",
+    "Ist er wie der Indikativ, nimmt man den Konjunktiv II."
+   ],
+   "form": [
+    [
+     "sein",
+     "er sei · sie seien"
+    ],
+    [
+     "haben",
+     "er habe"
+    ],
+    [
+     "Andere",
+     "er komme · er wisse"
+    ]
+   ],
+   "why": [
+    "Die Form heißt „sei“.",
+    "Der Konjunktiv I hat „-e“."
+   ]
+  },
+  "de-participio-atributo": {
+   "title": "Partizipialattribute",
+   "summary": "Partizipien als Adjektive.",
+   "when": [
+    "Partizip I: Handlung läuft.",
+    "Partizip II: abgeschlossen. Ersatz für Relativsätze."
+   ],
+   "form": [
+    [
+     "Partizip I",
+     "das spielende Kind"
+    ],
+    [
+     "Partizip II",
+     "die reservierten Plätze"
+    ]
+   ],
+   "why": [
+    "Partizip II für das Ergebnis.",
+    "Es braucht eine Adjektivendung."
+   ]
+  },
+  "de-nominalizacion": {
+   "title": "Nominalisierung",
+   "summary": "Der Nominalstil.",
+   "when": [
+    "Typisch für formelles Schriftdeutsch.",
+    "Der nominalisierte Infinitiv ist neutral."
+   ],
+   "form": [
+    [
+     "Verb",
+     "ankommen → die Ankunft"
+    ],
+    [
+     "Infinitiv",
+     "essen → das Essen"
+    ]
+   ],
+   "why": [
+    "Als Nomen großgeschrieben.",
+    "Nominalisierte Infinitive sind neutral."
+   ]
+  },
+  "de-prep-genitivo": {
+   "title": "Präpositionen mit Genitiv",
+   "summary": "wegen, während, trotz, statt.",
+   "when": [
+    "Sie gehören zur gepflegten Sprache.",
+    "Mündlich hört man oft den Dativ."
+   ],
+   "form": [
+    [
+     "Präpositionen",
+     "wegen · während · trotz · statt · innerhalb · außerhalb"
+    ]
+   ],
+   "why": [
+    "Schriftlich mit Genitiv.",
+    "Genitiv feminin: „der“."
+   ]
+  },
+  "de-doble-conector": {
+   "title": "Zweiteilige Konnektoren",
+   "summary": "je … desto, sowohl … als auch.",
+   "when": [
+    "Sie verbinden zwei Elemente.",
+    "Nach „je“ steht das Verb am Ende, nach „desto“ direkt dahinter."
+   ],
+   "form": [
+    [
+     "Proportion",
+     "je … desto"
+    ],
+    [
+     "Alternative",
+     "entweder … oder"
+    ],
+    [
+     "Addition",
+     "sowohl … als auch · nicht nur … sondern auch"
+    ],
+    [
+     "Verneinung",
+     "weder … noch"
+    ]
+   ],
+   "why": [
+    "Zweiter Teil: „desto“ + Komparativ.",
+    "Zu „weder“ gehört „noch“."
+   ]
+  },
+  "de-konjunktiv-ii-matices": {
+   "title": "Feinheiten des Konjunktiv II",
+   "summary": "fast, beinahe, als ob.",
+   "when": [
+    "Mit „fast/beinahe“: beinahe Geschehenes.",
+    "„als ob“ drückt irreale Vergleiche aus."
+   ],
+   "form": [
+    [
+     "Beinahe",
+     "Ich wäre fast gefallen."
+    ],
+    [
+     "Als ob",
+     "Er tut, als ob er nichts wüsste."
+    ]
+   ],
+   "why": [
+    "Nach „als ob“ Konjunktiv II.",
+    "Beinahe: „wäre/hätte“."
+   ]
+  },
+  "de-modales-suposicion": {
+   "title": "Subjektive Modalverben",
+   "summary": "muss, dürfte, soll, will.",
+   "when": [
+    "Sie zeigen, wie sicher man ist.",
+    "„soll“: Gerücht; „will“: Selbstbehauptung."
+   ],
+   "form": [
+    [
+     "Fast sicher",
+     "er muss"
+    ],
+    [
+     "Wahrscheinlich",
+     "er dürfte"
+    ],
+    [
+     "Gerücht",
+     "er soll"
+    ],
+    [
+     "Behauptung",
+     "er will"
+    ]
+   ],
+   "why": [
+    "Vergangenheit: Partizip + „haben“.",
+    "Gerücht: „soll“."
+   ]
+  },
+  "de-registro": {
+   "title": "Formelle Sprache",
+   "summary": "Briefe und E-Mails.",
+   "when": [
+    "Formelle E-Mails haben feste Wendungen.",
+    "Nach der Anrede Komma und Kleinschreibung."
+   ],
+   "form": [
+    [
+     "Anrede",
+     "Sehr geehrte Damen und Herren,"
+    ],
+    [
+     "Gruß",
+     "Mit freundlichen Grüßen"
+    ]
+   ],
+   "why": [
+    "Das Register muss passen.",
+    "„mit“ verlangt den Dativ."
+   ]
+  },
+  "de-funktionsverben": {
+   "title": "Nomen-Verb-Verbindungen",
+   "summary": "eine Entscheidung treffen.",
+   "when": [
+    "Das Verb verliert seine Bedeutung.",
+    "Häufig in formeller Sprache."
+   ],
+   "form": [
+    [
+     "Entscheiden",
+     "eine Entscheidung treffen"
+    ],
+    [
+     "Fragen",
+     "eine Frage stellen"
+    ],
+    [
+     "Verabschieden",
+     "Abschied nehmen"
+    ]
+   ],
+   "why": [
+    "Fragen „stellt“ man.",
+    "Entscheidungen „trifft“ man."
+   ]
+  }
+ }
+}

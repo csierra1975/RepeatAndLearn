@@ -3,82 +3,94 @@
   {
    "es": "¿Me puede dar hora para el lunes?",
    "en": "Can you give me an appointment on Monday?",
-   "fr": "Pouvez-vous me donner un rendez-vous pour lundi ?"
+   "fr": "Pouvez-vous me donner un rendez-vous pour lundi ?",
+   "de": "Können Sie mir einen Termin für Montag geben?"
   }
  ],
  "p0004": [
   {
    "es": "¿Tienen algo por la mañana?",
    "en": "Do you have anything in the morning?",
-   "fr": "Avez-vous quelque chose le matin ?"
+   "fr": "Avez-vous quelque chose le matin ?",
+   "de": "Haben Sie am Vormittag etwas frei?"
   }
  ],
  "p0005": [
   {
    "es": "El viernes a las nueve me viene bien.",
    "en": "Friday at nine suits me.",
-   "fr": "Vendredi à neuf heures, ça me va."
+   "fr": "Vendredi à neuf heures, ça me va.",
+   "de": "Freitag um neun Uhr passt mir gut."
   }
  ],
  "p0015": [
   {
    "es": "Me duele el oído.",
    "en": "I have earache.",
-   "fr": "J'ai mal à l'oreille."
+   "fr": "J'ai mal à l'oreille.",
+   "de": "Ich habe Ohrenschmerzen."
   },
   {
    "es": "Me duelen las muelas.",
    "en": "I have toothache.",
-   "fr": "J'ai mal aux dents."
+   "fr": "J'ai mal aux dents.",
+   "de": "Ich habe Zahnschmerzen."
   }
  ],
  "p0018": [
   {
    "es": "Tengo un dolor en el pecho.",
    "en": "I have a pain in my chest.",
-   "fr": "J'ai une douleur à la poitrine."
+   "fr": "J'ai une douleur à la poitrine.",
+   "de": "Ich habe Schmerzen in der Brust."
   }
  ],
  "p0019": [
   {
    "es": "Tengo fiebre desde hace tres días.",
    "en": "I've had a fever for three days.",
-   "fr": "J'ai de la fièvre depuis trois jours."
+   "fr": "J'ai de la fièvre depuis trois jours.",
+   "de": "Ich habe seit drei Tagen Fieber."
   }
  ],
  "p0028": [
   {
    "es": "Me he torcido la muñeca.",
    "en": "I've sprained my wrist.",
-   "fr": "Je me suis foulé le poignet."
+   "fr": "Je me suis foulé le poignet.",
+   "de": "Ich habe mir das Handgelenk verstaucht."
   }
  ],
  "p0034": [
   {
    "es": "Soy alérgico a la aspirina.",
    "en": "I'm allergic to aspirin.",
-   "fr": "Je suis allergique à l'aspirine."
+   "fr": "Je suis allergique à l'aspirine.",
+   "de": "Ich bin allergisch gegen Aspirin."
   }
  ],
  "p0036": [
   {
    "es": "Tomo pastillas para el colesterol.",
    "en": "I take tablets for cholesterol.",
-   "fr": "Je prends des comprimés pour le cholestérol."
+   "fr": "Je prends des comprimés pour le cholestérol.",
+   "de": "Ich nehme Tabletten gegen Cholesterin."
   }
  ],
  "p0047": [
   {
    "es": "Tome una pastilla cada doce horas.",
    "en": "Take one tablet every twelve hours.",
-   "fr": "Prenez un comprimé toutes les douze heures."
+   "fr": "Prenez un comprimé toutes les douze heures.",
+   "de": "Nehmen Sie alle zwölf Stunden eine Tablette."
   }
  ],
  "p0053": [
   {
    "es": "¿Me puede dar una receta?",
    "en": "Can you give me a prescription?",
-   "fr": "Pouvez-vous me faire une ordonnance ?"
+   "fr": "Pouvez-vous me faire une ordonnance ?",
+   "de": "Können Sie mir ein Rezept ausstellen?"
   }
  ]
 }

@@ -3,70 +3,80 @@
   {
    "es": "¿Cuándo puedo ir a firmar?",
    "en": "When can I come and sign?",
-   "fr": "Quand puis-je venir signer ?"
+   "fr": "Quand puis-je venir signer ?",
+   "de": "Wann kann ich zum Unterschreiben kommen?"
   }
  ],
  "p0005": [
   {
    "es": "¿Está incluida el agua?",
    "en": "Is water included?",
-   "fr": "L'eau est-elle comprise ?"
+   "fr": "L'eau est-elle comprise ?",
+   "de": "Ist das Wasser inbegriffen?"
   }
  ],
  "p0009": [
   {
    "es": "¿Tiene terraza y garaje?",
    "en": "Does it have a terrace and a garage?",
-   "fr": "Y a-t-il une terrasse et un garage ?"
+   "fr": "Y a-t-il une terrasse et un garage ?",
+   "de": "Gibt es eine Terrasse und eine Garage?"
   }
  ],
  "p0016": [
   {
    "es": "Nos mudamos la semana que viene.",
    "en": "We're moving next week.",
-   "fr": "Nous emménageons la semaine prochaine."
+   "fr": "Nous emménageons la semaine prochaine.",
+   "de": "Wir ziehen nächste Woche um."
   }
  ],
  "p0024": [
   {
    "es": "El horno no calienta.",
    "en": "The oven isn't heating.",
-   "fr": "Le four ne chauffe pas."
+   "fr": "Le four ne chauffe pas.",
+   "de": "Der Backofen wird nicht heiß."
   }
  ],
  "p0027": [
   {
    "es": "Este interruptor no funciona.",
    "en": "This switch isn't working.",
-   "fr": "Cet interrupteur ne marche pas."
+   "fr": "Cet interrupteur ne marche pas.",
+   "de": "Dieser Schalter funktioniert nicht."
   }
  ],
  "p0031": [
   {
    "es": "No puedo cerrar la ventana.",
    "en": "I can't close the window.",
-   "fr": "Je n'arrive pas à fermer la fenêtre."
+   "fr": "Je n'arrive pas à fermer la fenêtre.",
+   "de": "Ich bekomme das Fenster nicht zu."
   }
  ],
  "p0032": [
   {
    "es": "Necesito un cerrajero.",
    "en": "I need a locksmith.",
-   "fr": "J'ai besoin d'un serrurier."
+   "fr": "J'ai besoin d'un serrurier.",
+   "de": "Ich brauche einen Schlüsseldienst."
   }
  ],
  "p0033": [
   {
    "es": "¿Puede venir un fontanero mañana?",
    "en": "Can a plumber come tomorrow?",
-   "fr": "Un plombier peut-il venir demain ?"
+   "fr": "Un plombier peut-il venir demain ?",
+   "de": "Kann morgen ein Klempner kommen?"
   }
  ],
  "p0041": [
   {
    "es": "¿Podría bajar un poco la televisión?",
    "en": "Could you turn the television down a bit?",
-   "fr": "Pourriez-vous baisser un peu la télévision ?"
+   "fr": "Pourriez-vous baisser un peu la télévision ?",
+   "de": "Könnten Sie den Fernseher etwas leiser machen?"
   }
  ]
 }
