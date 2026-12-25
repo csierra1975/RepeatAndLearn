@@ -782,3 +782,7 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
 .parts { display: flex; border-bottom: 2px solid var(--line); }
 .parts a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 48px; margin-bottom: -2px; padding: 0 6px; border-bottom: 4px solid transparent; color: var(--muted); font-size: 0.9375rem; font-weight: 700; text-decoration: none; text-align: center; }
 .parts a[aria-current='page'] { border-bottom-color: var(--brand); color: var(--ink); }
+
+/* The two ways round of a language pair, and the ways of practising inside their card. */
+.way { display: flex; flex-direction: column; gap: 8px; }
+.panel .modes a, .panel .modes .later { background: var(--bg); }

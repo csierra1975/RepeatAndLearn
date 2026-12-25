@@ -1,35 +1,39 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { Session, errorMessage } from './api';
-import { Tip } from './tip';
 
-/** The language being practised, and a button to practise it the other way round. */
+/** Which of the two languages is heard and which one is said: the two ways round, with their names. */
 @Component({
   selector: 'app-language-pair',
-  imports: [Tip],
   template: `
     @let me = session.profile()!;
-    <span class="hint">{{ session.languageName(me.speakLanguage) }} → {{ session.languageName(me.learnLanguage) }}</span>
-    <button type="button" class="round" aria-label="Practicar al revés" tip="Practicar al revés: cambia el idioma que oyes por el que dices"
-      [attr.aria-pressed]="reversed()" (click)="swap()">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 7h13M12.5 3.5 16 7l-3.5 3.5M17 13H4M7.5 9.5 4 13l3.5 3.5" />
-      </svg>
-    </button>
+    <span class="option-title" id="way-title">¿En qué sentido practicas?</span>
+    <div class="row" role="group" aria-labelledby="way-title">
+      @for (way of ways(); track way.speak) {
+        <button type="button" class="chip" [attr.aria-pressed]="me.speakLanguage === way.speak" (click)="choose(way.speak, way.learn)">
+          Oigo {{ session.languageName(way.speak).toLowerCase() }}, digo {{ session.languageName(way.learn).toLowerCase() }}
+        </button>
+      }
+    </div>
     @if (error()) { <span role="alert" class="error">{{ error() }}</span> }
   `,
-  host: { class: 'row pair' },
+  host: { class: 'way' },
 })
 export class LanguagePair {
   protected readonly session = inject(Session);
   readonly changed = output<void>();
   protected readonly error = signal('');
-  protected readonly reversed = computed(() => this.session.profile()?.speakLanguage !== this.session.profile()?.baseLanguage);
-
-  protected swap() {
+  /** Own language first: it is how one starts. */
+  protected readonly ways = computed(() => {
     const me = this.session.profile()!;
+    const own = me.speakLanguage === me.baseLanguage ? me.speakLanguage : me.learnLanguage;
+    const other = own === me.speakLanguage ? me.learnLanguage : me.speakLanguage;
+    return [{ speak: own, learn: other }, { speak: other, learn: own }];
+  });
+
+  protected choose(speak: string, learn: string) {
+    if (this.session.profile()!.speakLanguage === speak) return;
     this.error.set('');
-    this.session.setPair(me.learnLanguage, me.speakLanguage).catch((error) => this.error.set(errorMessage(error)));
+    this.session.setPair(speak, learn).catch((error) => this.error.set(errorMessage(error)));
     this.changed.emit();
   }
 }
