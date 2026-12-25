@@ -821,3 +821,7 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
   * { transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* A draft, still being written, looks quieter than a finished book: no fill and a dashed edge. */
+.panel a.progress-card.draft { background: transparent; border-style: dashed; color: var(--muted); }
+.panel a.progress-card.draft .badge { background: var(--warn-bg); color: var(--warn); }
