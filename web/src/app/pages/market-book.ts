@@ -88,7 +88,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
               @if (review.outdated) { <span class="hint">Sobre una versión anterior del libro</span> }
               @if (review.comment) { <p>{{ review.comment }}</p> }
               @if (review.own) {
-                <button type="button" class="link start" (click)="removeReview()">Borrar mi reseña</button>
+                <button type="button" class="link start danger" (click)="removeReview()">Borrar mi reseña</button>
               } @else {
                 <button type="button" class="link start" (click)="open({ kind: 'report', review })">Denunciar esta reseña</button>
               }

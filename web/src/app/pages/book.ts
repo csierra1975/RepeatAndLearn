@@ -31,7 +31,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
             @if (!current.standard) {
               <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
-              <button type="button" class="link" (click)="open({ kind: 'delete' })">{{ current.copied ? 'Quitar de mis libros' : 'Borrar el libro' }}</button>
+              <button type="button" class="link danger" (click)="open({ kind: 'delete' })">{{ current.copied ? 'Quitar de mis libros' : 'Borrar el libro' }}</button>
             }
           </div>
         }
@@ -45,12 +45,12 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             <span class="hint">
               @if (current.standard) { Libro de situaciones, no se puede cambiar }
               @else if (current.copied) { Del market@if (current.author) { · de {{ current.author }} } · {{ levelName(current.level) }} · no se puede cambiar }
-              @else { {{ current.collection }} · {{ current.closed ? levelName(current.level) : 'sin cerrar' }} }
+              @else { {{ current.collection }} · {{ current.closed ? levelName(current.level) : 'borrador' }} }
             </span>
             <h1>{{ current.standard ? current.title : name(current) }}</h1>
           </div>
           @if (!current.closed) {
-            <button type="button" class="primary" [disabled]="!current.phraseCount" (click)="open({ kind: 'close' })">Cerrar el libro</button>
+            <button type="button" class="primary" [disabled]="!current.phraseCount" (click)="open({ kind: 'close' })">Listo para practicar</button>
           }
         </div>
 
@@ -149,13 +149,13 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                 <div class="table-box">
                   <table>
                     @for (row of example().rows; track $index) {
-                      <tr>@for (cell of row; track $index) { <td>{{ cell }}</td> }</tr>
+                      <tr>@for (cell of row; track $index) { @if (row === example().rows[0]) { <th scope="col">{{ cell }}</th> } @else { <td>{{ cell }}</td> } }</tr>
                     }
                   </table>
                 </div>
                 <p><b>JSON:</b> una lista de frases, cada una con tu idioma y al menos una traducción. Entran validadas.</p>
                 <pre>{{ example().json }}</pre>
-                <p>¿Solo tienes frases en tu idioma? Usa un TXT con una frase por línea, sin cabecera. Se traducen al cerrar el libro.</p>
+                <p>¿Solo tienes frases en tu idioma? Usa un TXT con una frase por línea, sin cabecera. Se traducen cuando marques el libro como listo.</p>
               </div>
             </section>
           }
@@ -197,7 +197,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                     @for (lang of languages(); track lang) {
                       <div class="row translation-line">
                         <span class="hint">{{ session.languageName(lang) }}:</span>
-                        <span [lang]="lang">{{ phrase.text[lang] || (!current.targets.includes(lang) ? 'sin traducir' : current.closed ? 'pendiente' : 'se traduce al cerrar') }}</span>
+                        <span [lang]="lang">{{ phrase.text[lang] || (!current.targets.includes(lang) ? 'sin traducir' : current.closed ? 'pendiente' : 'se traducirá cuando esté listo') }}</span>
                         @if (!current.standard && !current.copied && phrase.automatic.includes(lang)) {
                           <label class="inline"><input type="checkbox" (change)="validate(phrase, lang)" /> validar</label>
                         }
@@ -207,7 +207,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                   @if (!current.standard && !current.copied) {
                     <div class="row">
                       <button type="button" class="link" (click)="edit(phrase)">Corregir</button>
-                      <button type="button" class="link" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
+                      <button type="button" class="link danger" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
                     </div>
                   }
                 }
@@ -230,7 +230,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
         <form class="stack" (submit)="submit($event)">
           @switch (current.kind) {
             @case ('close') {
-              <h2 id="dialog-title">¿Das por cerrado el libro?</h2>
+              <h2 id="dialog-title">¿Está listo para practicar?</h2>
               <p>Podrás seguir añadiendo y corrigiendo frases después.</p>
               <label class="inline">
                 <span>Nivel</span>
@@ -275,8 +275,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
           <p role="alert" class="error">{{ error() }}</p>
           <div class="row end">
             <button type="button" (click)="closeDialog()">Cancelar</button>
-            <button class="primary" [disabled]="busy()">
-              {{ current.kind === 'close' ? 'Sí, cerrar' : current.kind === 'settings' ? 'Guardar' : current.kind === 'delete' && book()!.copied ? 'Quitar' : 'Borrar' }}
+            <button class="primary" [class.danger]="current.kind === 'delete' || current.kind === 'delete-phrase'" [disabled]="busy()">
+              {{ current.kind === 'close' ? 'Sí, está listo' : current.kind === 'settings' ? 'Guardar' : current.kind === 'delete' && book()!.copied ? 'Quitar' : 'Borrar' }}
             </button>
           </div>
         </form>
@@ -285,12 +285,12 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
 
     <dialog #leaveElement closedby="any" aria-labelledby="leave-title" (close)="answerLeave(false)">
       <div class="stack">
-        <h2 id="leave-title">No has cerrado el libro</h2>
-        <p>Las frases añadidas quedan guardadas, pero no podrás usar el libro en un aprendizaje hasta que lo cierres.</p>
+        <h2 id="leave-title">El libro sigue en borrador</h2>
+        <p>Las frases añadidas quedan guardadas, pero no podrás usar el libro en un aprendizaje hasta que lo marques como listo.</p>
         <div class="row end">
-          <button type="button" (click)="answerLeave(true)">Salir sin cerrar</button>
+          <button type="button" (click)="answerLeave(true)">Salir y dejarlo en borrador</button>
           @if (book()?.phraseCount) {
-            <button type="button" class="primary" (click)="answerLeave(false, true)">Cerrar el libro</button>
+            <button type="button" class="primary" (click)="answerLeave(false, true)">Listo para practicar</button>
           } @else {
             <button type="button" class="primary" (click)="answerLeave(false)">Seguir en el libro</button>
           }

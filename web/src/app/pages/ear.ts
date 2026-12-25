@@ -1,6 +1,7 @@
 import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Book, Books, Courses, Grade, Phrase, PhrasePage, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
+import { focusNext } from '../focus';
 import { rememberPractice } from '../last-practice';
 import { Notebook } from '../notebook';
 import { CommonOptions, PracticeTop } from '../practice-top';
@@ -39,7 +40,7 @@ import { EarMark, Progress } from '../progress';
                 </label>
                 <button class="play">Comprobar</button>
               </form>
-              <button type="button" (click)="revealed.set(true)">No escribir: ver la respuesta</button>
+              <button type="button" (click)="reveal()">No escribir: ver la respuesta</button>
             } @else {
               <p class="big" [lang]="learn()">{{ one.text[learn()] }}</p>
               <app-transcription [text]="one.text[learn()]!" [lang]="learn()" />
@@ -53,12 +54,12 @@ import { EarMark, Progress } from '../progress';
                   @if (result.words.length) { <span class="total">{{ result.score }}</span>&ngsp; }
                   <strong>{{ verdicts[result.grade] }}</strong>
                 </p>
-                <button type="button" class="play" (click)="next()">{{ index() + 1 < phrases().length ? 'Siguiente frase' : 'Terminar' }}</button>
+                <button type="button" class="play" data-next (click)="next()">{{ index() + 1 < phrases().length ? 'Siguiente frase' : 'Terminar' }}</button>
               } @else {
                 <p>¿La habías entendido?</p>
                 <div class="row">
-                  <button type="button" (click)="judge('bien')">Sí</button>
-                  <button type="button" (click)="judge('casi')">A medias</button>
+                  <button type="button" data-next (click)="judge('bien')">Sí</button>
+                  <button type="button" (click)="judge('casi')">Casi</button>
                   <button type="button" (click)="judge('repetir')">No</button>
                 </div>
               }
@@ -195,6 +196,11 @@ export class EarPage implements OnInit {
     this.answer()?.nativeElement.focus();
   }
 
+  protected reveal() {
+    this.revealed.set(true);
+    focusNext('.trainer [data-next]');
+  }
+
   protected check(event: Event) {
     event.preventDefault();
     const answer = String(new FormData(event.target as HTMLFormElement).get('answer') ?? '').trim();
@@ -225,6 +231,7 @@ export class EarPage implements OnInit {
       if (result.grade === 'bien') this.good.update((good) => good + 1);
       this.mark.set(result);
       this.revealed.set(true);
+      focusNext('.trainer [data-next]');
       // Like the daily goal elsewhere, a failure here does not interrupt the practice.
       void this.notebook.practised(1).catch(() => {});
     });
@@ -236,6 +243,7 @@ export class EarPage implements OnInit {
     this.audio.pause();
     this.clear();
     this.index.update((index) => index + 1);
+    focusNext('.trainer input, main section.panel button');
   }
 
   private async attempt(work: () => Promise<unknown>) {

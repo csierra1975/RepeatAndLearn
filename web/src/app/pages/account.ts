@@ -81,7 +81,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
           <input name="password" type="password" autocomplete="current-password" required />
         </label>
         <p role="alert" class="error">{{ errorIn('delete') }}</p>
-        <button>Borrar mi cuenta</button>
+        <button class="danger">Borrar mi cuenta</button>
       </form>
     </div>
   `,

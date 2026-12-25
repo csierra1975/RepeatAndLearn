@@ -30,9 +30,15 @@ const TABS = [
       @if (current() === 'market') {
         <app-market-list />
       } @else if (current() === 'situaciones') {
-        <ul class="compact">
+        <ul class="books">
           @for (book of situations(); track book.id) {
-            <li><a [routerLink]="['/libros', book.id, 'elegir']"><strong>{{ book.title }}</strong> <span class="hint">{{ book.phraseCount }} frases</span></a></li>
+            <li>
+              <a class="progress-card" [routerLink]="['/libros', book.id, 'elegir']">
+                <span class="badges"><span class="badge">situación</span></span>
+                <strong class="book-title">{{ book.title }}</strong>
+                <span>{{ book.phraseCount }} frases</span>
+              </a>
+            </li>
           }
         </ul>
       } @else if (books(); as mine) {
@@ -47,10 +53,10 @@ const TABS = [
               <ul class="books">
                 @for (book of group.books; track book.id) {
                   <li>
-                    <a class="book small-book" [class]="book.level" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
-                      <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'sin cerrar' }}</span>
+                    <a class="progress-card" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
+                      <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'borrador' }}</span>
                         @if (book.published) { <span class="badge good">Publicado</span> }</span>
-                      <span class="book-title">{{ name(book) }}</span>
+                      <strong class="book-title">{{ name(book) }}</strong>
                       <span>{{ summary(book) }}</span>
                     </a>
                   </li>
@@ -65,10 +71,10 @@ const TABS = [
             <ul class="books">
               @for (book of copies(); track book.id) {
                 <li>
-                  <a class="book small-book" [class]="book.level" [routerLink]="['/libros', book.id, book.hasUpdate ? 'editar' : 'elegir']">
+                  <a class="progress-card" [routerLink]="['/libros', book.id, book.hasUpdate ? 'editar' : 'elegir']">
                     <span class="badges"><span class="badge">{{ levelName(book.level) }}</span>
                       @if (book.hasUpdate) { <span class="badge warn">Hay cambios</span> }</span>
-                    <span class="book-title">{{ name(book) }}</span>
+                    <strong class="book-title">{{ name(book) }}</strong>
                     <span>@if (book.author) { De {{ book.author }} · }{{ summary(book) }}</span>
                   </a>
                 </li>

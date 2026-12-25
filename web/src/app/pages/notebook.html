@@ -75,7 +75,7 @@
               <button type="button" class="round note-button" [class.has-note]="phrase.note" (click)="pressNote(phrase)"
                 [attr.aria-expanded]="phrase.note ? openNotes().has(phrase.phraseId) : null"
                 [attr.aria-label]="(phrase.note ? 'Ver la nota: ' : 'Escribir una nota: ') + original(phrase)"
-                [title]="phrase.note ? 'Ver la nota' : 'Nota'">✎</button>
+                [title]="phrase.note ? 'Ver la nota' : 'Nota'"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h12v10l-4 4H4zM12 17v-4h4M7 7h6M7 10h4" /></svg></button>
             </li>
           }
           @for (item of items(); track item.item) {
@@ -166,7 +166,7 @@
                   <div class="row">
                     <button type="button" class="option small-option" (click)="open({ kind: 'note', sectionId: section.id, id: null, content: '' })">Añadir</button>
                     <button type="button" class="option small-option" (click)="open({ kind: 'section', id: section.id, name: section.name })">Renombrar</button>
-                    <button type="button" class="option small-option" (click)="removeSection(section)">Borrar</button>
+                    <button type="button" class="option small-option danger" (click)="removeSection(section)">Borrar</button>
                   </div>
                 </div>
                 @for (note of section.notes; track note.id) {
@@ -174,7 +174,7 @@
                     <p>{{ note.content }}</p>
                     <div class="row">
                       <button type="button" class="option small-option" (click)="open({ kind: 'note', sectionId: section.id, id: note.id, content: note.content })">Editar</button>
-                      <button type="button" class="option small-option" (click)="removeNote(note)">Borrar</button>
+                      <button type="button" class="option small-option danger" (click)="removeNote(note)">Borrar</button>
                     </div>
                   </div>
                 }
@@ -257,7 +257,7 @@
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
         <button type="button" (click)="close()">Cancelar</button>
-        <button class="primary">{{ current.kind === 'delete' ? 'Borrar' : 'Guardar' }}</button>
+        <button class="primary" [class.danger]="current.kind === 'delete'">{{ current.kind === 'delete' ? 'Borrar' : 'Guardar' }}</button>
       </div>
     </form>
   }

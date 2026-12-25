@@ -77,8 +77,8 @@ function storedLang(): GuideText {
                   @for (row of topic.es.form; track $index) {
                     <div [lang]="code(shown('form-' + $index))">
                       <dt>{{ topic[shown('form-' + $index)].form[$index][0] }}</dt>
-                      <dd>{{ topic[shown('form-' + $index)].form[$index][1] }}</dd>
-                      <ng-container *ngTemplateOutlet="tools; context: { $implicit: 'form-' + $index }" />
+                      <dd>{{ topic[shown('form-' + $index)].form[$index][1] }}
+                        <ng-container *ngTemplateOutlet="tools; context: { $implicit: 'form-' + $index }" /></dd>
                     </div>
                   }
                 </dl>

@@ -1,6 +1,7 @@
 import { Component, DestroyRef, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Book, Books, Courses, Grade, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
+import { focusNext } from '../focus';
 import { Notebook } from '../notebook';
 import { CommonOptions, PracticeTop } from '../practice-top';
 import { Transcription } from '../transcriptions';
@@ -44,7 +45,7 @@ import { EarMark, Progress, Varied } from '../progress';
                 </label>
                 <button class="play">Comprobar</button>
               </form>
-              <button type="button" (click)="revealed.set(true)">Ya la he dicho: ver la respuesta</button>
+              <button type="button" (click)="reveal()">Ya la he dicho: ver la respuesta</button>
             } @else {
               <p class="big" [lang]="learn()">{{ one.variant.target }}</p>
               <app-transcription [text]="one.variant.target" [lang]="learn()" />
@@ -60,11 +61,11 @@ import { EarMark, Progress, Varied } from '../progress';
                 @if (result.words.length && result.grade !== 'bien') {
                   <button type="button" (click)="judge('bien')">Lo que he escrito también vale</button>
                 }
-                <button type="button" class="play" (click)="next()">{{ index() + 1 < items().length ? 'Siguiente' : 'Terminar' }}</button>
+                <button type="button" class="play" data-next (click)="next()">{{ index() + 1 < items().length ? 'Siguiente' : 'Terminar' }}</button>
               } @else {
                 <p>¿Te había salido?</p>
                 <div class="row">
-                  <button type="button" (click)="judge('bien')">Sí</button>
+                  <button type="button" data-next (click)="judge('bien')">Sí</button>
                   <button type="button" (click)="judge('casi')">Casi</button>
                   <button type="button" (click)="judge('repetir')">No</button>
                 </div>
@@ -170,6 +171,11 @@ export class VariationsPage implements OnInit {
     this.audio.play().catch(() => this.error.set('No se ha podido reproducir. Inténtalo otra vez.'));
   }
 
+  protected reveal() {
+    this.revealed.set(true);
+    focusNext('.trainer [data-next]');
+  }
+
   protected check(event: Event) {
     event.preventDefault();
     const answer = String(new FormData(event.target as HTMLFormElement).get('answer') ?? '').trim();
@@ -203,6 +209,7 @@ export class VariationsPage implements OnInit {
       if (!this.mark()) void this.notebook.practised(1).catch(() => {});
       this.mark.set(result);
       this.revealed.set(true);
+      focusNext('.trainer [data-next]');
     });
     this.sending = false;
     return sent;
@@ -212,6 +219,7 @@ export class VariationsPage implements OnInit {
     this.audio.pause();
     this.clear();
     this.index.update((index) => index + 1);
+    focusNext('.trainer input, main section.panel button');
   }
 
   private async attempt(work: () => Promise<unknown>) {
