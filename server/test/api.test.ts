@@ -353,31 +353,30 @@ describe('books', () => {
     assert.deepEqual(await list(), ['General 1 M2', 'General 2 G', 'Restauración 1 M1', 'Restauración 2 A']);
   });
 
-  it('splits phrases into pages and leaves out repeated ones', async () => {
+  it('splits phrases into pages and keeps repeated ones', async () => {
     const cookie = await register('pages@example.com');
     const lines = Array.from({ length: 27 }, (_, i) => `Frase ${i + 1}`);
     const created = (await call('POST', '/api/books', cookie, newBook([...lines, 'frase  1', '']))).body;
-    assert.equal(created.added, 27);
-    assert.equal(created.duplicates, 1);
+    assert.equal(created.added, 28);
 
     const second = (await call('GET', `/api/books/${created.bookId}/phrases?page=2`, cookie)).body;
     assert.equal(second.pages, 2);
-    assert.deepEqual(second.phrases.map((p: { text: { es: string } }) => p.text.es), ['Frase 26', 'Frase 27']);
+    assert.deepEqual(second.phrases.map((p: { text: { es: string } }) => p.text.es), ['Frase 26', 'Frase 27', 'frase 1']);
 
     const more = (await call('POST', `/api/books/${created.bookId}/phrases`, cookie, { phrases: ['Frase 27', 'Nueva'] }))
       .body;
-    assert.deepEqual([more.added, more.duplicates], [1, 1]);
+    assert.equal(more.added, 2);
   });
 
-  it('corrects translations and refuses to repeat an original phrase', async () => {
+  it('corrects translations and original phrases, also into one the book has', async () => {
     const cookie = await register('edit@example.com');
     const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola', 'Adiós']))).body;
     await translated(cookie, bookId, 'en');
     const url = `/api/books/${bookId}/phrases/p0001`;
     assert.equal((await call('PATCH', url, cookie, { lang: 'en', text: 'Hello' })).status, 204);
-    assert.equal((await call('PATCH', url, cookie, { lang: 'es', text: 'adiós' })).status, 409);
+    assert.equal((await call('PATCH', url, cookie, { lang: 'es', text: 'adiós' })).status, 204);
     const page = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body;
-    assert.deepEqual(page.phrases[0].text, { es: 'Hola', en: 'Hello' });
+    assert.deepEqual(page.phrases[0].text, { es: 'adiós', en: 'Hello' });
   });
 
   it('refuses phrases with restricted words, however they arrive, and saves nothing', async () => {
@@ -504,8 +503,8 @@ describe('books', () => {
       return { review, file: (await call('GET', `/api/books/${bookId}/export`, cookie)).response.body };
     };
     const first = await importAndExport(content);
-    assert.deepEqual([first.review.phrases, first.review.translated, first.review.duplicates], [2, 2, 1]);
-    assert.deepEqual(JSON.parse(first.file).phrases.map((p: { id: string }) => p.id), ['p0002', 'p0001']);
+    assert.deepEqual([first.review.phrases, first.review.translated], [3, 3]);
+    assert.deepEqual(JSON.parse(first.file).phrases.map((p: { id: string }) => p.id), ['p0002', 'p0001', 'p0003']);
     assert.equal((await importAndExport(first.file)).file, first.file);
   });
 
@@ -1053,20 +1052,24 @@ describe('drafts', () => {
     assert.deepEqual((await phrases())[1].automatic, ['de']);
   });
 
-  it('completes the languages of phrases already in the book, without replacing what was written', async () => {
-    const cookie = await register('complete@example.com');
+  it('adds every phrase of each file after the ones in the draft, also the repeated ones', async () => {
+    const cookie = await register('append@example.com');
     const { bookId } = (await call('POST', '/api/books', cookie, { baseLanguage: 'es', draft: true })).body;
-    await call('POST', `/api/books/${bookId}/phrases`, cookie, {
-      entries: [{ text: { es: 'Hola', en: 'Hello' } }, { text: { es: 'Gracias', en: 'en: Gracias' }, automatic: ['en'] }],
-    });
-    const content = JSON.stringify([
-      { es: 'Hola', en: 'Hi', fr: 'Salut' },
-      { es: 'Gracias', en: 'Thank you' },
-    ]);
-    const review = (await call('POST', '/api/imports', cookie, { content, bookId })).body;
-    assert.deepEqual([review.phrases, review.duplicates, review.completed], [0, 2, 2]);
-    await call('POST', `/api/imports/${review.importId}/confirm`, cookie);
-    assert.deepEqual(await textsOf(cookie, bookId), [{ es: 'Hola', en: 'Hello', fr: 'Salut' }, { es: 'Gracias', en: 'Thank you' }]);
+    const importFile = async (phrases: object[]) => {
+      const review = (await call('POST', '/api/imports', cookie, { content: JSON.stringify(phrases), bookId })).body;
+      const { added } = (await call('POST', `/api/imports/${review.importId}/confirm`, cookie)).body;
+      return [review.phrases, added];
+    };
+    const first = Array.from({ length: 250 }, (_, i) => ({ es: `Frase ${(i % 233) + 1}`, en: `Phrase ${i + 1}` }));
+    assert.deepEqual(await importFile(first), [250, 250]);
+    const second = [{ es: 'Frase 1', en: 'Another' }, { es: 'Nueva', en: 'New' }];
+    assert.deepEqual(await importFile(second), [2, 2]);
+    assert.deepEqual(await importFile(second), [2, 2]);
+
+    const { closed, phraseCount } = (await call('GET', `/api/books/${bookId}`, cookie)).body;
+    assert.deepEqual([closed, phraseCount], [false, 254]);
+    const file = JSON.parse((await call('GET', `/api/books/${bookId}/export`, cookie)).response.body);
+    assert.deepEqual(file.phrases.map((phrase: { text: object }) => phrase.text), [...first, ...second, ...second]);
   });
 });
 

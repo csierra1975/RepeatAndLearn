@@ -302,10 +302,6 @@ export class PracticePage implements OnInit {
       this.sound.close();
       this.mic.close();
     });
-    const state = this.router.currentNavigation()?.extras.state;
-    if (state?.['added'] !== undefined) {
-      this.notice.set(`Frases añadidas: ${state['added']}. Repetidas, que no se han añadido: ${state['duplicates']}.`);
-    }
   }
 
   private async translate(id: string, langs: string[]) {
