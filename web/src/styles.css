@@ -786,3 +786,5 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
 /* The two ways round of a language pair, and the ways of practising inside their card. */
 .way { display: flex; flex-direction: column; gap: 8px; }
 .panel .modes a, .panel .modes .later { background: var(--bg); }
+.row.book-actions { gap: 10px; }
+.book-actions :is(button, .button) { flex: 1 1 auto; padding: 0 12px; }

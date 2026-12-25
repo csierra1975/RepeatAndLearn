@@ -63,13 +63,13 @@ import { Progress } from '../progress';
         </section>
         <section class="panel stack" aria-labelledby="book-title">
           <h2 id="book-title">Este libro</h2>
-          <div class="row">
-            <a class="button" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard || current.copied ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
+          <div class="row book-actions">
             <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()">Ver estadísticas</a>
+            @if (!current.standard && !current.copied) { <app-book-market [book]="current" [compact]="true" /> }
+            <a class="button" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard || current.copied ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
             @if (current.copied && current.published) { <a class="button" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
           </div>
         </section>
-        @if (!current.standard && !current.copied) { <app-book-market [book]="current" /> }
       }
     </div>
   `,
