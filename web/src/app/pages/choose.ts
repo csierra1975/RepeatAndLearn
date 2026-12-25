@@ -47,16 +47,6 @@ import { Progress } from '../progress';
                 </li>
               }
             </ul>
-            @if (later().length) {
-              <ul class="modes two">
-                @for (mode of later(); track mode.name) {
-                  <li class="later">
-                    <app-icon [path]="mode.icon" />
-                    <span class="mode-text"><strong>{{ mode.name }}</strong><span class="hint">Solo en situaciones</span></span>
-                  </li>
-                }
-              </ul>
-            }
           </section>
           <footer class="book-actions" role="group" aria-label="Este libro">
             <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()"><app-icon [path]="icons.stats" />Estadísticas</a>
@@ -96,7 +86,7 @@ export class ChoosePage implements OnInit {
   /** Only some books have variations and dialogues written. */
   protected readonly varied = signal(false);
   protected readonly spoken = signal(false);
-  private readonly checked = signal(false);
+  /** Only the ways of practising this book has. */
   protected readonly modes = computed(() => {
     const learning = this.session.languageName(this.session.profile()!.learnLanguage).toLowerCase();
     const link = (...rest: string[]) => ['/libros', this.id(), ...rest];
@@ -111,21 +101,10 @@ export class ChoosePage implements OnInit {
         : []),
     ];
   });
-  /** The ways this book does not have. */
-  protected readonly later = computed(() =>
-    !this.checked()
-      ? []
-      : [
-          ...(this.varied() ? [] : [{ name: 'Variaciones', icon: ICONS.random }]),
-          ...(this.spoken() ? [] : [{ name: 'Conversación', icon: ICONS.talk }]),
-        ],
-  );
-
   private async look() {
     const [variations, dialogues] = await Promise.all([this.progress.variations(this.id()), this.progress.conversations(this.id())]);
     this.varied.set(variations.length > 0);
     this.spoken.set(dialogues.length > 0);
-    this.checked.set(true);
   }
 
   protected query() {
