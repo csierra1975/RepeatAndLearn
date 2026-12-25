@@ -234,11 +234,7 @@
     </ol>
 
     @if (page.pages > 1) {
-      <nav class="row center" aria-label="Páginas">
-        <button type="button" [disabled]="page.page === 1" (click)="goTo(page.page - 1)">Anterior</button>
-        <span>Página {{ page.page }} de {{ page.pages }}</span>
-        <button type="button" [disabled]="page.page === page.pages" (click)="goTo(page.page + 1)">Siguiente</button>
-      </nav>
+      <app-pagination [page]="page.page" [pages]="page.pages" (go)="goTo($event)" />
     }
     </div>
 

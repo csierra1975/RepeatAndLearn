@@ -25,6 +25,7 @@ import { Tip } from '../tip';
 import { WordCard } from '../word-card';
 import { Words } from '../words';
 import { ICONS } from '../icon';
+import { Pagination } from '../pagination';
 import { CommonOptions, Option, OptionGroup, PracticeTop, oneOf } from '../practice-top';
 import { Transcription } from '../transcriptions';
 
@@ -60,7 +61,7 @@ type Dialog =
   | { kind: 'grammar'; text: string; match: Match };
 
 @Component({
-  imports: [NgTemplateOutlet, PracticeTop, RouterLink, Tip, Transcription, WordCard, Words],
+  imports: [NgTemplateOutlet, Pagination, PracticeTop, RouterLink, Tip, Transcription, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {
