@@ -20,7 +20,7 @@ import { Session, errorMessage } from '../api';
         <form (submit)="enterCode($event)" class="stack">
           <label class="field">
             <span>Código</span>
-            <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required />
+            <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required data-ask="Escribe el código del correo." />
           </label>
           <p role="alert" class="error">{{ error() }}</p>
           <button class="primary" [disabled]="busy()">Entrar</button>

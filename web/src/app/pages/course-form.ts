@@ -35,7 +35,7 @@ const MISSING: Record<Missing, { text: string; control: string }> = {
             @if (lacks('language')) { <p id="language-missing" class="error">Elige un idioma.</p> }
           </fieldset>
         }
-        <label class="field" [class.unfilled]="lacks('title')">
+        <label class="field">
           <span>Título</span>
           <input name="title" maxlength="200" aria-required="true" [attr.aria-invalid]="lacks('title') || null"
             [value]="title()" (input)="title.set($any($event.target).value)" />

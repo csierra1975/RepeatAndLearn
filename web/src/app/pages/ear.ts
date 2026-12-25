@@ -37,7 +37,7 @@ import { EarMark, Progress } from '../progress';
               <form class="stack" (submit)="check($event)">
                 <label class="field">
                   <span>Escribe lo que oyes en {{ session.languageName(learn()).toLowerCase() }}</span>
-                  <input #answer name="answer" autocomplete="off" autocapitalize="off" spellcheck="false" [lang]="learn()" />
+                  <input #answer name="answer" required data-ask="Escribe lo que has oído, o pulsa «ver la respuesta»." autocomplete="off" autocapitalize="off" spellcheck="false" [lang]="learn()" />
                 </label>
                 <button class="play">Comprobar</button>
               </form>
@@ -201,11 +201,7 @@ export class EarPage implements OnInit {
 
   protected check(event: Event) {
     event.preventDefault();
-    const answer = String(new FormData(event.target as HTMLFormElement).get('answer') ?? '').trim();
-    if (!answer) {
-      this.error.set('Escribe lo que has oído, o pulsa «ver la respuesta».');
-      return;
-    }
+    const answer = String(new FormData(event.target as HTMLFormElement).get('answer')).trim();
     void this.send({ answer });
   }
 
