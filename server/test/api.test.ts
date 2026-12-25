@@ -1,5 +1,6 @@
 // Runs against a real PostgreSQL. TEST_DATABASE_URL must point to a disposable database.
 import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
 import { after, before, describe, it } from 'node:test';
 import type { FastifyInstance } from 'fastify';
 import writeXlsxFile from 'write-excel-file/node';
@@ -55,11 +56,25 @@ async function call(method: Method, url: string, cookie?: string, payload?: obje
   return { status: response.statusCode, body: isJson ? response.json() : undefined, response };
 }
 
-async function register(email: string) {
-  const { status, response } = await call('POST', '/api/auth/register', undefined, {
-    email,
-    password: 'una-clave-bien-larga',
+const password = 'una-clave-bien-larga';
+let visitors = 0;
+/** Asks for an account, each from a different place, and gives the token of the email. */
+async function askAccount(body: object & { email: string }) {
+  const before = mails.length;
+  const response = await app.inject({
+    method: 'POST', url: '/api/auth/register', payload: { password, ...body }, remoteAddress: `10.0.${++visitors >> 8}.${visitors & 255}`,
   });
+  assert.equal(response.statusCode, 202);
+  assert.equal(response.cookies.length, 0);
+  // Taken out, so the tests that look at the emails see only theirs.
+  const [mail] = mails.splice(before);
+  return mail!.text.match(/https:\/\/app\.example\/confirmar#(\S+)/)?.[1] ?? '';
+}
+const confirmed = async (body: object & { email: string }) =>
+  call('POST', '/api/auth/register/confirm', undefined, { token: await askAccount(body), password });
+
+async function register(email: string) {
+  const { status, response } = await confirmed({ email });
   assert.equal(status, 201);
   return `session=${response.cookies.find((c) => c.name === 'session')!.value}`;
 }
@@ -153,6 +168,109 @@ describe('accounts', () => {
     assert.equal((await call('DELETE', '/api/me', fresh, { password: 'mala' })).status, 403);
     assert.equal((await call('DELETE', '/api/me', fresh, { password: 'otra-clave-bien-larga' })).status, 204);
     assert.equal((await call('GET', '/api/me', fresh)).status, 401);
+  });
+});
+
+describe('confirming the email', () => {
+  const confirm = (token: string, password: string) => call('POST', '/api/auth/register/confirm', undefined, { token, password });
+  const login = (email: string) => call('POST', '/api/auth/login', undefined, { email, password });
+
+  it('makes the account only with the link and the password that was chosen', async () => {
+    const email = 'confirmar@example.com';
+    const token = await askAccount({ email, remember: true });
+    assert.equal((await login(email)).status, 401);
+    assert.equal((await db.query('SELECT 1 FROM users WHERE email = $1', [email])).rowCount, 0);
+    assert.equal((await confirm('otro', password)).status, 400);
+    assert.equal((await confirm(token, 'la-de-otra-persona')).status, 403);
+    const made = await confirm(token, password);
+    assert.equal(made.status, 201);
+    assert.equal(made.body.email, email);
+    assert.equal(made.response.cookies[0]!.maxAge, 30 * 86400);
+    assert.equal((await confirm(token, password)).status, 400);
+    assert.equal((await login(email)).status, 200);
+  });
+
+  it('answers the same when there is an account, and tells only its owner', async () => {
+    await register('ya-estoy@example.com');
+    assert.equal(await askAccount({ email: 'Ya-Estoy@example.com' }), '');
+  });
+
+  it('does not make a superadministrator of who cannot read the email', async () => {
+    // Somebody else asks first; the owner asks too, and each link only goes with its own password.
+    const email = 'dos@example.com';
+    const other = await askAccount({ email, password: 'la-de-otra-persona' });
+    const own = await askAccount({ email });
+    assert.equal((await confirm(other, password)).status, 403);
+    assert.equal((await confirm(own, password)).status, 201);
+    assert.equal((await confirm(other, 'la-de-otra-persona')).status, 400);
+  });
+
+  it('forgets the links after a day', async () => {
+    const token = await askAccount({ email: 'tarde@example.com' });
+    await db.query("UPDATE registrations SET expires_at = now() - interval '1 minute' WHERE email = 'tarde@example.com'");
+    assert.equal((await confirm(token, password)).status, 400);
+    await register('otra-mas@example.com');
+    assert.equal((await db.query("SELECT 1 FROM registrations WHERE email = 'tarde@example.com'")).rowCount, 0);
+  });
+});
+
+describe('sessions and limits', () => {
+  it('asks for a session in every route, however its address is written', async () => {
+    const PUBLIC = ['/api/languages', '/api/phrase-filter', '/api/auth/register', '/api/auth/register/confirm', '/api/auth/login',
+      '/api/auth/logout', '/api/auth/password-reset', '/api/auth/password-reset/confirm'];
+    const root = new URL('../src/', import.meta.url);
+    const routes: [Method, string][] = [];
+    for (const file of await readdir(root)) {
+      const source = await readFile(new URL(file, root), 'utf8');
+      const before = routes.length;
+      for (const [, method, url] of source.matchAll(/\bapp\.(get|post|put|patch|delete)\b[\s\S]*?\(\s*'(\/api[^']*)'/g)) {
+        routes.push([method!.toUpperCase() as Method, url!]);
+      }
+      // So that none is left out by being written in another way.
+      assert.equal(routes.length - before, source.match(/\bapp\.(get|post|put|patch|delete)\b/g)?.length ?? 0, file);
+    }
+    assert.ok(routes.length > 100);
+    for (const [method, url] of routes) {
+      if (PUBLIC.includes(url)) continue;
+      for (const written of [url, url.replace('/api', '/%61pi'), url.replace('/api', '/ap%69')]) {
+        assert.equal((await call(method, written)).status, 401, `${method} ${written}`);
+      }
+    }
+  });
+
+  it('stops who tries many accounts from one place, but not the others', async () => {
+    const login = (email: string, remoteAddress: string) =>
+      app.inject({ method: 'POST', url: '/api/auth/login', payload: { email, password: 'mala' }, remoteAddress }).then((r) => r.statusCode);
+    for (let i = 0; i < 30; i++) assert.equal(await login(`nadie${i}@example.com`, '10.9.9.9'), 401);
+    assert.equal(await login('nadie31@example.com', '10.9.9.9'), 429);
+    assert.equal(await login('nadie31@example.com', '10.9.9.8'), 401);
+  });
+
+  it('stops who guesses the password from inside, and who asks for too many emails', async () => {
+    const cookie = await register('dentro@example.com');
+    const remove = (password: string) => call('DELETE', '/api/me', cookie, { password }).then((r) => r.status);
+    for (let i = 0; i < 5; i++) assert.equal(await remove('mala'), 403);
+    assert.equal(await remove(password), 429);
+
+    const ask = (n: number) =>
+      app.inject({ method: 'POST', url: '/api/auth/password-reset', payload: { email: `nadie${n}@example.com` }, remoteAddress: '10.9.9.7' });
+    for (let i = 0; i < 20; i++) assert.equal((await ask(i)).statusCode, 204);
+    assert.equal((await ask(20)).statusCode, 429);
+  });
+
+  it('limits the voice and the books of each account', async () => {
+    const cookie = await register('mucho@example.com');
+    const say = (n: number) => call('GET', `/api/say?lang=es&text=hola${n}`, cookie).then((r) => r.status);
+    for (let i = 0; i < 60; i++) assert.equal(await say(i), 200);
+    assert.equal(await say(60), 429);
+
+    await db.query(
+      `INSERT INTO books (owner_id, collection, level, base_language, phrases_per_page)
+       SELECT id, 'Muchos', 'medio', 'es', 25 FROM users, generate_series(1, 300) WHERE email = 'mucho@example.com'`,
+    );
+    const full = await call('POST', '/api/books', cookie, newBook(['Hola']));
+    assert.equal(full.status, 400);
+    assert.match(full.body.message, /300 libros/);
   });
 });
 
@@ -864,9 +982,8 @@ describe('aprendizajes', () => {
   });
 
   it('starts with the languages chosen on registering and refuses impossible pairs', async () => {
-    const response = await call('POST', '/api/auth/register', undefined, {
+    const response = await confirmed({
       email: 'learnings-new@example.com',
-      password: 'una-clave-bien-larga',
       speakLanguage: 'de',
       learnLanguage: 'es',
     });

@@ -3,10 +3,11 @@
 // until the changes are published. Copies keep their own version until the person asks for the new one.
 import type { FastifyInstance } from 'fastify';
 import { needCanPublish, type Administrators } from './admin.js';
-import { UUID, listBooks, ownBook } from './books.js';
+import { UUID, listBooks, needRoom, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LEVELS, cleanText } from './format.js';
+import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
 import type { TranslationQueue } from './translations.js';
 
@@ -189,6 +190,8 @@ export interface MarketOptions {
 
 export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, { admins, mailer, appUrl }: MarketOptions) {
   const { isAdmin, needAdmin } = admins;
+  // Each one is an email to every administrator.
+  const reports = limiter(10, 24 * 60, 'Has enviado muchas denuncias hoy. Las miraremos; puedes enviar más mañana.');
 
   /** A book of the market the person can see: what is not published, only its author and who looks after the market. */
   async function listing(userId: string, id: string) {
@@ -410,6 +413,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       const market = rows[0];
       if (!market) throw new AppError(404, 'Ese libro ya no está en el market.');
       if (market.author_id === request.userId) throw new AppError(400, 'Este libro es tuyo: ya lo tienes en tus libros.');
+      await needRoom(tx, request.userId);
       const { rows: made } = await tx.query(
         `INSERT INTO books (owner_id, collection, title, level, base_language, phrases_per_page, targets, copied, market_id, market_version)
          VALUES ($1, $2, $3, $4, $5, 25, $6, true, $7, $8) ON CONFLICT (market_id, owner_id) DO NOTHING RETURNING id`,
@@ -558,6 +562,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         const { rows } = await db.query('SELECT 1 FROM market_reviews WHERE id = $1 AND market_id = $2', [reviewId, found.id]);
         if (!rows.length) throw new AppError(404, 'Esa reseña ya no está.');
       }
+      reports.use(request.userId);
       const { rows: saved } = await db.query(
         `INSERT INTO market_reports (user_id, market_id, review_id, reason) VALUES ($1, $2, $3, $4)
          ON CONFLICT (user_id, market_id, coalesce(review_id, 0)) DO UPDATE SET reason = excluded.reason, created_at = now()

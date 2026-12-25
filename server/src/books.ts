@@ -2,11 +2,11 @@ import type { FastifyInstance } from 'fastify';
 import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
+import { limiter } from './limits.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
 import { markPhrases } from './notebook.js';
 import type { PhraseFilter } from './phrase-filter.js';
-import { checkWords } from './restricted.js';
 import type { TranslationQueue } from './translations.js';
 import type { Translator } from './translator.js';
 import {
@@ -42,6 +42,9 @@ interface Book {
   /** Taken from the market: the person has it, but cannot change its phrases. */
   copied: boolean;
 }
+
+/** Books an account can have, its own and those of the market. */
+const MAX_BOOKS = 300;
 
 const BOOK_COLUMNS = `b.id, b.collection, b.title, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
   b.closed, b.targets, b.owner_id IS NULL AS standard, b.copied`;
@@ -103,6 +106,12 @@ async function collectionName(db: Db | Tx, userId: string, name: string): Promis
   return rows[0]?.collection ?? clean;
 }
 
+/** Whether there is room for one more book. */
+export async function needRoom(tx: Tx, userId: string) {
+  const { rows } = await tx.query('SELECT count(*)::int AS total FROM books WHERE owner_id = $1', [userId]);
+  if (rows[0].total >= MAX_BOOKS) throw new AppError(400, `Ya tienes ${MAX_BOOKS} libros, que es el máximo. Borra alguno para añadir otro.`);
+}
+
 type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied'> & { closed?: boolean; targets?: string[] };
 
 async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> {
@@ -110,6 +119,7 @@ async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> 
   if (targets.some((lang) => !LANGUAGES.some((language) => language.code === lang))) {
     throw new AppError(400, 'Ese idioma todavía no está disponible.');
   }
+  await needRoom(tx, userId);
   const { rows } = await tx.query(
     `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets)
      VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING ${BOOK_COLUMNS}`,
@@ -177,9 +187,8 @@ async function newTexts(db: Db | Tx, bookId: string, baseLanguage: string, repea
   return [...found.values()];
 }
 
-/** Appends phrases at the end of the book. */
+/** Appends phrases at the end of the book. They have already passed the filter. */
 async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
-  checkWords(phrases);
   const found = await newPhrases(tx, book.id, book.baseLanguage, phrases);
   const { added, duplicates, codes } = found;
   const gained = await newTexts(tx, book.id, book.baseLanguage, found.repeated);
@@ -303,6 +312,11 @@ const asPhrases = (lines: string[], baseLanguage: string): Phrase[] =>
     .map((line) => ({ text: { [baseLanguage]: line } }));
 
 export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, translations: TranslationQueue, translator: Translator, filter: PhraseFilter) {
+  const suggestions = limiter(60, 1);
+  const reviews = limiter(30, 60, 'Has importado muchos ficheros seguidos. Espera un rato y vuelve a intentarlo.');
+  /** Who has a file being read, which takes memory: one each. */
+  const importing = new Set<string>();
+
   async function userPair(userId: string) {
     const { rows } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
       userId,
@@ -469,6 +483,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       },
     },
     async (request) => {
+      suggestions.use(request.userId);
       const { from, to } = request.body;
       const text = cleanText(request.body.text);
       if (!text) throw new AppError(400, 'Escribe primero la frase.');
@@ -763,6 +778,60 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     return JSON.stringify(file, null, 2);
   });
 
+  /** Reads the file and keeps it for an hour, until it is confirmed. */
+  async function reviewFile(userId: string, sent: ImportRequest) {
+    const { content, encoding, format = 'json', bookId, baseLanguage: requested } = sent;
+    const book = bookId ? await ownBook(db, userId, bookId) : null;
+    const bytes = Buffer.from(content, encoding ?? 'utf8');
+    let file: BookFile;
+    if (format === 'json') {
+      const { speak } = await userPair(userId);
+      file = parseBookFile(bytes.toString('utf8'), {
+        baseLanguage: book?.baseLanguage ?? requested ?? speak,
+        translated: true,
+      });
+      if (book && book.baseLanguage !== file.baseLanguage) {
+        throw new AppError(400, 'El idioma original del fichero no es el mismo que el del libro.');
+      }
+    } else {
+      // These files only have phrases; the rest comes from the form when confirming.
+      const baseLanguage = book?.baseLanguage ?? requested ?? (await userPair(userId)).speak;
+      const phrases = await readPhraseFile(bytes, format, baseLanguage);
+      file = {
+        formatVersion: 1,
+        collection: DEFAULT_COLLECTION,
+        level: 'principiante',
+        baseLanguage,
+        phrasesPerPage: 25,
+        phrases,
+      };
+    }
+    await filter.check(file.phrases);
+    const { added, repeated, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
+    const gained = book ? await newTexts(db, book.id, file.baseLanguage, repeated) : [];
+    await db.query(`DELETE FROM imports WHERE owner_id = $1 OR created_at < now() - interval '1 hour'`, [
+      userId,
+    ]);
+    const { rows } = await db.query('INSERT INTO imports (owner_id, payload) VALUES ($1, $2) RETURNING id', [
+      userId,
+      JSON.stringify({ file, bookId: book?.id ?? null }),
+    ]);
+    return {
+      importId: rows[0].id as string,
+      /** False when the file says nothing about the book, so the form decides. */
+      describesBook: format === 'json',
+      collection: await collectionName(db, userId, file.collection),
+      title: file.title ?? '',
+      level: file.level,
+      baseLanguage: file.baseLanguage,
+      phrases: added.length,
+      translated: added.filter((phrase) => Object.keys(phrase.text).length > 1).length,
+      duplicates,
+      /** Translations that phrases already in the book would gain. */
+      completed: gained.length,
+    };
+  }
+
   // Import happens in two steps: review the file (nothing saved to the library), then confirm.
   app.post<{ Body: ImportRequest }>(
     '/api/imports',
@@ -785,56 +854,14 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       },
     },
     async (request) => {
-      const { content, encoding, format = 'json', bookId } = request.body;
-      const book = bookId ? await ownBook(db, request.userId, bookId) : null;
-      const bytes = Buffer.from(content, encoding ?? 'utf8');
-      let file: BookFile;
-      if (format === 'json') {
-        const { speak } = await userPair(request.userId);
-        file = parseBookFile(bytes.toString('utf8'), {
-          baseLanguage: book?.baseLanguage ?? request.body.baseLanguage ?? speak,
-          translated: true,
-        });
-        if (book && book.baseLanguage !== file.baseLanguage) {
-          throw new AppError(400, 'El idioma original del fichero no es el mismo que el del libro.');
-        }
-      } else {
-        // These files only have phrases; the rest comes from the form when confirming.
-        const baseLanguage = book?.baseLanguage ?? request.body.baseLanguage ?? (await userPair(request.userId)).speak;
-        const phrases = await readPhraseFile(bytes, format, baseLanguage);
-        file = {
-          formatVersion: 1,
-          collection: DEFAULT_COLLECTION,
-          level: 'principiante',
-          baseLanguage,
-          phrasesPerPage: 25,
-          phrases,
-        };
+      if (importing.has(request.userId)) throw new AppError(429, 'Todavía estamos leyendo tu fichero anterior. Espera un momento.');
+      reviews.use(request.userId);
+      importing.add(request.userId);
+      try {
+        return await reviewFile(request.userId, request.body);
+      } finally {
+        importing.delete(request.userId);
       }
-      await filter.check(file.phrases);
-      const { added, repeated, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
-      const gained = book ? await newTexts(db, book.id, file.baseLanguage, repeated) : [];
-      await db.query(`DELETE FROM imports WHERE owner_id = $1 OR created_at < now() - interval '1 hour'`, [
-        request.userId,
-      ]);
-      const { rows } = await db.query('INSERT INTO imports (owner_id, payload) VALUES ($1, $2) RETURNING id', [
-        request.userId,
-        JSON.stringify({ file, bookId: book?.id ?? null }),
-      ]);
-      return {
-        importId: rows[0].id as string,
-        /** False when the file says nothing about the book, so the form decides. */
-        describesBook: format === 'json',
-        collection: await collectionName(db, request.userId, file.collection),
-        title: file.title ?? '',
-        level: file.level,
-        baseLanguage: file.baseLanguage,
-        phrases: added.length,
-        translated: added.filter((phrase) => Object.keys(phrase.text).length > 1).length,
-        duplicates,
-        /** Translations that phrases already in the book would gain. */
-        completed: gained.length,
-      };
     },
   );
 

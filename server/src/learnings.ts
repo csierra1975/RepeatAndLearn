@@ -8,14 +8,19 @@ import { LANGUAGES } from './format.js';
 /** The active aprendizaje of the person whose id is the first parameter of a query. */
 export const ACTIVE = '(SELECT learning_id FROM users WHERE id = $1)';
 
+/** Refuses a pair of languages that cannot be practised. */
+export function needLanguages(speak: string, learn: string) {
+  const known = (code: string) => LANGUAGES.some((language) => language.code === code);
+  if (!known(speak) || !known(learn)) throw new AppError(400, 'Ese idioma todavía no está disponible.');
+  if (speak === learn) throw new AppError(400, 'Elige dos idiomas distintos.');
+}
+
 /**
  * Practises from `speak` to `learn`: in the aprendizaje that has those two languages, whichever way
  * round, or in a new one.
  */
 export async function useLanguages(tx: Tx, userId: string, speak: string, learn: string) {
-  const known = (code: string) => LANGUAGES.some((language) => language.code === code);
-  if (!known(speak) || !known(learn)) throw new AppError(400, 'Ese idioma todavía no está disponible.');
-  if (speak === learn) throw new AppError(400, 'Elige dos idiomas distintos.');
+  needLanguages(speak, learn);
   await tx.query(
     'INSERT INTO learnings (user_id, base_language, target_language) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',
     [userId, speak, learn],

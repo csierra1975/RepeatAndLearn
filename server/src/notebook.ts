@@ -4,6 +4,7 @@ import { transaction, type Db } from './db.js';
 import type { Dictionary } from './dictionary.js';
 import { AppError } from './errors.js';
 import { cleanText, LANGUAGE_PATTERN } from './format.js';
+import { limiter } from './limits.js';
 import { daySchema, INTERVALS, localDay } from './practice.js';
 import type { Speech } from './speech.js';
 import type { Translator } from './translator.js';
@@ -97,6 +98,10 @@ export interface NotebookOptions {
 }
 
 export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translator, dictionary, describeItem }: NotebookOptions) {
+  // Any text can be looked up or listened to, and both take work.
+  const lookups = limiter(60, 1);
+  const spoken = limiter(60, 1);
+
   async function user(userId: string) {
     const { rows } = await db.query(
       `SELECT u.speak_language AS speak, u.learn_language AS learn, l.daily_goal AS goal
@@ -372,6 +377,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     '/api/lookup',
     { schema: { querystring: body({ word: { type: 'string', maxLength: MAX_WORD }, lang }) } },
     async (request) => {
+      lookups.use(request.userId);
       const word = written(cleanText(request.query.word));
       const from = request.query.lang;
       const me = await user(request.userId);
@@ -390,6 +396,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     '/api/say',
     { schema: { querystring: body({ text: { type: 'string', maxLength: MAX_WORD }, lang }) } },
     async (request, reply) => {
+      spoken.use(request.userId);
       const audio = await speech.say(request.query.lang, written(cleanText(request.query.text)));
       reply.type('audio/wav');
       return audio;

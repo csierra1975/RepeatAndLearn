@@ -15,7 +15,7 @@ const port = Number(env('PORT', '3000'));
 const db = await openDb(env('DATABASE_URL', 'postgres://repeat:repeat@localhost:5440/repeat'));
 const app = await buildApp({
   db,
-  speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8102'), env('AUDIO_DIR', fromHere('../../data/audio'))),
+  speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8102'), env('AUDIO_DIR', fromHere('../../data/audio')), Number(env('AUDIO_MAX_MB', '2048')) * 1024 ** 2),
   recognizer: whisperRecognizer(env('WHISPER_URL', 'http://127.0.0.1:8101')),
   translator: opusTranslator(env('MODELS_DIR', fromHere('../../data/models'))),
   dictionary: wikdictDictionary(env('DICTIONARY_DIR', fromHere('../../data/dictionaries'))),

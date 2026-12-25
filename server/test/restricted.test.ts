@@ -40,7 +40,7 @@ describe('restricted words', () => {
 
   it('are not in the books of situations', async () => {
     const root = new URL('../content/situations/', import.meta.url);
-    for (const file of await readdir(root)) checkWords(JSON.parse(await readFile(new URL(file, root), 'utf8')).phrases);
+    for (const file of await readdir(root)) await checkWords(JSON.parse(await readFile(new URL(file, root), 'utf8')).phrases);
   });
 
   it('are written as they are compared: lower case and without accents', () => {
@@ -49,7 +49,7 @@ describe('restricted words', () => {
     }
   });
 
-  it('are explained by the number of the phrase when there are several', () => {
-    assert.throws(() => checkWords([{ text: { es: 'Hola' } }, { text: { es: 'Adiós', en: 'Fuck off' } }]), /la 2 \(«Fuck»\)/);
+  it('are explained by the number of the phrase when there are several', async () => {
+    await assert.rejects(() => checkWords([{ text: { es: 'Hola' } }, { text: { es: 'Adiós', en: 'Fuck off' } }]), /la 2 \(«Fuck»\)/);
   });
 });

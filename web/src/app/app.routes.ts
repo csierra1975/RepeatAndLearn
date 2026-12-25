@@ -40,6 +40,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/auth').then((m) => m.AuthPage),
   },
   {
+    path: 'confirmar',
+    title: 'Confirmar la cuenta · RepeatAndLearn',
+    loadComponent: () => import('./pages/confirm').then((m) => m.ConfirmPage),
+  },
+  {
     path: 'olvidada',
     title: 'Recuperar la contraseña · RepeatAndLearn',
     loadComponent: () => import('./pages/forgotten').then((m) => m.ForgottenPage),
