@@ -16,6 +16,7 @@ const TABS = [
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
+      <section class="panel stack">
       <div class="row between">
         <h1>Libros</h1>
         <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a>
@@ -83,6 +84,7 @@ const TABS = [
           </section>
         }
       }
+      </section>
     </div>
   `,
 })

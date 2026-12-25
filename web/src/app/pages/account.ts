@@ -12,8 +12,10 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
   template: `
     <div class="page narrow-page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
-      <h1>Mi cuenta</h1>
-      <app-account-tabs current="cuenta" />
+      <div class="panel stack">
+        <h1>Mi cuenta</h1>
+        <app-account-tabs current="cuenta" />
+      </div>
       @if (session.profile()?.blocked) {
         <p class="callout"><span>Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus libros. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</span></p>
       }

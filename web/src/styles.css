@@ -241,6 +241,8 @@ body {
   overflow-wrap: anywhere;
 }
 html, body { overflow-x: clip; }
+/* Room for the scrollbar also on short screens, so nothing shifts from one screen to another. */
+html { scrollbar-gutter: stable; }
 h1, h2, p { margin: 0; }
 h1, h2, .headline strong, .total, .book-title, .big, .brand, .stat-page .last { font-family: var(--display); }
 h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
@@ -604,14 +606,14 @@ main { flex: 1 0 auto; }
 /* The four parts of the application: a bar at the bottom on phones and a line at the top elsewhere. */
 app-nav { order: -1; }
 .tabbar { display: flex; justify-content: center; gap: 8px; padding: 8px 16px; background: var(--card); border-bottom: 1px solid var(--line); }
-.tabbar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 14px; color: var(--muted); font-weight: 600; text-decoration: none; }
-.tabbar a.on { color: var(--link); background: var(--soft); font-weight: 800; }
+.tabbar a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 14px; color: var(--muted); font-weight: 700; text-decoration: none; }
+.tabbar a.on { color: var(--link); background: var(--soft); }
 @media (max-width: 700px) {
   .tabbar { position: fixed; z-index: 5; left: 0; right: 0; bottom: 0; gap: 0; padding: 0 0 env(safe-area-inset-bottom); border-bottom: 0; border-top: 1px solid var(--line); }
   .tabbar a { flex: 1; flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: 0; border-radius: 0; font-size: 0.75rem; }
   .tabbar a.on { background: none; }
   .tabbar a.wide-only { display: none; }
-  .tabbar a.on-narrow { color: var(--link); font-weight: 800; }
+  .tabbar a.on-narrow { color: var(--link); }
   app-root:has(.tabbar) { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
   html:has(.tabbar) { scroll-padding-bottom: 70px; }
 }
@@ -788,3 +790,34 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
 .panel .modes a, .panel .modes .later { background: var(--bg); }
 .row.book-actions { gap: 10px; }
 .book-actions :is(button, .button) { flex: 1 1 auto; padding: 0 12px; }
+
+/* Inside a card, the cards of books stand out by their background. */
+.panel .progress-card:not(.marcha, .repasado, .superado), .panel .market-card { background: var(--bg); }
+
+/* Whatever can be pressed answers to the pointer in the same way: it rises a little, with a soft shadow. */
+:is(button, a.button, a.link, a.progress-card, a.market-card, .modes a, .compact a, a.tile, label.choice, .tabbar a, .parts a, summary) {
+  transition: translate 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+@media (hover: hover) {
+  :is(button, a.button, a.link, a.progress-card, a.market-card, .modes a, .compact a, a.tile, label.choice, .tabbar a, summary):not(:disabled):hover {
+    translate: 0 -2px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.16); border-color: var(--brand);
+  }
+  :root[data-theme='cuaderno'] :is(button:not(.ipa, .round, .translation), a.button, a.link):not(:disabled):hover { box-shadow: 0 0 0 1px var(--brand), 0 6px 0 var(--edge); }
+  .trainer button:not(:disabled):hover { border-color: var(--on-panel); }
+  /* Words and phonetics inside a text stay where they are. */
+  :is(button.translation, button.link.ipa):hover { translate: none; box-shadow: none; }
+  .tabbar a:hover, .parts a:hover { background: var(--soft); color: var(--ink); }
+  .parts a:hover { border-radius: 10px 10px 0 0; }
+}
+:is(a.progress-card, a.market-card, .modes a, .compact a, a.tile, label.choice, .tabbar a):active { translate: 0 0; box-shadow: none; }
+
+/* From one screen to the next: a very short fade. The menu does not move. */
+.tabbar { view-transition-name: menu; }
+::view-transition-old(root) { animation: 90ms ease both leave; }
+::view-transition-new(root) { animation: 160ms ease both arrive; }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
