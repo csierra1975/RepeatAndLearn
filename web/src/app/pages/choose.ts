@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, Session, errorMessage } from '../api';
+import { BookDelete } from '../book-delete';
 import { BookMarket } from '../book-market';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
@@ -8,7 +9,7 @@ import { Progress } from '../progress';
 
 /** After choosing a book: what to do with it. Each way of practising has its own screen and statistics. */
 @Component({
-  imports: [BookMarket, LanguagePair, RouterLink],
+  imports: [BookDelete, BookMarket, LanguagePair, RouterLink],
   template: `
     <div class="page narrow-page">
       @if (session.course(); as course) {
@@ -68,6 +69,7 @@ import { Progress } from '../progress';
             @if (!current.standard && !current.copied) { <app-book-market [book]="current" [compact]="true" /> }
             <a class="button" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard || current.copied ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
             @if (current.copied && current.published) { <a class="button" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
+            @if (!current.standard) { <app-book-delete [book]="current" /> }
           </div>
         </section>
       }

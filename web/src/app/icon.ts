@@ -16,6 +16,7 @@ export const ICONS = {
   account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
   exit: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
   grade: 'M5 12l5 5L20 7',
+  trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
 };
 
 /** One of the drawings above, in the colour of the text beside it. */

@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import {
   Book, Books, Courses, ImportFile, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
 } from '../api';
+import { BookDelete } from '../book-delete';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { Pagination } from '../pagination';
@@ -18,11 +19,11 @@ const SAMPLES: Record<string, [string, string]> = {
   de: ['Hallo', 'Danke'],
 };
 
-type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { kind: 'delete-phrase'; phrase: Phrase };
+type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'; phrase: Phrase };
 
 /** A book: writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [BookMarket, BookUpdateNotice, Pagination, RouterLink, TranslationField],
+  imports: [BookDelete, BookMarket, BookUpdateNotice, Pagination, RouterLink, TranslationField],
   template: `
     <div class="page">
       <nav class="row between">
@@ -32,7 +33,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
             @if (!current.standard) {
               <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
-              <button type="button" class="link danger" (click)="open({ kind: 'delete' })">{{ current.copied ? 'Quitar de mis libros' : 'Borrar el libro' }}</button>
+              <!-- A draft has no other screen to delete it from. -->
+              @if (!current.closed) { <app-book-delete [book]="current" (removed)="removed = true" /> }
             }
           </div>
         }
@@ -256,12 +258,6 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
               </label>
               }
             }
-            @case ('delete') {
-              <h2 id="dialog-title">{{ book()!.copied ? '¿Quitar este libro?' : '¿Borrar este libro?' }}</h2>
-              <p>Se borran sus {{ book()!.phraseCount }} frases y tu progreso en ellas, también de tus aprendizajes. No se puede deshacer.</p>
-              @if (book()!.copied) { <p class="hint">Mientras siga en el market, puedes volver a añadirlo.</p> }
-              @else if (book()!.published) { <p class="hint">Está en el market: desaparecerá de allí con sus reseñas. Quien lo haya añadido lo conserva. Si solo quieres que no se vea, despublícalo.</p> }
-            }
             @case ('delete-phrase') {
               <h2 id="dialog-title">¿Borrar esta frase?</h2>
               <p>{{ current.phrase.text[book()!.baseLanguage] }}</p>
@@ -270,8 +266,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
           <p role="alert" class="error">{{ error() }}</p>
           <div class="row end">
             <button type="button" (click)="closeDialog()">Cancelar</button>
-            <button class="primary" [class.danger]="current.kind === 'delete' || current.kind === 'delete-phrase'" [disabled]="busy()">
-              {{ current.kind === 'close' ? 'Sí, está listo' : current.kind === 'settings' ? 'Guardar' : current.kind === 'delete' && book()!.copied ? 'Quitar' : 'Borrar' }}
+            <button class="primary" [class.danger]="current.kind === 'delete-phrase'" [disabled]="busy()">
+              {{ current.kind === 'close' ? 'Sí, está listo' : current.kind === 'settings' ? 'Guardar' : 'Borrar' }}
             </button>
           </div>
         </form>
@@ -318,7 +314,7 @@ export class BookPage implements OnInit {
   private readonly leaveElement = viewChild.required<ElementRef<HTMLDialogElement>>('leaveElement');
   /** Answers the navigation that is waiting for the person. */
   private leaving?: (leave: boolean) => void;
-  private removed = false;
+  protected removed = false;
   readonly id = input.required<string>();
   protected readonly levels: Level[] = LEVELS;
   protected readonly pageSizes = PAGE_SIZES;
@@ -617,12 +613,6 @@ export class BookPage implements OnInit {
             level: data.get('level') as Level,
           });
           break;
-        case 'delete':
-          await this.books.remove(book.id);
-          this.removed = true;
-          this.closeDialog();
-          await this.router.navigateByUrl('/libros');
-          return;
         case 'delete-phrase':
           await this.books.removePhrase(book.id, dialog.phrase.id);
           break;
