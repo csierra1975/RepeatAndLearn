@@ -71,6 +71,7 @@ interface Fill {
       }
     </dialog>
   `,
+  styles: `:host { display: contents; }`,
 })
 export class BookTranslate {
   private readonly books = inject(Books);
@@ -79,6 +80,8 @@ export class BookTranslate {
   readonly book = input.required<Book>();
   /** The book has new translations. */
   readonly changed = output();
+  /** The person has read how it ended, or has cancelled. */
+  readonly ended = output();
   protected readonly fill = signal<Fill | null>(null);
   /** The language being asked about or translated, or nothing. */
   readonly lang = computed(() => this.fill()?.lang ?? '');
@@ -129,7 +132,7 @@ export class BookTranslate {
   protected close() {
     this.element().nativeElement.close();
     // The dialog says it is closed a little later, and another language can be chosen before.
-    this.fill.set(null);
+    this.clear();
   }
 
   /** For the browsers that do not know `closedby`. */
@@ -138,7 +141,13 @@ export class BookTranslate {
   }
 
   protected closed() {
-    if (!this.element().nativeElement.open) this.fill.set(null);
+    if (!this.element().nativeElement.open) this.clear();
+  }
+
+  private clear() {
+    if (!this.fill()) return;
+    this.fill.set(null);
+    this.ended.emit();
   }
 
   private async follow(lang: string, status?: TranslationStatus) {

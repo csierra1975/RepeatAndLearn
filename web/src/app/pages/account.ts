@@ -74,7 +74,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
             </label>
             @if (!proposed()) {
               <div class="row">
-                <button class="start" [disabled]="checking()">Comprobar si está libre</button>
+                <button class="start" [disabled]="!!busy()">Comprobar si está libre</button>
                 @if (editing()) { <button type="button" class="link" (click)="stopEditing()">Cancelar</button> }
               </div>
             }
@@ -83,7 +83,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
             <div class="callout" role="status"><div class="stack">
               <p><strong>{{ proposed() }}</strong> está libre. Podrás cambiarlo mientras no hayas publicado nada. Después de publicar un libro o una reseña ya no se puede, aunque lo despubliques o lo borres.</p>
               <div class="row">
-                <button type="button" class="primary" (click)="keep()">Guardar este nick</button>
+                <button type="button" class="primary" [disabled]="!!busy()" (click)="keep()">Guardar este nick</button>
                 <button type="button" class="link" (click)="proposed.set('')">Elegir otro</button>
               </div>
 </div></div>
@@ -109,7 +109,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         </label>
         <p role="status">{{ changed() }}</p>
         <p role="alert" class="error">{{ errorIn('password') }}</p>
-        <button class="primary">Cambiar la contraseña</button>
+        <button class="primary" [disabled]="!!busy()">Cambiar la contraseña</button>
       </form>
 
       <form class="panel stack" (submit)="remove($event)" aria-labelledby="delete-title">
@@ -120,7 +120,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
           <input name="password" type="password" autocomplete="current-password" required />
         </label>
         <p role="alert" class="error">{{ errorIn('delete') }}</p>
-        <button class="danger">Borrar mi cuenta</button>
+        <button class="danger" [disabled]="!!busy()">Borrar mi cuenta</button>
       </form>
     </div>
   `,
@@ -139,7 +139,8 @@ export class AccountPage {
   protected readonly back: string = this.route.queryParamMap.get('volver') ?? '';
   private readonly nickSection = viewChild.required<ElementRef<HTMLElement>>('nickSection');
   protected readonly editing = signal(false);
-  protected readonly checking = signal(false);
+  /** The part that is being saved. */
+  protected readonly busy = signal<Part | ''>('');
   /** A nick found free, waiting for the person to accept it. */
   protected readonly proposed = signal('');
 
@@ -181,12 +182,16 @@ export class AccountPage {
 
   private async submit(part: Part, event: Event, work: (data: FormData) => Promise<unknown>) {
     event.preventDefault();
+    if (this.busy()) return;
+    this.busy.set(part);
     this.clear();
     this.changed.set('');
     try {
       await work(new FormData(event.target as HTMLFormElement));
     } catch (error) {
       this.fail(part, error);
+    } finally {
+      this.busy.set('');
     }
   }
 
@@ -203,13 +208,14 @@ export class AccountPage {
 
   protected check(event: Event) {
     this.renamed.set('');
-    this.checking.set(true);
     void this.submit('name', event, async (data) => {
       this.proposed.set(await this.session.checkPublicName(String(data.get('name'))));
-    }).finally(() => this.checking.set(false));
+    });
   }
 
   protected async keep() {
+    if (this.busy()) return;
+    this.busy.set('name');
     this.clear();
     try {
       await this.session.setPublicName(this.proposed());
@@ -217,6 +223,8 @@ export class AccountPage {
       this.editing.set(false);
     } catch (error) {
       this.fail('name', error);
+    } finally {
+      this.busy.set('');
     }
     this.proposed.set('');
   }

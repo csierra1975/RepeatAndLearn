@@ -36,7 +36,8 @@ export class TranslationField {
   readonly lang = input.required<string>();
   readonly source = input.required<string>();
   readonly draft = model.required<Draft>();
-  protected readonly busy = signal(false);
+  /** The translator is working: what it brings would be lost if the phrase were saved now. */
+  readonly busy = signal(false);
   protected readonly error = signal('');
 
   protected write(text: string) {

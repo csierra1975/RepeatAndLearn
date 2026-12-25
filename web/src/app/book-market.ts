@@ -2,11 +2,12 @@ import { Component, ElementRef, OnInit, computed, inject, input, output, signal,
 import { Router, RouterLink } from '@angular/router';
 import { Book, BookUpdate, KINDS, Kind, Listing, Market, Session, errorMessage } from './api';
 import { Stars, oneDecimal } from './stars';
+import { Wait } from './wait';
 
 /** One's own book in the market: publishing it, publishing its changes and taking it off. */
 @Component({
   selector: 'app-book-market',
-  imports: [RouterLink, Stars],
+  imports: [RouterLink, Stars, Wait],
   template: `
     @if (compact()) {
       <!-- Only the next step in the market, as one more button among what can be done with the book. -->
@@ -97,6 +98,7 @@ import { Stars, oneDecimal } from './stars';
         </div>
       </form>
     </dialog>
+    <app-wait [text]="waiting()" />
   `,
   styles: `:host { display: block; } :host.compact { display: contents; } .whole { order: 1; flex-basis: 100%; }`,
   host: { '[class.compact]': 'compact()' },
@@ -117,6 +119,8 @@ export class BookMarket implements OnInit {
   protected readonly loaded = signal(false);
   protected readonly blocked = signal(false);
   protected readonly busy = signal(false);
+  /** What the page is blocked for, if it is. */
+  protected readonly waiting = signal('');
   protected readonly error = signal('');
   protected readonly kind = computed<Kind>(() => this.listing()?.kind ?? 'personalizado');
   protected readonly pending = computed(() => !!(this.listing()?.changes || this.listing()?.levelChanged));
@@ -154,8 +158,9 @@ export class BookMarket implements OnInit {
     this.dialog().showModal();
   }
 
-  private async run(work: () => Promise<{ listing: Listing }>) {
+  private async run(work: () => Promise<{ listing: Listing }>, waiting = '') {
     this.busy.set(true);
+    this.waiting.set(waiting);
     this.error.set('');
     try {
       this.listing.set((await work()).listing);
@@ -165,6 +170,7 @@ export class BookMarket implements OnInit {
       return false;
     } finally {
       this.busy.set(false);
+      this.waiting.set('');
     }
   }
 
@@ -177,6 +183,7 @@ export class BookMarket implements OnInit {
         description: String(data.get('description')),
         kind: data.get('kind') as Kind,
       }),
+      this.listing()?.published ? 'Guardando los cambios…' : 'Publicando el libro…',
     );
     if (!done) return;
     this.session.profile.update((profile) => profile && { ...profile, publicNameLocked: true });
@@ -184,7 +191,7 @@ export class BookMarket implements OnInit {
   }
 
   protected publishChanges() {
-    void this.run(() => this.market.publishChanges(this.book().id));
+    void this.run(() => this.market.publishChanges(this.book().id), 'Publicando los cambios…');
   }
 
   protected unpublish() {
@@ -195,6 +202,7 @@ export class BookMarket implements OnInit {
 /** A book taken from the market: what its author has changed, to take it or leave the copy as it is. */
 @Component({
   selector: 'app-book-update',
+  imports: [Wait],
   template: `
     <p role="alert" class="error">{{ error() }}</p>
     @if (update(); as found) {
@@ -223,6 +231,7 @@ export class BookMarket implements OnInit {
         </div>
       </section>
     }
+    <app-wait [text]="waiting()" />
   `,
   styles: `:host { display: contents; }`,
 })
@@ -233,6 +242,8 @@ export class BookUpdateNotice implements OnInit {
   readonly answered = output();
   protected readonly update = signal<BookUpdate | null>(null);
   protected readonly busy = signal(false);
+  /** What the page is blocked for, if it is. */
+  protected readonly waiting = signal('');
   protected readonly error = signal('');
   protected readonly summary = computed(() => {
     const { added, changed, removed } = this.update()!.counts;
@@ -254,8 +265,9 @@ export class BookUpdateNotice implements OnInit {
     void this.run(async () => this.update.set((await this.market.update(this.book().id)).update));
   }
 
-  private async run(work: () => Promise<unknown>) {
+  private async run(work: () => Promise<unknown>, waiting = '') {
     this.busy.set(true);
+    this.waiting.set(waiting);
     this.error.set('');
     try {
       await work();
@@ -263,6 +275,7 @@ export class BookUpdateNotice implements OnInit {
       this.error.set(errorMessage(error));
     } finally {
       this.busy.set(false);
+      this.waiting.set('');
     }
   }
 
@@ -278,6 +291,6 @@ export class BookUpdateNotice implements OnInit {
       }
       if (accept) this.update.set(null);
       this.answered.emit();
-    });
+    }, accept ? 'Actualizando tu libro…' : '');
   }
 }

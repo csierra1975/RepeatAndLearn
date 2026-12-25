@@ -1,4 +1,4 @@
-import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
+import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild, viewChildren } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
   Book, Books, Courses, ImportFile, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
@@ -8,6 +8,7 @@ import { bookName, levelName } from '../book-name';
 import { BookTranslate } from '../book-translate';
 import { Pagination } from '../pagination';
 import { Draft, TranslationField } from '../translation-fields';
+import { Wait } from '../wait';
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const EMPTY: Draft = { text: '', automatic: false };
@@ -23,7 +24,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
 
 /** A book: writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [BookMarket, BookTranslate, BookUpdateNotice, Pagination, RouterLink, TranslationField],
+  imports: [BookMarket, BookTranslate, BookUpdateNotice, Pagination, RouterLink, TranslationField, Wait],
   template: `
     <div class="page">
       <nav class="row between">
@@ -117,7 +118,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                   </label>
                 }
                 @if (errorIn() === 'add') { <p role="alert" class="error">{{ error() }}</p> }
-                <button class="primary start" [disabled]="busy() || !source().trim()">Añadir la frase</button>
+                <button class="primary start" [disabled]="busy() || translatingPhrase() || !source().trim()">Añadir la frase</button>
               </form>
             </div>
             <section class="stack side" aria-labelledby="import-title">
@@ -186,7 +187,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                     }
                     @if (errorIn() === 'edit') { <p role="alert" class="error">{{ error() }}</p> }
                     <div class="row">
-                      <button class="primary" [disabled]="busy()">Guardar</button>
+                      <button class="primary" [disabled]="busy() || translatingPhrase()">Guardar</button>
                       <button type="button" (click)="cancelEdit()">Cancelar</button>
                     </div>
                   </form>
@@ -278,6 +279,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
       }
     </dialog>
 
+    <app-wait [text]="waiting()" />
+
     <dialog #leaveElement closedby="any" aria-labelledby="leave-title" (close)="answerLeave(false)">
       <div class="stack">
         <h2 id="leave-title">El libro sigue en borrador</h2>
@@ -336,6 +339,10 @@ export class BookPage implements OnInit {
   protected readonly dialog = signal<Dialog | null>(null);
   protected readonly jobs = signal<{ lang: string; status: TranslationStatus }[]>([]);
   protected readonly busy = signal(false);
+  /** What the page is blocked for, if it is. */
+  protected readonly waiting = signal('');
+  private readonly fields = viewChildren(TranslationField);
+  protected readonly translatingPhrase = computed(() => this.fields().some((field) => field.busy()));
   protected readonly error = signal('');
   /** The form whose saving failed, which shows the error itself: the top of the page can be far away. */
   protected readonly errorIn = signal<'' | 'add' | 'edit'>('');
@@ -371,11 +378,16 @@ export class BookPage implements OnInit {
   ngOnInit() {
     void this.run(async () => {
       await this.load(1);
-      const book = this.book()!;
-      const missing = this.languages().filter((lang) => (book.languages[lang] ?? 0) < book.phraseCount);
-      // Not waited for: the page is not busy while a translation is followed.
-      setTimeout(() => void this.translation()?.resume(missing).catch(() => {}));
+      this.followTranslation();
     });
+  }
+
+  /** Blocks the page if the server is translating the book. */
+  private followTranslation() {
+    const book = this.book()!;
+    const missing = this.languages().filter((lang) => (book.languages[lang] ?? 0) < book.phraseCount);
+    // Not waited for: the page is not busy while a translation is followed.
+    setTimeout(() => void this.translation()?.resume(missing).catch(() => {}));
   }
 
   /** Asked by the router: a book left without closing is easy not to notice. */
@@ -522,13 +534,14 @@ export class BookPage implements OnInit {
     this.importError.set('');
     if (!file) return;
     if (file.size > MAX_BYTES) return this.importError.set('El fichero supera los 5 MB.');
+    this.waiting.set('Leyendo el fichero…');
     void this.run(async () => {
       try {
         this.review.set(await this.books.reviewImport(await this.read(file)));
       } catch (error) {
         this.importError.set(errorMessage(error));
       }
-    });
+    }).finally(() => this.waiting.set(''));
     // The same file can be chosen again once it is corrected.
     field.value = '';
   }
@@ -555,13 +568,15 @@ export class BookPage implements OnInit {
   }
 
   protected confirm(found: Review) {
+    this.waiting.set('Importando las frases…');
     void this.run(async () => {
       const result = await this.books.confirmImport(found.importId);
       this.review.set(null);
       this.notice.set(`Frases añadidas: ${result.added}.`);
       await this.load(1);
       await this.market()?.refresh();
-    });
+      this.followTranslation();
+    }).finally(() => this.waiting.set(''));
   }
 
   protected open(dialog: Dialog) {

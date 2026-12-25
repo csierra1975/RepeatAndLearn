@@ -257,7 +257,7 @@
       <p role="alert" class="error">{{ error() }}</p>
       <div class="row end">
         <button type="button" (click)="close()">Cancelar</button>
-        <button class="primary" [class.danger]="current.kind === 'delete'">{{ current.kind === 'delete' ? 'Borrar' : 'Guardar' }}</button>
+        <button class="primary" [class.danger]="current.kind === 'delete'" [disabled]="saving()">{{ current.kind === 'delete' ? 'Borrar' : 'Guardar' }}</button>
       </div>
     </form>
   }

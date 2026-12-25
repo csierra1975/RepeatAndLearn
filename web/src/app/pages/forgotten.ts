@@ -17,7 +17,7 @@ import { Session, errorMessage } from '../api';
             <input name="email" type="email" autocomplete="username" required />
           </label>
           <p role="alert" class="error">{{ error() }}</p>
-          <button class="primary">Enviarme el enlace</button>
+          <button class="primary" [disabled]="busy()">Enviarme el enlace</button>
         </form>
       }
     </div>
@@ -27,15 +27,20 @@ export class ForgottenPage {
   private readonly session = inject(Session);
   protected readonly sent = signal(false);
   protected readonly error = signal('');
+  protected readonly busy = signal(false);
 
   protected async send(event: Event) {
     event.preventDefault();
+    if (this.busy()) return;
     const email = String(new FormData(event.target as HTMLFormElement).get('email'));
+    this.busy.set(true);
     try {
       await this.session.requestPasswordReset(email);
       this.sent.set(true);
     } catch (error) {
       this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
     }
   }
 }
