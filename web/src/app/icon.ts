@@ -16,6 +16,10 @@ export const ICONS = {
   account: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a8 8 0 0 1 16 0',
   exit: 'M10 4H5v16h5M14 8l4 4-4 4M18 12H9',
   grade: 'M5 12l5 5L20 7',
+  market: 'M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5',
+  book: 'M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14',
+  talk: 'M4 5h12v8H9l-4 3v-3H4zM19 9h1v8h-1v3l-4-3h-4',
+  go: 'M9 5l7 7-7 7',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
 };
 

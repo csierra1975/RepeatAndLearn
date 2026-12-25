@@ -1,20 +1,21 @@
 import { Component, ElementRef, OnInit, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, BookUpdate, KINDS, Kind, Listing, Market, Session, errorMessage } from './api';
+import { ICONS, Icon } from './icon';
 import { Stars, oneDecimal } from './stars';
 
 /** One's own book in the market: publishing it, publishing its changes and taking it off. */
 @Component({
   selector: 'app-book-market',
-  imports: [RouterLink, Stars],
+  imports: [Icon, RouterLink, Stars],
   template: `
     @if (compact()) {
       <!-- Only the next step in the market, as one more button among what can be done with the book. -->
       @if (listing()?.published && !listing()?.removed) {
-        @if (pending() && !blocked()) { <button type="button" class="primary" [disabled]="busy()" (click)="publishChanges()">Publicar los cambios</button> }
-        <a class="button" [routerLink]="['/market', listing()!.id]">Publicado: ver en el market</a>
+        @if (pending() && !blocked()) { <button type="button" class="primary" [disabled]="busy()" (click)="publishChanges()"><app-icon [path]="icons.market" />Publicar cambios</button> }
+        <a class="button" [routerLink]="['/market', listing()!.id]" aria-label="Publicado: ver en el market"><app-icon [path]="icons.market" />Publicado</a>
       } @else {
-        <button type="button" [disabled]="!loaded() || !book().closed || blocked() || !!listing()?.removed" (click)="open()">Publicar en el market</button>
+        <button type="button" [disabled]="!loaded() || !book().closed || blocked() || !!listing()?.removed" (click)="open()"><app-icon [path]="icons.market" />Publicar</button>
         @if (listing()?.removed) { <p class="hint whole">Este libro está oculto en el market mientras se revisa.</p> }
         @else if (blocked()) { <p class="hint whole">Tu cuenta está bloqueada para publicar mientras revisamos la situación.</p> }
         @else if (!book().closed) { <p class="hint whole">Márcalo como listo antes de publicarlo.</p> }
@@ -98,8 +99,8 @@ import { Stars, oneDecimal } from './stars';
       </form>
     </dialog>
   `,
-  styles: `:host { display: block; } :host.compact { display: contents; } .whole { order: 1; flex-basis: 100%; }`,
-  host: { '[class.compact]': 'compact()' },
+  styles: `:host { display: block; } :host.in-row { display: contents; } .whole { order: 1; flex-basis: 100%; }`,
+  host: { '[class.in-row]': 'compact()' },
 })
 export class BookMarket implements OnInit {
   protected readonly session = inject(Session);
@@ -111,6 +112,7 @@ export class BookMarket implements OnInit {
   readonly compact = input(false);
   /** Grows when the phrases of the book change, to count again what is not published. */
   readonly edits = input(0);
+  protected readonly icons = ICONS;
   protected readonly kinds = KINDS;
   protected readonly mark = oneDecimal;
   protected readonly listing = signal<Listing | null>(null);

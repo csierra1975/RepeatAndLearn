@@ -8,7 +8,7 @@ import { ICONS, Icon } from './icon';
   selector: 'app-book-delete',
   imports: [Icon],
   template: `
-    <button type="button" class="danger" (click)="open()"><app-icon [path]="icons.trash" />{{ book().copied ? 'Quitar de mis libros' : 'Borrar' }}</button>
+    <button type="button" class="danger" (click)="open()"><app-icon [path]="icons.trash" />{{ book().copied ? 'Quitar' : 'Borrar' }}</button>
 
     <dialog #dialogElement closedby="any" aria-labelledby="delete-title">
       <div class="stack">
