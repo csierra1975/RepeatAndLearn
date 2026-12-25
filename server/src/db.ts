@@ -333,6 +333,11 @@ DO $$ BEGIN
   END IF;
 END $$;
 ALTER TABLE users ADD COLUMN IF NOT EXISTS blocked_at timestamptz;
+-- What an administrator turns on and off from the app.
+CREATE TABLE IF NOT EXISTS settings (
+  name text PRIMARY KEY,
+  value jsonb NOT NULL
+);
 CREATE TABLE IF NOT EXISTS practice_days (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,

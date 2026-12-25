@@ -1,5 +1,5 @@
 // The legal pages. They describe what the app really stores: change them when that changes.
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Document } from '../document';
 import { CONTACT_EMAIL, OWNER } from '../owner';
@@ -64,6 +64,9 @@ export class LegalNoticePage {
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>
+      @if (filter(); as provider) {
+        <p>Para comprobar que las frases que añades o corriges son apropiadas, las enviamos a {{ provider }}, sin tu nombre ni tu correo. Lo hacemos por nuestro interés legítimo en que no haya contenidos ofensivos. No escribas datos personales en las frases.</p>
+      }
 
       <h2>Cuánto tiempo</h2>
       <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Las sesiones caducan a los 30 días sin usarse.</p>
@@ -77,6 +80,15 @@ export class LegalNoticePage {
   `,
 })
 export class PrivacyPage {
+  /** Who receives the phrases, only while the second filter is on. */
+  protected readonly filter = signal<string | null>(null);
+
+  constructor() {
+    fetch('/api/phrase-filter')
+      .then((response) => response.json())
+      .then(({ provider }) => this.filter.set(provider), () => {});
+  }
+
   protected readonly updated = UPDATED;
   protected readonly owner = OWNER;
   protected readonly email = CONTACT_EMAIL;

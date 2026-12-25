@@ -10,6 +10,16 @@ import { openDb, type Db } from '../src/db.js';
 let db: Db;
 const mails: { to: string; text: string }[] = [];
 let app: FastifyInstance;
+// A fake second filter: it dislikes wishing death, and can be made to fail.
+const moderation = { down: false, seen: [] as string[] };
+const moderator = {
+  name: 'Modelo de prueba',
+  async flagged(texts: string[]) {
+    if (moderation.down) throw new Error('down');
+    moderation.seen.push(...texts);
+    return texts.map((text) => text.includes('te mueras'));
+  },
+};
 
 before(async () => {
   db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
@@ -30,7 +40,7 @@ before(async () => {
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
-  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'] });
+  app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
 after(async () => {
   await app.close();
@@ -240,6 +250,64 @@ describe('books', () => {
     assert.equal((await call('PATCH', url, cookie, { lang: 'es', text: 'adiós' })).status, 409);
     const page = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body;
     assert.deepEqual(page.phrases[0].text, { es: 'Hola', en: 'Hello' });
+  });
+
+  it('refuses phrases with restricted words, however they arrive, and saves nothing', async () => {
+    const cookie = await register('palabras@example.com');
+    const { body: created } = await call('POST', '/api/books', cookie, { baseLanguage: 'es', phrases: ['Hola', 'Buenos días'] });
+    const book = `/api/books/${created.bookId}`;
+    const refused = async (method: Method, url: string, payload: object) => {
+      const { status, body } = await call(method, url, cookie, payload);
+      assert.equal(status, 400, url);
+      assert.match(body.message, /no (es apropiada|son apropiadas) para el contenido/);
+    };
+    await refused('POST', '/api/books', { baseLanguage: 'es', phrases: ['Vete a la mierda'] });
+    await refused('POST', `${book}/phrases`, { entries: [{ text: { es: 'Qué cabrones' } }] });
+    await refused('POST', `${book}/phrases`, { entries: [{ text: { es: 'Vete', en: 'Fuck off' } }] });
+    await refused('PATCH', `${book}/phrases/p0001`, { lang: 'es', text: 'Hola, puta' });
+    await refused('PATCH', `${book}/phrases/p0001`, { lang: 'en', text: 'Hello, bitches' });
+    await refused('POST', '/api/imports', { content: 'Buenas noches\nEres un gilipollas', format: 'txt', bookId: created.bookId });
+    const { body: page } = await call('GET', `${book}/phrases`, cookie);
+    assert.deepEqual(page.phrases.map((phrase: { text: { es: string } }) => phrase.text.es), ['Hola', 'Buenos días']);
+    assert.equal((await call('GET', '/api/books', cookie)).body.length, 1);
+  });
+
+  it('asks the model about the phrases only once the superadministrator turns it on', async (t) => {
+    const admin = await register('frases-admin@example.com');
+    await db.query('UPDATE users SET superadmin = true WHERE email = $1', ['frases-admin@example.com']);
+    const cookie = await register('frases@example.com');
+    const { body: created } = await call('POST', '/api/books', cookie, { baseLanguage: 'es', phrases: ['Hola'] });
+    const book = `/api/books/${created.bookId}`;
+    const add = (text: string) => call('POST', `${book}/phrases`, cookie, { entries: [{ text: { es: text } }] });
+
+    assert.equal((await add('Ojalá te mueras')).status, 200);
+    assert.deepEqual(moderation.seen, []);
+    // Nor is it for an administrator, who only looks after what people publish.
+    await db.query('UPDATE users SET admin = true WHERE email = $1', ['frases@example.com']);
+    assert.equal((await call('GET', '/api/admin/phrase-filter', cookie)).status, 404);
+    assert.equal((await call('PUT', '/api/admin/phrase-filter', cookie, { enabled: true })).status, 404);
+    await db.query('UPDATE users SET admin = false WHERE email = $1', ['frases@example.com']);
+    assert.equal((await call('PUT', '/api/admin/phrase-filter', admin, { enabled: true })).status, 204);
+    assert.equal((await call('GET', '/api/phrase-filter')).body.provider, 'Modelo de prueba');
+
+    const refused = await add('Que te mueras ya');
+    assert.equal(refused.status, 400);
+    assert.match(refused.body.message, /^Esta frase no es apropiada/);
+    assert.equal((await call('PATCH', `${book}/phrases/p0001`, cookie, { lang: 'es', text: 'Ojalá te mueras pronto' })).status, 400);
+    const several = await call('POST', '/api/imports', cookie, { content: 'Adiós\nQue te mueras', format: 'txt', bookId: created.bookId });
+    assert.match(several.body.message, /la 2\./);
+    assert.equal((await add('Buenas tardes')).status, 200);
+
+    // The service being down stops nobody.
+    moderation.down = true;
+    t.mock.method(console, 'error', () => {});
+    assert.equal((await add('Que te mueras de risa')).status, 200);
+    moderation.down = false;
+
+    assert.equal((await call('PUT', '/api/admin/phrase-filter', admin, { enabled: false })).status, 204);
+    assert.equal((await call('GET', '/api/phrase-filter')).body.provider, null);
+    // Later tests count the administrators.
+    await db.query('DELETE FROM users WHERE email = $1', ['frases-admin@example.com']);
   });
 
   it('gives the audio of a phrase only to its owner', async () => {
