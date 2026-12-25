@@ -4,18 +4,21 @@
   "title": {
    "es": "En la consulta",
    "en": "At the surgery",
-   "fr": "En consultation"
+   "fr": "En consultation",
+   "de": "In der Sprechstunde"
   },
   "roles": {
    "a": {
     "es": "Paciente",
     "en": "Patient",
-    "fr": "Patient"
+    "fr": "Patient",
+    "de": "Patient"
    },
    "b": {
     "es": "Médico",
     "en": "Doctor",
-    "fr": "Médecin"
+    "fr": "Médecin",
+    "de": "Arzt"
    }
   },
   "lines": [
@@ -23,55 +26,64 @@
     "who": "b",
     "es": "Buenos días. ¿Qué le pasa?",
     "en": "Good morning. What's the matter?",
-    "fr": "Bonjour. Qu'est-ce qui vous arrive ?"
+    "fr": "Bonjour. Qu'est-ce qui vous arrive ?",
+    "de": "Guten Tag. Was fehlt Ihnen?"
    },
    {
     "who": "a",
     "es": "No me encuentro bien. Me duele mucho la garganta.",
     "en": "I don't feel well. My throat hurts a lot.",
-    "fr": "Je ne me sens pas bien. J'ai très mal à la gorge."
+    "fr": "Je ne me sens pas bien. J'ai très mal à la gorge.",
+    "de": "Mir geht es nicht gut. Ich habe starke Halsschmerzen."
    },
    {
     "who": "b",
     "es": "¿Desde cuándo le pasa?",
     "en": "How long have you had this?",
-    "fr": "Depuis quand ?"
+    "fr": "Depuis quand ?",
+    "de": "Seit wann haben Sie das?"
    },
    {
     "who": "a",
     "es": "Tengo fiebre desde ayer.",
     "en": "I've had a fever since yesterday.",
-    "fr": "J'ai de la fièvre depuis hier."
+    "fr": "J'ai de la fièvre depuis hier.",
+    "de": "Ich habe seit gestern Fieber."
    },
    {
     "who": "b",
     "es": "Abra la boca. Tiene una infección.",
     "en": "Open your mouth. You have an infection.",
-    "fr": "Ouvrez la bouche. Vous avez une infection."
+    "fr": "Ouvrez la bouche. Vous avez une infection.",
+    "de": "Machen Sie den Mund auf. Sie haben eine Infektion."
    },
    {
     "who": "a",
     "es": "¿Es grave?",
     "en": "Is it serious?",
-    "fr": "C'est grave ?"
+    "fr": "C'est grave ?",
+    "de": "Ist es schlimm?"
    },
    {
     "who": "b",
     "es": "No es nada grave. Le voy a recetar un antibiótico.",
     "en": "It's nothing serious. I'll prescribe an antibiotic.",
-    "fr": "Rien de grave. Je vais vous prescrire un antibiotique."
+    "fr": "Rien de grave. Je vais vous prescrire un antibiotique.",
+    "de": "Es ist nichts Schlimmes. Ich verschreibe Ihnen ein Antibiotikum."
    },
    {
     "who": "a",
     "es": "Soy alérgico a la penicilina.",
     "en": "I'm allergic to penicillin.",
-    "fr": "Je suis allergique à la pénicilline."
+    "fr": "Je suis allergique à la pénicilline.",
+    "de": "Ich bin allergisch gegen Penicillin."
    },
    {
     "who": "b",
     "es": "Entonces le receto otro distinto.",
     "en": "Then I'll prescribe a different one.",
-    "fr": "Alors je vous en prescris un autre."
+    "fr": "Alors je vous en prescris un autre.",
+    "de": "Dann verschreibe ich Ihnen ein anderes."
    }
   ]
  },
@@ -80,18 +92,21 @@
   "title": {
    "es": "Pedir cita",
    "en": "Making an appointment",
-   "fr": "Prendre rendez-vous"
+   "fr": "Prendre rendez-vous",
+   "de": "Einen Termin vereinbaren"
   },
   "roles": {
    "a": {
     "es": "Paciente",
     "en": "Patient",
-    "fr": "Patient"
+    "fr": "Patient",
+    "de": "Patient"
    },
    "b": {
     "es": "Médico",
     "en": "Doctor",
-    "fr": "Médecin"
+    "fr": "Médecin",
+    "de": "Arzt"
    }
   },
   "lines": [
@@ -99,43 +114,50 @@
     "who": "a",
     "es": "Quería pedir cita con el médico.",
     "en": "I'd like to make an appointment with the doctor.",
-    "fr": "Je voudrais prendre rendez-vous avec le médecin."
+    "fr": "Je voudrais prendre rendez-vous avec le médecin.",
+    "de": "Ich möchte einen Termin beim Arzt vereinbaren."
    },
    {
     "who": "b",
     "es": "¿Es la primera vez que viene?",
     "en": "Is this your first visit?",
-    "fr": "C'est la première fois que vous venez ?"
+    "fr": "C'est la première fois que vous venez ?",
+    "de": "Sind Sie zum ersten Mal hier?"
    },
    {
     "who": "a",
     "es": "Sí. Es bastante urgente.",
     "en": "Yes. It's quite urgent.",
-    "fr": "Oui. C'est assez urgent."
+    "fr": "Oui. C'est assez urgent.",
+    "de": "Ja. Es ist ziemlich dringend."
    },
    {
     "who": "b",
     "es": "Tengo un hueco mañana a las diez y media.",
     "en": "I have a slot tomorrow at half past ten.",
-    "fr": "J'ai une place demain à dix heures et demie."
+    "fr": "J'ai une place demain à dix heures et demie.",
+    "de": "Ich habe morgen um halb elf noch etwas frei."
    },
    {
     "who": "a",
     "es": "A esa hora no puedo.",
     "en": "I can't make that time.",
-    "fr": "Je ne peux pas à cette heure-là."
+    "fr": "Je ne peux pas à cette heure-là.",
+    "de": "Um diese Zeit kann ich nicht."
    },
    {
     "who": "b",
     "es": "¿Y a las cinco de la tarde?",
     "en": "How about five in the afternoon?",
-    "fr": "Et à cinq heures de l'après-midi ?"
+    "fr": "Et à cinq heures de l'après-midi ?",
+    "de": "Und um fünf Uhr nachmittags?"
    },
    {
     "who": "a",
     "es": "Sí, me viene bien. Gracias.",
     "en": "Yes, that suits me. Thank you.",
-    "fr": "Oui, ça me va. Merci."
+    "fr": "Oui, ça me va. Merci.",
+    "de": "Ja, das passt mir gut. Danke."
    }
   ]
  }

@@ -1,0 +1,598 @@
+{
+ "id": "orden",
+ "name": "El orden de las palabras",
+ "summary": "el verbo segundo, las subordinadas y los pronombres",
+ "topics": [
+  {
+   "id": "de-verbo-segundo",
+   "title": "El verbo en segundo lugar",
+   "level": "A1",
+   "summary": "La regla de oro del alemán.",
+   "when": [
+    "En una frase principal el verbo conjugado ocupa la segunda posición.",
+    "Si empiezas por otra cosa, el sujeto pasa detrás del verbo."
+   ],
+   "form": [
+    [
+     "Sujeto primero",
+     "{Ich komme morgen.}"
+    ],
+    [
+     "Tiempo primero",
+     "{Morgen komme ich.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Heute habe ich keine Zeit.",
+     "Hoy no tengo tiempo."
+    ],
+    [
+     "Am Abend gehen wir essen.",
+     "Por la noche salimos a cenar."
+    ],
+    [
+     "Leider ist das Zimmer besetzt.",
+     "Por desgracia la habitación está ocupada."
+    ],
+    [
+     "Dann nehme ich den Salat.",
+     "Entonces tomo la ensalada."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Heute ich habe Zeit.",
+     "Heute habe ich Zeit.",
+     "El verbo va segundo."
+    ],
+    [
+     "Morgen wir fahren.",
+     "Morgen fahren wir.",
+     "El sujeto pasa detrás."
+    ]
+   ],
+   "related": [
+    "de-orden-infinitivo",
+    "de-preguntas-si-no"
+   ]
+  },
+  {
+   "id": "de-subordinadas",
+   "title": "Las subordinadas",
+   "level": "B1",
+   "summary": "El verbo se va al final.",
+   "when": [
+    "Tras {weil}, {dass}, {wenn}, {ob}… el verbo conjugado cierra la frase.",
+    "Antes de la subordinada siempre hay coma."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{…, weil ich keine Zeit habe.}"
+    ],
+    [
+     "Primero la subordinada",
+     "{Wenn ich Zeit habe, komme ich.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich bleibe, weil es regnet.",
+     "Me quedo porque llueve."
+    ],
+    [
+     "Ich glaube, dass er recht hat.",
+     "Creo que tiene razón."
+    ],
+    [
+     "Wenn du willst, koche ich.",
+     "Si quieres, cocino."
+    ],
+    [
+     "Ich weiß nicht, ob sie kommt.",
+     "No sé si viene."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Weil ich habe Hunger.",
+     "Weil ich Hunger habe.",
+     "El verbo va al final."
+    ],
+    [
+     "Wenn ich Zeit habe, ich komme.",
+     "Wenn ich Zeit habe, komme ich.",
+     "Tras la subordinada, la principal empieza por el verbo."
+    ]
+   ],
+   "related": [
+    "de-weil-denn",
+    "de-dass",
+    "de-temporales"
+   ]
+  },
+  {
+   "id": "de-weil-denn",
+   "title": "Weil, denn, deshalb",
+   "level": "A2",
+   "summary": "Causa y consecuencia.",
+   "when": [
+    "{Weil} manda el verbo al final; {denn} no cambia el orden.",
+    "{Deshalb} introduce la consecuencia y el verbo va justo detrás."
+   ],
+   "form": [
+    [
+     "weil",
+     "{…, weil ich müde bin.}"
+    ],
+    [
+     "denn",
+     "{…, denn ich bin müde.}"
+    ],
+    [
+     "deshalb",
+     "{…, deshalb gehe ich ins Bett.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich komme nicht, weil ich arbeite.",
+     "No voy porque trabajo."
+    ],
+    [
+     "Er friert, denn er hat keine Jacke.",
+     "Tiene frío, porque no lleva chaqueta."
+    ],
+    [
+     "Es regnet, deshalb nehme ich ein Taxi.",
+     "Llueve, así que cojo un taxi."
+    ],
+    [
+     "Warum? Weil es billiger ist.",
+     "¿Por qué? Porque es más barato."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Denn ich müde bin.",
+     "Denn ich bin müde.",
+     "{Denn} no cambia el orden."
+    ],
+    [
+     "Deshalb ich bleibe.",
+     "Deshalb bleibe ich.",
+     "Tras {deshalb} va el verbo."
+    ]
+   ],
+   "related": [
+    "de-subordinadas",
+    "de-conectores"
+   ]
+  },
+  {
+   "id": "de-dass",
+   "title": "Dass",
+   "level": "B1",
+   "summary": "Que.",
+   "when": [
+    "Introduce lo que se piensa, dice o siente.",
+    "Se escribe con dos eses; {das} es artículo o pronombre."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Ich hoffe, dass du kommst.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Es tut mir leid, dass ich so spät bin.",
+     "Siento llegar tan tarde."
+    ],
+    [
+     "Sag ihm, dass ich angerufen habe.",
+     "Dile que he llamado."
+    ],
+    [
+     "Schön, dass du da bist.",
+     "Qué bien que estés aquí."
+    ],
+    [
+     "Ich finde, dass es zu teuer ist.",
+     "Me parece que es demasiado caro."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich denke, das er kommt.",
+     "Ich denke, dass er kommt.",
+     "La conjunción lleva {ss}."
+    ],
+    [
+     "Ich glaube, dass er ist nett.",
+     "Ich glaube, dass er nett ist.",
+     "El verbo al final."
+    ]
+   ],
+   "related": [
+    "de-subordinadas",
+    "de-discurso-indirecto"
+   ]
+  },
+  {
+   "id": "de-preguntas-indirectas",
+   "title": "Preguntas indirectas",
+   "level": "B1",
+   "summary": "¿Sabe dónde…?",
+   "when": [
+    "Son subordinadas: el verbo va al final.",
+    "Las preguntas de sí o no usan {ob}."
+   ],
+   "form": [
+    [
+     "Con W",
+     "{Wissen Sie, wo der Bahnhof ist?}"
+    ],
+    [
+     "Sí o no",
+     "{Ich frage, ob es frei ist.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wissen Sie, wann der Bus kommt?",
+     "¿Sabe cuándo llega el autobús?"
+    ],
+    [
+     "Können Sie mir sagen, wie viel das kostet?",
+     "¿Me puede decir cuánto cuesta?"
+    ],
+    [
+     "Ich weiß nicht, ob das stimmt.",
+     "No sé si es verdad."
+    ],
+    [
+     "Er fragt, warum du weinst.",
+     "Pregunta por qué lloras."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wissen Sie, wo ist der Bahnhof?",
+     "Wissen Sie, wo der Bahnhof ist?",
+     "El verbo va al final."
+    ],
+    [
+     "Ich weiß nicht, wenn er kommt.",
+     "Ich weiß nicht, wann er kommt.",
+     "Preguntar cuándo es {wann}."
+    ]
+   ],
+   "related": [
+    "de-preguntas-w",
+    "de-subordinadas"
+   ]
+  },
+  {
+   "id": "de-temporales",
+   "title": "Wenn, als, während, bevor",
+   "level": "B1",
+   "summary": "Las conjunciones de tiempo.",
+   "when": [
+    "{Als} para una sola vez en el pasado; {wenn} para presente, futuro y repeticiones.",
+    "{Wann} es solo para preguntar."
+   ],
+   "form": [
+    [
+     "Una vez, pasado",
+     "{als}"
+    ],
+    [
+     "Siempre que",
+     "{wenn}"
+    ],
+    [
+     "Otras",
+     "{während · bevor · nachdem · bis · seit}"
+    ]
+   ],
+   "examples": [
+    [
+     "Als ich klein war, wohnte ich hier.",
+     "Cuando era pequeño, vivía aquí."
+    ],
+    [
+     "Wenn ich ankomme, rufe ich an.",
+     "Cuando llegue, llamo."
+    ],
+    [
+     "Ruf mich an, bevor du gehst.",
+     "Llámame antes de irte."
+    ],
+    [
+     "Während ich koche, deckt er den Tisch.",
+     "Mientras cocino, pone la mesa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wenn ich gestern ankam.",
+     "Als ich gestern ankam.",
+     "Una sola vez en el pasado: {als}."
+    ],
+    [
+     "Wann ich Zeit habe, komme ich.",
+     "Wenn ich Zeit habe, komme ich.",
+     "{Wann} solo pregunta."
+    ]
+   ],
+   "related": [
+    "de-subordinadas",
+    "de-pluscuamperfecto"
+   ]
+  },
+  {
+   "id": "de-zu-infinitivo",
+   "title": "Infinitivo con zu",
+   "level": "B1",
+   "summary": "Es difícil aprender…",
+   "when": [
+    "Tras muchos verbos, adjetivos y nombres el infinitivo lleva {zu}.",
+    "Con verbos separables el {zu} va en medio: {anzurufen}."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Ich versuche, früh zu kommen.}"
+    ],
+    [
+     "Separable",
+     "{Vergiss nicht anzurufen.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Es ist schön, hier zu sein.",
+     "Es un gusto estar aquí."
+    ],
+    [
+     "Ich habe vergessen abzuschließen.",
+     "He olvidado cerrar con llave."
+    ],
+    [
+     "Haben Sie Lust mitzukommen?",
+     "¿Le apetece venir?"
+    ],
+    [
+     "Wir planen, im Mai zu fahren.",
+     "Pensamos ir en mayo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich versuche früh kommen.",
+     "Ich versuche, früh zu kommen.",
+     "Aquí hace falta {zu}."
+    ],
+    [
+     "Zu anrufen.",
+     "Anzurufen.",
+     "{Zu} va tras el prefijo."
+    ]
+   ],
+   "related": [
+    "de-orden-infinitivo",
+    "de-um-zu"
+   ]
+  },
+  {
+   "id": "de-um-zu",
+   "title": "Um … zu, ohne … zu",
+   "level": "B1",
+   "summary": "Para, sin.",
+   "when": [
+    "{Um … zu} expresa la finalidad cuando el sujeto es el mismo.",
+    "{Ohne … zu} es «sin» y {anstatt … zu} «en vez de»."
+   ],
+   "form": [
+    [
+     "Finalidad",
+     "{um … zu}"
+    ],
+    [
+     "Sin",
+     "{ohne … zu}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich lerne Deutsch, um in Berlin zu arbeiten.",
+     "Aprendo alemán para trabajar en Berlín."
+    ],
+    [
+     "Er ging, ohne zu bezahlen.",
+     "Se fue sin pagar."
+    ],
+    [
+     "Ich rufe an, um zu reservieren.",
+     "Llamo para reservar."
+    ],
+    [
+     "Anstatt zu warten, gingen wir zu Fuß.",
+     "En vez de esperar, fuimos andando."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich komme für zu helfen.",
+     "Ich komme, um zu helfen.",
+     "«Para» + verbo es {um … zu}."
+    ],
+    [
+     "Ohne zu sagen nichts.",
+     "Ohne etwas zu sagen.",
+     "El infinitivo va al final."
+    ]
+   ],
+   "related": [
+    "de-zu-infinitivo",
+    "de-damit"
+   ]
+  },
+  {
+   "id": "de-damit",
+   "title": "Damit",
+   "level": "B1",
+   "summary": "Para que.",
+   "when": [
+    "Se usa cuando cambia el sujeto.",
+    "El verbo va al final y no hace falta subjuntivo."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{…, damit du es verstehst.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich spreche langsam, damit du mich verstehst.",
+     "Hablo despacio para que me entiendas."
+    ],
+    [
+     "Nimm eine Jacke, damit du nicht frierst.",
+     "Coge una chaqueta para no pasar frío."
+    ],
+    [
+     "Er arbeitet, damit die Kinder studieren können.",
+     "Trabaja para que sus hijos estudien."
+    ],
+    [
+     "Schreib es auf, damit wir es nicht vergessen.",
+     "Apúntalo para que no lo olvidemos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich rufe an, um du kommst.",
+     "Ich rufe an, damit du kommst.",
+     "Con otro sujeto, {damit}."
+    ],
+    [
+     "Damit du verstehst es.",
+     "Damit du es verstehst.",
+     "El verbo al final."
+    ]
+   ],
+   "related": [
+    "de-um-zu",
+    "de-subordinadas"
+   ]
+  },
+  {
+   "id": "de-orden-objetos",
+   "title": "Dos objetos",
+   "level": "B1",
+   "summary": "Qué va antes, dativo o acusativo.",
+   "when": [
+    "Con dos nombres, primero el dativo.",
+    "Con dos pronombres, primero el acusativo."
+   ],
+   "form": [
+    [
+     "Nombres",
+     "{Ich gebe dem Mann den Schlüssel.}"
+    ],
+    [
+     "Pronombres",
+     "{Ich gebe ihn ihm.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Zeig mir das Foto.",
+     "Enséñame la foto."
+    ],
+    [
+     "Ich schicke es dir.",
+     "Te lo envío."
+    ],
+    [
+     "Er bringt der Frau einen Kaffee.",
+     "Le lleva un café a la señora."
+    ],
+    [
+     "Kannst du es mir erklären?",
+     "¿Me lo puedes explicar?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich gebe dir es.",
+     "Ich gebe es dir.",
+     "Entre pronombres, primero el acusativo."
+    ],
+    [
+     "Ich gebe den Schlüssel dem Mann.",
+     "Ich gebe dem Mann den Schlüssel.",
+     "Con dos nombres, primero el dativo."
+    ]
+   ],
+   "related": [
+    "de-dativo",
+    "de-acusativo"
+   ]
+  },
+  {
+   "id": "de-orden-complementos",
+   "title": "Tiempo, causa, modo, lugar",
+   "level": "B2",
+   "summary": "El orden en medio de la frase.",
+   "when": [
+    "Lo habitual es: cuándo, por qué, cómo y dónde.",
+    "Se puede mover para destacar algo."
+   ],
+   "form": [
+    [
+     "Orden",
+     "{Ich fahre heute mit dem Zug nach Köln.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wir treffen uns morgen um acht vor dem Kino.",
+     "Quedamos mañana a las ocho delante del cine."
+    ],
+    [
+     "Er fährt jeden Tag mit dem Rad zur Arbeit.",
+     "Va cada día en bici al trabajo."
+    ],
+    [
+     "Sie bleibt wegen der Grippe zu Hause.",
+     "Se queda en casa por la gripe."
+    ],
+    [
+     "Ich war gestern allein dort.",
+     "Ayer estuve allí solo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich fahre nach Köln heute.",
+     "Ich fahre heute nach Köln.",
+     "El tiempo va antes que el lugar."
+    ],
+    [
+     "Er fährt zur Arbeit jeden Tag.",
+     "Er fährt jeden Tag zur Arbeit.",
+     "Primero cuándo."
+    ]
+   ],
+   "related": [
+    "de-verbo-segundo",
+    "de-negacion-nicht"
+   ]
+  }
+ ]
+}

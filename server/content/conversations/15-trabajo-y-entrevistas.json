@@ -4,18 +4,21 @@
   "title": {
    "es": "La entrevista",
    "en": "The interview",
-   "fr": "L'entretien"
+   "fr": "L'entretien",
+   "de": "Das Vorstellungsgespräch"
   },
   "roles": {
    "a": {
     "es": "Candidato",
     "en": "Candidate",
-    "fr": "Candidat"
+    "fr": "Candidat",
+    "de": "Bewerber"
    },
    "b": {
     "es": "Entrevistador",
     "en": "Interviewer",
-    "fr": "Recruteur"
+    "fr": "Recruteur",
+    "de": "Interviewer"
    }
   },
   "lines": [
@@ -23,55 +26,64 @@
     "who": "b",
     "es": "Buenos días. Hábleme de usted.",
     "en": "Good morning. Tell me about yourself.",
-    "fr": "Bonjour. Parlez-moi de vous."
+    "fr": "Bonjour. Parlez-moi de vous.",
+    "de": "Guten Tag. Erzählen Sie mir etwas über sich."
    },
    {
     "who": "a",
     "es": "Estudié administración de empresas.",
     "en": "I studied business administration.",
-    "fr": "J'ai fait des études de gestion."
+    "fr": "J'ai fait des études de gestion.",
+    "de": "Ich habe Betriebswirtschaft studiert."
    },
    {
     "who": "b",
     "es": "¿Qué experiencia tiene?",
     "en": "What experience do you have?",
-    "fr": "Quelle expérience avez-vous ?"
+    "fr": "Quelle expérience avez-vous ?",
+    "de": "Welche Erfahrung haben Sie?"
    },
    {
     "who": "a",
     "es": "He trabajado cinco años de camarero.",
     "en": "I've worked as a waiter for five years.",
-    "fr": "J'ai travaillé cinq ans comme serveur."
+    "fr": "J'ai travaillé cinq ans comme serveur.",
+    "de": "Ich habe fünf Jahre als Kellner gearbeitet."
    },
    {
     "who": "b",
     "es": "¿Cuáles son sus puntos fuertes?",
     "en": "What are your strengths?",
-    "fr": "Quels sont vos points forts ?"
+    "fr": "Quels sont vos points forts ?",
+    "de": "Was sind Ihre Stärken?"
    },
    {
     "who": "a",
     "es": "Soy una persona organizada y puntual.",
     "en": "I'm an organised and punctual person.",
-    "fr": "Je suis quelqu'un d'organisé et de ponctuel."
+    "fr": "Je suis quelqu'un d'organisé et de ponctuel.",
+    "de": "Ich bin organisiert und pünktlich."
    },
    {
     "who": "b",
     "es": "¿Cuándo puede empezar?",
     "en": "When can you start?",
-    "fr": "Quand pouvez-vous commencer ?"
+    "fr": "Quand pouvez-vous commencer ?",
+    "de": "Wann können Sie anfangen?"
    },
    {
     "who": "a",
     "es": "Puedo empezar el lunes.",
     "en": "I can start on Monday.",
-    "fr": "Je peux commencer lundi."
+    "fr": "Je peux commencer lundi.",
+    "de": "Ich kann am Montag anfangen."
    },
    {
     "who": "b",
     "es": "Muy bien. Ya le llamaremos.",
     "en": "Very good. We'll be in touch.",
-    "fr": "Très bien. Nous vous rappellerons."
+    "fr": "Très bien. Nous vous rappellerons.",
+    "de": "Sehr gut. Wir melden uns bei Ihnen."
    }
   ]
  },
@@ -80,18 +92,21 @@
   "title": {
    "es": "Una reunión en línea",
    "en": "An online meeting",
-   "fr": "Une réunion en ligne"
+   "fr": "Une réunion en ligne",
+   "de": "Eine Online-Besprechung"
   },
   "roles": {
    "a": {
     "es": "Candidato",
     "en": "Candidate",
-    "fr": "Candidat"
+    "fr": "Candidat",
+    "de": "Vortragender"
    },
    "b": {
     "es": "Entrevistador",
     "en": "Interviewer",
-    "fr": "Recruteur"
+    "fr": "Recruteur",
+    "de": "Kollege"
    }
   },
   "lines": [
@@ -99,49 +114,57 @@
     "who": "a",
     "es": "¿Me oís bien?",
     "en": "Can you hear me all right?",
-    "fr": "Vous m'entendez bien ?"
+    "fr": "Vous m'entendez bien ?",
+    "de": "Könnt ihr mich gut hören?"
    },
    {
     "who": "b",
     "es": "Sí, te oímos. ¿Empezamos?",
     "en": "Yes, we can hear you. Shall we start?",
-    "fr": "Oui, on t'entend. On commence ?"
+    "fr": "Oui, on t'entend. On commence ?",
+    "de": "Ja, wir hören dich. Sollen wir anfangen?"
    },
    {
     "who": "a",
     "es": "Voy a compartir la pantalla.",
     "en": "I'm going to share my screen.",
-    "fr": "Je vais partager mon écran."
+    "fr": "Je vais partager mon écran.",
+    "de": "Ich teile meinen Bildschirm."
    },
    {
     "who": "b",
     "es": "Perdona que te interrumpa. ¿Puedes ampliar ese punto?",
     "en": "Sorry to interrupt. Can you expand on that point?",
-    "fr": "Pardon de t'interrompre. Tu peux développer ce point ?"
+    "fr": "Pardon de t'interrompre. Tu peux développer ce point ?",
+    "de": "Entschuldige, dass ich dich unterbreche. Kannst du diesen Punkt genauer erklären?"
    },
    {
     "who": "a",
     "es": "Claro. Voy un poco retrasado con el informe.",
     "en": "Sure. I'm a bit behind with the report.",
-    "fr": "Bien sûr. J'ai un peu de retard sur le rapport."
+    "fr": "Bien sûr. J'ai un peu de retard sur le rapport.",
+    "de": "Klar. Ich bin mit dem Bericht etwas im Verzug."
    },
    {
     "who": "b",
     "es": "¿Para cuándo puede estar?",
     "en": "When can it be ready?",
-    "fr": "Il peut être prêt quand ?"
+    "fr": "Il peut être prêt quand ?",
+    "de": "Bis wann kann er fertig sein?"
    },
    {
     "who": "a",
     "es": "Lo tendré listo mañana.",
     "en": "I'll have it ready tomorrow.",
-    "fr": "Ce sera prêt demain."
+    "fr": "Ce sera prêt demain.",
+    "de": "Ich habe ihn morgen fertig."
    },
    {
     "who": "b",
     "es": "Me parece una buena idea. Quedamos en eso.",
     "en": "Sounds good. That's agreed then.",
-    "fr": "Ça me paraît bien. C'est entendu."
+    "fr": "Ça me paraît bien. C'est entendu.",
+    "de": "Das halte ich für eine gute Idee. So machen wir es."
    }
   ]
  }

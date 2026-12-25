@@ -3,75 +3,86 @@
   {
    "es": "Quiero sacar cincuenta euros.",
    "en": "I want to withdraw fifty euros.",
-   "fr": "Je voudrais retirer cinquante euros."
+   "fr": "Je voudrais retirer cinquante euros.",
+   "de": "Ich möchte fünfzig Euro abheben."
   },
   {
    "es": "Quiero sacar quinientos euros.",
    "en": "I want to withdraw five hundred euros.",
-   "fr": "Je voudrais retirer cinq cents euros."
+   "fr": "Je voudrais retirer cinq cents euros.",
+   "de": "Ich möchte fünfhundert Euro abheben."
   }
  ],
  "p0004": [
   {
    "es": "Quisiera ingresar este cheque.",
    "en": "I'd like to pay in this cheque.",
-   "fr": "Je voudrais déposer ce chèque."
+   "fr": "Je voudrais déposer ce chèque.",
+   "de": "Ich möchte diesen Scheck einzahlen."
   }
  ],
  "p0018": [
   {
    "es": "Quería cambiar dólares a euros.",
    "en": "I wanted to change dollars into euros.",
-   "fr": "Je voulais changer des dollars en euros."
+   "fr": "Je voulais changer des dollars en euros.",
+   "de": "Ich möchte Dollar in Euro wechseln."
   }
  ],
  "p0012": [
   {
    "es": "Mi pasaporte ha caducado.",
    "en": "My passport has expired.",
-   "fr": "Mon passeport est périmé."
+   "fr": "Mon passeport est périmé.",
+   "de": "Mein Pass ist abgelaufen."
   }
  ],
  "p0014": [
   {
    "es": "El cajero se ha tragado mi dinero.",
    "en": "The cash machine has swallowed my money.",
-   "fr": "Le distributeur a avalé mon argent."
+   "fr": "Le distributeur a avalé mon argent.",
+   "de": "Der Automat hat mein Geld eingezogen."
   }
  ],
  "p0023": [
   {
    "es": "Quiero enviar esta carta.",
    "en": "I want to send this letter.",
-   "fr": "Je voudrais envoyer cette lettre."
+   "fr": "Je voudrais envoyer cette lettre.",
+   "de": "Ich möchte diesen Brief verschicken."
   }
  ],
  "p0024": [
   {
    "es": "¿Cuánto cuesta mandarlo a Francia?",
    "en": "How much does it cost to send it to France?",
-   "fr": "Combien ça coûte de l'envoyer en France ?"
+   "fr": "Combien ça coûte de l'envoyer en France ?",
+   "de": "Was kostet es, es nach Frankreich zu schicken?"
   }
  ],
  "p0031": [
   {
    "es": "Tres sellos para América.",
    "en": "Three stamps for America.",
-   "fr": "Trois timbres pour l'Amérique."
+   "fr": "Trois timbres pour l'Amérique.",
+   "de": "Drei Briefmarken für Amerika."
   }
  ],
  "p0032": [
   {
    "es": "¿Me da una caja?",
    "en": "Can I have a box?",
-   "fr": "Vous pouvez me donner une boîte ?"
+   "fr": "Vous pouvez me donner une boîte ?",
+   "de": "Kann ich einen Karton haben?"
   }
  ],
  "p0038": [
   {
    "es": "Mi carta no ha llegado.",
    "en": "My letter hasn't arrived.",
-   "fr": "Ma lettre n'est pas arrivée."
+   "fr": "Ma lettre n'est pas arrivée.",
+   "de": "Mein Brief ist nicht angekommen."
   }
  ]
 }

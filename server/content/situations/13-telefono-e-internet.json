@@ -12,7 +12,8 @@
       "text": {
         "es": "¿Dígame?",
         "en": "Hello?",
-        "fr": "Allô ?"
+        "fr": "Allô ?",
+        "de": "Hallo?"
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "Buenos días, ¿en qué puedo ayudarle?",
         "en": "Good morning, how can I help you?",
-        "fr": "Bonjour, que puis-je faire pour vous ?"
+        "fr": "Bonjour, que puis-je faire pour vous ?",
+        "de": "Guten Tag, wie kann ich Ihnen helfen?"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "Soy Laura, de la agencia.",
         "en": "It's Laura, from the agency.",
-        "fr": "C'est Laura, de l'agence."
+        "fr": "C'est Laura, de l'agence.",
+        "de": "Hier ist Laura von der Agentur."
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "¿Podría hablar con el señor López?",
         "en": "Could I speak to Mr López, please?",
-        "fr": "Pourrais-je parler à monsieur López ?"
+        "fr": "Pourrais-je parler à monsieur López ?",
+        "de": "Könnte ich mit Herrn López sprechen?"
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "¿Está Marta?",
         "en": "Is Marta there?",
-        "fr": "Est-ce que Marta est là ?"
+        "fr": "Est-ce que Marta est là ?",
+        "de": "Ist Marta da?"
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "¿De parte de quién?",
         "en": "Who's calling?",
-        "fr": "C'est de la part de qui ?"
+        "fr": "C'est de la part de qui ?",
+        "de": "Wer ist am Apparat?"
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "Un momento, ahora se pone.",
         "en": "Just a moment, I'll get them.",
-        "fr": "Un instant, je vous passe la personne."
+        "fr": "Un instant, je vous passe la personne.",
+        "de": "Einen Moment, sie kommt gleich."
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "Le paso.",
         "en": "I'll put you through.",
-        "fr": "Je vous mets en relation."
+        "fr": "Je vous mets en relation.",
+        "de": "Ich verbinde Sie."
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "No cuelgue, por favor.",
         "en": "Hold the line, please.",
-        "fr": "Ne quittez pas, s'il vous plaît."
+        "fr": "Ne quittez pas, s'il vous plaît.",
+        "de": "Bleiben Sie bitte dran."
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "Ahora mismo no está.",
         "en": "They're not here at the moment.",
-        "fr": "Il n'est pas là pour le moment."
+        "fr": "Il n'est pas là pour le moment.",
+        "de": "Sie ist gerade nicht da."
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "Está comunicando.",
         "en": "The line's engaged.",
-        "fr": "La ligne est occupée."
+        "fr": "La ligne est occupée.",
+        "de": "Es ist besetzt."
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "¿Quiere dejar un recado?",
         "en": "Would you like to leave a message?",
-        "fr": "Voulez-vous laisser un message ?"
+        "fr": "Voulez-vous laisser un message ?",
+        "de": "Möchten Sie eine Nachricht hinterlassen?"
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "Dígale que he llamado.",
         "en": "Please tell them I called.",
-        "fr": "Dites-lui que j'ai appelé."
+        "fr": "Dites-lui que j'ai appelé.",
+        "de": "Sagen Sie ihm, dass ich angerufen habe."
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "¿Puede pedirle que me llame?",
         "en": "Could you ask them to call me back?",
-        "fr": "Pouvez-vous lui demander de me rappeler ?"
+        "fr": "Pouvez-vous lui demander de me rappeler ?",
+        "de": "Können Sie ihn bitten, mich zurückzurufen?"
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Volveré a llamar más tarde.",
         "en": "I'll call back later.",
-        "fr": "Je rappellerai plus tard."
+        "fr": "Je rappellerai plus tard.",
+        "de": "Ich rufe später noch einmal an."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Mi número es el seis, cero, cero.",
         "en": "My number is six, double zero.",
-        "fr": "Mon numéro est le six, zéro, zéro."
+        "fr": "Mon numéro est le six, zéro, zéro.",
+        "de": "Meine Nummer ist sechs, null, null."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "¿Me lo puede deletrear?",
         "en": "Could you spell that for me?",
-        "fr": "Pouvez-vous me l'épeler ?"
+        "fr": "Pouvez-vous me l'épeler ?",
+        "de": "Können Sie mir das buchstabieren?"
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "No le oigo bien.",
         "en": "I can't hear you very well.",
-        "fr": "Je ne vous entends pas bien."
+        "fr": "Je ne vous entends pas bien.",
+        "de": "Ich höre Sie schlecht."
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "Se ha cortado.",
         "en": "We got cut off.",
-        "fr": "Ça a coupé."
+        "fr": "Ça a coupé.",
+        "de": "Die Verbindung wurde unterbrochen."
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "Tengo poca cobertura.",
         "en": "I've got a bad signal.",
-        "fr": "Je capte mal."
+        "fr": "Je capte mal.",
+        "de": "Ich habe schlechten Empfang."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "Me estoy quedando sin batería.",
         "en": "My battery's running out.",
-        "fr": "Je n'ai presque plus de batterie."
+        "fr": "Je n'ai presque plus de batterie.",
+        "de": "Mein Akku ist gleich leer."
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "Se ha equivocado de número.",
         "en": "You've got the wrong number.",
-        "fr": "Vous vous êtes trompé de numéro."
+        "fr": "Vous vous êtes trompé de numéro.",
+        "de": "Sie haben sich verwählt."
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "¿Puede hablar un poco más alto?",
         "en": "Could you speak up a bit?",
-        "fr": "Pouvez-vous parler un peu plus fort ?"
+        "fr": "Pouvez-vous parler un peu plus fort ?",
+        "de": "Können Sie ein bisschen lauter sprechen?"
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Llamo por un problema con mi factura.",
         "en": "I'm calling about a problem with my bill.",
-        "fr": "J'appelle pour un problème avec ma facture."
+        "fr": "J'appelle pour un problème avec ma facture.",
+        "de": "Ich rufe wegen eines Problems mit meiner Rechnung an."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "Quiero hablar con una persona.",
         "en": "I'd like to speak to a person.",
-        "fr": "Je voudrais parler à quelqu'un."
+        "fr": "Je voudrais parler à quelqu'un.",
+        "de": "Ich möchte mit einem Menschen sprechen."
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "Pulse uno para continuar.",
         "en": "Press one to continue.",
-        "fr": "Tapez un pour continuer."
+        "fr": "Tapez un pour continuer.",
+        "de": "Drücken Sie die Eins, um fortzufahren."
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "Todos nuestros agentes están ocupados.",
         "en": "All our agents are busy.",
-        "fr": "Tous nos conseillers sont occupés."
+        "fr": "Tous nos conseillers sont occupés.",
+        "de": "Alle unsere Mitarbeiter sind im Gespräch."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "¿Me da su número de cliente?",
         "en": "Can I have your customer number?",
-        "fr": "Pouvez-vous me donner votre numéro de client ?"
+        "fr": "Pouvez-vous me donner votre numéro de client ?",
+        "de": "Nennen Sie mir bitte Ihre Kundennummer."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "Quiero darme de baja.",
         "en": "I'd like to cancel my subscription.",
-        "fr": "Je voudrais résilier mon abonnement."
+        "fr": "Je voudrais résilier mon abonnement.",
+        "de": "Ich möchte kündigen."
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "Quisiera cambiar de tarifa.",
         "en": "I'd like to change my plan.",
-        "fr": "Je voudrais changer de forfait."
+        "fr": "Je voudrais changer de forfait.",
+        "de": "Ich möchte den Tarif wechseln."
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "Me han cobrado de más.",
         "en": "I've been overcharged.",
-        "fr": "On m'a facturé trop cher."
+        "fr": "On m'a facturé trop cher.",
+        "de": "Man hat mir zu viel berechnet."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "Lo vamos a revisar.",
         "en": "We'll look into it.",
-        "fr": "Nous allons vérifier."
+        "fr": "Nous allons vérifier.",
+        "de": "Wir werden das prüfen."
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Quiero una tarjeta para el móvil.",
         "en": "I'd like a SIM card.",
-        "fr": "Je voudrais une carte SIM."
+        "fr": "Je voudrais une carte SIM.",
+        "de": "Ich möchte eine SIM-Karte fürs Handy."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "¿Cuántos datos incluye?",
         "en": "How much data does it include?",
-        "fr": "Il y a combien de données incluses ?"
+        "fr": "Il y a combien de données incluses ?",
+        "de": "Wie viel Datenvolumen ist enthalten?"
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Necesito recargar el móvil.",
         "en": "I need to top up my phone.",
-        "fr": "Je dois recharger mon téléphone."
+        "fr": "Je dois recharger mon téléphone.",
+        "de": "Ich muss mein Handy aufladen."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "¿Me deja un cargador?",
         "en": "Can I borrow a charger?",
-        "fr": "Tu peux me prêter un chargeur ?"
+        "fr": "Tu peux me prêter un chargeur ?",
+        "de": "Können Sie mir ein Ladegerät leihen?"
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "No tengo conexión a internet.",
         "en": "I've got no internet connection.",
-        "fr": "Je n'ai pas de connexion Internet."
+        "fr": "Je n'ai pas de connexion Internet.",
+        "de": "Ich habe kein Internet."
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "El wifi va muy lento.",
         "en": "The wifi is very slow.",
-        "fr": "Le wifi est très lent."
+        "fr": "Le wifi est très lent.",
+        "de": "Das WLAN ist sehr langsam."
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Reinicie el router.",
         "en": "Restart the router.",
-        "fr": "Redémarrez la box."
+        "fr": "Redémarrez la box.",
+        "de": "Starten Sie den Router neu."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Mándeme un correo electrónico.",
         "en": "Send me an email.",
-        "fr": "Envoyez-moi un e-mail."
+        "fr": "Envoyez-moi un e-mail.",
+        "de": "Schicken Sie mir eine E-Mail."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Mi correo es ana punto ruiz arroba ejemplo punto com.",
         "en": "My email is ana dot ruiz at example dot com.",
-        "fr": "Mon adresse est ana point ruiz arobase exemple point com."
+        "fr": "Mon adresse est ana point ruiz arobase exemple point com.",
+        "de": "Meine E-Mail-Adresse ist ana Punkt ruiz at beispiel Punkt com."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "Te mando la ubicación.",
         "en": "I'll send you my location.",
-        "fr": "Je t'envoie ma position."
+        "fr": "Je t'envoie ma position.",
+        "de": "Ich schicke dir den Standort."
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "He olvidado la contraseña.",
         "en": "I've forgotten my password.",
-        "fr": "J'ai oublié mon mot de passe."
+        "fr": "J'ai oublié mon mot de passe.",
+        "de": "Ich habe das Passwort vergessen."
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "No puedo entrar en mi cuenta.",
         "en": "I can't log into my account.",
-        "fr": "Je n'arrive pas à me connecter à mon compte."
+        "fr": "Je n'arrive pas à me connecter à mon compte.",
+        "de": "Ich komme nicht in mein Konto."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "Adjunte el archivo, por favor.",
         "en": "Please attach the file.",
-        "fr": "Joignez le fichier, s'il vous plaît."
+        "fr": "Joignez le fichier, s'il vous plaît.",
+        "de": "Hängen Sie bitte die Datei an."
       }
     }
   ]

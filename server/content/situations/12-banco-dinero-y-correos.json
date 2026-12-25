@@ -12,7 +12,8 @@
       "text": {
         "es": "Quiero abrir una cuenta.",
         "en": "I'd like to open an account.",
-        "fr": "Je voudrais ouvrir un compte."
+        "fr": "Je voudrais ouvrir un compte.",
+        "de": "Ich möchte ein Konto eröffnen."
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "¿Qué documentos necesito?",
         "en": "What documents do I need?",
-        "fr": "De quels documents ai-je besoin ?"
+        "fr": "De quels documents ai-je besoin ?",
+        "de": "Welche Unterlagen brauche ich?"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "¿Tiene comisiones?",
         "en": "Are there any charges?",
-        "fr": "Est-ce qu'il y a des frais ?"
+        "fr": "Est-ce qu'il y a des frais ?",
+        "de": "Gibt es Gebühren?"
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "Quisiera ingresar este dinero.",
         "en": "I'd like to pay this money in.",
-        "fr": "Je voudrais déposer cet argent."
+        "fr": "Je voudrais déposer cet argent.",
+        "de": "Ich möchte dieses Geld einzahlen."
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "Quiero sacar doscientos euros.",
         "en": "I'd like to withdraw two hundred euros.",
-        "fr": "Je voudrais retirer deux cents euros."
+        "fr": "Je voudrais retirer deux cents euros.",
+        "de": "Ich möchte zweihundert Euro abheben."
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "Necesito hacer una transferencia.",
         "en": "I need to make a transfer.",
-        "fr": "Je dois faire un virement."
+        "fr": "Je dois faire un virement.",
+        "de": "Ich muss eine Überweisung machen."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "¿Cuánto tarda en llegar?",
         "en": "How long will it take to arrive?",
-        "fr": "Il faut combien de temps pour qu'il arrive ?"
+        "fr": "Il faut combien de temps pour qu'il arrive ?",
+        "de": "Wie lange dauert es, bis es ankommt?"
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "¿Cuál es mi saldo?",
         "en": "What's my balance?",
-        "fr": "Quel est mon solde ?"
+        "fr": "Quel est mon solde ?",
+        "de": "Wie ist mein Kontostand?"
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "Quería pedir un préstamo.",
         "en": "I'd like to apply for a loan.",
-        "fr": "Je voudrais demander un prêt."
+        "fr": "Je voudrais demander un prêt.",
+        "de": "Ich möchte einen Kredit beantragen."
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "Hay un cargo que no reconozco.",
         "en": "There's a charge I don't recognise.",
-        "fr": "Il y a un débit que je ne reconnais pas."
+        "fr": "Il y a un débit que je ne reconnais pas.",
+        "de": "Es gibt eine Abbuchung, die ich nicht kenne."
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "He olvidado mi número secreto.",
         "en": "I've forgotten my PIN.",
-        "fr": "J'ai oublié mon code secret."
+        "fr": "J'ai oublié mon code secret.",
+        "de": "Ich habe meine Geheimzahl vergessen."
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "Mi tarjeta ha caducado.",
         "en": "My card has expired.",
-        "fr": "Ma carte a expiré."
+        "fr": "Ma carte a expiré.",
+        "de": "Meine Karte ist abgelaufen."
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "¿Dónde hay un cajero?",
         "en": "Where's the nearest cash machine?",
-        "fr": "Où y a-t-il un distributeur ?"
+        "fr": "Où y a-t-il un distributeur ?",
+        "de": "Wo gibt es einen Geldautomaten?"
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "El cajero se ha tragado mi tarjeta.",
         "en": "The cash machine has swallowed my card.",
-        "fr": "Le distributeur a avalé ma carte."
+        "fr": "Le distributeur a avalé ma carte.",
+        "de": "Der Automat hat meine Karte eingezogen."
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "No me ha dado el dinero.",
         "en": "It didn't give me the money.",
-        "fr": "Il ne m'a pas donné l'argent."
+        "fr": "Il ne m'a pas donné l'argent.",
+        "de": "Er hat mir das Geld nicht gegeben."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Introduzca su número secreto.",
         "en": "Enter your PIN.",
-        "fr": "Tapez votre code secret."
+        "fr": "Tapez votre code secret.",
+        "de": "Geben Sie Ihre Geheimzahl ein."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "Operación denegada.",
         "en": "Transaction declined.",
-        "fr": "Opération refusée."
+        "fr": "Opération refusée.",
+        "de": "Vorgang abgelehnt."
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "Quería cambiar libras a euros.",
         "en": "I'd like to change some pounds into euros.",
-        "fr": "Je voudrais changer des livres en euros."
+        "fr": "Je voudrais changer des livres en euros.",
+        "de": "Ich möchte Pfund in Euro wechseln."
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "¿A cuánto está el cambio?",
         "en": "What's the exchange rate?",
-        "fr": "Quel est le taux de change ?"
+        "fr": "Quel est le taux de change ?",
+        "de": "Wie ist der Wechselkurs?"
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "¿Cobran comisión?",
         "en": "Do you charge commission?",
-        "fr": "Est-ce que vous prenez une commission ?"
+        "fr": "Est-ce que vous prenez une commission ?",
+        "de": "Verlangen Sie eine Gebühr?"
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "Démelo en billetes pequeños.",
         "en": "In small notes, please.",
-        "fr": "Donnez-le-moi en petites coupures."
+        "fr": "Donnez-le-moi en petites coupures.",
+        "de": "Geben Sie es mir bitte in kleinen Scheinen."
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "¿Me puede cambiar este billete?",
         "en": "Could you change this note for me?",
-        "fr": "Pouvez-vous me changer ce billet ?"
+        "fr": "Pouvez-vous me changer ce billet ?",
+        "de": "Können Sie mir diesen Schein wechseln?"
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "Quiero enviar este paquete.",
         "en": "I'd like to send this parcel.",
-        "fr": "Je voudrais envoyer ce colis."
+        "fr": "Je voudrais envoyer ce colis.",
+        "de": "Ich möchte dieses Paket verschicken."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "¿Cuánto cuesta mandarlo a Inglaterra?",
         "en": "How much is it to send it to England?",
-        "fr": "Combien ça coûte de l'envoyer en Angleterre ?"
+        "fr": "Combien ça coûte de l'envoyer en Angleterre ?",
+        "de": "Was kostet es, es nach England zu schicken?"
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "¿Cuándo llegará?",
         "en": "When will it get there?",
-        "fr": "Quand est-ce qu'il arrivera ?"
+        "fr": "Quand est-ce qu'il arrivera ?",
+        "de": "Wann kommt es an?"
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "Lo quiero enviar certificado.",
         "en": "I'd like to send it by registered post.",
-        "fr": "Je voudrais l'envoyer en recommandé."
+        "fr": "Je voudrais l'envoyer en recommandé.",
+        "de": "Ich möchte es per Einschreiben schicken."
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "Urgente, por favor.",
         "en": "By express delivery, please.",
-        "fr": "En urgent, s'il vous plaît."
+        "fr": "En urgent, s'il vous plaît.",
+        "de": "Per Express, bitte."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "Póngalo en la báscula.",
         "en": "Put it on the scales.",
-        "fr": "Posez-le sur la balance."
+        "fr": "Posez-le sur la balance.",
+        "de": "Legen Sie es auf die Waage."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "¿Qué contiene el paquete?",
         "en": "What's in the parcel?",
-        "fr": "Que contient le colis ?"
+        "fr": "Que contient le colis ?",
+        "de": "Was ist in dem Paket?"
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "Es frágil.",
         "en": "It's fragile.",
-        "fr": "C'est fragile."
+        "fr": "C'est fragile.",
+        "de": "Es ist zerbrechlich."
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "Dos sellos para Europa.",
         "en": "Two stamps for Europe.",
-        "fr": "Deux timbres pour l'Europe."
+        "fr": "Deux timbres pour l'Europe.",
+        "de": "Zwei Briefmarken für Europa."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "¿Me da un sobre?",
         "en": "Could I have an envelope?",
-        "fr": "Je peux avoir une enveloppe ?"
+        "fr": "Je peux avoir une enveloppe ?",
+        "de": "Kann ich einen Umschlag haben?"
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Rellene la dirección y el remitente.",
         "en": "Fill in the address and the sender's details.",
-        "fr": "Remplissez l'adresse et l'expéditeur."
+        "fr": "Remplissez l'adresse et l'expéditeur.",
+        "de": "Füllen Sie Adresse und Absender aus."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "¿Dónde está el buzón?",
         "en": "Where's the postbox?",
-        "fr": "Où est la boîte aux lettres ?"
+        "fr": "Où est la boîte aux lettres ?",
+        "de": "Wo ist der Briefkasten?"
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Vengo a recoger un paquete.",
         "en": "I've come to collect a parcel.",
-        "fr": "Je viens chercher un colis."
+        "fr": "Je viens chercher un colis.",
+        "de": "Ich möchte ein Paket abholen."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "Me han dejado este aviso.",
         "en": "I was left this delivery card.",
-        "fr": "On m'a laissé cet avis de passage."
+        "fr": "On m'a laissé cet avis de passage.",
+        "de": "Man hat mir diese Benachrichtigung hinterlassen."
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "¿Tiene algún documento de identidad?",
         "en": "Do you have any ID?",
-        "fr": "Avez-vous une pièce d'identité ?"
+        "fr": "Avez-vous une pièce d'identité ?",
+        "de": "Haben Sie einen Ausweis dabei?"
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "Mi paquete no ha llegado.",
         "en": "My parcel hasn't arrived.",
-        "fr": "Mon colis n'est pas arrivé."
+        "fr": "Mon colis n'est pas arrivé.",
+        "de": "Mein Paket ist nicht angekommen."
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Este es el número de seguimiento.",
         "en": "This is the tracking number.",
-        "fr": "Voici le numéro de suivi."
+        "fr": "Voici le numéro de suivi.",
+        "de": "Das ist die Sendungsnummer."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Ha llegado roto.",
         "en": "It arrived damaged.",
-        "fr": "Il est arrivé cassé."
+        "fr": "Il est arrivé cassé.",
+        "de": "Es ist beschädigt angekommen."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "No estaba en casa cuando pasaron.",
         "en": "I wasn't at home when they called.",
-        "fr": "Je n'étais pas chez moi quand vous êtes passés."
+        "fr": "Je n'étais pas chez moi quand vous êtes passés.",
+        "de": "Ich war nicht zu Hause, als sie da waren."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "¿Pueden volver a enviarlo?",
         "en": "Can you deliver it again?",
-        "fr": "Pouvez-vous le livrer à nouveau ?"
+        "fr": "Pouvez-vous le livrer à nouveau ?",
+        "de": "Kann man es noch einmal zustellen?"
       }
     }
   ]

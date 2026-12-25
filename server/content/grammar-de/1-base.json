@@ -1,0 +1,615 @@
+{
+ "id": "base",
+ "name": "La base",
+ "summary": "sein, haben, artículos, género y plural",
+ "topics": [
+  {
+   "id": "de-sein",
+   "title": "El verbo sein",
+   "level": "A1",
+   "summary": "Ser y estar, con un solo verbo.",
+   "when": [
+    "Para decir quién o qué es algo, cómo está y dónde está.",
+    "{Sein} es muy irregular: conviene aprenderlo de memoria."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich bin · du bist · er ist · wir sind · ihr seid · sie sind}"
+    ],
+    [
+     "Pretérito",
+     "{ich war · du warst · er war · wir waren · ihr wart · sie waren}"
+    ],
+    [
+     "Participio",
+     "{gewesen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich bin Spanierin.",
+     "Soy española."
+    ],
+    [
+     "Wir sind zu Hause.",
+     "Estamos en casa."
+    ],
+    [
+     "Bist du müde?",
+     "¿Estás cansado?"
+    ],
+    [
+     "Sie sind sehr nett.",
+     "Son muy amables."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich bin ein Lehrer.",
+     "Ich bin Lehrer.",
+     "Las profesiones van sin artículo."
+    ],
+    [
+     "Ich bin kalt.",
+     "Mir ist kalt.",
+     "Para decir que se tiene frío o calor se usa {mir ist}."
+    ]
+   ],
+   "related": [
+    "de-haben",
+    "de-pronombres-sujeto",
+    "de-presente"
+   ]
+  },
+  {
+   "id": "de-haben",
+   "title": "El verbo haben",
+   "level": "A1",
+   "summary": "Tener y auxiliar del pasado.",
+   "when": [
+    "Para decir lo que se tiene y algunas sensaciones.",
+    "También es el auxiliar de casi todos los verbos en pasado."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich habe · du hast · er hat · wir haben · ihr habt · sie haben}"
+    ],
+    [
+     "Pretérito",
+     "{ich hatte · du hattest · er hatte · wir hatten · ihr hattet · sie hatten}"
+    ],
+    [
+     "Participio",
+     "{gehabt}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich habe zwei Brüder.",
+     "Tengo dos hermanos."
+    ],
+    [
+     "Hast du Hunger?",
+     "¿Tienes hambre?"
+    ],
+    [
+     "Wir haben keine Zeit.",
+     "No tenemos tiempo."
+    ],
+    [
+     "Er hat einen Hund.",
+     "Tiene un perro."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe 30 Jahre.",
+     "Ich bin 30 Jahre alt.",
+     "La edad se dice con {sein}."
+    ],
+    [
+     "Ich habe ein Hund.",
+     "Ich habe einen Hund.",
+     "Lo que se tiene va en acusativo."
+    ]
+   ],
+   "related": [
+    "de-sein",
+    "de-acusativo",
+    "de-perfecto-haben"
+   ]
+  },
+  {
+   "id": "de-pronombres-sujeto",
+   "title": "Los pronombres personales",
+   "level": "A1",
+   "summary": "Quién hace la acción.",
+   "when": [
+    "En alemán el sujeto casi nunca se omite.",
+    "{Sie}, con mayúscula, es «usted» y «ustedes»."
+   ],
+   "form": [
+    [
+     "Singular",
+     "{ich · du · er · sie · es}"
+    ],
+    [
+     "Plural",
+     "{wir · ihr · sie · Sie}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich komme aus Madrid.",
+     "Vengo de Madrid."
+    ],
+    [
+     "Ihr seid pünktlich.",
+     "Sois puntuales."
+    ],
+    [
+     "Es regnet.",
+     "Llueve."
+    ],
+    [
+     "Kommen Sie mit?",
+     "¿Viene usted con nosotros?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Bin müde.",
+     "Ich bin müde.",
+     "El sujeto no se omite."
+    ],
+    [
+     "Der Tisch ist neu. Es ist schön.",
+     "Der Tisch ist neu. Er ist schön.",
+     "El pronombre sigue el género del nombre, aunque sea una cosa."
+    ]
+   ],
+   "related": [
+    "de-sein",
+    "de-presente",
+    "de-du-sie"
+   ]
+  },
+  {
+   "id": "de-du-sie",
+   "title": "Du o Sie",
+   "level": "A1",
+   "summary": "Tratar de tú o de usted.",
+   "when": [
+    "{Du} para amigos, familia y niños.",
+    "{Sie} para desconocidos adultos, tiendas y trabajo formal."
+   ],
+   "form": [
+    [
+     "Tú",
+     "{du kommst · ihr kommt}"
+    ],
+    [
+     "Usted",
+     "{Sie kommen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wie heißt du?",
+     "¿Cómo te llamas?"
+    ],
+    [
+     "Wie heißen Sie?",
+     "¿Cómo se llama usted?"
+    ],
+    [
+     "Können Sie mir helfen?",
+     "¿Puede ayudarme?"
+    ],
+    [
+     "Habt ihr Zeit?",
+     "¿Tenéis tiempo?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Können Sie mir dein Ticket zeigen?",
+     "Können Sie mir Ihr Ticket zeigen?",
+     "No se mezclan {Sie} y {du}: el posesivo de {Sie} es {Ihr}."
+    ],
+    [
+     "Sie kommt, Herr Weber?",
+     "Kommen Sie, Herr Weber?",
+     "{Sie} de cortesía lleva el verbo en plural."
+    ]
+   ],
+   "related": [
+    "de-pronombres-sujeto",
+    "de-cortesia"
+   ]
+  },
+  {
+   "id": "de-articulos",
+   "title": "Der, die, das",
+   "level": "A1",
+   "summary": "Los artículos y sus tres géneros.",
+   "when": [
+    "Cada nombre es masculino, femenino o neutro.",
+    "Apréndete siempre el nombre con su artículo."
+   ],
+   "form": [],
+   "examples": [
+    [
+     "Der Zug kommt.",
+     "Llega el tren."
+    ],
+    [
+     "Die Rechnung, bitte.",
+     "La cuenta, por favor."
+    ],
+    [
+     "Das Zimmer ist klein.",
+     "La habitación es pequeña."
+    ],
+    [
+     "Die Kinder spielen.",
+     "Los niños juegan."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Die Mädchen ist nett.",
+     "Das Mädchen ist nett.",
+     "Las palabras en {-chen} son neutras."
+    ],
+    [
+     "Das Sonne scheint.",
+     "Die Sonne scheint.",
+     "El género no coincide siempre con el español: {die Sonne}, femenino."
+    ]
+   ],
+   "related": [
+    "de-genero",
+    "de-acusativo",
+    "de-dativo"
+   ],
+   "table": {
+    "head": [
+     "Caso",
+     "Masculino",
+     "Femenino",
+     "Neutro",
+     "Plural"
+    ],
+    "rows": [
+     [
+      "Nominativo",
+      "der / ein",
+      "die / eine",
+      "das / ein",
+      "die"
+     ],
+     [
+      "Acusativo",
+      "den / einen",
+      "die / eine",
+      "das / ein",
+      "die"
+     ],
+     [
+      "Dativo",
+      "dem / einem",
+      "der / einer",
+      "dem / einem",
+      "den"
+     ],
+     [
+      "Genitivo",
+      "des / eines",
+      "der / einer",
+      "des / eines",
+      "der"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "de-genero",
+   "title": "Cómo adivinar el género",
+   "level": "A2",
+   "summary": "Terminaciones que ayudan.",
+   "when": [
+    "Muchas terminaciones indican el género.",
+    "En los compuestos manda la última palabra."
+   ],
+   "form": [
+    [
+     "Femenino",
+     "{-ung · -heit · -keit · -schaft · -ion · -tät}"
+    ],
+    [
+     "Neutro",
+     "{-chen · -lein · -um · -ment}"
+    ],
+    [
+     "Masculino",
+     "-er (personas) · -ling · -ismus"
+    ]
+   ],
+   "examples": [
+    [
+     "Die Wohnung ist hell.",
+     "El piso es luminoso."
+    ],
+    [
+     "Die Freiheit ist wichtig.",
+     "La libertad es importante."
+    ],
+    [
+     "Das Brötchen schmeckt gut.",
+     "El panecillo está rico."
+    ],
+    [
+     "Der Lehrer erklärt es.",
+     "El profesor lo explica."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Der Zeitung ist alt.",
+     "Die Zeitung ist alt.",
+     "Las palabras en {-ung} son femeninas."
+    ],
+    [
+     "Die Haustür Schlüssel.",
+     "Der Haustürschlüssel.",
+     "El compuesto se escribe junto y toma el género de la última palabra."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-plural",
+    "de-compuestos"
+   ]
+  },
+  {
+   "id": "de-plural",
+   "title": "El plural",
+   "level": "A1",
+   "summary": "Varias formas de hacerlo.",
+   "when": [
+    "No hay una sola regla: cada nombre se aprende con su plural.",
+    "En plural el artículo es siempre {die}."
+   ],
+   "form": [
+    [
+     "-e",
+     "{der Tag → die Tage}"
+    ],
+    [
+     "-er con diéresis",
+     "{das Buch → die Bücher}"
+    ],
+    [
+     "-(e)n",
+     "{die Frau → die Frauen}"
+    ],
+    [
+     "-s",
+     "{das Auto → die Autos}"
+    ],
+    [
+     "sin cambio",
+     "{das Fenster → die Fenster}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich habe zwei Koffer.",
+     "Tengo dos maletas."
+    ],
+    [
+     "Die Zimmer sind frei.",
+     "Las habitaciones están libres."
+    ],
+    [
+     "Er hat drei Söhne.",
+     "Tiene tres hijos."
+    ],
+    [
+     "Wo sind die Schlüssel?",
+     "¿Dónde están las llaves?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Zwei Buchs.",
+     "Zwei Bücher.",
+     "La {-s} es solo de unas pocas palabras, sobre todo extranjeras."
+    ],
+    [
+     "Fünf Euros.",
+     "Fünf Euro.",
+     "Las monedas y medidas suelen quedar en singular."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-genero",
+    "de-dativo"
+   ]
+  },
+  {
+   "id": "de-posesivos",
+   "title": "Los posesivos",
+   "level": "A1",
+   "summary": "Mi, tu, su.",
+   "when": [
+    "Se declinan como {ein}.",
+    "{Sein} es de él, {ihr} de ella o de ellos."
+   ],
+   "form": [
+    [
+     "Singular",
+     "{mein · dein · sein · ihr}"
+    ],
+    [
+     "Plural",
+     "{unser · euer · ihr · Ihr}"
+    ]
+   ],
+   "examples": [
+    [
+     "Das ist mein Bruder.",
+     "Este es mi hermano."
+    ],
+    [
+     "Wo ist deine Tasche?",
+     "¿Dónde está tu bolso?"
+    ],
+    [
+     "Ich suche meinen Pass.",
+     "Busco mi pasaporte."
+    ],
+    [
+     "Ist das Ihr Koffer?",
+     "¿Es su maleta?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Das ist mein Schwester.",
+     "Das ist meine Schwester.",
+     "Con femeninos se añade {-e}."
+    ],
+    [
+     "Anna und sein Mann.",
+     "Anna und ihr Mann.",
+     "Si el poseedor es mujer, es {ihr}."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-du-sie",
+    "de-acusativo"
+   ]
+  },
+  {
+   "id": "de-demostrativos",
+   "title": "Dieser, jeder, welcher",
+   "level": "A2",
+   "summary": "Este, cada, cuál.",
+   "when": [
+    "Toman las mismas terminaciones que {der, die, das}.",
+    "Para señalar en la calle se usa mucho {der da}."
+   ],
+   "form": [
+    [
+     "Este",
+     "{dieser · diese · dieses}"
+    ],
+    [
+     "Cada",
+     "{jeder · jede · jedes}"
+    ],
+    [
+     "Cuál",
+     "{welcher · welche · welches}"
+    ]
+   ],
+   "examples": [
+    [
+     "Dieser Platz ist besetzt.",
+     "Este sitio está ocupado."
+    ],
+    [
+     "Ich nehme diese Jacke.",
+     "Me llevo esta chaqueta."
+    ],
+    [
+     "Der Bus fährt jeden Tag.",
+     "El autobús pasa cada día."
+    ],
+    [
+     "Welches Gleis ist es?",
+     "¿Qué andén es?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Diese Zimmer ist teuer.",
+     "Dieses Zimmer ist teuer.",
+     "Con neutros es {dieses}."
+    ],
+    [
+     "Jede Tage.",
+     "Jeden Tag.",
+     "{Jeder} va en singular."
+    ]
+   ],
+   "related": [
+    "de-articulos",
+    "de-preguntas-w"
+   ]
+  },
+  {
+   "id": "de-numeros-hora",
+   "title": "Números y hora",
+   "level": "A1",
+   "summary": "Contar y preguntar la hora.",
+   "when": [
+    "Las unidades van antes que las decenas: {einundzwanzig}.",
+    "{Halb neun} son las ocho y media, no las nueve y media."
+   ],
+   "form": [
+    [
+     "Hora",
+     "{Es ist drei Uhr.}"
+    ],
+    [
+     "Cuarto",
+     "{Viertel nach · Viertel vor}"
+    ],
+    [
+     "Media",
+     "{halb neun}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wie spät ist es?",
+     "¿Qué hora es?"
+    ],
+    [
+     "Es ist halb zehn.",
+     "Son las nueve y media."
+    ],
+    [
+     "Der Zug fährt um Viertel nach acht.",
+     "El tren sale a las ocho y cuarto."
+    ],
+    [
+     "Das kostet vierundzwanzig Euro.",
+     "Cuesta veinticuatro euros."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Halb neun ist 9.30 Uhr.",
+     "Halb neun ist 8.30 Uhr.",
+     "{Halb} mira hacia la hora siguiente."
+    ],
+    [
+     "Zwanzig und eins.",
+     "Einundzwanzig.",
+     "Primero la unidad y todo junto."
+    ]
+   ],
+   "related": [
+    "de-preposiciones-tiempo"
+   ]
+  }
+ ]
+}

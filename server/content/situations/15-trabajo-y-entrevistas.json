@@ -12,7 +12,8 @@
       "text": {
         "es": "Estoy buscando trabajo.",
         "en": "I'm looking for a job.",
-        "fr": "Je cherche du travail."
+        "fr": "Je cherche du travail.",
+        "de": "Ich suche Arbeit."
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "He visto su oferta en internet.",
         "en": "I saw your advert online.",
-        "fr": "J'ai vu votre annonce sur Internet."
+        "fr": "J'ai vu votre annonce sur Internet.",
+        "de": "Ich habe Ihre Anzeige im Internet gesehen."
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "¿Sigue libre el puesto?",
         "en": "Is the position still open?",
-        "fr": "Est-ce que le poste est toujours libre ?"
+        "fr": "Est-ce que le poste est toujours libre ?",
+        "de": "Ist die Stelle noch frei?"
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "Le envío mi currículum.",
         "en": "I'm sending you my CV.",
-        "fr": "Je vous envoie mon CV."
+        "fr": "Je vous envoie mon CV.",
+        "de": "Ich schicke Ihnen meinen Lebenslauf."
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "¿Es a jornada completa o parcial?",
         "en": "Is it full-time or part-time?",
-        "fr": "C'est à temps plein ou à temps partiel ?"
+        "fr": "C'est à temps plein ou à temps partiel ?",
+        "de": "Ist es eine Vollzeit- oder Teilzeitstelle?"
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "¿Cuál es el horario?",
         "en": "What are the working hours?",
-        "fr": "Quels sont les horaires ?"
+        "fr": "Quels sont les horaires ?",
+        "de": "Wie sind die Arbeitszeiten?"
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "¿Cuándo sería la entrevista?",
         "en": "When would the interview be?",
-        "fr": "Quand aurait lieu l'entretien ?"
+        "fr": "Quand aurait lieu l'entretien ?",
+        "de": "Wann wäre das Vorstellungsgespräch?"
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "Hábleme de usted.",
         "en": "Tell me about yourself.",
-        "fr": "Parlez-moi de vous."
+        "fr": "Parlez-moi de vous.",
+        "de": "Erzählen Sie mir etwas über sich."
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "¿Qué experiencia tiene?",
         "en": "What experience do you have?",
-        "fr": "Quelle expérience avez-vous ?"
+        "fr": "Quelle expérience avez-vous ?",
+        "de": "Welche Erfahrung haben Sie?"
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "He trabajado cinco años de camarero.",
         "en": "I worked as a waiter for five years.",
-        "fr": "J'ai travaillé cinq ans comme serveur."
+        "fr": "J'ai travaillé cinq ans comme serveur.",
+        "de": "Ich habe fünf Jahre als Kellner gearbeitet."
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "Estudié administración de empresas.",
         "en": "I studied business administration.",
-        "fr": "J'ai fait des études de gestion."
+        "fr": "J'ai fait des études de gestion.",
+        "de": "Ich habe Betriebswirtschaft studiert."
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "¿Por qué quiere trabajar aquí?",
         "en": "Why do you want to work here?",
-        "fr": "Pourquoi voulez-vous travailler ici ?"
+        "fr": "Pourquoi voulez-vous travailler ici ?",
+        "de": "Warum möchten Sie hier arbeiten?"
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "Me interesa mucho este sector.",
         "en": "I'm very interested in this field.",
-        "fr": "Ce secteur m'intéresse beaucoup."
+        "fr": "Ce secteur m'intéresse beaucoup.",
+        "de": "Diese Branche interessiert mich sehr."
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "¿Cuáles son sus puntos fuertes?",
         "en": "What are your strengths?",
-        "fr": "Quels sont vos points forts ?"
+        "fr": "Quels sont vos points forts ?",
+        "de": "Was sind Ihre Stärken?"
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Soy una persona organizada y puntual.",
         "en": "I'm organised and punctual.",
-        "fr": "Je suis une personne organisée et ponctuelle."
+        "fr": "Je suis une personne organisée et ponctuelle.",
+        "de": "Ich bin organisiert und pünktlich."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Se me da bien trabajar en equipo.",
         "en": "I'm good at working in a team.",
-        "fr": "Je suis à l'aise dans le travail en équipe."
+        "fr": "Je suis à l'aise dans le travail en équipe.",
+        "de": "Ich arbeite gut im Team."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "Aprendo rápido.",
         "en": "I'm a quick learner.",
-        "fr": "J'apprends vite."
+        "fr": "J'apprends vite.",
+        "de": "Ich lerne schnell."
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "¿Por qué dejó su último trabajo?",
         "en": "Why did you leave your last job?",
-        "fr": "Pourquoi avez-vous quitté votre dernier emploi ?"
+        "fr": "Pourquoi avez-vous quitté votre dernier emploi ?",
+        "de": "Warum haben Sie Ihre letzte Stelle verlassen?"
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "¿Cuándo puede empezar?",
         "en": "When can you start?",
-        "fr": "Quand pouvez-vous commencer ?"
+        "fr": "Quand pouvez-vous commencer ?",
+        "de": "Wann können Sie anfangen?"
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "Puedo empezar el lunes.",
         "en": "I can start on Monday.",
-        "fr": "Je peux commencer lundi."
+        "fr": "Je peux commencer lundi.",
+        "de": "Ich kann am Montag anfangen."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "¿Cuál es el sueldo?",
         "en": "What's the salary?",
-        "fr": "Quel est le salaire ?"
+        "fr": "Quel est le salaire ?",
+        "de": "Wie hoch ist das Gehalt?"
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "¿Tiene alguna pregunta?",
         "en": "Do you have any questions?",
-        "fr": "Avez-vous des questions ?"
+        "fr": "Avez-vous des questions ?",
+        "de": "Haben Sie noch Fragen?"
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "Ya le llamaremos.",
         "en": "We'll be in touch.",
-        "fr": "Nous vous rappellerons."
+        "fr": "Nous vous rappellerons.",
+        "de": "Wir melden uns bei Ihnen."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Es mi primer día.",
         "en": "It's my first day.",
-        "fr": "C'est mon premier jour."
+        "fr": "C'est mon premier jour.",
+        "de": "Heute ist mein erster Tag."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "¿Dónde me siento?",
         "en": "Where shall I sit?",
-        "fr": "Où est-ce que je m'assois ?"
+        "fr": "Où est-ce que je m'assois ?",
+        "de": "Wo soll ich mich hinsetzen?"
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "¿Me puede explicar cómo funciona esto?",
         "en": "Could you show me how this works?",
-        "fr": "Pouvez-vous m'expliquer comment ça marche ?"
+        "fr": "Pouvez-vous m'expliquer comment ça marche ?",
+        "de": "Können Sie mir erklären, wie das funktioniert?"
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "¿Para cuándo lo necesita?",
         "en": "When do you need it by?",
-        "fr": "Vous en avez besoin pour quand ?"
+        "fr": "Vous en avez besoin pour quand ?",
+        "de": "Bis wann brauchen Sie das?"
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "Lo tendré listo mañana.",
         "en": "I'll have it ready tomorrow.",
-        "fr": "Ce sera prêt demain."
+        "fr": "Ce sera prêt demain.",
+        "de": "Ich habe es morgen fertig."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "Voy un poco retrasado con el informe.",
         "en": "I'm a bit behind with the report.",
-        "fr": "J'ai un peu de retard sur le rapport."
+        "fr": "J'ai un peu de retard sur le rapport.",
+        "de": "Ich bin mit dem Bericht etwas im Verzug."
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "¿Me puedes echar una mano?",
         "en": "Can you give me a hand?",
-        "fr": "Tu peux me donner un coup de main ?"
+        "fr": "Tu peux me donner un coup de main ?",
+        "de": "Kannst du mir kurz helfen?"
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "La impresora no funciona.",
         "en": "The printer isn't working.",
-        "fr": "L'imprimante ne marche pas."
+        "fr": "L'imprimante ne marche pas.",
+        "de": "Der Drucker funktioniert nicht."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "Voy a hacer una pausa.",
         "en": "I'm going to take a break.",
-        "fr": "Je vais faire une pause."
+        "fr": "Je vais faire une pause.",
+        "de": "Ich mache eine Pause."
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Hoy no puedo ir, estoy enfermo.",
         "en": "I can't come in today, I'm ill.",
-        "fr": "Je ne peux pas venir aujourd'hui, je suis malade."
+        "fr": "Je ne peux pas venir aujourd'hui, je suis malade.",
+        "de": "Ich kann heute nicht kommen, ich bin krank."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "¿Puedo salir antes hoy?",
         "en": "Can I leave early today?",
-        "fr": "Est-ce que je peux partir plus tôt aujourd'hui ?"
+        "fr": "Est-ce que je peux partir plus tôt aujourd'hui ?",
+        "de": "Darf ich heute früher gehen?"
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Quisiera pedir unos días de vacaciones.",
         "en": "I'd like to book some time off.",
-        "fr": "Je voudrais poser quelques jours de congé."
+        "fr": "Je voudrais poser quelques jours de congé.",
+        "de": "Ich möchte ein paar Tage Urlaub beantragen."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "Tenemos una reunión a las once.",
         "en": "We have a meeting at eleven.",
-        "fr": "Nous avons une réunion à onze heures."
+        "fr": "Nous avons une réunion à onze heures.",
+        "de": "Wir haben um elf Uhr eine Besprechung."
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "¿Podemos aplazar la reunión?",
         "en": "Can we put the meeting off?",
-        "fr": "Pouvons-nous reporter la réunion ?"
+        "fr": "Pouvons-nous reporter la réunion ?",
+        "de": "Können wir die Besprechung verschieben?"
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "¿Empezamos?",
         "en": "Shall we start?",
-        "fr": "On commence ?"
+        "fr": "On commence ?",
+        "de": "Sollen wir anfangen?"
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "¿Me oís bien?",
         "en": "Can you all hear me?",
-        "fr": "Vous m'entendez bien ?"
+        "fr": "Vous m'entendez bien ?",
+        "de": "Könnt ihr mich gut hören?"
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Voy a compartir la pantalla.",
         "en": "I'm going to share my screen.",
-        "fr": "Je vais partager mon écran."
+        "fr": "Je vais partager mon écran.",
+        "de": "Ich teile meinen Bildschirm."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Perdona que te interrumpa.",
         "en": "Sorry to interrupt.",
-        "fr": "Excuse-moi de t'interrompre."
+        "fr": "Excuse-moi de t'interrompre.",
+        "de": "Entschuldige, dass ich dich unterbreche."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "¿Puedes ampliar ese punto?",
         "en": "Could you expand on that point?",
-        "fr": "Tu peux développer ce point ?"
+        "fr": "Tu peux développer ce point ?",
+        "de": "Kannst du diesen Punkt genauer erklären?"
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "Me parece una buena idea.",
         "en": "I think that's a good idea.",
-        "fr": "Je trouve que c'est une bonne idée."
+        "fr": "Je trouve que c'est une bonne idée.",
+        "de": "Das halte ich für eine gute Idee."
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "Yo lo haría de otra manera.",
         "en": "I'd do it differently.",
-        "fr": "Moi, je le ferais autrement."
+        "fr": "Moi, je le ferais autrement.",
+        "de": "Ich würde es anders machen."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "Quedamos en eso.",
         "en": "That's agreed, then.",
-        "fr": "On fait comme ça."
+        "fr": "On fait comme ça.",
+        "de": "So machen wir es."
       }
     },
     {
@@ -417,7 +462,8 @@
       "text": {
         "es": "Te envío un resumen por correo.",
         "en": "I'll email you a summary.",
-        "fr": "Je t'envoie un résumé par e-mail."
+        "fr": "Je t'envoie un résumé par e-mail.",
+        "de": "Ich schicke dir eine Zusammenfassung per E-Mail."
       }
     },
     {
@@ -426,7 +472,8 @@
       "text": {
         "es": "Adjunto el documento.",
         "en": "Please find the document attached.",
-        "fr": "Vous trouverez le document en pièce jointe."
+        "fr": "Vous trouverez le document en pièce jointe.",
+        "de": "Ich hänge das Dokument an."
       }
     },
     {
@@ -435,7 +482,8 @@
       "text": {
         "es": "Quedo a la espera de su respuesta.",
         "en": "I look forward to hearing from you.",
-        "fr": "Dans l'attente de votre réponse."
+        "fr": "Dans l'attente de votre réponse.",
+        "de": "Ich freue mich auf Ihre Antwort."
       }
     },
     {
@@ -444,7 +492,8 @@
       "text": {
         "es": "Un saludo.",
         "en": "Kind regards.",
-        "fr": "Cordialement."
+        "fr": "Cordialement.",
+        "de": "Mit freundlichen Grüßen."
       }
     }
   ]

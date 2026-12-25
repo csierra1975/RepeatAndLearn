@@ -4,18 +4,21 @@
   "title": {
    "es": "Recoger el coche",
    "en": "Picking up the car",
-   "fr": "Prendre la voiture"
+   "fr": "Prendre la voiture",
+   "de": "Das Auto abholen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Kunde"
    },
    "b": {
     "es": "Empleado",
     "en": "Staff member",
-    "fr": "Employé"
+    "fr": "Employé",
+    "de": "Mitarbeiter"
    }
   },
   "lines": [
@@ -23,49 +26,57 @@
     "who": "a",
     "es": "Tengo una reserva hecha por internet.",
     "en": "I have an online booking.",
-    "fr": "J'ai une réservation faite sur internet."
+    "fr": "J'ai une réservation faite sur internet.",
+    "de": "Ich habe online reserviert."
    },
    {
     "who": "b",
     "es": "¿Me enseña su carné de conducir?",
     "en": "Can I see your driving licence?",
-    "fr": "Puis-je voir votre permis de conduire ?"
+    "fr": "Puis-je voir votre permis de conduire ?",
+    "de": "Zeigen Sie mir bitte Ihren Führerschein?"
    },
    {
     "who": "a",
     "es": "Aquí tiene. ¿Qué cubre el seguro?",
     "en": "Here you are. What does the insurance cover?",
-    "fr": "Voici. Que couvre l'assurance ?"
+    "fr": "Voici. Que couvre l'assurance ?",
+    "de": "Bitte sehr. Was deckt die Versicherung ab?"
    },
    {
     "who": "b",
     "es": "Daños a terceros. El todo riesgo es aparte.",
     "en": "Third-party damage. Full cover is extra.",
-    "fr": "Les dommages aux tiers. La tous risques est en supplément."
+    "fr": "Les dommages aux tiers. La tous risques est en supplément.",
+    "de": "Schäden an Dritten. Die Vollkasko kostet extra."
    },
    {
     "who": "a",
     "es": "Quiero el seguro a todo riesgo.",
     "en": "I want full cover insurance.",
-    "fr": "Je veux l'assurance tous risques."
+    "fr": "Je veux l'assurance tous risques.",
+    "de": "Ich möchte eine Vollkaskoversicherung."
    },
    {
     "who": "b",
     "es": "Muy bien. Hay que devolverlo con el depósito lleno.",
     "en": "Fine. You need to return it with a full tank.",
-    "fr": "Très bien. Il faut le rendre avec le plein."
+    "fr": "Très bien. Il faut le rendre avec le plein.",
+    "de": "Sehr gut. Sie müssen es vollgetankt zurückgeben."
    },
    {
     "who": "a",
     "es": "¿Dónde está aparcado el coche?",
     "en": "Where is the car parked?",
-    "fr": "Où est garée la voiture ?"
+    "fr": "Où est garée la voiture ?",
+    "de": "Wo steht das Auto?"
    },
    {
     "who": "b",
     "es": "En la planta menos uno, plaza doce.",
     "en": "On level minus one, space twelve.",
-    "fr": "Au niveau moins un, place douze."
+    "fr": "Au niveau moins un, place douze.",
+    "de": "Im ersten Untergeschoss, Platz zwölf."
    }
   ]
  },
@@ -74,18 +85,21 @@
   "title": {
    "es": "Una avería",
    "en": "A breakdown",
-   "fr": "Une panne"
+   "fr": "Une panne",
+   "de": "Eine Panne"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Kunde"
    },
    "b": {
     "es": "Empleado",
     "en": "Staff member",
-    "fr": "Employé"
+    "fr": "Employé",
+    "de": "Mitarbeiter"
    }
   },
   "lines": [
@@ -93,43 +107,50 @@
     "who": "a",
     "es": "El coche no arranca.",
     "en": "The car won't start.",
-    "fr": "La voiture ne démarre pas."
+    "fr": "La voiture ne démarre pas.",
+    "de": "Das Auto springt nicht an."
    },
    {
     "who": "b",
     "es": "¿Se ha encendido alguna luz?",
     "en": "Has any warning light come on?",
-    "fr": "Un voyant s'est-il allumé ?"
+    "fr": "Un voyant s'est-il allumé ?",
+    "de": "Leuchtet irgendeine Lampe?"
    },
    {
     "who": "a",
     "es": "Sí, se ha encendido una luz roja.",
     "en": "Yes, a red light has come on.",
-    "fr": "Oui, un voyant rouge s'est allumé."
+    "fr": "Oui, un voyant rouge s'est allumé.",
+    "de": "Ja, eine rote Lampe leuchtet."
    },
    {
     "who": "b",
     "es": "¿Dónde está usted ahora?",
     "en": "Where are you now?",
-    "fr": "Où êtes-vous en ce moment ?"
+    "fr": "Où êtes-vous en ce moment ?",
+    "de": "Wo sind Sie gerade?"
    },
    {
     "who": "a",
     "es": "Estoy en la autopista, en el kilómetro treinta.",
     "en": "I'm on the motorway, at kilometre thirty.",
-    "fr": "Je suis sur l'autoroute, au kilomètre trente."
+    "fr": "Je suis sur l'autoroute, au kilomètre trente.",
+    "de": "Ich stehe auf der Autobahn, bei Kilometer dreißig."
    },
    {
     "who": "b",
     "es": "Le enviamos una grúa. Tardará media hora.",
     "en": "We're sending a tow truck. It'll take half an hour.",
-    "fr": "Nous vous envoyons une dépanneuse. Elle mettra une demi-heure."
+    "fr": "Nous vous envoyons une dépanneuse. Elle mettra une demi-heure.",
+    "de": "Wir schicken Ihnen einen Abschleppwagen. Es dauert eine halbe Stunde."
    },
    {
     "who": "a",
     "es": "Gracias. Espero aquí.",
     "en": "Thank you. I'll wait here.",
-    "fr": "Merci. J'attends ici."
+    "fr": "Merci. J'attends ici.",
+    "de": "Danke. Ich warte hier."
    }
   ]
  }

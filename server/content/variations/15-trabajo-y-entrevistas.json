@@ -3,66 +3,76 @@
   {
    "es": "He trabajado dos años de dependiente.",
    "en": "I've worked for two years as a shop assistant.",
-   "fr": "J'ai travaillé deux ans comme vendeur."
+   "fr": "J'ai travaillé deux ans comme vendeur.",
+   "de": "Ich habe zwei Jahre als Verkäufer gearbeitet."
   },
   {
    "es": "He trabajado diez años de cocinero.",
    "en": "I've worked for ten years as a cook.",
-   "fr": "J'ai travaillé dix ans comme cuisinier."
+   "fr": "J'ai travaillé dix ans comme cuisinier.",
+   "de": "Ich habe zehn Jahre als Koch gearbeitet."
   }
  ],
  "p0011": [
   {
    "es": "Estudié enfermería.",
    "en": "I studied nursing.",
-   "fr": "J'ai fait des études d'infirmier."
+   "fr": "J'ai fait des études d'infirmier.",
+   "de": "Ich habe Krankenpflege studiert."
   }
  ],
  "p0020": [
   {
    "es": "Puedo empezar mañana.",
    "en": "I can start tomorrow.",
-   "fr": "Je peux commencer demain."
+   "fr": "Je peux commencer demain.",
+   "de": "Ich kann morgen anfangen."
   },
   {
    "es": "Puedo empezar el mes que viene.",
    "en": "I can start next month.",
-   "fr": "Je peux commencer le mois prochain."
+   "fr": "Je peux commencer le mois prochain.",
+   "de": "Ich kann nächsten Monat anfangen."
   }
  ],
  "p0028": [
   {
    "es": "Lo tendré listo el viernes.",
    "en": "I'll have it ready on Friday.",
-   "fr": "Ce sera prêt vendredi."
+   "fr": "Ce sera prêt vendredi.",
+   "de": "Ich habe es am Freitag fertig."
   }
  ],
  "p0031": [
   {
    "es": "El ordenador no funciona.",
    "en": "The computer isn't working.",
-   "fr": "L'ordinateur ne marche pas."
+   "fr": "L'ordinateur ne marche pas.",
+   "de": "Der Computer funktioniert nicht."
   }
  ],
  "p0036": [
   {
    "es": "Tenemos una reunión a las cuatro.",
    "en": "We have a meeting at four.",
-   "fr": "Nous avons une réunion à quatre heures."
+   "fr": "Nous avons une réunion à quatre heures.",
+   "de": "Wir haben um vier Uhr eine Besprechung."
   }
  ],
  "p0037": [
   {
    "es": "¿Podemos adelantar la reunión?",
    "en": "Can we bring the meeting forward?",
-   "fr": "Pouvons-nous avancer la réunion ?"
+   "fr": "Pouvons-nous avancer la réunion ?",
+   "de": "Können wir die Besprechung vorverlegen?"
   }
  ],
  "p0047": [
   {
    "es": "Adjunto mi currículum.",
    "en": "I'm attaching my CV.",
-   "fr": "Je joins mon CV."
+   "fr": "Je joins mon CV.",
+   "de": "Ich hänge meinen Lebenslauf an."
   }
  ]
 }

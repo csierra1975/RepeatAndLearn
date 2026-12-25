@@ -4,18 +4,21 @@
   "title": {
    "es": "Algo para el resfriado",
    "en": "Something for a cold",
-   "fr": "Un remède contre le rhume"
+   "fr": "Un remède contre le rhume",
+   "de": "Etwas gegen Erkältung"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Kunde"
    },
    "b": {
     "es": "Farmacéutico",
     "en": "Pharmacist",
-    "fr": "Pharmacien"
+    "fr": "Pharmacien",
+    "de": "Apotheker"
    }
   },
   "lines": [
@@ -23,49 +26,57 @@
     "who": "a",
     "es": "¿Qué me recomienda para el resfriado?",
     "en": "What do you recommend for a cold?",
-    "fr": "Que me conseillez-vous contre le rhume ?"
+    "fr": "Que me conseillez-vous contre le rhume ?",
+    "de": "Was empfehlen Sie mir gegen Erkältung?"
    },
    {
     "who": "b",
     "es": "¿Tiene otros síntomas?",
     "en": "Do you have any other symptoms?",
-    "fr": "Avez-vous d'autres symptômes ?"
+    "fr": "Avez-vous d'autres symptômes ?",
+    "de": "Haben Sie noch andere Beschwerden?"
    },
    {
     "who": "a",
     "es": "Sí, necesito algo para la tos.",
     "en": "Yes, I need something for a cough.",
-    "fr": "Oui, il me faut quelque chose contre la toux."
+    "fr": "Oui, il me faut quelque chose contre la toux.",
+    "de": "Ja, ich brauche etwas gegen Husten."
    },
    {
     "who": "b",
     "es": "Este jarabe va muy bien.",
     "en": "This syrup works very well.",
-    "fr": "Ce sirop est très efficace."
+    "fr": "Ce sirop est très efficace.",
+    "de": "Dieser Saft hilft sehr gut."
    },
    {
     "who": "a",
     "es": "¿Cómo se toma?",
     "en": "How do I take it?",
-    "fr": "Comment ça se prend ?"
+    "fr": "Comment ça se prend ?",
+    "de": "Wie nimmt man das ein?"
    },
    {
     "who": "b",
     "es": "Tres veces al día, después de las comidas.",
     "en": "Three times a day, after meals.",
-    "fr": "Trois fois par jour, après les repas."
+    "fr": "Trois fois par jour, après les repas.",
+    "de": "Dreimal täglich, nach dem Essen."
    },
    {
     "who": "a",
     "es": "¿Tiene efectos secundarios?",
     "en": "Does it have any side effects?",
-    "fr": "Y a-t-il des effets secondaires ?"
+    "fr": "Y a-t-il des effets secondaires ?",
+    "de": "Hat es Nebenwirkungen?"
    },
    {
     "who": "b",
     "es": "Puede darle sueño.",
     "en": "It may make you sleepy.",
-    "fr": "Il peut donner sommeil."
+    "fr": "Il peut donner sommeil.",
+    "de": "Es kann müde machen."
    }
   ]
  },
@@ -74,18 +85,21 @@
   "title": {
    "es": "Con receta",
    "en": "With a prescription",
-   "fr": "Avec une ordonnance"
+   "fr": "Avec une ordonnance",
+   "de": "Mit Rezept"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
-    "fr": "Client"
+    "fr": "Client",
+    "de": "Kunde"
    },
    "b": {
     "es": "Farmacéutico",
     "en": "Pharmacist",
-    "fr": "Pharmacien"
+    "fr": "Pharmacien",
+    "de": "Apotheker"
    }
   },
   "lines": [
@@ -93,43 +107,50 @@
     "who": "a",
     "es": "Buenas tardes. Vengo con esta receta.",
     "en": "Good afternoon. I've brought this prescription.",
-    "fr": "Bonjour. Je viens avec cette ordonnance."
+    "fr": "Bonjour. Je viens avec cette ordonnance.",
+    "de": "Guten Tag. Ich komme mit diesem Rezept."
    },
    {
     "who": "b",
     "es": "¿Es para usted?",
     "en": "Is it for you?",
-    "fr": "C'est pour vous ?"
+    "fr": "C'est pour vous ?",
+    "de": "Ist es für Sie?"
    },
    {
     "who": "a",
     "es": "Es para mi hijo de seis años.",
     "en": "It's for my six-year-old son.",
-    "fr": "C'est pour mon fils de six ans."
+    "fr": "C'est pour mon fils de six ans.",
+    "de": "Es ist für meinen sechsjährigen Sohn."
    },
    {
     "who": "b",
     "es": "No nos queda. Lo tendremos esta tarde.",
     "en": "We're out of it. We'll have it this afternoon.",
-    "fr": "Nous n'en avons plus. Nous l'aurons cet après-midi."
+    "fr": "Nous n'en avons plus. Nous l'aurons cet après-midi.",
+    "de": "Das haben wir nicht da. Heute Nachmittag bekommen wir es."
    },
    {
     "who": "a",
     "es": "¿Tienen el genérico?",
     "en": "Do you have the generic version?",
-    "fr": "Avez-vous le générique ?"
+    "fr": "Avez-vous le générique ?",
+    "de": "Haben Sie das Generikum?"
    },
    {
     "who": "b",
     "es": "Sí, el genérico sí lo tenemos.",
     "en": "Yes, we do have the generic.",
-    "fr": "Oui, nous avons le générique."
+    "fr": "Oui, nous avons le générique.",
+    "de": "Ja, das Generikum haben wir da."
    },
    {
     "who": "a",
     "es": "Perfecto, me lo llevo.",
     "en": "Perfect, I'll take it.",
-    "fr": "Parfait, je le prends."
+    "fr": "Parfait, je le prends.",
+    "de": "Wunderbar, ich nehme es."
    }
   ]
  }

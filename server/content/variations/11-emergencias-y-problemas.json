@@ -3,78 +3,90 @@
   {
    "es": "Llame a la policía.",
    "en": "Call the police.",
-   "fr": "Appelez la police."
+   "fr": "Appelez la police.",
+   "de": "Rufen Sie die Polizei."
   },
   {
    "es": "Llame a un médico.",
    "en": "Call a doctor.",
-   "fr": "Appelez un médecin."
+   "fr": "Appelez un médecin.",
+   "de": "Rufen Sie einen Arzt."
   }
  ],
  "p0010": [
   {
    "es": "¿Dónde está la comisaría más cercana?",
    "en": "Where is the nearest police station?",
-   "fr": "Où est le commissariat le plus proche ?"
+   "fr": "Où est le commissariat le plus proche ?",
+   "de": "Wo ist die nächste Polizeiwache?"
   },
   {
    "es": "¿Dónde está la farmacia más cercana?",
    "en": "Where is the nearest chemist's?",
-   "fr": "Où est la pharmacie la plus proche ?"
+   "fr": "Où est la pharmacie la plus proche ?",
+   "de": "Wo ist die nächste Apotheke?"
   }
  ],
  "p0018": [
   {
    "es": "Creo que me he roto la pierna.",
    "en": "I think I've broken my leg.",
-   "fr": "Je crois que je me suis cassé la jambe."
+   "fr": "Je crois que je me suis cassé la jambe.",
+   "de": "Ich glaube, ich habe mir das Bein gebrochen."
   }
  ],
  "p0024": [
   {
    "es": "Me han robado el móvil.",
    "en": "My phone has been stolen.",
-   "fr": "On m'a volé mon portable."
+   "fr": "On m'a volé mon portable.",
+   "de": "Man hat mir das Handy gestohlen."
   },
   {
    "es": "Me han robado la maleta.",
    "en": "My suitcase has been stolen.",
-   "fr": "On m'a volé ma valise."
+   "fr": "On m'a volé ma valise.",
+   "de": "Man hat mir den Koffer gestohlen."
   }
  ],
  "p0027": [
   {
    "es": "He perdido las llaves.",
    "en": "I've lost my keys.",
-   "fr": "J'ai perdu mes clés."
+   "fr": "J'ai perdu mes clés.",
+   "de": "Ich habe meine Schlüssel verloren."
   }
  ],
  "p0028": [
   {
    "es": "Me he dejado el bolso en un taxi.",
    "en": "I've left my bag in a taxi.",
-   "fr": "J'ai oublié mon sac dans un taxi."
+   "fr": "J'ai oublié mon sac dans un taxi.",
+   "de": "Ich habe meine Tasche in einem Taxi liegen lassen."
   }
  ],
  "p0031": [
   {
    "es": "Hace una hora.",
    "en": "About an hour ago.",
-   "fr": "Il y a une heure."
+   "fr": "Il y a une heure.",
+   "de": "Vor einer Stunde."
   }
  ],
  "p0033": [
   {
    "es": "Era una mujer baja, con un abrigo rojo.",
    "en": "It was a short woman, in a red coat.",
-   "fr": "C'était une femme de petite taille, avec un manteau rouge."
+   "fr": "C'était une femme de petite taille, avec un manteau rouge.",
+   "de": "Es war eine kleine Frau mit einem roten Mantel."
   }
  ],
  "p0038": [
   {
    "es": "Quiero anular mi móvil.",
    "en": "I want to block my phone.",
-   "fr": "Je veux faire bloquer mon portable."
+   "fr": "Je veux faire bloquer mon portable.",
+   "de": "Ich möchte mein Handy sperren lassen."
   }
  ]
 }

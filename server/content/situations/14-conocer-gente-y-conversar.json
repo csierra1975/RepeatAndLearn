@@ -12,7 +12,8 @@
       "text": {
         "es": "Hola, ¿qué tal?",
         "en": "Hi, how are you?",
-        "fr": "Salut, ça va ?"
+        "fr": "Salut, ça va ?",
+        "de": "Hallo, wie geht's?"
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "Buenos días.",
         "en": "Good morning.",
-        "fr": "Bonjour."
+        "fr": "Bonjour.",
+        "de": "Guten Morgen."
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "Muy bien, ¿y tú?",
         "en": "Very well, and you?",
-        "fr": "Très bien, et toi ?"
+        "fr": "Très bien, et toi ?",
+        "de": "Sehr gut, und dir?"
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "Me llamo Carlos.",
         "en": "My name is Carlos.",
-        "fr": "Je m'appelle Carlos."
+        "fr": "Je m'appelle Carlos.",
+        "de": "Ich heiße Carlos."
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "¿Cómo te llamas?",
         "en": "What's your name?",
-        "fr": "Comment tu t'appelles ?"
+        "fr": "Comment tu t'appelles ?",
+        "de": "Wie heißt du?"
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "Encantado de conocerte.",
         "en": "Nice to meet you.",
-        "fr": "Enchanté de faire ta connaissance."
+        "fr": "Enchanté de faire ta connaissance.",
+        "de": "Freut mich, dich kennenzulernen."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "Igualmente.",
         "en": "Nice to meet you too.",
-        "fr": "Moi aussi."
+        "fr": "Moi aussi.",
+        "de": "Ebenfalls."
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "Te presento a mi pareja.",
         "en": "This is my partner.",
-        "fr": "Je te présente mon compagnon."
+        "fr": "Je te présente mon compagnon.",
+        "de": "Ich stelle dir meinen Partner vor."
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "¿De dónde eres?",
         "en": "Where are you from?",
-        "fr": "Tu viens d'où ?"
+        "fr": "Tu viens d'où ?",
+        "de": "Woher kommst du?"
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "Soy de España.",
         "en": "I'm from Spain.",
-        "fr": "Je viens d'Espagne."
+        "fr": "Je viens d'Espagne.",
+        "de": "Ich komme aus Spanien."
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "¿Dónde vives?",
         "en": "Where do you live?",
-        "fr": "Où est-ce que tu habites ?"
+        "fr": "Où est-ce que tu habites ?",
+        "de": "Wo wohnst du?"
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "¿Cuánto tiempo llevas aquí?",
         "en": "How long have you been here?",
-        "fr": "Tu es ici depuis combien de temps ?"
+        "fr": "Tu es ici depuis combien de temps ?",
+        "de": "Wie lange bist du schon hier?"
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "Cuánto tiempo sin verte.",
         "en": "I haven't seen you for ages.",
-        "fr": "Ça fait longtemps qu'on ne s'est pas vus."
+        "fr": "Ça fait longtemps qu'on ne s'est pas vus.",
+        "de": "Lange nicht gesehen."
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "¿A qué te dedicas?",
         "en": "What do you do?",
-        "fr": "Qu'est-ce que tu fais dans la vie ?"
+        "fr": "Qu'est-ce que tu fais dans la vie ?",
+        "de": "Was machst du beruflich?"
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Soy profesora.",
         "en": "I'm a teacher.",
-        "fr": "Je suis professeure."
+        "fr": "Je suis professeure.",
+        "de": "Ich bin Lehrerin."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Estoy jubilado.",
         "en": "I'm retired.",
-        "fr": "Je suis à la retraite."
+        "fr": "Je suis à la retraite.",
+        "de": "Ich bin im Ruhestand."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "¿Tienes hijos?",
         "en": "Do you have any children?",
-        "fr": "Tu as des enfants ?"
+        "fr": "Tu as des enfants ?",
+        "de": "Hast du Kinder?"
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "Tengo dos hermanas.",
         "en": "I've got two sisters.",
-        "fr": "J'ai deux sœurs."
+        "fr": "J'ai deux sœurs.",
+        "de": "Ich habe zwei Schwestern."
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "Estoy aprendiendo inglés.",
         "en": "I'm learning English.",
-        "fr": "J'apprends l'anglais."
+        "fr": "J'apprends l'anglais.",
+        "de": "Ich lerne Englisch."
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "Hablo un poco, pero no mucho.",
         "en": "I speak a little, but not much.",
-        "fr": "Je parle un peu, mais pas beaucoup."
+        "fr": "Je parle un peu, mais pas beaucoup.",
+        "de": "Ich spreche ein bisschen, aber nicht viel."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "¿Qué te gusta hacer en tu tiempo libre?",
         "en": "What do you like doing in your free time?",
-        "fr": "Qu'est-ce que tu aimes faire pendant ton temps libre ?"
+        "fr": "Qu'est-ce que tu aimes faire pendant ton temps libre ?",
+        "de": "Was machst du gern in deiner Freizeit?"
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "Me encanta viajar.",
         "en": "I love travelling.",
-        "fr": "J'adore voyager."
+        "fr": "J'adore voyager.",
+        "de": "Ich reise sehr gern."
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "Me gusta más el mar que la montaña.",
         "en": "I prefer the sea to the mountains.",
-        "fr": "Je préfère la mer à la montagne."
+        "fr": "Je préfère la mer à la montagne.",
+        "de": "Das Meer gefällt mir besser als die Berge."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Juego al fútbol los sábados.",
         "en": "I play football on Saturdays.",
-        "fr": "Je joue au foot le samedi."
+        "fr": "Je joue au foot le samedi.",
+        "de": "Ich spiele samstags Fußball."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "Hace un día estupendo.",
         "en": "It's a lovely day.",
-        "fr": "Il fait un temps magnifique."
+        "fr": "Il fait un temps magnifique.",
+        "de": "Heute ist ein herrlicher Tag."
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "Menudo frío hace.",
         "en": "It's freezing, isn't it?",
-        "fr": "Qu'est-ce qu'il fait froid !"
+        "fr": "Qu'est-ce qu'il fait froid !",
+        "de": "Ist das eine Kälte!"
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "Parece que va a llover.",
         "en": "It looks like rain.",
-        "fr": "On dirait qu'il va pleuvoir."
+        "fr": "On dirait qu'il va pleuvoir.",
+        "de": "Es sieht nach Regen aus."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "¿Qué tal el fin de semana?",
         "en": "How was your weekend?",
-        "fr": "Comment s'est passé ton week-end ?"
+        "fr": "Comment s'est passé ton week-end ?",
+        "de": "Wie war dein Wochenende?"
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "¿Tienes planes para las vacaciones?",
         "en": "Any plans for the holidays?",
-        "fr": "Tu as des projets pour les vacances ?"
+        "fr": "Tu as des projets pour les vacances ?",
+        "de": "Hast du Pläne für den Urlaub?"
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "¿En serio?",
         "en": "Really?",
-        "fr": "C'est vrai ?"
+        "fr": "C'est vrai ?",
+        "de": "Im Ernst?"
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "¡Qué bien!",
         "en": "That's great!",
-        "fr": "C'est super !"
+        "fr": "C'est super !",
+        "de": "Wie schön!"
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "¡Qué pena!",
         "en": "What a shame!",
-        "fr": "Quel dommage !"
+        "fr": "Quel dommage !",
+        "de": "Wie schade!"
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Yo pienso lo mismo.",
         "en": "I think so too.",
-        "fr": "Je pense la même chose."
+        "fr": "Je pense la même chose.",
+        "de": "Das sehe ich auch so."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "No estoy de acuerdo.",
         "en": "I don't agree.",
-        "fr": "Je ne suis pas d'accord."
+        "fr": "Je ne suis pas d'accord.",
+        "de": "Da bin ich anderer Meinung."
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Depende.",
         "en": "It depends.",
-        "fr": "Ça dépend."
+        "fr": "Ça dépend.",
+        "de": "Es kommt darauf an."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "¿Te apetece tomar algo?",
         "en": "Do you fancy a drink?",
-        "fr": "Ça te dit de boire un verre ?"
+        "fr": "Ça te dit de boire un verre ?",
+        "de": "Hast du Lust, etwas trinken zu gehen?"
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "¿Quedamos mañana?",
         "en": "Shall we meet tomorrow?",
-        "fr": "On se voit demain ?"
+        "fr": "On se voit demain ?",
+        "de": "Treffen wir uns morgen?"
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "¿A qué hora te viene bien?",
         "en": "What time suits you?",
-        "fr": "À quelle heure ça t'arrange ?"
+        "fr": "À quelle heure ça t'arrange ?",
+        "de": "Um wie viel Uhr passt es dir?"
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Nos vemos a las ocho en la puerta.",
         "en": "See you at eight by the door.",
-        "fr": "On se retrouve à huit heures devant la porte."
+        "fr": "On se retrouve à huit heures devant la porte.",
+        "de": "Wir sehen uns um acht an der Tür."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Me encantaría, gracias.",
         "en": "I'd love to, thanks.",
-        "fr": "Avec grand plaisir, merci."
+        "fr": "Avec grand plaisir, merci.",
+        "de": "Sehr gern, danke."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Lo siento, ya tengo planes.",
         "en": "Sorry, I've already got plans.",
-        "fr": "Désolé, j'ai déjà quelque chose de prévu."
+        "fr": "Désolé, j'ai déjà quelque chose de prévu.",
+        "de": "Tut mir leid, ich habe schon etwas vor."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "Otro día será.",
         "en": "Maybe another time.",
-        "fr": "Une autre fois."
+        "fr": "Une autre fois.",
+        "de": "Ein andermal."
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "¿Me das tu número?",
         "en": "Can I have your number?",
-        "fr": "Tu me donnes ton numéro ?"
+        "fr": "Tu me donnes ton numéro ?",
+        "de": "Gibst du mir deine Nummer?"
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "Gracias por invitarme.",
         "en": "Thanks for having me.",
-        "fr": "Merci de m'avoir invité."
+        "fr": "Merci de m'avoir invité.",
+        "de": "Danke für die Einladung."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "Feliz cumpleaños.",
         "en": "Happy birthday.",
-        "fr": "Joyeux anniversaire."
+        "fr": "Joyeux anniversaire.",
+        "de": "Alles Gute zum Geburtstag."
       }
     },
     {
@@ -417,7 +462,8 @@
       "text": {
         "es": "Enhorabuena.",
         "en": "Congratulations.",
-        "fr": "Félicitations."
+        "fr": "Félicitations.",
+        "de": "Herzlichen Glückwunsch."
       }
     },
     {
@@ -426,7 +472,8 @@
       "text": {
         "es": "Me tengo que ir.",
         "en": "I've got to go.",
-        "fr": "Il faut que j'y aille."
+        "fr": "Il faut que j'y aille.",
+        "de": "Ich muss los."
       }
     },
     {
@@ -435,7 +482,8 @@
       "text": {
         "es": "Ha sido un placer.",
         "en": "It's been a pleasure.",
-        "fr": "C'était un plaisir."
+        "fr": "C'était un plaisir.",
+        "de": "Es war mir ein Vergnügen."
       }
     },
     {
@@ -444,7 +492,8 @@
       "text": {
         "es": "Hasta luego, que tengas buen día.",
         "en": "See you later, have a nice day.",
-        "fr": "À plus tard, bonne journée."
+        "fr": "À plus tard, bonne journée.",
+        "de": "Bis später, einen schönen Tag noch."
       }
     }
   ]

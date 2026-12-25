@@ -1,0 +1,338 @@
+{
+ "id": "errores",
+ "name": "Errores frecuentes",
+ "summary": "lo que más cuesta a quien habla español",
+ "topics": [
+  {
+   "id": "de-err-kennen-wissen",
+   "title": "Kennen o wissen",
+   "level": "A2",
+   "summary": "Conocer y saber.",
+   "when": [
+    "{Kennen} es conocer personas, sitios y cosas.",
+    "{Wissen} es saber un dato; suele seguir una frase."
+   ],
+   "form": [
+    [
+     "kennen",
+     "{ich kenne · du kennst}"
+    ],
+    [
+     "wissen",
+     "{ich weiß · du weißt · er weiß}"
+    ]
+   ],
+   "examples": [
+    [
+     "Kennst du Hamburg?",
+     "¿Conoces Hamburgo?"
+    ],
+    [
+     "Ich weiß es nicht.",
+     "No lo sé."
+    ],
+    [
+     "Weißt du, wo er wohnt?",
+     "¿Sabes dónde vive?"
+    ],
+    [
+     "Ich kenne ihn gut.",
+     "Lo conozco bien."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich weiß ihn.",
+     "Ich kenne ihn.",
+     "A una persona se la conoce con {kennen}."
+    ],
+    [
+     "Ich kenne, wo er ist.",
+     "Ich weiß, wo er ist.",
+     "Ante una frase, {wissen}."
+    ]
+   ],
+   "related": [
+    "de-preguntas-indirectas"
+   ]
+  },
+  {
+   "id": "de-err-sagen-sprechen",
+   "title": "Sagen, sprechen, reden, erzählen",
+   "level": "A2",
+   "summary": "Decir, hablar, contar.",
+   "when": [
+    "{Sagen} es decir algo; {sprechen}, hablar un idioma o con alguien.",
+    "{Erzählen} es contar una historia."
+   ],
+   "form": [
+    [
+     "decir",
+     "{Sag mir die Wahrheit.}"
+    ],
+    [
+     "hablar",
+     "{Ich spreche Spanisch.}"
+    ],
+    [
+     "contar",
+     "{Erzähl mal!}"
+    ]
+   ],
+   "examples": [
+    [
+     "Was hast du gesagt?",
+     "¿Qué has dicho?"
+    ],
+    [
+     "Kann ich mit Herrn Braun sprechen?",
+     "¿Puedo hablar con el señor Braun?"
+    ],
+    [
+     "Er erzählt von seiner Reise.",
+     "Cuenta su viaje."
+    ],
+    [
+     "Wir müssen reden.",
+     "Tenemos que hablar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich sage Deutsch.",
+     "Ich spreche Deutsch.",
+     "Los idiomas se hablan con {sprechen}."
+    ],
+    [
+     "Sprich mir die Uhrzeit.",
+     "Sag mir die Uhrzeit.",
+     "Decir un dato es {sagen}."
+    ]
+   ],
+   "related": [
+    "de-presente"
+   ]
+  },
+  {
+   "id": "de-err-bringen-nehmen",
+   "title": "Bringen, holen, nehmen",
+   "level": "A2",
+   "summary": "Llevar, traer, coger.",
+   "when": [
+    "{Bringen} es llevar algo a alguien; {holen}, ir a buscarlo.",
+    "{Nehmen} es coger o tomar; {mitnehmen}, llevar consigo."
+   ],
+   "form": [
+    [
+     "llevar a alguien",
+     "{Ich bringe dir einen Kaffee.}"
+    ],
+    [
+     "ir a por",
+     "{Ich hole Brot.}"
+    ],
+    [
+     "coger",
+     "{Ich nehme den Bus.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Bringen Sie uns die Rechnung, bitte.",
+     "Tráiganos la cuenta, por favor."
+    ],
+    [
+     "Ich hole dich vom Bahnhof ab.",
+     "Te recojo en la estación."
+    ],
+    [
+     "Vergiss nicht, den Schirm mitzunehmen.",
+     "No olvides llevarte el paraguas."
+    ],
+    [
+     "Nimm eine Tablette.",
+     "Tómate una pastilla."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich trage den Bus.",
+     "Ich nehme den Bus.",
+     "Un transporte se toma con {nehmen}."
+    ],
+    [
+     "Ich nehme dir Blumen mit.",
+     "Ich bringe dir Blumen mit.",
+     "Traer a otro es {mitbringen}."
+    ]
+   ],
+   "related": [
+    "de-separables"
+   ]
+  },
+  {
+   "id": "de-err-falsos-amigos",
+   "title": "Falsos amigos",
+   "level": "B1",
+   "summary": "Palabras que engañan.",
+   "when": [
+    "Se parecen al español o al inglés, pero significan otra cosa.",
+    "Conviene aprenderlos con un ejemplo."
+   ],
+   "form": [
+    [
+     "das Gymnasium",
+     "instituto, no gimnasio"
+    ],
+    [
+     "bekommen",
+     "recibir, no llegar a ser"
+    ],
+    [
+     "die Karte",
+     "carta de menú, tarjeta, mapa"
+    ],
+    [
+     "also",
+     "así que, no «también»"
+    ]
+   ],
+   "examples": [
+    [
+     "Mein Sohn geht aufs Gymnasium.",
+     "Mi hijo va al instituto."
+    ],
+    [
+     "Ich bekomme ein Paket.",
+     "Recibo un paquete."
+    ],
+    [
+     "Die Karte, bitte.",
+     "La carta, por favor."
+    ],
+    [
+     "Sie ist sehr sensibel.",
+     "Es muy sensible."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich gehe ins Gymnasium zum Trainieren.",
+     "Ich gehe ins Fitnessstudio.",
+     "El gimnasio es {Fitnessstudio}."
+    ],
+    [
+     "Ich bin Also müde.",
+     "Ich bin auch müde.",
+     "«También» es {auch}."
+    ]
+   ],
+   "related": [
+    "de-compuestos"
+   ]
+  },
+  {
+   "id": "de-err-man",
+   "title": "Man y Mann",
+   "level": "B1",
+   "summary": "El «se» impersonal.",
+   "when": [
+    "{Man} significa «se» o «uno»; va con el verbo en singular.",
+    "{Der Mann}, con mayúscula y dos enes, es el hombre."
+   ],
+   "form": [
+    [
+     "Impersonal",
+     "{man kann · man muss}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wie sagt man das auf Deutsch?",
+     "¿Cómo se dice en alemán?"
+    ],
+    [
+     "Hier kann man gut essen.",
+     "Aquí se come bien."
+    ],
+    [
+     "Das macht man nicht.",
+     "Eso no se hace."
+    ],
+    [
+     "Der Mann wartet draußen.",
+     "El hombre espera fuera."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Man können hier parken.",
+     "Man kann hier parken.",
+     "{Man} va en singular."
+    ],
+    [
+     "Mann kann nie wissen.",
+     "Man kann nie wissen.",
+     "El impersonal lleva una sola ene."
+    ]
+   ],
+   "related": [
+    "de-pasiva"
+   ]
+  },
+  {
+   "id": "de-err-mayusculas",
+   "title": "Mayúsculas y letras especiales",
+   "level": "A1",
+   "summary": "ß, ä, ö, ü.",
+   "when": [
+    "Todos los nombres se escriben con mayúscula.",
+    "La diéresis cambia el sonido y a veces el significado."
+   ],
+   "form": [
+    [
+     "Sonido largo",
+     "{die Straße · der Fuß}"
+    ],
+    [
+     "Diéresis",
+     "{schon / schön · Mutter / Mütter}"
+    ]
+   ],
+   "examples": [
+    [
+     "Der Hund läuft im Garten.",
+     "El perro corre por el jardín."
+    ],
+    [
+     "Es ist schon spät.",
+     "Ya es tarde."
+    ],
+    [
+     "Das Wetter ist schön.",
+     "Hace buen tiempo."
+    ],
+    [
+     "Wie heißen Sie?",
+     "¿Cómo se llama?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "ich habe einen hund.",
+     "Ich habe einen Hund.",
+     "Los nombres van con mayúscula."
+    ],
+    [
+     "Es ist schön spät.",
+     "Es ist schon spät.",
+     "{Schon} es «ya»; {schön}, «bonito»."
+    ]
+   ],
+   "related": [
+    "de-compuestos",
+    "de-du-sie"
+   ]
+  }
+ ]
+}

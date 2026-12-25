@@ -12,7 +12,8 @@
       "text": {
         "es": "Un billete para Sevilla, por favor.",
         "en": "A ticket to Seville, please.",
-        "fr": "Un billet pour Séville, s'il vous plaît."
+        "fr": "Un billet pour Séville, s'il vous plaît.",
+        "de": "Eine Fahrkarte nach Sevilla, bitte."
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "¿Solo ida o ida y vuelta?",
         "en": "Single or return?",
-        "fr": "Un aller simple ou un aller-retour ?"
+        "fr": "Un aller simple ou un aller-retour ?",
+        "de": "Nur Hinfahrt oder Hin- und Rückfahrt?"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "Ida y vuelta, volviendo el domingo.",
         "en": "A return, coming back on Sunday.",
-        "fr": "Un aller-retour, avec retour dimanche."
+        "fr": "Un aller-retour, avec retour dimanche.",
+        "de": "Hin und zurück, Rückfahrt am Sonntag."
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "¿Cuánto cuesta un billete sencillo?",
         "en": "How much is a single ticket?",
-        "fr": "Combien coûte un aller simple ?"
+        "fr": "Combien coûte un aller simple ?",
+        "de": "Was kostet eine Einzelfahrkarte?"
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "¿Hay descuento para estudiantes?",
         "en": "Is there a student discount?",
-        "fr": "Est-ce qu'il y a une réduction pour les étudiants ?"
+        "fr": "Est-ce qu'il y a une réduction pour les étudiants ?",
+        "de": "Gibt es eine Ermäßigung für Studenten?"
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "¿Hay algún abono para varios días?",
         "en": "Is there a pass for several days?",
-        "fr": "Est-ce qu'il y a un forfait pour plusieurs jours ?"
+        "fr": "Est-ce qu'il y a un forfait pour plusieurs jours ?",
+        "de": "Gibt es eine Mehrtageskarte?"
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "Quisiera reservar un asiento.",
         "en": "I'd like to reserve a seat.",
-        "fr": "Je voudrais réserver une place."
+        "fr": "Je voudrais réserver une place.",
+        "de": "Ich möchte einen Sitzplatz reservieren."
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "¿Dónde puedo sacar los billetes?",
         "en": "Where can I buy tickets?",
-        "fr": "Où est-ce que je peux acheter les billets ?"
+        "fr": "Où est-ce que je peux acheter les billets ?",
+        "de": "Wo kann ich die Fahrkarten kaufen?"
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "La máquina no me devuelve el cambio.",
         "en": "The machine hasn't given me my change.",
-        "fr": "La machine ne me rend pas la monnaie."
+        "fr": "La machine ne me rend pas la monnaie.",
+        "de": "Der Automat gibt mir das Wechselgeld nicht zurück."
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "¿Puedo pagar al conductor?",
         "en": "Can I pay the driver?",
-        "fr": "Est-ce que je peux payer le conducteur ?"
+        "fr": "Est-ce que je peux payer le conducteur ?",
+        "de": "Kann ich beim Fahrer bezahlen?"
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "¿A qué hora sale el próximo tren?",
         "en": "What time is the next train?",
-        "fr": "À quelle heure part le prochain train ?"
+        "fr": "À quelle heure part le prochain train ?",
+        "de": "Um wie viel Uhr fährt der nächste Zug?"
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "¿De qué andén sale?",
         "en": "Which platform does it leave from?",
-        "fr": "De quel quai part-il ?"
+        "fr": "De quel quai part-il ?",
+        "de": "Von welchem Gleis fährt er ab?"
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "¿Cuánto tarda en llegar?",
         "en": "How long does it take?",
-        "fr": "Combien de temps dure le trajet ?"
+        "fr": "Combien de temps dure le trajet ?",
+        "de": "Wie lange dauert die Fahrt?"
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "¿Es directo o hay que hacer transbordo?",
         "en": "Is it direct or do I have to change?",
-        "fr": "C'est direct ou il faut changer ?"
+        "fr": "C'est direct ou il faut changer ?",
+        "de": "Ist es eine Direktverbindung oder muss man umsteigen?"
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Tiene que cambiar en la próxima estación.",
         "en": "You need to change at the next station.",
-        "fr": "Vous devez changer à la prochaine gare."
+        "fr": "Vous devez changer à la prochaine gare.",
+        "de": "Sie müssen an der nächsten Station umsteigen."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "¿Qué autobús va al centro?",
         "en": "Which bus goes to the centre?",
-        "fr": "Quel bus va au centre-ville ?"
+        "fr": "Quel bus va au centre-ville ?",
+        "de": "Welcher Bus fährt ins Zentrum?"
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "¿Dónde está la parada?",
         "en": "Where's the bus stop?",
-        "fr": "Où est l'arrêt de bus ?"
+        "fr": "Où est l'arrêt de bus ?",
+        "de": "Wo ist die Haltestelle?"
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "¿Cada cuánto pasa?",
         "en": "How often does it run?",
-        "fr": "Il passe tous les combien ?"
+        "fr": "Il passe tous les combien ?",
+        "de": "Wie oft fährt er?"
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "¿Qué línea de metro tengo que coger?",
         "en": "Which underground line do I need?",
-        "fr": "Quelle ligne de métro dois-je prendre ?"
+        "fr": "Quelle ligne de métro dois-je prendre ?",
+        "de": "Welche U-Bahn-Linie muss ich nehmen?"
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "He perdido el último autobús.",
         "en": "I've missed the last bus.",
-        "fr": "J'ai raté le dernier bus."
+        "fr": "J'ai raté le dernier bus.",
+        "de": "Ich habe den letzten Bus verpasst."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "El tren con destino a Madrid lleva retraso.",
         "en": "The train to Madrid is running late.",
-        "fr": "Le train à destination de Madrid a du retard."
+        "fr": "Le train à destination de Madrid a du retard.",
+        "de": "Der Zug nach Madrid hat Verspätung."
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "¿Está libre este asiento?",
         "en": "Is this seat free?",
-        "fr": "Est-ce que cette place est libre ?"
+        "fr": "Est-ce que cette place est libre ?",
+        "de": "Ist dieser Platz frei?"
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "Perdone, está sentado en mi sitio.",
         "en": "Excuse me, you're in my seat.",
-        "fr": "Excusez-moi, vous êtes assis à ma place."
+        "fr": "Excusez-moi, vous êtes assis à ma place.",
+        "de": "Entschuldigung, Sie sitzen auf meinem Platz."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "¿Para este tren en Córdoba?",
         "en": "Does this train stop at Córdoba?",
-        "fr": "Est-ce que ce train s'arrête à Cordoue ?"
+        "fr": "Est-ce que ce train s'arrête à Cordoue ?",
+        "de": "Hält dieser Zug in Córdoba?"
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "¿Cuál es la próxima parada?",
         "en": "What's the next stop?",
-        "fr": "Quel est le prochain arrêt ?"
+        "fr": "Quel est le prochain arrêt ?",
+        "de": "Was ist die nächste Haltestelle?"
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "¿Me avisa cuando lleguemos?",
         "en": "Could you tell me when we get there?",
-        "fr": "Vous pouvez me prévenir quand on arrivera ?"
+        "fr": "Vous pouvez me prévenir quand on arrivera ?",
+        "de": "Sagen Sie mir Bescheid, wenn wir da sind?"
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "Me bajo en la siguiente.",
         "en": "I'm getting off at the next one.",
-        "fr": "Je descends au prochain."
+        "fr": "Je descends au prochain.",
+        "de": "Ich steige an der nächsten aus."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "Billetes, por favor.",
         "en": "Tickets, please.",
-        "fr": "Vos billets, s'il vous plaît."
+        "fr": "Vos billets, s'il vous plaît.",
+        "de": "Die Fahrkarten, bitte."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "Me he pasado de parada.",
         "en": "I've missed my stop.",
-        "fr": "J'ai raté mon arrêt."
+        "fr": "J'ai raté mon arrêt.",
+        "de": "Ich bin zu weit gefahren."
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "¿Puedo abrir la ventana?",
         "en": "Do you mind if I open the window?",
-        "fr": "Je peux ouvrir la fenêtre ?"
+        "fr": "Je peux ouvrir la fenêtre ?",
+        "de": "Darf ich das Fenster öffnen?"
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "Siéntese usted, por favor.",
         "en": "Please, have my seat.",
-        "fr": "Asseyez-vous, je vous en prie."
+        "fr": "Asseyez-vous, je vous en prie.",
+        "de": "Setzen Sie sich doch, bitte."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "¿Está libre?",
         "en": "Are you free?",
-        "fr": "Vous êtes libre ?"
+        "fr": "Vous êtes libre ?",
+        "de": "Sind Sie frei?"
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "¿Adónde vamos?",
         "en": "Where to?",
-        "fr": "Où allons-nous ?"
+        "fr": "Où allons-nous ?",
+        "de": "Wohin fahren wir?"
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "A esta dirección, por favor.",
         "en": "To this address, please.",
-        "fr": "À cette adresse, s'il vous plaît."
+        "fr": "À cette adresse, s'il vous plaît.",
+        "de": "Zu dieser Adresse, bitte."
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Lléveme al aeropuerto, por favor.",
         "en": "Take me to the airport, please.",
-        "fr": "Emmenez-moi à l'aéroport, s'il vous plaît."
+        "fr": "Emmenez-moi à l'aéroport, s'il vous plaît.",
+        "de": "Bringen Sie mich bitte zum Flughafen."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "¿Cuánto me costará más o menos?",
         "en": "Roughly how much will it be?",
-        "fr": "Ça va me coûter combien, à peu près ?"
+        "fr": "Ça va me coûter combien, à peu près ?",
+        "de": "Was wird es ungefähr kosten?"
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "¿Puede poner el taxímetro?",
         "en": "Could you turn the meter on?",
-        "fr": "Pouvez-vous mettre le compteur ?"
+        "fr": "Pouvez-vous mettre le compteur ?",
+        "de": "Können Sie das Taxameter einschalten?"
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "Tengo un poco de prisa.",
         "en": "I'm in a bit of a hurry.",
-        "fr": "Je suis un peu pressé."
+        "fr": "Je suis un peu pressé.",
+        "de": "Ich habe es ein bisschen eilig."
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Vaya más despacio, por favor.",
         "en": "Please slow down.",
-        "fr": "Allez moins vite, s'il vous plaît."
+        "fr": "Allez moins vite, s'il vous plaît.",
+        "de": "Fahren Sie bitte langsamer."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Gire a la izquierda en la esquina.",
         "en": "Turn left at the corner.",
-        "fr": "Tournez à gauche au coin de la rue."
+        "fr": "Tournez à gauche au coin de la rue.",
+        "de": "Biegen Sie an der Ecke links ab."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Déjeme aquí, por favor.",
         "en": "Drop me off here, please.",
-        "fr": "Laissez-moi ici, s'il vous plaît."
+        "fr": "Laissez-moi ici, s'il vous plaît.",
+        "de": "Lassen Sie mich bitte hier raus."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "¿Puede esperarme cinco minutos?",
         "en": "Can you wait for me for five minutes?",
-        "fr": "Pouvez-vous m'attendre cinq minutes ?"
+        "fr": "Pouvez-vous m'attendre cinq minutes ?",
+        "de": "Können Sie fünf Minuten auf mich warten?"
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "¿Me abre el maletero?",
         "en": "Could you open the boot?",
-        "fr": "Pouvez-vous ouvrir le coffre ?"
+        "fr": "Pouvez-vous ouvrir le coffre ?",
+        "de": "Machen Sie mir den Kofferraum auf?"
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "¿Cuánto le debo?",
         "en": "How much do I owe you?",
-        "fr": "Je vous dois combien ?"
+        "fr": "Je vous dois combien ?",
+        "de": "Was bin ich Ihnen schuldig?"
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "¿Me da un recibo?",
         "en": "Can I have a receipt?",
-        "fr": "Je peux avoir un reçu ?"
+        "fr": "Je peux avoir un reçu ?",
+        "de": "Geben Sie mir eine Quittung?"
       }
     }
   ]

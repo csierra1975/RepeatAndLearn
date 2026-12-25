@@ -1,0 +1,626 @@
+{
+ "id": "tiempos",
+ "name": "Los tiempos",
+ "summary": "presente, pasado y futuro",
+ "topics": [
+  {
+   "id": "de-presente",
+   "title": "El presente",
+   "level": "A1",
+   "summary": "Terminaciones y cambios de vocal.",
+   "when": [
+    "Para lo que pasa ahora, lo habitual y también el futuro cercano.",
+    "Algunos verbos cambian la vocal con {du} y {er}."
+   ],
+   "form": [
+    [
+     "Regular",
+     "{ich komme · du kommst · er kommt · wir kommen · ihr kommt · sie kommen}"
+    ],
+    [
+     "a → ä",
+     "{du fährst · er fährt}"
+    ],
+    [
+     "e → i",
+     "{du sprichst · er spricht}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich wohne in Valencia.",
+     "Vivo en Valencia."
+    ],
+    [
+     "Er spricht gut Deutsch.",
+     "Habla bien alemán."
+    ],
+    [
+     "Wir fahren morgen nach Köln.",
+     "Mañana vamos a Colonia."
+    ],
+    [
+     "Was machst du heute?",
+     "¿Qué haces hoy?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er sprecht Englisch.",
+     "Er spricht Englisch.",
+     "{Sprechen} cambia {e} por {i}."
+    ],
+    [
+     "Ich bin arbeiten.",
+     "Ich arbeite.",
+     "No hay «estar + gerundio»: basta el presente."
+    ]
+   ],
+   "related": [
+    "de-sein",
+    "de-haben",
+    "de-verbo-segundo"
+   ]
+  },
+  {
+   "id": "de-separables",
+   "title": "Los verbos separables",
+   "level": "A1",
+   "summary": "El prefijo se va al final.",
+   "when": [
+    "En presente e imperativo el prefijo se separa.",
+    "En el participio el {ge} va en medio: {angekommen}."
+   ],
+   "form": [
+    [
+     "Prefijos",
+     "{ab- · an- · auf- · aus- · ein- · mit- · vor- · zu- · zurück-}"
+    ],
+    [
+     "Presente",
+     "{Ich stehe um sieben auf.}"
+    ],
+    [
+     "Participio",
+     "{aufgestanden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wann kommt der Zug an?",
+     "¿Cuándo llega el tren?"
+    ],
+    [
+     "Ich rufe dich morgen an.",
+     "Te llamo mañana."
+    ],
+    [
+     "Machen Sie bitte die Tür zu.",
+     "Cierre la puerta, por favor."
+    ],
+    [
+     "Wir steigen hier um.",
+     "Aquí hacemos transbordo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich anrufe dich.",
+     "Ich rufe dich an.",
+     "El prefijo va al final de la frase."
+    ],
+    [
+     "Ich habe geanruft.",
+     "Ich habe angerufen.",
+     "El {ge} se mete entre el prefijo y el verbo."
+    ]
+   ],
+   "related": [
+    "de-presente",
+    "de-perfecto-haben",
+    "de-orden-infinitivo"
+   ]
+  },
+  {
+   "id": "de-imperativo",
+   "title": "El imperativo",
+   "level": "A2",
+   "summary": "Pedir y mandar.",
+   "when": [
+    "Para instrucciones, peticiones y consejos.",
+    "Con {bitte} suena mucho más amable."
+   ],
+   "form": [
+    [
+     "Sie",
+     "{Kommen Sie! Warten Sie!}"
+    ],
+    [
+     "du",
+     "{Komm! Warte! Nimm!}"
+    ],
+    [
+     "ihr",
+     "{Kommt! Wartet!}"
+    ]
+   ],
+   "examples": [
+    [
+     "Nehmen Sie Platz.",
+     "Tome asiento."
+    ],
+    [
+     "Komm her!",
+     "¡Ven aquí!"
+    ],
+    [
+     "Gib mir bitte das Salz.",
+     "Pásame la sal, por favor."
+    ],
+    [
+     "Wartet auf mich!",
+     "¡Esperadme!"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Nehm das!",
+     "Nimm das!",
+     "Los verbos que cambian {e} por {i} lo mantienen en el imperativo."
+    ],
+    [
+     "Du komm!",
+     "Komm!",
+     "Con {du} y {ihr} no se pone el pronombre."
+    ]
+   ],
+   "related": [
+    "de-separables",
+    "de-du-sie",
+    "de-cortesia"
+   ]
+  },
+  {
+   "id": "de-perfecto-haben",
+   "title": "El Perfekt con haben",
+   "level": "A2",
+   "summary": "El pasado de la conversación.",
+   "when": [
+    "Es el pasado más usado al hablar.",
+    "{Haben} va en segunda posición y el participio al final."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{haben + … + Partizip II}"
+    ],
+    [
+     "Ejemplo",
+     "{Ich habe gestern gearbeitet.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich habe das Hotel gebucht.",
+     "He reservado el hotel."
+    ],
+    [
+     "Hast du schon gegessen?",
+     "¿Ya has comido?"
+    ],
+    [
+     "Wir haben lange gewartet.",
+     "Hemos esperado mucho."
+    ],
+    [
+     "Er hat nichts gesagt.",
+     "No ha dicho nada."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe gekauft ein Buch.",
+     "Ich habe ein Buch gekauft.",
+     "El participio va al final."
+    ],
+    [
+     "Gestern ich habe gearbeitet.",
+     "Gestern habe ich gearbeitet.",
+     "El verbo conjugado va en segundo lugar."
+    ]
+   ],
+   "related": [
+    "de-haben",
+    "de-perfecto-sein",
+    "de-participio"
+   ]
+  },
+  {
+   "id": "de-perfecto-sein",
+   "title": "El Perfekt con sein",
+   "level": "A2",
+   "summary": "Verbos de movimiento y de cambio.",
+   "when": [
+    "Con verbos que indican ir de un sitio a otro.",
+    "Y con cambios de estado, además de {sein} y {bleiben}."
+   ],
+   "form": [
+    [
+     "Movimiento",
+     "{gegangen · gefahren · geflogen · gekommen}"
+    ],
+    [
+     "Cambio",
+     "{aufgestanden · eingeschlafen · geworden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich bin nach Hause gegangen.",
+     "Me he ido a casa."
+    ],
+    [
+     "Sie ist um acht angekommen.",
+     "Ha llegado a las ocho."
+    ],
+    [
+     "Wir sind nach Wien geflogen.",
+     "Volamos a Viena."
+    ],
+    [
+     "Er ist zu Hause geblieben.",
+     "Se ha quedado en casa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe nach Berlin gefahren.",
+     "Ich bin nach Berlin gefahren.",
+     "Los verbos de movimiento usan {sein}."
+    ],
+    [
+     "Ich habe geblieben.",
+     "Ich bin geblieben.",
+     "{Bleiben} forma el Perfekt con {sein}."
+    ]
+   ],
+   "related": [
+    "de-sein",
+    "de-perfecto-haben",
+    "de-participio"
+   ]
+  },
+  {
+   "id": "de-participio",
+   "title": "El participio",
+   "level": "A2",
+   "summary": "Cómo se forma.",
+   "when": [
+    "Los regulares añaden {ge-} y {-t}; los irregulares suelen acabar en {-en}.",
+    "Sin {ge-}: los verbos en {-ieren} y con prefijo inseparable."
+   ],
+   "form": [
+    [
+     "Regular",
+     "{gemacht · gekauft}"
+    ],
+    [
+     "Irregular",
+     "{gesehen · geschrieben}"
+    ],
+    [
+     "Sin ge-",
+     "{studiert · besucht · verstanden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich habe Deutsch studiert.",
+     "He estudiado alemán."
+    ],
+    [
+     "Hast du das verstanden?",
+     "¿Lo has entendido?"
+    ],
+    [
+     "Sie hat einen Brief geschrieben.",
+     "Ha escrito una carta."
+    ],
+    [
+     "Wir haben meine Eltern besucht.",
+     "Hemos visitado a mis padres."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich habe gebesucht.",
+     "Ich habe besucht.",
+     "{Be-}, {ver-}, {er-}… no llevan {ge}."
+    ],
+    [
+     "Ich habe das gestudiert.",
+     "Ich habe das studiert.",
+     "Los verbos en {-ieren} no llevan {ge}."
+    ]
+   ],
+   "related": [
+    "de-perfecto-haben",
+    "de-separables",
+    "irregulares"
+   ]
+  },
+  {
+   "id": "de-preterito",
+   "title": "El Präteritum",
+   "level": "A2",
+   "summary": "El pasado de los relatos.",
+   "when": [
+    "Se usa sobre todo al escribir y contar historias.",
+    "Al hablar es normal con {sein}, {haben} y los modales."
+   ],
+   "form": [
+    [
+     "Regular",
+     "{ich machte · du machtest · er machte · wir machten}"
+    ],
+    [
+     "Irregular",
+     "{ich ging · du gingst · er ging · wir gingen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich war gestern krank.",
+     "Ayer estuve enfermo."
+    ],
+    [
+     "Wir hatten viel Spaß.",
+     "Lo pasamos muy bien."
+    ],
+    [
+     "Er ging allein nach Hause.",
+     "Se fue solo a casa."
+    ],
+    [
+     "Ich konnte nicht schlafen.",
+     "No pude dormir."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er gehte.",
+     "Er ging.",
+     "{Gehen} es irregular."
+    ],
+    [
+     "Ich warte gestern.",
+     "Ich wartete gestern.",
+     "El pasado regular añade {-te}."
+    ]
+   ],
+   "related": [
+    "de-sein",
+    "de-perfecto-haben",
+    "de-pluscuamperfecto"
+   ]
+  },
+  {
+   "id": "de-futuro",
+   "title": "El futuro",
+   "level": "A2",
+   "summary": "Werden + infinitivo, o simplemente presente.",
+   "when": [
+    "Con una expresión de tiempo basta el presente.",
+    "{Werden} + infinitivo sirve para promesas y suposiciones."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{werden + … + Infinitiv}"
+    ],
+    [
+     "Presente",
+     "{ich werde · du wirst · er wird · wir werden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich werde dich anrufen.",
+     "Te llamaré."
+    ],
+    [
+     "Es wird morgen regnen.",
+     "Mañana lloverá."
+    ],
+    [
+     "Er wird wohl zu Hause sein.",
+     "Estará en casa, supongo."
+    ],
+    [
+     "Nächste Woche fahre ich nach Bonn.",
+     "La semana que viene voy a Bonn."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich will morgen kommen.",
+     "Ich werde morgen kommen.",
+     "{Will} significa «quiero», no forma el futuro."
+    ],
+    [
+     "Ich werde anrufen dich.",
+     "Ich werde dich anrufen.",
+     "El infinitivo va al final."
+    ]
+   ],
+   "related": [
+    "de-presente",
+    "de-werden",
+    "de-orden-infinitivo"
+   ]
+  },
+  {
+   "id": "de-werden",
+   "title": "El verbo werden",
+   "level": "B1",
+   "summary": "Llegar a ser, hacerse.",
+   "when": [
+    "Solo, significa volverse o llegar a ser.",
+    "También forma el futuro y la pasiva."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ich werde · du wirst · er wird · wir werden · ihr werdet}"
+    ],
+    [
+     "Pasado",
+     "{ich bin … geworden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich werde müde.",
+     "Me está entrando sueño."
+    ],
+    [
+     "Sie wird Ärztin.",
+     "Va a ser médica."
+    ],
+    [
+     "Es wird kalt.",
+     "Empieza a hacer frío."
+    ],
+    [
+     "Er ist krank geworden.",
+     "Se ha puesto enfermo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ich bekomme Arzt.",
+     "Ich werde Arzt.",
+     "{Bekommen} es recibir, no llegar a ser."
+    ],
+    [
+     "Er ist krank geworden sein.",
+     "Er ist krank geworden.",
+     "Basta un auxiliar."
+    ]
+   ],
+   "related": [
+    "de-futuro",
+    "de-pasiva"
+   ]
+  },
+  {
+   "id": "de-pluscuamperfecto",
+   "title": "El Plusquamperfekt",
+   "level": "B1",
+   "summary": "Antes de otro pasado.",
+   "when": [
+    "Para lo que ya había pasado antes de otra cosa del pasado.",
+    "Se forma con {hatte} o {war} y el participio."
+   ],
+   "form": [
+    [
+     "Con haben",
+     "{ich hatte … gemacht}"
+    ],
+    [
+     "Con sein",
+     "{ich war … gegangen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ich hatte schon gegessen.",
+     "Ya había comido."
+    ],
+    [
+     "Der Zug war schon abgefahren.",
+     "El tren ya se había ido."
+    ],
+    [
+     "Nachdem er bezahlt hatte, ging er.",
+     "Después de pagar, se fue."
+    ],
+    [
+     "Sie hatte den Schlüssel vergessen.",
+     "Había olvidado la llave."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Der Zug hatte abgefahren.",
+     "Der Zug war abgefahren.",
+     "Con movimiento se usa {sein}."
+    ],
+    [
+     "Nachdem er bezahlte, ging er.",
+     "Nachdem er bezahlt hatte, ging er.",
+     "Con {nachdem} hay un tiempo anterior."
+    ]
+   ],
+   "related": [
+    "de-preterito",
+    "de-perfecto-sein",
+    "de-temporales"
+   ]
+  },
+  {
+   "id": "de-futuro-perfecto",
+   "title": "El Futur II",
+   "level": "B2",
+   "summary": "Habrá hecho.",
+   "when": [
+    "Para lo que estará terminado en un momento futuro.",
+    "Se usa mucho para suponer algo del pasado."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{werden + Partizip II + haben / sein}"
+    ],
+    [
+     "Suposición",
+     "{Er wird es vergessen haben.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Bis Freitag werde ich es erledigt haben.",
+     "Para el viernes lo habré hecho."
+    ],
+    [
+     "Er wird den Bus verpasst haben.",
+     "Habrá perdido el autobús."
+    ],
+    [
+     "Sie wird schon angekommen sein.",
+     "Ya habrá llegado."
+    ],
+    [
+     "Ihr werdet euch geirrt haben.",
+     "Os habréis equivocado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Er wird angekommen haben.",
+     "Er wird angekommen sein.",
+     "El auxiliar final es el mismo que en el Perfekt."
+    ],
+    [
+     "Er wird haben vergessen.",
+     "Er wird vergessen haben.",
+     "{Haben} va al final."
+    ]
+   ],
+   "related": [
+    "de-futuro",
+    "de-perfecto-haben"
+   ]
+  }
+ ]
+}

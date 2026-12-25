@@ -16,7 +16,7 @@ export interface GrammarBlock {
   topics: TopicCard[];
 }
 /** A language with a guide. */
-export type Target = 'en' | 'fr';
+export type Target = 'en' | 'fr' | 'de';
 /** What the guide is read in: Spanish, or the language being learned. */
 export type GuideText = 'es' | 'original';
 export interface TopicText {

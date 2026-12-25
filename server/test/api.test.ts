@@ -923,7 +923,10 @@ describe('grammar', () => {
   it('has a French guide next to the English one', async () => {
     const cookie = await register('grammaire@example.com');
     assert.equal((await call('GET', '/api/grammar?lang=fr', cookie)).body.blocks.length, 12);
-    assert.equal((await call('GET', '/api/grammar?lang=de', cookie)).status, 400);
+    assert.equal((await call('GET', '/api/grammar?lang=it', cookie)).status, 400);
+    assert.equal((await call('GET', '/api/grammar?lang=de', cookie)).body.blocks.length, 12);
+    assert.match((await call('GET', '/api/grammar/irregular-verbs/gehen/audio?lang=de', cookie)).response.body, /^de:gehen\. er geht, er ging, er ist gegangen\./);
+    assert.equal((await call('GET', '/api/grammar/expressions/verb%3Awarten-auf/audio/0', cookie)).response.body, 'de:warten auf');
     const topic = (await call('GET', '/api/grammar/topics/fr-etre', cookie)).body;
     assert.deepEqual([topic.lang, topic.es.title, topic.original.title], ['fr', 'El verbo être', 'Le verbe être']);
     const audio = async (path: string) => (await call('GET', `/api/grammar/${path}`, cookie)).response.body;

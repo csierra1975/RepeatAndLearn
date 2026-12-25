@@ -12,7 +12,8 @@
       "text": {
         "es": "¿Tiene algo para el dolor de cabeza?",
         "en": "Do you have anything for a headache?",
-        "fr": "Avez-vous quelque chose contre le mal de tête ?"
+        "fr": "Avez-vous quelque chose contre le mal de tête ?",
+        "de": "Haben Sie etwas gegen Kopfschmerzen?"
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "Necesito algo para la tos.",
         "en": "I need something for a cough.",
-        "fr": "J'ai besoin de quelque chose contre la toux."
+        "fr": "J'ai besoin de quelque chose contre la toux.",
+        "de": "Ich brauche etwas gegen Husten."
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "¿Qué me recomienda para el resfriado?",
         "en": "What do you recommend for a cold?",
-        "fr": "Qu'est-ce que vous me conseillez pour le rhume ?"
+        "fr": "Qu'est-ce que vous me conseillez pour le rhume ?",
+        "de": "Was empfehlen Sie mir gegen Erkältung?"
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "Tengo ardor de estómago.",
         "en": "I've got heartburn.",
-        "fr": "J'ai des brûlures d'estomac."
+        "fr": "J'ai des brûlures d'estomac.",
+        "de": "Ich habe Sodbrennen."
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "Algo para la alergia, por favor.",
         "en": "Something for hay fever, please.",
-        "fr": "Quelque chose contre l'allergie, s'il vous plaît."
+        "fr": "Quelque chose contre l'allergie, s'il vous plaît.",
+        "de": "Etwas gegen Allergie, bitte."
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "Me ha picado un insecto.",
         "en": "I've been bitten by an insect.",
-        "fr": "Je me suis fait piquer par un insecte."
+        "fr": "Je me suis fait piquer par un insecte.",
+        "de": "Mich hat ein Insekt gestochen."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "Me he quemado con el sol.",
         "en": "I've got sunburn.",
-        "fr": "J'ai pris un coup de soleil."
+        "fr": "J'ai pris un coup de soleil.",
+        "de": "Ich habe einen Sonnenbrand."
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "Tengo una ampolla en el pie.",
         "en": "I've got a blister on my foot.",
-        "fr": "J'ai une ampoule au pied."
+        "fr": "J'ai une ampoule au pied.",
+        "de": "Ich habe eine Blase am Fuß."
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "Me he cortado el dedo.",
         "en": "I've cut my finger.",
-        "fr": "Je me suis coupé le doigt."
+        "fr": "Je me suis coupé le doigt.",
+        "de": "Ich habe mir in den Finger geschnitten."
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "¿Es para usted?",
         "en": "Is it for you?",
-        "fr": "C'est pour vous ?"
+        "fr": "C'est pour vous ?",
+        "de": "Ist es für Sie?"
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "Es para mi hijo de seis años.",
         "en": "It's for my six-year-old son.",
-        "fr": "C'est pour mon fils de six ans."
+        "fr": "C'est pour mon fils de six ans.",
+        "de": "Es ist für meinen sechsjährigen Sohn."
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "¿Tiene otros síntomas?",
         "en": "Do you have any other symptoms?",
-        "fr": "Avez-vous d'autres symptômes ?"
+        "fr": "Avez-vous d'autres symptômes ?",
+        "de": "Haben Sie noch andere Beschwerden?"
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "Vengo con esta receta.",
         "en": "I've got a prescription.",
-        "fr": "Je viens avec cette ordonnance."
+        "fr": "Je viens avec cette ordonnance.",
+        "de": "Ich komme mit diesem Rezept."
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "¿Necesito receta para esto?",
         "en": "Do I need a prescription for this?",
-        "fr": "Est-ce qu'il faut une ordonnance pour ça ?"
+        "fr": "Est-ce qu'il faut une ordonnance pour ça ?",
+        "de": "Brauche ich dafür ein Rezept?"
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Sin receta no se lo puedo vender.",
         "en": "I can't sell it to you without a prescription.",
-        "fr": "Je ne peux pas vous le vendre sans ordonnance."
+        "fr": "Je ne peux pas vous le vendre sans ordonnance.",
+        "de": "Ohne Rezept kann ich es Ihnen nicht verkaufen."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Se me han acabado las pastillas.",
         "en": "I've run out of my tablets.",
-        "fr": "Je n'ai plus de comprimés."
+        "fr": "Je n'ai plus de comprimés.",
+        "de": "Meine Tabletten sind aufgebraucht."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "¿Tienen el genérico?",
         "en": "Do you have the generic version?",
-        "fr": "Avez-vous le générique ?"
+        "fr": "Avez-vous le générique ?",
+        "de": "Haben Sie das Generikum?"
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "No nos queda. Lo tendremos esta tarde.",
         "en": "We're out of stock. It'll be in this afternoon.",
-        "fr": "Nous n'en avons plus. Nous l'aurons cet après-midi."
+        "fr": "Nous n'en avons plus. Nous l'aurons cet après-midi.",
+        "de": "Das haben wir nicht da. Heute Nachmittag bekommen wir es."
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "¿Me lo puede pedir?",
         "en": "Could you order it for me?",
-        "fr": "Pouvez-vous me le commander ?"
+        "fr": "Pouvez-vous me le commander ?",
+        "de": "Können Sie es für mich bestellen?"
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "¿Dónde hay una farmacia de guardia?",
         "en": "Where's the duty chemist?",
-        "fr": "Où y a-t-il une pharmacie de garde ?"
+        "fr": "Où y a-t-il une pharmacie de garde ?",
+        "de": "Wo gibt es eine Notdienstapotheke?"
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "¿Cómo se toma?",
         "en": "How do I take it?",
-        "fr": "Comment ça se prend ?"
+        "fr": "Comment ça se prend ?",
+        "de": "Wie nimmt man das ein?"
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "¿Cuántas veces al día?",
         "en": "How many times a day?",
-        "fr": "Combien de fois par jour ?"
+        "fr": "Combien de fois par jour ?",
+        "de": "Wie oft am Tag?"
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "Tres veces al día, después de las comidas.",
         "en": "Three times a day, after meals.",
-        "fr": "Trois fois par jour, après les repas."
+        "fr": "Trois fois par jour, après les repas.",
+        "de": "Dreimal täglich, nach dem Essen."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "En ayunas.",
         "en": "On an empty stomach.",
-        "fr": "À jeun."
+        "fr": "À jeun.",
+        "de": "Auf nüchternen Magen."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "Antes de acostarse.",
         "en": "Before going to bed.",
-        "fr": "Avant de se coucher."
+        "fr": "Avant de se coucher.",
+        "de": "Vor dem Schlafengehen."
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "Disuélvalo en un vaso de agua.",
         "en": "Dissolve it in a glass of water.",
-        "fr": "Faites-le dissoudre dans un verre d'eau."
+        "fr": "Faites-le dissoudre dans un verre d'eau.",
+        "de": "Lösen Sie es in einem Glas Wasser auf."
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "Aplíquese la crema dos veces al día.",
         "en": "Apply the cream twice a day.",
-        "fr": "Appliquez la crème deux fois par jour."
+        "fr": "Appliquez la crème deux fois par jour.",
+        "de": "Tragen Sie die Creme zweimal täglich auf."
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "No tome más de cuatro al día.",
         "en": "Don't take more than four a day.",
-        "fr": "N'en prenez pas plus de quatre par jour."
+        "fr": "N'en prenez pas plus de quatre par jour.",
+        "de": "Nehmen Sie nicht mehr als vier am Tag."
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "¿Tiene efectos secundarios?",
         "en": "Does it have any side effects?",
-        "fr": "Est-ce qu'il y a des effets secondaires ?"
+        "fr": "Est-ce qu'il y a des effets secondaires ?",
+        "de": "Hat es Nebenwirkungen?"
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "Puede darle sueño.",
         "en": "It may make you drowsy.",
-        "fr": "Il peut vous donner envie de dormir."
+        "fr": "Il peut vous donner envie de dormir.",
+        "de": "Es kann müde machen."
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "¿Puedo tomarlo con alcohol?",
         "en": "Can I take it with alcohol?",
-        "fr": "Est-ce que je peux le prendre avec de l'alcool ?"
+        "fr": "Est-ce que je peux le prendre avec de l'alcool ?",
+        "de": "Kann ich es zusammen mit Alkohol nehmen?"
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "Si sigue igual, vaya al médico.",
         "en": "If it doesn't clear up, see a doctor.",
-        "fr": "Si ça ne passe pas, allez voir un médecin."
+        "fr": "Si ça ne passe pas, allez voir un médecin.",
+        "de": "Wenn es nicht besser wird, gehen Sie zum Arzt."
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Una caja de tiritas.",
         "en": "A box of plasters.",
-        "fr": "Une boîte de pansements."
+        "fr": "Une boîte de pansements.",
+        "de": "Eine Schachtel Pflaster."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "Unas vendas y gasas.",
         "en": "Some bandages and gauze.",
-        "fr": "Des bandes et des compresses."
+        "fr": "Des bandes et des compresses.",
+        "de": "Ein paar Verbände und Mullbinden."
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Un termómetro.",
         "en": "A thermometer.",
-        "fr": "Un thermomètre."
+        "fr": "Un thermomètre.",
+        "de": "Ein Fieberthermometer."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "Crema solar de factor cincuenta.",
         "en": "Factor fifty sun cream.",
-        "fr": "De la crème solaire indice cinquante."
+        "fr": "De la crème solaire indice cinquante.",
+        "de": "Sonnencreme mit Lichtschutzfaktor fünfzig."
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "Un repelente de mosquitos.",
         "en": "A mosquito repellent.",
-        "fr": "Un répulsif contre les moustiques."
+        "fr": "Un répulsif contre les moustiques.",
+        "de": "Ein Mückenschutzmittel."
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "Suero para los ojos.",
         "en": "Saline solution for the eyes.",
-        "fr": "Du sérum physiologique pour les yeux."
+        "fr": "Du sérum physiologique pour les yeux.",
+        "de": "Augentropfen mit Kochsalzlösung."
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "Pasta y cepillo de dientes.",
         "en": "Toothpaste and a toothbrush.",
-        "fr": "Du dentifrice et une brosse à dents."
+        "fr": "Du dentifrice et une brosse à dents.",
+        "de": "Zahnpasta und eine Zahnbürste."
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Pañales y toallitas.",
         "en": "Nappies and wipes.",
-        "fr": "Des couches et des lingettes."
+        "fr": "Des couches et des lingettes.",
+        "de": "Windeln und Feuchttücher."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Compresas y tampones.",
         "en": "Sanitary towels and tampons.",
-        "fr": "Des serviettes hygiéniques et des tampons."
+        "fr": "Des serviettes hygiéniques et des tampons.",
+        "de": "Binden und Tampons."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "Un jarabe para niños.",
         "en": "A syrup for children.",
-        "fr": "Un sirop pour enfants."
+        "fr": "Un sirop pour enfants.",
+        "de": "Einen Saft für Kinder."
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "Pastillas para el mareo.",
         "en": "Travel sickness tablets.",
-        "fr": "Des comprimés contre le mal des transports."
+        "fr": "Des comprimés contre le mal des transports.",
+        "de": "Tabletten gegen Reiseübelkeit."
       }
     }
   ]

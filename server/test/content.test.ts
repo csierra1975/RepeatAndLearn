@@ -4,10 +4,10 @@ import { describe, it } from 'node:test';
 
 const root = new URL('../content/', import.meta.url);
 const read = async (path: string) => JSON.parse(await readFile(new URL(path, root), 'utf8'));
-const full = (texts: Record<string, string>) => ['es', 'en', 'fr'].every((lang) => texts[lang]?.trim());
+const full = (texts: Record<string, string>) => ['es', 'en', 'fr', 'de'].every((lang) => texts[lang]?.trim());
 
 describe('variations and dialogues of the books of situations', () => {
-  it('belong to phrases that exist and are written in the three languages', async () => {
+  it('belong to phrases that exist and are written in the four languages', async () => {
     for (const file of await readdir(new URL('situations/', root))) {
       const codes = new Set((await read(`situations/${file}`)).phrases.map((phrase: { id: string }) => phrase.id));
       for (const [code, variants] of Object.entries<Record<string, string>[]>(await read(`variations/${file}`))) {

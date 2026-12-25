@@ -4,6 +4,12 @@ import { Session, errorMessage } from '../api';
 import { Grammar, Irregular, plain } from '../grammar-api';
 import { speaker } from '../speaker';
 
+const HINTS = {
+  en: { forms: 'Infinitivo, pasado y participio', search: 'Buscar: go, gone, ir…' },
+  fr: { forms: 'Presente, participio, imperfecto, futuro y subjuntivo', search: 'Buscar: aller, vais, ir…' },
+  de: { forms: 'Presente, pretérito, participio y Konjunktiv II', search: 'Buscar: gehen, ging, ir…' },
+};
+
 @Component({
   imports: [RouterLink],
   template: `
@@ -11,11 +17,11 @@ import { speaker } from '../speaker';
       <a class="button go-back" routerLink="/gramatica">Volver a Gramática</a>
       <header>
         <h1>Verbos irregulares</h1>
-        <p class="hint">{{ lang === 'fr' ? 'Presente, participio, imperfecto, futuro y subjuntivo' : 'Infinitivo, pasado y participio' }}</p>
+        <p class="hint">{{ hints.forms }}</p>
       </header>
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" [placeholder]="lang === 'fr' ? 'Buscar: aller, vais, ir…' : 'Buscar: go, gone, ir…'" [value]="query()" (input)="query.set($any($event.target).value)" />
+        <input type="search" [placeholder]="hints.search" [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
       <p role="alert" class="error">{{ error() || voice.error() }}</p>
       <ul class="entries">
@@ -44,6 +50,7 @@ import { speaker } from '../speaker';
 })
 export class GrammarVerbsPage {
   protected readonly lang = inject(Session).grammar() ?? 'en';
+  protected readonly hints = HINTS[this.lang];
   protected readonly query = signal('');
   protected readonly verbs = signal<Irregular[]>([]);
   protected readonly error = signal('');

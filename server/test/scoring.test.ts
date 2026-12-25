@@ -25,6 +25,20 @@ describe('scoring', () => {
     }
   });
 
+  it('takes what sounds the same in German as the same', () => {
+    for (const [phrase, heard] of [
+      ['Ihr Zimmer ist die 214, im zweiten Stock.', 'Ihr Zimmer ist die zweihundertvierzehn im zweiten Stock'],
+      ['Das macht dreiundzwanzig Euro fünfzig.', 'Das macht 23,50 €.'],
+      ['Donnerstag um halb elf passt mir gut.', 'Donnerstag um 10:30 Uhr passt mir gut.'],
+      ['Der Zug fährt um Viertel nach acht.', 'Der Zug fährt um 8.15.'],
+      ['Ich habe fünf Jahre als Kellner gearbeitet.', 'Ich habe 5 Jahre als Kellner gearbeitet.'],
+      ['Ein Dutzend Eier.', '1 Dutzend Eier.'],
+      ['Wir sind in der Königstraße.', 'Wir sind in der Königstrasse'],
+    ] as const) assert.equal(compare(phrase, heard, 'de').score, 100, `${phrase} / ${heard}`);
+    assert.ok(compare('Ich habe einen Bruder.', 'Ich habe eine Bruder.', 'de').score < 100);
+    assert.ok(compare('Um halb elf.', 'Um 11:30.', 'de').score < 100);
+  });
+
   it('still tells French words apart', () => {
     assert.ok(compare('Je voudrais une chambre.', 'Je voudrais un chambre.', 'fr').score < 100);
     assert.ok(compare("J'ai dix-sept ans.", "J'ai 16 ans.", 'fr').score < 100);

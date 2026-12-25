@@ -71,10 +71,43 @@ function frenchPieces(word: string): string[] {
   });
 }
 
+const GERMAN_UNITS = NUMBERS['de']!.split(' ');
+const GERMAN_TENS = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
+
+/** A whole number as German writes it, in one word: «vierundzwanzig», «zweihundertvierzehn». */
+function germanNumber(value: number): string {
+  if (value >= 1000) return `${value < 2000 ? '' : germanNumber(Math.floor(value / 1000))}tausend${value % 1000 ? germanNumber(value % 1000) : ''}`;
+  if (value >= 100) return `${value < 200 ? '' : GERMAN_UNITS[Math.floor(value / 100)]}hundert${value % 100 ? germanNumber(value % 100) : ''}`;
+  if (value <= 20) return GERMAN_UNITS[value]!;
+  const unit = value % 10;
+  return `${unit ? `${unit === 1 ? 'ein' : GERMAN_UNITS[unit]}und` : ''}${GERMAN_TENS[Math.floor(value / 10)]}`;
+}
+
+/** Other ways of writing what sounds the same, once accents are gone. */
+const GERMAN_SAME: Record<string, string> = {
+  ein: 'eins', hundert: 'einhundert', tausend: 'eintausend', euros: 'euro', km: 'kilometer', kg: 'kilo', kilogramm: 'kilo',
+  g: 'gramm', dr: 'doktor', nr: 'nummer', str: 'strasse', okay: 'ok',
+};
+const germanPlain = (text: string) => plain(text).replace(/ß/g, 'ss');
+
+/** Whisper writes «17», «10:30 Uhr» or «23,50 €» for what the phrase has in letters. */
+function germanPieces(word: string): string[] {
+  const text = word
+    .replace(/€/g, ' euro ')
+    .replace(/%/g, ' prozent ')
+    // «10:30» and «10.30 Uhr»; «um 5 Uhr» is left as it is.
+    .replace(/(\d{1,2})(?::|\.(?=\d\d))(\d\d)/g, (_, hours, minutes) => `${hours} ${Number(minutes) ? Number(minutes) : ''}`);
+  return (text.match(/\d+|\p{L}+/gu) ?? []).map((piece) => {
+    const said = germanPlain(/^\d+$/.test(piece) && Number(piece) < 1_000_000 ? germanNumber(Number(piece)) : piece);
+    return GERMAN_SAME[said] ?? said;
+  });
+}
+
 /** The comparable pieces of one written word: "I'm" gives "i" and "am", "8" and "eight" give "8". */
 function pieces(word: string, lang: string): string[] {
   let text = word.toLocaleLowerCase('es').replace(/[’´`]/g, "'");
   if (lang === 'fr') return frenchPieces(text);
+  if (lang === 'de') return germanPieces(text);
   if (lang === 'en') for (const [pattern, full] of CONTRACTIONS) text = text.replace(pattern, full);
   const numbers = (NUMBERS[lang] ?? '').split(' ').map(plain);
   return (plain(text).match(/[\p{L}\p{N}]+/gu) ?? []).map((piece) => {
@@ -94,6 +127,29 @@ function halfHours(wanted: { piece: string }[], said: string[]) {
   }
 }
 
+/** «halb elf» is 10:30 and «Viertel nach acht» 8:15: when the voice is written in digits, the phrase is too. */
+function germanClock(wanted: { piece: string; index: number; name: boolean }[], said: string[]) {
+  const hours = (value: number) => germanPlain(germanNumber(value)).replace(/^eins?$/, 'eins');
+  for (let at = 0; at < wanted.length; at++) {
+    const piece = wanted[at]!.piece;
+    const before = piece === 'halb';
+    const quarter = piece === 'viertel' && ['nach', 'vor'].includes(wanted[at + 1]?.piece ?? '');
+    if (!before && !quarter) continue;
+    const next = wanted[at + (before ? 1 : 2)];
+    const hour = GERMAN_UNITS.findIndex((unit, i) => i > 0 && i <= 12 && hours(i) === next?.piece);
+    if (hour < 0 || !next) continue;
+    const past = before ? false : wanted[at + 1]!.piece === 'nach';
+    const shown = past ? hour : hour === 1 ? 12 : hour - 1;
+    const minutes = hours(before ? 30 : past ? 15 : 45);
+    for (const value of [shown, shown + 12]) {
+      const heard = said.findIndex((one, i) => one === hours(value % 24) && said[i + 1] === minutes);
+      if (heard < 0) continue;
+      wanted.splice(at, before ? 2 : 3, { ...next, piece: hours(value % 24) }, { ...next, piece: minutes });
+      break;
+    }
+  }
+}
+
 const collapse = (text: string) => text.replace(/(.)\1+/g, '$1');
 
 export function compare(target: string, heard: string, lang: string): { score: number; words: Word[] } {
@@ -103,9 +159,10 @@ export function compare(target: string, heard: string, lang: string): { score: n
     pieces(word, lang).map((piece) => ({ piece, index, name: /^\p{Lu}/u.test(word) })),
   );
   // «23,50 €» is said with the euros in the middle.
-  const spoken = lang === 'fr' ? heard.replace(/(\d+),(\d\d)\s*(?:€|euros?)/gi, '$1 euros $2') : heard;
+  const spoken = ['fr', 'de'].includes(lang) ? heard.replace(/(\d+),(\d\d)\s*(?:€|euros?)/gi, '$1 euros $2') : heard;
   const said = spoken.split(/\s+/).flatMap((word) => pieces(word, lang));
   if (lang === 'fr') halfHours(wanted, said);
+  if (lang === 'de') germanClock(wanted, said);
   const same = (i: number, j: number) =>
     wanted[i]!.piece === said[j] ||
     // The digit 1 may stand for «un» or «une».

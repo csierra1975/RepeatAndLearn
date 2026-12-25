@@ -12,7 +12,8 @@
       "text": {
         "es": "¿Dónde está la leche?",
         "en": "Where can I find the milk?",
-        "fr": "Où est le lait ?"
+        "fr": "Où est le lait ?",
+        "de": "Wo ist die Milch?"
       }
     },
     {
@@ -21,7 +22,8 @@
       "text": {
         "es": "¿En qué pasillo está el arroz?",
         "en": "Which aisle is the rice in?",
-        "fr": "Dans quel rayon est le riz ?"
+        "fr": "Dans quel rayon est le riz ?",
+        "de": "In welchem Gang steht der Reis?"
       }
     },
     {
@@ -30,7 +32,8 @@
       "text": {
         "es": "Está al fondo, a la izquierda.",
         "en": "It's at the back, on the left.",
-        "fr": "C'est au fond, à gauche."
+        "fr": "C'est au fond, à gauche.",
+        "de": "Er ist ganz hinten links."
       }
     },
     {
@@ -39,7 +42,8 @@
       "text": {
         "es": "¿Venden pan sin gluten?",
         "en": "Do you sell gluten-free bread?",
-        "fr": "Vendez-vous du pain sans gluten ?"
+        "fr": "Vendez-vous du pain sans gluten ?",
+        "de": "Verkaufen Sie glutenfreies Brot?"
       }
     },
     {
@@ -48,7 +52,8 @@
       "text": {
         "es": "No encuentro los huevos.",
         "en": "I can't find the eggs.",
-        "fr": "Je ne trouve pas les œufs."
+        "fr": "Je ne trouve pas les œufs.",
+        "de": "Ich finde die Eier nicht."
       }
     },
     {
@@ -57,7 +62,8 @@
       "text": {
         "es": "Se nos ha acabado.",
         "en": "We've run out.",
-        "fr": "Nous n'en avons plus."
+        "fr": "Nous n'en avons plus.",
+        "de": "Das ist uns ausgegangen."
       }
     },
     {
@@ -66,7 +72,8 @@
       "text": {
         "es": "¿Cuándo van a traer más?",
         "en": "When will you get more in?",
-        "fr": "Quand est-ce que vous allez en recevoir ?"
+        "fr": "Quand est-ce que vous allez en recevoir ?",
+        "de": "Wann bekommen Sie wieder neue?"
       }
     },
     {
@@ -75,7 +82,8 @@
       "text": {
         "es": "¿Dónde están los carros?",
         "en": "Where are the trolleys?",
-        "fr": "Où sont les chariots ?"
+        "fr": "Où sont les chariots ?",
+        "de": "Wo sind die Einkaufswagen?"
       }
     },
     {
@@ -84,7 +92,8 @@
       "text": {
         "es": "Necesito una cesta.",
         "en": "I need a basket.",
-        "fr": "J'ai besoin d'un panier."
+        "fr": "J'ai besoin d'un panier.",
+        "de": "Ich brauche einen Korb."
       }
     },
     {
@@ -93,7 +102,8 @@
       "text": {
         "es": "¿Quién es el último?",
         "en": "Who's last in the queue?",
-        "fr": "Qui est le dernier dans la queue ?"
+        "fr": "Qui est le dernier dans la queue ?",
+        "de": "Wer ist der Letzte in der Schlange?"
       }
     },
     {
@@ -102,7 +112,8 @@
       "text": {
         "es": "Ahora me toca a mí.",
         "en": "It's my turn now.",
-        "fr": "Maintenant, c'est mon tour."
+        "fr": "Maintenant, c'est mon tour.",
+        "de": "Jetzt bin ich dran."
       }
     },
     {
@@ -111,7 +122,8 @@
       "text": {
         "es": "¿Qué le pongo?",
         "en": "What can I get you?",
-        "fr": "Qu'est-ce que je vous sers ?"
+        "fr": "Qu'est-ce que je vous sers ?",
+        "de": "Was darf es sein?"
       }
     },
     {
@@ -120,7 +132,8 @@
       "text": {
         "es": "Póngame un kilo de tomates.",
         "en": "A kilo of tomatoes, please.",
-        "fr": "Un kilo de tomates, s'il vous plaît."
+        "fr": "Un kilo de tomates, s'il vous plaît.",
+        "de": "Geben Sie mir ein Kilo Tomaten."
       }
     },
     {
@@ -129,7 +142,8 @@
       "text": {
         "es": "Medio kilo de carne picada.",
         "en": "Half a kilo of minced meat.",
-        "fr": "Une livre de viande hachée."
+        "fr": "Une livre de viande hachée.",
+        "de": "Ein halbes Kilo Hackfleisch."
       }
     },
     {
@@ -138,7 +152,8 @@
       "text": {
         "es": "Cien gramos de jamón, en lonchas finas.",
         "en": "A hundred grams of ham, thinly sliced.",
-        "fr": "Cent grammes de jambon, en tranches fines."
+        "fr": "Cent grammes de jambon, en tranches fines.",
+        "de": "Hundert Gramm Schinken, dünn geschnitten."
       }
     },
     {
@@ -147,7 +162,8 @@
       "text": {
         "es": "Un cuarto de kilo de queso.",
         "en": "A quarter of a kilo of cheese.",
-        "fr": "Un quart de kilo de fromage."
+        "fr": "Un quart de kilo de fromage.",
+        "de": "Ein Viertelkilo Käse."
       }
     },
     {
@@ -156,7 +172,8 @@
       "text": {
         "es": "Una docena de huevos.",
         "en": "A dozen eggs.",
-        "fr": "Une douzaine d'œufs."
+        "fr": "Une douzaine d'œufs.",
+        "de": "Ein Dutzend Eier."
       }
     },
     {
@@ -165,7 +182,8 @@
       "text": {
         "es": "¿Me lo puede cortar en filetes?",
         "en": "Could you slice it into fillets?",
-        "fr": "Vous pouvez me le couper en filets ?"
+        "fr": "Vous pouvez me le couper en filets ?",
+        "de": "Können Sie es mir in Scheiben schneiden?"
       }
     },
     {
@@ -174,7 +192,8 @@
       "text": {
         "es": "¿Me limpia el pescado?",
         "en": "Could you clean the fish for me?",
-        "fr": "Vous pouvez me vider le poisson ?"
+        "fr": "Vous pouvez me vider le poisson ?",
+        "de": "Können Sie mir den Fisch ausnehmen?"
       }
     },
     {
@@ -183,7 +202,8 @@
       "text": {
         "es": "Quíteme las espinas, por favor.",
         "en": "Could you take the bones out, please?",
-        "fr": "Enlevez-moi les arêtes, s'il vous plaît."
+        "fr": "Enlevez-moi les arêtes, s'il vous plaît.",
+        "de": "Entfernen Sie bitte die Gräten."
       }
     },
     {
@@ -192,7 +212,8 @@
       "text": {
         "es": "¿Está fresco?",
         "en": "Is it fresh?",
-        "fr": "Est-ce qu'il est frais ?"
+        "fr": "Est-ce qu'il est frais ?",
+        "de": "Ist er frisch?"
       }
     },
     {
@@ -201,7 +222,8 @@
       "text": {
         "es": "¿Están maduros los aguacates?",
         "en": "Are the avocados ripe?",
-        "fr": "Est-ce que les avocats sont mûrs ?"
+        "fr": "Est-ce que les avocats sont mûrs ?",
+        "de": "Sind die Avocados reif?"
       }
     },
     {
@@ -210,7 +232,8 @@
       "text": {
         "es": "Los quiero para hoy.",
         "en": "I want them to eat today.",
-        "fr": "C'est pour manger aujourd'hui."
+        "fr": "C'est pour manger aujourd'hui.",
+        "de": "Ich möchte sie für heute."
       }
     },
     {
@@ -219,7 +242,8 @@
       "text": {
         "es": "Un poco más, por favor.",
         "en": "A bit more, please.",
-        "fr": "Un peu plus, s'il vous plaît."
+        "fr": "Un peu plus, s'il vous plaît.",
+        "de": "Ein bisschen mehr, bitte."
       }
     },
     {
@@ -228,7 +252,8 @@
       "text": {
         "es": "Así está bien.",
         "en": "That's fine.",
-        "fr": "C'est bien comme ça."
+        "fr": "C'est bien comme ça.",
+        "de": "So ist es gut."
       }
     },
     {
@@ -237,7 +262,8 @@
       "text": {
         "es": "¿Puedo probarlo?",
         "en": "Can I taste it?",
-        "fr": "Je peux goûter ?"
+        "fr": "Je peux goûter ?",
+        "de": "Darf ich probieren?"
       }
     },
     {
@@ -246,7 +272,8 @@
       "text": {
         "es": "¿Es de aquí?",
         "en": "Is it local?",
-        "fr": "Est-ce que c'est un produit local ?"
+        "fr": "Est-ce que c'est un produit local ?",
+        "de": "Ist das von hier?"
       }
     },
     {
@@ -255,7 +282,8 @@
       "text": {
         "es": "¿A cuánto está el kilo?",
         "en": "How much is it a kilo?",
-        "fr": "C'est combien le kilo ?"
+        "fr": "C'est combien le kilo ?",
+        "de": "Was kostet das Kilo?"
       }
     },
     {
@@ -264,7 +292,8 @@
       "text": {
         "es": "Una barra de pan.",
         "en": "A loaf of bread.",
-        "fr": "Une baguette."
+        "fr": "Une baguette.",
+        "de": "Ein Baguette."
       }
     },
     {
@@ -273,7 +302,8 @@
       "text": {
         "es": "Una botella de aceite de oliva.",
         "en": "A bottle of olive oil.",
-        "fr": "Une bouteille d'huile d'olive."
+        "fr": "Une bouteille d'huile d'olive.",
+        "de": "Eine Flasche Olivenöl."
       }
     },
     {
@@ -282,7 +312,8 @@
       "text": {
         "es": "Un paquete de café.",
         "en": "A packet of coffee.",
-        "fr": "Un paquet de café."
+        "fr": "Un paquet de café.",
+        "de": "Eine Packung Kaffee."
       }
     },
     {
@@ -291,7 +322,8 @@
       "text": {
         "es": "Una lata de atún.",
         "en": "A tin of tuna.",
-        "fr": "Une boîte de thon."
+        "fr": "Une boîte de thon.",
+        "de": "Eine Dose Thunfisch."
       }
     },
     {
@@ -300,7 +332,8 @@
       "text": {
         "es": "Un bote de mermelada.",
         "en": "A jar of jam.",
-        "fr": "Un pot de confiture."
+        "fr": "Un pot de confiture.",
+        "de": "Ein Glas Marmelade."
       }
     },
     {
@@ -309,7 +342,8 @@
       "text": {
         "es": "Un cartón de zumo.",
         "en": "A carton of juice.",
-        "fr": "Une brique de jus de fruits."
+        "fr": "Une brique de jus de fruits.",
+        "de": "Ein Karton Saft."
       }
     },
     {
@@ -318,7 +352,8 @@
       "text": {
         "es": "Una bolsa de patatas fritas.",
         "en": "A bag of crisps.",
-        "fr": "Un paquet de chips."
+        "fr": "Un paquet de chips.",
+        "de": "Eine Tüte Chips."
       }
     },
     {
@@ -327,7 +362,8 @@
       "text": {
         "es": "¿Cuándo caduca?",
         "en": "When does it expire?",
-        "fr": "Quelle est la date de péremption ?"
+        "fr": "Quelle est la date de péremption ?",
+        "de": "Wie lange ist es haltbar?"
       }
     },
     {
@@ -336,7 +372,8 @@
       "text": {
         "es": "Este yogur está caducado.",
         "en": "This yoghurt is out of date.",
-        "fr": "Ce yaourt est périmé."
+        "fr": "Ce yaourt est périmé.",
+        "de": "Dieser Joghurt ist abgelaufen."
       }
     },
     {
@@ -345,7 +382,8 @@
       "text": {
         "es": "¿Tiene tarjeta de cliente?",
         "en": "Do you have a loyalty card?",
-        "fr": "Avez-vous la carte de fidélité ?"
+        "fr": "Avez-vous la carte de fidélité ?",
+        "de": "Haben Sie eine Kundenkarte?"
       }
     },
     {
@@ -354,7 +392,8 @@
       "text": {
         "es": "¿Necesita bolsas?",
         "en": "Do you need any bags?",
-        "fr": "Avez-vous besoin de sacs ?"
+        "fr": "Avez-vous besoin de sacs ?",
+        "de": "Brauchen Sie Tüten?"
       }
     },
     {
@@ -363,7 +402,8 @@
       "text": {
         "es": "Traigo mis propias bolsas.",
         "en": "I've brought my own bags.",
-        "fr": "J'ai apporté mes sacs."
+        "fr": "J'ai apporté mes sacs.",
+        "de": "Ich habe meine eigenen Taschen dabei."
       }
     },
     {
@@ -372,7 +412,8 @@
       "text": {
         "es": "Son veintitrés euros con cincuenta.",
         "en": "That's twenty-three euros fifty.",
-        "fr": "Ça fait vingt-trois euros cinquante."
+        "fr": "Ça fait vingt-trois euros cinquante.",
+        "de": "Das macht dreiundzwanzig Euro fünfzig."
       }
     },
     {
@@ -381,7 +422,8 @@
       "text": {
         "es": "¿Tiene suelto?",
         "en": "Do you have any change?",
-        "fr": "Vous avez de la monnaie ?"
+        "fr": "Vous avez de la monnaie ?",
+        "de": "Haben Sie Kleingeld?"
       }
     },
     {
@@ -390,7 +432,8 @@
       "text": {
         "es": "Lo siento, solo tengo un billete de cincuenta.",
         "en": "Sorry, I only have a fifty note.",
-        "fr": "Désolé, je n'ai qu'un billet de cinquante."
+        "fr": "Désolé, je n'ai qu'un billet de cinquante.",
+        "de": "Tut mir leid, ich habe nur einen Fünfzigeuroschein."
       }
     },
     {
@@ -399,7 +442,8 @@
       "text": {
         "es": "Aquí tiene su cambio.",
         "en": "Here's your change.",
-        "fr": "Voici votre monnaie."
+        "fr": "Voici votre monnaie.",
+        "de": "Hier ist Ihr Wechselgeld."
       }
     },
     {
@@ -408,7 +452,8 @@
       "text": {
         "es": "Me ha cobrado dos veces.",
         "en": "You've charged me twice.",
-        "fr": "Vous m'avez fait payer deux fois."
+        "fr": "Vous m'avez fait payer deux fois.",
+        "de": "Sie haben mir zweimal berechnet."
       }
     },
     {
@@ -417,7 +462,8 @@
       "text": {
         "es": "El precio del cartel era otro.",
         "en": "The price on the label was different.",
-        "fr": "Le prix affiché n'était pas le même."
+        "fr": "Le prix affiché n'était pas le même.",
+        "de": "Auf dem Schild stand ein anderer Preis."
       }
     },
     {
@@ -426,7 +472,8 @@
       "text": {
         "es": "¿Hacen envíos a domicilio?",
         "en": "Do you deliver?",
-        "fr": "Est-ce que vous livrez à domicile ?"
+        "fr": "Est-ce que vous livrez à domicile ?",
+        "de": "Liefern Sie auch nach Hause?"
       }
     },
     {
@@ -435,7 +482,8 @@
       "text": {
         "es": "La caja automática no funciona.",
         "en": "The self-checkout isn't working.",
-        "fr": "La caisse automatique ne marche pas."
+        "fr": "La caisse automatique ne marche pas.",
+        "de": "Die Selbstbedienungskasse funktioniert nicht."
       }
     }
   ]
