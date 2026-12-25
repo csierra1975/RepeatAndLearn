@@ -280,6 +280,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS words_once ON words (learning_id, lang, lower(
 -- «content», not the book its author goes on changing.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS public_name text;
 CREATE UNIQUE INDEX IF NOT EXISTS users_public_name ON users (lower(public_name));
+-- Set when the person first publishes a book or a review: from then on the nick stays.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS public_name_locked boolean NOT NULL DEFAULT false;
 CREATE TABLE IF NOT EXISTS market_books (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   book_id uuid NOT NULL UNIQUE REFERENCES books ON DELETE CASCADE,
@@ -322,6 +324,10 @@ CREATE TABLE IF NOT EXISTS market_reviews (
   updated_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (market_id, user_id)
 );
+-- For those who had published before nicks were kept for good.
+UPDATE users u SET public_name_locked = true
+  WHERE NOT public_name_locked AND public_name IS NOT NULL
+    AND (EXISTS (SELECT 1 FROM market_books WHERE author_id = u.id) OR EXISTS (SELECT 1 FROM market_reviews WHERE user_id = u.id));
 -- What people report, of a book or of one of its reviews, until it is looked at.
 CREATE TABLE IF NOT EXISTS market_reports (
   id bigserial PRIMARY KEY,

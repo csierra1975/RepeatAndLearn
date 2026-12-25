@@ -1221,6 +1221,13 @@ describe('conversations', () => {
   });
 });
 
+/** Gives the person their nick before publishing, as the app does; the answer only when it is refused. */
+const nicked = async (cookie: string, publicName?: string) => {
+  if (!publicName) return null;
+  const done = await call('PATCH', '/api/me', cookie, { publicName });
+  return done.status === 200 ? null : done;
+};
+
 describe('the market', () => {
   let ana: string;
   let ben: string;
@@ -1230,10 +1237,34 @@ describe('the market', () => {
   let copyId: string;
 
   const details = { title: 'En la peluquería', description: 'Pedir cita y explicar el corte.', kind: 'situacion' };
-  const publish = (cookie: string, id: string, body: object = {}) =>
-    call('PUT', `/api/books/${id}/market`, cookie, { ...details, ...body });
+  const publish = async (cookie: string, id: string, { publicName, ...body }: { publicName?: string; title?: string } = {}) =>
+    (await nicked(cookie, publicName)) ?? call('PUT', `/api/books/${id}/market`, cookie, { ...details, ...body });
   const sources = async (cookie: string, id: string) => (await textsOf(cookie, id)).map((text: Record<string, string>) => text['es']);
   const found = async (cookie: string, query = '') => (await call('GET', `/api/market${query}`, cookie)).body.books;
+
+  it('lets the nick change until something is published with it, and never after', async () => {
+    const cookie = await register('nick@example.com');
+    const other = await register('nick-otro@example.com');
+    const free = (name: string, who = cookie) => call('GET', `/api/me/nick?name=${encodeURIComponent(name)}`, who);
+    const rename = (publicName: string, who = cookie) => call('PATCH', '/api/me', who, { publicName });
+    assert.equal((await free('Primero')).body.name, 'Primero');
+    assert.equal((await rename('Primero')).status, 200);
+    assert.equal((await free('PRIMERO', other)).status, 409);
+    assert.equal((await rename('primero', other)).status, 409);
+    assert.equal((await rename('Segundo')).body.publicNameLocked, false);
+    assert.equal((await free('Primero', other)).status, 200);
+
+    const id = (await call('POST', '/api/books', cookie, newBook(['Una.', 'Dos.', 'Tres.']))).body.bookId;
+    await translated(cookie, id, 'en');
+    assert.equal((await publish(cookie, id, { title: 'En el mercado' })).status, 200);
+    assert.equal((await call('GET', '/api/me', cookie)).body.publicNameLocked, true);
+    assert.equal((await rename('Tercero')).status, 403);
+    assert.equal((await free('Tercero')).status, 403);
+    assert.equal((await rename('Segundo')).status, 200);
+    await call('DELETE', `/api/books/${id}/market`, cookie);
+    await call('DELETE', `/api/books/${id}`, cookie);
+    assert.equal((await rename('Tercero')).status, 403);
+  });
 
   it('needs a public name and a name that says something, and never shows the email', async () => {
     ana = await register('market-ana@example.com');
@@ -1241,7 +1272,7 @@ describe('the market', () => {
     cora = await register('market-cora@example.com');
     bookId = (await call('POST', '/api/books', ana, newBook(['Solo las puntas.', 'Más corto.', '¿Cuánto es?']))).body.bookId;
     await translated(ana, bookId, 'en');
-    assert.match((await publish(ana, bookId)).body.message, /nombre público/);
+    assert.match((await publish(ana, bookId)).body.message, /pon tu nick/);
     assert.equal((await publish(ana, bookId, { publicName: 'market-ana@example.com' })).status, 400);
     assert.match((await publish(ana, bookId, { publicName: 'Ana', title: 'Libro 1' })).body.message, /Libro 1/);
     const done = await publish(ana, bookId, { publicName: 'Ana' });
@@ -1312,9 +1343,10 @@ describe('the market', () => {
   });
 
   it('takes one review from each person who has the book', async () => {
-    const review = (cookie: string, body: object) => call('PUT', `/api/market/${marketId}/review`, cookie, body);
+    const review = async (cookie: string, { publicName, ...body }: { publicName?: string; stars: number; comment?: string }) =>
+      (await nicked(cookie, publicName)) ?? call('PUT', `/api/market/${marketId}/review`, cookie, body);
     assert.equal((await review(ana, { stars: 5 })).status, 403);
-    assert.equal((await review(cora, { stars: 1, publicName: 'Cora' })).status, 403);
+    assert.equal((await review(cora, { stars: 1 })).status, 403);
     assert.equal((await review(ben, { stars: 6, publicName: 'Ben' })).status, 400);
     assert.equal((await review(ben, { stars: 2, comment: 'Corto', publicName: 'Ben' })).status, 204);
     assert.equal((await review(ben, { stars: 4, comment: 'Muy útil' })).status, 204);
@@ -1436,8 +1468,8 @@ describe('the market', () => {
 
 describe('configuration and moderation', () => {
   const account = async (email: string) => (await call('GET', `/api/admin/users?q=${email}`, boss)).body.users[0];
-  const publish = (cookie: string, bookId: string, title: string, extra = {}) =>
-    call('PUT', `/api/books/${bookId}/market`, cookie, { title, description: 'Frases de viaje', kind: 'personalizado', ...extra });
+  const publish = async (cookie: string, bookId: string, title: string, { publicName }: { publicName?: string } = {}) =>
+    (await nicked(cookie, publicName)) ?? call('PUT', `/api/books/${bookId}/market`, cookie, { title, description: 'Frases de viaje', kind: 'personalizado' });
   const makeBook = async (cookie: string, phrases: string[]) => {
     const { bookId } = (await call('POST', '/api/books', cookie, newBook(phrases))).body;
     await translated(cookie, bookId, 'en');
@@ -1471,18 +1503,21 @@ describe('configuration and moderation', () => {
   it('judges what others read in the market, and the public name', async () => {
     const cookie = await register('textos@example.com');
     const bookId = await makeBook(cookie, ['Buenos días']);
-    for (const bad of [{ title: 'Para gilipollas' }, { description: 'Eres un gilipollas' }, { publicName: 'Gilipollas' }]) {
+    await nicked(cookie, 'Teo');
+    for (const bad of [{ title: 'Para gilipollas' }, { description: 'Eres un gilipollas' }]) {
       const { status, body } = await call('PUT', `/api/books/${bookId}/market`, cookie,
-        { title: 'Saludos', description: 'Para saludar', kind: 'personalizado', publicName: 'Teo', ...bad });
+        { title: 'Saludos', description: 'Para saludar', kind: 'personalizado', ...bad });
       assert.equal(status, 400, JSON.stringify(bad));
       assert.match(body.message, /no es apropiado/);
     }
+    assert.equal((await call('GET', '/api/me/nick?name=Gilipollas', cookie)).status, 400);
     assert.equal((await call('PATCH', '/api/me', cookie, { publicName: 'Gilipollas' })).status, 400);
     assert.equal((await publish(cookie, bookId, 'Saludos', { publicName: 'Teo' })).status, 200);
     const other = await register('opina@example.com');
     const marketId = await marketIdOf(cookie, bookId);
     await call('POST', `/api/market/${marketId}/copy`, other);
-    const review = (comment: string) => call('PUT', `/api/market/${marketId}/review`, other, { stars: 1, comment, publicName: 'Uxue' });
+    const review = async (comment: string) =>
+      (await nicked(other, 'Uxue')) ?? call('PUT', `/api/market/${marketId}/review`, other, { stars: 1, comment });
     assert.equal((await review('Menudo gilipollas')).status, 400);
     assert.equal((await review('No me ha servido')).status, 204);
   });
@@ -1564,7 +1599,8 @@ describe('configuration and moderation', () => {
     const marketId = await marketIdOf(author, bookId);
     const review = async (cookie: string) => {
       await call('POST', `/api/market/${marketId}/copy`, cookie);
-      return call('PUT', `/api/market/${marketId}/review`, cookie, { stars: 1, comment: 'Mal', publicName: 'Zoe' });
+      await nicked(cookie, 'Zoe');
+      return call('PUT', `/api/market/${marketId}/review`, cookie, { stars: 1, comment: 'Mal' });
     };
     const cookie = await register('pesada@example.com');
     assert.equal((await review(cookie)).status, 204);

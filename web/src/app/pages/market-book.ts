@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, inject, input, signal, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { KINDS, Market, MarketDetail, MarketReview, ReviewSort, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
 import { STAR, Stars, oneDecimal } from '../stars';
@@ -124,12 +124,14 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
               <textarea name="comment" rows="4" maxlength="1000" [value]="book()!.review?.comment ?? ''"></textarea>
             </label>
             @if (session.profile()?.publicName; as name) {
-              <p class="hint">Se publica con tu nombre público ({{ name }}). Puedes cambiarla o borrarla cuando quieras.</p>
+              <p class="hint">Se publica con tu nick ({{ name }}). Puedes cambiar la reseña o borrarla cuando quieras.</p>
+              @if (!session.profile()?.publicNameLocked) {
+                <p class="callout"><span>Cuando publiques ya no podrás cambiar de nick.
+                  <a routerLink="/cuenta" fragment="nick" [queryParams]="{ volver: router.url }">Cambiarlo antes</a></span></p>
+              }
             } @else {
-              <label class="field">
-                <span>Tu nombre público, el que verán los demás</span>
-                <input name="publicName" minlength="2" maxlength="40" required autocomplete="nickname" />
-              </label>
+              <p class="callout"><span>Antes de publicar una reseña necesitas un nick, que es como te verán los demás.
+                <a routerLink="/cuenta" fragment="nick" [queryParams]="{ volver: router.url }">Poner mi nick</a></span></p>
             }
           } @else {
             <h2 id="dialog-title">{{ current.review ? 'Denunciar la reseña de ' + current.review.author : 'Denunciar este libro' }}</h2>
@@ -152,6 +154,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
 })
 export class MarketBookPage implements OnInit {
   protected readonly session = inject(Session);
+  protected readonly router = inject(Router);
   private readonly market = inject(Market);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
   readonly id = input.required<string>();
@@ -247,13 +250,8 @@ export class MarketBookPage implements OnInit {
         this.notice.set('Gracias. Lo revisaremos.');
         return;
       }
-      const publicName = data.get('publicName');
-      await this.market.review(this.id(), {
-        stars: this.stars(),
-        comment: String(data.get('comment')),
-        ...(publicName && { publicName: String(publicName) }),
-      });
-      if (publicName) this.session.profile.update((profile) => profile && { ...profile, publicName: String(publicName).trim() });
+      await this.market.review(this.id(), { stars: this.stars(), comment: String(data.get('comment')) });
+      this.session.profile.update((profile) => profile && { ...profile, publicNameLocked: true });
       this.closeDialog();
       await this.load();
     });

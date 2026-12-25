@@ -43,7 +43,7 @@ export class LegalNoticePage {
       <ul>
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
         <li><strong>Lo que escribes:</strong> tus libros, aprendizajes, notas, vocabulario y favoritas.</li>
-        <li><strong>Lo del market:</strong> tu nombre público, los libros que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
+        <li><strong>Lo del market:</strong> tu nick, los libros que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
         <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
         <li><strong>Lo que se te oye decir, por escrito:</strong> solo si activas «Corregir mi voz».</li>
         <li><strong>Datos técnicos:</strong> el servidor anota las peticiones que recibe, con la dirección IP, para encontrar fallos y evitar abusos.</li>
@@ -60,7 +60,7 @@ export class LegalNoticePage {
       <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
-      <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nombre público. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nombre público de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
+      <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>

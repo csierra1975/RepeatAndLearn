@@ -3,7 +3,7 @@ import argon2 from 'argon2';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Administrators } from './admin.js';
 import { transaction, type Db } from './db.js';
-import { setPublicName } from './market.js';
+import { checkPublicName, setPublicName } from './market.js';
 import { needLanguages, useLanguages } from './learnings.js';
 import { AppError } from './errors.js';
 import { limiter, visitor } from './limits.js';
@@ -117,7 +117,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT u.id, u.email, u.public_name AS "publicName", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
+      `SELECT u.id, u.email, u.public_name AS "publicName", u.public_name_locked AS "publicNameLocked", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
               u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
@@ -371,6 +371,18 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   app.get('/api/me', async (request) => profile(request.userId));
 
+  // Asked before saving a nick, to say whether it is free while it can still be thought over.
+  app.get<{ Querystring: { name: string } }>(
+    '/api/me/nick',
+    { schema: { querystring: { type: 'object', required: ['name'], properties: { name: { type: 'string', maxLength: 200 } } } } },
+    async (request) => {
+      await needCanPublish(db, request.userId);
+      const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
+      await filter.checkText([rows[0].base], request.query.name);
+      return { name: await checkPublicName(db, request.userId, request.query.name) };
+    },
+  );
+
   app.patch<{
     Body: {
       speakLanguage?: string;
@@ -420,6 +432,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         await needCanPublish(db, request.userId);
         const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
         await filter.checkText([rows[0].base], publicName);
+        // Also judged first, so a locked or taken nick leaves the rest of the request undone.
+        await checkPublicName(db, request.userId, publicName);
       }
       if (password !== undefined) {
         checkNewPassword(password);
