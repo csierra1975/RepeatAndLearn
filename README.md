@@ -77,7 +77,7 @@ Si algún día se cobra, se pone publicidad o se añade analítica, hay que camb
 
 ## Compartir libros e idiomas parciales
 
-«Exportar para compartir» descarga el libro en JSON con todos sus idiomas; quien lo reciba crea un libro y lo importa. Un libro puede tener un idioma escrito solo en algunas frases: la página del libro dice el porcentaje, «Traducir las que faltan» lo completa con el traductor del servidor, y al practicar ese idioma solo salen las frases traducidas.
+«Exportar para compartir» descarga el libro en JSON con todos sus idiomas; quien lo reciba crea un libro y lo importa. Un libro puede tener un idioma escrito solo en algunas frases: la página del libro dice el porcentaje, «Traducir las que faltan» lo completa con el traductor del servidor (al elegir un idioma se dice antes qué frases faltan, y la página queda bloqueada hasta que termina), y al practicar ese idioma solo salen las frases traducidas.
 
 ## Ficheros que se pueden importar
 

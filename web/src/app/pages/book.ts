@@ -5,6 +5,7 @@ import {
 } from '../api';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
+import { BookTranslate } from '../book-translate';
 import { Pagination } from '../pagination';
 import { Draft, TranslationField } from '../translation-fields';
 
@@ -22,7 +23,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
 
 /** A book: writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [BookMarket, BookUpdateNotice, Pagination, RouterLink, TranslationField],
+  imports: [BookMarket, BookTranslate, BookUpdateNotice, Pagination, RouterLink, TranslationField],
   template: `
     <div class="page">
       <nav class="row between">
@@ -72,24 +73,23 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
               <div class="row between">
                 <span><strong>{{ session.languageName(lang) }}: {{ percent(lang) }} %</strong>&ngsp;
                   <span class="hint">{{ current.languages[lang] ?? 0 }} de {{ current.phraseCount }}</span></span>
-                @if (filling().includes(lang)) {
-                  <span role="status" class="hint">Traduciendo…</span>
-                } @else if ((current.languages[lang] ?? 0) < current.phraseCount) {
-                  <button type="button" (click)="fill(lang)">Traducir las que faltan</button>
+                @if ((current.languages[lang] ?? 0) < current.phraseCount) {
+                  <button type="button" (click)="translate.start(lang)">Traducir las que faltan</button>
                 }
               </div>
               <progress [value]="current.languages[lang] ?? 0" [max]="current.phraseCount"
                 [attr.aria-label]="'Traducido al ' + session.languageName(lang).toLowerCase()"></progress>
             }
-            @if (others(languages()).length) {
-              <label class="inline">
-                <span>Traducir todo el libro a otro idioma</span>
-                <select (change)="fillNew($any($event.target))">
-                  <option value="">Elige idioma</option>
-                  @for (other of others(languages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
-                </select>
-              </label>
-            }
+            <label class="inline">
+              <span>Traducir todo el libro a otro idioma</span>
+              <select (change)="translate.ask($any($event.target).value)">
+                <option value="" disabled [selected]="!translate.lang()">Elige idioma</option>
+                @for (other of others([]); track other.code) {
+                  <option [value]="other.code" [selected]="translate.lang() === other.code">{{ other.name }}{{ current.languages[other.code] === current.phraseCount ? ' (ya traducido)' : '' }}</option>
+                }
+              </select>
+            </label>
+            <app-book-translate #translate [book]="current" (changed)="reloadAll()" />
             <span class="hint">En un aprendizaje de un idioma solo salen las frases traducidas a él.</span>
           </section>
         }
@@ -323,6 +323,7 @@ export class BookPage implements OnInit {
   protected readonly levels: Level[] = LEVELS;
   protected readonly pageSizes = PAGE_SIZES;
   private readonly market = viewChild(BookMarket);
+  private readonly translation = viewChild(BookTranslate);
   protected readonly name = bookName;
   protected readonly levelName = levelName;
   protected readonly book = signal<Book | null>(null);
@@ -361,8 +362,6 @@ export class BookPage implements OnInit {
       `  { ${codes.slice(0, count).map((code, i) => `"${code}": "${rows[line]![i]}"`).join(', ')} }`;
     return { rows, table: rows.map((row) => row.join(';')).join('\n'), json: `[\n${entry(1, 2)},\n${entry(2, 3)}\n]` };
   });
-  /** Languages being translated at the person's request. */
-  protected readonly filling = signal<string[]>([]);
   private gone = false;
 
   constructor() {
@@ -370,7 +369,13 @@ export class BookPage implements OnInit {
   }
 
   ngOnInit() {
-    void this.run(() => this.load(1));
+    void this.run(async () => {
+      await this.load(1);
+      const book = this.book()!;
+      const missing = this.languages().filter((lang) => (book.languages[lang] ?? 0) < book.phraseCount);
+      // Not waited for: the page is not busy while a translation is followed.
+      setTimeout(() => void this.translation()?.resume(missing).catch(() => {}));
+    });
   }
 
   /** Asked by the router: a book left without closing is easy not to notice. */
@@ -435,34 +440,6 @@ export class BookPage implements OnInit {
   protected percent(lang: string) {
     const book = this.book()!;
     return Math.floor((100 * (book.languages[lang] ?? 0)) / book.phraseCount);
-  }
-
-  protected fillNew(select: HTMLSelectElement) {
-    const lang = select.value;
-    select.value = '';
-    if (lang) void this.fill(lang);
-  }
-
-  /** Has the server translate what the book lacks in a language; from then on it is kept complete. */
-  protected async fill(lang: string) {
-    this.error.set('');
-    this.errorIn.set('');
-    this.filling.update((langs) => [...langs, lang]);
-    try {
-      let status = await this.books.translate(this.id(), lang);
-      while (status.status !== 'done' && !this.gone) {
-        if (status.status === 'error') throw new ShownError(status.message);
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        status = await this.books.translation(this.id(), lang);
-        await this.reload();
-        if (status.status === 'pending') status = await this.books.translate(this.id(), lang);
-      }
-      if (!this.gone) await this.reload();
-    } catch (error) {
-      this.error.set(errorMessage(error));
-    } finally {
-      this.filling.update((langs) => langs.filter((other) => other !== lang));
-    }
   }
 
   protected others(shown: string[]) {

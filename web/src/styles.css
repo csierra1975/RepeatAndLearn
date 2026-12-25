@@ -768,6 +768,8 @@ button.danger, button.link.danger, button.option.danger { border-color: var(--ba
 button.primary.danger, :root[data-theme] dialog button.primary.danger { background: var(--bad); border-color: var(--bad); color: var(--bg); }
 
 /* The same bar and the same file button as the rest of the app. */
+.translate-percent { font: 700 3rem/1 var(--text); text-align: center; font-variant-numeric: tabular-nums; }
+.missing { display: grid; gap: 6px; padding-left: 20px; overflow-wrap: anywhere; }
 progress { width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 10%, transparent); }
 progress::-webkit-progress-bar { background: transparent; }
 progress::-webkit-progress-value { background: var(--brand); }

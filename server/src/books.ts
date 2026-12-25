@@ -661,6 +661,20 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     return translations.status(book.id, request.params.lang);
   });
 
+  // The first phrases without translation, to show what is missing before asking for it.
+  app.get<{ Params: { id: string; lang: string } }>('/api/books/:id/languages/:lang/missing', async (request) => {
+    const book = await readableBook(db, request.userId, request.params.id);
+    const { rows } = await db.query<{ content: string }>(
+      `SELECT t.content FROM phrases p
+       JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $2
+       WHERE p.book_id = $1
+         AND NOT EXISTS (SELECT 1 FROM phrase_texts x WHERE x.phrase_id = p.id AND x.lang = $3)
+       ORDER BY p.position LIMIT 5`,
+      [book.id, book.baseLanguage, request.params.lang],
+    );
+    return rows.map((row) => row.content);
+  });
+
   app.get<{ Params: { id: string; code: string; lang: string } }>(
     '/api/books/:id/phrases/:code/audio/:lang',
     async (request, reply) => {

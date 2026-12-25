@@ -486,6 +486,9 @@ export class Books {
     firstValueFrom(this.http.post<TranslationStatus>(`/api/books/${id}/languages`, { lang }));
   translation = (id: string, lang: string) =>
     firstValueFrom(this.http.get<TranslationStatus>(`/api/books/${id}/languages/${lang}`));
+  /** The first phrases without translation in a language. */
+  missing = (id: string, lang: string) =>
+    firstValueFrom(this.http.get<string[]>(`/api/books/${id}/languages/${lang}/missing`));
 }
 
 export type Kind = 'personalizado' | 'situacion';
