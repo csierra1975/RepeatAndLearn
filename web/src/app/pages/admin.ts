@@ -1,12 +1,13 @@
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { AdminBook, AdminUser, Administration, Market, Session, errorMessage } from '../api';
+import { AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, errorMessage } from '../api';
 import { Reports } from '../reports';
 
 const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
   { id: 'libros', name: 'Libros' },
   { id: 'denuncias', name: 'Denuncias' },
+  { id: 'filtro', name: 'Filtro de frases' },
 ];
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
@@ -24,6 +25,20 @@ const TABS = [
       </nav>
       @if (current() === 'denuncias') {
         <app-reports />
+      } @else if (current() === 'filtro') {
+        <p>Las palabrotas y los insultos se bloquean siempre. Este segundo filtro pregunta además a un modelo si cada frase es apropiada, aunque no lleve ninguna mala palabra.</p>
+        <p role="alert" class="error">{{ error() }}</p>
+        @if (filter(); as state) {
+          @if (state.provider) {
+            <label class="inline">
+              <input type="checkbox" [checked]="state.enabled" [disabled]="busy()" (change)="turn($any($event.target))" />
+              <span>Revisar las frases con {{ state.provider }}</span>
+            </label>
+            <p class="hint">Al activarlo, las frases que se añaden o se corrigen se envían a ese proveedor, y la página de privacidad lo dice.</p>
+          } @else {
+            <p class="callout">Está desactivado. Para poder activarlo hay que configurar antes un proveedor en el servidor, con la variable MODERATION_PROVIDER.</p>
+          }
+        }
       } @else {
         <input #search type="search" maxlength="254" [value]="text()" (input)="find(search.value)"
           [attr.aria-label]="current() === 'libros' ? 'Buscar un libro' : 'Buscar una cuenta'"
@@ -111,6 +126,7 @@ export class AdminPage {
   protected readonly text = signal('');
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly books = signal<AdminBook[]>([]);
+  protected readonly filter = signal<PhraseFilter | null>(null);
   protected readonly more = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -141,6 +157,18 @@ export class AdminPage {
   protected async load(next = false) {
     const tab = this.current();
     if (tab === 'denuncias') return;
+    if (tab === 'filtro') {
+      // An answer on its way for another tab no longer counts.
+      this.asked++;
+      this.busy.set(false);
+      this.error.set('');
+      try {
+        this.filter.set(await this.admin.phraseFilter());
+      } catch (error) {
+        this.error.set(errorMessage(error));
+      }
+      return;
+    }
     const asked = ++this.asked;
     const page = next ? this.page + 1 : 1;
     this.busy.set(true);
@@ -176,6 +204,18 @@ export class AdminPage {
       this.error.set(errorMessage(error));
       this.busy.set(false);
     }
+  }
+
+  protected turn(box: HTMLInputElement) {
+    const on = box.checked;
+    void this.act(async () => {
+      try {
+        await this.admin.turnPhraseFilter(on);
+      } catch (error) {
+        box.checked = !on;
+        throw error;
+      }
+    });
   }
 
   protected change(user: AdminUser, changes: { admin?: boolean; blocked?: boolean }) {

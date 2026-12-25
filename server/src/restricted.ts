@@ -109,11 +109,17 @@ export function checkWords(phrases: Phrase[]) {
     }
     return [];
   });
+  refuse(phrases.length, found);
+}
+
+/** Tells which of the phrases that were sent cannot be saved, and the word when it is for one. */
+export function refuse(total: number, found: { number: number; word?: string }[]) {
   if (!found.length) return;
-  if (phrases.length === 1) {
-    throw new AppError(400, `Esta frase no es apropiada para el contenido de la aplicación, por «${found[0]!.word}». Cámbiala y vuelve a intentarlo.`);
+  const why = (word?: string, before = '') => (word ? `${before}«${word}»` : '');
+  if (total === 1) {
+    throw new AppError(400, `Esta frase no es apropiada para el contenido de la aplicación${why(found[0]!.word, ', por ')}. Cámbiala y vuelve a intentarlo.`);
   }
-  const shown = found.slice(0, 5).map(({ number, word }) => `la ${number} («${word}»)`).join(', ');
+  const shown = found.slice(0, 5).map(({ number, word }) => `la ${number}${word ? ` (${why(word)})` : ''}`).join(', ');
   const rest = found.length > 5 ? ` y ${found.length - 5} más` : '';
   throw new AppError(400, `Hay frases que no son apropiadas para el contenido de la aplicación: ${shown}${rest}. Cámbialas y vuelve a intentarlo.`);
 }

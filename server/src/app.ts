@@ -4,6 +4,8 @@ import cookie from '@fastify/cookie';
 import staticFiles from '@fastify/static';
 import Fastify from 'fastify';
 import { adminRoutes, administrators } from './admin.js';
+import type { Moderator } from './moderation.js';
+import { phraseFilter, phraseFilterRoutes } from './phrase-filter.js';
 import { authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
 import { noDictionary, type Dictionary } from './dictionary.js';
@@ -49,6 +51,8 @@ export interface AppOptions {
   secureCookie?: boolean;
   /** Emails of accounts that are always administrators, besides those made in the app. */
   admins?: string[];
+  /** Judges whether phrases are appropriate, once an administrator turns it on. */
+  moderator?: Moderator | null;
   /** Behind a proxy such as Caddy: takes the visitor's address from it. */
   trustProxy?: boolean;
   /** Folder with the built Angular app; omitted while developing. */
@@ -56,7 +60,7 @@ export interface AppOptions {
   logger?: boolean;
 }
 
-export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, admins = [], secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
+export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, admins = [], moderator = null, secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
   const app = Fastify({ logger, trustProxy, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
@@ -85,7 +89,9 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   authRoutes(app, db, { secureCookie, mailer, appUrl, admins: staff });
   adminRoutes(app, db, staff, admins);
   const translations = translationQueue(db, translator);
-  bookRoutes(app, db, speech, translations, translator);
+  const filter = phraseFilter(db, moderator);
+  phraseFilterRoutes(app, filter, staff);
+  bookRoutes(app, db, speech, translations, translator, filter);
   practiceRoutes(app, db, recognizer, translator);
   // Written by hand beside the books of situations.
   const written = <T>(name: string) => (situationsDir ? loadWritten<T>(join(situationsDir, '..', name)) : Promise.resolve(new Map<string, T>()));

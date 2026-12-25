@@ -600,6 +600,12 @@ export interface AdminBook {
   authorEmail: string;
 }
 
+export interface PhraseFilter {
+  /** Who would receive the phrases; null while the server has none configured. */
+  provider: string | null;
+  enabled: boolean;
+}
+
 @Injectable({ providedIn: 'root' })
 export class Administration {
   private readonly http = inject(HttpClient);
@@ -608,6 +614,8 @@ export class Administration {
     firstValueFrom(this.http.get<{ users: AdminUser[]; more: boolean }>('/api/admin/users', { params: { q, page } }));
   change = (id: string, changes: { admin?: boolean; blocked?: boolean }) =>
     firstValueFrom(this.http.patch(`/api/admin/users/${id}`, changes));
+  phraseFilter = () => firstValueFrom(this.http.get<PhraseFilter>('/api/admin/phrase-filter'));
+  turnPhraseFilter = (enabled: boolean) => firstValueFrom(this.http.put('/api/admin/phrase-filter', { enabled }));
   books = (q: string, page: number) =>
     firstValueFrom(this.http.get<{ books: AdminBook[]; more: boolean }>('/api/admin/books', { params: { q, page } }));
 }

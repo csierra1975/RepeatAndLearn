@@ -5,6 +5,7 @@ import { AppError } from './errors.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
 import { markPhrases } from './notebook.js';
+import type { PhraseFilter } from './phrase-filter.js';
 import { checkWords } from './restricted.js';
 import type { TranslationQueue } from './translations.js';
 import type { Translator } from './translator.js';
@@ -301,7 +302,7 @@ const asPhrases = (lines: string[], baseLanguage: string): Phrase[] =>
     .filter(Boolean)
     .map((line) => ({ text: { [baseLanguage]: line } }));
 
-export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, translations: TranslationQueue, translator: Translator) {
+export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, translations: TranslationQueue, translator: Translator, filter: PhraseFilter) {
   async function userPair(userId: string) {
     const { rows } = await db.query('SELECT speak_language AS speak, learn_language AS learn FROM users WHERE id = $1', [
       userId,
@@ -417,6 +418,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const phrases = typed(baseLanguage, request.body.phrases);
       // A draft can start empty and be filled phrase by phrase.
       if (!phrases.length && !draft) throw new AppError(400, 'Escribe al menos una frase.');
+      await filter.check(phrases);
       const result = await transaction(db, async (tx) => {
         const book = await insertBook(tx, request.userId, {
           collection, title, level, baseLanguage, phrasesPerPage, closed: !draft, targets: request.body.languages,
@@ -599,10 +601,13 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       },
     },
     async (request) => {
+      // Judged before the book is locked. Its original language never changes.
+      const { baseLanguage } = await ownBook(db, request.userId, request.params.id);
+      const phrases = typed(baseLanguage, request.body.phrases, request.body.entries);
+      if (!phrases.length) throw new AppError(400, 'Escribe al menos una frase.');
+      await filter.check(phrases);
       const result = await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
-        const phrases = typed(book.baseLanguage, request.body.phrases, request.body.entries);
-        if (!phrases.length) throw new AppError(400, 'Escribe al menos una frase.');
         return { bookId: book.id, ...(await addPhrases(tx, book, phrases)) };
       });
       await translateMissing(request.userId, result.bookId);
@@ -632,7 +637,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const { lang } = request.body;
       const text = cleanText(request.body.text);
       if (!text) throw new AppError(400, 'La frase no puede quedar vacía.');
-      checkWords([{ text: { [lang]: text } }]);
+      await ownBook(db, request.userId, request.params.id);
+      await filter.check([{ text: { [lang]: text } }]);
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         const { rows } = await tx.query('SELECT id FROM phrases WHERE book_id = $1 AND code = $2', [
@@ -805,7 +811,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           phrases,
         };
       }
-      checkWords(file.phrases);
+      await filter.check(file.phrases);
       const { added, repeated, duplicates } = await newPhrases(db, book?.id ?? null, file.baseLanguage, file.phrases);
       const gained = book ? await newTexts(db, book.id, file.baseLanguage, repeated) : [];
       await db.query(`DELETE FROM imports WHERE owner_id = $1 OR created_at < now() - interval '1 hour'`, [
