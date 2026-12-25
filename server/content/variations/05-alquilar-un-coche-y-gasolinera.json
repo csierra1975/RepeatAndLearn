@@ -4,13 +4,15 @@
    "es": "Lo necesito para dos días.",
    "en": "I need it for two days.",
    "fr": "J'en ai besoin pour deux jours.",
-   "de": "Ich brauche es für zwei Tage."
+   "de": "Ich brauche es für zwei Tage.",
+   "nl": "Ik heb hem twee dagen nodig."
   },
   {
    "es": "Lo necesito para una semana.",
    "en": "I need it for a week.",
    "fr": "J'en ai besoin pour une semaine.",
-   "de": "Ich brauche es für eine Woche."
+   "de": "Ich brauche es für eine Woche.",
+   "nl": "Ik heb hem een week nodig."
   }
  ],
  "p0006": [
@@ -18,13 +20,15 @@
    "es": "¿Tienen coches eléctricos?",
    "en": "Do you have electric cars?",
    "fr": "Avez-vous des voitures électriques ?",
-   "de": "Haben Sie Elektroautos?"
+   "de": "Haben Sie Elektroautos?",
+   "nl": "Hebt u elektrische auto's?"
   },
   {
    "es": "¿Tienen coches grandes?",
    "en": "Do you have large cars?",
    "fr": "Avez-vous de grandes voitures ?",
-   "de": "Haben Sie große Autos?"
+   "de": "Haben Sie große Autos?",
+   "nl": "Hebt u grote auto's?"
   }
  ],
  "p0014": [
@@ -32,13 +36,15 @@
    "es": "Necesito un GPS.",
    "en": "I need a satnav.",
    "fr": "J'ai besoin d'un GPS.",
-   "de": "Ich brauche ein Navi."
+   "de": "Ich brauche ein Navi.",
+   "nl": "Ik heb een navigatiesysteem nodig."
   },
   {
    "es": "Necesito una baca.",
    "en": "I need a roof rack.",
    "fr": "J'ai besoin d'une galerie de toit.",
-   "de": "Ich brauche einen Dachträger."
+   "de": "Ich brauche einen Dachträger.",
+   "nl": "Ik heb een dakdrager nodig."
   }
  ],
  "p0016": [
@@ -46,7 +52,8 @@
    "es": "Este coche tiene un golpe.",
    "en": "This car has a dent.",
    "fr": "Cette voiture a une bosse.",
-   "de": "Dieses Auto hat eine Delle."
+   "de": "Dieses Auto hat eine Delle.",
+   "nl": "Deze auto heeft een deuk."
   }
  ],
  "p0024": [
@@ -54,7 +61,8 @@
    "es": "¿Dónde hay un taller?",
    "en": "Where is there a garage?",
    "fr": "Où y a-t-il un garagiste ?",
-   "de": "Wo gibt es eine Werkstatt?"
+   "de": "Wo gibt es eine Werkstatt?",
+   "nl": "Waar is een garage?"
   }
  ],
  "p0026": [
@@ -62,13 +70,15 @@
    "es": "Treinta euros de gasoil.",
    "en": "Thirty euros of diesel.",
    "fr": "Trente euros de gazole.",
-   "de": "Für dreißig Euro Diesel."
+   "de": "Für dreißig Euro Diesel.",
+   "nl": "Voor dertig euro diesel."
   },
   {
    "es": "Cuarenta euros de gasolina.",
    "en": "Forty euros of petrol.",
    "fr": "Quarante euros d'essence.",
-   "de": "Für vierzig Euro Benzin."
+   "de": "Für vierzig Euro Benzin.",
+   "nl": "Voor veertig euro benzine."
   }
  ],
  "p0028": [
@@ -76,7 +86,8 @@
    "es": "He repostado en el surtidor cinco.",
    "en": "I filled up at pump five.",
    "fr": "J'ai pris du carburant à la pompe cinq.",
-   "de": "Ich habe an Zapfsäule fünf getankt."
+   "de": "Ich habe an Zapfsäule fünf getankt.",
+   "nl": "Ik heb bij pomp nummer vijf getankt."
   }
  ],
  "p0038": [
@@ -84,7 +95,8 @@
    "es": "Se ha encendido una luz amarilla.",
    "en": "A yellow light has come on.",
    "fr": "Un voyant jaune s'est allumé.",
-   "de": "Eine gelbe Lampe leuchtet."
+   "de": "Eine gelbe Lampe leuchtet.",
+   "nl": "Er is een geel lampje gaan branden."
   }
  ]
 }

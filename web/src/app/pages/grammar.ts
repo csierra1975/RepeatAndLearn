@@ -44,6 +44,15 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
     search: 'Buscar: dativo, weil, Perfekt…',
     verbs: 'Presente, pasado y participio, con audio',
   },
+  nl: {
+    title: 'Gramática neerlandesa',
+    tabs: {
+      werkwoord: { name: 'Verbos con preposición', search: 'Buscar: wachten, soñar…' },
+      uitdrukking: { name: 'Expresiones', search: 'Buscar: duim, avisar…' },
+    },
+    search: 'Buscar: omdat, perfectum, er…',
+    verbs: 'Presente, pasado y participio, con audio',
+  },
 };
 
 @Component({

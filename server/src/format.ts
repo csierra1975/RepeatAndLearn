@@ -9,6 +9,7 @@ export const LANGUAGES = [
   { code: 'en', name: 'Inglés' },
   { code: 'fr', name: 'Francés' },
   { code: 'de', name: 'Alemán' },
+  { code: 'nl', name: 'Neerlandés' },
 ];
 
 export const DEFAULT_COLLECTION = 'General';

@@ -13,7 +13,8 @@
         "es": "Quería reservar una mesa para dos.",
         "en": "I'd like to book a table for two.",
         "fr": "Je voudrais réserver une table pour deux.",
-        "de": "Ich möchte einen Tisch für zwei Personen reservieren."
+        "de": "Ich möchte einen Tisch für zwei Personen reservieren.",
+        "nl": "Ik wil graag een tafel voor twee reserveren."
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "¿Tienen mesa libre para esta noche?",
         "en": "Do you have a table free tonight?",
         "fr": "Avez-vous une table libre pour ce soir ?",
-        "de": "Haben Sie heute Abend noch einen Tisch frei?"
+        "de": "Haben Sie heute Abend noch einen Tisch frei?",
+        "nl": "Hebt u vanavond een tafel vrij?"
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "¿Se puede reservar para el sábado a las nueve?",
         "en": "Can I book for Saturday at nine?",
         "fr": "Est-ce qu'on peut réserver pour samedi à neuf heures ?",
-        "de": "Kann man für Samstag um neun Uhr reservieren?"
+        "de": "Kann man für Samstag um neun Uhr reservieren?",
+        "nl": "Kan ik voor zaterdag om negen uur reserveren?"
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "Tenemos una reserva a nombre de García.",
         "en": "We have a booking under the name García.",
         "fr": "Nous avons une réservation au nom de García.",
-        "de": "Wir haben eine Reservierung auf den Namen García."
+        "de": "Wir haben eine Reservierung auf den Namen García.",
+        "nl": "We hebben een reservering op naam van García."
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "No tenemos reserva. ¿Hay sitio?",
         "en": "We haven't booked. Is there any room?",
         "fr": "Nous n'avons pas réservé. Est-ce qu'il y a de la place ?",
-        "de": "Wir haben nicht reserviert. Ist noch Platz?"
+        "de": "Wir haben nicht reserviert. Ist noch Platz?",
+        "nl": "We hebben niet gereserveerd. Is er plaats?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "Somos cuatro y un bebé.",
         "en": "There are four of us and a baby.",
         "fr": "Nous sommes quatre, avec un bébé.",
-        "de": "Wir sind zu viert und haben ein Baby dabei."
+        "de": "Wir sind zu viert und haben ein Baby dabei.",
+        "nl": "We zijn met vier en een baby."
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "¿Cuánto hay que esperar?",
         "en": "How long is the wait?",
         "fr": "Il y a combien de temps d'attente ?",
-        "de": "Wie lange muss man warten?"
+        "de": "Wie lange muss man warten?",
+        "nl": "Hoe lang moeten we wachten?"
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "¿Podemos sentarnos en la terraza?",
         "en": "Can we sit outside?",
         "fr": "Est-ce qu'on peut s'asseoir en terrasse ?",
-        "de": "Können wir uns auf die Terrasse setzen?"
+        "de": "Können wir uns auf die Terrasse setzen?",
+        "nl": "Kunnen we op het terras zitten?"
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Nos puede dar una mesa junto a la ventana?",
         "en": "Could we have a table by the window?",
         "fr": "Pouvez-vous nous donner une table près de la fenêtre ?",
-        "de": "Können Sie uns einen Tisch am Fenster geben?"
+        "de": "Können Sie uns einen Tisch am Fenster geben?",
+        "nl": "Kunnen we een tafel bij het raam krijgen?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "¿Tienen una trona?",
         "en": "Do you have a high chair?",
         "fr": "Avez-vous une chaise haute ?",
-        "de": "Haben Sie einen Kinderstuhl?"
+        "de": "Haben Sie einen Kinderstuhl?",
+        "nl": "Hebt u een kinderstoel?"
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "¿Cuántos son?",
         "en": "How many of you are there?",
         "fr": "Vous êtes combien ?",
-        "de": "Wie viele Personen sind Sie?"
+        "de": "Wie viele Personen sind Sie?",
+        "nl": "Met hoeveel personen bent u?"
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "Síganme, por favor.",
         "en": "Follow me, please.",
         "fr": "Suivez-moi, s'il vous plaît.",
-        "de": "Folgen Sie mir bitte."
+        "de": "Folgen Sie mir bitte.",
+        "nl": "Volgt u mij, alstublieft."
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "¿Nos trae la carta, por favor?",
         "en": "Could we have the menu, please?",
         "fr": "Pouvez-vous nous apporter la carte, s'il vous plaît ?",
-        "de": "Bringen Sie uns bitte die Speisekarte?"
+        "de": "Bringen Sie uns bitte die Speisekarte?",
+        "nl": "Mogen we de menukaart, alstublieft?"
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "¿Tienen menú del día?",
         "en": "Do you have a set menu for today?",
         "fr": "Avez-vous un menu du jour ?",
-        "de": "Haben Sie ein Tagesmenü?"
+        "de": "Haben Sie ein Tagesmenü?",
+        "nl": "Hebt u een dagmenu?"
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "¿Qué nos recomienda?",
         "en": "What do you recommend?",
         "fr": "Qu'est-ce que vous nous conseillez ?",
-        "de": "Was empfehlen Sie uns?"
+        "de": "Was empfehlen Sie uns?",
+        "nl": "Wat raadt u aan?"
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "¿Cuál es la especialidad de la casa?",
         "en": "What's the house speciality?",
         "fr": "Quelle est la spécialité de la maison ?",
-        "de": "Was ist die Spezialität des Hauses?"
+        "de": "Was ist die Spezialität des Hauses?",
+        "nl": "Wat is de specialiteit van het huis?"
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "¿Qué lleva este plato?",
         "en": "What's in this dish?",
         "fr": "Qu'est-ce qu'il y a dans ce plat ?",
-        "de": "Was ist in diesem Gericht drin?"
+        "de": "Was ist in diesem Gericht drin?",
+        "nl": "Wat zit er in dit gerecht?"
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "¿Pica mucho?",
         "en": "Is it very spicy?",
         "fr": "C'est très épicé ?",
-        "de": "Ist das sehr scharf?"
+        "de": "Ist das sehr scharf?",
+        "nl": "Is het erg pittig?"
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "¿Tienen platos vegetarianos?",
         "en": "Do you have any vegetarian dishes?",
         "fr": "Avez-vous des plats végétariens ?",
-        "de": "Haben Sie vegetarische Gerichte?"
+        "de": "Haben Sie vegetarische Gerichte?",
+        "nl": "Hebt u vegetarische gerechten?"
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Soy alérgico a los frutos secos.",
         "en": "I'm allergic to nuts.",
         "fr": "Je suis allergique aux fruits à coque.",
-        "de": "Ich bin allergisch gegen Nüsse."
+        "de": "Ich bin allergisch gegen Nüsse.",
+        "nl": "Ik ben allergisch voor noten."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "No puedo tomar gluten.",
         "en": "I can't eat gluten.",
         "fr": "Je ne peux pas manger de gluten.",
-        "de": "Ich darf kein Gluten essen."
+        "de": "Ich darf kein Gluten essen.",
+        "nl": "Ik mag geen gluten eten."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "¿Esto lleva leche?",
         "en": "Does this contain milk?",
         "fr": "Est-ce qu'il y a du lait dedans ?",
-        "de": "Ist da Milch drin?"
+        "de": "Ist da Milch drin?",
+        "nl": "Zit hier melk in?"
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "¿La ración es para compartir?",
         "en": "Is this portion for sharing?",
         "fr": "Est-ce que la portion est à partager ?",
-        "de": "Ist die Portion zum Teilen?"
+        "de": "Ist die Portion zum Teilen?",
+        "nl": "Is deze portie om te delen?"
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "Necesitamos unos minutos más.",
         "en": "We need a few more minutes.",
         "fr": "Il nous faut encore quelques minutes.",
-        "de": "Wir brauchen noch ein paar Minuten."
+        "de": "Wir brauchen noch ein paar Minuten.",
+        "nl": "We hebben nog een paar minuten nodig."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "¿Ya saben lo que van a tomar?",
         "en": "Are you ready to order?",
         "fr": "Vous avez choisi ?",
-        "de": "Wissen Sie schon, was Sie nehmen?"
+        "de": "Wissen Sie schon, was Sie nehmen?",
+        "nl": "Hebt u al een keuze gemaakt?"
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "¿Qué van a beber?",
         "en": "What would you like to drink?",
         "fr": "Qu'est-ce que vous voulez boire ?",
-        "de": "Was möchten Sie trinken?"
+        "de": "Was möchten Sie trinken?",
+        "nl": "Wat wilt u drinken?"
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "De primero quiero la sopa.",
         "en": "I'll have the soup to start.",
         "fr": "En entrée, je vais prendre la soupe.",
-        "de": "Als Vorspeise möchte ich die Suppe."
+        "de": "Als Vorspeise möchte ich die Suppe.",
+        "nl": "Ik neem de soep vooraf."
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "Para mí, el pescado.",
         "en": "The fish for me, please.",
         "fr": "Pour moi, le poisson.",
-        "de": "Für mich den Fisch."
+        "de": "Für mich den Fisch.",
+        "nl": "Voor mij de vis, alstublieft."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "¿Me pone un café con leche?",
         "en": "Can I have a white coffee, please?",
         "fr": "Je peux avoir un café au lait ?",
-        "de": "Kann ich einen Milchkaffee haben?"
+        "de": "Kann ich einen Milchkaffee haben?",
+        "nl": "Mag ik een koffie met melk?"
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "Una caña y una copa de vino tinto.",
         "en": "A small beer and a glass of red wine.",
         "fr": "Un demi et un verre de vin rouge.",
-        "de": "Ein kleines Bier und ein Glas Rotwein."
+        "de": "Ein kleines Bier und ein Glas Rotwein.",
+        "nl": "Een kleintje pils en een glas rode wijn."
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "Una botella de agua sin gas.",
         "en": "A bottle of still water.",
         "fr": "Une bouteille d'eau plate.",
-        "de": "Eine Flasche stilles Wasser."
+        "de": "Eine Flasche stilles Wasser.",
+        "nl": "Een fles plat water."
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "¿Nos puede traer agua del grifo?",
         "en": "Could we have some tap water?",
         "fr": "Pouvez-vous nous apporter une carafe d'eau ?",
-        "de": "Können Sie uns Leitungswasser bringen?"
+        "de": "Können Sie uns Leitungswasser bringen?",
+        "nl": "Mogen we een kan kraanwater?"
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "La carne, poco hecha, por favor.",
         "en": "I'd like the meat rare, please.",
         "fr": "La viande saignante, s'il vous plaît.",
-        "de": "Das Fleisch bitte blutig."
+        "de": "Das Fleisch bitte blutig.",
+        "nl": "Ik wil het vlees graag rood, alstublieft."
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "Al punto.",
         "en": "Medium, please.",
         "fr": "À point.",
-        "de": "Medium, bitte."
+        "de": "Medium, bitte.",
+        "nl": "Medium, alstublieft."
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "Muy hecha.",
         "en": "Well done.",
         "fr": "Bien cuite.",
-        "de": "Gut durchgebraten."
+        "de": "Gut durchgebraten.",
+        "nl": "Goed doorbakken."
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "¿Puede cambiar las patatas por ensalada?",
         "en": "Can I have salad instead of chips?",
         "fr": "Pouvez-vous remplacer les frites par de la salade ?",
-        "de": "Können Sie die Pommes durch Salat ersetzen?"
+        "de": "Können Sie die Pommes durch Salat ersetzen?",
+        "nl": "Kan ik salade krijgen in plaats van friet?"
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "Sin cebolla, por favor.",
         "en": "No onion, please.",
         "fr": "Sans oignon, s'il vous plaît.",
-        "de": "Ohne Zwiebeln, bitte."
+        "de": "Ohne Zwiebeln, bitte.",
+        "nl": "Zonder ui, alstublieft."
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "¿Algo más?",
         "en": "Anything else?",
         "fr": "Autre chose ?",
-        "de": "Sonst noch etwas?"
+        "de": "Sonst noch etwas?",
+        "nl": "Verder nog iets?"
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "Nada más, gracias.",
         "en": "That's all, thank you.",
         "fr": "C'est tout, merci.",
-        "de": "Nichts weiter, danke."
+        "de": "Nichts weiter, danke.",
+        "nl": "Dat is alles, dank u."
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "¿Para tomar aquí o para llevar?",
         "en": "Eat in or take away?",
         "fr": "Sur place ou à emporter ?",
-        "de": "Zum Hieressen oder zum Mitnehmen?"
+        "de": "Zum Hieressen oder zum Mitnehmen?",
+        "nl": "Om hier op te eten of om mee te nemen?"
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "¿Nos trae más pan?",
         "en": "Could we have some more bread?",
         "fr": "Pouvez-vous nous apporter encore du pain ?",
-        "de": "Bringen Sie uns noch etwas Brot?"
+        "de": "Bringen Sie uns noch etwas Brot?",
+        "nl": "Kunt u ons nog wat brood brengen?"
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Me falta un tenedor.",
         "en": "I haven't got a fork.",
         "fr": "Il me manque une fourchette.",
-        "de": "Mir fehlt eine Gabel."
+        "de": "Mir fehlt eine Gabel.",
+        "nl": "Ik heb geen vork."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "Perdone, esto no es lo que he pedido.",
         "en": "Excuse me, this isn't what I ordered.",
         "fr": "Excusez-moi, ce n'est pas ce que j'ai commandé.",
-        "de": "Entschuldigung, das habe ich nicht bestellt."
+        "de": "Entschuldigung, das habe ich nicht bestellt.",
+        "nl": "Pardon, dit heb ik niet besteld."
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "La comida está fría.",
         "en": "The food is cold.",
         "fr": "Le plat est froid.",
-        "de": "Das Essen ist kalt."
+        "de": "Das Essen ist kalt.",
+        "nl": "Het eten is koud."
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "Todavía estamos esperando las bebidas.",
         "en": "We're still waiting for our drinks.",
         "fr": "Nous attendons toujours les boissons.",
-        "de": "Wir warten immer noch auf die Getränke."
+        "de": "Wir warten immer noch auf die Getränke.",
+        "nl": "We wachten nog op de drankjes."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "¿Todo bien?",
         "en": "Is everything all right?",
         "fr": "Tout se passe bien ?",
-        "de": "Ist alles in Ordnung?"
+        "de": "Ist alles in Ordnung?",
+        "nl": "Is alles naar wens?"
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "Todo está muy rico, gracias.",
         "en": "Everything is delicious, thank you.",
         "fr": "Tout est délicieux, merci.",
-        "de": "Alles ist sehr lecker, danke."
+        "de": "Alles ist sehr lecker, danke.",
+        "nl": "Alles is heerlijk, dank u."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "¿Dónde está el baño?",
         "en": "Where's the toilet?",
         "fr": "Où sont les toilettes ?",
-        "de": "Wo ist die Toilette?"
+        "de": "Wo ist die Toilette?",
+        "nl": "Waar is het toilet?"
       }
     },
     {
@@ -493,7 +541,8 @@
         "es": "¿Qué hay de postre?",
         "en": "What's for dessert?",
         "fr": "Qu'est-ce que vous avez comme desserts ?",
-        "de": "Was gibt es zum Nachtisch?"
+        "de": "Was gibt es zum Nachtisch?",
+        "nl": "Wat is er als toetje?"
       }
     },
     {
@@ -503,7 +552,8 @@
         "es": "Solo un café, gracias.",
         "en": "Just a coffee, thanks.",
         "fr": "Juste un café, merci.",
-        "de": "Nur einen Kaffee, danke."
+        "de": "Nur einen Kaffee, danke.",
+        "nl": "Alleen koffie, dank u."
       }
     },
     {
@@ -513,7 +563,8 @@
         "es": "La cuenta, por favor.",
         "en": "The bill, please.",
         "fr": "L'addition, s'il vous plaît.",
-        "de": "Die Rechnung, bitte."
+        "de": "Die Rechnung, bitte.",
+        "nl": "De rekening, alstublieft."
       }
     },
     {
@@ -523,7 +574,8 @@
         "es": "¿Nos cobra cuando pueda?",
         "en": "Could we pay when you have a moment?",
         "fr": "On peut payer quand vous aurez un moment ?",
-        "de": "Können wir zahlen, wenn Sie Zeit haben?"
+        "de": "Können wir zahlen, wenn Sie Zeit haben?",
+        "nl": "Kunnen we betalen als u even tijd hebt?"
       }
     },
     {
@@ -533,7 +585,8 @@
         "es": "¿Se puede pagar con tarjeta?",
         "en": "Can I pay by card?",
         "fr": "Est-ce qu'on peut payer par carte ?",
-        "de": "Kann man mit Karte zahlen?"
+        "de": "Kann man mit Karte zahlen?",
+        "nl": "Kan ik met de pin betalen?"
       }
     },
     {
@@ -543,7 +596,8 @@
         "es": "¿Podemos pagar por separado?",
         "en": "Can we pay separately?",
         "fr": "Est-ce qu'on peut payer séparément ?",
-        "de": "Können wir getrennt zahlen?"
+        "de": "Können wir getrennt zahlen?",
+        "nl": "Kunnen we apart betalen?"
       }
     },
     {
@@ -553,7 +607,8 @@
         "es": "Creo que hay un error en la cuenta.",
         "en": "I think there's a mistake in the bill.",
         "fr": "Je crois qu'il y a une erreur dans l'addition.",
-        "de": "Ich glaube, in der Rechnung ist ein Fehler."
+        "de": "Ich glaube, in der Rechnung ist ein Fehler.",
+        "nl": "Volgens mij staat er een fout op de rekening."
       }
     },
     {
@@ -563,7 +618,8 @@
         "es": "¿Está incluido el servicio?",
         "en": "Is service included?",
         "fr": "Est-ce que le service est compris ?",
-        "de": "Ist die Bedienung inbegriffen?"
+        "de": "Ist die Bedienung inbegriffen?",
+        "nl": "Is de bediening inbegrepen?"
       }
     },
     {
@@ -573,7 +629,8 @@
         "es": "Quédese con el cambio.",
         "en": "Keep the change.",
         "fr": "Gardez la monnaie.",
-        "de": "Der Rest ist für Sie."
+        "de": "Der Rest ist für Sie.",
+        "nl": "Houd het wisselgeld maar."
       }
     },
     {
@@ -583,7 +640,8 @@
         "es": "Invito yo.",
         "en": "It's my treat.",
         "fr": "C'est moi qui invite.",
-        "de": "Ich lade euch ein."
+        "de": "Ich lade euch ein.",
+        "nl": "Ik trakteer."
       }
     }
   ]

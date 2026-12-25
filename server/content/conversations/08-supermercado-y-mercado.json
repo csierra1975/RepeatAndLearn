@@ -5,20 +5,23 @@
    "es": "En el mercado",
    "en": "At the market",
    "fr": "Au marché",
-   "de": "Auf dem Markt"
+   "de": "Auf dem Markt",
+   "nl": "Op de markt"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
     "fr": "Client",
-    "de": "Kunde"
+    "de": "Kunde",
+    "nl": "Klant"
    },
    "b": {
     "es": "Tendero",
     "en": "Shopkeeper",
     "fr": "Commerçant",
-    "de": "Händler"
+    "de": "Händler",
+    "nl": "Winkelier"
    }
   },
   "lines": [
@@ -27,56 +30,64 @@
     "es": "¿Quién es el último?",
     "en": "Who's last in the queue?",
     "fr": "Qui est le dernier ?",
-    "de": "Wer ist der Letzte in der Schlange?"
+    "de": "Wer ist der Letzte in der Schlange?",
+    "nl": "Wie is de laatste in de rij?"
    },
    {
     "who": "b",
     "es": "Ahora le toca a usted. ¿Qué le pongo?",
     "en": "It's your turn now. What can I get you?",
     "fr": "C'est à vous. Qu'est-ce que je vous sers ?",
-    "de": "Jetzt sind Sie dran. Was darf es sein?"
+    "de": "Jetzt sind Sie dran. Was darf es sein?",
+    "nl": "U bent aan de beurt. Wat mag het zijn?"
    },
    {
     "who": "a",
     "es": "Póngame un kilo de tomates.",
     "en": "Give me a kilo of tomatoes.",
     "fr": "Mettez-moi un kilo de tomates.",
-    "de": "Geben Sie mir ein Kilo Tomaten."
+    "de": "Geben Sie mir ein Kilo Tomaten.",
+    "nl": "Geef me een kilo tomaten."
    },
    {
     "who": "b",
     "es": "¿Los quiere maduros?",
     "en": "Would you like ripe ones?",
     "fr": "Vous les voulez bien mûres ?",
-    "de": "Möchten Sie reife?"
+    "de": "Möchten Sie reife?",
+    "nl": "Wilt u rijpe?"
    },
    {
     "who": "a",
     "es": "Sí, los quiero para hoy.",
     "en": "Yes, I want them for today.",
     "fr": "Oui, c'est pour aujourd'hui.",
-    "de": "Ja, ich möchte sie für heute."
+    "de": "Ja, ich möchte sie für heute.",
+    "nl": "Ja, ik wil ze voor vandaag."
    },
    {
     "who": "b",
     "es": "¿Algo más?",
     "en": "Anything else?",
     "fr": "Autre chose ?",
-    "de": "Sonst noch etwas?"
+    "de": "Sonst noch etwas?",
+    "nl": "Verder nog iets?"
    },
    {
     "who": "a",
     "es": "¿A cuánto está el kilo de fresas?",
     "en": "How much is a kilo of strawberries?",
     "fr": "Combien coûte le kilo de fraises ?",
-    "de": "Was kostet das Kilo Erdbeeren?"
+    "de": "Was kostet das Kilo Erdbeeren?",
+    "nl": "Wat kost een kilo aardbeien?"
    },
    {
     "who": "b",
     "es": "A cuatro euros. Están muy buenas.",
     "en": "Four euros. They're very good.",
     "fr": "Quatre euros. Elles sont très bonnes.",
-    "de": "Vier Euro. Sie sind sehr lecker."
+    "de": "Vier Euro. Sie sind sehr lecker.",
+    "nl": "Vier euro. Ze zijn heel lekker."
    }
   ]
  },
@@ -86,20 +97,23 @@
    "es": "En la caja",
    "en": "At the checkout",
    "fr": "À la caisse",
-   "de": "An der Kasse"
+   "de": "An der Kasse",
+   "nl": "Bij de kassa"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
     "fr": "Client",
-    "de": "Kunde"
+    "de": "Kunde",
+    "nl": "Klant"
    },
    "b": {
     "es": "Tendero",
     "en": "Shopkeeper",
     "fr": "Commerçant",
-    "de": "Händler"
+    "de": "Händler",
+    "nl": "Winkelier"
    }
   },
   "lines": [
@@ -108,49 +122,56 @@
     "es": "Buenas tardes. ¿Tiene tarjeta de cliente?",
     "en": "Good afternoon. Do you have a loyalty card?",
     "fr": "Bonjour. Avez-vous la carte de fidélité ?",
-    "de": "Guten Tag. Haben Sie eine Kundenkarte?"
+    "de": "Guten Tag. Haben Sie eine Kundenkarte?",
+    "nl": "Goedemiddag. Hebt u een klantenkaart?"
    },
    {
     "who": "a",
     "es": "No, no tengo.",
     "en": "No, I don't.",
     "fr": "Non, je n'en ai pas.",
-    "de": "Nein, habe ich nicht."
+    "de": "Nein, habe ich nicht.",
+    "nl": "Nee, die heb ik niet."
    },
    {
     "who": "b",
     "es": "¿Necesita bolsas?",
     "en": "Do you need any bags?",
     "fr": "Il vous faut des sacs ?",
-    "de": "Brauchen Sie Tüten?"
+    "de": "Brauchen Sie Tüten?",
+    "nl": "Wilt u tasjes?"
    },
    {
     "who": "a",
     "es": "Traigo mis propias bolsas.",
     "en": "I've brought my own bags.",
     "fr": "J'ai apporté mes sacs.",
-    "de": "Ich habe meine eigenen Taschen dabei."
+    "de": "Ich habe meine eigenen Taschen dabei.",
+    "nl": "Ik heb zelf tassen meegenomen."
    },
    {
     "who": "b",
     "es": "Son veintitrés euros con cincuenta.",
     "en": "That's twenty-three euros fifty.",
     "fr": "Ça fait vingt-trois euros cinquante.",
-    "de": "Das macht dreiundzwanzig Euro fünfzig."
+    "de": "Das macht dreiundzwanzig Euro fünfzig.",
+    "nl": "Dat is drieëntwintig euro vijftig."
    },
    {
     "who": "a",
     "es": "Creo que me ha cobrado dos veces el café.",
     "en": "I think you've charged me twice for the coffee.",
     "fr": "Je crois que vous m'avez compté le café deux fois.",
-    "de": "Ich glaube, Sie haben mir den Kaffee zweimal berechnet."
+    "de": "Ich glaube, Sie haben mir den Kaffee zweimal berechnet.",
+    "nl": "Ik denk dat u de koffie twee keer hebt aangeslagen."
    },
    {
     "who": "b",
     "es": "Es verdad, perdone. Ahora lo corrijo.",
     "en": "You're right, sorry. I'll fix it now.",
     "fr": "C'est vrai, pardon. Je corrige tout de suite.",
-    "de": "Stimmt, entschuldigen Sie. Ich korrigiere es sofort."
+    "de": "Stimmt, entschuldigen Sie. Ich korrigiere es sofort.",
+    "nl": "U hebt gelijk, excuses. Ik pas het meteen aan."
    }
   ]
  }

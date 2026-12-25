@@ -1,0 +1,324 @@
+{
+ "id": "preguntas",
+ "name": "Preguntas y negación",
+ "summary": "Cómo preguntar y cómo decir que no",
+ "topics": [
+  {
+   "id": "nl-preguntas-si-no",
+   "title": "Preguntas de sí o no",
+   "level": "A1",
+   "summary": "El verbo va primero.",
+   "when": [
+    "Se pone el verbo conjugado al principio y después el sujeto.",
+    "Se contesta {ja} o {nee}; a una pregunta negativa, {jawel}."
+   ],
+   "form": [
+    [
+     "Orden",
+     "verbo + sujeto + resto"
+    ],
+    [
+     "Con jij",
+     "Werk jij? (sin -t)"
+    ]
+   ],
+   "examples": [
+    [
+     "Heb je een momentje?",
+     "¿Tienes un momento?"
+    ],
+    [
+     "Spreekt u Engels?",
+     "¿Habla inglés?"
+    ],
+    [
+     "Is dit de bus naar het centrum?",
+     "¿Es este el autobús al centro?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je hebt een pen?",
+     "Heb je een pen?",
+     "En la pregunta el verbo va delante."
+    ]
+   ],
+   "related": [
+    "nl-preguntas-w",
+    "nl-presente"
+   ]
+  },
+  {
+   "id": "nl-preguntas-w",
+   "title": "Preguntas con palabra interrogativa",
+   "level": "A1",
+   "summary": "Quién, qué, dónde, cuándo.",
+   "when": [
+    "La palabra interrogativa va primero, después el verbo y luego el sujeto.",
+    "{Welke} acompaña a palabras {de} y plurales; {welk}, a palabras {het}."
+   ],
+   "form": [
+    [
+     "Palabras",
+     "{wie · wat · waar · wanneer · hoe · waarom · hoeveel}"
+    ],
+    [
+     "Cuál",
+     "{welke trein · welk perron}"
+    ]
+   ],
+   "examples": [
+    [
+     "Waar is het station?",
+     "¿Dónde está la estación?"
+    ],
+    [
+     "Hoeveel kost het?",
+     "¿Cuánto cuesta?"
+    ],
+    [
+     "Waarom ben je zo laat?",
+     "¿Por qué llegas tan tarde?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Waar je woont?",
+     "Waar woon je?",
+     "Tras la palabra interrogativa va el verbo."
+    ]
+   ],
+   "related": [
+    "nl-preguntas-si-no",
+    "nl-preguntas-preposicion",
+    "nl-preguntas-indirectas"
+   ]
+  },
+  {
+   "id": "nl-preguntas-preposicion",
+   "title": "Preguntar con preposición",
+   "level": "B1",
+   "summary": "Waarop, waarmee, met wie.",
+   "when": [
+    "Para cosas se usa {waar} + preposición, a menudo separados: {waar denk je aan?}",
+    "Para personas, preposición + {wie}: {met wie?}"
+   ],
+   "form": [
+    [
+     "Cosas",
+     "waarop · waarmee (con met) · waarvoor"
+    ],
+    [
+     "Personas",
+     "{op wie · met wie · voor wie}"
+    ]
+   ],
+   "examples": [
+    [
+     "Waar wacht je op?",
+     "¿A qué esperas?"
+    ],
+    [
+     "Met wie ga je op vakantie?",
+     "¿Con quién vas de vacaciones?"
+    ],
+    [
+     "Waar kom je vandaan?",
+     "¿De dónde eres?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Op wat wacht je?",
+     "Waar wacht je op?",
+     "Para cosas se usa {waar ... op}."
+    ]
+   ],
+   "related": [
+    "nl-preguntas-w",
+    "nl-er-preposicion",
+    "nl-verbos-preposicion"
+   ]
+  },
+  {
+   "id": "nl-preguntas-indirectas",
+   "title": "Preguntas indirectas",
+   "level": "B1",
+   "summary": "El verbo se va al final.",
+   "when": [
+    "Dentro de otra oración, la pregunta se comporta como una subordinada.",
+    "Las preguntas de sí o no se introducen con {of}."
+   ],
+   "form": [
+    [
+     "Con palabra",
+     "{Ik weet niet waar hij woont.}"
+    ],
+    [
+     "Sí o no",
+     "{Weet u of de winkel open is?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Kunt u zeggen hoe laat het is?",
+     "¿Puede decirme qué hora es?"
+    ],
+    [
+     "Ik vraag me af of dat klopt.",
+     "Me pregunto si eso es cierto."
+    ],
+    [
+     "Weet je wanneer de bus komt?",
+     "¿Sabes cuándo viene el autobús?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik weet niet waar is hij.",
+     "Ik weet niet waar hij is.",
+     "En la subordinada el verbo va al final."
+    ]
+   ],
+   "related": [
+    "nl-subordinadas",
+    "nl-preguntas-w"
+   ]
+  },
+  {
+   "id": "nl-negacion-niet",
+   "title": "La negación con niet",
+   "level": "A1",
+   "summary": "Negar verbos, adjetivos y cosas concretas.",
+   "when": [
+    "{Niet} suele ir detrás del complemento definido y delante de adjetivos, preposiciones y participios.",
+    "No hace falta un verbo auxiliar como en inglés."
+   ],
+   "form": [
+    [
+     "Tras el complemento",
+     "{ik ken hem niet}"
+    ],
+    [
+     "Antes del adjetivo",
+     "{het is niet duur}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik weet het niet.",
+     "No lo sé."
+    ],
+    [
+     "De kamer is niet groot.",
+     "La habitación no es grande."
+    ],
+    [
+     "Wij gaan niet naar het strand.",
+     "No vamos a la playa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik niet weet het.",
+     "Ik weet het niet.",
+     "{Niet} no va delante del verbo conjugado."
+    ]
+   ],
+   "related": [
+    "nl-negacion-geen",
+    "nl-negacion-otros"
+   ]
+  },
+  {
+   "id": "nl-negacion-geen",
+   "title": "La negación con geen",
+   "level": "A1",
+   "summary": "Ningún, nada de.",
+   "when": [
+    "{Geen} niega sustantivos que llevarían {een} o ningún artículo.",
+    "Equivale a «no ... ningún» o «no ... nada de»."
+   ],
+   "form": [
+    [
+     "Con een",
+     "{een auto → geen auto}"
+    ],
+    [
+     "Sin artículo",
+     "{geld → geen geld}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik heb geen kleingeld.",
+     "No tengo suelto."
+    ],
+    [
+     "Er is geen melk meer.",
+     "Ya no queda leche."
+    ],
+    [
+     "Zij spreekt geen Frans.",
+     "No habla francés."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik heb niet een auto.",
+     "Ik heb geen auto.",
+     "«No ... un» se dice {geen}."
+    ]
+   ],
+   "related": [
+    "nl-negacion-niet",
+    "nl-er-hay"
+   ]
+  },
+  {
+   "id": "nl-negacion-otros",
+   "title": "Nunca, nada, nadie",
+   "level": "A2",
+   "summary": "Otras palabras negativas.",
+   "when": [
+    "{Nooit} (nunca), {niets} o {niks} (nada), {niemand} (nadie), {nergens} (en ningún sitio).",
+    "No se combinan con {niet}: basta una negación."
+   ],
+   "form": [
+    [
+     "Palabras",
+     "{nooit · niets · niemand · nergens · niet meer · nog niet}"
+    ],
+    [
+     "Contrarios",
+     "{altijd · iets · iemand · ergens}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ben daar nooit geweest.",
+     "Nunca he estado allí."
+    ],
+    [
+     "Niemand weet het.",
+     "Nadie lo sabe."
+    ],
+    [
+     "Ik kan mijn sleutels nergens vinden.",
+     "No encuentro las llaves por ningún sitio."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik zie niet niets.",
+     "Ik zie niets.",
+     "No se usa doble negación."
+    ]
+   ],
+   "related": [
+    "nl-negacion-niet",
+    "nl-negacion-geen"
+   ]
+  }
+ ]
+}

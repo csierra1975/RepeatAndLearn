@@ -4,13 +4,15 @@
    "es": "He trabajado dos años de dependiente.",
    "en": "I've worked for two years as a shop assistant.",
    "fr": "J'ai travaillé deux ans comme vendeur.",
-   "de": "Ich habe zwei Jahre als Verkäufer gearbeitet."
+   "de": "Ich habe zwei Jahre als Verkäufer gearbeitet.",
+   "nl": "Ik heb twee jaar als verkoper gewerkt."
   },
   {
    "es": "He trabajado diez años de cocinero.",
    "en": "I've worked for ten years as a cook.",
    "fr": "J'ai travaillé dix ans comme cuisinier.",
-   "de": "Ich habe zehn Jahre als Koch gearbeitet."
+   "de": "Ich habe zehn Jahre als Koch gearbeitet.",
+   "nl": "Ik heb tien jaar als kok gewerkt."
   }
  ],
  "p0011": [
@@ -18,7 +20,8 @@
    "es": "Estudié enfermería.",
    "en": "I studied nursing.",
    "fr": "J'ai fait des études d'infirmier.",
-   "de": "Ich habe Krankenpflege studiert."
+   "de": "Ich habe Krankenpflege studiert.",
+   "nl": "Ik heb verpleegkunde gestudeerd."
   }
  ],
  "p0020": [
@@ -26,13 +29,15 @@
    "es": "Puedo empezar mañana.",
    "en": "I can start tomorrow.",
    "fr": "Je peux commencer demain.",
-   "de": "Ich kann morgen anfangen."
+   "de": "Ich kann morgen anfangen.",
+   "nl": "Ik kan morgen beginnen."
   },
   {
    "es": "Puedo empezar el mes que viene.",
    "en": "I can start next month.",
    "fr": "Je peux commencer le mois prochain.",
-   "de": "Ich kann nächsten Monat anfangen."
+   "de": "Ich kann nächsten Monat anfangen.",
+   "nl": "Ik kan volgende maand beginnen."
   }
  ],
  "p0028": [
@@ -40,7 +45,8 @@
    "es": "Lo tendré listo el viernes.",
    "en": "I'll have it ready on Friday.",
    "fr": "Ce sera prêt vendredi.",
-   "de": "Ich habe es am Freitag fertig."
+   "de": "Ich habe es am Freitag fertig.",
+   "nl": "Vrijdag heb ik het klaar."
   }
  ],
  "p0031": [
@@ -48,7 +54,8 @@
    "es": "El ordenador no funciona.",
    "en": "The computer isn't working.",
    "fr": "L'ordinateur ne marche pas.",
-   "de": "Der Computer funktioniert nicht."
+   "de": "Der Computer funktioniert nicht.",
+   "nl": "De computer doet het niet."
   }
  ],
  "p0036": [
@@ -56,7 +63,8 @@
    "es": "Tenemos una reunión a las cuatro.",
    "en": "We have a meeting at four.",
    "fr": "Nous avons une réunion à quatre heures.",
-   "de": "Wir haben um vier Uhr eine Besprechung."
+   "de": "Wir haben um vier Uhr eine Besprechung.",
+   "nl": "We hebben om vier uur een vergadering."
   }
  ],
  "p0037": [
@@ -64,7 +72,8 @@
    "es": "¿Podemos adelantar la reunión?",
    "en": "Can we bring the meeting forward?",
    "fr": "Pouvons-nous avancer la réunion ?",
-   "de": "Können wir die Besprechung vorverlegen?"
+   "de": "Können wir die Besprechung vorverlegen?",
+   "nl": "Kunnen we de vergadering vervroegen?"
   }
  ],
  "p0047": [
@@ -72,7 +81,8 @@
    "es": "Adjunto mi currículum.",
    "en": "I'm attaching my CV.",
    "fr": "Je joins mon CV.",
-   "de": "Ich hänge meinen Lebenslauf an."
+   "de": "Ich hänge meinen Lebenslauf an.",
+   "nl": "Ik stuur mijn cv als bijlage mee."
   }
  ]
 }

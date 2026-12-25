@@ -4,7 +4,8 @@
    "es": "Soy Carlos, del banco.",
    "en": "This is Carlos, from the bank.",
    "fr": "C'est Carlos, de la banque.",
-   "de": "Hier ist Carlos von der Bank."
+   "de": "Hier ist Carlos von der Bank.",
+   "nl": "U spreekt met Carlos, van de bank."
   }
  ],
  "p0004": [
@@ -12,7 +13,8 @@
    "es": "¿Podría hablar con la señora García?",
    "en": "Could I speak to Mrs García?",
    "fr": "Pourrais-je parler à madame García ?",
-   "de": "Könnte ich mit Frau García sprechen?"
+   "de": "Könnte ich mit Frau García sprechen?",
+   "nl": "Mag ik mevrouw García spreken?"
   }
  ],
  "p0005": [
@@ -20,7 +22,8 @@
    "es": "¿Está Pablo?",
    "en": "Is Pablo there?",
    "fr": "Est-ce que Pablo est là ?",
-   "de": "Ist Pablo da?"
+   "de": "Ist Pablo da?",
+   "nl": "Is Pablo er?"
   }
  ],
  "p0013": [
@@ -28,7 +31,8 @@
    "es": "Dígale que llegaré tarde.",
    "en": "Tell them I'll be late.",
    "fr": "Dites-lui que j'arriverai en retard.",
-   "de": "Sagen Sie ihm, dass ich später komme."
+   "de": "Sagen Sie ihm, dass ich später komme.",
+   "nl": "Zeg hem dat ik later kom."
   }
  ],
  "p0015": [
@@ -36,7 +40,8 @@
    "es": "Volveré a llamar mañana.",
    "en": "I'll call back tomorrow.",
    "fr": "Je rappellerai demain.",
-   "de": "Ich rufe morgen noch einmal an."
+   "de": "Ich rufe morgen noch einmal an.",
+   "nl": "Ik bel morgen terug."
   }
  ],
  "p0024": [
@@ -44,7 +49,8 @@
    "es": "Llamo por un problema con mi línea.",
    "en": "I'm calling about a problem with my line.",
    "fr": "J'appelle à propos d'un problème de ligne.",
-   "de": "Ich rufe wegen eines Problems mit meinem Anschluss an."
+   "de": "Ich rufe wegen eines Problems mit meinem Anschluss an.",
+   "nl": "Ik bel over een probleem met mijn lijn."
   }
  ],
  "p0030": [
@@ -52,7 +58,8 @@
    "es": "Quisiera cambiar de compañía.",
    "en": "I'd like to change provider.",
    "fr": "Je voudrais changer d'opérateur.",
-   "de": "Ich möchte den Anbieter wechseln."
+   "de": "Ich möchte den Anbieter wechseln.",
+   "nl": "Ik wil van provider veranderen."
   }
  ],
  "p0036": [
@@ -60,7 +67,8 @@
    "es": "¿Me deja su teléfono?",
    "en": "Can I borrow your phone?",
    "fr": "Vous me prêtez votre téléphone ?",
-   "de": "Können Sie mir Ihr Telefon leihen?"
+   "de": "Können Sie mir Ihr Telefon leihen?",
+   "nl": "Mag ik je telefoon even lenen?"
   }
  ],
  "p0038": [
@@ -68,7 +76,8 @@
    "es": "El móvil va muy lento.",
    "en": "The phone is very slow.",
    "fr": "Le portable est très lent.",
-   "de": "Das Handy ist sehr langsam."
+   "de": "Das Handy ist sehr langsam.",
+   "nl": "De telefoon is erg traag."
   }
  ],
  "p0043": [
@@ -76,7 +85,8 @@
    "es": "He olvidado mi usuario.",
    "en": "I've forgotten my username.",
    "fr": "J'ai oublié mon identifiant.",
-   "de": "Ich habe meinen Benutzernamen vergessen."
+   "de": "Ich habe meinen Benutzernamen vergessen.",
+   "nl": "Ik ben mijn gebruikersnaam vergeten."
   }
  ]
 }

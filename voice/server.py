@@ -26,6 +26,7 @@ VOICES = {
     "en": os.environ.get("VOICE_EN", "en_GB-cori-medium"),
     "de": os.environ.get("VOICE_DE", "de_DE-thorsten-medium"),
     "fr": os.environ.get("VOICE_FR", "fr_FR-siwis-medium"),
+    "nl": os.environ.get("VOICE_NL", "nl_NL-pim-medium"),
 }
 # Said without a sentence around them, single words come out badly pronounced, as if by a foreigner: these
 # voices have only learned from whole sentences. So they are said after this one, which is then cut off.

@@ -5,20 +5,23 @@
    "es": "Llegar al hotel",
    "en": "Arriving at the hotel",
    "fr": "Arriver à l'hôtel",
-   "de": "Im Hotel ankommen"
+   "de": "Im Hotel ankommen",
+   "nl": "Aankomen in het hotel"
   },
   "roles": {
    "a": {
     "es": "Huésped",
     "en": "Guest",
     "fr": "Client",
-    "de": "Gast"
+    "de": "Gast",
+    "nl": "Gast"
    },
    "b": {
     "es": "Recepcionista",
     "en": "Receptionist",
     "fr": "Réceptionniste",
-    "de": "Empfang"
+    "de": "Empfang",
+    "nl": "Receptionist"
    }
   },
   "lines": [
@@ -27,63 +30,72 @@
     "es": "Buenas tardes. ¿En qué puedo ayudarle?",
     "en": "Good afternoon. How can I help you?",
     "fr": "Bonjour. Que puis-je faire pour vous ?",
-    "de": "Guten Tag. Wie kann ich Ihnen helfen?"
+    "de": "Guten Tag. Wie kann ich Ihnen helfen?",
+    "nl": "Goedemiddag. Waarmee kan ik u helpen?"
    },
    {
     "who": "a",
     "es": "Tengo una reserva a nombre de Martín.",
     "en": "I have a booking under the name Martín.",
     "fr": "J'ai une réservation au nom de Martín.",
-    "de": "Ich habe eine Reservierung auf den Namen Martín."
+    "de": "Ich habe eine Reservierung auf den Namen Martín.",
+    "nl": "Ik heb een reservering op naam van Martín."
    },
    {
     "who": "b",
     "es": "¿Me deja su pasaporte, por favor?",
     "en": "May I have your passport, please?",
     "fr": "Votre passeport, s'il vous plaît ?",
-    "de": "Darf ich bitte Ihren Pass sehen?"
+    "de": "Darf ich bitte Ihren Pass sehen?",
+    "nl": "Mag ik uw paspoort, alstublieft?"
    },
    {
     "who": "a",
     "es": "Aquí tiene mi carné de identidad.",
     "en": "Here's my identity card.",
     "fr": "Voici ma carte d'identité.",
-    "de": "Hier ist mein Personalausweis."
+    "de": "Hier ist mein Personalausweis.",
+    "nl": "Hier is mijn identiteitskaart."
    },
    {
     "who": "b",
     "es": "Muy bien. Su habitación es la 214, en la segunda planta.",
     "en": "Very good. Your room is 214, on the second floor.",
     "fr": "Très bien. Vous avez la chambre 214, au deuxième étage.",
-    "de": "Sehr gut. Ihr Zimmer ist die 214, im zweiten Stock."
+    "de": "Sehr gut. Ihr Zimmer ist die 214, im zweiten Stock.",
+    "nl": "Prima. Uw kamer is 214, op de tweede verdieping."
    },
    {
     "who": "a",
     "es": "¿A qué hora se sirve el desayuno?",
     "en": "What time is breakfast served?",
     "fr": "À quelle heure est servi le petit-déjeuner ?",
-    "de": "Um wie viel Uhr gibt es Frühstück?"
+    "de": "Um wie viel Uhr gibt es Frühstück?",
+    "nl": "Hoe laat is het ontbijt?"
    },
    {
     "who": "b",
     "es": "De siete a diez, en el comedor.",
     "en": "From seven to ten, in the dining room.",
     "fr": "De sept à dix heures, dans la salle à manger.",
-    "de": "Von sieben bis zehn, im Speisesaal."
+    "de": "Von sieben bis zehn, im Speisesaal.",
+    "nl": "Van zeven tot tien, in de ontbijtzaal."
    },
    {
     "who": "a",
     "es": "¿Cuál es la contraseña del wifi?",
     "en": "What's the wifi password?",
     "fr": "Quel est le mot de passe du wifi ?",
-    "de": "Wie lautet das WLAN-Passwort?"
+    "de": "Wie lautet das WLAN-Passwort?",
+    "nl": "Wat is het wifiwachtwoord?"
    },
    {
     "who": "b",
     "es": "Está escrita en la tarjeta de la llave.",
     "en": "It's written on your key card.",
     "fr": "Il est écrit sur la carte de la clé.",
-    "de": "Es steht auf der Schlüsselkarte."
+    "de": "Es steht auf der Schlüsselkarte.",
+    "nl": "Dat staat op de kaart van uw sleutel."
    }
   ]
  },
@@ -93,20 +105,23 @@
    "es": "Algo no funciona",
    "en": "Something isn't working",
    "fr": "Quelque chose ne marche pas",
-   "de": "Etwas funktioniert nicht"
+   "de": "Etwas funktioniert nicht",
+   "nl": "Er doet iets het niet"
   },
   "roles": {
    "a": {
     "es": "Huésped",
     "en": "Guest",
     "fr": "Client",
-    "de": "Gast"
+    "de": "Gast",
+    "nl": "Gast"
    },
    "b": {
     "es": "Recepcionista",
     "en": "Receptionist",
     "fr": "Réceptionniste",
-    "de": "Empfang"
+    "de": "Empfang",
+    "nl": "Receptionist"
    }
   },
   "lines": [
@@ -115,49 +130,56 @@
     "es": "Perdone, no sale agua caliente.",
     "en": "Excuse me, there's no hot water.",
     "fr": "Excusez-moi, il n'y a pas d'eau chaude.",
-    "de": "Entschuldigung, es kommt kein warmes Wasser."
+    "de": "Entschuldigung, es kommt kein warmes Wasser.",
+    "nl": "Pardon, er is geen warm water."
    },
    {
     "who": "b",
     "es": "Lo siento. Ahora mismo subimos a verlo.",
     "en": "I'm sorry. We'll come up and check right away.",
     "fr": "Je suis désolé. Nous montons voir tout de suite.",
-    "de": "Das tut mir leid. Wir kommen sofort hoch und sehen es uns an."
+    "de": "Das tut mir leid. Wir kommen sofort hoch und sehen es uns an.",
+    "nl": "Het spijt me. We komen meteen kijken."
    },
    {
     "who": "a",
     "es": "Y falta papel higiénico.",
     "en": "And there's no toilet paper.",
     "fr": "Et il n'y a plus de papier toilette.",
-    "de": "Und es fehlt Toilettenpapier."
+    "de": "Und es fehlt Toilettenpapier.",
+    "nl": "En er is ook geen wc-papier."
    },
    {
     "who": "b",
     "es": "Se lo llevamos también. ¿Algo más?",
     "en": "We'll bring that too. Anything else?",
     "fr": "Nous vous en apportons aussi. Autre chose ?",
-    "de": "Das bringen wir auch mit. Sonst noch etwas?"
+    "de": "Das bringen wir auch mit. Sonst noch etwas?",
+    "nl": "Dat brengen we ook. Verder nog iets?"
    },
    {
     "who": "a",
     "es": "Hay demasiado ruido. ¿Nos pueden cambiar de habitación?",
     "en": "It's too noisy. Can we change rooms?",
     "fr": "Il y a trop de bruit. Pouvons-nous changer de chambre ?",
-    "de": "Es ist zu laut. Können Sie uns ein anderes Zimmer geben?"
+    "de": "Es ist zu laut. Können Sie uns ein anderes Zimmer geben?",
+    "nl": "Er is te veel lawaai. Kunnen we van kamer wisselen?"
    },
    {
     "who": "b",
     "es": "Claro. Tenemos una libre en la cuarta planta.",
     "en": "Of course. We have a free one on the fourth floor.",
     "fr": "Bien sûr. Nous en avons une libre au quatrième étage.",
-    "de": "Natürlich. Wir haben eines im vierten Stock frei."
+    "de": "Natürlich. Wir haben eines im vierten Stock frei.",
+    "nl": "Natuurlijk. We hebben er een vrij op de vierde verdieping."
    },
    {
     "who": "a",
     "es": "Muchas gracias.",
     "en": "Thank you very much.",
     "fr": "Merci beaucoup.",
-    "de": "Vielen Dank."
+    "de": "Vielen Dank.",
+    "nl": "Heel erg bedankt."
    }
   ]
  }

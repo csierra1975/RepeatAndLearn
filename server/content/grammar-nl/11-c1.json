@@ -1,0 +1,279 @@
+{
+ "id": "c1",
+ "name": "Nivel avanzado (C1)",
+ "summary": "La lengua formal y los matices",
+ "topics": [
+  {
+   "id": "nl-particulas",
+   "title": "Las partículas modales",
+   "level": "C1",
+   "summary": "maar, even, toch, wel, hoor.",
+   "when": [
+    "No cambian el contenido, sino el tono: suavizan, insisten o dan confianza.",
+    "{Maar} invita, {even} quita importancia, {toch} busca confirmación, {hoor} tranquiliza."
+   ],
+   "form": [
+    [
+     "Suavizar",
+     "{kom maar · wacht even}"
+    ],
+    [
+     "Insistir",
+     "{dat weet je toch? · ik kom wel}"
+    ]
+   ],
+   "examples": [
+    [
+     "Kom maar binnen.",
+     "Pasa, pasa."
+    ],
+    [
+     "Je komt toch ook?",
+     "Vienes tú también, ¿no?"
+    ],
+    [
+     "Het geeft niet, hoor.",
+     "No pasa nada, de verdad."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Wacht, alsjeblieft, nu.",
+     "Wacht even.",
+     "{Even} es lo natural para pedir un momento."
+    ]
+   ],
+   "related": [
+    "nl-cortesia",
+    "nl-imperativo"
+   ]
+  },
+  {
+   "id": "nl-nominalizacion",
+   "title": "El estilo nominal",
+   "level": "C1",
+   "summary": "het + infinitivo y palabras en -ing.",
+   "when": [
+    "Un infinitivo con {het} funciona como sustantivo.",
+    "Muchos sustantivos formales acaban en {-ing} y llevan {de}."
+   ],
+   "form": [
+    [
+     "Infinitivo",
+     "{het roken · bij het oversteken}"
+    ],
+    [
+     "-ing",
+     "{de verbetering · de beslissing}"
+    ]
+   ],
+   "examples": [
+    [
+     "Het roken is hier verboden.",
+     "Está prohibido fumar aquí."
+    ],
+    [
+     "Bij het verlaten van de trein kunt u uitchecken.",
+     "Al bajar del tren puede validar la salida."
+    ],
+    [
+     "De verbouwing van het station duurt lang.",
+     "La reforma de la estación dura mucho."
+    ]
+   ],
+   "mistakes": [
+    [
+     "De roken is slecht.",
+     "Het roken is slecht.",
+     "El infinitivo sustantivado es {het}."
+    ]
+   ],
+   "related": [
+    "nl-articulos",
+    "nl-pasiva"
+   ]
+  },
+  {
+   "id": "nl-pasiva-impersonal",
+   "title": "La pasiva impersonal",
+   "level": "C1",
+   "summary": "er wordt ...",
+   "when": [
+    "{Er wordt} + participio habla de una actividad sin decir quién la hace.",
+    "En español suele ser una tercera persona del plural o un «se»."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{er wordt gedanst}"
+    ],
+    [
+     "Pasado",
+     "{er werd gelachen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Er wordt veel gefietst in Nederland.",
+     "En los Países Bajos se va mucho en bici."
+    ],
+    [
+     "Er werd op de deur geklopt.",
+     "Llamaron a la puerta."
+    ],
+    [
+     "Hier wordt niet gerookt.",
+     "Aquí no se fuma."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Het wordt gedanst.",
+     "Er wordt gedanst.",
+     "La pasiva sin sujeto usa {er}."
+    ]
+   ],
+   "related": [
+    "nl-pasiva",
+    "nl-er-futuro"
+   ]
+  },
+  {
+   "id": "nl-perfecto-modales",
+   "title": "El perfecto con dos infinitivos",
+   "level": "C1",
+   "summary": "heb moeten werken.",
+   "when": [
+    "Un modal, {laten, zien} u {horen} con otro verbo forman el perfecto con dos infinitivos, sin participio.",
+    "Van al final de la oración."
+   ],
+   "form": [
+    [
+     "Modal",
+     "{ik heb moeten wachten}"
+    ],
+    [
+     "laten",
+     "{ik heb mijn fiets laten maken}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik heb de hele dag moeten werken.",
+     "He tenido que trabajar todo el día."
+    ],
+    [
+     "We hebben hem horen zingen.",
+     "Le hemos oído cantar."
+    ],
+    [
+     "Zij heeft haar auto laten wassen.",
+     "Ha llevado a lavar el coche."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik heb gemoeten werken.",
+     "Ik heb moeten werken.",
+     "No se usa el participio."
+    ]
+   ],
+   "related": [
+    "nl-laten",
+    "nl-perfecto-hebben",
+    "nl-parentesis"
+   ]
+  },
+  {
+   "id": "nl-er-futuro",
+   "title": "Los usos de er juntos",
+   "level": "C1",
+   "summary": "er como sujeto provisional.",
+   "when": [
+    "Con un sujeto indefinido, {er} ocupa su lugar y el sujeto va después.",
+    "Una oración puede juntar dos usos en un solo {er}."
+   ],
+   "form": [
+    [
+     "Provisional",
+     "{Er staat iemand buiten.}"
+    ],
+    [
+     "Combinado",
+     "{Er zijn er twee.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Er komt morgen een man de verwarming repareren.",
+     "Mañana viene un hombre a arreglar la calefacción."
+    ],
+    [
+     "Er is niemand die het weet.",
+     "No hay nadie que lo sepa."
+    ],
+    [
+     "Er wordt over gesproken.",
+     "Se habla de ello."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Iemand is buiten. (para anunciarlo)",
+     "Er is iemand buiten.",
+     "Un sujeto indefinido pide {er}."
+    ]
+   ],
+   "related": [
+    "nl-er-hay",
+    "nl-er-preposicion",
+    "nl-pasiva-impersonal"
+   ]
+  },
+  {
+   "id": "nl-registro",
+   "title": "Formal e informal",
+   "level": "C1",
+   "summary": "Cómo cambia según con quién y dónde.",
+   "when": [
+    "En correos formales se usa {u}, {geachte} y {met vriendelijke groet}.",
+    "Entre amigos, {hoi}, {groetjes} y muchas partículas."
+   ],
+   "form": [
+    [
+     "Formal",
+     "{Geachte heer, mevrouw · Met vriendelijke groet}"
+    ],
+    [
+     "Informal",
+     "{Hoi · Groetjes · Doei}"
+    ]
+   ],
+   "examples": [
+    [
+     "Geachte mevrouw, hierbij stuur ik u mijn cv.",
+     "Estimada señora: le envío mi currículum."
+    ],
+    [
+     "Ik zou u willen verzoeken te reageren.",
+     "Le ruego que responda."
+    ],
+    [
+     "Hoi, alles goed?",
+     "Hola, ¿qué tal?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Geachte, hoi!",
+     "Geachte heer, mevrouw,",
+     "No se mezclan los dos registros."
+    ]
+   ],
+   "related": [
+    "nl-cortesia",
+    "nl-particulas"
+   ]
+  }
+ ]
+}

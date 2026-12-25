@@ -4,13 +4,15 @@
    "es": "¿Tiene algo para el dolor de muelas?",
    "en": "Do you have anything for toothache?",
    "fr": "Avez-vous quelque chose contre le mal de dents ?",
-   "de": "Haben Sie etwas gegen Zahnschmerzen?"
+   "de": "Haben Sie etwas gegen Zahnschmerzen?",
+   "nl": "Hebt u iets tegen kiespijn?"
   },
   {
    "es": "¿Tiene algo para el dolor de garganta?",
    "en": "Do you have anything for a sore throat?",
    "fr": "Avez-vous quelque chose contre le mal de gorge ?",
-   "de": "Haben Sie etwas gegen Halsschmerzen?"
+   "de": "Haben Sie etwas gegen Halsschmerzen?",
+   "nl": "Hebt u iets tegen keelpijn?"
   }
  ],
  "p0002": [
@@ -18,13 +20,15 @@
    "es": "Necesito algo para la fiebre.",
    "en": "I need something for a fever.",
    "fr": "J'ai besoin de quelque chose contre la fièvre.",
-   "de": "Ich brauche etwas gegen Fieber."
+   "de": "Ich brauche etwas gegen Fieber.",
+   "nl": "Ik heb iets nodig tegen de koorts."
   },
   {
    "es": "Necesito algo para la diarrea.",
    "en": "I need something for diarrhoea.",
    "fr": "J'ai besoin de quelque chose contre la diarrhée.",
-   "de": "Ich brauche etwas gegen Durchfall."
+   "de": "Ich brauche etwas gegen Durchfall.",
+   "nl": "Ik heb iets nodig tegen diarree."
   }
  ],
  "p0008": [
@@ -32,7 +36,8 @@
    "es": "Tengo una ampolla en la mano.",
    "en": "I have a blister on my hand.",
    "fr": "J'ai une ampoule à la main.",
-   "de": "Ich habe eine Blase an der Hand."
+   "de": "Ich habe eine Blase an der Hand.",
+   "nl": "Ik heb een blaar op mijn hand."
   }
  ],
  "p0009": [
@@ -40,7 +45,8 @@
    "es": "Me he cortado la mano.",
    "en": "I've cut my hand.",
    "fr": "Je me suis coupé la main.",
-   "de": "Ich habe mir in die Hand geschnitten."
+   "de": "Ich habe mir in die Hand geschnitten.",
+   "nl": "Ik heb in mijn hand gesneden."
   }
  ],
  "p0011": [
@@ -48,7 +54,8 @@
    "es": "Es para mi hija de dos años.",
    "en": "It's for my two-year-old daughter.",
    "fr": "C'est pour ma fille de deux ans.",
-   "de": "Es ist für meine zweijährige Tochter."
+   "de": "Es ist für meine zweijährige Tochter.",
+   "nl": "Het is voor mijn dochter van twee."
   }
  ],
  "p0023": [
@@ -56,7 +63,8 @@
    "es": "Dos veces al día, antes de las comidas.",
    "en": "Twice a day, before meals.",
    "fr": "Deux fois par jour, avant les repas.",
-   "de": "Zweimal täglich, vor dem Essen."
+   "de": "Zweimal täglich, vor dem Essen.",
+   "nl": "Twee keer per dag, voor het eten."
   }
  ],
  "p0027": [
@@ -64,7 +72,8 @@
    "es": "Aplíquese la crema tres veces al día.",
    "en": "Apply the cream three times a day.",
    "fr": "Appliquez la crème trois fois par jour.",
-   "de": "Tragen Sie die Creme dreimal täglich auf."
+   "de": "Tragen Sie die Creme dreimal täglich auf.",
+   "nl": "Smeer de crème drie keer per dag."
   }
  ],
  "p0028": [
@@ -72,7 +81,8 @@
    "es": "No tome más de dos al día.",
    "en": "Don't take more than two a day.",
    "fr": "N'en prenez pas plus de deux par jour.",
-   "de": "Nehmen Sie nicht mehr als zwei am Tag."
+   "de": "Nehmen Sie nicht mehr als zwei am Tag.",
+   "nl": "Neem er niet meer dan twee per dag."
   }
  ],
  "p0033": [
@@ -80,7 +90,8 @@
    "es": "Una caja de aspirinas.",
    "en": "A box of aspirin.",
    "fr": "Une boîte d'aspirine.",
-   "de": "Eine Schachtel Aspirin."
+   "de": "Eine Schachtel Aspirin.",
+   "nl": "Een doosje aspirines."
   }
  ],
  "p0031": [
@@ -88,7 +99,8 @@
    "es": "¿Puedo tomarlo con leche?",
    "en": "Can I take it with milk?",
    "fr": "Puis-je le prendre avec du lait ?",
-   "de": "Kann ich es zusammen mit Milch nehmen?"
+   "de": "Kann ich es zusammen mit Milch nehmen?",
+   "nl": "Mag ik er melk bij drinken?"
   }
  ]
 }

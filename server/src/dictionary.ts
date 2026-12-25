@@ -3,6 +3,7 @@ import { mkdir, open, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { DatabaseSync } from 'node:sqlite';
 import { frenchBaseForms, isPlainlyForm } from './french.js';
+import { dutchBaseForms } from './dutch.js';
 import { germanBaseForms } from './german.js';
 
 export interface Meaning {
@@ -25,7 +26,8 @@ export interface Dictionary {
 /** Without a dictionary every word is left to the translator. */
 export const noDictionary: Dictionary = { lookup: async () => null };
 
-const PAIRS = ['es-en', 'en-es', 'es-de', 'de-es', 'en-de', 'de-en', 'es-fr', 'fr-es', 'en-fr', 'fr-en', 'de-fr', 'fr-de'];
+const PAIRS = ['es-en', 'en-es', 'es-de', 'de-es', 'en-de', 'de-en', 'es-fr', 'fr-es', 'en-fr', 'fr-en', 'de-fr', 'fr-de',
+  'es-nl', 'nl-es', 'en-nl', 'nl-en', 'fr-nl', 'nl-fr', 'de-nl', 'nl-de'];
 const PARTS: Record<string, string> = {
   Noun: 'nombre',
   Verb: 'verbo',
@@ -178,7 +180,7 @@ export function wikdictDictionary(dir: string, source = 'https://download.wikdic
       }
       const lower = word.toLocaleLowerCase(from);
       const spellings = [word, lower, lower.charAt(0).toLocaleUpperCase(from) + lower.slice(1)];
-      const forms = from === 'en' ? baseForms(word) : from === 'fr' ? frenchBaseForms(word) : from === 'de' ? germanBaseForms(word) : [];
+      const forms = from === 'en' ? baseForms(word) : from === 'fr' ? frenchBaseForms(word) : from === 'de' ? germanBaseForms(word) : from === 'nl' ? dutchBaseForms(word) : [];
       const candidates = from === 'fr' && isPlainlyForm(word) ? [...forms, ...spellings] : [...spellings, ...forms];
       let weak: Entry | null = null;
       // A doubtful entry for the word as written («leaves») gives way to a good one for its base form.

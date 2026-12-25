@@ -13,7 +13,8 @@
         "es": "Quería pedir cita con el médico.",
         "en": "I'd like to make an appointment with the doctor.",
         "fr": "Je voudrais prendre rendez-vous avec le médecin.",
-        "de": "Ich möchte einen Termin beim Arzt vereinbaren."
+        "de": "Ich möchte einen Termin beim Arzt vereinbaren.",
+        "nl": "Ik wil graag een afspraak maken bij de dokter."
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "¿Me puede dar hora para mañana?",
         "en": "Could I get an appointment for tomorrow?",
         "fr": "Pouvez-vous me donner un rendez-vous pour demain ?",
-        "de": "Können Sie mir einen Termin für morgen geben?"
+        "de": "Können Sie mir einen Termin für morgen geben?",
+        "nl": "Kan ik morgen terecht?"
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "Es bastante urgente.",
         "en": "It's quite urgent.",
         "fr": "C'est assez urgent.",
-        "de": "Es ist ziemlich dringend."
+        "de": "Es ist ziemlich dringend.",
+        "nl": "Het is nogal dringend."
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "¿Tienen algo por la tarde?",
         "en": "Do you have anything in the afternoon?",
         "fr": "Avez-vous quelque chose l'après-midi ?",
-        "de": "Haben Sie am Nachmittag etwas frei?"
+        "de": "Haben Sie am Nachmittag etwas frei?",
+        "nl": "Hebt u 's middags iets vrij?"
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "El jueves a las diez y media me viene bien.",
         "en": "Thursday at half past ten suits me.",
         "fr": "Jeudi à dix heures et demie, ça me va.",
-        "de": "Donnerstag um halb elf passt mir gut."
+        "de": "Donnerstag um halb elf passt mir gut.",
+        "nl": "Donderdag om half elf komt goed uit."
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "A esa hora no puedo.",
         "en": "I can't make that time.",
         "fr": "Je ne peux pas à cette heure-là.",
-        "de": "Um diese Zeit kann ich nicht."
+        "de": "Um diese Zeit kann ich nicht.",
+        "nl": "Op dat tijdstip kan ik niet."
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "Necesito cambiar la cita.",
         "en": "I need to change my appointment.",
         "fr": "Je dois changer mon rendez-vous.",
-        "de": "Ich muss den Termin verschieben."
+        "de": "Ich muss den Termin verschieben.",
+        "nl": "Ik moet mijn afspraak verzetten."
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "Quiero anular mi cita.",
         "en": "I'd like to cancel my appointment.",
         "fr": "Je voudrais annuler mon rendez-vous.",
-        "de": "Ich möchte meinen Termin absagen."
+        "de": "Ich möchte meinen Termin absagen.",
+        "nl": "Ik wil mijn afspraak afzeggen."
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Es la primera vez que viene?",
         "en": "Is this your first visit?",
         "fr": "C'est la première fois que vous venez ?",
-        "de": "Sind Sie zum ersten Mal hier?"
+        "de": "Sind Sie zum ersten Mal hier?",
+        "nl": "Is dit uw eerste bezoek?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "¿Tiene seguro médico?",
         "en": "Do you have health insurance?",
         "fr": "Avez-vous une assurance maladie ?",
-        "de": "Sind Sie krankenversichert?"
+        "de": "Sind Sie krankenversichert?",
+        "nl": "Hebt u een zorgverzekering?"
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "Tengo cita a las cinco.",
         "en": "I have an appointment at five.",
         "fr": "J'ai rendez-vous à cinq heures.",
-        "de": "Ich habe um fünf Uhr einen Termin."
+        "de": "Ich habe um fünf Uhr einen Termin.",
+        "nl": "Ik heb om vijf uur een afspraak."
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "Siéntese en la sala de espera.",
         "en": "Please take a seat in the waiting room.",
         "fr": "Asseyez-vous dans la salle d'attente.",
-        "de": "Nehmen Sie im Wartezimmer Platz."
+        "de": "Nehmen Sie im Wartezimmer Platz.",
+        "nl": "Neemt u plaats in de wachtkamer."
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "¿Qué le pasa?",
         "en": "What seems to be the problem?",
         "fr": "Qu'est-ce qui vous arrive ?",
-        "de": "Was fehlt Ihnen?"
+        "de": "Was fehlt Ihnen?",
+        "nl": "Wat zijn uw klachten?"
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "No me encuentro bien.",
         "en": "I don't feel well.",
         "fr": "Je ne me sens pas bien.",
-        "de": "Mir geht es nicht gut."
+        "de": "Mir geht es nicht gut.",
+        "nl": "Ik voel me niet goed."
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "Me duele la cabeza.",
         "en": "I've got a headache.",
         "fr": "J'ai mal à la tête.",
-        "de": "Ich habe Kopfschmerzen."
+        "de": "Ich habe Kopfschmerzen.",
+        "nl": "Ik heb hoofdpijn."
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Me duele mucho el estómago.",
         "en": "I've got a bad stomach ache.",
         "fr": "J'ai très mal au ventre.",
-        "de": "Ich habe starke Magenschmerzen."
+        "de": "Ich habe starke Magenschmerzen.",
+        "nl": "Ik heb erge buikpijn."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Me duele la garganta al tragar.",
         "en": "My throat hurts when I swallow.",
         "fr": "J'ai mal à la gorge quand j'avale.",
-        "de": "Ich habe Halsschmerzen beim Schlucken."
+        "de": "Ich habe Halsschmerzen beim Schlucken.",
+        "nl": "Mijn keel doet pijn als ik slik."
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Tengo un dolor en la espalda.",
         "en": "I have a pain in my back.",
         "fr": "J'ai une douleur dans le dos.",
-        "de": "Ich habe Schmerzen im Rücken."
+        "de": "Ich habe Schmerzen im Rücken.",
+        "nl": "Ik heb pijn in mijn rug."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "Tengo fiebre desde ayer.",
         "en": "I've had a temperature since yesterday.",
         "fr": "J'ai de la fièvre depuis hier.",
-        "de": "Ich habe seit gestern Fieber."
+        "de": "Ich habe seit gestern Fieber.",
+        "nl": "Ik heb sinds gisteren koorts."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Tengo tos y mocos.",
         "en": "I've got a cough and a runny nose.",
         "fr": "Je tousse et j'ai le nez qui coule.",
-        "de": "Ich habe Husten und Schnupfen."
+        "de": "Ich habe Husten und Schnupfen.",
+        "nl": "Ik heb hoest en een loopneus."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "Estoy muy resfriado.",
         "en": "I've got a bad cold.",
         "fr": "J'ai un gros rhume.",
-        "de": "Ich bin stark erkältet."
+        "de": "Ich bin stark erkältet.",
+        "nl": "Ik ben erg verkouden."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "Tengo náuseas.",
         "en": "I feel nauseous.",
         "fr": "J'ai des nausées.",
-        "de": "Mir ist übel."
+        "de": "Mir ist übel.",
+        "nl": "Ik ben misselijk."
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "He vomitado dos veces.",
         "en": "I've been sick twice.",
         "fr": "J'ai vomi deux fois.",
-        "de": "Ich habe mich zweimal übergeben."
+        "de": "Ich habe mich zweimal übergeben.",
+        "nl": "Ik heb twee keer overgegeven."
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "Tengo diarrea.",
         "en": "I've got diarrhoea.",
         "fr": "J'ai la diarrhée.",
-        "de": "Ich habe Durchfall."
+        "de": "Ich habe Durchfall.",
+        "nl": "Ik heb diarree."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "Me mareo cuando me levanto.",
         "en": "I feel dizzy when I stand up.",
         "fr": "J'ai la tête qui tourne quand je me lève.",
-        "de": "Mir wird schwindelig, wenn ich aufstehe."
+        "de": "Mir wird schwindelig, wenn ich aufstehe.",
+        "nl": "Ik word duizelig als ik opsta."
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "No puedo dormir.",
         "en": "I can't sleep.",
         "fr": "Je n'arrive pas à dormir.",
-        "de": "Ich kann nicht schlafen."
+        "de": "Ich kann nicht schlafen.",
+        "nl": "Ik kan niet slapen."
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "Me ha salido un sarpullido.",
         "en": "I've come out in a rash.",
         "fr": "J'ai des boutons qui sont apparus.",
-        "de": "Ich habe einen Ausschlag bekommen."
+        "de": "Ich habe einen Ausschlag bekommen.",
+        "nl": "Ik heb huiduitslag gekregen."
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "Me he torcido el tobillo.",
         "en": "I've twisted my ankle.",
         "fr": "Je me suis tordu la cheville.",
-        "de": "Ich habe mir den Knöchel verstaucht."
+        "de": "Ich habe mir den Knöchel verstaucht.",
+        "nl": "Ik heb mijn enkel verzwikt."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "Me cuesta respirar.",
         "en": "I'm having trouble breathing.",
         "fr": "J'ai du mal à respirer.",
-        "de": "Ich bekomme schwer Luft."
+        "de": "Ich bekomme schwer Luft.",
+        "nl": "Ik heb moeite met ademen."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "¿Desde cuándo le pasa?",
         "en": "How long have you had this?",
         "fr": "Depuis quand avez-vous cela ?",
-        "de": "Seit wann haben Sie das?"
+        "de": "Seit wann haben Sie das?",
+        "nl": "Hoe lang hebt u dit al?"
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "¿Dónde le duele exactamente?",
         "en": "Where exactly does it hurt?",
         "fr": "Où avez-vous mal exactement ?",
-        "de": "Wo genau tut es weh?"
+        "de": "Wo genau tut es weh?",
+        "nl": "Waar doet het precies pijn?"
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "¿Es un dolor constante o va y viene?",
         "en": "Is the pain constant or does it come and go?",
         "fr": "Est-ce que la douleur est constante ou est-ce qu'elle va et vient ?",
-        "de": "Ist der Schmerz ständig da oder kommt und geht er?"
+        "de": "Ist der Schmerz ständig da oder kommt und geht er?",
+        "nl": "Is de pijn constant of komt en gaat het?"
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "¿Tiene alguna alergia?",
         "en": "Do you have any allergies?",
         "fr": "Avez-vous des allergies ?",
-        "de": "Haben Sie eine Allergie?"
+        "de": "Haben Sie eine Allergie?",
+        "nl": "Bent u ergens allergisch voor?"
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "Soy alérgico a la penicilina.",
         "en": "I'm allergic to penicillin.",
         "fr": "Je suis allergique à la pénicilline.",
-        "de": "Ich bin allergisch gegen Penicillin."
+        "de": "Ich bin allergisch gegen Penicillin.",
+        "nl": "Ik ben allergisch voor penicilline."
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "¿Toma algún medicamento?",
         "en": "Are you taking any medication?",
         "fr": "Prenez-vous des médicaments ?",
-        "de": "Nehmen Sie Medikamente?"
+        "de": "Nehmen Sie Medikamente?",
+        "nl": "Gebruikt u medicijnen?"
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "Tomo pastillas para la tensión.",
         "en": "I take tablets for my blood pressure.",
         "fr": "Je prends des comprimés pour la tension.",
-        "de": "Ich nehme Tabletten gegen Bluthochdruck."
+        "de": "Ich nehme Tabletten gegen Bluthochdruck.",
+        "nl": "Ik slik pillen voor mijn bloeddruk."
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "Soy diabético.",
         "en": "I'm diabetic.",
         "fr": "Je suis diabétique.",
-        "de": "Ich bin Diabetiker."
+        "de": "Ich bin Diabetiker.",
+        "nl": "Ik heb suikerziekte."
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Estoy embarazada.",
         "en": "I'm pregnant.",
         "fr": "Je suis enceinte.",
-        "de": "Ich bin schwanger."
+        "de": "Ich bin schwanger.",
+        "nl": "Ik ben zwanger."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "Respire hondo.",
         "en": "Take a deep breath.",
         "fr": "Respirez profondément.",
-        "de": "Atmen Sie tief ein."
+        "de": "Atmen Sie tief ein.",
+        "nl": "Haal diep adem."
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Abra la boca.",
         "en": "Open your mouth.",
         "fr": "Ouvrez la bouche.",
-        "de": "Machen Sie den Mund auf."
+        "de": "Machen Sie den Mund auf.",
+        "nl": "Doe uw mond open."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "Túmbese en la camilla.",
         "en": "Lie down on the couch.",
         "fr": "Allongez-vous sur la table d'examen.",
-        "de": "Legen Sie sich auf die Liege."
+        "de": "Legen Sie sich auf die Liege.",
+        "nl": "Ga op de onderzoeksbank liggen."
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Le voy a tomar la tensión.",
         "en": "I'm going to take your blood pressure.",
         "fr": "Je vais vous prendre la tension.",
-        "de": "Ich messe Ihren Blutdruck."
+        "de": "Ich messe Ihren Blutdruck.",
+        "nl": "Ik ga uw bloeddruk meten."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "¿Es grave?",
         "en": "Is it serious?",
         "fr": "C'est grave ?",
-        "de": "Ist es schlimm?"
+        "de": "Ist es schlimm?",
+        "nl": "Is het ernstig?"
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "No es nada grave.",
         "en": "It's nothing serious.",
         "fr": "Ce n'est rien de grave.",
-        "de": "Es ist nichts Schlimmes."
+        "de": "Es ist nichts Schlimmes.",
+        "nl": "Het is niets ernstigs."
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "Tiene una infección.",
         "en": "You have an infection.",
         "fr": "Vous avez une infection.",
-        "de": "Sie haben eine Infektion."
+        "de": "Sie haben eine Infektion.",
+        "nl": "U hebt een ontsteking."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "Le voy a recetar un antibiótico.",
         "en": "I'm going to prescribe an antibiotic.",
         "fr": "Je vais vous prescrire un antibiotique.",
-        "de": "Ich verschreibe Ihnen ein Antibiotikum."
+        "de": "Ich verschreibe Ihnen ein Antibiotikum.",
+        "nl": "Ik schrijf u een antibioticum voor."
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "Tome una pastilla cada ocho horas.",
         "en": "Take one tablet every eight hours.",
         "fr": "Prenez un comprimé toutes les huit heures.",
-        "de": "Nehmen Sie alle acht Stunden eine Tablette."
+        "de": "Nehmen Sie alle acht Stunden eine Tablette.",
+        "nl": "Neem elke acht uur een tablet."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "Tiene que guardar reposo.",
         "en": "You need to rest.",
         "fr": "Vous devez vous reposer.",
-        "de": "Sie müssen sich schonen."
+        "de": "Sie müssen sich schonen.",
+        "nl": "U moet rust houden."
       }
     },
     {
@@ -493,7 +541,8 @@
         "es": "Beba mucha agua.",
         "en": "Drink plenty of water.",
         "fr": "Buvez beaucoup d'eau.",
-        "de": "Trinken Sie viel Wasser."
+        "de": "Trinken Sie viel Wasser.",
+        "nl": "Drink veel water."
       }
     },
     {
@@ -503,7 +552,8 @@
         "es": "Hay que hacerle un análisis de sangre.",
         "en": "You need a blood test.",
         "fr": "Il faut vous faire une prise de sang.",
-        "de": "Wir müssen eine Blutuntersuchung machen."
+        "de": "Wir müssen eine Blutuntersuchung machen.",
+        "nl": "U moet bloed laten prikken."
       }
     },
     {
@@ -513,7 +563,8 @@
         "es": "Le mando al especialista.",
         "en": "I'm referring you to a specialist.",
         "fr": "Je vous envoie chez un spécialiste.",
-        "de": "Ich überweise Sie zum Facharzt."
+        "de": "Ich überweise Sie zum Facharzt.",
+        "nl": "Ik verwijs u door naar een specialist."
       }
     },
     {
@@ -523,7 +574,8 @@
         "es": "Vuelva si no mejora.",
         "en": "Come back if you don't get any better.",
         "fr": "Revenez si ça ne va pas mieux.",
-        "de": "Kommen Sie wieder, wenn es nicht besser wird."
+        "de": "Kommen Sie wieder, wenn es nicht besser wird.",
+        "nl": "Kom terug als het niet beter gaat."
       }
     },
     {
@@ -533,7 +585,8 @@
         "es": "¿Me puede dar un justificante?",
         "en": "Could I have a sick note?",
         "fr": "Pouvez-vous me donner un certificat médical ?",
-        "de": "Können Sie mir eine Bescheinigung ausstellen?"
+        "de": "Können Sie mir eine Bescheinigung ausstellen?",
+        "nl": "Kunt u me een doktersverklaring geven?"
       }
     },
     {
@@ -543,7 +596,8 @@
         "es": "¿Cuándo tendré los resultados?",
         "en": "When will I get the results?",
         "fr": "Quand est-ce que j'aurai les résultats ?",
-        "de": "Wann bekomme ich die Ergebnisse?"
+        "de": "Wann bekomme ich die Ergebnisse?",
+        "nl": "Wanneer krijg ik de uitslag?"
       }
     }
   ]

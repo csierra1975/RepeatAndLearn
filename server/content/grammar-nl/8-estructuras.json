@@ -1,0 +1,372 @@
+{
+ "id": "estructuras",
+ "name": "Las estructuras",
+ "summary": "Comparar, medir, la hora y las preposiciones",
+ "topics": [
+  {
+   "id": "nl-comparativo",
+   "title": "El comparativo",
+   "level": "A2",
+   "summary": "Más ... que, igual de ... que.",
+   "when": [
+    "Se forma con {-er} y «que» es {dan}. Tras {-r} se añade {-der}: {duurder}.",
+    "La igualdad es {net zo ... als} o {even ... als}."
+   ],
+   "form": [
+    [
+     "Más",
+     "{groter dan · duurder dan}"
+    ],
+    [
+     "Igual",
+     "{net zo groot als}"
+    ],
+    [
+     "Irregulares",
+     "{goed → beter · veel → meer · weinig → minder · graag → liever}"
+    ]
+   ],
+   "examples": [
+    [
+     "Gent is kleiner dan Antwerpen.",
+     "Gante es más pequeña que Amberes."
+    ],
+    [
+     "Vandaag is het warmer dan gisteren.",
+     "Hoy hace más calor que ayer."
+    ],
+    [
+     "Hij is net zo oud als ik.",
+     "Tiene la misma edad que yo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Groter als mij.",
+     "Groter dan ik.",
+     "En la comparación de desigualdad se usa {dan}."
+    ]
+   ],
+   "related": [
+    "nl-superlativo",
+    "nl-adjetivos"
+   ]
+  },
+  {
+   "id": "nl-superlativo",
+   "title": "El superlativo",
+   "level": "A2",
+   "summary": "El más ...",
+   "when": [
+    "Se forma con {-st}: {de grootste stad}. Sin sustantivo, {het grootst}.",
+    "Los adjetivos que acaban en {-s} usan {meest}."
+   ],
+   "form": [
+    [
+     "Con sustantivo",
+     "{de oudste kerk · het beste boek}"
+    ],
+    [
+     "Solo",
+     "{Dit is het mooist.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Dat is de dichtstbijzijnde apotheek.",
+     "Esa es la farmacia más cercana."
+    ],
+    [
+     "Wat vind je het leukst?",
+     "¿Qué es lo que más te gusta?"
+    ],
+    [
+     "Zij is de beste van de klas.",
+     "Es la mejor de la clase."
+    ]
+   ],
+   "mistakes": [
+    [
+     "De meest grote stad.",
+     "De grootste stad.",
+     "Con adjetivos cortos se usa {-st}."
+    ]
+   ],
+   "related": [
+    "nl-comparativo",
+    "nl-adjetivos"
+   ]
+  },
+  {
+   "id": "nl-prep-lugar",
+   "title": "Preposiciones de lugar",
+   "level": "A1",
+   "summary": "in, op, bij, naar, uit.",
+   "when": [
+    "{In} (dentro), {op} (sobre), {bij} (junto a, en casa de), {naar} (hacia), {uit} y {van} (de).",
+    "{Thuis} es «en casa» y {naar huis}, «a casa»."
+   ],
+   "form": [
+    [
+     "Posición",
+     "{in · op · onder · naast · achter · voor · tussen}"
+    ],
+    [
+     "Dirección",
+     "{naar · uit · van ... naar · door}"
+    ]
+   ],
+   "examples": [
+    [
+     "De sleutels liggen op tafel.",
+     "Las llaves están encima de la mesa."
+    ],
+    [
+     "Ik ga naar de supermarkt.",
+     "Voy al supermercado."
+    ],
+    [
+     "Het station is naast het hotel.",
+     "La estación está al lado del hotel."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ga tot huis.",
+     "Ik ga naar huis.",
+     "La dirección se expresa con {naar}."
+    ]
+   ],
+   "related": [
+    "nl-prep-tiempo",
+    "nl-er-hay"
+   ]
+  },
+  {
+   "id": "nl-prep-tiempo",
+   "title": "Preposiciones de tiempo",
+   "level": "A2",
+   "summary": "om, op, in, over, sinds, geleden.",
+   "when": [
+    "{Om} para horas, {op} para días y fechas, {in} para meses, años y estaciones.",
+    "{Over} es «dentro de»; {geleden}, «hace», y va detrás; {sinds}, «desde»."
+   ],
+   "form": [
+    [
+     "Momento",
+     "{om drie uur · op maandag · in mei}"
+    ],
+    [
+     "Distancia",
+     "{over een week · een week geleden · sinds 2020}"
+    ]
+   ],
+   "examples": [
+    [
+     "De winkel opent om negen uur.",
+     "La tienda abre a las nueve."
+    ],
+    [
+     "Ik kom over tien minuten.",
+     "Llego dentro de diez minutos."
+    ],
+    [
+     "Twee jaar geleden woonde ik in Breda.",
+     "Hace dos años vivía en Breda."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Geleden twee dagen.",
+     "Twee dagen geleden.",
+     "{Geleden} va detrás."
+    ]
+   ],
+   "related": [
+    "nl-numeros-hora",
+    "nl-prep-lugar"
+   ]
+  },
+  {
+   "id": "nl-numeros-hora",
+   "title": "Los números y la hora",
+   "level": "A1",
+   "summary": "Primero las unidades, y «y media» mira hacia delante.",
+   "when": [
+    "Del 21 en adelante se dicen primero las unidades: {eenentwintig}, {vijfendertig}.",
+    "{Half drie} son las dos y media. {Kwart over} es «y cuarto» y {kwart voor}, «menos cuarto»."
+   ],
+   "form": [
+    [
+     "Números",
+     "{drieënveertig · honderd · duizend}"
+    ],
+    [
+     "Hora",
+     "{Het is half drie. · kwart over vijf}"
+    ]
+   ],
+   "examples": [
+    [
+     "Hoe laat is het? Het is half negen.",
+     "¿Qué hora es? Son las ocho y media."
+    ],
+    [
+     "Het kost vijfentwintig euro.",
+     "Cuesta veinticinco euros."
+    ],
+    [
+     "De les begint om kwart voor tien.",
+     "La clase empieza a las diez menos cuarto."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Half drie = 15.30 uur.",
+     "Half drie = 14.30 uur.",
+     "«Media para las tres»."
+    ]
+   ],
+   "related": [
+    "nl-prep-tiempo"
+   ]
+  },
+  {
+   "id": "nl-om-te",
+   "title": "om ... te: para",
+   "level": "B1",
+   "summary": "La finalidad y otros infinitivos.",
+   "when": [
+    "{Om ... te} + infinitivo expresa finalidad. El infinitivo va al final.",
+    "Tras adjetivos como {moeilijk} o {leuk} también se usa."
+   ],
+   "form": [
+    [
+     "Finalidad",
+     "{om brood te kopen}"
+    ],
+    [
+     "Sin",
+     "{zonder iets te zeggen · in plaats van te werken}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ga naar de winkel om melk te halen.",
+     "Voy a la tienda a por leche."
+    ],
+    [
+     "Het is leuk om je te zien.",
+     "Me alegro de verte."
+    ],
+    [
+     "Hij vertrok zonder te betalen.",
+     "Se fue sin pagar."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik kom voor te helpen.",
+     "Ik kom om te helpen.",
+     "«Para» + infinitivo es {om ... te}."
+    ]
+   ],
+   "related": [
+    "nl-infinitivo-te",
+    "nl-separables"
+   ]
+  },
+  {
+   "id": "nl-infinitivo-te",
+   "title": "El infinitivo con te y sin te",
+   "level": "B1",
+   "summary": "Qué verbos lo piden.",
+   "when": [
+    "Llevan {te}: {proberen, beginnen, hoeven, lijken, beloven, vergeten}.",
+    "Sin {te}: los modales, {gaan, komen, blijven, laten, zien} y {horen}."
+   ],
+   "form": [
+    [
+     "Con te",
+     "{ik probeer te slapen}"
+    ],
+    [
+     "Sin te",
+     "{ik blijf zitten · ik hoor hem zingen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik ben vergeten te bellen.",
+     "Se me olvidó llamar."
+    ],
+    [
+     "Het begint te regenen.",
+     "Empieza a llover."
+    ],
+    [
+     "Blijft u maar zitten.",
+     "No se levante."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ga te slapen.",
+     "Ik ga slapen.",
+     "Tras {gaan} no hay {te}."
+    ]
+   ],
+   "related": [
+    "nl-om-te",
+    "nl-kunnen",
+    "nl-laten"
+   ]
+  },
+  {
+   "id": "nl-condicional",
+   "title": "El condicional: zou",
+   "level": "B1",
+   "summary": "Lo que se haría.",
+   "when": [
+    "{Zou} (plural {zouden}) + infinitivo expresa hipótesis, consejos y cortesía.",
+    "También transmite información sin confirmar: «al parecer»."
+   ],
+   "form": [
+    [
+     "Consejo",
+     "{ik zou gaan · je zou moeten rusten}"
+    ],
+    [
+     "Rumor",
+     "{hij zou ziek zijn}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik zou graag in Japan wonen.",
+     "Me gustaría vivir en Japón."
+    ],
+    [
+     "Wat zou jij doen?",
+     "¿Tú qué harías?"
+    ],
+    [
+     "Je zou meer moeten slapen.",
+     "Deberías dormir más."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik zal graag komen als ik kon.",
+     "Ik zou graag komen als ik kon.",
+     "La hipótesis usa {zou}."
+    ]
+   ],
+   "related": [
+    "nl-si-irreal",
+    "nl-cortesia",
+    "nl-futuro"
+   ]
+  }
+ ]
+}

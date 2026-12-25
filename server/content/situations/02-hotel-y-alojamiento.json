@@ -13,7 +13,8 @@
         "es": "Quería reservar una habitación.",
         "en": "I'd like to book a room.",
         "fr": "Je voudrais réserver une chambre.",
-        "de": "Ich möchte ein Zimmer reservieren."
+        "de": "Ich möchte ein Zimmer reservieren.",
+        "nl": "Ik wil graag een kamer reserveren."
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "¿Tienen habitaciones libres para este fin de semana?",
         "en": "Do you have any rooms free this weekend?",
         "fr": "Avez-vous des chambres libres pour ce week-end ?",
-        "de": "Haben Sie für dieses Wochenende noch Zimmer frei?"
+        "de": "Haben Sie für dieses Wochenende noch Zimmer frei?",
+        "nl": "Hebt u dit weekend kamers vrij?"
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "Una habitación doble para tres noches.",
         "en": "A double room for three nights.",
         "fr": "Une chambre double pour trois nuits.",
-        "de": "Ein Doppelzimmer für drei Nächte."
+        "de": "Ein Doppelzimmer für drei Nächte.",
+        "nl": "Een tweepersoonskamer voor drie nachten."
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "Preferimos dos camas separadas.",
         "en": "We'd prefer twin beds.",
         "fr": "Nous préférons deux lits séparés.",
-        "de": "Wir hätten lieber zwei getrennte Betten."
+        "de": "Wir hätten lieber zwei getrennte Betten.",
+        "nl": "We hebben liever twee aparte bedden."
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¿Cuánto cuesta por noche?",
         "en": "How much is it per night?",
         "fr": "Combien coûte la nuit ?",
-        "de": "Was kostet es pro Nacht?"
+        "de": "Was kostet es pro Nacht?",
+        "nl": "Hoeveel kost het per nacht?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "¿Está incluido el desayuno?",
         "en": "Is breakfast included?",
         "fr": "Est-ce que le petit-déjeuner est compris ?",
-        "de": "Ist das Frühstück inbegriffen?"
+        "de": "Ist das Frühstück inbegriffen?",
+        "nl": "Is het ontbijt inbegrepen?"
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "¿Se admiten mascotas?",
         "en": "Are pets allowed?",
         "fr": "Est-ce que les animaux sont acceptés ?",
-        "de": "Sind Haustiere erlaubt?"
+        "de": "Sind Haustiere erlaubt?",
+        "nl": "Zijn huisdieren toegestaan?"
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "¿Se puede cancelar sin coste?",
         "en": "Can I cancel free of charge?",
         "fr": "Est-ce qu'on peut annuler sans frais ?",
-        "de": "Kann man kostenlos stornieren?"
+        "de": "Kann man kostenlos stornieren?",
+        "nl": "Kan ik gratis annuleren?"
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Tienen aparcamiento?",
         "en": "Do you have a car park?",
         "fr": "Avez-vous un parking ?",
-        "de": "Haben Sie einen Parkplatz?"
+        "de": "Haben Sie einen Parkplatz?",
+        "nl": "Hebt u een parkeerplaats?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "Lo siento, estamos completos.",
         "en": "I'm sorry, we're fully booked.",
         "fr": "Je suis désolé, nous sommes complets.",
-        "de": "Es tut mir leid, wir sind ausgebucht."
+        "de": "Es tut mir leid, wir sind ausgebucht.",
+        "nl": "Het spijt me, we zitten vol."
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "Tengo una reserva a nombre de Martín.",
         "en": "I have a reservation under the name Martín.",
         "fr": "J'ai une réservation au nom de Martín.",
-        "de": "Ich habe eine Reservierung auf den Namen Martín."
+        "de": "Ich habe eine Reservierung auf den Namen Martín.",
+        "nl": "Ik heb een reservering op naam van Martín."
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "Vengo a registrarme.",
         "en": "I'd like to check in.",
         "fr": "Je viens pour l'enregistrement.",
-        "de": "Ich möchte einchecken."
+        "de": "Ich möchte einchecken.",
+        "nl": "Ik wil graag inchecken."
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "¿Me deja su pasaporte, por favor?",
         "en": "May I see your passport, please?",
         "fr": "Je peux voir votre passeport, s'il vous plaît ?",
-        "de": "Darf ich bitte Ihren Pass sehen?"
+        "de": "Darf ich bitte Ihren Pass sehen?",
+        "nl": "Mag ik uw paspoort zien, alstublieft?"
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "Aquí tiene mi carné de identidad.",
         "en": "Here's my identity card.",
         "fr": "Voici ma carte d'identité.",
-        "de": "Hier ist mein Personalausweis."
+        "de": "Hier ist mein Personalausweis.",
+        "nl": "Hier is mijn identiteitskaart."
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "¿Puede firmar aquí?",
         "en": "Could you sign here?",
         "fr": "Pouvez-vous signer ici ?",
-        "de": "Können Sie hier unterschreiben?"
+        "de": "Können Sie hier unterschreiben?",
+        "nl": "Wilt u hier tekenen?"
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "¿A qué hora es la entrada?",
         "en": "What time is check-in?",
         "fr": "À partir de quelle heure peut-on avoir la chambre ?",
-        "de": "Ab wie viel Uhr kann man einchecken?"
+        "de": "Ab wie viel Uhr kann man einchecken?",
+        "nl": "Vanaf hoe laat kan ik inchecken?"
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Hemos llegado pronto. ¿Podemos dejar las maletas?",
         "en": "We're early. Can we leave our bags?",
         "fr": "Nous sommes arrivés en avance. Pouvons-nous laisser les valises ?",
-        "de": "Wir sind früh angekommen. Können wir die Koffer hier lassen?"
+        "de": "Wir sind früh angekommen. Können wir die Koffer hier lassen?",
+        "nl": "We zijn te vroeg. Mogen we de koffers hier laten?"
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Llegaremos muy tarde esta noche.",
         "en": "We'll be arriving very late tonight.",
         "fr": "Nous arriverons très tard ce soir.",
-        "de": "Wir kommen heute Abend sehr spät an."
+        "de": "Wir kommen heute Abend sehr spät an.",
+        "nl": "We komen vanavond heel laat aan."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "Su habitación es la 214, en la segunda planta.",
         "en": "Your room is 214, on the second floor.",
         "fr": "Votre chambre est la 214, au deuxième étage.",
-        "de": "Ihr Zimmer ist die 214, im zweiten Stock."
+        "de": "Ihr Zimmer ist die 214, im zweiten Stock.",
+        "nl": "Uw kamer is 214, op de tweede verdieping."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Aquí tiene la llave.",
         "en": "Here's your key.",
         "fr": "Voici la clé.",
-        "de": "Hier ist Ihr Schlüssel."
+        "de": "Hier ist Ihr Schlüssel.",
+        "nl": "Hier is uw sleutel."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "El ascensor está a la derecha.",
         "en": "The lift is on the right.",
         "fr": "L'ascenseur est à droite.",
-        "de": "Der Aufzug ist rechts."
+        "de": "Der Aufzug ist rechts.",
+        "nl": "De lift is rechts."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "¿Cuál es la contraseña del wifi?",
         "en": "What's the wifi password?",
         "fr": "Quel est le mot de passe du wifi ?",
-        "de": "Wie lautet das WLAN-Passwort?"
+        "de": "Wie lautet das WLAN-Passwort?",
+        "nl": "Wat is het wifiwachtwoord?"
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "¿A qué hora se sirve el desayuno?",
         "en": "What time is breakfast served?",
         "fr": "À quelle heure est servi le petit-déjeuner ?",
-        "de": "Um wie viel Uhr gibt es Frühstück?"
+        "de": "Um wie viel Uhr gibt es Frühstück?",
+        "nl": "Hoe laat is het ontbijt?"
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "¿Dónde está el comedor?",
         "en": "Where's the dining room?",
         "fr": "Où est la salle à manger ?",
-        "de": "Wo ist der Speisesaal?"
+        "de": "Wo ist der Speisesaal?",
+        "nl": "Waar is de ontbijtzaal?"
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "¿Hay piscina o gimnasio?",
         "en": "Is there a pool or a gym?",
         "fr": "Est-ce qu'il y a une piscine ou une salle de sport ?",
-        "de": "Gibt es ein Schwimmbad oder einen Fitnessraum?"
+        "de": "Gibt es ein Schwimmbad oder einen Fitnessraum?",
+        "nl": "Is er een zwembad of een fitnessruimte?"
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "¿Me pueden despertar a las siete?",
         "en": "Could I have a wake-up call at seven?",
         "fr": "Pouvez-vous me réveiller à sept heures ?",
-        "de": "Können Sie mich um sieben Uhr wecken?"
+        "de": "Können Sie mich um sieben Uhr wecken?",
+        "nl": "Kunt u me om zeven uur wekken?"
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "¿Pueden llamar a un taxi?",
         "en": "Could you call a taxi for me?",
         "fr": "Pouvez-vous appeler un taxi ?",
-        "de": "Können Sie ein Taxi rufen?"
+        "de": "Können Sie ein Taxi rufen?",
+        "nl": "Kunt u een taxi voor me bellen?"
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "¿Nos puede dar un mapa de la ciudad?",
         "en": "Could we have a map of the town?",
         "fr": "Pouvez-vous nous donner un plan de la ville ?",
-        "de": "Können Sie uns einen Stadtplan geben?"
+        "de": "Können Sie uns einen Stadtplan geben?",
+        "nl": "Mogen we een plattegrond van de stad?"
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "¿Qué podemos visitar cerca de aquí?",
         "en": "What can we see near here?",
         "fr": "Qu'est-ce qu'on peut visiter près d'ici ?",
-        "de": "Was kann man hier in der Nähe besichtigen?"
+        "de": "Was kann man hier in der Nähe besichtigen?",
+        "nl": "Wat kunnen we hier in de buurt bezichtigen?"
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "¿Hay servicio de lavandería?",
         "en": "Is there a laundry service?",
         "fr": "Est-ce qu'il y a un service de blanchisserie ?",
-        "de": "Gibt es einen Wäscheservice?"
+        "de": "Gibt es einen Wäscheservice?",
+        "nl": "Is er een wasservice?"
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "¿Tienen una cuna?",
         "en": "Do you have a cot?",
         "fr": "Avez-vous un lit pour bébé ?",
-        "de": "Haben Sie ein Kinderbett?"
+        "de": "Haben Sie ein Kinderbett?",
+        "nl": "Hebt u een kinderbedje?"
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "No funciona el aire acondicionado.",
         "en": "The air conditioning isn't working.",
         "fr": "La climatisation ne marche pas.",
-        "de": "Die Klimaanlage funktioniert nicht."
+        "de": "Die Klimaanlage funktioniert nicht.",
+        "nl": "De airconditioning doet het niet."
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "La calefacción está apagada.",
         "en": "The heating is off.",
         "fr": "Le chauffage est éteint.",
-        "de": "Die Heizung ist aus."
+        "de": "Die Heizung ist aus.",
+        "nl": "De verwarming is uit."
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "No sale agua caliente.",
         "en": "There's no hot water.",
         "fr": "Il n'y a pas d'eau chaude.",
-        "de": "Es kommt kein warmes Wasser."
+        "de": "Es kommt kein warmes Wasser.",
+        "nl": "Er is geen warm water."
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "¿Me pueden traer más toallas?",
         "en": "Could I have some more towels?",
         "fr": "Pouvez-vous m'apporter d'autres serviettes ?",
-        "de": "Können Sie mir noch mehr Handtücher bringen?"
+        "de": "Können Sie mir noch mehr Handtücher bringen?",
+        "nl": "Kunt u me nog wat handdoeken brengen?"
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "Falta papel higiénico.",
         "en": "There's no toilet paper.",
         "fr": "Il n'y a plus de papier toilette.",
-        "de": "Es fehlt Toilettenpapier."
+        "de": "Es fehlt Toilettenpapier.",
+        "nl": "Er is geen wc-papier."
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "La habitación no está limpia.",
         "en": "The room hasn't been cleaned.",
         "fr": "La chambre n'est pas propre.",
-        "de": "Das Zimmer ist nicht sauber."
+        "de": "Das Zimmer ist nicht sauber.",
+        "nl": "De kamer is niet schoongemaakt."
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Hay demasiado ruido.",
         "en": "It's too noisy.",
         "fr": "Il y a trop de bruit.",
-        "de": "Es ist zu laut."
+        "de": "Es ist zu laut.",
+        "nl": "Er is te veel lawaai."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "¿Nos pueden cambiar de habitación?",
         "en": "Could we change rooms?",
         "fr": "Pouvons-nous changer de chambre ?",
-        "de": "Können Sie uns ein anderes Zimmer geben?"
+        "de": "Können Sie uns ein anderes Zimmer geben?",
+        "nl": "Kunnen we van kamer wisselen?"
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "Me he dejado la llave dentro.",
         "en": "I've locked myself out.",
         "fr": "J'ai laissé la clé à l'intérieur.",
-        "de": "Ich habe den Schlüssel im Zimmer vergessen."
+        "de": "Ich habe den Schlüssel im Zimmer vergessen.",
+        "nl": "Ik heb mezelf buitengesloten."
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "No consigo abrir la puerta.",
         "en": "I can't open the door.",
         "fr": "Je n'arrive pas à ouvrir la porte.",
-        "de": "Ich bekomme die Tür nicht auf."
+        "de": "Ich bekomme die Tür nicht auf.",
+        "nl": "Ik krijg de deur niet open."
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Ahora mismo subimos a verlo.",
         "en": "We'll send someone up right away.",
         "fr": "Nous montons voir tout de suite.",
-        "de": "Wir kommen sofort hoch und sehen es uns an."
+        "de": "Wir kommen sofort hoch und sehen es uns an.",
+        "nl": "We sturen meteen iemand naar boven."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "¿A qué hora hay que dejar la habitación?",
         "en": "What time do we have to check out?",
         "fr": "À quelle heure faut-il libérer la chambre ?",
-        "de": "Bis wie viel Uhr muss man das Zimmer räumen?"
+        "de": "Bis wie viel Uhr muss man das Zimmer räumen?",
+        "nl": "Hoe laat moeten we uit de kamer?"
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "¿Podemos salir un poco más tarde?",
         "en": "Could we have a late check-out?",
         "fr": "Pouvons-nous partir un peu plus tard ?",
-        "de": "Können wir etwas später auschecken?"
+        "de": "Können wir etwas später auschecken?",
+        "nl": "Mogen we later uitchecken?"
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "Quiero pagar la cuenta.",
         "en": "I'd like to settle the bill.",
         "fr": "Je voudrais régler la note.",
-        "de": "Ich möchte die Rechnung bezahlen."
+        "de": "Ich möchte die Rechnung bezahlen.",
+        "nl": "Ik wil graag de rekening betalen."
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "¿Qué es este cargo?",
         "en": "What's this charge for?",
         "fr": "À quoi correspondent ces frais ?",
-        "de": "Was ist das für ein Betrag?"
+        "de": "Was ist das für ein Betrag?",
+        "nl": "Wat is deze extra kostenpost?"
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "No hemos tomado nada del minibar.",
         "en": "We didn't have anything from the minibar.",
         "fr": "Nous n'avons rien pris dans le minibar.",
-        "de": "Wir haben nichts aus der Minibar genommen."
+        "de": "Wir haben nichts aus der Minibar genommen.",
+        "nl": "We hebben niets uit de minibar genomen."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "¿Me puede dar una factura?",
         "en": "Could I have a receipt?",
         "fr": "Pouvez-vous me donner une facture ?",
-        "de": "Können Sie mir eine Rechnung ausstellen?"
+        "de": "Können Sie mir eine Rechnung ausstellen?",
+        "nl": "Mag ik een factuur?"
       }
     },
     {
@@ -493,7 +541,8 @@
         "es": "¿Podemos dejar el equipaje hasta la tarde?",
         "en": "Can we leave our luggage until this afternoon?",
         "fr": "Pouvons-nous laisser les bagages jusqu'à cet après-midi ?",
-        "de": "Können wir das Gepäck bis zum Nachmittag hier lassen?"
+        "de": "Können wir das Gepäck bis zum Nachmittag hier lassen?",
+        "nl": "Kunnen we de bagage tot vanmiddag hier laten?"
       }
     },
     {
@@ -503,7 +552,8 @@
         "es": "He olvidado algo en la habitación.",
         "en": "I've left something in the room.",
         "fr": "J'ai oublié quelque chose dans la chambre.",
-        "de": "Ich habe etwas im Zimmer vergessen."
+        "de": "Ich habe etwas im Zimmer vergessen.",
+        "nl": "Ik heb iets in de kamer laten liggen."
       }
     },
     {
@@ -513,7 +563,8 @@
         "es": "Hemos estado muy a gusto.",
         "en": "We've had a lovely stay.",
         "fr": "Nous avons passé un très bon séjour.",
-        "de": "Wir haben uns sehr wohl gefühlt."
+        "de": "Wir haben uns sehr wohl gefühlt.",
+        "nl": "We hebben een heel fijn verblijf gehad."
       }
     }
   ]

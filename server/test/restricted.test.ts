@@ -10,7 +10,7 @@ describe('restricted words', () => {
     ['es', 'Es un gilipollas'], ['es', 'Hijo de  perra'], ['es', '¡Mierda!'], ['es', 'Los muy maricones'],
     ['en', 'What the fuck?'], ['en', 'You motherfuckers'], ['en', 'Those bitches'], ['en', 'He is a dick'],
     ['fr', "Espèce d'enculé"], ['fr', 'Quelle bande de connards'], ['fr', 'Ta gueule !'], ['fr', 'Tu es con'],
-    ['de', 'So eine Scheiße'], ['de', 'Ihr Arschlöcher'], ['de', 'Diese Huren'],
+    ['nl', 'Wat een klootzak'], ['de', 'So eine Scheiße'], ['de', 'Ihr Arschlöcher'], ['de', 'Diese Huren'],
   ];
   it('are found with their plurals, genders and accents', () => {
     for (const [lang, text] of refused) assert.ok(restrictedWord(lang, text), text);

@@ -5,20 +5,23 @@
    "es": "Presentarse",
    "en": "Introducing yourself",
    "fr": "Se présenter",
-   "de": "Sich vorstellen"
+   "de": "Sich vorstellen",
+   "nl": "Kennismaken"
   },
   "roles": {
    "a": {
     "es": "Quien empieza",
     "en": "First speaker",
     "fr": "Première personne",
-    "de": "Wer beginnt"
+    "de": "Wer beginnt",
+    "nl": "Eerste spreker"
    },
    "b": {
     "es": "Quien responde",
     "en": "Second speaker",
     "fr": "Deuxième personne",
-    "de": "Wer antwortet"
+    "de": "Wer antwortet",
+    "nl": "Tweede spreker"
    }
   },
   "lines": [
@@ -27,63 +30,72 @@
     "es": "Hola, ¿qué tal?",
     "en": "Hi, how are you?",
     "fr": "Salut, ça va ?",
-    "de": "Hallo, wie geht's?"
+    "de": "Hallo, wie geht's?",
+    "nl": "Hoi, hoe gaat het?"
    },
    {
     "who": "b",
     "es": "Muy bien, ¿y tú?",
     "en": "Very well, and you?",
     "fr": "Très bien, et toi ?",
-    "de": "Sehr gut, und dir?"
+    "de": "Sehr gut, und dir?",
+    "nl": "Heel goed, en met jou?"
    },
    {
     "who": "a",
     "es": "Bien, gracias. ¿Cómo te llamas?",
     "en": "Good, thanks. What's your name?",
     "fr": "Bien, merci. Comment tu t'appelles ?",
-    "de": "Gut, danke. Wie heißt du?"
+    "de": "Gut, danke. Wie heißt du?",
+    "nl": "Goed, dank je. Hoe heet je?"
    },
    {
     "who": "b",
     "es": "Me llamo Carlos. Encantado de conocerte.",
     "en": "My name is Carlos. Nice to meet you.",
     "fr": "Je m'appelle Carlos. Enchanté.",
-    "de": "Ich heiße Carlos. Freut mich, dich kennenzulernen."
+    "de": "Ich heiße Carlos. Freut mich, dich kennenzulernen.",
+    "nl": "Ik heet Carlos. Aangenaam."
    },
    {
     "who": "a",
     "es": "Igualmente. ¿De dónde eres?",
     "en": "Nice to meet you too. Where are you from?",
     "fr": "Enchanté. Tu viens d'où ?",
-    "de": "Ebenfalls. Woher kommst du?"
+    "de": "Ebenfalls. Woher kommst du?",
+    "nl": "Insgelijks. Waar kom je vandaan?"
    },
    {
     "who": "b",
     "es": "Soy de España. ¿Y tú, dónde vives?",
     "en": "I'm from Spain. And where do you live?",
     "fr": "Je viens d'Espagne. Et toi, tu habites où ?",
-    "de": "Ich komme aus Spanien. Und du, wo wohnst du?"
+    "de": "Ich komme aus Spanien. Und du, wo wohnst du?",
+    "nl": "Ik kom uit Spanje. En waar woon jij?"
    },
    {
     "who": "a",
     "es": "Vivo aquí cerca, en el centro.",
     "en": "I live near here, in the centre.",
     "fr": "J'habite près d'ici, au centre-ville.",
-    "de": "Ich wohne hier in der Nähe, im Zentrum."
+    "de": "Ich wohne hier in der Nähe, im Zentrum.",
+    "nl": "Ik woon hier vlakbij, in het centrum."
    },
    {
     "who": "b",
     "es": "¿A qué te dedicas?",
     "en": "What do you do?",
     "fr": "Tu fais quoi dans la vie ?",
-    "de": "Was machst du beruflich?"
+    "de": "Was machst du beruflich?",
+    "nl": "Wat voor werk doe je?"
    },
    {
     "who": "a",
     "es": "Soy profesora.",
     "en": "I'm a teacher.",
     "fr": "Je suis professeure.",
-    "de": "Ich bin Lehrerin."
+    "de": "Ich bin Lehrerin.",
+    "nl": "Ik ben docent."
    }
   ]
  },
@@ -93,20 +105,23 @@
    "es": "Hacer planes",
    "en": "Making plans",
    "fr": "Faire des projets",
-   "de": "Pläne machen"
+   "de": "Pläne machen",
+   "nl": "Iets afspreken"
   },
   "roles": {
    "a": {
     "es": "Quien empieza",
     "en": "First speaker",
     "fr": "Première personne",
-    "de": "Wer beginnt"
+    "de": "Wer beginnt",
+    "nl": "Eerste spreker"
    },
    "b": {
     "es": "Quien responde",
     "en": "Second speaker",
     "fr": "Deuxième personne",
-    "de": "Wer antwortet"
+    "de": "Wer antwortet",
+    "nl": "Tweede spreker"
    }
   },
   "lines": [
@@ -115,56 +130,64 @@
     "es": "¿Tienes planes para el fin de semana?",
     "en": "Do you have plans for the weekend?",
     "fr": "Tu as des projets pour le week-end ?",
-    "de": "Hast du Pläne für das Wochenende?"
+    "de": "Hast du Pläne für das Wochenende?",
+    "nl": "Heb je plannen voor het weekend?"
    },
    {
     "who": "b",
     "es": "No, todavía no. ¿Por qué?",
     "en": "No, not yet. Why?",
     "fr": "Non, pas encore. Pourquoi ?",
-    "de": "Nein, noch nicht. Warum?"
+    "de": "Nein, noch nicht. Warum?",
+    "nl": "Nee, nog niet. Hoezo?"
    },
    {
     "who": "a",
     "es": "¿Te apetece tomar algo?",
     "en": "Do you fancy a drink?",
     "fr": "Ça te dit d'aller boire un verre ?",
-    "de": "Hast du Lust, etwas trinken zu gehen?"
+    "de": "Hast du Lust, etwas trinken zu gehen?",
+    "nl": "Heb je zin om iets te gaan drinken?"
    },
    {
     "who": "b",
     "es": "Me encantaría, gracias.",
     "en": "I'd love to, thank you.",
     "fr": "Avec plaisir, merci.",
-    "de": "Sehr gern, danke."
+    "de": "Sehr gern, danke.",
+    "nl": "Heel graag, dank je."
    },
    {
     "who": "a",
     "es": "¿A qué hora te viene bien?",
     "en": "What time suits you?",
     "fr": "Quelle heure te convient ?",
-    "de": "Um wie viel Uhr passt es dir?"
+    "de": "Um wie viel Uhr passt es dir?",
+    "nl": "Hoe laat komt het jou uit?"
    },
    {
     "who": "b",
     "es": "A las ocho. ¿Dónde quedamos?",
     "en": "At eight. Where shall we meet?",
     "fr": "À huit heures. On se retrouve où ?",
-    "de": "Um acht. Wo treffen wir uns?"
+    "de": "Um acht. Wo treffen wir uns?",
+    "nl": "Om acht uur. Waar spreken we af?"
    },
    {
     "who": "a",
     "es": "Nos vemos a las ocho en la puerta.",
     "en": "See you at eight by the door.",
     "fr": "On se retrouve à huit heures devant l'entrée.",
-    "de": "Wir sehen uns um acht an der Tür."
+    "de": "Wir sehen uns um acht an der Tür.",
+    "nl": "Ik zie je om acht uur bij de deur."
    },
    {
     "who": "b",
     "es": "Perfecto. ¡Hasta luego!",
     "en": "Perfect. See you later!",
     "fr": "Parfait. À tout à l'heure !",
-    "de": "Wunderbar. Bis dann!"
+    "de": "Wunderbar. Bis dann!",
+    "nl": "Top. Tot straks!"
    }
   ]
  }

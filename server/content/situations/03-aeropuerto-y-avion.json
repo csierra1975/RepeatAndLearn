@@ -13,7 +13,8 @@
         "es": "¿Dónde está el mostrador de facturación?",
         "en": "Where's the check-in desk?",
         "fr": "Où est le comptoir d'enregistrement ?",
-        "de": "Wo ist der Check-in-Schalter?"
+        "de": "Wo ist der Check-in-Schalter?",
+        "nl": "Waar is de incheckbalie?"
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "Quiero facturar esta maleta.",
         "en": "I'd like to check in this suitcase.",
         "fr": "Je voudrais enregistrer cette valise.",
-        "de": "Ich möchte diesen Koffer aufgeben."
+        "de": "Ich möchte diesen Koffer aufgeben.",
+        "nl": "Ik wil deze koffer inchecken."
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "Solo llevo equipaje de mano.",
         "en": "I've only got hand luggage.",
         "fr": "Je n'ai qu'un bagage à main.",
-        "de": "Ich habe nur Handgepäck."
+        "de": "Ich habe nur Handgepäck.",
+        "nl": "Ik heb alleen handbagage."
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "¿Su pasaporte y su billete, por favor?",
         "en": "Your passport and ticket, please.",
         "fr": "Votre passeport et votre billet, s'il vous plaît.",
-        "de": "Ihren Pass und Ihr Ticket, bitte."
+        "de": "Ihren Pass und Ihr Ticket, bitte.",
+        "nl": "Uw paspoort en ticket, alstublieft."
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¿Cuántas maletas va a facturar?",
         "en": "How many bags are you checking in?",
         "fr": "Combien de valises voulez-vous enregistrer ?",
-        "de": "Wie viele Koffer geben Sie auf?"
+        "de": "Wie viele Koffer geben Sie auf?",
+        "nl": "Hoeveel koffers checkt u in?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "¿Ha hecho usted mismo la maleta?",
         "en": "Did you pack the bag yourself?",
         "fr": "Avez-vous fait votre valise vous-même ?",
-        "de": "Haben Sie den Koffer selbst gepackt?"
+        "de": "Haben Sie den Koffer selbst gepackt?",
+        "nl": "Hebt u de koffer zelf ingepakt?"
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "La maleta pesa demasiado.",
         "en": "Your suitcase is too heavy.",
         "fr": "La valise est trop lourde.",
-        "de": "Der Koffer ist zu schwer."
+        "de": "Der Koffer ist zu schwer.",
+        "nl": "Uw koffer is te zwaar."
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "¿Cuánto cuesta el exceso de equipaje?",
         "en": "How much is the excess baggage fee?",
         "fr": "Combien coûte l'excédent de bagages ?",
-        "de": "Was kostet das Übergepäck?"
+        "de": "Was kostet das Übergepäck?",
+        "nl": "Hoeveel moet ik betalen voor het overgewicht?"
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Prefiere ventanilla o pasillo?",
         "en": "Would you like a window or an aisle seat?",
         "fr": "Vous préférez côté hublot ou côté couloir ?",
-        "de": "Möchten Sie lieber am Fenster oder am Gang sitzen?"
+        "de": "Möchten Sie lieber am Fenster oder am Gang sitzen?",
+        "nl": "Wilt u aan het raam of aan het gangpad zitten?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "Pasillo, por favor.",
         "en": "Aisle, please.",
         "fr": "Côté couloir, s'il vous plaît.",
-        "de": "Am Gang, bitte."
+        "de": "Am Gang, bitte.",
+        "nl": "Aan het gangpad, alstublieft."
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "¿Podemos sentarnos juntos?",
         "en": "Can we sit together?",
         "fr": "Est-ce que nous pouvons être assis ensemble ?",
-        "de": "Können wir zusammen sitzen?"
+        "de": "Können wir zusammen sitzen?",
+        "nl": "Kunnen we naast elkaar zitten?"
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "Aquí tiene su tarjeta de embarque.",
         "en": "Here's your boarding pass.",
         "fr": "Voici votre carte d'embarquement.",
-        "de": "Hier ist Ihre Bordkarte."
+        "de": "Hier ist Ihre Bordkarte.",
+        "nl": "Hier is uw instapkaart."
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "Ponga sus cosas en la bandeja.",
         "en": "Put your things in the tray.",
         "fr": "Mettez vos affaires dans le bac.",
-        "de": "Legen Sie Ihre Sachen in die Wanne."
+        "de": "Legen Sie Ihre Sachen in die Wanne.",
+        "nl": "Leg uw spullen in de bak."
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "¿Lleva líquidos?",
         "en": "Are you carrying any liquids?",
         "fr": "Avez-vous des liquides ?",
-        "de": "Haben Sie Flüssigkeiten dabei?"
+        "de": "Haben Sie Flüssigkeiten dabei?",
+        "nl": "Hebt u vloeistoffen bij u?"
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "Saque el ordenador, por favor.",
         "en": "Take your laptop out, please.",
         "fr": "Sortez l'ordinateur, s'il vous plaît.",
-        "de": "Nehmen Sie bitte den Laptop heraus."
+        "de": "Nehmen Sie bitte den Laptop heraus.",
+        "nl": "Haal de laptop eruit."
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Quítese el cinturón y los zapatos.",
         "en": "Take off your belt and shoes.",
         "fr": "Enlevez votre ceinture et vos chaussures.",
-        "de": "Ziehen Sie den Gürtel und die Schuhe aus."
+        "de": "Ziehen Sie den Gürtel und die Schuhe aus.",
+        "nl": "Doe uw riem en schoenen uit."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "¿Puede abrir la bolsa?",
         "en": "Could you open your bag?",
         "fr": "Pouvez-vous ouvrir le sac ?",
-        "de": "Können Sie die Tasche öffnen?"
+        "de": "Können Sie die Tasche öffnen?",
+        "nl": "Kunt u uw tas openmaken?"
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "¿Cuál es el motivo de su viaje?",
         "en": "What's the purpose of your visit?",
         "fr": "Quel est le motif de votre voyage ?",
-        "de": "Was ist der Grund Ihrer Reise?"
+        "de": "Was ist der Grund Ihrer Reise?",
+        "nl": "Wat is het doel van uw reis?"
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "Vengo de vacaciones.",
         "en": "I'm here on holiday.",
         "fr": "Je suis ici en vacances.",
-        "de": "Ich mache Urlaub."
+        "de": "Ich mache Urlaub.",
+        "nl": "Ik ben hier op vakantie."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Es un viaje de trabajo.",
         "en": "It's a business trip.",
         "fr": "C'est un voyage d'affaires.",
-        "de": "Es ist eine Geschäftsreise."
+        "de": "Es ist eine Geschäftsreise.",
+        "nl": "Het is een zakenreis."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "¿Cuánto tiempo va a quedarse?",
         "en": "How long are you staying?",
         "fr": "Combien de temps allez-vous rester ?",
-        "de": "Wie lange bleiben Sie?"
+        "de": "Wie lange bleiben Sie?",
+        "nl": "Hoe lang blijft u?"
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "Me quedo una semana.",
         "en": "I'm staying for a week.",
         "fr": "Je reste une semaine.",
-        "de": "Ich bleibe eine Woche."
+        "de": "Ich bleibe eine Woche.",
+        "nl": "Ik blijf een week."
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "¿Tiene algo que declarar?",
         "en": "Do you have anything to declare?",
         "fr": "Avez-vous quelque chose à déclarer ?",
-        "de": "Haben Sie etwas zu verzollen?"
+        "de": "Haben Sie etwas zu verzollen?",
+        "nl": "Hebt u iets aan te geven?"
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "No, nada que declarar.",
         "en": "No, nothing to declare.",
         "fr": "Non, rien à déclarer.",
-        "de": "Nein, nichts zu verzollen."
+        "de": "Nein, nichts zu verzollen.",
+        "nl": "Nee, niets aan te geven."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "¿Cuál es la puerta de embarque?",
         "en": "Which gate is it?",
         "fr": "Quelle est la porte d'embarquement ?",
-        "de": "Welches ist das Gate?"
+        "de": "Welches ist das Gate?",
+        "nl": "Bij welke gate is het?"
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "¿A qué hora empieza el embarque?",
         "en": "What time does boarding start?",
         "fr": "À quelle heure commence l'embarquement ?",
-        "de": "Um wie viel Uhr beginnt das Boarding?"
+        "de": "Um wie viel Uhr beginnt das Boarding?",
+        "nl": "Hoe laat begint het instappen?"
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "¿Sale el vuelo a su hora?",
         "en": "Is the flight on time?",
         "fr": "Est-ce que le vol est à l'heure ?",
-        "de": "Fliegt die Maschine pünktlich ab?"
+        "de": "Fliegt die Maschine pünktlich ab?",
+        "nl": "Is de vlucht op tijd?"
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "El vuelo lleva dos horas de retraso.",
         "en": "The flight is delayed by two hours.",
         "fr": "Le vol a deux heures de retard.",
-        "de": "Der Flug hat zwei Stunden Verspätung."
+        "de": "Der Flug hat zwei Stunden Verspätung.",
+        "nl": "De vlucht heeft twee uur vertraging."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "Han cambiado la puerta.",
         "en": "The gate has changed.",
         "fr": "La porte a changé.",
-        "de": "Das Gate wurde geändert."
+        "de": "Das Gate wurde geändert.",
+        "nl": "De gate is veranderd."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "Han cancelado mi vuelo.",
         "en": "My flight has been cancelled.",
         "fr": "Mon vol a été annulé.",
-        "de": "Mein Flug wurde gestrichen."
+        "de": "Mein Flug wurde gestrichen.",
+        "nl": "Mijn vlucht is geannuleerd."
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "¿Cuándo sale el próximo vuelo?",
         "en": "When is the next flight?",
         "fr": "Quand part le prochain vol ?",
-        "de": "Wann geht der nächste Flug?"
+        "de": "Wann geht der nächste Flug?",
+        "nl": "Wanneer gaat de volgende vlucht?"
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "He perdido la conexión.",
         "en": "I've missed my connection.",
         "fr": "J'ai raté ma correspondance.",
-        "de": "Ich habe meinen Anschlussflug verpasst."
+        "de": "Ich habe meinen Anschlussflug verpasst.",
+        "nl": "Ik heb mijn overstap gemist."
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "¿Me pueden cambiar a otro vuelo?",
         "en": "Can you put me on another flight?",
         "fr": "Pouvez-vous me mettre sur un autre vol ?",
-        "de": "Können Sie mich auf einen anderen Flug umbuchen?"
+        "de": "Können Sie mich auf einen anderen Flug umbuchen?",
+        "nl": "Kunt u me op een andere vlucht zetten?"
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "¿Tengo derecho a una compensación?",
         "en": "Am I entitled to compensation?",
         "fr": "Est-ce que j'ai droit à une indemnisation ?",
-        "de": "Habe ich Anspruch auf eine Entschädigung?"
+        "de": "Habe ich Anspruch auf eine Entschädigung?",
+        "nl": "Heb ik recht op een vergoeding?"
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "Creo que este es mi asiento.",
         "en": "I think this is my seat.",
         "fr": "Je crois que c'est ma place.",
-        "de": "Ich glaube, das ist mein Platz."
+        "de": "Ich glaube, das ist mein Platz.",
+        "nl": "Volgens mij is dit mijn stoel."
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "¿Me deja pasar, por favor?",
         "en": "Could I get past, please?",
         "fr": "Je peux passer, s'il vous plaît ?",
-        "de": "Darf ich bitte vorbei?"
+        "de": "Darf ich bitte vorbei?",
+        "nl": "Mag ik er even langs, alstublieft?"
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "¿Puede ayudarme a subir la maleta?",
         "en": "Could you help me put my bag up?",
         "fr": "Pouvez-vous m'aider à monter ma valise ?",
-        "de": "Können Sie mir helfen, den Koffer hochzuheben?"
+        "de": "Können Sie mir helfen, den Koffer hochzuheben?",
+        "nl": "Kunt u me helpen de koffer omhoog te tillen?"
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Abróchense los cinturones.",
         "en": "Please fasten your seat belts.",
         "fr": "Attachez vos ceintures.",
-        "de": "Bitte schnallen Sie sich an."
+        "de": "Bitte schnallen Sie sich an.",
+        "nl": "Doe uw riem vast."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "Pongan el móvil en modo avión.",
         "en": "Switch your phone to flight mode.",
         "fr": "Mettez votre téléphone en mode avion.",
-        "de": "Schalten Sie Ihr Handy in den Flugmodus."
+        "de": "Schalten Sie Ihr Handy in den Flugmodus.",
+        "nl": "Zet uw telefoon op vliegtuigstand."
       }
     },
     {
@@ -403,7 +442,8 @@
         "es": "¿Qué quiere tomar?",
         "en": "What would you like to drink?",
         "fr": "Qu'est-ce que vous voulez boire ?",
-        "de": "Was möchten Sie trinken?"
+        "de": "Was möchten Sie trinken?",
+        "nl": "Wat wilt u drinken?"
       }
     },
     {
@@ -413,7 +453,8 @@
         "es": "¿Me puede dar una manta?",
         "en": "Could I have a blanket?",
         "fr": "Je peux avoir une couverture ?",
-        "de": "Kann ich eine Decke haben?"
+        "de": "Kann ich eine Decke haben?",
+        "nl": "Mag ik een deken?"
       }
     },
     {
@@ -423,7 +464,8 @@
         "es": "Me estoy mareando.",
         "en": "I feel sick.",
         "fr": "J'ai mal au cœur.",
-        "de": "Mir wird schlecht."
+        "de": "Mir wird schlecht.",
+        "nl": "Ik ben misselijk."
       }
     },
     {
@@ -433,7 +475,8 @@
         "es": "¿A qué hora aterrizamos?",
         "en": "What time do we land?",
         "fr": "À quelle heure atterrissons-nous ?",
-        "de": "Um wie viel Uhr landen wir?"
+        "de": "Um wie viel Uhr landen wir?",
+        "nl": "Hoe laat landen we?"
       }
     },
     {
@@ -443,7 +486,8 @@
         "es": "¿Dónde se recogen las maletas?",
         "en": "Where's the baggage reclaim?",
         "fr": "Où récupère-t-on les bagages ?",
-        "de": "Wo holt man das Gepäck ab?"
+        "de": "Wo holt man das Gepäck ab?",
+        "nl": "Waar haal ik de koffers op?"
       }
     },
     {
@@ -453,7 +497,8 @@
         "es": "¿En qué cinta salen las de este vuelo?",
         "en": "Which belt are the bags from this flight on?",
         "fr": "Sur quel tapis arrivent les bagages de ce vol ?",
-        "de": "Auf welchem Band kommen die Koffer von diesem Flug?"
+        "de": "Auf welchem Band kommen die Koffer von diesem Flug?",
+        "nl": "Op welke band komt de bagage van deze vlucht?"
       }
     },
     {
@@ -463,7 +508,8 @@
         "es": "Mi maleta no ha llegado.",
         "en": "My suitcase hasn't arrived.",
         "fr": "Ma valise n'est pas arrivée.",
-        "de": "Mein Koffer ist nicht angekommen."
+        "de": "Mein Koffer ist nicht angekommen.",
+        "nl": "Mijn koffer is niet aangekomen."
       }
     },
     {
@@ -473,7 +519,8 @@
         "es": "Mi maleta está rota.",
         "en": "My suitcase is damaged.",
         "fr": "Ma valise est cassée.",
-        "de": "Mein Koffer ist kaputt."
+        "de": "Mein Koffer ist kaputt.",
+        "nl": "Mijn koffer is beschadigd."
       }
     },
     {
@@ -483,7 +530,8 @@
         "es": "Es una maleta azul, de tamaño mediano.",
         "en": "It's a medium-sized blue suitcase.",
         "fr": "C'est une valise bleue, de taille moyenne.",
-        "de": "Es ist ein blauer Koffer, mittelgroß."
+        "de": "Es ist ein blauer Koffer, mittelgroß.",
+        "nl": "Het is een blauwe koffer van gemiddelde grootte."
       }
     },
     {
@@ -493,7 +541,8 @@
         "es": "¿Dónde puedo reclamar?",
         "en": "Where can I make a complaint?",
         "fr": "Où puis-je faire une réclamation ?",
-        "de": "Wo kann ich das melden?"
+        "de": "Wo kann ich das melden?",
+        "nl": "Waar kan ik een klacht indienen?"
       }
     },
     {
@@ -503,7 +552,8 @@
         "es": "Rellene este formulario.",
         "en": "Please fill in this form.",
         "fr": "Remplissez ce formulaire.",
-        "de": "Füllen Sie dieses Formular aus."
+        "de": "Füllen Sie dieses Formular aus.",
+        "nl": "Vul dit formulier in."
       }
     },
     {
@@ -513,7 +563,8 @@
         "es": "La enviaremos a su hotel.",
         "en": "We'll send it to your hotel.",
         "fr": "Nous l'enverrons à votre hôtel.",
-        "de": "Wir schicken ihn in Ihr Hotel."
+        "de": "Wir schicken ihn in Ihr Hotel.",
+        "nl": "We sturen hem naar uw hotel."
       }
     },
     {
@@ -523,7 +574,8 @@
         "es": "¿Cómo se va al centro desde aquí?",
         "en": "How do I get into town from here?",
         "fr": "Comment va-t-on au centre-ville d'ici ?",
-        "de": "Wie kommt man von hier ins Zentrum?"
+        "de": "Wie kommt man von hier ins Zentrum?",
+        "nl": "Hoe kom ik van hier in het centrum?"
       }
     }
   ]

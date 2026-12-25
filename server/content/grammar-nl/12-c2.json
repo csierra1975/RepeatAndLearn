@@ -1,0 +1,186 @@
+{
+ "id": "c2",
+ "name": "Maestría (C2)",
+ "summary": "Lo literario, lo antiguo y lo que casi solo se lee",
+ "topics": [
+  {
+   "id": "nl-conjuntivo",
+   "title": "Restos del subjuntivo",
+   "level": "C2",
+   "summary": "leve, het zij zo, moge.",
+   "when": [
+    "El neerlandés casi no tiene subjuntivo; quedan fórmulas fijas.",
+    "{Moge} expresa un deseo solemne."
+   ],
+   "form": [
+    [
+     "Fórmulas",
+     "{leve de koning · het zij zo · koste wat het kost}"
+    ],
+    [
+     "Deseo",
+     "{moge hij rusten in vrede}"
+    ]
+   ],
+   "examples": [
+    [
+     "Leve de koning!",
+     "¡Viva el rey!"
+    ],
+    [
+     "Koste wat het kost, ik ga.",
+     "Cueste lo que cueste, voy."
+    ],
+    [
+     "Als het ware een nieuw begin.",
+     "Como quien dice, un nuevo comienzo."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Lange leeft de koningin!",
+     "Lang leve de koningin!",
+     "La fórmula conserva {leve}."
+    ]
+   ],
+   "related": [
+    "nl-registro"
+   ]
+  },
+  {
+   "id": "nl-participios-construcciones",
+   "title": "Participios y gerundios escritos",
+   "level": "C2",
+   "summary": "al doende, gezien, rekening houdend met.",
+   "when": [
+    "En textos formales un participio puede sustituir a una oración entera.",
+    "Algunos ya funcionan como preposiciones: {gezien}, {uitgezonderd}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{lachend · rekening houdend met}"
+    ],
+    [
+     "Preposición",
+     "{gezien · uitgaande van}"
+    ]
+   ],
+   "examples": [
+    [
+     "Gezien het weer blijven we binnen.",
+     "Visto el tiempo, nos quedamos dentro."
+    ],
+    [
+     "Lachend kwam ze de kamer binnen.",
+     "Entró en la habitación riéndose."
+    ],
+    [
+     "Al doende leert men.",
+     "Haciendo se aprende."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik ben lopend naar huis. (acción en curso)",
+     "Ik ben aan het lopen naar huis.",
+     "El participio presente no sirve para «estar haciendo»."
+    ]
+   ],
+   "related": [
+    "nl-gerundio",
+    "nl-registro"
+   ]
+  },
+  {
+   "id": "nl-arcaismos",
+   "title": "Genitivos fosilizados",
+   "level": "C2",
+   "summary": "'s avonds, des te beter, ter plaatse.",
+   "when": [
+    "Quedan restos de los antiguos casos en expresiones de tiempo y fórmulas.",
+    "{Ter} y {ten} son contracciones antiguas."
+   ],
+   "form": [
+    [
+     "Tiempo",
+     "{'s morgens · 's avonds · 's zomers}"
+    ],
+    [
+     "Fórmulas",
+     "{ten slotte · ter plekke · des te beter}"
+    ]
+   ],
+   "examples": [
+    [
+     "'s Avonds lees ik graag.",
+     "Por las noches me gusta leer."
+    ],
+    [
+     "Ten eerste is het te duur.",
+     "En primer lugar, es demasiado caro."
+    ],
+    [
+     "Des te beter voor ons.",
+     "Tanto mejor para nosotros."
+    ]
+   ],
+   "mistakes": [
+    [
+     "In de avonds.",
+     "'s Avonds.",
+     "La costumbre se dice {'s avonds}."
+    ]
+   ],
+   "related": [
+    "nl-registro",
+    "nl-prep-tiempo"
+   ]
+  },
+  {
+   "id": "nl-ironia",
+   "title": "Ironía y atenuación",
+   "level": "C2",
+   "summary": "Niet verkeerd, best wel, een beetje veel.",
+   "when": [
+    "El neerlandés elogia a menudo negando lo contrario: {niet slecht}.",
+    "{Best wel} y {nogal} rebajan o suben la intensidad según el tono."
+   ],
+   "form": [
+    [
+     "Elogio",
+     "{niet verkeerd · niet slecht}"
+    ],
+    [
+     "Intensidad",
+     "{best wel · nogal · aardig wat}"
+    ]
+   ],
+   "examples": [
+    [
+     "Dat is niet verkeerd!",
+     "¡Eso está muy bien!"
+    ],
+    [
+     "Het was best wel gezellig.",
+     "Lo pasamos bastante bien."
+    ],
+    [
+     "Het is nogal fris vandaag.",
+     "Hoy hace un fresco considerable."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Niet slecht = bastante malo.",
+     "Niet slecht = muy bien.",
+     "Es un elogio contenido."
+    ]
+   ],
+   "related": [
+    "nl-particulas",
+    "nl-registro"
+   ]
+  }
+ ]
+}

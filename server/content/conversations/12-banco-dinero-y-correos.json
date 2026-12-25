@@ -5,20 +5,23 @@
    "es": "Cambiar dinero",
    "en": "Changing money",
    "fr": "Changer de l'argent",
-   "de": "Geld wechseln"
+   "de": "Geld wechseln",
+   "nl": "Geld wisselen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
     "fr": "Client",
-    "de": "Kunde"
+    "de": "Kunde",
+    "nl": "Klant"
    },
    "b": {
     "es": "Empleado",
     "en": "Clerk",
     "fr": "Employé",
-    "de": "Angestellter"
+    "de": "Angestellter",
+    "nl": "Medewerker"
    }
   },
   "lines": [
@@ -27,56 +30,64 @@
     "es": "Quería cambiar libras a euros.",
     "en": "I wanted to change pounds into euros.",
     "fr": "Je voulais changer des livres en euros.",
-    "de": "Ich möchte Pfund in Euro wechseln."
+    "de": "Ich möchte Pfund in Euro wechseln.",
+    "nl": "Ik wilde ponden in euro's wisselen."
    },
    {
     "who": "b",
     "es": "Claro. ¿Cuánto quiere cambiar?",
     "en": "Of course. How much would you like to change?",
     "fr": "Bien sûr. Combien voulez-vous changer ?",
-    "de": "Gern. Wie viel möchten Sie wechseln?"
+    "de": "Gern. Wie viel möchten Sie wechseln?",
+    "nl": "Natuurlijk. Hoeveel wilt u wisselen?"
    },
    {
     "who": "a",
     "es": "Cien libras. ¿A cuánto está el cambio?",
     "en": "A hundred pounds. What's the exchange rate?",
     "fr": "Cent livres. Quel est le taux de change ?",
-    "de": "Hundert Pfund. Wie ist der Wechselkurs?"
+    "de": "Hundert Pfund. Wie ist der Wechselkurs?",
+    "nl": "Honderd pond. Wat is de wisselkoers?"
    },
    {
     "who": "b",
     "es": "Hoy está a uno con quince.",
     "en": "Today it's one point one five.",
     "fr": "Aujourd'hui, il est à un virgule quinze.",
-    "de": "Heute liegt er bei eins Komma fünfzehn."
+    "de": "Heute liegt er bei eins Komma fünfzehn.",
+    "nl": "Vandaag is die één komma vijftien."
    },
    {
     "who": "a",
     "es": "¿Cobran comisión?",
     "en": "Do you charge commission?",
     "fr": "Prenez-vous une commission ?",
-    "de": "Verlangen Sie eine Gebühr?"
+    "de": "Verlangen Sie eine Gebühr?",
+    "nl": "Rekent u commissie?"
    },
    {
     "who": "b",
     "es": "No, no cobramos comisión.",
     "en": "No, we don't charge commission.",
     "fr": "Non, nous ne prenons pas de commission.",
-    "de": "Nein, wir verlangen keine Gebühr."
+    "de": "Nein, wir verlangen keine Gebühr.",
+    "nl": "Nee, we rekenen geen commissie."
    },
    {
     "who": "a",
     "es": "Démelo en billetes pequeños.",
     "en": "Give it to me in small notes.",
     "fr": "Donnez-moi des petites coupures.",
-    "de": "Geben Sie es mir bitte in kleinen Scheinen."
+    "de": "Geben Sie es mir bitte in kleinen Scheinen.",
+    "nl": "Geeft u het me in kleine biljetten."
    },
    {
     "who": "b",
     "es": "Aquí tiene.",
     "en": "Here you are.",
     "fr": "Voici.",
-    "de": "Bitte sehr."
+    "de": "Bitte sehr.",
+    "nl": "Alstublieft."
    }
   ]
  },
@@ -86,20 +97,23 @@
    "es": "Enviar un paquete",
    "en": "Sending a parcel",
    "fr": "Envoyer un colis",
-   "de": "Ein Paket verschicken"
+   "de": "Ein Paket verschicken",
+   "nl": "Een pakje versturen"
   },
   "roles": {
    "a": {
     "es": "Cliente",
     "en": "Customer",
     "fr": "Client",
-    "de": "Kunde"
+    "de": "Kunde",
+    "nl": "Klant"
    },
    "b": {
     "es": "Empleado",
     "en": "Clerk",
     "fr": "Employé",
-    "de": "Angestellter"
+    "de": "Angestellter",
+    "nl": "Medewerker"
    }
   },
   "lines": [
@@ -108,56 +122,64 @@
     "es": "Quiero enviar este paquete.",
     "en": "I want to send this parcel.",
     "fr": "Je voudrais envoyer ce colis.",
-    "de": "Ich möchte dieses Paket verschicken."
+    "de": "Ich möchte dieses Paket verschicken.",
+    "nl": "Ik wil dit pakje versturen."
    },
    {
     "who": "b",
     "es": "Póngalo en la báscula. ¿Qué contiene?",
     "en": "Put it on the scales. What's in it?",
     "fr": "Posez-le sur la balance. Qu'est-ce qu'il contient ?",
-    "de": "Legen Sie es auf die Waage. Was ist darin?"
+    "de": "Legen Sie es auf die Waage. Was ist darin?",
+    "nl": "Zet het op de weegschaal. Wat zit erin?"
    },
    {
     "who": "a",
     "es": "Unos libros y una taza. Es frágil.",
     "en": "Some books and a mug. It's fragile.",
     "fr": "Des livres et une tasse. C'est fragile.",
-    "de": "Ein paar Bücher und eine Tasse. Es ist zerbrechlich."
+    "de": "Ein paar Bücher und eine Tasse. Es ist zerbrechlich.",
+    "nl": "Een paar boeken en een mok. Het is breekbaar."
    },
    {
     "who": "b",
     "es": "¿Lo quiere urgente?",
     "en": "Do you want it sent express?",
     "fr": "Vous le voulez en urgent ?",
-    "de": "Möchten Sie es per Express?"
+    "de": "Möchten Sie es per Express?",
+    "nl": "Wilt u het per spoed versturen?"
    },
    {
     "who": "a",
     "es": "No, lo quiero enviar certificado.",
     "en": "No, I want to send it by registered post.",
     "fr": "Non, je veux l'envoyer en recommandé.",
-    "de": "Nein, ich möchte es per Einschreiben schicken."
+    "de": "Nein, ich möchte es per Einschreiben schicken.",
+    "nl": "Nee, ik wil het aangetekend versturen."
    },
    {
     "who": "b",
     "es": "Rellene la dirección y el remitente.",
     "en": "Fill in the address and the sender.",
     "fr": "Indiquez l'adresse et l'expéditeur.",
-    "de": "Füllen Sie Adresse und Absender aus."
+    "de": "Füllen Sie Adresse und Absender aus.",
+    "nl": "Vul het adres en de afzender in."
    },
    {
     "who": "a",
     "es": "¿Cuándo llegará?",
     "en": "When will it arrive?",
     "fr": "Quand arrivera-t-il ?",
-    "de": "Wann kommt es an?"
+    "de": "Wann kommt es an?",
+    "nl": "Wanneer komt het aan?"
    },
    {
     "who": "b",
     "es": "En tres o cuatro días.",
     "en": "In three or four days.",
     "fr": "Dans trois ou quatre jours.",
-    "de": "In drei oder vier Tagen."
+    "de": "In drei oder vier Tagen.",
+    "nl": "Over drie of vier dagen."
    }
   ]
  }

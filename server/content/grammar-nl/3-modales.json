@@ -1,0 +1,372 @@
+{
+ "id": "modales",
+ "name": "Los modales y la cortesía",
+ "summary": "kunnen, mogen, moeten, willen y cómo pedir las cosas",
+ "topics": [
+  {
+   "id": "nl-kunnen",
+   "title": "kunnen: poder y saber",
+   "level": "A1",
+   "summary": "Capacidad y posibilidad.",
+   "when": [
+    "Expresa que se sabe o se puede hacer algo. El otro verbo va en infinitivo al final.",
+    "Con {jij} se dice {kun} o {kan}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ik kan · jij kunt · hij kan · wij kunnen}"
+    ],
+    [
+     "Pasado",
+     "{ik kon · wij konden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik kan goed zwemmen.",
+     "Sé nadar bien."
+    ],
+    [
+     "Kun je mij helpen?",
+     "¿Puedes ayudarme?"
+    ],
+    [
+     "We konden niet slapen.",
+     "No pudimos dormir."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik kan te komen.",
+     "Ik kan komen.",
+     "Los modales no llevan {te}."
+    ]
+   ],
+   "related": [
+    "nl-mogen",
+    "nl-cortesia"
+   ]
+  },
+  {
+   "id": "nl-mogen",
+   "title": "mogen: permiso",
+   "level": "A2",
+   "summary": "Lo que se puede hacer porque está permitido.",
+   "when": [
+    "Sirve para pedir y dar permiso, y para pedir algo en una tienda.",
+    "Negado significa «prohibido»."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ik mag · jij mag · wij mogen}"
+    ],
+    [
+     "Pasado",
+     "{ik mocht · wij mochten}"
+    ]
+   ],
+   "examples": [
+    [
+     "Mag ik de rekening?",
+     "¿Me trae la cuenta?"
+    ],
+    [
+     "Hier mag je niet roken.",
+     "Aquí no se puede fumar."
+    ],
+    [
+     "De kinderen mochten buiten spelen.",
+     "Los niños podían jugar fuera."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Kan ik hier roken?",
+     "Mag ik hier roken?",
+     "Para permiso se usa {mogen}."
+    ]
+   ],
+   "related": [
+    "nl-kunnen",
+    "nl-moeten"
+   ]
+  },
+  {
+   "id": "nl-moeten",
+   "title": "moeten y hoeven",
+   "level": "A2",
+   "summary": "Obligación y falta de obligación.",
+   "when": [
+    "{Moeten} es «tener que». Para decir que no hace falta se usa {niet hoeven te} o {geen ... hoeven te}.",
+    "{Hoeven} solo se usa en negativo o con {alleen} y {maar}."
+   ],
+   "form": [
+    [
+     "Obligación",
+     "{ik moet werken}"
+    ],
+    [
+     "No hace falta",
+     "{je hoeft niet te komen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik moet nu gaan.",
+     "Tengo que irme ya."
+    ],
+    [
+     "Je hoeft niet te wachten.",
+     "No hace falta que esperes."
+    ],
+    [
+     "We moesten lang lopen.",
+     "Tuvimos que andar mucho."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Je moet niet komen als je niet kunt.",
+     "Je hoeft niet te komen als je niet kunt.",
+     "«No hace falta» es {niet hoeven te}."
+    ]
+   ],
+   "related": [
+    "nl-mogen",
+    "nl-negacion-niet"
+   ]
+  },
+  {
+   "id": "nl-willen",
+   "title": "willen: querer",
+   "level": "A1",
+   "summary": "Deseos y peticiones.",
+   "when": [
+    "Expresa voluntad. En una tienda suena más amable {ik wil graag}.",
+    "El pasado y el condicional de cortesía son {wilde} o {wou}."
+   ],
+   "form": [
+    [
+     "Presente",
+     "{ik wil · jij wilt · hij wil · wij willen}"
+    ],
+    [
+     "Pasado",
+     "{ik wilde · wij wilden}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik wil graag een kamer.",
+     "Quisiera una habitación."
+    ],
+    [
+     "Wil je koffie?",
+     "¿Quieres café?"
+    ],
+    [
+     "Zij wilde niet mee.",
+     "No quería venir."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Hij wilt komen.",
+     "Hij wil komen.",
+     "Con {hij} no hay {-t}."
+    ]
+   ],
+   "related": [
+    "nl-gustar",
+    "nl-cortesia"
+   ]
+  },
+  {
+   "id": "nl-gustar",
+   "title": "Gustar: graag, houden van y leuk vinden",
+   "level": "A1",
+   "summary": "Tres maneras de decir que algo gusta.",
+   "when": [
+    "Con un verbo se usa {graag}: {ik lees graag}. Con una cosa, {houden van} o {lekker vinden} (comida).",
+    "{Leuk vinden} sirve para actividades, cosas y personas; {liever} es «preferir»."
+   ],
+   "form": [
+    [
+     "Actividad",
+     "{ik zwem graag}"
+    ],
+    [
+     "Cosa",
+     "{ik hou van muziek · ik vind kaas lekker}"
+    ],
+    [
+     "Preferencia",
+     "{ik drink liever thee}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik kook graag.",
+     "Me gusta cocinar."
+    ],
+    [
+     "Vind je het leuk?",
+     "¿Te gusta?"
+    ],
+    [
+     "Ik ga liever met de trein.",
+     "Prefiero ir en tren."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik graag koken.",
+     "Ik kook graag.",
+     "{Graag} acompaña a un verbo conjugado."
+    ]
+   ],
+   "related": [
+    "nl-willen",
+    "nl-comparativo"
+   ]
+  },
+  {
+   "id": "nl-cortesia",
+   "title": "Pedir con educación",
+   "level": "A2",
+   "summary": "Fórmulas para preguntar y pedir.",
+   "when": [
+    "Se usa {u} con desconocidos, y {alstublieft} o {alsjeblieft} según la confianza.",
+    "{Zou u ... kunnen} y {ik zou graag} suavizan mucho la petición."
+   ],
+   "form": [
+    [
+     "Pedir",
+     "{Mag ik ...? · Ik wil graag ...}"
+    ],
+    [
+     "Más formal",
+     "{Zou u mij kunnen helpen?}"
+    ]
+   ],
+   "examples": [
+    [
+     "Zou u dat kunnen herhalen?",
+     "¿Podría repetirlo?"
+    ],
+    [
+     "Ik zou graag willen reserveren.",
+     "Quisiera reservar."
+    ],
+    [
+     "Kunt u mij de weg wijzen?",
+     "¿Me puede indicar el camino?"
+    ]
+   ],
+   "mistakes": [
+    [
+     "Geef me een koffie.",
+     "Mag ik een koffie, alstublieft?",
+     "El imperativo a secas suena brusco."
+    ]
+   ],
+   "related": [
+    "nl-kunnen",
+    "nl-mogen",
+    "nl-condicional"
+   ]
+  },
+  {
+   "id": "nl-laten",
+   "title": "laten: dejar y mandar hacer",
+   "level": "B1",
+   "summary": "Permitir, encargar o proponer.",
+   "when": [
+    "{Laten} + infinitivo significa «dejar» o «hacer que otro haga».",
+    "{Laten we} sirve para proponer: «vamos a»."
+   ],
+   "form": [
+    [
+     "Encargar",
+     "{ik laat mijn auto repareren}"
+    ],
+    [
+     "Proponer",
+     "{laten we gaan}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik laat mijn haar knippen.",
+     "Me corto el pelo (en la peluquería)."
+    ],
+    [
+     "Laat me even kijken.",
+     "Déjame ver."
+    ],
+    [
+     "Laten we een ijsje halen.",
+     "Vamos a por un helado."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik laat te repareren de fiets.",
+     "Ik laat de fiets repareren.",
+     "Con {laten} el infinitivo va al final y sin {te}."
+    ]
+   ],
+   "related": [
+    "nl-imperativo",
+    "nl-perfecto-modales"
+   ]
+  },
+  {
+   "id": "nl-imperativo",
+   "title": "El imperativo",
+   "level": "A2",
+   "summary": "Órdenes, indicaciones y consejos.",
+   "when": [
+    "Se usa la raíz del verbo: {kom}, {wacht}. Con cortesía, {komt u}.",
+    "{Maar}, {even} y {eens} hacen la orden más amable."
+   ],
+   "form": [
+    [
+     "Informal",
+     "{kom hier · neem maar}"
+    ],
+    [
+     "Formal",
+     "{gaat u zitten · volgt u mij}"
+    ]
+   ],
+   "examples": [
+    [
+     "Wacht even, alsjeblieft.",
+     "Espera un momento, por favor."
+    ],
+    [
+     "Gaat u maar zitten.",
+     "Siéntese."
+    ],
+    [
+     "Sla de tweede straat linksaf.",
+     "Gire por la segunda a la izquierda."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Komen hier.",
+     "Kom hier.",
+     "El imperativo usa la raíz, no el infinitivo."
+    ]
+   ],
+   "related": [
+    "nl-cortesia",
+    "nl-separables"
+   ]
+  }
+ ]
+}

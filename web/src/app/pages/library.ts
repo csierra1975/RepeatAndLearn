@@ -32,7 +32,7 @@ import { TodayReview } from '../today-review';
             <p>Aquí aprendes un idioma <strong>repitiendo frases</strong>: oyes una en tu idioma, la dices en el que aprendes y la comparas con la respuesta. Y para acompañar la práctica:</p>
             <ul>
               <li><strong>Oído:</strong> escucha una frase sin verla y comprueba si la entiendes.</li>
-              <li><strong>Gramática:</strong> consulta las reglas de inglés, francés y alemán.</li>
+              <li><strong>Gramática:</strong> consulta las reglas de inglés, francés, alemán y neerlandés.</li>
               <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
               <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten.</li>
             </ul>

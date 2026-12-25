@@ -4,19 +4,22 @@
    "es": "Quería reservar una mesa para cuatro.",
    "en": "I'd like to book a table for four.",
    "fr": "Je voudrais réserver une table pour quatre.",
-   "de": "Ich möchte einen Tisch für vier Personen reservieren."
+   "de": "Ich möchte einen Tisch für vier Personen reservieren.",
+   "nl": "Ik wil graag een tafel voor vier reserveren."
   },
   {
    "es": "Quería reservar una mesa para mañana.",
    "en": "I'd like to book a table for tomorrow.",
    "fr": "Je voudrais réserver une table pour demain.",
-   "de": "Ich möchte für morgen einen Tisch reservieren."
+   "de": "Ich möchte für morgen einen Tisch reservieren.",
+   "nl": "Ik wil graag voor morgen een tafel reserveren."
   },
   {
    "es": "Quería reservar una mesa en la terraza.",
    "en": "I'd like to book a table outside.",
    "fr": "Je voudrais réserver une table en terrasse.",
-   "de": "Ich möchte einen Tisch auf der Terrasse reservieren."
+   "de": "Ich möchte einen Tisch auf der Terrasse reservieren.",
+   "nl": "Ik wil graag een tafel op het terras reserveren."
   }
  ],
  "p0002": [
@@ -24,13 +27,15 @@
    "es": "¿Tienen mesa libre para mañana?",
    "en": "Do you have a table free tomorrow?",
    "fr": "Avez-vous une table libre pour demain ?",
-   "de": "Haben Sie morgen noch einen Tisch frei?"
+   "de": "Haben Sie morgen noch einen Tisch frei?",
+   "nl": "Hebt u morgen een tafel vrij?"
   },
   {
    "es": "¿Tienen mesa libre para seis personas?",
    "en": "Do you have a table free for six people?",
    "fr": "Avez-vous une table libre pour six personnes ?",
-   "de": "Haben Sie noch einen Tisch für sechs Personen frei?"
+   "de": "Haben Sie noch einen Tisch für sechs Personen frei?",
+   "nl": "Hebt u een tafel vrij voor zes personen?"
   }
  ],
  "p0003": [
@@ -38,13 +43,15 @@
    "es": "¿Se puede reservar para el viernes a las ocho?",
    "en": "Can I book for Friday at eight?",
    "fr": "Est-ce qu'on peut réserver pour vendredi à huit heures ?",
-   "de": "Kann man für Freitag um acht Uhr reservieren?"
+   "de": "Kann man für Freitag um acht Uhr reservieren?",
+   "nl": "Kan ik voor vrijdag om acht uur reserveren?"
   },
   {
    "es": "¿Se puede reservar para el domingo a las dos?",
    "en": "Can I book for Sunday at two?",
    "fr": "Est-ce qu'on peut réserver pour dimanche à deux heures ?",
-   "de": "Kann man für Sonntag um zwei Uhr reservieren?"
+   "de": "Kann man für Sonntag um zwei Uhr reservieren?",
+   "nl": "Kan ik voor zondag om twee uur reserveren?"
   }
  ],
  "p0004": [
@@ -52,13 +59,15 @@
    "es": "Tenemos una reserva a nombre de López.",
    "en": "We have a booking under the name López.",
    "fr": "Nous avons une réservation au nom de López.",
-   "de": "Wir haben eine Reservierung auf den Namen López."
+   "de": "Wir haben eine Reservierung auf den Namen López.",
+   "nl": "We hebben een reservering op naam van López."
   },
   {
    "es": "Tengo una reserva a nombre de García.",
    "en": "I have a booking under the name García.",
    "fr": "J'ai une réservation au nom de García.",
-   "de": "Ich habe eine Reservierung auf den Namen García."
+   "de": "Ich habe eine Reservierung auf den Namen García.",
+   "nl": "Ik heb een reservering op naam van García."
   }
  ],
  "p0006": [
@@ -66,13 +75,15 @@
    "es": "Somos dos y un bebé.",
    "en": "There are two of us and a baby.",
    "fr": "Nous sommes deux, avec un bébé.",
-   "de": "Wir sind zu zweit und haben ein Baby dabei."
+   "de": "Wir sind zu zweit und haben ein Baby dabei.",
+   "nl": "We zijn met twee en een baby."
   },
   {
    "es": "Somos cinco.",
    "en": "There are five of us.",
    "fr": "Nous sommes cinq.",
-   "de": "Wir sind zu fünft."
+   "de": "Wir sind zu fünft.",
+   "nl": "We zijn met vijf."
   }
  ],
  "p0010": [
@@ -80,13 +91,15 @@
    "es": "¿Tienen wifi?",
    "en": "Do you have wifi?",
    "fr": "Avez-vous le wifi ?",
-   "de": "Haben Sie WLAN?"
+   "de": "Haben Sie WLAN?",
+   "nl": "Hebt u wifi?"
   },
   {
    "es": "¿Tienen aseos?",
    "en": "Do you have toilets?",
    "fr": "Avez-vous des toilettes ?",
-   "de": "Haben Sie Toiletten?"
+   "de": "Haben Sie Toiletten?",
+   "nl": "Hebt u een toilet?"
   }
  ],
  "p0013": [
@@ -94,13 +107,15 @@
    "es": "¿Nos trae la cuenta, por favor?",
    "en": "Could we have the bill, please?",
    "fr": "Pouvez-vous nous apporter l'addition, s'il vous plaît ?",
-   "de": "Bringen Sie uns bitte die Rechnung?"
+   "de": "Bringen Sie uns bitte die Rechnung?",
+   "nl": "Mogen we de rekening, alstublieft?"
   },
   {
    "es": "¿Nos trae la carta de vinos, por favor?",
    "en": "Could we have the wine list, please?",
    "fr": "Pouvez-vous nous apporter la carte des vins, s'il vous plaît ?",
-   "de": "Bringen Sie uns bitte die Weinkarte?"
+   "de": "Bringen Sie uns bitte die Weinkarte?",
+   "nl": "Mogen we de wijnkaart, alstublieft?"
   }
  ],
  "p0019": [
@@ -108,13 +123,15 @@
    "es": "¿Tienen platos sin gluten?",
    "en": "Do you have any gluten-free dishes?",
    "fr": "Avez-vous des plats sans gluten ?",
-   "de": "Haben Sie glutenfreie Gerichte?"
+   "de": "Haben Sie glutenfreie Gerichte?",
+   "nl": "Hebt u glutenvrije gerechten?"
   },
   {
    "es": "¿Tienen postres sin azúcar?",
    "en": "Do you have any sugar-free desserts?",
    "fr": "Avez-vous des desserts sans sucre ?",
-   "de": "Haben Sie Nachtische ohne Zucker?"
+   "de": "Haben Sie Nachtische ohne Zucker?",
+   "nl": "Hebt u desserts zonder suiker?"
   }
  ],
  "p0020": [
@@ -122,13 +139,15 @@
    "es": "Soy alérgico al marisco.",
    "en": "I'm allergic to shellfish.",
    "fr": "Je suis allergique aux fruits de mer.",
-   "de": "Ich bin allergisch gegen Meeresfrüchte."
+   "de": "Ich bin allergisch gegen Meeresfrüchte.",
+   "nl": "Ik ben allergisch voor schaaldieren."
   },
   {
    "es": "Soy alérgico a la leche.",
    "en": "I'm allergic to milk.",
    "fr": "Je suis allergique au lait.",
-   "de": "Ich bin allergisch gegen Milch."
+   "de": "Ich bin allergisch gegen Milch.",
+   "nl": "Ik ben allergisch voor melk."
   }
  ],
  "p0021": [
@@ -136,13 +155,15 @@
    "es": "No puedo tomar azúcar.",
    "en": "I can't eat sugar.",
    "fr": "Je ne peux pas manger de sucre.",
-   "de": "Ich darf keinen Zucker essen."
+   "de": "Ich darf keinen Zucker essen.",
+   "nl": "Ik mag geen suiker eten."
   },
   {
    "es": "No puedo tomar alcohol.",
    "en": "I can't drink alcohol.",
    "fr": "Je ne peux pas boire d'alcool.",
-   "de": "Ich darf keinen Alkohol trinken."
+   "de": "Ich darf keinen Alkohol trinken.",
+   "nl": "Ik mag geen alcohol drinken."
   }
  ],
  "p0027": [
@@ -150,13 +171,15 @@
    "es": "De primero quiero la ensalada.",
    "en": "I'll have the salad to start.",
    "fr": "En entrée, je vais prendre la salade.",
-   "de": "Als Vorspeise möchte ich den Salat."
+   "de": "Als Vorspeise möchte ich den Salat.",
+   "nl": "Ik neem de salade vooraf."
   },
   {
    "es": "De segundo quiero el pollo.",
    "en": "I'll have the chicken as a main course.",
    "fr": "Comme plat, je vais prendre le poulet.",
-   "de": "Als Hauptgang möchte ich das Hähnchen."
+   "de": "Als Hauptgang möchte ich das Hähnchen.",
+   "nl": "Ik neem de kip als hoofdgerecht."
   }
  ],
  "p0029": [
@@ -164,13 +187,15 @@
    "es": "¿Me pone un té con limón?",
    "en": "Can I have a lemon tea, please?",
    "fr": "Je peux avoir un thé au citron ?",
-   "de": "Kann ich einen Tee mit Zitrone haben?"
+   "de": "Kann ich einen Tee mit Zitrone haben?",
+   "nl": "Mag ik een thee met citroen?"
   },
   {
    "es": "¿Me pone un zumo de naranja?",
    "en": "Can I have an orange juice, please?",
    "fr": "Je peux avoir un jus d'orange ?",
-   "de": "Kann ich einen Orangensaft haben?"
+   "de": "Kann ich einen Orangensaft haben?",
+   "nl": "Mag ik een sinaasappelsap?"
   }
  ],
  "p0031": [
@@ -178,13 +203,15 @@
    "es": "Una botella de agua con gas.",
    "en": "A bottle of sparkling water.",
    "fr": "Une bouteille d'eau gazeuse.",
-   "de": "Eine Flasche Wasser mit Kohlensäure."
+   "de": "Eine Flasche Wasser mit Kohlensäure.",
+   "nl": "Een fles bruisend water."
   },
   {
    "es": "Dos botellas de agua sin gas.",
    "en": "Two bottles of still water.",
    "fr": "Deux bouteilles d'eau plate.",
-   "de": "Zwei Flaschen stilles Wasser."
+   "de": "Zwei Flaschen stilles Wasser.",
+   "nl": "Twee flessen plat water."
   }
  ],
  "p0036": [
@@ -192,13 +219,15 @@
    "es": "¿Puede cambiar las patatas por arroz?",
    "en": "Can I have rice instead of chips?",
    "fr": "Pouvez-vous remplacer les frites par du riz ?",
-   "de": "Können Sie die Pommes durch Reis ersetzen?"
+   "de": "Können Sie die Pommes durch Reis ersetzen?",
+   "nl": "Kan ik rijst krijgen in plaats van friet?"
   },
   {
    "es": "¿Puede cambiar la ensalada por verduras?",
    "en": "Can I have vegetables instead of salad?",
    "fr": "Pouvez-vous remplacer la salade par des légumes ?",
-   "de": "Können Sie den Salat durch Gemüse ersetzen?"
+   "de": "Können Sie den Salat durch Gemüse ersetzen?",
+   "nl": "Kan ik groenten krijgen in plaats van salade?"
   }
  ],
  "p0037": [
@@ -206,13 +235,15 @@
    "es": "Sin sal, por favor.",
    "en": "No salt, please.",
    "fr": "Sans sel, s'il vous plaît.",
-   "de": "Ohne Salz, bitte."
+   "de": "Ohne Salz, bitte.",
+   "nl": "Zonder zout, alstublieft."
   },
   {
    "es": "Sin hielo, por favor.",
    "en": "No ice, please.",
    "fr": "Sans glaçons, s'il vous plaît.",
-   "de": "Ohne Eis, bitte."
+   "de": "Ohne Eis, bitte.",
+   "nl": "Zonder ijs, alstublieft."
   }
  ],
  "p0041": [
@@ -220,13 +251,15 @@
    "es": "¿Nos trae más agua?",
    "en": "Could we have some more water?",
    "fr": "Pouvez-vous nous apporter encore de l'eau ?",
-   "de": "Bringen Sie uns noch etwas Wasser?"
+   "de": "Bringen Sie uns noch etwas Wasser?",
+   "nl": "Kunt u ons nog wat water brengen?"
   },
   {
    "es": "¿Nos trae más servilletas?",
    "en": "Could we have some more napkins?",
    "fr": "Pouvez-vous nous apporter d'autres serviettes ?",
-   "de": "Bringen Sie uns noch Servietten?"
+   "de": "Bringen Sie uns noch Servietten?",
+   "nl": "Kunt u ons nog wat servetten brengen?"
   }
  ],
  "p0042": [
@@ -234,13 +267,15 @@
    "es": "Me falta un cuchillo.",
    "en": "I haven't got a knife.",
    "fr": "Il me manque un couteau.",
-   "de": "Mir fehlt ein Messer."
+   "de": "Mir fehlt ein Messer.",
+   "nl": "Ik heb geen mes."
   },
   {
    "es": "Me falta una cuchara.",
    "en": "I haven't got a spoon.",
    "fr": "Il me manque une cuillère.",
-   "de": "Mir fehlt ein Löffel."
+   "de": "Mir fehlt ein Löffel.",
+   "nl": "Ik heb geen lepel."
   }
  ],
  "p0044": [
@@ -248,13 +283,15 @@
    "es": "La sopa está fría.",
    "en": "The soup is cold.",
    "fr": "La soupe est froide.",
-   "de": "Die Suppe ist kalt."
+   "de": "Die Suppe ist kalt.",
+   "nl": "De soep is koud."
   },
   {
    "es": "La comida está muy salada.",
    "en": "The food is very salty.",
    "fr": "Le plat est très salé.",
-   "de": "Das Essen ist sehr salzig."
+   "de": "Das Essen ist sehr salzig.",
+   "nl": "Het eten is erg zout."
   }
  ],
  "p0053": [
@@ -262,13 +299,15 @@
    "es": "¿Se puede pagar en efectivo?",
    "en": "Can I pay in cash?",
    "fr": "Est-ce qu'on peut payer en espèces ?",
-   "de": "Kann man bar zahlen?"
+   "de": "Kann man bar zahlen?",
+   "nl": "Kan ik contant betalen?"
   },
   {
    "es": "¿Se puede pagar con el móvil?",
    "en": "Can I pay with my phone?",
    "fr": "Est-ce qu'on peut payer avec le téléphone ?",
-   "de": "Kann man mit dem Handy zahlen?"
+   "de": "Kann man mit dem Handy zahlen?",
+   "nl": "Kan ik met mijn telefoon betalen?"
   }
  ]
 }

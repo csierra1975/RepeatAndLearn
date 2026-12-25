@@ -25,6 +25,14 @@ describe('scoring', () => {
     }
   });
 
+  it('takes what sounds the same in Dutch as the same', () => {
+    for (const [phrase, heard] of [
+      ['Vierentwintig euro.', '€ 24'], ['Om half elf.', 'Om 10.30.'], ['Kwart over acht.', '8:15'],
+      ['Ik heb één broer.', 'Ik heb 1 broer.'], ['Drieënveertig.', '43'], ['Het kost drieëntwintig euro vijftig.', 'Het kost € 23,50.'],
+    ] as const) assert.equal(compare(phrase, heard, 'nl').score, 100, `${phrase} / ${heard}`);
+    assert.ok(compare('Om half elf.', 'Om 11.30.', 'nl').score < 100);
+  });
+
   it('takes what sounds the same in German as the same', () => {
     for (const [phrase, heard] of [
       ['Ihr Zimmer ist die 214, im zweiten Stock.', 'Ihr Zimmer ist die zweihundertvierzehn im zweiten Stock'],

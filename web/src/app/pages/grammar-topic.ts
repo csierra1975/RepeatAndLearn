@@ -14,8 +14,9 @@ const WORDS = {
   en: { examples: 'Examples', mistakes: 'Typical mistakes', related: 'Related topics', save: '☆ Save topic', saved: '★ Saved' },
   fr: { examples: 'Exemples', mistakes: 'Erreurs fréquentes', related: 'Thèmes liés', save: '☆ Enregistrer le thème', saved: '★ Enregistré' },
   de: { examples: 'Beispiele', mistakes: 'Häufige Fehler', related: 'Verwandte Themen', save: '☆ Thema speichern', saved: '★ Gespeichert' },
+  nl: { examples: 'Voorbeelden', mistakes: 'Veelgemaakte fouten', related: 'Verwante onderwerpen', save: '☆ Onderwerp bewaren', saved: '★ Bewaard' },
 };
-const NAMES = { en: { own: 'English', spanish: 'inglés' }, fr: { own: 'Français', spanish: 'francés' }, de: { own: 'Deutsch', spanish: 'alemán' } };
+const NAMES = { en: { own: 'English', spanish: 'inglés' }, fr: { own: 'Français', spanish: 'francés' }, de: { own: 'Deutsch', spanish: 'alemán' }, nl: { own: 'Nederlands', spanish: 'neerlandés' } };
 
 function storedLang(): GuideText {
   try {

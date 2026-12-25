@@ -1,0 +1,463 @@
+{
+ "id": "enlazar",
+ "name": "Enlazar y matizar",
+ "summary": "Conjunciones, condiciones y conectores",
+ "topics": [
+  {
+   "id": "nl-conectores",
+   "title": "en, maar, of, dus",
+   "level": "A1",
+   "summary": "Unir sin cambiar el orden.",
+   "when": [
+    "{En} (y), {maar} (pero), {of} (o), {want} (porque) y {dus} (así que) no cambian el orden.",
+    "Cada oración conserva el verbo en segunda posición."
+   ],
+   "form": [
+    [
+     "Orden",
+     "oración + conjunción + sujeto + verbo"
+    ],
+    [
+     "Nota",
+     "dus puede ser conector con inversión: dus ga ik"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik wil komen, maar ik moet werken.",
+     "Quiero ir, pero tengo que trabajar."
+    ],
+    [
+     "Wil je koffie of thee?",
+     "¿Quieres café o té?"
+    ],
+    [
+     "Het is laat, dus ik ga naar huis.",
+     "Es tarde, así que me voy a casa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik blijf, maar heb ik geen zin.",
+     "Ik blijf, maar ik heb geen zin.",
+     "Tras {maar} no hay inversión."
+    ]
+   ],
+   "related": [
+    "nl-omdat-want",
+    "nl-verbo-segundo"
+   ]
+  },
+  {
+   "id": "nl-omdat-want",
+   "title": "Las causas: omdat, want y daarom",
+   "level": "A2",
+   "summary": "Tres formas de decir por qué.",
+   "when": [
+    "{Omdat} abre una subordinada (verbo al final); {want} no cambia el orden.",
+    "{Daarom} es «por eso» y provoca inversión."
+   ],
+   "form": [
+    [
+     "omdat",
+     "{omdat ik ziek ben}"
+    ],
+    [
+     "want",
+     "{want ik ben ziek}"
+    ],
+    [
+     "daarom",
+     "{daarom blijf ik thuis}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik blijf thuis omdat het regent.",
+     "Me quedo en casa porque llueve."
+    ],
+    [
+     "Hij is moe, want hij heeft slecht geslapen.",
+     "Está cansado, pues ha dormido mal."
+    ],
+    [
+     "Daarom ben ik te laat.",
+     "Por eso llego tarde."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Omdat ik ben moe.",
+     "Omdat ik moe ben.",
+     "Con {omdat} el verbo va al final."
+    ]
+   ],
+   "related": [
+    "nl-subordinadas",
+    "nl-conectores"
+   ]
+  },
+  {
+   "id": "nl-dat",
+   "title": "La conjunción dat",
+   "level": "A2",
+   "summary": "Creo que, espero que.",
+   "when": [
+    "{Dat} introduce lo que se piensa, se dice o se espera. El verbo va al final.",
+    "A diferencia del inglés, no se puede omitir."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Ik hoop dat je komt.}"
+    ],
+    [
+     "Antes",
+     "{Dat hij komt, is zeker.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ik hoop dat alles goed gaat.",
+     "Espero que todo vaya bien."
+    ],
+    [
+     "Jammer dat je weg moet.",
+     "Qué pena que te tengas que ir."
+    ],
+    [
+     "Ik vind dat hij gelijk heeft.",
+     "Me parece que tiene razón."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ik denk hij is thuis.",
+     "Ik denk dat hij thuis is.",
+     "{Dat} es obligatorio y el verbo va al final."
+    ]
+   ],
+   "related": [
+    "nl-subordinadas",
+    "nl-preguntas-indirectas"
+   ]
+  },
+  {
+   "id": "nl-temporales",
+   "title": "Cuando, antes, después",
+   "level": "B1",
+   "summary": "als, toen, wanneer, voordat, nadat.",
+   "when": [
+    "{Toen} es «cuando» para un momento del pasado; {als}, para el presente, el futuro o lo repetido; {wanneer}, sobre todo en preguntas.",
+    "{Voordat} (antes de que), {nadat} (después de que), {terwijl} (mientras), {totdat} (hasta que), {zodra} (en cuanto)."
+   ],
+   "form": [
+    [
+     "Pasado",
+     "{toen ik klein was}"
+    ],
+    [
+     "Repetido o futuro",
+     "{als ik thuiskom}"
+    ]
+   ],
+   "examples": [
+    [
+     "Toen ik aankwam, was het al donker.",
+     "Cuando llegué ya era de noche."
+    ],
+    [
+     "Bel me voordat je vertrekt.",
+     "Llámame antes de salir."
+    ],
+    [
+     "Terwijl ik kook, dek jij de tafel.",
+     "Mientras cocino, pon la mesa."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Als ik gisteren kwam.",
+     "Toen ik gisteren kwam.",
+     "Un momento pasado se dice con {toen}."
+    ]
+   ],
+   "related": [
+    "nl-subordinadas",
+    "nl-pluscuamperfecto"
+   ]
+  },
+  {
+   "id": "nl-si-presente",
+   "title": "Condiciones reales: als",
+   "level": "B1",
+   "summary": "Si pasa esto, pasa aquello.",
+   "when": [
+    "{Als} + presente. La principal empieza por el verbo, a menudo tras {dan}.",
+    "También se puede quitar {als} y empezar por el verbo."
+   ],
+   "form": [
+    [
+     "Con als",
+     "{Als het mooi is, gaan we fietsen.}"
+    ],
+    [
+     "Sin als",
+     "{Heb je tijd, bel me dan.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Als je honger hebt, kunnen we eten.",
+     "Si tienes hambre, podemos comer."
+    ],
+    [
+     "Als de trein te laat is, bel ik je.",
+     "Si el tren se retrasa, te llamo."
+    ],
+    [
+     "Als het kan, betaal ik met de kaart.",
+     "Si se puede, pago con tarjeta."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Als ik zal tijd hebben.",
+     "Als ik tijd heb.",
+     "Tras {als} se usa el presente para el futuro."
+    ]
+   ],
+   "related": [
+    "nl-si-irreal",
+    "nl-inversion",
+    "nl-temporales"
+   ]
+  },
+  {
+   "id": "nl-si-irreal",
+   "title": "Condiciones irreales",
+   "level": "B2",
+   "summary": "Si tuviera tiempo, iría.",
+   "when": [
+    "En la condición va el pasado simple; en la consecuencia, {zou} + infinitivo.",
+    "Coloquialmente también se oye {zou} en las dos partes."
+   ],
+   "form": [
+    [
+     "Forma",
+     "{Als ik ... had/was, zou ik ...}"
+    ],
+    [
+     "Consejo",
+     "{Als ik jou was, ...}"
+    ]
+   ],
+   "examples": [
+    [
+     "Als ik rijk was, zou ik een huis kopen.",
+     "Si fuera rico, me compraría una casa."
+    ],
+    [
+     "Als ik jou was, zou ik het doen.",
+     "Yo en tu lugar lo haría."
+    ],
+    [
+     "Als we meer tijd hadden, zouden we blijven.",
+     "Si tuviéramos más tiempo, nos quedaríamos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Als ik ben jou.",
+     "Als ik jou was.",
+     "La irrealidad pide pasado y el verbo al final."
+    ]
+   ],
+   "related": [
+    "nl-si-presente",
+    "nl-si-pasado",
+    "nl-condicional"
+   ]
+  },
+  {
+   "id": "nl-si-pasado",
+   "title": "Condiciones en el pasado",
+   "level": "C1",
+   "summary": "Si hubiera sabido.",
+   "when": [
+    "Se usa el pluscuamperfecto en las dos partes: {had/was} + participio.",
+    "Muy a menudo se quita {als} y se empieza por {had}."
+   ],
+   "form": [
+    [
+     "Con als",
+     "{Als ik dat had geweten, was ik gekomen.}"
+    ],
+    [
+     "Sin als",
+     "{Had ik dat geweten, dan was ik gekomen.}"
+    ]
+   ],
+   "examples": [
+    [
+     "Had je mij gebeld, dan had ik geholpen.",
+     "Si me hubieras llamado, habría ayudado."
+    ],
+    [
+     "Als we eerder waren vertrokken, hadden we de trein gehaald.",
+     "Si hubiéramos salido antes, habríamos cogido el tren."
+    ],
+    [
+     "Ik had het niet gedaan.",
+     "Yo no lo habría hecho."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Als ik had geweten, ik was gekomen.",
+     "Als ik het had geweten, was ik gekomen.",
+     "Hay inversión en la principal."
+    ]
+   ],
+   "related": [
+    "nl-si-irreal",
+    "nl-pluscuamperfecto"
+   ]
+  },
+  {
+   "id": "nl-concesivas",
+   "title": "Aunque y a pesar de",
+   "level": "B2",
+   "summary": "hoewel, ondanks, toch.",
+   "when": [
+    "{Hoewel} abre una subordinada; {ondanks} va con un sustantivo.",
+    "{Toch} significa «aun así» y {al} + verbo delante equivale a «aunque»."
+   ],
+   "form": [
+    [
+     "Oración",
+     "{hoewel het regent}"
+    ],
+    [
+     "Sustantivo",
+     "{ondanks de regen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Hoewel hij moe is, werkt hij door.",
+     "Aunque está cansado, sigue trabajando."
+    ],
+    [
+     "Ondanks de regen gingen we wandelen.",
+     "A pesar de la lluvia fuimos a pasear."
+    ],
+    [
+     "Het was duur, maar toch heb ik het gekocht.",
+     "Era caro, pero aun así lo compré."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Ondanks het regent.",
+     "Hoewel het regent.",
+     "{Ondanks} no introduce una oración."
+    ]
+   ],
+   "related": [
+    "nl-subordinadas",
+    "nl-conectores-avanzados"
+   ]
+  },
+  {
+   "id": "nl-conectores-avanzados",
+   "title": "Conectores del discurso",
+   "level": "B2",
+   "summary": "bovendien, echter, daarentegen, trouwens.",
+   "when": [
+    "{Bovendien} (además), {echter} (sin embargo, formal), {daarentegen} (en cambio), {trouwens} (por cierto), {dus} (por tanto).",
+    "Si abren la oración, hay inversión."
+   ],
+   "form": [
+    [
+     "Sumar",
+     "{bovendien · ook · daarnaast}"
+    ],
+    [
+     "Oponer",
+     "{echter · toch · daarentegen}"
+    ]
+   ],
+   "examples": [
+    [
+     "Het is koud; bovendien regent het.",
+     "Hace frío; además, llueve."
+    ],
+    [
+     "Trouwens, heb je Sara nog gezien?",
+     "Por cierto, ¿has visto a Sara?"
+    ],
+    [
+     "Mijn broer daarentegen houdt van voetbal.",
+     "A mi hermano, en cambio, le gusta el fútbol."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Bovendien het is duur.",
+     "Bovendien is het duur.",
+     "Tras {bovendien} hay inversión."
+    ]
+   ],
+   "related": [
+    "nl-conectores",
+    "nl-concesivas"
+   ]
+  },
+  {
+   "id": "nl-doble-conector",
+   "title": "Conectores en dos partes",
+   "level": "C1",
+   "summary": "niet alleen ... maar ook, zowel ... als.",
+   "when": [
+    "{Zowel ... als} (tanto ... como), {niet alleen ... maar ook}, {noch ... noch} (ni ... ni, formal), {hoe ... hoe} (cuanto más).",
+    "En {hoe ... hoe}, la primera parte es subordinada."
+   ],
+   "form": [
+    [
+     "Sumar",
+     "{zowel Jan als Piet}"
+    ],
+    [
+     "Proporción",
+     "{hoe eerder, hoe beter}"
+    ]
+   ],
+   "examples": [
+    [
+     "Ze spreekt niet alleen Frans, maar ook Duits.",
+     "No solo habla francés, sino también alemán."
+    ],
+    [
+     "Hoe langer ik wacht, hoe bozer ik word.",
+     "Cuanto más espero, más me enfado."
+    ],
+    [
+     "Zowel de soep als het brood is lekker.",
+     "Tanto la sopa como el pan están ricos."
+    ]
+   ],
+   "mistakes": [
+    [
+     "Meer ik lees, meer ik leer.",
+     "Hoe meer ik lees, hoe meer ik leer.",
+     "«Cuanto más» es {hoe ... hoe}."
+    ]
+   ],
+   "related": [
+    "nl-comparativo",
+    "nl-conectores-avanzados"
+   ]
+  }
+ ]
+}

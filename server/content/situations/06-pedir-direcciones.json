@@ -13,7 +13,8 @@
         "es": "Perdone, ¿me puede ayudar?",
         "en": "Excuse me, could you help me?",
         "fr": "Excusez-moi, vous pouvez m'aider ?",
-        "de": "Entschuldigung, können Sie mir helfen?"
+        "de": "Entschuldigung, können Sie mir helfen?",
+        "nl": "Pardon, kunt u me helpen?"
       }
     },
     {
@@ -23,7 +24,8 @@
         "es": "Me he perdido.",
         "en": "I'm lost.",
         "fr": "Je suis perdu.",
-        "de": "Ich habe mich verlaufen."
+        "de": "Ich habe mich verlaufen.",
+        "nl": "Ik ben verdwaald."
       }
     },
     {
@@ -33,7 +35,8 @@
         "es": "No soy de aquí.",
         "en": "I'm not from around here.",
         "fr": "Je ne suis pas d'ici.",
-        "de": "Ich bin nicht von hier."
+        "de": "Ich bin nicht von hier.",
+        "nl": "Ik kom niet van hier."
       }
     },
     {
@@ -43,7 +46,8 @@
         "es": "¿Cómo se va a la plaza Mayor?",
         "en": "How do I get to the main square?",
         "fr": "Comment va-t-on à la grande place ?",
-        "de": "Wie kommt man zur Plaza Mayor?"
+        "de": "Wie kommt man zur Plaza Mayor?",
+        "nl": "Hoe kom ik bij het grote plein?"
       }
     },
     {
@@ -53,7 +57,8 @@
         "es": "¿Dónde está la estación de tren?",
         "en": "Where's the railway station?",
         "fr": "Où est la gare ?",
-        "de": "Wo ist der Bahnhof?"
+        "de": "Wo ist der Bahnhof?",
+        "nl": "Waar is het station?"
       }
     },
     {
@@ -63,7 +68,8 @@
         "es": "¿Hay una farmacia por aquí cerca?",
         "en": "Is there a chemist's near here?",
         "fr": "Est-ce qu'il y a une pharmacie près d'ici ?",
-        "de": "Gibt es hier in der Nähe eine Apotheke?"
+        "de": "Gibt es hier in der Nähe eine Apotheke?",
+        "nl": "Is er een apotheek in de buurt?"
       }
     },
     {
@@ -73,7 +79,8 @@
         "es": "¿Sabe dónde está esta calle?",
         "en": "Do you know where this street is?",
         "fr": "Savez-vous où se trouve cette rue ?",
-        "de": "Wissen Sie, wo diese Straße ist?"
+        "de": "Wissen Sie, wo diese Straße ist?",
+        "nl": "Weet u waar deze straat is?"
       }
     },
     {
@@ -83,7 +90,8 @@
         "es": "Estoy buscando el museo.",
         "en": "I'm looking for the museum.",
         "fr": "Je cherche le musée.",
-        "de": "Ich suche das Museum."
+        "de": "Ich suche das Museum.",
+        "nl": "Ik zoek het museum."
       }
     },
     {
@@ -93,7 +101,8 @@
         "es": "¿Está muy lejos?",
         "en": "Is it far?",
         "fr": "C'est très loin ?",
-        "de": "Ist es sehr weit?"
+        "de": "Ist es sehr weit?",
+        "nl": "Is het ver?"
       }
     },
     {
@@ -103,7 +112,8 @@
         "es": "¿Se puede ir andando?",
         "en": "Can I walk there?",
         "fr": "On peut y aller à pied ?",
-        "de": "Kann man zu Fuß dorthin gehen?"
+        "de": "Kann man zu Fuß dorthin gehen?",
+        "nl": "Kan ik ernaartoe lopen?"
       }
     },
     {
@@ -113,7 +123,8 @@
         "es": "¿Cuánto se tarda a pie?",
         "en": "How long does it take on foot?",
         "fr": "Combien de temps faut-il à pied ?",
-        "de": "Wie lange braucht man zu Fuß?"
+        "de": "Wie lange braucht man zu Fuß?",
+        "nl": "Hoe lang is het lopen?"
       }
     },
     {
@@ -123,7 +134,8 @@
         "es": "¿Voy bien para la catedral?",
         "en": "Is this the right way to the cathedral?",
         "fr": "C'est bien la direction de la cathédrale ?",
-        "de": "Bin ich auf dem richtigen Weg zur Kathedrale?"
+        "de": "Bin ich auf dem richtigen Weg zur Kathedrale?",
+        "nl": "Ga ik zo goed naar de kathedraal?"
       }
     },
     {
@@ -133,7 +145,8 @@
         "es": "¿Me lo puede señalar en el mapa?",
         "en": "Could you show me on the map?",
         "fr": "Vous pouvez me le montrer sur le plan ?",
-        "de": "Können Sie es mir auf dem Stadtplan zeigen?"
+        "de": "Können Sie es mir auf dem Stadtplan zeigen?",
+        "nl": "Kunt u het me op de kaart aanwijzen?"
       }
     },
     {
@@ -143,7 +156,8 @@
         "es": "Siga todo recto.",
         "en": "Go straight on.",
         "fr": "Continuez tout droit.",
-        "de": "Gehen Sie immer geradeaus."
+        "de": "Gehen Sie immer geradeaus.",
+        "nl": "Ga rechtdoor."
       }
     },
     {
@@ -153,7 +167,8 @@
         "es": "Gire a la derecha.",
         "en": "Turn right.",
         "fr": "Tournez à droite.",
-        "de": "Biegen Sie rechts ab."
+        "de": "Biegen Sie rechts ab.",
+        "nl": "Sla rechtsaf."
       }
     },
     {
@@ -163,7 +178,8 @@
         "es": "Gire a la izquierda en el semáforo.",
         "en": "Turn left at the traffic lights.",
         "fr": "Tournez à gauche au feu.",
-        "de": "Biegen Sie an der Ampel links ab."
+        "de": "Biegen Sie an der Ampel links ab.",
+        "nl": "Ga bij het stoplicht naar links."
       }
     },
     {
@@ -173,7 +189,8 @@
         "es": "Tome la segunda calle a la derecha.",
         "en": "Take the second street on the right.",
         "fr": "Prenez la deuxième rue à droite.",
-        "de": "Nehmen Sie die zweite Straße rechts."
+        "de": "Nehmen Sie die zweite Straße rechts.",
+        "nl": "Neem de tweede straat rechts."
       }
     },
     {
@@ -183,7 +200,8 @@
         "es": "Cruce la calle por el paso de peatones.",
         "en": "Cross the road at the zebra crossing.",
         "fr": "Traversez la rue au passage piéton.",
-        "de": "Überqueren Sie die Straße am Zebrastreifen."
+        "de": "Überqueren Sie die Straße am Zebrastreifen.",
+        "nl": "Steek over bij het zebrapad."
       }
     },
     {
@@ -193,7 +211,8 @@
         "es": "Al llegar a la rotonda, siga de frente.",
         "en": "At the roundabout, carry straight on.",
         "fr": "Au rond-point, continuez tout droit.",
-        "de": "Am Kreisverkehr gehen Sie geradeaus weiter."
+        "de": "Am Kreisverkehr gehen Sie geradeaus weiter.",
+        "nl": "Rijd op de rotonde rechtdoor."
       }
     },
     {
@@ -203,7 +222,8 @@
         "es": "Está al final de la calle.",
         "en": "It's at the end of the street.",
         "fr": "C'est au bout de la rue.",
-        "de": "Es ist am Ende der Straße."
+        "de": "Es ist am Ende der Straße.",
+        "nl": "Het is aan het eind van de straat."
       }
     },
     {
@@ -213,7 +233,8 @@
         "es": "Está en la esquina.",
         "en": "It's on the corner.",
         "fr": "C'est au coin de la rue.",
-        "de": "Es ist an der Ecke."
+        "de": "Es ist an der Ecke.",
+        "nl": "Het is op de hoek."
       }
     },
     {
@@ -223,7 +244,8 @@
         "es": "Está enfrente del banco.",
         "en": "It's opposite the bank.",
         "fr": "C'est en face de la banque.",
-        "de": "Es ist gegenüber der Bank."
+        "de": "Es ist gegenüber der Bank.",
+        "nl": "Het is tegenover de bank."
       }
     },
     {
@@ -233,7 +255,8 @@
         "es": "Está al lado del supermercado.",
         "en": "It's next to the supermarket.",
         "fr": "C'est à côté du supermarché.",
-        "de": "Es ist neben dem Supermarkt."
+        "de": "Es ist neben dem Supermarkt.",
+        "nl": "Het is naast de supermarkt."
       }
     },
     {
@@ -243,7 +266,8 @@
         "es": "Está detrás de la iglesia.",
         "en": "It's behind the church.",
         "fr": "C'est derrière l'église.",
-        "de": "Es ist hinter der Kirche."
+        "de": "Es ist hinter der Kirche.",
+        "nl": "Het is achter de kerk."
       }
     },
     {
@@ -253,7 +277,8 @@
         "es": "Está entre el cine y la cafetería.",
         "en": "It's between the cinema and the café.",
         "fr": "C'est entre le cinéma et le café.",
-        "de": "Es ist zwischen dem Kino und dem Café."
+        "de": "Es ist zwischen dem Kino und dem Café.",
+        "nl": "Het is tussen de bioscoop en het café."
       }
     },
     {
@@ -263,7 +288,8 @@
         "es": "Suba las escaleras.",
         "en": "Go up the stairs.",
         "fr": "Montez les escaliers.",
-        "de": "Gehen Sie die Treppe hinauf."
+        "de": "Gehen Sie die Treppe hinauf.",
+        "nl": "Ga de trap op."
       }
     },
     {
@@ -273,7 +299,8 @@
         "es": "Baje hasta el río.",
         "en": "Go down to the river.",
         "fr": "Descendez jusqu'à la rivière.",
-        "de": "Gehen Sie hinunter bis zum Fluss."
+        "de": "Gehen Sie hinunter bis zum Fluss.",
+        "nl": "Loop naar beneden tot aan de rivier."
       }
     },
     {
@@ -283,7 +310,8 @@
         "es": "Son unos diez minutos andando.",
         "en": "It's about a ten-minute walk.",
         "fr": "C'est à dix minutes à pied environ.",
-        "de": "Es sind ungefähr zehn Minuten zu Fuß."
+        "de": "Es sind ungefähr zehn Minuten zu Fuß.",
+        "nl": "Het is ongeveer tien minuten."
       }
     },
     {
@@ -293,7 +321,8 @@
         "es": "No tiene pérdida.",
         "en": "You can't miss it.",
         "fr": "Vous ne pouvez pas le rater.",
-        "de": "Sie können es nicht verfehlen."
+        "de": "Sie können es nicht verfehlen.",
+        "nl": "U kunt het niet missen."
       }
     },
     {
@@ -303,7 +332,8 @@
         "es": "¿Puede repetirlo, por favor?",
         "en": "Could you say that again, please?",
         "fr": "Pouvez-vous répéter, s'il vous plaît ?",
-        "de": "Können Sie das bitte wiederholen?"
+        "de": "Können Sie das bitte wiederholen?",
+        "nl": "Kunt u dat herhalen, alstublieft?"
       }
     },
     {
@@ -313,7 +343,8 @@
         "es": "¿Puede hablar más despacio?",
         "en": "Could you speak more slowly?",
         "fr": "Pouvez-vous parler plus lentement ?",
-        "de": "Können Sie bitte langsamer sprechen?"
+        "de": "Können Sie bitte langsamer sprechen?",
+        "nl": "Kunt u wat langzamer praten?"
       }
     },
     {
@@ -323,7 +354,8 @@
         "es": "¿A la derecha o a la izquierda?",
         "en": "Right or left?",
         "fr": "À droite ou à gauche ?",
-        "de": "Rechts oder links?"
+        "de": "Rechts oder links?",
+        "nl": "Naar rechts of naar links?"
       }
     },
     {
@@ -333,7 +365,8 @@
         "es": "Entonces, ¿primero todo recto?",
         "en": "So, straight on first?",
         "fr": "Alors, d'abord tout droit ?",
-        "de": "Also zuerst immer geradeaus?"
+        "de": "Also zuerst immer geradeaus?",
+        "nl": "Dus eerst rechtdoor?"
       }
     },
     {
@@ -343,7 +376,8 @@
         "es": "Se ha equivocado de dirección.",
         "en": "You're going the wrong way.",
         "fr": "Vous vous êtes trompé de direction.",
-        "de": "Sie sind in die falsche Richtung gegangen."
+        "de": "Sie sind in die falsche Richtung gegangen.",
+        "nl": "U loopt de verkeerde kant op."
       }
     },
     {
@@ -353,7 +387,8 @@
         "es": "Tiene que dar la vuelta.",
         "en": "You need to turn back.",
         "fr": "Vous devez faire demi-tour.",
-        "de": "Sie müssen umkehren."
+        "de": "Sie müssen umkehren.",
+        "nl": "U moet omkeren."
       }
     },
     {
@@ -363,7 +398,8 @@
         "es": "Yo voy para allí, le acompaño.",
         "en": "I'm going that way, I'll take you.",
         "fr": "Je vais par là, je vous accompagne.",
-        "de": "Ich gehe in die Richtung, ich begleite Sie."
+        "de": "Ich gehe in die Richtung, ich begleite Sie.",
+        "nl": "Ik moet die kant op, ik loop met u mee."
       }
     },
     {
@@ -373,7 +409,8 @@
         "es": "Lo siento, no lo sé.",
         "en": "Sorry, I don't know.",
         "fr": "Désolé, je ne sais pas.",
-        "de": "Tut mir leid, das weiß ich nicht."
+        "de": "Tut mir leid, das weiß ich nicht.",
+        "nl": "Sorry, ik weet het niet."
       }
     },
     {
@@ -383,7 +420,8 @@
         "es": "Muchas gracias por su ayuda.",
         "en": "Thank you very much for your help.",
         "fr": "Merci beaucoup pour votre aide.",
-        "de": "Vielen Dank für Ihre Hilfe."
+        "de": "Vielen Dank für Ihre Hilfe.",
+        "nl": "Heel erg bedankt voor uw hulp."
       }
     },
     {
@@ -393,7 +431,8 @@
         "es": "De nada, que vaya bien.",
         "en": "You're welcome, have a good one.",
         "fr": "De rien, bonne journée.",
-        "de": "Gern geschehen, alles Gute."
+        "de": "Gern geschehen, alles Gute.",
+        "nl": "Graag gedaan, het beste."
       }
     }
   ]

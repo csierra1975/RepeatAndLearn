@@ -60,12 +60,22 @@ export const RESTRICTED: Record<string, RestrictedWords> = {
   de: {
     everywhere: [
       '*scheiss*', '*arschloch*', 'arschlocher', 'arschgeige', 'arschkriech*', 'verarsch*', 'ficken', 'fickt', 'ficker',
-      'gefickt', 'verfickt*', 'fickdich', 'fotze', 'hurensohn*', 'huren', 'nutte', 'wichser*', 'wichsen', 'wixer',
+      'gefickt', 'verfickt*', 'fickdich', 'fotze', 'hurensohn*', 'nutte', 'wichser*', 'wichsen', 'wixer',
       'schlampe', 'miststuck', 'schwuchtel', 'missgeburt', 'schwanzlutsch*', 'titten', 'verpiss*', 'pisser',
       'drecksau', 'dreckskerl', 'drecksack', 'beschissen*', 'halt die fresse',
       'arsch', 'arsche', 'fick', 'ficke', 'kacke', 'neger', 'spast', 'spasti', 'pissen',
     ],
-    own: ['hure', 'kanake', 'mongo', 'bastard'],
+    // «huren» is «to rent» in Dutch.
+    own: ['hure', 'huren', 'kanake', 'mongo', 'bastard'],
+  },
+  nl: {
+    everywhere: [
+      'klootzak*', 'godverdomme', 'godver', 'verdomme', 'kutwijf', 'kutzooi', 'klotezooi', 'teringlijer', 'tyfuslijer',
+      'kankerlijer', 'kankerhoer', 'hoerenzoon', 'hoerenjong', 'mongool', 'flikker', 'mietje', 'neuken', 'geneukt',
+      'neukt', 'pijpbeurt', 'aftrekken jezelf', 'rot op', 'val dood', 'schijtlijster', 'schoft',
+    ],
+    // «kanker», «eikel» and «pik» are left out: they are mostly used with their innocent meaning.
+    own: ['kut', 'klote', 'lul', 'hoer', 'trut', 'teef', 'slet'],
   },
 };
 
@@ -87,6 +97,8 @@ export function variants(lang: string, word: string): string[] {
       return [/(s|x|z|ch|sh)$/.test(word) ? `${word}es` : `${word}s`];
     case 'fr':
       return [`${word}s`];
+    case 'nl':
+      return (word.endsWith('e') ? ['n', 's'] : ['en', 's', 'e', 'je', 'jes']).map((end) => word + end);
     case 'de':
       return (word.endsWith('e') ? ['n'] : ['e', 'en', 'er', 'es', 's', 'n']).map((end) => word + end);
     default:

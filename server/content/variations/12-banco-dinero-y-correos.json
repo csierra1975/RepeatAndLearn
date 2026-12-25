@@ -4,13 +4,15 @@
    "es": "Quiero sacar cincuenta euros.",
    "en": "I want to withdraw fifty euros.",
    "fr": "Je voudrais retirer cinquante euros.",
-   "de": "Ich möchte fünfzig Euro abheben."
+   "de": "Ich möchte fünfzig Euro abheben.",
+   "nl": "Ik wil vijftig euro opnemen."
   },
   {
    "es": "Quiero sacar quinientos euros.",
    "en": "I want to withdraw five hundred euros.",
    "fr": "Je voudrais retirer cinq cents euros.",
-   "de": "Ich möchte fünfhundert Euro abheben."
+   "de": "Ich möchte fünfhundert Euro abheben.",
+   "nl": "Ik wil vijfhonderd euro opnemen."
   }
  ],
  "p0004": [
@@ -18,7 +20,8 @@
    "es": "Quisiera ingresar este cheque.",
    "en": "I'd like to pay in this cheque.",
    "fr": "Je voudrais déposer ce chèque.",
-   "de": "Ich möchte diesen Scheck einzahlen."
+   "de": "Ich möchte diesen Scheck einzahlen.",
+   "nl": "Ik wil deze cheque verzilveren."
   }
  ],
  "p0018": [
@@ -26,7 +29,8 @@
    "es": "Quería cambiar dólares a euros.",
    "en": "I wanted to change dollars into euros.",
    "fr": "Je voulais changer des dollars en euros.",
-   "de": "Ich möchte Dollar in Euro wechseln."
+   "de": "Ich möchte Dollar in Euro wechseln.",
+   "nl": "Ik wilde dollars in euro's wisselen."
   }
  ],
  "p0012": [
@@ -34,7 +38,8 @@
    "es": "Mi pasaporte ha caducado.",
    "en": "My passport has expired.",
    "fr": "Mon passeport est périmé.",
-   "de": "Mein Pass ist abgelaufen."
+   "de": "Mein Pass ist abgelaufen.",
+   "nl": "Mijn paspoort is verlopen."
   }
  ],
  "p0014": [
@@ -42,7 +47,8 @@
    "es": "El cajero se ha tragado mi dinero.",
    "en": "The cash machine has swallowed my money.",
    "fr": "Le distributeur a avalé mon argent.",
-   "de": "Der Automat hat mein Geld eingezogen."
+   "de": "Der Automat hat mein Geld eingezogen.",
+   "nl": "De automaat heeft mijn geld ingeslikt."
   }
  ],
  "p0023": [
@@ -50,7 +56,8 @@
    "es": "Quiero enviar esta carta.",
    "en": "I want to send this letter.",
    "fr": "Je voudrais envoyer cette lettre.",
-   "de": "Ich möchte diesen Brief verschicken."
+   "de": "Ich möchte diesen Brief verschicken.",
+   "nl": "Ik wil deze brief versturen."
   }
  ],
  "p0024": [
@@ -58,7 +65,8 @@
    "es": "¿Cuánto cuesta mandarlo a Francia?",
    "en": "How much does it cost to send it to France?",
    "fr": "Combien ça coûte de l'envoyer en France ?",
-   "de": "Was kostet es, es nach Frankreich zu schicken?"
+   "de": "Was kostet es, es nach Frankreich zu schicken?",
+   "nl": "Hoeveel kost het om het naar Frankrijk te sturen?"
   }
  ],
  "p0031": [
@@ -66,7 +74,8 @@
    "es": "Tres sellos para América.",
    "en": "Three stamps for America.",
    "fr": "Trois timbres pour l'Amérique.",
-   "de": "Drei Briefmarken für Amerika."
+   "de": "Drei Briefmarken für Amerika.",
+   "nl": "Drie postzegels voor Amerika."
   }
  ],
  "p0032": [
@@ -74,7 +83,8 @@
    "es": "¿Me da una caja?",
    "en": "Can I have a box?",
    "fr": "Vous pouvez me donner une boîte ?",
-   "de": "Kann ich einen Karton haben?"
+   "de": "Kann ich einen Karton haben?",
+   "nl": "Mag ik een doos?"
   }
  ],
  "p0038": [
@@ -82,7 +92,8 @@
    "es": "Mi carta no ha llegado.",
    "en": "My letter hasn't arrived.",
    "fr": "Ma lettre n'est pas arrivée.",
-   "de": "Mein Brief ist nicht angekommen."
+   "de": "Mein Brief ist nicht angekommen.",
+   "nl": "Mijn brief is niet aangekomen."
   }
  ]
 }
