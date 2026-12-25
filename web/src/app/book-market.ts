@@ -1,5 +1,5 @@
 import { Component, ElementRef, OnInit, computed, inject, input, output, signal, viewChild } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Book, BookUpdate, KINDS, Kind, Listing, Market, Session, errorMessage } from './api';
 import { Stars, oneDecimal } from './stars';
 
@@ -80,17 +80,20 @@ import { Stars, oneDecimal } from './stars';
             }
           </div>
         </fieldset>
-        @if (!session.profile()?.publicName) {
-          <label class="field">
-            <span>Tu nombre público, el que verán los demás</span>
-            <input name="publicName" minlength="2" maxlength="40" required autocomplete="nickname" />
-          </label>
-        }
         <p class="hint">Cualquiera con cuenta podrá verlo y añadirlo, con todas sus frases. No pongas datos personales. Si lo despublicas, quien ya lo tenga lo conserva.</p>
+        @if (session.profile()?.publicName; as name) {
+          @if (!session.profile()?.publicNameLocked) {
+            <p class="callout"><span>Se publicará con el nick <strong>{{ name }}</strong>. Cuando publiques ya no podrás cambiarlo, aunque después lo despubliques.
+              <a routerLink="/cuenta" fragment="nick" [queryParams]="{ volver: router.url }">Cambiarlo antes</a></span></p>
+          }
+        } @else {
+          <p class="callout"><span>Antes de publicar necesitas un nick, que es como te verán los demás.
+            <a routerLink="/cuenta" fragment="nick" [queryParams]="{ volver: router.url }">Poner mi nick</a></span></p>
+        }
         <p role="alert" class="error">{{ error() }}</p>
         <div class="row end">
           <button type="button" (click)="dialogElement.close()">Cancelar</button>
-          <button class="primary" [disabled]="busy()">{{ listing()?.published ? 'Guardar' : 'Publicar' }}</button>
+          <button class="primary" [disabled]="busy() || !session.profile()?.publicName">{{ listing()?.published ? 'Guardar' : 'Publicar' }}</button>
         </div>
       </form>
     </dialog>
@@ -100,6 +103,7 @@ import { Stars, oneDecimal } from './stars';
 })
 export class BookMarket implements OnInit {
   protected readonly session = inject(Session);
+  protected readonly router = inject(Router);
   private readonly market = inject(Market);
   private readonly element = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
   readonly book = input.required<Book>();
@@ -167,17 +171,15 @@ export class BookMarket implements OnInit {
   protected async save(event: Event) {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
-    const publicName = String(data.get('publicName') ?? '').trim();
     const done = await this.run(() =>
       this.market.publish(this.book().id, {
         title: String(data.get('title')),
         description: String(data.get('description')),
         kind: data.get('kind') as Kind,
-        ...(publicName && { publicName }),
       }),
     );
     if (!done) return;
-    if (publicName) this.session.profile.update((profile) => profile && { ...profile, publicName });
+    this.session.profile.update((profile) => profile && { ...profile, publicNameLocked: true });
     this.dialog().close();
   }
 

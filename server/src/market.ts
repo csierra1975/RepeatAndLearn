@@ -30,24 +30,50 @@ interface MarketPhrase {
 
 const isDuplicate = (error: unknown) => (error as { code?: string }).code === DUPLICATE;
 
-/** The name others see, next to the books and reviews of a person. The email is never shown. */
-export async function setPublicName(db: Db | Tx, userId: string, name: string) {
+/** The nick others see next to the books and reviews of a person, as it would be kept. The email is never shown. */
+export function cleanPublicName(name: string) {
   const clean = cleanText(name);
-  if (clean.length < 2 || clean.length > 40) throw new AppError(400, 'Tu nombre público debe tener entre 2 y 40 caracteres.');
-  if (clean.includes('@')) throw new AppError(400, 'No pongas un correo como nombre público: lo verá todo el mundo.');
-  if (/^repeat\s*and\s*learn$/i.test(clean)) throw new AppError(400, 'Ese nombre no se puede usar. Elige otro.');
+  if (clean.length < 2 || clean.length > 40) throw new AppError(400, 'El nick debe tener entre 2 y 40 caracteres.');
+  if (clean.includes('@')) throw new AppError(400, 'No pongas un correo como nick: lo verá todo el mundo.');
+  if (/^repeat\s*and\s*learn$/i.test(clean)) throw new AppError(400, 'Ese nick no se puede usar. Elige otro.');
+  return clean;
+}
+
+const nameTaken = () => new AppError(409, 'Ese nick ya lo usa otra persona. Elige otro.');
+const nameLocked = () => new AppError(403, 'Ya has publicado con tu nick: no se puede cambiar.');
+
+/** Whether the person could take this nick now; throws the reason when not. */
+export async function checkPublicName(db: Db, userId: string, name: string) {
+  const clean = cleanPublicName(name);
+  const { rows } = await db.query(
+    `SELECT public_name_locked AND public_name <> $2 AS locked,
+            EXISTS (SELECT 1 FROM users o WHERE o.id <> u.id AND lower(o.public_name) = lower($2)) AS taken
+     FROM users u WHERE id = $1`,
+    [userId, clean],
+  );
+  if (rows[0].locked) throw nameLocked();
+  if (rows[0].taken) throw nameTaken();
+  return clean;
+}
+
+export async function setPublicName(db: Db | Tx, userId: string, name: string) {
+  const clean = cleanPublicName(name);
   try {
-    await db.query('UPDATE users SET public_name = $2 WHERE id = $1', [userId, clean]);
+    const { rowCount } = await db.query(
+      'UPDATE users SET public_name = $2 WHERE id = $1 AND (NOT public_name_locked OR public_name = $2)',
+      [userId, clean],
+    );
+    if (!rowCount) throw nameLocked();
   } catch (error) {
-    if (isDuplicate(error)) throw new AppError(409, 'Ese nombre público ya lo usa otra persona. Elige otro.');
+    if (isDuplicate(error)) throw nameTaken();
     throw error;
   }
 }
 
-async function needPublicName(db: Db | Tx, userId: string, name: string | undefined) {
-  if (name !== undefined) return setPublicName(db, userId, name);
-  const { rows } = await db.query('SELECT public_name FROM users WHERE id = $1', [userId]);
-  if (!rows[0].public_name) throw new AppError(400, 'Pon el nombre público con el que te verán los demás.');
+/** Publishing needs a nick, and keeps it for good: unpublishing or deleting afterwards does not free it. */
+async function lockPublicName(tx: Tx, userId: string) {
+  const { rowCount } = await tx.query('UPDATE users SET public_name_locked = true WHERE id = $1 AND public_name IS NOT NULL', [userId]);
+  if (!rowCount) throw new AppError(400, 'Antes de publicar, pon tu nick en «Mi cuenta».');
 }
 
 function checkDetails({ title, description }: { title: string; description: string }) {
@@ -179,7 +205,6 @@ const detailsProperties = {
   title: { type: 'string', maxLength: 80 },
   description: { type: 'string', maxLength: 500 },
   kind: { type: 'string', enum: KINDS },
-  publicName: { type: 'string', maxLength: 200 },
 } as const;
 
 export interface MarketOptions {
@@ -351,7 +376,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
   app.get<{ Params: { id: string } }>('/api/books/:id/market', async (request) => ownListing(request.userId, request.params.id));
 
   // Publishes a book, or changes how one already published is presented. New phrases go with «changes».
-  app.put<{ Params: { id: string }; Body: { title: string; description: string; kind: string; publicName?: string } }>(
+  app.put<{ Params: { id: string }; Body: { title: string; description: string; kind: string } }>(
     '/api/books/:id/market',
     {
       schema: {
@@ -360,15 +385,15 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     },
     async (request) => {
       const { title, description } = checkDetails(request.body);
-      const { kind, publicName } = request.body;
+      const { kind } = request.body;
       const own = await ownBook(db, request.userId, request.params.id);
       await needCanPublish(db, request.userId);
-      await checkTexts(request.userId, own.baseLanguage, title, description, publicName);
+      await checkTexts(request.userId, own.baseLanguage, title, description);
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         await needCanPublish(tx, request.userId);
         if (!book.closed) throw new AppError(400, 'Marca el libro como listo antes de publicarlo.');
-        await needPublicName(tx, request.userId, publicName);
+        await lockPublicName(tx, request.userId);
         const { rows: same } = await tx.query(
           `SELECT 1 FROM market_books m WHERE author_id = $1 AND book_id <> $2 AND ${VISIBLE} AND lower(title) = lower($3)`,
           [request.userId, book.id, title],
@@ -512,7 +537,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
 
   // --- Reviews ---
 
-  app.put<{ Params: { id: string }; Body: { stars: number; comment?: string; publicName?: string } }>(
+  app.put<{ Params: { id: string }; Body: { stars: number; comment?: string } }>(
     '/api/market/:id/review',
     {
       schema: {
@@ -524,7 +549,6 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
           properties: {
             stars: { type: 'integer', minimum: 1, maximum: 5 },
             comment: { type: 'string', maxLength: 1000 },
-            publicName: detailsProperties.publicName,
           },
         },
       },
@@ -533,7 +557,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       const found = await listing(request.userId, request.params.id);
       if (found.author_id === request.userId) throw new AppError(403, 'No puedes valorar tu propio libro.');
       await needCanPublish(db, request.userId);
-      await checkTexts(request.userId, found.base_language, request.body.comment, request.body.publicName);
+      await checkTexts(request.userId, found.base_language, request.body.comment);
       await transaction(db, async (tx) => {
         const { rows } = await tx.query(
           `SELECT coalesce((SELECT market_version FROM books WHERE market_id = $1 AND owner_id = $2),
@@ -544,7 +568,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         await needCanPublish(tx, request.userId);
         await needNoHiddenReview(tx, request.userId, found.id);
         if (!(await isAdmin(request.userId))) await needOldEnough(tx, request.userId);
-        await needPublicName(tx, request.userId, request.body.publicName);
+        await lockPublicName(tx, request.userId);
         await tx.query(
           `INSERT INTO market_reviews (market_id, user_id, stars, comment, version) VALUES ($1, $2, $3, $4, $5)
            ON CONFLICT (market_id, user_id) DO UPDATE SET stars = excluded.stars, comment = excluded.comment,

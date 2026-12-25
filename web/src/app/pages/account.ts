@@ -1,5 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Component, ElementRef, afterNextRender, inject, signal, viewChild } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AccountTabs } from '../account-tabs';
 import { Session, errorMessage } from '../api';
 import { Look, MODES, THEMES } from '../look';
@@ -8,13 +8,14 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
 
 @Component({
   imports: [AccountTabs, RouterLink],
+  styles: `.nick { font-size: 1.2rem; overflow-wrap: anywhere; }`,
   template: `
     <div class="page narrow-page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
       <h1>Mi cuenta</h1>
       <app-account-tabs current="cuenta" />
       @if (session.profile()?.blocked) {
-        <p class="callout">Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus libros. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</p>
+        <p class="callout"><span>Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus libros. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</span></p>
       }
 
       <section class="panel stack" aria-labelledby="profile-title">
@@ -49,16 +50,49 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <p role="alert" class="error">{{ errorIn('look') }}</p>
       </section>
 
-      <form class="panel stack" (submit)="rename($event)" aria-labelledby="name-title">
-        <h2 id="name-title">Tu nombre en el market</h2>
-        <label class="field">
-          <span>Lo ven los demás junto a tus libros publicados y tus reseñas. Tu correo no se enseña nunca.</span>
-          <input name="name" minlength="2" maxlength="40" required autocomplete="nickname" [value]="session.profile()?.publicName ?? ''" />
-        </label>
+      <section #nickSection class="panel stack" aria-labelledby="nick-title">
+        <h2 id="nick-title">Tu nick en el market</h2>
+        <p>Es como te ven los demás junto a tus libros publicados y tus reseñas. Tu correo no se enseña nunca.</p>
+        @if (session.profile()?.publicName; as name) {
+          @if (!editing()) {
+            <div class="row between">
+              <strong class="nick">{{ name }}</strong>
+              <button type="button" [disabled]="session.profile()?.publicNameLocked" (click)="edit()">Editar</button>
+            </div>
+          }
+        }
+        @if (session.profile()?.publicNameLocked) {
+          <p class="hint">Ya has publicado con este nick, así que no se puede cambiar.</p>
+        } @else if (editing() || !session.profile()?.publicName) {
+          <form class="stack" (submit)="check($event)">
+            <label class="field">
+              <span>Nick</span>
+              <input name="name" minlength="2" maxlength="40" required autocomplete="nickname"
+                [value]="session.profile()?.publicName ?? ''" (input)="proposed.set('')" />
+            </label>
+            @if (!proposed()) {
+              <div class="row">
+                <button class="start" [disabled]="checking()">Comprobar si está libre</button>
+                @if (editing()) { <button type="button" class="link" (click)="stopEditing()">Cancelar</button> }
+              </div>
+            }
+          </form>
+          @if (proposed()) {
+            <div class="callout" role="status"><div class="stack">
+              <p><strong>{{ proposed() }}</strong> está libre. Podrás cambiarlo mientras no hayas publicado nada. Después de publicar un libro o una reseña ya no se puede, aunque lo despubliques o lo borres.</p>
+              <div class="row">
+                <button type="button" class="primary" (click)="keep()">Guardar este nick</button>
+                <button type="button" class="link" (click)="proposed.set('')">Elegir otro</button>
+              </div>
+</div></div>
+          }
+        } @else {
+          <p class="hint">Puedes cambiarlo mientras no hayas publicado nada.</p>
+        }
         <p role="status">{{ renamed() }}</p>
+        @if (renamed() && back) { <a class="button start" [routerLink]="back">Volver a lo que estabas haciendo</a> }
         <p role="alert" class="error">{{ errorIn('name') }}</p>
-        <button class="start">Guardar el nombre</button>
-      </form>
+      </section>
 
       <form class="panel stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>
@@ -98,6 +132,20 @@ export class AccountPage {
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
   protected readonly goals = [10, 20, 30, 50, 100];
+  private readonly route = inject(ActivatedRoute).snapshot;
+  /** Where the person was when asked for a nick, to go back once they have it. */
+  protected readonly back: string = this.route.queryParamMap.get('volver') ?? '';
+  private readonly nickSection = viewChild.required<ElementRef<HTMLElement>>('nickSection');
+  protected readonly editing = signal(false);
+  protected readonly checking = signal(false);
+  /** A nick found free, waiting for the person to accept it. */
+  protected readonly proposed = signal('');
+
+  constructor() {
+    afterNextRender(() => {
+      if (this.route.fragment === 'nick') this.nickSection().nativeElement.scrollIntoView();
+    });
+  }
 
   protected errorIn(part: Part) {
     return this.problem().at === part ? this.problem().text : '';
@@ -140,12 +188,35 @@ export class AccountPage {
     }
   }
 
-  protected rename(event: Event) {
+  protected edit() {
     this.renamed.set('');
+    this.editing.set(true);
+  }
+
+  protected stopEditing() {
+    this.clear();
+    this.proposed.set('');
+    this.editing.set(false);
+  }
+
+  protected check(event: Event) {
+    this.renamed.set('');
+    this.checking.set(true);
     void this.submit('name', event, async (data) => {
-      await this.session.setPublicName(String(data.get('name')));
-      this.renamed.set('Nombre guardado.');
-    });
+      this.proposed.set(await this.session.checkPublicName(String(data.get('name'))));
+    }).finally(() => this.checking.set(false));
+  }
+
+  protected async keep() {
+    this.clear();
+    try {
+      await this.session.setPublicName(this.proposed());
+      this.renamed.set('Nick guardado.');
+      this.editing.set(false);
+    } catch (error) {
+      this.fail('name', error);
+    }
+    this.proposed.set('');
   }
 
   protected change(event: Event) {

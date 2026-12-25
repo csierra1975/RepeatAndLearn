@@ -103,7 +103,7 @@ const ACTIONS: Record<string, string> = {
       } @else {
         <input #search type="search" maxlength="254" [value]="text()" (input)="find(search.value)"
           [attr.aria-label]="current() === 'libros' ? 'Buscar un libro' : 'Buscar una cuenta'"
-          [placeholder]="current() === 'libros' ? 'Buscar por título, autor o correo' : 'Buscar por correo o nombre público'" />
+          [placeholder]="current() === 'libros' ? 'Buscar por título, autor o correo' : 'Buscar por correo o nick'" />
         <p role="alert" class="error">{{ error() }}</p>
         <ul class="entries">
           @if (current() === 'usuarios') {
@@ -117,7 +117,7 @@ const ACTIONS: Record<string, string> = {
                     @if (user.blocked) { <span class="badge warn">Bloqueado</span> }
                   </span>
                   <strong>{{ user.email }}</strong>
-                  <span class="hint">{{ user.publicName ?? 'Sin nombre público' }} · {{ user.published === 1 ? '1 libro publicado' : user.published + ' libros publicados' }}</span>
+                  <span class="hint">{{ user.publicName ?? 'Sin nick' }} · {{ user.published === 1 ? '1 libro publicado' : user.published + ' libros publicados' }}</span>
                   @if (asking() === user.id) {
                     <p>Recibirá las denuncias, y podrá bloquear cuentas y ocultar libros.</p>
                     <div class="row">

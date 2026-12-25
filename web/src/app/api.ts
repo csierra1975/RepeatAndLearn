@@ -24,6 +24,8 @@ export interface Profile extends RhythmSettings, Look {
   email: string;
   /** The name others see in the market; null until the person gives one. */
   publicName: string | null;
+  /** The person has published with that nick, so it stays. */
+  publicNameLocked: boolean;
   /** Can enter the administration. */
   admin: boolean;
   /** Also names administrators and sets up the app. */
@@ -380,6 +382,11 @@ export class Session {
   }
 
   /** Only asked for while the person has no public name. */
+  /** The nick as it would be kept, if it is free. */
+  async checkPublicName(name: string) {
+    return (await firstValueFrom(this.http.get<{ name: string }>('/api/me/nick', { params: { name } }))).name;
+  }
+
   async setPublicName(publicName: string) {
     this.profile.set(await firstValueFrom(this.http.patch<Profile>('/api/me', { publicName })));
   }
@@ -544,7 +551,6 @@ export interface ListingDetails {
   title: string;
   description: string;
   kind: Kind;
-  publicName?: string;
 }
 export interface BookUpdate {
   version: number;
@@ -583,7 +589,7 @@ export class Market {
   reviews = (id: string, sort: ReviewSort, page: number) =>
     firstValueFrom(this.http.get<{ reviews: MarketReview[]; more: boolean }>(`${this.of(id)}/reviews`, { params: { sort, page } }));
   copy = (id: string) => firstValueFrom(this.http.post<{ bookId: string }>(`${this.of(id)}/copy`, {}));
-  review = (id: string, review: { stars: number; comment: string; publicName?: string }) =>
+  review = (id: string, review: { stars: number; comment: string }) =>
     firstValueFrom(this.http.put(`${this.of(id)}/review`, review));
   removeReview = (id: string) => firstValueFrom(this.http.delete(`${this.of(id)}/review`));
   report = (id: string, reason: string, reviewId?: string) =>
