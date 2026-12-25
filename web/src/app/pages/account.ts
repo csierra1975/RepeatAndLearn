@@ -1,22 +1,38 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { AccountTabs } from '../account-tabs';
 import { Session, errorMessage } from '../api';
 import { Look, MODES, THEMES } from '../look';
 
 type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
 
 @Component({
-  imports: [RouterLink],
+  imports: [AccountTabs, RouterLink],
   template: `
-    <div class="page narrow">
+    <div class="page narrow-page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
       <h1>Mi cuenta</h1>
-      <p>{{ session.profile()?.email }}</p>
+      <app-account-tabs current="cuenta" />
       @if (session.profile()?.blocked) {
         <p class="callout">Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus libros. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</p>
       }
 
-      <section class="stack" aria-labelledby="look-title">
+      <section class="panel stack" aria-labelledby="profile-title">
+        <h2 id="profile-title">Tu perfil</h2>
+        <p>{{ session.profile()?.email }}</p>
+        <p>Tu idioma: <strong>{{ session.languageName(session.profile()?.baseLanguage ?? '') }}</strong></p>
+        <label class="inline">
+          <span>Objetivo diario en {{ session.languageName(session.profile()?.learnLanguage ?? '').toLowerCase() }} (frases y palabras)</span>
+          <select (change)="setGoal($event)">
+            @for (goal of goals; track goal) {
+              <option [value]="goal" [selected]="session.profile()?.dailyGoal === goal">{{ goal }}</option>
+            }
+          </select>
+        </label>
+        <p role="alert" class="error">{{ errorIn('goal') }}</p>
+      </section>
+
+      <section class="panel stack" aria-labelledby="look-title">
         <h2 id="look-title">Aspecto</h2>
         <div class="row" role="group" aria-label="Tema">
           @for (theme of themes; track theme.id) {
@@ -33,7 +49,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <p role="alert" class="error">{{ errorIn('look') }}</p>
       </section>
 
-      <form class="stack" (submit)="rename($event)" aria-labelledby="name-title">
+      <form class="panel stack" (submit)="rename($event)" aria-labelledby="name-title">
         <h2 id="name-title">Tu nombre en el market</h2>
         <label class="field">
           <span>Lo ven los demás junto a tus libros publicados y tus reseñas. Tu correo no se enseña nunca.</span>
@@ -43,21 +59,8 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <p role="alert" class="error">{{ errorIn('name') }}</p>
         <button class="start">Guardar el nombre</button>
       </form>
-      @if (session.profile()?.admin) { <a class="button start" routerLink="/admin">Administración</a> }
 
-      <p>Tu idioma: <strong>{{ session.languageName(session.profile()?.baseLanguage ?? '') }}</strong></p>
-
-      <label class="inline">
-        <span>Objetivo diario en {{ session.languageName(session.profile()?.learnLanguage ?? '').toLowerCase() }} (frases y palabras)</span>
-        <select (change)="setGoal($event)">
-          @for (goal of goals; track goal) {
-            <option [value]="goal" [selected]="session.profile()?.dailyGoal === goal">{{ goal }}</option>
-          }
-        </select>
-      </label>
-      <p role="alert" class="error">{{ errorIn('goal') }}</p>
-
-      <form class="stack" (submit)="change($event)" aria-labelledby="password-title">
+      <form class="panel stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>
         <input type="email" autocomplete="username" [value]="session.profile()?.email" hidden />
         <label class="field">
@@ -73,7 +76,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <button class="primary">Cambiar la contraseña</button>
       </form>
 
-      <form class="stack" (submit)="remove($event)" aria-labelledby="delete-title">
+      <form class="panel stack" (submit)="remove($event)" aria-labelledby="delete-title">
         <h2 id="delete-title">Borrar la cuenta</h2>
         <p>Se borran tu cuenta, todos tus libros, también del market, y tus reseñas. Quien haya añadido un libro tuyo conserva su copia. No se puede deshacer.</p>
         <label class="field">

@@ -8,6 +8,19 @@ import { Stars, oneDecimal } from './stars';
   selector: 'app-book-market',
   imports: [RouterLink, Stars],
   template: `
+    @if (compact()) {
+      <!-- Only the next step in the market, as one more button among what can be done with the book. -->
+      @if (listing()?.published && !listing()?.removed) {
+        @if (pending() && !blocked()) { <button type="button" class="primary" [disabled]="busy()" (click)="publishChanges()">Publicar los cambios</button> }
+        <a class="button" [routerLink]="['/market', listing()!.id]">Publicado: ver en el market</a>
+      } @else {
+        <button type="button" [disabled]="!loaded() || !book().closed || blocked() || !!listing()?.removed" (click)="open()">Publicar en el market</button>
+        @if (listing()?.removed) { <p class="hint whole">Este libro está oculto en el market mientras se revisa.</p> }
+        @else if (blocked()) { <p class="hint whole">Tu cuenta está bloqueada para publicar mientras revisamos la situación.</p> }
+        @else if (!book().closed) { <p class="hint whole">Márcalo como listo antes de publicarlo.</p> }
+      }
+      @if (!dialog().open && error()) { <p role="alert" class="error whole">{{ error() }}</p> }
+    } @else {
     <section class="panel stack" aria-labelledby="market-title">
       <div class="row between">
         <h2 id="market-title">Market</h2>
@@ -43,6 +56,7 @@ import { Stars, oneDecimal } from './stars';
         @if (!book().closed) { <span class="hint">Márcalo como listo antes de publicarlo.</span> }
       }
     </section>
+    }
 
     <dialog #dialogElement closedby="any" aria-labelledby="publish-title">
       <form class="stack" (submit)="save($event)">
@@ -81,13 +95,16 @@ import { Stars, oneDecimal } from './stars';
       </form>
     </dialog>
   `,
-  styles: `:host { display: block; }`,
+  styles: `:host { display: block; } :host.compact { display: contents; } .whole { order: 1; flex-basis: 100%; }`,
+  host: { '[class.compact]': 'compact()' },
 })
 export class BookMarket implements OnInit {
   protected readonly session = inject(Session);
   private readonly market = inject(Market);
   private readonly element = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
   readonly book = input.required<Book>();
+  /** Just the button, to sit in a row of them. */
+  readonly compact = input(false);
   /** Grows when the phrases of the book change, to count again what is not published. */
   readonly edits = input(0);
   protected readonly kinds = KINDS;

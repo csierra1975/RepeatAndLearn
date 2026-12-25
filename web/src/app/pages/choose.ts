@@ -1,13 +1,14 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Book, Books, Courses, Session, errorMessage } from '../api';
+import { BookMarket } from '../book-market';
 import { bookName } from '../book-name';
 import { LanguagePair } from '../language-pair';
 import { Progress } from '../progress';
 
 /** After choosing a book: what to do with it. Each way of practising has its own screen and statistics. */
 @Component({
-  imports: [LanguagePair, RouterLink],
+  imports: [BookMarket, LanguagePair, RouterLink],
   template: `
     <div class="page narrow-page">
       @if (session.course(); as course) {
@@ -19,10 +20,11 @@ import { Progress } from '../progress';
       @if (book(); as current) {
         <div>
           <h1>{{ current.standard ? current.title : name(current) }}</h1>
-          <p class="hint">{{ current.phraseCount }} frases@if (current.author) { · de {{ current.author }} }</p>
-          <app-language-pair (changed)="reload()" />
+          <p class="hint">{{ current.phraseCount === 1 ? '1 frase' : current.phraseCount + ' frases' }}@if (current.author) { · de {{ current.author }} }</p>
         </div>
-        <h2>¿Qué quieres hacer?</h2>
+        <section class="panel stack" aria-labelledby="do-title">
+        <h2 id="do-title">¿Qué quieres hacer?</h2>
+        <app-language-pair (changed)="reload()" />
         <ul class="modes">
           <li>
             <a [routerLink]="['/libros', current.id]" [queryParams]="query()">
@@ -58,11 +60,16 @@ import { Progress } from '../progress';
             </li>
           }
         </ul>
-        <div class="row between">
-          <a class="link" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()">Ver estadísticas</a>
-          <a class="link" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard || current.copied ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
-          @if (current.copied && current.published) { <a class="link" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
-        </div>
+        </section>
+        <section class="panel stack" aria-labelledby="book-title">
+          <h2 id="book-title">Este libro</h2>
+          <div class="row book-actions">
+            <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()">Ver estadísticas</a>
+            @if (!current.standard && !current.copied) { <app-book-market [book]="current" [compact]="true" /> }
+            <a class="button" [routerLink]="['/libros', current.id, 'editar']">{{ current.standard || current.copied ? 'Ver todas las frases' : 'Ver o editar las frases' }}</a>
+            @if (current.copied && current.published) { <a class="button" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
+          </div>
+        </section>
       }
     </div>
   `,
