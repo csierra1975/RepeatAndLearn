@@ -38,7 +38,7 @@
    ],
    "mistakes": [
     [
-     "Zij is slank en slim = delgada.",
+     "Zij is heel slim, dus heel dun.",
      "Zij is slank.",
      "{Slim} significa «listo», no «delgado»."
     ]
@@ -131,8 +131,8 @@
    ],
    "mistakes": [
     [
-     "Het boek staat op de grond. (abierto, plano)",
-     "Het boek ligt op de grond.",
+     "Het open boek staat op de grond.",
+     "Het open boek ligt op de grond.",
      "Lo que está plano {ligt}."
     ]
    ],

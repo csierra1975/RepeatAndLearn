@@ -28,7 +28,7 @@ const STRESSED = /(?:ieren|(?:reag|prob|reserv|park|repar|stud|annul|accept|cont
 /** Forms that the rules do not give. */
 const EXTRA: Record<string, string[]> = {
   zijn: ['ben', 'bent', 'wees', 'wezen'], hebben: ['hebt'], kunnen: ['kan', 'kun', 'kunt'], mogen: ['mag'],
-  zullen: ['zal', 'zult'], willen: ['wil', 'wilt'], houden: ['hou'], rijden: ['rij'],
+  willen: ['wil', 'wilt'], houden: ['hou'], rijden: ['rij'],
 };
 
 /** The part of a verb before «-en», written as it is when nothing follows: «maken» gives «maak», «bellen» «bel». */

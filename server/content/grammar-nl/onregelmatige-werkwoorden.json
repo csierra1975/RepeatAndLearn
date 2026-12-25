@@ -2,7 +2,6 @@
 {"infinitive": "zijn", "present": "is", "past": "was", "plural": "waren", "participle": "geweest", "auxiliary": "zijn", "meaning": "ser, estar"},
 {"infinitive": "hebben", "present": "heeft", "past": "had", "plural": "hadden", "participle": "gehad", "auxiliary": "hebben", "meaning": "tener, haber"},
 {"infinitive": "worden", "present": "wordt", "past": "werd", "plural": "werden", "participle": "geworden", "auxiliary": "zijn", "meaning": "llegar a ser; auxiliar de la pasiva"},
-{"infinitive": "zullen", "present": "zal", "past": "zou", "plural": "zouden", "participle": "gezuld", "auxiliary": "hebben", "meaning": "auxiliar del futuro y del condicional"},
 {"infinitive": "kunnen", "present": "kan", "past": "kon", "plural": "konden", "participle": "gekund", "auxiliary": "hebben", "meaning": "poder, saber"},
 {"infinitive": "mogen", "present": "mag", "past": "mocht", "plural": "mochten", "participle": "gemogen", "auxiliary": "hebben", "meaning": "poder, tener permiso"},
 {"infinitive": "moeten", "present": "moet", "past": "moest", "plural": "moesten", "participle": "gemoeten", "auxiliary": "hebben", "meaning": "tener que, deber"},

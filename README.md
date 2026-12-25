@@ -44,7 +44,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - En las frases de los libros, el botón «Fonética» (apagado de inicio) pone debajo de cada traducción cómo suena. La saca el contenedor `piper` de la misma pronunciación con la que lee, sin revisar; tras actualizar hay que reconstruirlo (`npm run services`).
 - Gramática francesa, explicada en español o en francés: 80 temas de A1 a C2, 65 verbos con preposición, 50 expresiones y 50 verbos irregulares conjugados, con lo mismo que la inglesa. Se muestra la del idioma del aprendizaje. El contenido está en `server/content/grammar-fr`.
 - Gramática alemana, explicada en español o en alemán: 99 temas de A1 a C2, 58 verbos con preposición, 50 expresiones y 62 verbos irregulares, con lo mismo que las otras. El contenido está en `server/content/grammar-de` y todavía no lo ha revisado nadie que hable alemán, igual que las frases.
-- Gramática neerlandesa, explicada en español o en neerlandés: 83 temas de A1 a C2, 51 verbos con preposición, 50 expresiones y 74 verbos irregulares, con lo mismo que las otras. El contenido está en `server/content/grammar-nl` y todavía no lo ha revisado nadie que hable neerlandés, igual que las frases.
+- Gramática neerlandesa, explicada en español o en neerlandés: 83 temas de A1 a C2, 51 verbos con preposición, 50 expresiones y 73 verbos irregulares, con lo mismo que las otras. El contenido está en `server/content/grammar-nl` y todavía no lo ha revisado nadie que hable neerlandés, igual que las frases.
 
 La primera palabra que se consulta en cada par de idiomas descarga su diccionario (de 7 a 28 MB) en `data/dictionaries`.
 
