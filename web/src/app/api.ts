@@ -129,6 +129,10 @@ export interface TranslationStatus {
 export type Grade = 'bien' | 'casi' | 'repetir';
 export interface VoiceResult {
   score: number;
+  /** The mark for what was said, before the points taken off. */
+  said: number;
+  /** Points taken off for pausing and for having the translation in sight. */
+  lost: { paused: number; peeked: number };
   grade: Grade;
   heard: string;
   words: { word: string; ok: boolean }[];

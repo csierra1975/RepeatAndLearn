@@ -335,7 +335,10 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       }
       const paused = request.query.paused ?? false;
       const peeked = request.query.peeked ?? false;
-      score = Math.max(0, score - (paused ? PENALTY : 0) - (peeked ? PENALTY : 0));
+      // What was said, before taking points off, so the person can be told where the mark comes from.
+      const said = score;
+      const lost = { paused: paused ? PENALTY : 0, peeked: peeked ? PENALTY : 0 };
+      score = Math.max(0, said - lost.paused - lost.peeked);
       const missing = words.filter((word) => !word.ok).map((word) => word.word);
 
       await db.query(
@@ -346,7 +349,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
         [run.id, phrase.id, score, heard, JSON.stringify(missing), paused, peeked],
       );
       await schedule(db, request.userId, phrase.id, run.speak, run.learn, day, score);
-      return { score, grade: gradeOf(score), heard, words, alternative };
+      return { score, said, lost, grade: gradeOf(score), heard, words, alternative };
     },
   );
 

@@ -675,7 +675,11 @@ describe('voice correction, statistics and review', () => {
     const first = await say(run, 'p0001', 'what time is');
     assert.deepEqual([first.score, first.grade], [75, 'casi']);
     assert.deepEqual(first.words.filter((w: { ok: boolean }) => !w.ok), [{ word: 'it?', ok: false }]);
-    assert.equal((await say(run, 'p0002', "I'm hungry", '&paused=true&peeked=true')).score, 80);
+    const both = await say(run, 'p0002', "I'm hungry", '&paused=true&peeked=true');
+    assert.deepEqual([both.score, both.said, both.lost], [80, 100, { paused: 10, peeked: 10 }]);
+    // Nothing is taken off for saying it well without help.
+    const clean = await say(run, 'p0002', "I'm hungry");
+    assert.deepEqual([clean.score, clean.said, clean.lost], [100, 100, { paused: 0, peeked: 0 }]);
     assert.equal((await say(run, 'p0002', 'x', '&silent=true')).score, 0);
   });
 
