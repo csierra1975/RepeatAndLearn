@@ -6,7 +6,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros, salvo los que publica en el market.
 - Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Por cada denuncia llega un correo a todos los administradores.
-- Administración (en «Mi cuenta», solo para administradores): dar y quitar el permiso de administrador, bloquear a alguien para que no publique ni escriba reseñas, retirar y restaurar libros del market y atender las denuncias. Al actualizar, si había una sola cuenta, queda como administradora; además, las cuentas de `ADMIN_EMAILS` lo son siempre.
+- Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador. Al actualizar, si había una sola cuenta, queda como superadministradora; las cuentas de `ADMIN_EMAILS` también lo son.
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés o alemán), y se elige al crearla.
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.
@@ -62,7 +62,7 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 - Decidir cuánto tiempo se guardan las copias de seguridad y los registros del servidor, y decirlo en la página de privacidad.
 - Elegir el alojamiento y el proveedor de correo, firmar con ellos el contrato de protección de datos y nombrarlos en la página de privacidad.
 - Servir la aplicación con HTTPS y poner `COOKIE_SECURE=true`.
-- Registrar la cuenta que administrará la aplicación y ponerla en `ADMIN_EMAILS`.
+- Registrar la cuenta del superadministrador y ponerla en `ADMIN_EMAILS`.
 
 Si algún día se cobra, se pone publicidad o se añade analítica, hay que cambiar los textos legales: el aviso legal necesitará nombre, NIF y domicilio, y las cookies que no sean necesarias, un aviso para aceptarlas o rechazarlas.
 

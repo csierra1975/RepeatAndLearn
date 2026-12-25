@@ -357,7 +357,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         if (same.length) throw new AppError(409, 'Ya tienes otro libro publicado con ese nombre.');
         const { rows } = await tx.query('SELECT id, published, removed FROM market_books WHERE book_id = $1 FOR UPDATE', [book.id]);
         const before = rows[0];
-        if (before?.removed) throw new AppError(403, 'Este libro se retiró del market y no se puede volver a publicar.');
+        if (before?.removed) throw new AppError(403, 'Este libro está oculto en el market mientras se revisa: no se puede volver a publicar.');
         if (before) {
           if (!before.published) await publishContent(tx, before.id, book);
           await tx.query('UPDATE market_books SET title = $2, description = $3, kind = $4, published = true WHERE id = $1', [

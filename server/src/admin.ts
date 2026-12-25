@@ -7,22 +7,32 @@ import { cleanText } from './format.js';
 const PAGE = 30;
 
 /**
- * Who administers: the accounts marked in the database and those whose email is in ADMIN_EMAILS. The
- * second ones cannot be taken away from the screen, so there is always a way back in.
+ * Who administers. An administrator, marked in the database, looks after what people publish. A
+ * superadministrator also names administrators and sets up the app: it is marked in the database or has
+ * its email in ADMIN_EMAILS, so there is always a way back in. Neither is made one from the screen.
  */
 export function administrators(db: Db, configured: string[]) {
-  async function isAdmin(userId: string) {
-    const { rows } = await db.query('SELECT 1 FROM users WHERE id = $1 AND (admin OR email = ANY($2::text[]))', [userId, configured]);
-    return rows.length > 0;
+  async function roles(userId: string) {
+    const { rows } = await db.query(
+      `SELECT admin OR superadmin OR email = ANY($2::text[]) AS admin, superadmin OR email = ANY($2::text[]) AS superadmin
+       FROM users WHERE id = $1`,
+      [userId, configured],
+    );
+    return { admin: !!rows[0]?.admin, superadmin: !!rows[0]?.superadmin };
   }
+  const isAdmin = async (userId: string) => (await roles(userId)).admin;
+  // To whoever may not, what is only for them does not exist.
+  const need = async (allowed: Promise<boolean>) => {
+    if (!(await allowed)) throw new AppError(404, 'No encontramos lo que buscas.');
+  };
   return {
+    roles,
     isAdmin,
-    /** To whoever is not one, the administration does not exist. */
-    async needAdmin(userId: string) {
-      if (!(await isAdmin(userId))) throw new AppError(404, 'No encontramos lo que buscas.');
-    },
+    needAdmin: (userId: string) => need(isAdmin(userId)),
+    needSuperadmin: (userId: string) => need(roles(userId).then((found) => found.superadmin)),
+    /** Where the reports are sent. */
     async emails(): Promise<string[]> {
-      const { rows } = await db.query('SELECT email FROM users WHERE admin');
+      const { rows } = await db.query('SELECT email FROM users WHERE admin OR superadmin');
       return [...new Set([...configured, ...rows.map((row) => row.email as string)])];
     },
   };
@@ -46,18 +56,19 @@ const listQuery = {
 /** A search as a LIKE pattern, where what the person writes is only text. */
 const pattern = (q = '') => `%${cleanText(q).toLowerCase().replace(/[\\%_]/g, '\\$&')}%`;
 
-export function adminRoutes(app: FastifyInstance, db: Db, { isAdmin, needAdmin }: Administrators, configured: string[]) {
+export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, needSuperadmin }: Administrators, configured: string[]) {
   type List = { Querystring: { q?: string; page: number } };
 
   app.get<List>('/api/admin/users', { schema: { querystring: listQuery } }, async (request) => {
     await needAdmin(request.userId);
     const { rows } = await db.query(
       `SELECT u.id, u.email, u.public_name AS "publicName", u.created_at AS "createdAt",
-         u.admin OR u.email = ANY($1::text[]) AS admin, u.email = ANY($1::text[]) AS fixed, u.id = $2 AS own,
+         u.admin OR u.superadmin OR u.email = ANY($1::text[]) AS admin,
+         u.superadmin OR u.email = ANY($1::text[]) AS superadmin, u.id = $2 AS own,
          u.blocked_at IS NOT NULL AS blocked,
          (SELECT count(*)::int FROM market_books m WHERE m.author_id = u.id AND m.published AND NOT m.removed) AS published
        FROM users u WHERE u.email LIKE $3 OR lower(u.public_name) LIKE $3
-       ORDER BY u.blocked_at DESC NULLS LAST, admin DESC, u.email LIMIT $4 OFFSET $5`,
+       ORDER BY u.blocked_at DESC NULLS LAST, superadmin DESC, admin DESC, u.email LIMIT $4 OFFSET $5`,
       [configured, request.userId, pattern(request.query.q), PAGE + 1, (request.query.page - 1) * PAGE],
     );
     return { users: rows.slice(0, PAGE), more: rows.length > PAGE };
@@ -80,15 +91,15 @@ export function adminRoutes(app: FastifyInstance, db: Db, { isAdmin, needAdmin }
       await needAdmin(request.userId);
       const { id } = request.params;
       const { admin, blocked } = request.body;
-      // So nobody locks themselves out, and at least one administrator is always left.
+      if (admin !== undefined) await needSuperadmin(request.userId);
+      // So nobody locks themselves out.
       if (id === request.userId) throw new AppError(400, 'No puedes cambiar tus propios permisos.');
-      const { rows } = await db.query('SELECT email FROM users WHERE id = $1', [id]);
+      const { rows } = await db.query('SELECT 1 FROM users WHERE id = $1', [id]);
       if (!rows[0]) throw new AppError(404, 'Esa cuenta ya no está.');
-      if (admin === false && configured.includes(rows[0].email)) {
-        throw new AppError(400, 'Es administrador por la configuración del servidor (ADMIN_EMAILS): quítalo de ahí.');
-      }
-      if (blocked && (admin ?? (await isAdmin(id)))) {
-        throw new AppError(400, 'A un administrador no se le puede bloquear. Quítale antes el permiso.');
+      const target = await roles(id);
+      if (target.superadmin) throw new AppError(400, 'A un superadministrador no se le puede cambiar desde aquí.');
+      if (blocked && (admin ?? target.admin)) {
+        throw new AppError(400, 'A un administrador no se le puede bloquear.');
       }
       // Who becomes an administrator stops being blocked.
       await db.query(

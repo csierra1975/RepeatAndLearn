@@ -97,7 +97,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
-    return { ...rows[0], admin: await admins.isAdmin(userId) };
+    return { ...rows[0], ...(await admins.roles(userId)) };
   }
 
   async function checkPassword(userId: string, password: string) {
