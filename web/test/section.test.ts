@@ -19,6 +19,7 @@ test('every screen of the application belongs to a part of the menu', () => {
     ['/gramatica/present-simple', '/gramatica'],
     ['/cuenta', '/cuenta'],
     ['/denuncias', '/cuenta'],
+    ['/admin?ver=libros', '/cuenta'],
     ['/privacidad', ''],
   ];
   for (const [url, section] of expected) assert.equal(sectionOf(url), section, url);

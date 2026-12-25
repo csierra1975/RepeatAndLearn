@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AccountTabs } from '../account-tabs';
 import { AdminAction, AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, Settings, errorMessage } from '../api';
 import { Reports } from '../reports';
 
@@ -8,8 +9,8 @@ const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
   { id: 'libros', name: 'Libros' },
   { id: 'denuncias', name: 'Denuncias' },
+  { id: 'configuracion', name: 'Ajustes' },
   { id: 'historial', name: 'Historial' },
-  { id: 'configuracion', name: 'Configuración' },
 ];
 /** What only the superadministrator sees. */
 const SUPERADMIN_TABS = ['historial', 'configuracion'];
@@ -33,13 +34,14 @@ const ACTIONS: Record<string, string> = {
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
 @Component({
-  imports: [DatePipe, Reports, RouterLink],
+  imports: [AccountTabs, DatePipe, Reports, RouterLink],
   template: `
     <div class="page narrow-page">
-      <a class="button go-back" routerLink="/cuenta">Volver a mi cuenta</a>
-      <h1>Administración</h1>
-      <nav class="tabs" aria-label="Partes de la administración">
-        @for (option of tabs; track option.id) {
+      <a class="button go-back" routerLink="/">Volver al inicio</a>
+      <h1>Mi cuenta</h1>
+      <app-account-tabs [current]="setup() ? 'configuracion' : 'admin'" />
+      <nav class="tabs" [attr.aria-label]="setup() ? 'Partes de la configuración' : 'Partes de la administración'">
+        @for (option of shown(); track option.id) {
           <a class="button chip" [class.on]="current() === option.id" [attr.aria-current]="current() === option.id ? 'page' : null"
             routerLink="/admin" [queryParams]="{ ver: option.id === 'usuarios' ? null : option.id }">{{ option.name }}</a>
         }
@@ -64,7 +66,7 @@ const ACTIONS: Record<string, string> = {
         @if (more()) { <button type="button" class="start" [disabled]="busy()" (click)="load(true)">Ver más</button> }
       } @else if (current() === 'configuracion') {
         <p role="alert" class="error">{{ error() }}</p>
-        <section class="stack" aria-labelledby="books-title">
+        <section class="panel stack" aria-labelledby="books-title">
           <h2 id="books-title">Límites</h2>
           @if (settings(); as current) {
             <form class="stack" (submit)="saveSettings($event)">
@@ -83,7 +85,8 @@ const ACTIONS: Record<string, string> = {
             </form>
           }
         </section>
-        <h2>Filtro de frases</h2>
+        <section class="panel stack" aria-labelledby="filter-title">
+        <h2 id="filter-title">Filtro de frases</h2>
         <p>Las palabrotas y los insultos se bloquean siempre. Este segundo filtro pregunta además a un modelo si cada frase es apropiada, aunque no lleve ninguna mala palabra.</p>
         @if (filter(); as state) {
           @if (state.provider) {
@@ -96,6 +99,7 @@ const ACTIONS: Record<string, string> = {
             <p class="callout">Está desactivado. Para poder activarlo hay que configurar antes un proveedor en el servidor, con la variable MODERATION_PROVIDER.</p>
           }
         }
+        </section>
       } @else {
         <input #search type="search" maxlength="254" [value]="text()" (input)="find(search.value)"
           [attr.aria-label]="current() === 'libros' ? 'Buscar un libro' : 'Buscar una cuenta'"
@@ -187,6 +191,9 @@ export class AdminPage {
   /** Setting up the app is only for the superadministrator. */
   protected readonly tabs = TABS.filter((tab) => !SUPERADMIN_TABS.includes(tab.id) || inject(Session).profile()?.superadmin);
   protected readonly current = computed(() => (this.tabs.some((tab) => tab.id === this.ver()) ? this.ver()! : 'usuarios'));
+  /** The history and the settings hang from their own tab of «Mi cuenta». */
+  protected readonly setup = computed(() => SUPERADMIN_TABS.includes(this.current()));
+  protected readonly shown = computed(() => this.tabs.filter((tab) => SUPERADMIN_TABS.includes(tab.id) === this.setup()));
   protected readonly text = signal('');
   protected readonly users = signal<AdminUser[]>([]);
   protected readonly books = signal<AdminBook[]>([]);
