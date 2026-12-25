@@ -7,7 +7,7 @@ const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
   { id: 'libros', name: 'Libros' },
   { id: 'denuncias', name: 'Denuncias' },
-  { id: 'filtro', name: 'Filtro de frases' },
+  { id: 'filtro', name: 'Filtro' },
 ];
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
