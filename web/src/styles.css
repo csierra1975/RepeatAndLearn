@@ -788,8 +788,54 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
 /* The two ways round of a language pair, and the ways of practising inside their card. */
 .way { display: flex; flex-direction: column; gap: 8px; }
 .panel .modes a, .panel .modes .later { background: var(--bg); }
-.row.book-actions { gap: 10px; }
-.book-actions :is(button, .button) { flex: 1 1 auto; padding: 0 12px; }
+.way-short { display: none; }
+
+/* A book: its name over the colour of the theme, the ways of practising it and, at the foot, what can be done with it. */
+.page.book-page { max-width: 800px; }
+.book-card { overflow: hidden; border: 1.5px solid var(--line); border-radius: 24px; background: var(--card); }
+.book-card > header { display: flex; align-items: center; gap: 24px; padding: 28px; border-bottom: 1.5px solid var(--line); background: var(--panel); color: var(--on-panel); }
+.book-card > header > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.book-card h1 { font-size: clamp(2rem, 6vw, 2.625rem); line-height: 1.05; }
+.book-cover { flex: none; width: 84px; height: 104px; display: grid; place-items: center; border-radius: 8px 14px 14px 8px; background: var(--accent); color: var(--on-accent); box-shadow: inset 7px 0 0 rgb(0 0 0 / 0.14); }
+.book-cover svg { width: 40px; height: 40px; }
+.book-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.book-facts li { padding: 5px 12px; border-radius: 999px; background: var(--panel-chip); font-size: 0.9375rem; font-weight: 700; }
+.book-facts .count-fact { background: var(--accent); color: var(--on-accent); }
+.book-card > section { padding: 28px; }
+.book-card .way .option-title { display: none; }
+.book-card .way .row { flex-wrap: nowrap; gap: 4px; padding: 4px; border: 1.5px solid var(--line); border-radius: 15px; background: var(--bg); }
+:root .book-card .way .row > button.chip { flex: 1; min-width: 0; padding: 0 8px; border: 0; border-radius: 11px; font-weight: 700; }
+:root[data-theme] .book-card .way .row > button.chip:not(:hover) { box-shadow: none; }
+:root[data-theme] .book-card .way .row > button.chip:not([aria-pressed='true']) { background: transparent; }
+.book-card .modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.book-card .modes a { flex-direction: row; align-items: center; gap: 14px; height: 100%; padding: 16px; border-radius: 18px; background: var(--bg); }
+.book-card .modes a > app-icon { color: var(--link); }
+.mode-icon { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--brand); color: var(--on-brand); }
+.mode-icon svg { width: 24px; height: 24px; }
+.mode-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.book-card .modes .later { flex-direction: row; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 16px; background: transparent; }
+.book-card .later strong { font-size: 1rem; }
+.book-actions { display: flex; flex-wrap: wrap; gap: 10px; overflow-wrap: normal; padding: 18px 28px; border-top: 1.5px solid var(--line); background: color-mix(in srgb, var(--bg) 45%, var(--card)); }
+.book-actions :is(button, a.button):not(dialog *) { flex: 1 1 0; min-height: 48px; padding: 0 10px; border-radius: 14px; background: var(--card); white-space: nowrap; }
+.book-actions :is(button, a.button):not(dialog *, .danger, .primary) { border-color: var(--line); }
+/* Changes left to publish go first, on a line of their own. */
+.book-actions button.primary:not(dialog *) { order: -1; flex-basis: 100%; background: var(--brand); }
+@media (max-width: 700px) {
+  .book-card > header { gap: 16px; padding: 18px; }
+  .book-cover { width: 60px; height: 76px; }
+  .book-cover svg { width: 30px; height: 30px; }
+  .book-card > section { padding: 18px; }
+  .book-card .modes:not(.two) { grid-template-columns: minmax(0, 1fr); }
+  .book-card .modes .later { gap: 6px; padding: 10px 8px; }
+  .book-card .later strong { font-size: 0.9375rem; }
+  .book-card .way-long { display: none; }
+  .book-card .way-short { display: inline; }
+  .book-actions { gap: 6px; padding: 14px 12px; }
+  .book-actions :is(button, a.button):not(dialog *) { flex-direction: column; gap: 5px; min-height: 64px; padding: 6px 2px; font-size: 0.8125rem; line-height: 1.2; }
+  .book-actions button.primary:not(dialog *) { flex-direction: row; min-height: 48px; font-size: 1rem; }
+}
+@media (max-width: 380px) { .book-card .modes .later app-icon { display: none; } }
+:root[data-theme='pista'] :is(.book-card, .book-cover, .book-card .modes :is(a, .later), .mode-icon, .book-card .way .row, .book-facts li) { border-radius: 4px; }
 
 /* Inside a card, the cards of books stand out by their background. */
 .panel .progress-card:not(.marcha, .repasado, .superado), .panel .market-card { background: var(--bg); }

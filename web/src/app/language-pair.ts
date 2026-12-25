@@ -10,7 +10,8 @@ import { Session, errorMessage } from './api';
     <div class="row" role="group" aria-labelledby="way-title">
       @for (way of ways(); track way.speak) {
         <button type="button" class="chip" [attr.aria-pressed]="me.speakLanguage === way.speak" (click)="choose(way.speak, way.learn)">
-          Oigo {{ session.languageName(way.speak).toLowerCase() }}, digo {{ session.languageName(way.learn).toLowerCase() }}
+          <span class="way-long">Oigo {{ session.languageName(way.speak).toLowerCase() }}, digo {{ session.languageName(way.learn).toLowerCase() }}</span>
+          <span class="way-short">{{ session.languageName(way.speak) }} → {{ session.languageName(way.learn).toLowerCase() }}</span>
         </button>
       }
     </div>
