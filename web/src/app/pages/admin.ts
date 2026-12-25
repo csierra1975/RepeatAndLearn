@@ -38,8 +38,10 @@ const ACTIONS: Record<string, string> = {
   template: `
     <div class="page narrow-page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
-      <h1>Mi cuenta</h1>
-      <app-account-tabs [current]="setup() ? 'configuracion' : 'admin'" />
+      <div class="panel stack">
+        <h1>Mi cuenta</h1>
+        <app-account-tabs [current]="setup() ? 'configuracion' : 'admin'" />
+      </div>
       <nav class="tabs" [attr.aria-label]="setup() ? 'Partes de la configuración' : 'Partes de la administración'">
         @for (option of shown(); track option.id) {
           <a class="button chip" [class.on]="current() === option.id" [attr.aria-current]="current() === option.id ? 'page' : null"

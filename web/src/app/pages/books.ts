@@ -16,6 +16,7 @@ const TABS = [
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
+      <section class="panel stack">
       <div class="row between">
         <h1>Libros</h1>
         <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a>
@@ -53,7 +54,7 @@ const TABS = [
               <ul class="books">
                 @for (book of group.books; track book.id) {
                   <li>
-                    <a class="progress-card" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
+                    <a class="progress-card" [class.draft]="!book.closed" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
                       <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'borrador' }}</span>
                         @if (book.published) { <span class="badge good">Publicado</span> }</span>
                       <strong class="book-title">{{ name(book) }}</strong>
@@ -83,6 +84,7 @@ const TABS = [
           </section>
         }
       }
+      </section>
     </div>
   `,
 })
