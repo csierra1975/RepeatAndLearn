@@ -33,7 +33,7 @@ const dayQuery = { type: 'object', properties: { day: daySchema } } as const;
 
 /** The phrases of a person with everything needed to show them and play them outside their book. */
 const PHRASES = `
-  SELECT p.id::text AS "phraseId", p.code, p.book_id AS "bookId", b.title AS "bookTitle", b.number AS "bookNumber",
+  SELECT p.id::text AS "phraseId", p.code, p.book_id AS "bookId", b.title AS "bookTitle", b.number AS "bookNumber", b.copied AS "bookCopied",
     ((SELECT count(*) FROM phrases o WHERE o.book_id = p.book_id AND o.position < p.position)::int
       / b.phrases_per_page) + 1 AS page,
     (SELECT jsonb_object_agg(t.lang, t.content) FROM phrase_texts t WHERE t.phrase_id = p.id) AS text,
@@ -43,7 +43,7 @@ const PHRASES = `
   FROM phrases p
   JOIN (
     SELECT *, (row_number() OVER (
-      PARTITION BY collection
+      PARTITION BY copied, collection
       ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
     FROM books WHERE owner_id = $1
     UNION ALL

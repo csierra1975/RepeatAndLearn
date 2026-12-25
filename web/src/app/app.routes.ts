@@ -63,6 +63,8 @@ export const routes: Routes = [
       { path: 'aprendizajes/:id', title: 'Aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course').then((m) => m.CoursePage) },
       { path: 'cuaderno', title: 'Mi cuaderno · RepeatAndLearn', loadComponent: () => import('./pages/notebook').then((m) => m.NotebookPage) },
       { path: 'cuaderno/practicar/:mezcla', data: { footer: false }, title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
+      { path: 'market/:id', title: 'Market · RepeatAndLearn', loadComponent: () => import('./pages/market-book').then((m) => m.MarketBookPage) },
+      { path: 'denuncias', title: 'Denuncias del market · RepeatAndLearn', loadComponent: () => import('./pages/reports').then((m) => m.ReportsPage) },
       { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: () => import('./pages/new-book').then((m) => m.NewBookPage) },
       { path: 'libros/:id/editar', title: 'Libro · RepeatAndLearn', loadComponent: () => import('./pages/book').then((m) => m.BookPage),
         canDeactivate: [(page: { canLeave(): boolean | Promise<boolean> }) => page.canLeave()] },

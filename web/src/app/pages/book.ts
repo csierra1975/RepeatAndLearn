@@ -1,8 +1,9 @@
 import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  Book, Books, Courses, ImportFile, LEVELS, Level, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
+  Book, Books, Courses, ImportFile, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
 } from '../api';
+import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { Draft, TranslationField } from '../translation-fields';
 
@@ -20,17 +21,17 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
 
 /** A book: writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [RouterLink, TranslationField],
+  imports: [BookMarket, BookUpdateNotice, RouterLink, TranslationField],
   template: `
     <div class="page">
       <nav class="row between">
-        <a class="button go-back" routerLink="/">Volver al inicio</a>
+        <a class="button go-back" routerLink="/libros">Volver a mis libros</a>
         @if (book(); as current) {
           <div class="row">
-            <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a>
+            @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
             @if (!current.standard) {
               <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
-              <button type="button" class="link" (click)="open({ kind: 'delete' })">Borrar el libro</button>
+              <button type="button" class="link" (click)="open({ kind: 'delete' })">{{ current.copied ? 'Quitar de mis libros' : 'Borrar el libro' }}</button>
             }
           </div>
         }
@@ -43,6 +44,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
           <div>
             <span class="hint">
               @if (current.standard) { Libro de situaciones, no se puede cambiar }
+              @else if (current.copied) { Del market@if (current.author) { · de {{ current.author }} } · {{ levelName(current.level) }} · no se puede cambiar }
               @else { {{ current.collection }} · {{ current.closed ? levelName(current.level) : 'sin cerrar' }} }
             </span>
             <h1>{{ current.standard ? current.title : name(current) }}</h1>
@@ -51,6 +53,16 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             <button type="button" class="primary" [disabled]="!current.phraseCount" (click)="open({ kind: 'close' })">Cerrar el libro</button>
           }
         </div>
+
+        @if (current.copied) {
+          <app-book-update [book]="current" (answered)="reloadAll()" />
+          <div class="row">
+            <a class="button primary" [routerLink]="['/libros', current.id, 'elegir']">Practicar</a>
+            @if (current.published) { <a class="button" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
+          </div>
+        } @else if (!current.standard) {
+          <app-book-market [book]="current" />
+        }
 
         @if (!current.standard && current.phraseCount) {
           <section class="panel stack" aria-labelledby="coverage-title">
@@ -82,7 +94,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
         }
 
         <div class="columns">
-          @if (!current.standard) {
+          @if (!current.standard && !current.copied) {
             <div class="stack wide">
               <form class="stack panel" (submit)="add($event)" aria-labelledby="add-title">
                 <h2 id="add-title">Añadir una frase</h2>
@@ -184,13 +196,13 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                       <div class="row translation-line">
                         <span class="hint">{{ session.languageName(lang) }}:</span>
                         <span [lang]="lang">{{ phrase.text[lang] || (!current.targets.includes(lang) ? 'sin traducir' : current.closed ? 'pendiente' : 'se traduce al cerrar') }}</span>
-                        @if (!current.standard && phrase.automatic.includes(lang)) {
+                        @if (!current.standard && !current.copied && phrase.automatic.includes(lang)) {
                           <label class="inline"><input type="checkbox" (change)="validate(phrase, lang)" /> validar</label>
                         }
                       </div>
                     }
                   </div>
-                  @if (!current.standard) {
+                  @if (!current.standard && !current.copied) {
                     <div class="row">
                       <button type="button" class="link" (click)="edit(phrase)">Corregir</button>
                       <button type="button" class="link" (click)="open({ kind: 'delete-phrase', phrase })">Borrar</button>
@@ -227,6 +239,14 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             }
             @case ('settings') {
               <h2 id="dialog-title">Ajustes del libro</h2>
+              @if (book()!.copied) {
+                <label class="inline">
+                  <span>Frases por página</span>
+                  <select name="perPage">
+                    @for (size of pageSizes; track size) { <option [value]="size" [selected]="size === book()!.phrasesPerPage">{{ size }}</option> }
+                  </select>
+                </label>
+              } @else {
               <label class="field"><span>Nombre (opcional)</span><input name="title" maxlength="200" [value]="book()!.title" /></label>
               <label class="field"><span>Colección</span><input name="collection" maxlength="200" [value]="book()!.collection" /></label>
               <label class="inline">
@@ -237,10 +257,13 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
                   }
                 </select>
               </label>
+              }
             }
             @case ('delete') {
-              <h2 id="dialog-title">¿Borrar este libro?</h2>
-              <p>Se borran sus {{ book()!.phraseCount }} frases, también de tus aprendizajes. No se puede deshacer.</p>
+              <h2 id="dialog-title">{{ book()!.copied ? '¿Quitar este libro?' : '¿Borrar este libro?' }}</h2>
+              <p>Se borran sus {{ book()!.phraseCount }} frases y tu progreso en ellas, también de tus aprendizajes. No se puede deshacer.</p>
+              @if (book()!.copied) { <p class="hint">Mientras siga en el market, puedes volver a añadirlo.</p> }
+              @else if (book()!.published) { <p class="hint">Está en el market: desaparecerá de allí con sus reseñas. Quien lo haya añadido lo conserva. Si solo quieres que no se vea, despublícalo.</p> }
             }
             @case ('delete-phrase') {
               <h2 id="dialog-title">¿Borrar esta frase?</h2>
@@ -251,7 +274,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
           <div class="row end">
             <button type="button" (click)="closeDialog()">Cancelar</button>
             <button class="primary" [disabled]="busy()">
-              {{ current.kind === 'close' ? 'Sí, cerrar' : current.kind === 'settings' ? 'Guardar' : 'Borrar' }}
+              {{ current.kind === 'close' ? 'Sí, cerrar' : current.kind === 'settings' ? 'Guardar' : current.kind === 'delete' && book()!.copied ? 'Quitar' : 'Borrar' }}
             </button>
           </div>
         </form>
@@ -301,6 +324,8 @@ export class BookPage implements OnInit {
   private removed = false;
   readonly id = input.required<string>();
   protected readonly levels: Level[] = LEVELS;
+  protected readonly pageSizes = PAGE_SIZES;
+  private readonly market = viewChild(BookMarket);
   protected readonly name = bookName;
   protected readonly levelName = levelName;
   protected readonly book = signal<Book | null>(null);
@@ -371,8 +396,14 @@ export class BookPage implements OnInit {
     this.data.set(await this.books.phrases(this.id(), page));
   }
 
-  private reload() {
-    return this.load(this.data()?.page ?? 1);
+  private async reload() {
+    await this.load(this.data()?.page ?? 1);
+    // What is left to publish changes with the phrases.
+    await this.market()?.refresh();
+  }
+
+  protected reloadAll() {
+    void this.run(() => this.reload());
   }
 
   protected goTo(page: number) {
@@ -460,6 +491,7 @@ export class BookPage implements OnInit {
       // The new phrase is at the end.
       await this.load(1);
       if (this.data()!.pages > 1) await this.load(this.data()!.pages);
+      await this.market()?.refresh();
     });
   }
 
@@ -544,6 +576,7 @@ export class BookPage implements OnInit {
       this.review.set(null);
       this.notice.set(`Frases añadidas: ${result.added}. Repetidas: ${result.duplicates}.`);
       await this.load(1);
+      await this.market()?.refresh();
     });
   }
 
@@ -571,7 +604,7 @@ export class BookPage implements OnInit {
           return;
         }
         case 'settings':
-          await this.books.update(book.id, {
+          await this.books.update(book.id, book.copied ? { phrasesPerPage: Number(data.get('perPage')) } : {
             title: String(data.get('title')),
             collection: String(data.get('collection')),
             level: data.get('level') as Level,
@@ -581,7 +614,7 @@ export class BookPage implements OnInit {
           await this.books.remove(book.id);
           this.removed = true;
           this.closeDialog();
-          await this.router.navigateByUrl('/');
+          await this.router.navigateByUrl('/libros');
           return;
         case 'delete-phrase':
           await this.books.removePhrase(book.id, dialog.phrase.id);

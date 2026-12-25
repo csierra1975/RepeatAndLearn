@@ -37,6 +37,7 @@ services:
       TRUST_PROXY: 'true'
       SMTP_URL: ${SMTP_URL:?}
       MAIL_FROM: ${MAIL_FROM:?}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-}
     volumes:
       - data:/data
 

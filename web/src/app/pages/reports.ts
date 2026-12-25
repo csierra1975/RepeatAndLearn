@@ -1,0 +1,66 @@
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Market, Report, errorMessage } from '../api';
+
+/** For who looks after the market: what people have reported and what has been taken down. */
+@Component({
+  imports: [RouterLink],
+  template: `
+    <div class="page narrow-page">
+      <a class="button go-back" routerLink="/cuenta">Volver a mi cuenta</a>
+      <h1>Denuncias del market</h1>
+      <p role="alert" class="error">{{ error() }}</p>
+      @if (reports(); as list) {
+        <ul class="entries">
+          @for (report of list; track report.marketId + report.reviewId) {
+            <li>
+              <div class="stack grow">
+                <span class="badges">
+                  <span class="badge">{{ report.reviewId ? 'Reseña' : 'Libro' }}</span>
+                  @if (report.removed) { <span class="badge warn">Retirado</span> }
+                </span>
+                <strong>{{ report.title }} · {{ report.author }}</strong>
+                @if (report.text) { <p>{{ report.text }}</p> }
+                @for (reason of report.reasons; track $index) { <p class="hint">Denuncia: {{ reason }}</p> }
+                <div class="row">
+                  @if (!report.reviewId) { <a class="link" [routerLink]="['/market', report.marketId]">Ver el libro</a> }
+                  @if (report.removed) {
+                    <button type="button" (click)="settle(report, false)">Restaurar</button>
+                  } @else {
+                    <button type="button" class="primary" (click)="settle(report, true)">Retirar</button>
+                    <button type="button" (click)="settle(report, false)">Dejarlo como está</button>
+                  }
+                </div>
+              </div>
+            </li>
+          } @empty {
+            <li>No hay nada denunciado.</li>
+          }
+        </ul>
+      }
+    </div>
+  `,
+})
+export class ReportsPage {
+  private readonly market = inject(Market);
+  protected readonly reports = signal<Report[] | null>(null);
+  protected readonly error = signal('');
+
+  constructor() {
+    void this.load();
+  }
+
+  private async load(work?: () => Promise<unknown>) {
+    this.error.set('');
+    try {
+      await work?.();
+      this.reports.set(await this.market.reports());
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
+
+  protected settle(report: Report, remove: boolean) {
+    void this.load(() => this.market.settle(report, remove));
+  }
+}

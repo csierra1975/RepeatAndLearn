@@ -22,6 +22,7 @@ const app = await buildApp({
   appUrl: env('APP_URL', `http://localhost:${port}`),
   logger: true,
   situationsDir: fromHere('../content/situations'),
+  admins: env('ADMIN_EMAILS', '').split(',').map((email) => email.trim().toLowerCase()).filter(Boolean),
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
   trustProxy: process.env['TRUST_PROXY'] === 'true',
   webRoot: fromHere('../../web/dist/web/browser'),

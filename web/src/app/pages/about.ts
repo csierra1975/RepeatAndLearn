@@ -24,6 +24,7 @@ export class ContactPage {
       <p>RepeatAndLearn te ayuda a aprender un idioma repitiendo frases en voz alta.</p>
       <ol>
         <li><strong>Elige los libros.</strong> Hay libros de situaciones ya preparados, como «Hotel y alojamiento» o «El médico», y puedes crear los tuyos con las frases que quieras.</li>
+        <li><strong>Comparte, si quieres.</strong> En «Market» están los libros que publican otras personas: añádelos a los tuyos, valóralos y publica los que hayas creado.</li>
         <li><strong>Crea un aprendizaje.</strong> Reúne los libros con los que quieres practicar un idioma.</li>
         <li><strong>Oye y repite.</strong> Suena una frase en tu idioma, la dices en el que aprendes y la comparas con la respuesta.</li>
         <li><strong>Corrige tu voz, si quieres.</strong> Con «Corregir mi voz» recibes una nota en cada frase y ves cuáles se te resisten.</li>

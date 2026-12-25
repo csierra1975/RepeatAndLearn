@@ -10,6 +10,7 @@ import { notebookRoutes, type DescribeItem } from './notebook.js';
 import { grammarRoutes, grammarItem, type Target } from './grammar.js';
 import { matchText } from './grammar-match.js';
 import { courseRoutes } from './courses.js';
+import { marketRoutes } from './market.js';
 import { learningRoutes } from './learnings.js';
 import { loadSituations } from './situations.js';
 import { practiceRoutes } from './practice.js';
@@ -45,6 +46,8 @@ export interface AppOptions {
   /** Folder with the ready-made books of situations. */
   situationsDir?: string;
   secureCookie?: boolean;
+  /** Emails of the accounts that look at what is reported in the market. */
+  admins?: string[];
   /** Behind a proxy such as Caddy: takes the visitor's address from it. */
   trustProxy?: boolean;
   /** Folder with the built Angular app; omitted while developing. */
@@ -52,7 +55,7 @@ export interface AppOptions {
   logger?: boolean;
 }
 
-export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
+export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, admins = [], secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
   const app = Fastify({ logger, trustProxy, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
@@ -77,7 +80,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   });
 
   await app.register(cookie);
-  authRoutes(app, db, { secureCookie, mailer, appUrl });
+  authRoutes(app, db, { secureCookie, mailer, appUrl, admins });
   const translations = translationQueue(db, translator);
   bookRoutes(app, db, speech, translations, translator);
   practiceRoutes(app, db, recognizer, translator);
@@ -95,6 +98,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
+  marketRoutes(app, db, translations, { admins, mailer, appUrl });
   if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {
     await translations.close();

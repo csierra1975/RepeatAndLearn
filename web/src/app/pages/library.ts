@@ -84,6 +84,7 @@ import { TodayReview } from '../today-review';
           <div>
             <h2>Libros</h2>
             <p class="hint">{{ mine.length === 1 ? '1 libro tuyo' : mine.length + ' libros tuyos' }} y {{ situations().length }} de situaciones</p>
+            @if (changed(mine); as total) { <p><span class="badge warn">{{ total === 1 ? '1 libro del market tiene cambios' : total + ' libros del market tienen cambios' }}</span></p> }
           </div>
           <a class="button" routerLink="/libros">Ver todos</a>
         </section>
@@ -140,6 +141,10 @@ export class LibraryPage {
       },
       (error) => this.error.set(errorMessage(error)),
     );
+  }
+
+  protected changed(books: Book[]) {
+    return books.filter((book) => book.hasUpdate).length;
   }
 
   protected progressOf(id: string) {

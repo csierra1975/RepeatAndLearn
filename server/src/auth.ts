@@ -2,6 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import argon2 from 'argon2';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { transaction, type Db } from './db.js';
+import { setPublicName } from './market.js';
 import { useLanguages } from './learnings.js';
 import { AppError } from './errors.js';
 import { LANGUAGE_PATTERN } from './format.js';
@@ -58,9 +59,11 @@ export interface AuthOptions {
   mailer: Mailer;
   /** Public address of the app, used in emailed links. Never taken from the request. */
   appUrl: string;
+  /** Emails of the accounts that look after the market. */
+  admins: string[];
 }
 
-export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl }: AuthOptions) {
+export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins }: AuthOptions) {
   const lastReset = new Map<string, number>();
   // Failed attempts per email and address, kept in memory: enough for a single server.
   const failures = new Map<string, { count: number; until: number }>();
@@ -88,13 +91,13 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT u.email, u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
+      `SELECT u.email, u.public_name AS "publicName", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
               u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
-    return rows[0];
+    return { ...rows[0], admin: admins.includes(rows[0].email) };
   }
 
   async function checkPassword(userId: string, password: string) {
@@ -268,6 +271,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       rest?: number;
       password?: string;
       currentPassword?: string;
+      publicName?: string;
     };
   }>(
     '/api/me',
@@ -289,12 +293,13 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
             rest: { type: 'number', minimum: 0, maximum: 20 },
             password: { type: 'string', maxLength: 200 },
             currentPassword: { type: 'string', maxLength: 200 },
+            publicName: { type: 'string', maxLength: 200 },
           },
         },
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword } =
+      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword, publicName } =
         request.body;
       if (password !== undefined) {
         checkNewPassword(password);
@@ -315,6 +320,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
           await useLanguages(tx, request.userId, speakLanguage ?? rows[0].speak, learnLanguage ?? rows[0].learn);
         });
       }
+      if (publicName !== undefined) await setPublicName(db, request.userId, publicName);
       if (dailyGoal !== undefined) {
         await db.query('UPDATE learnings SET daily_goal = $2 WHERE id = (SELECT learning_id FROM users WHERE id = $1)', [
           request.userId,

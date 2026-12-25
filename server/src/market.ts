@@ -1,0 +1,626 @@
+// The market: people publish their books and others take a copy of them, rate them and review them.
+// What is published is a version of the book: its author goes on changing the book, and nobody sees it
+// until the changes are published. Copies keep their own version until the person asks for the new one.
+import type { FastifyInstance } from 'fastify';
+import { UUID, listBooks, ownBook } from './books.js';
+import { transaction, type Db, type Tx } from './db.js';
+import { AppError } from './errors.js';
+import { LEVELS, cleanText } from './format.js';
+import type { Mailer } from './mail.js';
+import type { TranslationQueue } from './translations.js';
+
+export const KINDS = ['personalizado', 'situacion'] as const;
+const LIST_SIZE = 24;
+const REVIEWS_SIZE = 10;
+/** How many phrases of each kind of change are sent to be read; the numbers count them all. */
+const SHOWN_CHANGES = 30;
+/** The collection of the copies. They are numbered apart, so it never mixes with one of the person's. */
+const COPIES = 'Market';
+const DUPLICATE = '23505';
+
+interface MarketPhrase {
+  id: string;
+  text: Record<string, string>;
+  automatic: string[];
+}
+
+const isDuplicate = (error: unknown) => (error as { code?: string }).code === DUPLICATE;
+
+/** The name others see, next to the books and reviews of a person. The email is never shown. */
+export async function setPublicName(db: Db | Tx, userId: string, name: string) {
+  const clean = cleanText(name);
+  if (clean.length < 2 || clean.length > 40) throw new AppError(400, 'Tu nombre público debe tener entre 2 y 40 caracteres.');
+  if (clean.includes('@')) throw new AppError(400, 'No pongas un correo como nombre público: lo verá todo el mundo.');
+  if (/^repeat\s*and\s*learn$/i.test(clean)) throw new AppError(400, 'Ese nombre no se puede usar. Elige otro.');
+  try {
+    await db.query('UPDATE users SET public_name = $2 WHERE id = $1', [userId, clean]);
+  } catch (error) {
+    if (isDuplicate(error)) throw new AppError(409, 'Ese nombre público ya lo usa otra persona. Elige otro.');
+    throw error;
+  }
+}
+
+async function needPublicName(db: Db | Tx, userId: string, name: string | undefined) {
+  if (name !== undefined) return setPublicName(db, userId, name);
+  const { rows } = await db.query('SELECT public_name FROM users WHERE id = $1', [userId]);
+  if (!rows[0].public_name) throw new AppError(400, 'Pon el nombre público con el que te verán los demás.');
+}
+
+function checkDetails({ title, description }: { title: string; description: string }) {
+  const clean = { title: cleanText(title), description: cleanText(description) };
+  if (!clean.title) throw new AppError(400, 'Ponle un nombre al libro.');
+  // Everybody has a «Libro 1»: it says nothing to others.
+  if (/^(mi\s+)?libro\s*(n[.º°]*\s*)?\d*$/i.test(clean.title)) {
+    throw new AppError(400, 'Ponle un nombre que diga de qué va el libro, no solo «Libro 1».');
+  }
+  if (!clean.description) throw new AppError(400, 'Cuenta en la descripción de qué va el libro.');
+  return clean;
+}
+
+async function currentPhrases(db: Db | Tx, bookId: string): Promise<MarketPhrase[]> {
+  // The number of the phrase, not its code: a code can be used again once its phrase is deleted.
+  const { rows } = await db.query(
+    `SELECT 'm' || p.id AS id, jsonb_object_agg(t.lang, t.content) AS text,
+       coalesce(jsonb_agg(t.lang ORDER BY t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
+     FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
+     WHERE p.book_id = $1 GROUP BY p.id ORDER BY p.position`,
+    [bookId],
+  );
+  return rows;
+}
+
+/** The phrases of a copy, with the ids of the published ones they come from. */
+async function copiedPhrases(db: Db | Tx, bookId: string): Promise<MarketPhrase[]> {
+  const { rows } = await db.query(
+    `SELECT p.code AS id, jsonb_object_agg(t.lang, t.content) AS text,
+       coalesce(jsonb_agg(t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
+     FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
+     WHERE p.book_id = $1 GROUP BY p.id ORDER BY p.position`,
+    [bookId],
+  );
+  return rows;
+}
+
+/** What goes from some phrases to others. Texts only the first ones have count when `strict` or written by a person. */
+function compare(before: MarketPhrase[], after: MarketPhrase[], strict = false) {
+  const old = new Map(before.map((phrase) => [phrase.id, phrase]));
+  const kept = new Set(after.map((phrase) => phrase.id));
+  const changed = after.flatMap((phrase) => {
+    const was = old.get(phrase.id);
+    if (!was) return [];
+    const langs = [...new Set([...Object.keys(phrase.text), ...Object.keys(was.text)])].filter((lang) => {
+      if (phrase.text[lang] === undefined) return strict || !was.automatic.includes(lang);
+      return phrase.text[lang] !== was.text[lang] || (strict && phrase.automatic.includes(lang) !== was.automatic.includes(lang));
+    });
+    return langs.length
+      ? [{ texts: langs.map((lang) => ({ lang, before: was.text[lang] ?? null, after: phrase.text[lang] ?? null })) }]
+      : [];
+  });
+  return {
+    added: after.filter((phrase) => !old.has(phrase.id)),
+    changed,
+    removed: before.filter((phrase) => !kept.has(phrase.id)),
+  };
+}
+
+function countLanguages(phrases: MarketPhrase[]) {
+  const languages: Record<string, number> = {};
+  for (const { text } of phrases) for (const lang of Object.keys(text)) languages[lang] = (languages[lang] ?? 0) + 1;
+  return languages;
+}
+
+/** Leaves the phrases of a copy as published. Each keeps its row, and so its progress, favourites and notes. */
+async function writeCopy(tx: Tx, bookId: string, baseLanguage: string, phrases: MarketPhrase[]) {
+  await tx.query('DELETE FROM phrases WHERE book_id = $1 AND NOT code = ANY($2::text[])', [bookId, phrases.map((phrase) => phrase.id)]);
+  await tx.query(
+    `INSERT INTO phrases (book_id, position, code)
+     SELECT $1, r.position, r.code FROM jsonb_to_recordset($2::jsonb) AS r(position int, code text)
+     ON CONFLICT (book_id, code) DO UPDATE SET position = excluded.position`,
+    [bookId, JSON.stringify(phrases.map(({ id }, index) => ({ code: id, position: index + 1 })))],
+  );
+  const texts = JSON.stringify(
+    phrases.flatMap(({ id, text, automatic }) =>
+      Object.entries(text).map(([lang, content]) => ({ code: id, lang, content, automatic: automatic.includes(lang) })),
+    ),
+  );
+  const incoming = `jsonb_to_recordset($2::jsonb) AS r(code text, lang text, content text, automatic boolean)
+    JOIN phrases p ON p.book_id = $1 AND p.code = r.code`;
+  // Translations made for the copy go with the original they were made from; the author's, when no longer there.
+  await tx.query(
+    `DELETE FROM phrase_texts m USING phrases q WHERE q.id = m.phrase_id AND q.book_id = $1
+       AND NOT EXISTS (SELECT 1 FROM ${incoming} WHERE p.id = m.phrase_id AND r.lang = m.lang)
+       AND (NOT m.automatic OR EXISTS (
+         SELECT 1 FROM ${incoming} JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = r.lang
+         WHERE p.id = m.phrase_id AND r.lang = $3 AND t.content <> r.content))`,
+    [bookId, texts, baseLanguage],
+  );
+  await tx.query(
+    `INSERT INTO phrase_texts (phrase_id, lang, content, automatic)
+     SELECT p.id, r.lang, r.content, r.automatic FROM ${incoming}
+     ON CONFLICT (phrase_id, lang) DO UPDATE SET content = excluded.content, automatic = excluded.automatic`,
+    [bookId, texts],
+  );
+}
+
+/** Languages the whole book is in, besides its own. */
+const complete = (languages: Record<string, number>, total: number, base: string) =>
+  Object.keys(languages).filter((lang) => lang !== base && languages[lang] === total);
+
+const VISIBLE = 'm.published AND NOT m.removed';
+/** Without accents or capitals, to search. */
+const plain = (sql: string) => `translate(lower(${sql}), 'áàâäéèêëíìîïóòôöúùûüñç', 'aaaaeeeeiiiioooouuuunc')`;
+
+/** What is shown of a published book; $1 is the person looking. */
+const LISTING = `
+  SELECT m.id, m.title, m.description, m.kind, m.level, m.base_language AS "baseLanguage", m.phrase_count AS "phraseCount",
+    m.languages, m.updated_at AS "updatedAt", a.public_name AS author, m.author_id = $1 AS own, c.id AS "copyId",
+    r.average, r.ratings
+  FROM market_books m
+  JOIN users a ON a.id = m.author_id
+  LEFT JOIN books c ON c.market_id = m.id AND c.owner_id = $1
+  CROSS JOIN LATERAL (
+    SELECT round(avg(stars), 1)::float AS average, count(*)::int AS ratings, coalesce(sum(stars), 0) AS stars
+    FROM market_reviews WHERE market_id = m.id AND NOT removed) r`;
+
+const SORTS = {
+  // A few votes weigh little: three more of 3.5 are counted, so a single five does not go first.
+  valorados: '(r.stars + 10.5) / (r.ratings + 3) DESC, r.ratings DESC',
+  recientes: 'm.updated_at DESC',
+  usados: '(SELECT count(*) FROM books x WHERE x.market_id = m.id) DESC',
+};
+const REVIEW_SORTS = { recientes: 'v.updated_at DESC', mejores: 'v.stars DESC', peores: 'v.stars ASC' };
+
+const idSchema = { type: 'object', properties: { id: { type: 'string', format: 'uuid' } } } as const;
+const detailsProperties = {
+  title: { type: 'string', maxLength: 80 },
+  description: { type: 'string', maxLength: 500 },
+  kind: { type: 'string', enum: KINDS },
+  publicName: { type: 'string', maxLength: 200 },
+} as const;
+
+export interface MarketOptions {
+  /** Emails of the accounts that look after the market; reports are sent to them. */
+  admins: string[];
+  mailer: Mailer;
+  /** Public address of the app, for the link in those emails. */
+  appUrl: string;
+}
+
+export function marketRoutes(app: FastifyInstance, db: Db, translations: TranslationQueue, { admins, mailer, appUrl }: MarketOptions) {
+  async function isAdmin(userId: string) {
+    const { rows } = await db.query('SELECT email FROM users WHERE id = $1', [userId]);
+    return admins.includes(rows[0]?.email);
+  }
+
+  /** A book of the market the person can see: what is not published, only its author and who looks after the market. */
+  async function listing(userId: string, id: string) {
+    const { rows } = await db.query(
+      `SELECT m.*, m.published AND NOT m.removed AS visible FROM market_books m WHERE m.id = $1`,
+      [id],
+    );
+    const found = rows[0];
+    if (!found || (!found.visible && found.author_id !== userId && !(await isAdmin(userId)))) {
+      throw new AppError(404, 'Ese libro ya no está en el market.');
+    }
+    return found;
+  }
+
+  app.get<{ Querystring: { q?: string; kind?: string; level?: string; sort: keyof typeof SORTS; page: number } }>(
+    '/api/market',
+    {
+      schema: {
+        querystring: {
+          type: 'object',
+          properties: {
+            q: { type: 'string', maxLength: 100 },
+            kind: { type: 'string', enum: KINDS },
+            level: { type: 'string', enum: LEVELS },
+            sort: { type: 'string', enum: Object.keys(SORTS), default: 'valorados' },
+            page: { type: 'integer', minimum: 1, maximum: 1000, default: 1 },
+          },
+        },
+      },
+    },
+    async (request) => {
+      const { q = '', kind = null, level = null, sort, page } = request.query;
+      const search = `%${cleanText(q).replace(/[\\%_]/g, '\\$&')}%`;
+      // Only books that have the person's own language: without it they could not practise them.
+      const where = `${VISIBLE} AND m.languages ? (SELECT base_language FROM users WHERE id = $1)
+        AND ($2::text IS NULL OR m.kind = $2) AND ($3::text IS NULL OR m.level = $3)
+        AND ${plain("m.title || ' ' || m.description || ' ' || a.public_name")} LIKE ${plain('$4')}`;
+      const values = [request.userId, kind, level, search];
+      const { rows } = await db.query(
+        `${LISTING} WHERE ${where} ORDER BY ${SORTS[sort]}, m.created_at DESC, m.id LIMIT $5 OFFSET $6`,
+        [...values, LIST_SIZE, (page - 1) * LIST_SIZE],
+      );
+      const { rows: count } = await db.query(
+        `SELECT count(*)::int AS total FROM market_books m JOIN users a ON a.id = m.author_id WHERE ${where}`,
+        values,
+      );
+      return { books: rows, total: count[0].total, page, pages: Math.max(1, Math.ceil(count[0].total / LIST_SIZE)) };
+    },
+  );
+
+  app.get<{ Params: { id: string } }>('/api/market/:id', { schema: { params: idSchema } }, async (request) => {
+    const found = await listing(request.userId, request.params.id);
+    const { rows } = await db.query(`${LISTING} WHERE m.id = $2`, [request.userId, found.id]);
+    const { rows: stars } = await db.query(
+      'SELECT stars, count(*)::int AS total FROM market_reviews WHERE market_id = $1 AND NOT removed GROUP BY stars',
+      [found.id],
+    );
+    const { rows: mine } = await db.query('SELECT stars, comment, removed FROM market_reviews WHERE market_id = $1 AND user_id = $2', [
+      found.id,
+      request.userId,
+    ]);
+    const content = found.content as MarketPhrase[];
+    return {
+      ...rows[0],
+      visible: found.visible,
+      removed: found.removed,
+      sample: content.slice(0, 5).map((phrase) => phrase.text),
+      automatic: content.filter((phrase) => phrase.automatic.length).length,
+      stars: [5, 4, 3, 2, 1].map((value) => ({ stars: value, total: stars.find((row) => row.stars === value)?.total ?? 0 })),
+      review: mine[0] ?? null,
+    };
+  });
+
+  app.get<{ Params: { id: string }; Querystring: { sort: keyof typeof REVIEW_SORTS; page: number } }>(
+    '/api/market/:id/reviews',
+    {
+      schema: {
+        params: idSchema,
+        querystring: {
+          type: 'object',
+          properties: {
+            sort: { type: 'string', enum: Object.keys(REVIEW_SORTS), default: 'recientes' },
+            page: { type: 'integer', minimum: 1, maximum: 10000, default: 1 },
+          },
+        },
+      },
+    },
+    async (request) => {
+      const found = await listing(request.userId, request.params.id);
+      const { sort, page } = request.query;
+      const { rows } = await db.query(
+        `SELECT v.id::text AS id, v.stars, v.comment, v.updated_at AS "updatedAt", u.public_name AS author, v.user_id = $1 AS own,
+           v.version < $3 AS outdated
+         FROM market_reviews v JOIN users u ON u.id = v.user_id WHERE v.market_id = $2 AND NOT v.removed
+         ORDER BY ${REVIEW_SORTS[sort]}, v.updated_at DESC, v.id DESC LIMIT $4 OFFSET $5`,
+        [request.userId, found.id, found.version, REVIEWS_SIZE + 1, (page - 1) * REVIEWS_SIZE],
+      );
+      return { reviews: rows.slice(0, REVIEWS_SIZE), more: rows.length > REVIEWS_SIZE };
+    },
+  );
+
+  // --- The author's side ---
+
+  /** The published version of one's own book, and how many phrases have changed since. */
+  async function ownListing(userId: string, bookId: string) {
+    const book = await ownBook(db, userId, bookId);
+    const { rows } = await db.query(
+      `SELECT m.id, m.title, m.description, m.kind, m.level, m.published, m.removed, m.content,
+         round(avg(v.stars), 1)::float AS average, count(v.id)::int AS ratings,
+         (SELECT count(*)::int FROM books c WHERE c.market_id = m.id) AS copies
+       FROM market_books m LEFT JOIN market_reviews v ON v.market_id = m.id AND NOT v.removed
+       WHERE m.book_id = $1 GROUP BY m.id`,
+      [book.id],
+    );
+    if (!rows[0]) return { listing: null };
+    const { content, ...shown } = rows[0];
+    const { added, changed, removed } = compare(content, await currentPhrases(db, book.id), true);
+    const changes = added.length + changed.length + removed.length;
+    return { listing: { ...shown, changes, levelChanged: shown.level !== book.level } };
+  }
+
+  /** Puts in the market the book as it is now. Reviews stay, also after it has been unpublished. */
+  async function publishContent(tx: Tx, marketId: string, book: { id: string; level: string }) {
+    const { rows } = await tx.query('SELECT content, level FROM market_books WHERE id = $1 FOR UPDATE', [marketId]);
+    const phrases = await currentPhrases(tx, book.id);
+    checkPhrases(phrases);
+    const { added, changed, removed } = compare(rows[0].content, phrases, true);
+    if (!added.length && !changed.length && !removed.length && rows[0].level === book.level) return;
+    await tx.query(
+      `UPDATE market_books SET content = $2, level = $3, phrase_count = $4, languages = $5, version = version + 1, updated_at = now()
+       WHERE id = $1`,
+      [marketId, JSON.stringify(phrases), book.level, phrases.length, countLanguages(phrases)],
+    );
+  }
+
+  function checkPhrases(phrases: MarketPhrase[]) {
+    if (!phrases.some((phrase) => Object.keys(phrase.text).length > 1)) {
+      throw new AppError(400, 'Traduce alguna frase antes de publicar el libro.');
+    }
+  }
+
+  app.get<{ Params: { id: string } }>('/api/books/:id/market', async (request) => ownListing(request.userId, request.params.id));
+
+  // Publishes a book, or changes how one already published is presented. New phrases go with «changes».
+  app.put<{ Params: { id: string }; Body: { title: string; description: string; kind: string; publicName?: string } }>(
+    '/api/books/:id/market',
+    {
+      schema: {
+        body: { type: 'object', required: ['title', 'description', 'kind'], additionalProperties: false, properties: detailsProperties },
+      },
+    },
+    async (request) => {
+      const { title, description } = checkDetails(request.body);
+      const { kind, publicName } = request.body;
+      await transaction(db, async (tx) => {
+        const book = await ownBook(tx, request.userId, request.params.id, true);
+        if (!book.closed) throw new AppError(400, 'Cierra el libro antes de publicarlo.');
+        await needPublicName(tx, request.userId, publicName);
+        const { rows: same } = await tx.query(
+          `SELECT 1 FROM market_books m WHERE author_id = $1 AND book_id <> $2 AND ${VISIBLE} AND lower(title) = lower($3)`,
+          [request.userId, book.id, title],
+        );
+        if (same.length) throw new AppError(409, 'Ya tienes otro libro publicado con ese nombre.');
+        const { rows } = await tx.query('SELECT id, published, removed FROM market_books WHERE book_id = $1 FOR UPDATE', [book.id]);
+        const before = rows[0];
+        if (before?.removed) throw new AppError(403, 'Este libro se retiró del market y no se puede volver a publicar.');
+        if (before) {
+          if (!before.published) await publishContent(tx, before.id, book);
+          await tx.query('UPDATE market_books SET title = $2, description = $3, kind = $4, published = true WHERE id = $1', [
+            before.id, title, description, kind,
+          ]);
+          return;
+        }
+        const phrases = await currentPhrases(tx, book.id);
+        checkPhrases(phrases);
+        await tx.query(
+          `INSERT INTO market_books (book_id, author_id, title, description, kind, level, base_language, content, phrase_count, languages)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+          [book.id, request.userId, title, description, kind, book.level, book.baseLanguage, JSON.stringify(phrases), phrases.length,
+            countLanguages(phrases)],
+        );
+      });
+      return ownListing(request.userId, request.params.id);
+    },
+  );
+
+  async function published(tx: Tx, userId: string, bookId: string) {
+    const book = await ownBook(tx, userId, bookId, true);
+    const { rows } = await tx.query(`SELECT m.id FROM market_books m WHERE m.book_id = $1 AND ${VISIBLE}`, [book.id]);
+    if (!rows[0]) throw new AppError(404, 'Este libro no está publicado.');
+    return { book, marketId: rows[0].id as string };
+  }
+
+  app.post<{ Params: { id: string } }>('/api/books/:id/market/changes', async (request) => {
+    await transaction(db, async (tx) => {
+      const { book, marketId } = await published(tx, request.userId, request.params.id);
+      await publishContent(tx, marketId, book);
+    });
+    return ownListing(request.userId, request.params.id);
+  });
+
+  app.delete<{ Params: { id: string } }>('/api/books/:id/market', async (request) => {
+    await transaction(db, async (tx) => {
+      const { marketId } = await published(tx, request.userId, request.params.id);
+      await tx.query('UPDATE market_books SET published = false WHERE id = $1', [marketId]);
+    });
+    return ownListing(request.userId, request.params.id);
+  });
+
+  // --- The copies ---
+
+  app.post<{ Params: { id: string } }>('/api/market/:id/copy', { schema: { params: idSchema } }, async (request, reply) => {
+    const bookId = await transaction(db, async (tx) => {
+      const { rows } = await tx.query(`SELECT * FROM market_books m WHERE m.id = $1 AND ${VISIBLE} FOR SHARE`, [request.params.id]);
+      const market = rows[0];
+      if (!market) throw new AppError(404, 'Ese libro ya no está en el market.');
+      if (market.author_id === request.userId) throw new AppError(400, 'Este libro es tuyo: ya lo tienes en tus libros.');
+      const { rows: made } = await tx.query(
+        `INSERT INTO books (owner_id, collection, title, level, base_language, phrases_per_page, targets, copied, market_id, market_version)
+         VALUES ($1, $2, $3, $4, $5, 25, $6, true, $7, $8) ON CONFLICT (market_id, owner_id) DO NOTHING RETURNING id`,
+        [request.userId, COPIES, market.title, market.level, market.base_language,
+          complete(market.languages, market.phrase_count, market.base_language), market.id, market.version],
+      );
+      if (!made[0]) throw new AppError(409, 'Ya tienes este libro.');
+      await writeCopy(tx, made[0].id, market.base_language, market.content);
+      return made[0].id as string;
+    });
+    reply.code(201);
+    return { bookId };
+  });
+
+  /** A copy with the published version it comes from. */
+  async function copyOf(db: Db | Tx, userId: string, bookId: string, lock = false) {
+    const book = await ownBook(db, userId, bookId, lock, true);
+    const { rows } = await db.query(
+      `SELECT m.*, b.market_version AS mine FROM books b JOIN market_books m ON m.id = b.market_id AND ${VISIBLE}
+       WHERE b.id = $1 AND b.copied AND m.version > b.market_version`,
+      [book.id],
+    );
+    return { book, market: rows[0] };
+  }
+
+  // What changes if the copy is updated; null when it is up to date.
+  app.get<{ Params: { id: string } }>('/api/books/:id/update', async (request) => {
+    const { book, market } = await copyOf(db, request.userId, request.params.id);
+    if (!market) return { update: null };
+    const { added, changed, removed } = compare(await copiedPhrases(db, book.id), market.content);
+    return {
+      update: {
+        version: market.version,
+        author: (await db.query('SELECT public_name AS name FROM users WHERE id = $1', [market.author_id])).rows[0].name,
+        counts: { added: added.length, changed: changed.length, removed: removed.length },
+        added: added.slice(0, SHOWN_CHANGES).map((phrase) => phrase.text),
+        changed: changed.slice(0, SHOWN_CHANGES),
+        removed: removed.slice(0, SHOWN_CHANGES).map((phrase) => phrase.text),
+      },
+    };
+  });
+
+  const versionBody = {
+    type: 'object',
+    required: ['version', 'accept'],
+    additionalProperties: false,
+    properties: { version: { type: 'integer' }, accept: { type: 'boolean' } },
+  } as const;
+
+  // Takes the changes the person has seen, or leaves the copy as it is until there are others.
+  app.post<{ Params: { id: string }; Body: { version: number; accept: boolean } }>(
+    '/api/books/:id/update',
+    { schema: { body: versionBody } },
+    async (request) => {
+      const { version, accept } = request.body;
+      const id = request.params.id;
+      await transaction(db, async (tx) => {
+        const { book, market } = await copyOf(tx, request.userId, id, true);
+        if (!market) return;
+        if (market.version !== version) throw new AppError(409, 'El autor ha vuelto a cambiar el libro. Mira los cambios nuevos.');
+        if (!accept) {
+          await tx.query('UPDATE books SET market_skipped = $2 WHERE id = $1', [book.id, version]);
+          return;
+        }
+        await writeCopy(tx, book.id, book.baseLanguage, market.content);
+        await tx.query('UPDATE books SET market_version = $2, title = $3, level = $4 WHERE id = $1', [book.id, version, market.title, market.level]);
+      });
+      // Languages the person asked for and the author does not have: the new phrases lack them.
+      if (accept) {
+        const book = await ownBook(db, request.userId, id, false, true);
+        for (const lang of book.targets) translations.add(book.id, book.baseLanguage, lang);
+      }
+      return (await listBooks(db, request.userId, { bookId: id }))[0];
+    },
+  );
+
+  // --- Reviews ---
+
+  app.put<{ Params: { id: string }; Body: { stars: number; comment?: string; publicName?: string } }>(
+    '/api/market/:id/review',
+    {
+      schema: {
+        params: idSchema,
+        body: {
+          type: 'object',
+          required: ['stars'],
+          additionalProperties: false,
+          properties: {
+            stars: { type: 'integer', minimum: 1, maximum: 5 },
+            comment: { type: 'string', maxLength: 1000 },
+            publicName: detailsProperties.publicName,
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      const found = await listing(request.userId, request.params.id);
+      if (found.author_id === request.userId) throw new AppError(403, 'No puedes valorar tu propio libro.');
+      await transaction(db, async (tx) => {
+        const { rows } = await tx.query(
+          `SELECT coalesce((SELECT market_version FROM books WHERE market_id = $1 AND owner_id = $2),
+                           (SELECT version FROM market_reviews WHERE market_id = $1 AND user_id = $2)) AS version`,
+          [found.id, request.userId],
+        );
+        if (!rows[0].version) throw new AppError(403, 'Añade el libro a los tuyos antes de valorarlo.');
+        await needPublicName(tx, request.userId, request.body.publicName);
+        await tx.query(
+          `INSERT INTO market_reviews (market_id, user_id, stars, comment, version) VALUES ($1, $2, $3, $4, $5)
+           ON CONFLICT (market_id, user_id) DO UPDATE SET stars = excluded.stars, comment = excluded.comment,
+             version = excluded.version, updated_at = now()`,
+          [found.id, request.userId, request.body.stars, cleanText(request.body.comment ?? ''), rows[0].version],
+        );
+      });
+      reply.code(204);
+    },
+  );
+
+  app.delete<{ Params: { id: string } }>('/api/market/:id/review', { schema: { params: idSchema } }, async (request, reply) => {
+    // One that was taken down stays, so it cannot be written again.
+    await db.query('DELETE FROM market_reviews WHERE market_id = $1 AND user_id = $2 AND NOT removed', [request.params.id, request.userId]);
+    reply.code(204);
+  });
+
+  // --- Reports ---
+
+  app.post<{ Params: { id: string }; Body: { reason: string; reviewId?: string } }>(
+    '/api/market/:id/report',
+    {
+      schema: {
+        params: idSchema,
+        body: {
+          type: 'object',
+          required: ['reason'],
+          additionalProperties: false,
+          properties: { reason: { type: 'string', maxLength: 500 }, reviewId: { type: 'string', pattern: '^\\d{1,18}$' } },
+        },
+      },
+    },
+    async (request, reply) => {
+      const found = await listing(request.userId, request.params.id);
+      const reason = cleanText(request.body.reason);
+      if (!reason) throw new AppError(400, 'Cuéntanos qué pasa.');
+      const { reviewId = null } = request.body;
+      if (reviewId) {
+        const { rows } = await db.query('SELECT 1 FROM market_reviews WHERE id = $1 AND market_id = $2', [reviewId, found.id]);
+        if (!rows.length) throw new AppError(404, 'Esa reseña ya no está.');
+      }
+      const { rows: saved } = await db.query(
+        `INSERT INTO market_reports (user_id, market_id, review_id, reason) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (user_id, market_id, coalesce(review_id, 0)) DO UPDATE SET reason = excluded.reason, created_at = now()
+         RETURNING xmax = 0 AS fresh`,
+        [request.userId, found.id, reviewId, reason],
+      );
+      // One email for each new report, not for writing it again. The person does not wait for it.
+      if (saved[0].fresh) {
+        const what = reviewId ? 'una reseña del libro' : 'el libro';
+        const text = `Han denunciado ${what} «${found.title}».\n\nMotivo: ${reason}\n\nRevísalo aquí: ${appUrl}/denuncias\n`;
+        for (const email of admins) {
+          mailer.send(email, 'Denuncia en el market de RepeatAndLearn', text).catch((error) => request.log.error(error));
+        }
+      }
+      reply.code(204);
+    },
+  );
+
+  async function needAdmin(userId: string) {
+    if (!(await isAdmin(userId))) throw new AppError(404, 'No encontramos lo que buscas.');
+  }
+
+  // What is reported and what has been taken down, a book or a review in each line.
+  app.get('/api/market-reports', async (request) => {
+    await needAdmin(request.userId);
+    const { rows } = await db.query(
+      `SELECT m.id AS "marketId", NULL AS "reviewId", m.title, a.public_name AS author, m.description AS text, m.removed,
+         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL) AS reasons
+       FROM market_books m JOIN users a ON a.id = m.author_id
+       WHERE m.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL)
+       UNION ALL
+       SELECT m.id, v.id::text, m.title, u.public_name, v.comment, v.removed,
+         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.review_id = v.id)
+       FROM market_reviews v JOIN market_books m ON m.id = v.market_id JOIN users u ON u.id = v.user_id
+       WHERE v.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.review_id = v.id)
+       ORDER BY removed, title`,
+    );
+    return rows;
+  });
+
+  // Takes a book or a review down, or leaves it (again) for everybody. Either way its reports are settled.
+  app.post<{ Body: { marketId: string; reviewId?: string | null; remove: boolean } }>(
+    '/api/market-reports',
+    {
+      schema: {
+        body: {
+          type: 'object',
+          required: ['marketId', 'remove'],
+          additionalProperties: false,
+          properties: {
+            marketId: { type: 'string', format: 'uuid' },
+            reviewId: { type: 'string', pattern: '^\\d{1,18}$' },
+            remove: { type: 'boolean' },
+          },
+        },
+      },
+    },
+    async (request, reply) => {
+      await needAdmin(request.userId);
+      const { marketId, reviewId, remove } = request.body;
+      await transaction(db, async (tx) => {
+        if (reviewId) await tx.query('UPDATE market_reviews SET removed = $3 WHERE id = $1 AND market_id = $2', [reviewId, marketId, remove]);
+        else await tx.query('UPDATE market_books SET removed = $2 WHERE id = $1', [marketId, remove]);
+        await tx.query('DELETE FROM market_reports WHERE market_id = $1 AND review_id IS NOT DISTINCT FROM $2::bigint', [marketId, reviewId ?? null]);
+      });
+      reply.code(204);
+    },
+  );
+}

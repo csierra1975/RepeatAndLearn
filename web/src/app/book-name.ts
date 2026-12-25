@@ -3,7 +3,9 @@ import { Book, LEVELS, Level } from './api';
 /** How the levels are called on screen. */
 export const levelName = (level: Level): string => (level === 'principiante' ? 'inicial' : level);
 
-export function bookName(book: Pick<Book, 'number' | 'title'>): string {
+export function bookName(book: Pick<Book, 'number' | 'title'> & { copied?: boolean }): string {
+  // A book of the market keeps its author's name for it.
+  if (book.copied) return book.title;
   return book.title ? `Libro ${book.number} · ${book.title}` : `Libro ${book.number}`;
 }
 
