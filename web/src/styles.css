@@ -825,3 +825,22 @@ input[type='file']::file-selector-button { min-height: 44px; margin-right: 12px;
 /* A draft, still being written, looks quieter than a finished book: no fill and a dashed edge. */
 .panel a.progress-card.draft { background: transparent; border-style: dashed; color: var(--muted); }
 .panel a.progress-card.draft .badge { background: var(--warn-bg); color: var(--warn); }
+
+/* The pages of a book. All the numbers take the same room, so they do not move when the page changes. */
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 12px; }
+.pagination .numbers { display: flex; gap: 6px; }
+.pagination .numbers :is(button, select) {
+  width: 44px; min-width: 0; min-height: 44px; padding: 0;
+  border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink);
+  font: inherit; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; text-align-last: center;
+}
+.pagination .numbers select { appearance: none; border-color: transparent; background: transparent; cursor: pointer; }
+.pagination .numbers option { background: var(--card); color: var(--ink); text-align: left; }
+:root .pagination .numbers button[aria-current='page'] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); cursor: default; }
+/* Where they do not fit on one line, the numbers go above and the two buttons below. */
+app-pagination { display: block; container-type: inline-size; }
+@container (max-width: 600px) {
+  .pagination .numbers { order: -1; flex: 1 1 100%; min-width: 0; justify-content: center; }
+  .pagination .numbers :is(button, select) { flex: 0 1 44px; }
+}
+@container (max-width: 345px) { .pagination .numbers { gap: 4px; } }

@@ -5,6 +5,7 @@ import {
 } from '../api';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
+import { Pagination } from '../pagination';
 import { Draft, TranslationField } from '../translation-fields';
 
 const MAX_BYTES = 5 * 1024 * 1024;
@@ -21,7 +22,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
 
 /** A book: writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [BookMarket, BookUpdateNotice, RouterLink, TranslationField],
+  imports: [BookMarket, BookUpdateNotice, Pagination, RouterLink, TranslationField],
   template: `
     <div class="page">
       <nav class="row between">
@@ -215,11 +216,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete' } | { 
             }
           </ol>
           @if (page.pages > 1) {
-            <nav class="row center" aria-label="Páginas">
-              <button type="button" [disabled]="page.page === 1" (click)="goTo(page.page - 1)">Anterior</button>
-              <span>Página {{ page.page }} de {{ page.pages }}</span>
-              <button type="button" [disabled]="page.page === page.pages" (click)="goTo(page.page + 1)">Siguiente</button>
-            </nav>
+            <app-pagination [page]="page.page" [pages]="page.pages" (go)="goTo($event)" />
           }
         }
       }

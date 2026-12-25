@@ -4,6 +4,7 @@ import { bookName } from '../book-name';
 import { focusNext } from '../focus';
 import { rememberPractice } from '../last-practice';
 import { Notebook } from '../notebook';
+import { Pagination } from '../pagination';
 import { CommonOptions, PracticeTop } from '../practice-top';
 import { Transcription } from '../transcriptions';
 import { EarMark, Progress } from '../progress';
@@ -13,7 +14,7 @@ import { EarMark, Progress } from '../progress';
  * say what it means to yourself and give your own verdict.
  */
 @Component({
-  imports: [PracticeTop, Transcription],
+  imports: [Pagination, PracticeTop, Transcription],
   template: `
     <div class="page">
       <app-practice-top [book]="book()" mode="oido" [detail]="detail()" [groups]="book() ? groups() : []" [error]="error()">
@@ -81,10 +82,7 @@ import { EarMark, Progress } from '../progress';
         }
         @if (data(); as page) {
           @if (page.pages > 1 && !only()) {
-            <nav class="row center" aria-label="Páginas">
-              <button type="button" [disabled]="page.page === 1" (click)="load(page.page - 1)">Página anterior</button>
-              <button type="button" [disabled]="page.page === page.pages" (click)="load(page.page + 1)">Página siguiente</button>
-            </nav>
+            <app-pagination [page]="page.page" [pages]="page.pages" (go)="load($event)" />
           }
         }
       }
