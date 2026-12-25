@@ -20,7 +20,7 @@ const noAudio = (cause: unknown) => failed('Hay un problema y ahora no se puede 
 const noPhonetics = (cause: unknown) => failed('Hay un problema y ahora no se puede mostrar la fonética.', cause);
 
 /** Change it when the voices change, so that saved audios are made again. */
-const VOICE_SET = 'piper-davefx-cori-thorsten';
+const VOICE_SET = 'piper-davefx-cori-thorsten-2';
 
 /** Deletes the audios nobody has heard for longest until the rest fit in `maxBytes`. */
 export async function tidyAudios(dir: string, maxBytes: number) {

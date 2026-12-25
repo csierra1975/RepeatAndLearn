@@ -27,6 +27,9 @@ VOICES = {
     "de": os.environ.get("VOICE_DE", "de_DE-thorsten-medium"),
     "fr": os.environ.get("VOICE_FR", "fr_FR-siwis-medium"),
 }
+# Said without a sentence around them, single words come out badly pronounced, as if by a foreigner: these
+# voices have only learned from whole sentences. So they are said after this one, which is then cut off.
+LEAD_IN = {"es": "La respuesta es la siguiente: "}
 lock = threading.Lock()  # one phrase at a time: the models use every core
 
 
@@ -51,8 +54,44 @@ def load_piper():
     for lang, name in VOICES.items():
         if not (folder / f"{name}.onnx").exists():
             download_voice(name, folder)
-        voices[lang] = PiperVoice.load(folder / f"{name}.onnx")
+        # The alignments say where each sound falls in the audio, to know where to cut.
+        voices[lang] = PiperVoice.load(folder / f"{name}.onnx", include_alignments=lang in LEAD_IN)
     return voices
+
+
+def say(lang, text):
+    """Audio of `text`, as 16-bit samples, and its sample rate."""
+    import numpy as np
+
+    voice = model[lang]
+    # Whole sentences, as in the books, end with punctuation and already sound right.
+    lead_in = "" if text.rstrip()[-1:] in ".?!…" else LEAD_IN.get(lang, "")
+    said = f"{lead_in}{text.rstrip(' :;,')}." if lead_in else text
+    chunks = list(voice.synthesize(said, include_alignments=bool(lead_in)))
+    parts = [chunk.audio_int16_array for chunk in chunks]
+    if lead_in:
+        if not chunks[0].phoneme_alignments:
+            raise RuntimeError("the voice gives no alignments")
+        parts[0] = after_colon(chunks[0])
+    return np.concatenate(parts) if parts else np.zeros(0, np.int16), voice.config.sample_rate
+
+
+def after_colon(chunk):
+    """The audio after the first colon, cut at the quietest moment of its pause and faded in."""
+    import numpy as np
+
+    step = chunk.sample_rate // 100
+    start = 0
+    for sound, following in zip(chunk.phoneme_alignments, chunk.phoneme_alignments[1:]):
+        if sound.phoneme == ":":
+            break
+        start += sound.num_samples
+    audio = chunk.audio_int16_array
+    pause = audio[start : start + sound.num_samples + following.num_samples]
+    levels = [np.abs(pause[i : i + step].astype(int)).mean() for i in range(0, len(pause) - step + 1, step)]
+    rest = audio[start + int(np.argmin(levels)) * step :].copy()
+    rest[:step] = rest[:step] * np.linspace(0, 1, step)
+    return rest
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -95,12 +134,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200, {"ipa": ipa})
             if MODE == "piper" and url.path == "/synthesize":
                 request = json.loads(body)
-                voice = model.get(request["lang"])
-                if voice is None:
+                if request["lang"] not in model:
                     return self.reply(404, {"error": "no voice"})
+                with lock:
+                    samples, rate = say(request["lang"], request["text"])
                 audio = io.BytesIO()
-                with lock, wave.open(audio, "wb") as wav:
-                    voice.synthesize_wav(request["text"], wav)
+                with wave.open(audio, "wb") as wav:
+                    wav.setnchannels(1)
+                    wav.setsampwidth(2)
+                    wav.setframerate(rate)
+                    wav.writeframes(samples.tobytes())
                 return self.reply(200, audio.getvalue(), "audio/wav")
             self.reply(404, {"error": "not found"})
         except Exception as error:  # always answer
