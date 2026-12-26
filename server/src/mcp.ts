@@ -287,7 +287,7 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
           respuestas: one['total'],
           enlace: `${appUrl}/actividades/${one['id']}`,
         }));
-        return { data: pageOf(list, pagina) };
+        return { data: pageOf(list, pagina), byOthers: activities.some((one) => one['copied']) };
       },
     );
 
@@ -297,6 +297,8 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       async ({ actividad }) => {
         const one = await get(`/api/activities/${actividad}`);
         return {
+          // One that another person published cannot be downloaded: its texts are theirs.
+          byOthers: !one.downloadable,
           data: {
             titulo: one.title,
             descripcion: one.description,

@@ -9,7 +9,7 @@ import { AppError } from './errors.js';
 import { LANGUAGE_PATTERN, LEVELS, cleanText } from './format.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
-import { needNoHiddenReview, needNotHidden, record, rememberHidden, rememberHiddenReview, type Action } from './moderation-records.js';
+import { needNoHiddenReview, needNotHidden, record, rememberHidden, rememberHiddenActivity, rememberHiddenReview, type Action } from './moderation-records.js';
 import type { PhraseFilter } from './phrase-filter.js';
 import type { TranslationQueue } from './translations.js';
 
@@ -71,7 +71,7 @@ export async function setPublicName(db: Db | Tx, userId: string, name: string) {
 }
 
 /** Publishing needs a nick, and keeps it for good: unpublishing or deleting afterwards does not free it. */
-async function lockPublicName(tx: Tx, userId: string) {
+export async function lockPublicName(tx: Tx, userId: string) {
   const { rowCount } = await tx.query('UPDATE users SET public_name_locked = true WHERE id = $1 AND public_name IS NOT NULL', [userId]);
   if (!rowCount) throw new AppError(400, 'Antes de publicar, pon tu nick en «Mi cuenta».');
 }
@@ -655,12 +655,17 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     await needAdmin(request.userId);
     const { rows } = await db.query(
       `SELECT m.id AS "marketId", NULL AS "reviewId", m.title, a.public_name AS author, a.email AS "authorEmail", m.description AS text, m.removed, m.author_id = $1 AS own,
-         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL) AS reasons
+         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL) AS reasons, false AS activity
        FROM market_books m JOIN users a ON a.id = m.author_id
        WHERE m.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.market_id = m.id AND r.review_id IS NULL)
        UNION ALL
+       SELECT m.id, NULL, m.content->>'title', u.public_name, u.email, coalesce(m.content->>'description', ''), m.removed, m.author_id = $1,
+         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM activity_reports r WHERE r.market_id = m.id), true
+       FROM market_activities m JOIN users u ON u.id = m.author_id
+       WHERE m.removed OR EXISTS (SELECT 1 FROM activity_reports r WHERE r.market_id = m.id)
+       UNION ALL
        SELECT m.id, v.id::text, m.title, u.public_name, u.email, v.comment, v.removed, v.user_id = $1,
-         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.review_id = v.id)
+         (SELECT coalesce(jsonb_agg(r.reason ORDER BY r.created_at), '[]') FROM market_reports r WHERE r.review_id = v.id), false
        FROM market_reviews v JOIN market_books m ON m.id = v.market_id JOIN users u ON u.id = v.user_id
        WHERE v.removed OR EXISTS (SELECT 1 FROM market_reports r WHERE r.review_id = v.id)
        ORDER BY removed, title`,
@@ -699,7 +704,10 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
             )
           : await tx.query('SELECT author_id AS owner, removed, title FROM market_books WHERE id = $1 FOR UPDATE', [marketId]);
         const target = rows[0];
-        if (!target) return;
+        if (!target) {
+          if (!reviewId) await settleActivity(tx, request.userId, superadmin, marketId, remove);
+          return;
+        }
         // Nobody decides about their own, except who has nobody above.
         if (target.owner === request.userId && !superadmin) throw new AppError(403, 'Es tuyo: lo tiene que decidir otra persona que administre.');
         if (reviewId) {
@@ -717,4 +725,20 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       reply.code(204);
     },
   );
+}
+
+/** The same decision about an activity of the market. */
+async function settleActivity(tx: Tx, adminId: string, superadmin: boolean, marketId: string, remove: boolean) {
+  const { rows } = await tx.query(
+    `SELECT author_id AS owner, removed, content->>'title' AS title FROM market_activities WHERE id = $1 FOR UPDATE`,
+    [marketId],
+  );
+  const target = rows[0];
+  if (!target) return;
+  if (target.owner === adminId && !superadmin) throw new AppError(403, 'Es tuyo: lo tiene que decidir otra persona que administre.');
+  await tx.query('UPDATE market_activities SET removed = $2 WHERE id = $1', [marketId, remove]);
+  await rememberHiddenActivity(tx, marketId, remove);
+  const done = remove ? 'hidden' : target.removed ? 'shown' : 'kept';
+  await record(tx, adminId, `activity-${done}`, { userId: target.owner, detail: target.title });
+  await tx.query('DELETE FROM activity_reports WHERE market_id = $1', [marketId]);
 }

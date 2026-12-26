@@ -75,8 +75,32 @@ export interface Activity extends ActivityDetails {
   id: string;
   /** A copy of one of the market: it cannot be changed. */
   fromMarket: boolean;
+  /** One's own in the market; null when it has never been published. */
+  listing: ActivityListing | null;
+  downloadable: boolean;
   language: string;
   exercises: ActivityExercise[];
+}
+export interface ActivityListing {
+  published: boolean;
+  /** Taken down while it is looked at. */
+  removed: boolean;
+  /** Changed since it was published. */
+  changed: boolean;
+}
+/** One a person has published in the market. */
+export interface SharedActivity {
+  id: string;
+  title: string;
+  subtitle: string;
+  level: string;
+  language: string;
+  color: string;
+  types: ExerciseType[];
+  exercises: number;
+  author: string;
+  own: boolean;
+  added: boolean;
 }
 export interface ActivitySummary extends Omit<ActivityDetails, 'description'> {
   id: string;
@@ -85,6 +109,8 @@ export interface ActivitySummary extends Omit<ActivityDetails, 'description'> {
   ready: number;
   /** A copy of one of the market: it cannot be changed. */
   fromMarket: boolean;
+  /** Whether it is in the market now. */
+  published: boolean;
   problems: number;
   done: number;
   good: number;
@@ -119,6 +145,12 @@ export class Activities {
   /** The ready-made ones: the market of activities. */
   ready = () => firstValueFrom(this.http.get<ReadyActivity[]>('/api/activities/ready'));
   addReady = (name: string) => firstValueFrom(this.http.post<{ id: string }>(this.of('ready', name), {}));
+  publish = (id: string) => firstValueFrom(this.http.put<{ listing: ActivityListing }>(this.of(id, 'market'), {}));
+  unpublish = (id: string) => firstValueFrom(this.http.delete<{ listing: ActivityListing }>(this.of(id, 'market')));
+  /** Those people have published. */
+  shared = () => firstValueFrom(this.http.get<SharedActivity[]>('/api/market/activities'));
+  addShared = (id: string) => firstValueFrom(this.http.post<{ id: string }>(`/api/market/activities/${encodeURIComponent(id)}/copy`, {}));
+  report = (id: string, reason: string) => firstValueFrom(this.http.post(`/api/market/activities/${encodeURIComponent(id)}/report`, { reason }));
   get = (id: string) => firstValueFrom(this.http.get<Activity>(this.of(id)));
   /** What is in a file, without keeping it. */
   read = (content: string) => firstValueFrom(this.http.post<ActivityReading>('/api/activities/read', { content }));

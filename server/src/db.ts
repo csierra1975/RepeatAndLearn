@@ -516,6 +516,31 @@ CREATE TABLE IF NOT EXISTS library_items (
   added_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   PRIMARY KEY (user_id, kind, item)
 );
+-- The activities people publish. «content» is what was published, not the activity its author goes on changing.
+CREATE TABLE IF NOT EXISTS market_activities (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  activity_id uuid NOT NULL UNIQUE REFERENCES activities ON DELETE CASCADE,
+  author_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  -- The language of its explanations: only who speaks it sees it.
+  base_language text NOT NULL,
+  language text NOT NULL,
+  content jsonb NOT NULL,
+  published boolean NOT NULL DEFAULT true,
+  -- Taken down by whoever runs the app: its author cannot publish it again.
+  removed boolean NOT NULL DEFAULT false,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+-- A copy of an activity someone published: it cannot be changed, and stays when the original goes away.
+ALTER TABLE activities ADD COLUMN IF NOT EXISTS copied boolean NOT NULL DEFAULT false;
+ALTER TABLE activities ADD COLUMN IF NOT EXISTS market_id uuid REFERENCES market_activities ON DELETE SET NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS activities_copy_once ON activities (user_id, market_id);
+CREATE TABLE IF NOT EXISTS activity_reports (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  market_id uuid NOT NULL REFERENCES market_activities ON DELETE CASCADE,
+  reason text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, market_id)
+);
 `;
 
 export type Db = pg.Pool;

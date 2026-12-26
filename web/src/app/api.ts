@@ -619,6 +619,8 @@ export interface Report {
   reasons: string[];
   /** About the person looking. */
   own: boolean;
+  /** It is an activity, not a list of phrases. */
+  activity: boolean;
 }
 
 @Injectable({ providedIn: 'root' })
