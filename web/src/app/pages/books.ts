@@ -17,20 +17,20 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
   template: `
     <div class="page">
       <section class="panel stack">
-      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" [market]="market()" />
+      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" [market]="market()" [language]="language()" />
       @if (!market()) {
         @if (current() === 'actividades') { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
         @else if (current() === 'mios') { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
-        <app-market-list />
+        <app-market-list [language]="language()" />
       } @else if (current() === 'actividades') {
-        <app-activity-list [market]="market()" />
+        <app-activity-list [market]="market()" [language]="language()" />
       } @else if (current() === 'situaciones') {
         @if (situations(); as all) {
           @if (!market() && !shownSituations().length) {
-            <p class="hint">Todavía no tienes situaciones. Añade las que quieras desde <a routerLink="/libros" [queryParams]="{ ver: 'situaciones', de: 'market' }">Market</a>.</p>
+            <p class="hint">Todavía no tienes situaciones. Añade las que quieras desde <a routerLink="/libros" [queryParams]="{ ver: 'situaciones', de: 'market' }" queryParamsHandling="merge">Market</a>.</p>
           }
           <ul class="books">
             @for (book of shownSituations(); track book.id) {
@@ -44,7 +44,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
                     @else { <button type="button" class="primary start" [attr.aria-label]="'Añadir ' + book.title" (click)="add(book)">Añadir</button> }
                   </div>
                 } @else {
-                  <a class="progress-card" [routerLink]="['/libros', book.id, 'elegir']">
+                  <a class="progress-card" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ idioma: language() }">
                     <span class="badges"><span class="badge">{{ levelName(book.level) }}</span> <span class="badge">del market</span></span>
                     <strong class="book-title">{{ book.title }}</strong>
                     <span>{{ book.phraseCount }} frases</span>
@@ -67,7 +67,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
               <ul class="books">
                 @for (book of group.books; track book.id) {
                   <li>
-                    <a class="progress-card" [class.draft]="!book.closed" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
+                    <a class="progress-card" [class.draft]="!book.closed" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']" [queryParams]="{ idioma: language() }">
                       <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'borrador' }}</span>
                         @if (book.published) { <span class="badge good">Publicada</span> }</span>
                       <strong class="book-title">{{ name(book) }}</strong>
@@ -86,7 +86,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
             <ul class="books">
               @for (book of copies(); track book.id) {
                 <li>
-                  <a class="progress-card" [routerLink]="['/libros', book.id, book.hasUpdate ? 'editar' : 'elegir']">
+                  <a class="progress-card" [routerLink]="['/libros', book.id, book.hasUpdate ? 'editar' : 'elegir']" [queryParams]="{ idioma: language() }">
                     <span class="badges"><span class="badge">{{ levelName(book.level) }}</span>
                       @if (book.hasUpdate) { <span class="badge warn">Hay cambios</span> }</span>
                     <strong class="book-title">{{ name(book) }}</strong>
@@ -108,6 +108,9 @@ export class BooksPage {
   /** Which tab, from the address. */
   readonly ver = input<string>();
   protected readonly current = computed(() => (TABS.includes(this.ver() ?? '') ? this.ver()! : 'mios'));
+  /** The language chosen, when it is not the person's usual one. */
+  readonly idioma = input<string>();
+  protected readonly language = computed(() => this.session.libraryLanguage(this.idioma()));
   /** «market» to see the market of situations or activities; phrases use `ver`. */
   readonly de = input<string>();
   protected readonly market = computed(() => this.current() === 'market' || (this.current() !== 'mios' && this.de() === 'market'));
@@ -164,6 +167,8 @@ export class BooksPage {
       .filter((code) => code !== book.baseLanguage)
       .map((code) => this.session.languageName(code).toLowerCase())
       .join(', ');
-    return languages ? `${phrases} · ${languages}` : phrases;
+    const chosen = this.language();
+    const lacks = book.phraseCount && chosen !== book.baseLanguage && !book.languages[chosen];
+    return [phrases, languages, lacks && `sin traducir al ${this.session.languageName(chosen).toLowerCase()}`].filter(Boolean).join(' · ');
   }
 }

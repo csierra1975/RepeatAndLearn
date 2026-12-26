@@ -23,9 +23,9 @@ const GROUPS = [
   template: `
     <div class="page">
       <section class="panel stack">
-      <app-library-tabs current="fichas" [market]="market()" />
+      <app-library-tabs current="fichas" [market]="market()" [language]="language()" />
       <header>
-        <p class="hint">Aprende palabras viendo dibujos, en {{ session.languageName(cards.to()).toLowerCase() }}. Elige una familia.</p>
+        <p class="hint">Aprende palabras viendo dibujos, en {{ session.languageName(language()).toLowerCase() }}. Elige una familia.</p>
       </header>
       <label class="field">
         <span class="unseen">Buscar</span>
@@ -48,18 +48,18 @@ const GROUPS = [
                   <img [src]="picture(card)" alt="" loading="lazy" width="340" height="221" />
                   <span class="card-text">
                     <strong>{{ card.title }}</strong>
-                    <span class="hint" [lang]="card.match ? null : cards.to()">{{ card.match || card.translation }}</span>
+                    <span class="hint" [lang]="card.match ? null : language()">{{ card.match || card.translation }}</span>
                     <small>{{ card.total }} palabras</small>
                     @if (card.added) { <span class="in-library">✓ En «Mías»</span> }
                     @else { <button type="button" class="primary" [attr.aria-label]="'Añadir ' + card.title" (click)="add(card)">Añadir</button> }
                   </span>
                 </div>
               } @else {
-                <a [routerLink]="['/fichas', card.id]">
+                <a [routerLink]="['/fichas', card.id]" [queryParams]="{ idioma: language() }">
                   <img [src]="picture(card)" alt="" loading="lazy" width="340" height="221" />
                   <span class="card-text">
                     <strong>{{ card.title }}</strong>
-                    <span class="hint" [lang]="card.match ? null : cards.to()">{{ card.match || card.translation }}</span>
+                    <span class="hint" [lang]="card.match ? null : language()">{{ card.match || card.translation }}</span>
                     <small>{{ card.total }} palabras · del market</small>
                   </span>
                 </a>
@@ -69,7 +69,7 @@ const GROUPS = [
           }
         </ul>
         @if (!market() && !mine()) {
-          <p class="hint">Todavía no tienes fichas. Añade las que quieras desde <a routerLink="/fichas" [queryParams]="{ de: 'market' }">Market</a>.</p>
+          <p class="hint">Todavía no tienes fichas. Añade las que quieras desde <a routerLink="/fichas" [queryParams]="{ de: 'market' }" queryParamsHandling="merge">Market</a>.</p>
         } @else if (!found().length) {
           <p>No hay ninguna ficha con esa búsqueda.</p>
         }
@@ -83,10 +83,13 @@ const GROUPS = [
 })
 export class CardsPage {
   protected readonly session = inject(Session);
-  protected readonly cards = inject(Cards);
+  private readonly cards = inject(Cards);
   /** «market» to see all of them, to add. */
   readonly de = input<string>();
   protected readonly market = computed(() => this.de() === 'market');
+  /** The language chosen, when it is not the person's usual one. */
+  readonly idioma = input<string>();
+  protected readonly language = computed(() => this.session.libraryLanguage(this.idioma()));
   private readonly ask = viewChild.required(LibraryAsk);
   protected readonly icons = ICONS;
   protected readonly mine = computed(() => (this.all() ?? []).filter((card) => card.added).length);
@@ -112,8 +115,15 @@ export class CardsPage {
 
   constructor() {
     effect(() => {
-      this.session.pairSaved();
-      untracked(() => this.cards.all().then((all) => this.all.set(all), (error) => this.error.set(errorMessage(error))));
+      const language = this.language();
+      untracked(() => {
+        this.error.set('');
+        this.cards.all(this.cards.inLibrary(language)).then(
+          // Another language may have been chosen meanwhile.
+          (all) => language === this.language() && this.all.set(all),
+          (error) => this.error.set(errorMessage(error)),
+        );
+      });
     });
   }
 

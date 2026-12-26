@@ -35,7 +35,7 @@ interface Test {
   template: `
     <div class="page">
       @if (aprendizaje()) { <a class="button go-back" [routerLink]="['/aprendizajes', aprendizaje()]">Volver al aprendizaje</a> }
-      @else { <a class="button go-back" routerLink="/fichas">Volver a Fichas</a> }
+      @else { <a class="button go-back" routerLink="/fichas" [queryParams]="{ idioma: session.libraryQuery(pair().to) }">Volver a Fichas</a> }
       <p role="alert" class="error">{{ error() || voice.error() }}</p>
 
       @if (card(); as card) {
@@ -43,7 +43,7 @@ interface Test {
         <header class="row between">
           <div>
             <h1>{{ card.title }}</h1>
-            <p class="hint"><span [lang]="cards.to()">{{ card.translation }}</span> · {{ drawing.words.length }} palabras</p>
+            <p class="hint"><span [lang]="pair().to">{{ card.translation }}</span> · {{ drawing.words.length }} palabras</p>
           </div>
           <div class="row card-actions">
             @if (test()) {
@@ -72,16 +72,16 @@ interface Test {
                 <p>Toca en el dibujo:</p>
                 <div class="card-wanted">
                   <button type="button" class="round" aria-label="Escuchar la palabra" (click)="say(wanted)">▶</button>
-                  <strong [lang]="cards.to()">{{ wanted.text }}</strong>
+                  <strong [lang]="pair().to">{{ wanted.text }}</strong>
                 </div>
               </section>
-              <app-card-picture [drawing]="drawing" [name]="card.title" marks="points" [states]="marked()" (choose)="answer($event)" />
+              <app-card-picture [drawing]="drawing" [lang]="pair().to" [name]="card.title" marks="points" [states]="marked()" (choose)="answer($event)" />
               <div role="status">
                 @if (test.answer; as answer) {
                   @if (answer === wanted) {
-                    <p class="card-result good"><b>¡Muy bien!</b> <b [lang]="cards.to()">{{ wanted.text }}</b> es «{{ wanted.meaning }}».</p>
+                    <p class="card-result good"><b>¡Muy bien!</b> <b [lang]="pair().to">{{ wanted.text }}</b> es «{{ wanted.meaning }}».</p>
                   } @else {
-                    <p class="card-result"><b>Casi.</b> Has tocado <b [lang]="cards.to()">{{ answer.text }}</b> ({{ answer.meaning }}). <b [lang]="cards.to()">{{ wanted.text }}</b> es «{{ wanted.meaning }}», en verde en el dibujo.</p>
+                    <p class="card-result"><b>Casi.</b> Has tocado <b [lang]="pair().to">{{ answer.text }}</b> ({{ answer.meaning }}). <b [lang]="pair().to">{{ wanted.text }}</b> es «{{ wanted.meaning }}», en verde en el dibujo.</p>
                   }
                 }
               </div>
@@ -96,7 +96,7 @@ interface Test {
                 <p>Repasa estas:</p>
                 <ul class="card-words">
                   @for (word of test.failed; track word.key) {
-                    <li><button type="button" (click)="say(word)"><span class="round" aria-hidden="true">▶</span><span><strong [lang]="cards.to()">{{ word.text }}</strong><span class="hint">{{ word.meaning }}</span></span></button></li>
+                    <li><button type="button" (click)="say(word)"><span class="round" aria-hidden="true">▶</span><span><strong [lang]="pair().to">{{ word.text }}</strong><span class="hint">{{ word.meaning }}</span></span></button></li>
                   }
                 </ul>
               }
@@ -111,17 +111,17 @@ interface Test {
           }
         } @else {
           <div class="card-view" [class.tall]="drawing.box[3] > drawing.box[2]">
-            <app-card-picture [drawing]="drawing" [name]="card.title" [marks]="hidden() || narrow() ? 'numbers' : 'names'" [chosen]="chosen()?.key ?? null" (choose)="pick($event)" />
+            <app-card-picture [drawing]="drawing" [lang]="pair().to" [name]="card.title" [marks]="hidden() || narrow() ? 'numbers' : 'names'" [chosen]="chosen()?.key ?? null" (choose)="pick($event)" />
             <div class="card-side">
               @if (chosen(); as word) {
                 @let kept = saved(word);
                 <section class="card-chosen" aria-live="polite">
                   <button type="button" class="round" aria-label="Escuchar la palabra" (click)="say(word)">▶</button>
                   <div>
-                    <strong [lang]="cards.to()">{{ word.text }}</strong>
-                    @if (transcriptions.of(cards.to(), word.text); as ipa) { <span class="ipa">{{ ipa }}</span> }
+                    <strong [lang]="pair().to">{{ word.text }}</strong>
+                    @if (transcriptions.of(pair().to, word.text); as ipa) { <span class="ipa">{{ ipa }}</span> }
                     <p>{{ word.meaning }}</p>
-                    <p><button type="button" class="card-example" [lang]="cards.to()" (click)="say(word, true)">▶ {{ word.example }}</button>
+                    <p><button type="button" class="card-example" [lang]="pair().to" (click)="say(word, true)">▶ {{ word.example }}</button>
                       <span class="hint">{{ word.exampleMeaning }}</span></p>
                   </div>
                   <button type="button" class="round star" [attr.aria-pressed]="!!kept" [disabled]="saving()" (click)="toggle(word)"
@@ -134,7 +134,7 @@ interface Test {
                     <button type="button" (click)="pick(word)">
                       <span class="number">{{ i + 1 }}</span><span class="round" aria-hidden="true">▶</span>
                       <span>
-                        <strong [lang]="cards.to()"><span [class.veil]="hidden() && word !== chosen()" [attr.aria-hidden]="hidden() && word !== chosen()">{{ word.text }}</span></strong>
+                        <strong [lang]="pair().to"><span [class.veil]="hidden() && word !== chosen()" [attr.aria-hidden]="hidden() && word !== chosen()">{{ word.text }}</span></strong>
                         <span class="hint">{{ word.meaning }}</span>
                       </span>
                       @if (aprendizaje() && word.learned) { <span class="learned" title="Aprendida"><span aria-hidden="true">✓</span><span class="unseen">Aprendida</span></span> }
@@ -157,7 +157,12 @@ export class CardPage {
   /** The aprendizaje it was opened from, which is where the words learnt are shown. */
   readonly aprendizaje = input<string>();
   protected readonly session = inject(Session);
-  protected readonly cards = inject(Cards);
+  /** The language chosen in the Biblioteca, when it was opened from there. */
+  readonly idioma = input<string>();
+  private readonly cards = inject(Cards);
+  protected readonly pair = computed(() =>
+    this.aprendizaje() || !this.idioma() ? this.cards.practised() : this.cards.inLibrary(this.session.libraryLanguage(this.idioma())),
+  );
   protected readonly transcriptions = inject(Transcriptions);
   protected readonly voice = speaker();
   private readonly notebook = inject(Notebook);
@@ -191,13 +196,26 @@ export class CardPage {
     effect(() => {
       const id = this.id();
       this.session.pairSaved();
-      untracked(() => void this.read(id));
+      untracked(() => void this.open(id));
     });
+  }
+
+  /** What is saved goes to the notebook of the language seen, so it is made the active one before. */
+  private async open(id: string) {
+    const saved = this.session.pairSaved();
+    try {
+      if (this.idioma() && !this.aprendizaje()) await this.session.practise(this.pair().from, this.pair().to);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+      return;
+    }
+    // A change of languages opens it again by itself.
+    if (saved === this.session.pairSaved()) await this.read(id);
   }
 
   private async read(id: string) {
     try {
-      const card = await this.cards.one(id);
+      const card = await this.cards.one(id, this.pair());
       if (id !== this.id()) return;
       this.test.set(null);
       this.card.set(card);
@@ -214,7 +232,7 @@ export class CardPage {
 
   private choose(word: CardWord) {
     this.chosen.set(word);
-    this.transcriptions.ask(this.cards.to(), word.text);
+    this.transcriptions.ask(this.pair().to, word.text);
   }
 
   protected pick(word: CardWord) {
@@ -223,17 +241,17 @@ export class CardPage {
   }
 
   protected say(word: CardWord, example = false) {
-    void this.voice.say(this.cards.audio(this.id(), word.key, example));
+    void this.voice.say(this.cards.audio(this.id(), this.pair().to, word.key, example));
   }
 
-  protected saved = (word: CardWord) => this.notebook.saved().get(wordKey(this.cards.to(), word.text));
+  protected saved = (word: CardWord) => this.notebook.saved().get(wordKey(this.pair().to, word.text));
 
   protected async toggle(word: CardWord) {
     this.error.set('');
     this.saving.set(true);
     try {
       const kept = this.saved(word);
-      await (kept ? this.notebook.removeWord(kept.id) : this.notebook.addWord(word.text, this.cards.to(), word.meaning));
+      await (kept ? this.notebook.removeWord(kept.id) : this.notebook.addWord(word.text, this.pair().to, word.meaning));
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {
@@ -256,7 +274,7 @@ export class CardPage {
     this.test.set({ ...test, answer, failed: answer === wanted ? test.failed : [...test.failed, wanted] });
     this.say(wanted);
     if (answer !== wanted || wanted.learned) return;
-    this.cards.learned(this.id(), [wanted.key]).then(
+    this.cards.learned(this.id(), this.pair().to, [wanted.key]).then(
       () => (wanted.learned = true),
       (error) => this.error.set(errorMessage(error)),
     );

@@ -152,6 +152,13 @@ UPDATE users u SET learning_id = l.id FROM learnings l
 ALTER TABLE users ADD COLUMN IF NOT EXISTS base_language text;
 UPDATE users u SET base_language = coalesce((SELECT l.base_language FROM learnings l WHERE l.id = u.learning_id), u.speak_language)
   WHERE u.base_language IS NULL;
+-- The language the Biblioteca opens in. Accounts from before: the first one they learned.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS default_language text;
+UPDATE users u SET default_language = coalesce(
+    (SELECT CASE WHEN l.base_language = u.base_language THEN l.target_language ELSE l.base_language END FROM learnings l
+     WHERE l.user_id = u.id AND u.base_language IN (l.base_language, l.target_language) ORDER BY l.created_at, l.id LIMIT 1),
+    CASE WHEN u.base_language = 'en' THEN 'es' ELSE 'en' END)
+  WHERE u.default_language IS NULL;
 -- A book is a draft until it is closed; «targets» are the languages it is translated into.
 ALTER TABLE books ADD COLUMN IF NOT EXISTS closed boolean NOT NULL DEFAULT true;
 ALTER TABLE books ADD COLUMN IF NOT EXISTS targets text[] NOT NULL DEFAULT '{}';

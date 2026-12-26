@@ -14,7 +14,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
   imports: [DatePipe, LibraryAsk, RouterLink, Stars],
   template: `
     <div class="page">
-      <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'market' }">Volver al market</a>
+      <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'market', idioma: idioma() }">Volver al market</a>
       @if (!dialog()) { <p role="alert" class="error">{{ error() }}</p> }
       <p role="status" class="notice-line">{{ notice() }}</p>
       @if (book(); as current) {
@@ -32,7 +32,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
               @if (current.own) {
                 <span class="badge">Es tu lista</span>
               } @else if (current.copyId) {
-                <a class="button primary" [routerLink]="['/libros', current.copyId, 'elegir']">Practicar</a>
+                <a class="button primary" [routerLink]="['/libros', current.copyId, 'elegir']" [queryParams]="{ idioma: session.libraryLanguage(idioma()) }">Practicar</a>
                 <button type="button" (click)="open({ kind: 'review' })" [disabled]="current.review?.removed">
                   {{ current.review ? 'Cambiar mi valoración' : 'Valorar' }}
                 </button>
@@ -160,6 +160,8 @@ export class MarketBookPage implements OnInit {
   private readonly market = inject(Market);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
   readonly id = input.required<string>();
+  /** The language chosen in the Biblioteca, to go back to it. */
+  readonly idioma = input<string>();
   private readonly ask = viewChild.required(LibraryAsk);
   protected readonly path = STAR;
   protected readonly levelName = levelName;
