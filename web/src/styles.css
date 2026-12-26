@@ -908,6 +908,7 @@ app-pagination { display: block; container-type: inline-size; }
 
 /* What came from the market is taken out of the Biblioteca from its card. */
 .takeable { position: relative; }
-.takeable > .take-out { position: absolute; top: 8px; right: 8px; width: 44px; min-height: 44px; padding: 0; background: var(--card); color: var(--bad); }
-.takeable > .progress-card { padding-right: 60px; }
+.takeable > .take-out { position: absolute; right: 8px; bottom: 8px; width: 44px; min-height: 44px; padding: 0; background: var(--card); color: var(--bad); }
+/* The last line of the card leaves the corner to the button. */
+.takeable :is(.progress-card, .activity-text, .card-text) > :last-child { min-height: 44px; padding-right: 48px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; }
 .in-library { font-weight: 700; color: var(--good); }
