@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { openDb, type Db } from '../src/db.js';
 import { CLEARED, KEPT, startAgain, whatGoes } from '../src/reset.js';
+import { loadFirstSituations, loadSituations } from '../src/situations.js';
 
 const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
 url.pathname = '/repeat_reset_test';
@@ -114,4 +116,19 @@ test('empties the accounts and leaves them, and what comes with the app, as they
   // Doing it twice is the same as once.
   await startAgain(db);
   assert.equal(await count('learnings'), 2);
+});
+
+test('loads the situations by itself only when there are none', async () => {
+  const dir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
+  const titles = async () => (await db.query('SELECT title FROM books WHERE situation IS NOT NULL ORDER BY situation')).rows.map((row) => row.title);
+  await db.query('DELETE FROM books');
+  await loadFirstSituations(db, dir);
+  const loaded = await titles();
+  assert.ok(loaded.length > 0);
+  await db.query(`UPDATE books SET title = 'antes'`);
+  await loadFirstSituations(db, dir);
+  assert.deepEqual(await titles(), loaded.map(() => 'antes'));
+  // «npm run market» does bring them up to date.
+  assert.equal(await loadSituations(db, dir), loaded.length);
+  assert.deepEqual(await titles(), loaded);
 });

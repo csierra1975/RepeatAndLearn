@@ -7,9 +7,16 @@ import { parseBookFile } from './format.js';
 
 const PER_PAGE = 25;
 
-/** Adds the books of the folder and brings the ones already there up to date. */
+/** For a new database, which has none yet. After that they only change with «npm run market». */
+export async function loadFirstSituations(db: Db, dir: string) {
+  const { rowCount } = await db.query('SELECT 1 FROM books WHERE situation IS NOT NULL LIMIT 1');
+  if (!rowCount) await loadSituations(db, dir);
+}
+
+/** Adds the books of the folder and brings the ones already there up to date. Says how many there are. */
 export async function loadSituations(db: Db, dir: string) {
-  for (const name of (await readdir(dir)).filter((file) => file.endsWith('.json')).sort()) {
+  const names = (await readdir(dir)).filter((file) => file.endsWith('.json')).sort();
+  for (const name of names) {
     const file = parseBookFile(await readFile(join(dir, name), 'utf8'));
     await transaction(db, async (tx) => {
       const { rows } = await tx.query(
@@ -53,4 +60,5 @@ export async function loadSituations(db: Db, dir: string) {
       );
     });
   }
+  return names.length;
 }

@@ -124,7 +124,7 @@ La primera vez, `npm run services` construye la imagen de voz y descarga sus mod
 
 El correo de pruebas **no entrega nada a internet**: los mensajes, como los enlaces para confirmar la cuenta o recuperar la contraseña, se leen en http://localhost:8125. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
 
-Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean y se ponen al día solas al arrancar, y también los libros de situaciones. `docker compose down` para los contenedores y conserva los datos.
+Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean y se ponen al día solas al arrancar. Las situaciones del market se cargan solo la primera vez, cuando no hay ninguna. `docker compose down` para los contenedores y conserva los datos.
 
 Para desarrollar, con recarga automática, en dos terminales: `npm run dev:server` y `npm run dev:web` (http://localhost:4200, y pon `APP_URL=http://localhost:4200` en `.env`).
 
@@ -145,6 +145,16 @@ git pull && docker compose pull --ignore-buildable && docker compose build --pul
 ```
 
 Con todo cargado usa unos 2,5 GB de memoria, y unos 350 MB más por cada par de idiomas que se traduzca. Con 512 MB solo para el servidor de Node, traducir lo tumba.
+
+## Situaciones del market
+
+Están en `server/content/situations` y se guardan en la base de datos. Arrancar la aplicación no las vuelve a cargar: si se añaden o se cambian esos ficheros, hay que lanzar
+
+```sh
+npm run market    # añade las nuevas y pone al día las que han cambiado, sin tocar lo de nadie
+```
+
+Las actividades preparadas y las fichas se leen de sus ficheros y no necesitan nada.
 
 ## Copias de seguridad
 

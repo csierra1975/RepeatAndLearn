@@ -1,10 +1,7 @@
 // npm run reset: asks before leaving every account as if it had just been made (see reset.ts).
 import { createInterface } from 'node:readline';
-import { openDb } from './db.js';
 import { startAgain, whatGoes } from './reset.js';
-
-const address = process.env['DATABASE_URL'] || 'postgres://repeat:repeat@localhost:5440/repeat';
-const { host, pathname } = new URL(address);
+import { host, openFromTerminal, pathname } from './terminal.js';
 
 /** What is written, or nothing if there is nobody to write it. */
 const ask = (question: string) =>
@@ -17,11 +14,7 @@ const ask = (question: string) =>
     });
   });
 
-const db = await openDb(address).catch((error: { code?: string }) => {
-  if (error.code !== 'ECONNREFUSED') throw error;
-  console.error(`No hay ninguna base de datos en ${host}. Arráncala con: npm run services`);
-  process.exit(1);
-});
+const db = await openFromTerminal();
 try {
   const { accounts, things } = await whatGoes(db);
   console.log(`\nEmpezar de cero en la base de datos «${pathname.slice(1)}» de ${host}\n`);
