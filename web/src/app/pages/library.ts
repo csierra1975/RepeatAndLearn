@@ -14,12 +14,14 @@ import { TodayReview } from '../today-review';
 /** The first screen: go on where you were, today's review and the aprendizajes with how far they are. */
 @Component({
   imports: [CourseHelp, Help, Icon, RouterLink, Tip, TodayReview],
+  // Where there is room the menu already has «Mi cuenta»; on phones this is the way to it.
+  styles: `@media (min-width: 701px) { .to-account { display: none; } }`,
   template: `
     <div class="page home">
       <header class="row between">
         <span class="brand">RepeatAndLearn</span>
         <div class="option-buttons">
-          <a class="button option" routerLink="/cuenta" aria-label="Mi cuenta" tip="Mi cuenta"><app-icon [path]="icons.account" /><span class="long">Mi cuenta</span></a>
+          <a class="button option to-account" routerLink="/cuenta" aria-label="Mi cuenta" tip="Mi cuenta"><app-icon [path]="icons.account" /><span class="long">Mi cuenta</span></a>
           <button type="button" class="option" (click)="signOut()" aria-label="Salir" tip="Cerrar la sesión"><app-icon [path]="icons.exit" /><span class="long">Salir</span></button>
         </div>
       </header>
