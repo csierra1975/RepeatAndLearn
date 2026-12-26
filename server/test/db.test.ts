@@ -70,6 +70,8 @@ test('deleting a book takes everything that points at it', async () => {
     assert.deepEqual(
       rows.filter((row) => row.action !== 'c'),
       [
+        // The same for copies of an activity someone published.
+        { column: 'activities.market_id', action: 'n' },
         // Other people's copies of a book of the market stay, without the original.
         { column: 'books.market_id', action: 'n' },
         // What was hidden by an administrator is remembered on purpose, so it is not published again.

@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { clips, heardAs, mark } from './activity-marking.js';
+import { activityListing } from './activity-market.js';
 import {
   MAX_ACTIVITY_BYTES, MAX_EXERCISES, isObject, isType, parseActivity, parseExercises, readDetails, readExercise,
   type ActivityDetails, type Exercise, type Kept,
@@ -17,18 +18,18 @@ import { compare } from './scoring.js';
 import type { Speech } from './speech.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
-const MAX_ACTIVITIES = 200;
+export const MAX_ACTIVITIES = 200;
 /** Escaped inside another JSON, a file can take twice as much. */
 const BODY_LIMIT = 2 * MAX_ACTIVITY_BYTES + 1024;
 const MAX_VOICE_BYTES = 2 * 1024 * 1024;
 
-type Row = ActivityDetails & { id: string; exercises: Kept[]; ready: string | null };
+type Row = ActivityDetails & { id: string; exercises: Kept[]; ready: string | null; copied: boolean };
 type Unkept = { exercise: Exercise } | { problem: string; raw: Record<string, unknown> };
 type OfExercise = { Params: { id: string; exercise: string } };
 
 const contentBody = { body: { type: 'object', required: ['content'], additionalProperties: false, properties: { content: { type: 'string' } } } } as const;
 const keep = (exercise: Unkept): Kept => ({ id: randomBytes(6).toString('hex'), ...exercise });
-const fileOf = (kept: Unkept) => ('exercise' in kept ? kept.exercise : kept.raw);
+export const fileOf = (kept: Unkept) => ('exercise' in kept ? kept.exercise : kept.raw);
 
 /** What lists show of an exercise, also when it is not right. */
 function outline(kept: Unkept, index: number) {
@@ -62,14 +63,14 @@ export const exampleExercises = () => {
 const READY_LANGUAGE = 'es';
 
 /** Every text of an exercise, to look for words that are not allowed. */
-function textsOf(value: unknown): string[] {
+export function textsOf(value: unknown): string[] {
   if (typeof value === 'string') return [value];
   if (Array.isArray(value)) return value.flatMap(textsOf);
   return isObject(value) ? Object.entries(value).flatMap(([key, inside]) => [key, ...textsOf(inside)]) : [];
 }
 
 export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognizer, filter }: { speech: Speech; recognizer: Recognizer; filter: PhraseFilter }) {
-  const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises, ready FROM activities';
+  const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises, ready, copied FROM activities';
 
   const imports = limiter(30, 60, 'Has importado muchos ficheros seguidos. Espera un rato y vuelve a intentarlo.');
 
@@ -82,8 +83,8 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   }
 
   /** What comes from the market can be done and taken out of the Biblioteca, not changed. */
-  function changeable({ ready }: Row) {
-    if (ready) throw new AppError(403, 'Las actividades del market no se pueden cambiar.');
+  function changeable({ ready, copied }: Row) {
+    if (ready || copied) throw new AppError(403, 'Las actividades del market no se pueden cambiar.');
   }
 
   function find(activity: Row, id: string) {
@@ -128,10 +129,13 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   async function view(activity: Row) {
     const { rows } = await db.query('SELECT exercise, good, total FROM activity_marks WHERE activity_id = $1', [activity.id]);
     const marks = new Map(rows.map(({ exercise, good, total }) => [exercise as string, { good: good as number, total: total as number }]));
-    const { ready, ...kept } = activity;
+    const { ready, copied, ...kept } = activity;
     return {
       ...kept,
-      fromMarket: !!ready,
+      fromMarket: !!ready || copied,
+      // What another person wrote is theirs: it is not downloaded.
+      downloadable: !copied,
+      listing: await activityListing(db, activity.id),
       exercises: activity.exercises.map((kept, index) => ({
         id: kept.id,
         ...outline(kept, index),
@@ -145,7 +149,8 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   app.get('/api/activities', async (request) => {
     const { rows } = await db.query(
-      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises, a.ready IS NOT NULL AS "fromMarket",
+      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises, (a.ready IS NOT NULL OR a.copied) AS "fromMarket",
+         EXISTS (SELECT 1 FROM market_activities m WHERE m.activity_id = a.id AND m.published AND NOT m.removed) AS published,
          coalesce((SELECT jsonb_object_agg(m.exercise, jsonb_build_array(m.good, m.total)) FROM activity_marks m WHERE m.activity_id = a.id), '{}') AS marks
        FROM activities a WHERE a.user_id = $1 ORDER BY a.created_at DESC, a.id`,
       [request.userId],
@@ -201,7 +206,8 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   app.get<{ Params: { id: string } }>('/api/activities/:id', async (request) => view(await own(request.userId, request.params.id)));
 
   app.get<{ Params: { id: string } }>('/api/activities/:id/export', async (request, reply) => {
-    const { id: _, ready: __, exercises, ...details } = await own(request.userId, request.params.id);
+    const { id: _, ready: __, copied, exercises, ...details } = await own(request.userId, request.params.id);
+    if (copied) throw new AppError(403, 'Las actividades que otros han publicado no se pueden bajar: son de quien las hizo.');
     const name = details.title.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'actividad';
     reply
       .header('content-disposition', `attachment; filename="actividad.json"; filename*=UTF-8''${encodeURIComponent(name)}.json`)

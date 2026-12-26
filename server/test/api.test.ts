@@ -1889,3 +1889,50 @@ describe('activities', () => {
     assert.match(bad.body.message, /apropiado/);
   });
 });
+
+describe('activities in the market', () => {
+  it('are published, added by others who cannot change them, unpublished, reported and hidden', async () => {
+    const author = await register('actividad-autora@example.com');
+    const other = await register('actividad-otra@example.com');
+    const [ready] = (await call('GET', '/api/activities/ready', author)).body;
+    const fromReady = (await call('POST', `/api/activities/ready/${ready.name}`, author)).body.id;
+    const file = (await app.inject({ url: `/api/activities/${fromReady}/export`, headers: { cookie: author } })).body;
+    const id = (await call('POST', '/api/activities', author, { content: file })).body.id;
+    const url = `/api/activities/${id}/market`;
+    const market = async (who = other) => (await call('GET', '/api/market/activities', who)).body;
+
+    // What came from the market is not published again, and publishing needs a nick.
+    assert.equal((await call('PUT', `/api/activities/${fromReady}/market`, author)).status, 403);
+    assert.equal((await call('PUT', url, author)).status, 400);
+    await call('PATCH', '/api/me', author, { publicName: 'Autora de actividades' });
+    assert.equal((await call('PUT', url, other)).status, 404);
+    assert.deepEqual((await call('PUT', url, author)).body.listing, { published: true, removed: false, changed: false });
+
+    const [shown] = await market();
+    assert.deepEqual([shown.author, shown.own, shown.added], ['Autora de actividades', false, false]);
+    assert.equal((await call('POST', `/api/market/activities/${shown.id}/copy`, author)).status, 400);
+    const copy = (await call('POST', `/api/market/activities/${shown.id}/copy`, other)).body.id;
+    assert.equal((await call('POST', `/api/market/activities/${shown.id}/copy`, other)).status, 409);
+    assert.equal((await market())[0].added, true);
+    assert.equal((await call('GET', `/api/activities/${copy}`, other)).body.fromMarket, true);
+    assert.equal((await call('PUT', `/api/activities/${copy}`, other, { title: 'Mía', level: 'A1' })).status, 403);
+    assert.equal((await call('GET', `/api/activities/${copy}/export`, other)).status, 403);
+    assert.equal((await call('PUT', `/api/activities/${copy}/market`, other)).status, 403);
+
+    // A change is not seen until it is published.
+    await call('PUT', `/api/activities/${id}`, author, { title: 'Otro nombre', level: 'A2' });
+    assert.equal((await call('GET', `/api/activities/${id}`, author)).body.listing.changed, true);
+    assert.notEqual((await market())[0].title, 'Otro nombre');
+    await call('PUT', url, author);
+    assert.equal((await market())[0].title, 'Otro nombre');
+
+    assert.equal((await call('DELETE', url, author)).body.listing.published, false);
+    assert.equal((await market()).length, 0);
+    assert.equal((await call('GET', `/api/activities/${copy}`, other)).status, 200);
+    await call('PUT', url, author);
+    assert.equal((await call('POST', `/api/market/activities/${shown.id}/report`, other, { reason: 'No va' })).status, 204);
+    await call('DELETE', `/api/activities/${id}`, author);
+    // The copy stays when the original goes away, and still cannot be changed.
+    assert.equal((await call('GET', `/api/activities/${copy}`, other)).body.fromMarket, true);
+  });
+});
