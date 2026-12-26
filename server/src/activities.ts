@@ -149,7 +149,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   app.get('/api/activities', async (request) => {
     const { rows } = await db.query(
-      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises, (a.ready IS NOT NULL OR a.copied) AS "fromMarket",
+      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises, (a.ready IS NOT NULL OR a.copied) AS "fromMarket", a.copied,
          EXISTS (SELECT 1 FROM market_activities m WHERE m.activity_id = a.id AND m.published AND NOT m.removed) AS published,
          coalesce((SELECT jsonb_object_agg(m.exercise, jsonb_build_array(m.good, m.total)) FROM activity_marks m WHERE m.activity_id = a.id), '{}') AS marks
        FROM activities a WHERE a.user_id = $1 ORDER BY a.created_at DESC, a.id`,

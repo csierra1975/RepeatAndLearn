@@ -1915,6 +1915,7 @@ describe('activities in the market', () => {
     assert.equal((await call('POST', `/api/market/activities/${shown.id}/copy`, other)).status, 409);
     assert.equal((await market())[0].added, true);
     assert.equal((await call('GET', `/api/activities/${copy}`, other)).body.fromMarket, true);
+    assert.equal((await call('GET', '/api/activities', other)).body[0].copied, true);
     assert.equal((await call('PUT', `/api/activities/${copy}`, other, { title: 'Mía', level: 'A1' })).status, 403);
     assert.equal((await call('GET', `/api/activities/${copy}/export`, other)).status, 403);
     assert.equal((await call('PUT', `/api/activities/${copy}/market`, other)).status, 403);
