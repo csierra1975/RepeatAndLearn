@@ -1,0 +1,230 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Qué sabes hacer?",
+  "subtitle": "Primaria, 3.º y 4.º: nadar, saltar, cantar…",
+  "description": "Seis ejercicios cortos para decir en inglés lo que sabes hacer y lo que no.",
+  "level": "A1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Qué significa?",
+      "about": "Aprendes palabras de acción.",
+      "instruction": "Une cada palabra en inglés con su significado.",
+      "pairs": [
+        [
+          "swim",
+          "nadar"
+        ],
+        [
+          "run",
+          "correr"
+        ],
+        [
+          "jump",
+          "saltar"
+        ],
+        [
+          "sing",
+          "cantar"
+        ],
+        [
+          "draw",
+          "dibujar"
+        ],
+        [
+          "fly",
+          "volar"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Qué hace cada animal?",
+      "about": "Practicas palabras de acción con animales.",
+      "instruction": "Escucha cada animal y ponlo en su grupo.",
+      "groups": {
+        "It can fly": [
+          "a bee",
+          "a parrot",
+          "an owl"
+        ],
+        "It can't fly": [
+          "a horse",
+          "a dog",
+          "a rabbit"
+        ]
+      },
+      "speak": true,
+      "why": "«Can» quiere decir que sabe o puede hacerlo. «Can't» es lo contrario.",
+      "grammar": "can-could"
+    },
+    {
+      "type": "elegir",
+      "title": "Can o can't",
+      "about": "Practicas a decir lo que alguien sabe hacer.",
+      "instruction": "Lee la frase y elige la palabra correcta.",
+      "items": [
+        {
+          "text": "A fish ___ swim.",
+          "options": [
+            "can",
+            "can't"
+          ],
+          "answer": "can",
+          "why": "¡Claro que sí! Los peces nadan."
+        },
+        {
+          "text": "A baby ___ drive a car.",
+          "options": [
+            "can",
+            "can't"
+          ],
+          "answer": "can't",
+          "why": "Un bebé no puede conducir."
+        },
+        {
+          "text": "A frog can ___.",
+          "options": [
+            "jump",
+            "jumps"
+          ],
+          "answer": "jump",
+          "why": "Después de «can», el verbo no lleva -s."
+        },
+        {
+          "text": "___ you ride a bike?",
+          "options": [
+            "Can",
+            "Are"
+          ],
+          "answer": "Can",
+          "why": "Para preguntar, «can» va el primero."
+        }
+      ],
+      "grammar": "can-could"
+    },
+    {
+      "type": "huecos",
+      "title": "La clase de Leo",
+      "about": "Practicas a leer un texto corto.",
+      "instruction": "Pon cada palabra en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "Hello! I'm Leo. I can ___ songs and I can ___ pictures. My friend Mia can ___ in the pool. We can ride a ___ in the park, but we can't ___ like a bird!",
+          "answers": [
+            "sing",
+            "draw",
+            "swim",
+            "bike",
+            "fly"
+          ],
+          "why": "«Sing songs» es cantar canciones y «draw pictures», hacer dibujos."
+        }
+      ],
+      "bank": [
+        "sing",
+        "draw",
+        "swim",
+        "bike",
+        "fly"
+      ],
+      "extra": [
+        "book"
+      ]
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase.",
+      "items": [
+        {
+          "hint": "Sé nadar.",
+          "answer": [
+            "I",
+            "can",
+            "swim"
+          ],
+          "end": "."
+        },
+        {
+          "hint": "Mi gato no sabe volar.",
+          "answer": [
+            "My cat",
+            "can't",
+            "fly"
+          ],
+          "end": ".",
+          "why": "En inglés se dice «can't fly», sin «not» detrás."
+        },
+        {
+          "hint": "¿Sabes cantar?",
+          "answer": [
+            "Can",
+            "you",
+            "sing"
+          ],
+          "end": "?",
+          "why": "En la pregunta, «can» va delante de «you»."
+        },
+        {
+          "hint": "Ella sabe dibujar un caballo.",
+          "answer": [
+            "She",
+            "can",
+            "draw",
+            "a horse"
+          ],
+          "end": "."
+        }
+      ],
+      "grammar": "can-could"
+    },
+    {
+      "type": "hablar",
+      "title": "¡Ahora tú!",
+      "about": "Practicas a contestar en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hi! Can you swim?"
+        },
+        {
+          "you": "Yes, I can.",
+          "ask": "Di que sí.",
+          "must": [
+            "yes"
+          ]
+        },
+        {
+          "app": "Great! Can you fly?"
+        },
+        {
+          "you": "No, I can't.",
+          "ask": "Di que no.",
+          "must": [
+            "no"
+          ]
+        },
+        {
+          "app": "Me neither! What can you do?"
+        },
+        {
+          "you": "I can run and jump.",
+          "ask": "Di que sabes correr y saltar.",
+          "must": [
+            "run",
+            "jump"
+          ]
+        },
+        {
+          "app": "Wow! Well done!"
+        }
+      ],
+      "grammar": "can-could"
+    }
+  ]
+}

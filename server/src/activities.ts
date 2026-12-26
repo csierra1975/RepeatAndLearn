@@ -1,5 +1,6 @@
 // «Actividades»: sets of exercises that a person imports from a JSON file, changes and does.
 import { randomBytes } from 'node:crypto';
+import { readdirSync, readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { clips, heardAs, mark } from './activity-marking.js';
 import {
@@ -39,6 +40,18 @@ function outline(kept: Unkept, index: number) {
     problem: 'problem' in kept ? kept.problem : null,
   };
 }
+
+// The ready-made ones: fixed content in server/content/activities, the same for everybody. A person adds a
+// copy to their own and does with it what they like.
+const folder = new URL('../content/activities/', import.meta.url);
+const readyMade = new Map(
+  readdirSync(folder)
+    .filter((name) => name.endsWith('.json'))
+    .map((name) => [name.replace(/\.json$/, ''), parseActivity(readFileSync(new URL(name, folder), 'utf8'))] as const)
+    .sort(([a, one], [b, other]) => one.details.level.localeCompare(other.details.level) || a.localeCompare(b)),
+);
+/** Their explanations are only in Spanish. */
+const READY_LANGUAGE = 'es';
 
 /** Every text of an exercise, to look for words that are not allowed. */
 function textsOf(value: unknown): string[] {
@@ -83,6 +96,20 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   const checkWords = (language: string, details: object | null, exercises: Unkept[]) =>
     filter.checkText([language, 'es'], ...(details ? [textsOf(Object.values(details)).join('\n')] : []), ...exercises.map((one) => textsOf(fileOf(one)).join('\n')));
+
+  /** Keeps a new activity; `ready` is the ready-made one it is a copy of. */
+  async function add(userId: string, details: ActivityDetails, exercises: Unkept[], ready: string | null = null): Promise<string> {
+    const { rows: [count] } = await db.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [userId]);
+    if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para crear otra.`);
+    const { title, subtitle, description, level, language, color } = details;
+    const { rows } = await db.query(
+      `INSERT INTO activities (user_id, title, subtitle, description, level, language, color, exercises, ready)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (user_id, ready) DO NOTHING RETURNING id`,
+      [userId, title, subtitle, description, level, language, color, JSON.stringify(exercises.map(keep)), ready],
+    );
+    if (!rows[0]) throw new AppError(409, 'Ya tienes esta actividad.');
+    return rows[0].id;
+  }
 
   async function view(activity: Row) {
     const { rows } = await db.query('SELECT exercise, good, total FROM activity_marks WHERE activity_id = $1', [activity.id]);
@@ -132,15 +159,27 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     const { details, exercises } = parseActivity(request.body.content);
     imports.use(request.userId);
     await checkWords(details.language, details, exercises);
-    const { rows: [count] } = await db.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [request.userId]);
-    if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para crear otra.`);
-    const { title, subtitle, description, level, language, color } = details;
-    const { rows } = await db.query(
-      `INSERT INTO activities (user_id, title, subtitle, description, level, language, color, exercises)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-      [request.userId, title, subtitle, description, level, language, color, JSON.stringify(exercises.map(keep))],
+    return reply.code(201).send({ id: await add(request.userId, details, exercises) });
+  });
+
+  // The ready-made ones the person has not added yet.
+  app.get('/api/activities/ready', async (request) => {
+    const { rows: [person] } = await db.query(
+      `SELECT base_language AS base, ARRAY(SELECT ready FROM activities WHERE user_id = $1 AND ready IS NOT NULL) AS added
+       FROM users WHERE id = $1`,
+      [request.userId],
     );
-    return reply.code(201).send({ id: rows[0].id });
+    if (person.base !== READY_LANGUAGE) return [];
+    return [...readyMade]
+      .filter(([name]) => !person.added.includes(name))
+      .map(([name, { details, exercises }]) => ({ name, ...details, exercises: exercises.map(outline) }));
+  });
+
+  app.post<{ Params: { name: string } }>('/api/activities/ready/:name', async (request, reply) => {
+    const { name } = request.params;
+    const found = readyMade.get(name);
+    if (!found) throw new AppError(404, 'No encontramos esa actividad.');
+    return reply.code(201).send({ id: await add(request.userId, found.details, found.exercises, name) });
   });
 
   app.get<{ Params: { id: string } }>('/api/activities/:id', async (request) => view(await own(request.userId, request.params.id)));

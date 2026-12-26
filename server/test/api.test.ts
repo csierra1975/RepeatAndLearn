@@ -1786,6 +1786,23 @@ describe('activities', () => {
     assert.equal((await call('GET', at, cookie)).status, 404);
   });
 
+  it('adds a copy of a ready-made activity, once', async () => {
+    const cookie = await register('activities-ready@example.com');
+    const ready = (await call('GET', '/api/activities/ready', cookie)).body;
+    const { name, title, exercises } = ready[0];
+    assert.equal(exercises.filter((one: { problem: string | null }) => one.problem).length, 0);
+    const { status, body: { id } } = await call('POST', `/api/activities/ready/${name}`, cookie, {});
+    assert.equal(status, 201);
+    const added = (await call('GET', `/api/activities/${id}`, cookie)).body;
+    assert.deepEqual([added.title, added.exercises.length], [title, exercises.length]);
+    assert.equal((await call('GET', '/api/activities/ready', cookie)).body.length, ready.length - 1);
+    assert.equal((await call('POST', `/api/activities/ready/${name}`, cookie, {})).status, 409);
+    assert.equal((await call('POST', '/api/activities/ready/ninguna', cookie, {})).status, 404);
+    // Once deleted it can be added again.
+    await call('DELETE', `/api/activities/${id}`, cookie);
+    assert.equal((await call('GET', '/api/activities/ready', cookie)).body.length, ready.length);
+  });
+
   it('keeps the activities of each person apart and refuses words that are not allowed', async () => {
     const cookie = await register('activities-own@example.com');
     const other = await register('activities-other@example.com');

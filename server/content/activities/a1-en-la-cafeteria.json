@@ -1,0 +1,345 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "En la cafetería",
+  "subtitle": "Pedir algo de comer y beber con educación",
+  "description": "Ocho ejercicios para entrar en una cafetería, entender lo que te preguntan y pedir lo que quieres.",
+  "level": "A1",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Lo que oyes y lo que contestas",
+      "about": "Practicas respuestas a las preguntas típicas de una cafetería.",
+      "instruction": "Toca cada pregunta y después su respuesta.",
+      "pairs": [
+        [
+          "What would you like to drink?",
+          "An orange juice, please."
+        ],
+        [
+          "Would you like milk in your coffee?",
+          "No, thanks. Just sugar."
+        ],
+        [
+          "How much is it?",
+          "It's four pounds fifty."
+        ],
+        [
+          "Is this table free?",
+          "Yes, please sit down."
+        ],
+        [
+          "Where are the toilets?",
+          "They're next to the door."
+        ]
+      ],
+      "why": "Para aceptar o rechazar algo, añade «please» o «thanks»: sin ellas suena brusco."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Se puede contar?",
+      "about": "Practicas qué cosas se cuentan en inglés y cuáles no.",
+      "instruction": "Escucha cada palabra y ponla en su grupo.",
+      "groups": {
+        "a / an": [
+          "sandwich",
+          "apple",
+          "biscuit",
+          "egg"
+        ],
+        "some": [
+          "water",
+          "milk",
+          "bread",
+          "sugar"
+        ]
+      },
+      "speak": true,
+      "why": "«Bread», «milk», «sugar» y «water» no se cuentan: se dice «some bread», no «a bread».",
+      "grammar": "contables"
+    },
+    {
+      "type": "elegir",
+      "title": "A, an, some o any",
+      "about": "Practicas la palabra que va delante de la comida.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I'd like ___ egg sandwich, please.",
+          "options": [
+            "a",
+            "an",
+            "any"
+          ],
+          "answer": "an",
+          "why": "«Egg» empieza por sonido de vocal: «an»."
+        },
+        {
+          "text": "We have ___ fresh bread today.",
+          "options": [
+            "a",
+            "an",
+            "some"
+          ],
+          "answer": "some",
+          "why": "«Bread» no se cuenta, y la frase es afirmativa: «some»."
+        },
+        {
+          "text": "Sorry, we don't have ___ milk.",
+          "options": [
+            "a",
+            "some",
+            "any"
+          ],
+          "answer": "any",
+          "why": "En las frases negativas se usa «any»."
+        },
+        {
+          "text": "Can I have ___ glass of water, please?",
+          "options": [
+            "a",
+            "an",
+            "any"
+          ],
+          "answer": "a",
+          "why": "El agua no se cuenta, pero los vasos sí: «a glass of water»."
+        },
+        {
+          "text": "Are there ___ biscuits?",
+          "options": [
+            "a",
+            "an",
+            "any"
+          ],
+          "answer": "any",
+          "why": "Para preguntar si hay algo, lo normal es «any»."
+        }
+      ],
+      "grammar": "contables"
+    },
+    {
+      "type": "huecos",
+      "title": "Un pedido completo",
+      "about": "Practicas las frases que se usan al pedir.",
+      "instruction": "Pon cada palabra en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "— Good morning! Can I ___ you?\n— Yes, please. ___ like a cheese sandwich.\n— Anything to ___?\n— A cup of ___, please.\n— Here you ___. That's six pounds.",
+          "answers": [
+            "help",
+            "I'd",
+            "drink",
+            "tea",
+            "are"
+          ],
+          "why": "«I'd like» es la forma educada de «I want». «Here you are» se dice al entregar algo."
+        }
+      ],
+      "bank": [
+        "help",
+        "I'd",
+        "drink",
+        "tea",
+        "are"
+      ],
+      "extra": [
+        "eating",
+        "bread"
+      ],
+      "grammar": "peticiones"
+    },
+    {
+      "type": "ordenar",
+      "title": "Pide con educación",
+      "about": "Practicas el orden de las palabras al pedir.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Me pone un café, por favor?",
+          "answer": [
+            "Can",
+            "I",
+            "have",
+            "a coffee, please"
+          ],
+          "end": "?",
+          "extra": [
+            "am"
+          ],
+          "why": "Se pregunta «Can I have…?», con «can» delante de «I»."
+        },
+        {
+          "hint": "Quería dos bocadillos de pollo.",
+          "answer": [
+            "I'd",
+            "like",
+            "two",
+            "chicken",
+            "sandwiches"
+          ],
+          "end": ".",
+          "extra": [
+            "sandwich"
+          ],
+          "why": "Lo que describe va delante: «chicken sandwiches»."
+        },
+        {
+          "hint": "¿Cuánto cuestan las galletas?",
+          "answer": [
+            "How much",
+            "are",
+            "the",
+            "biscuits"
+          ],
+          "end": "?",
+          "extra": [
+            "is"
+          ],
+          "why": "«Biscuits» es plural: «are»."
+        },
+        {
+          "hint": "¿Tienen zumo de manzana?",
+          "answer": [
+            "Do",
+            "you",
+            "have",
+            "any",
+            "apple juice"
+          ],
+          "end": "?",
+          "extra": [
+            "are"
+          ],
+          "why": "Con «have» la pregunta se hace con «do»."
+        }
+      ],
+      "grammar": "peticiones"
+    },
+    {
+      "type": "comprender",
+      "title": "El cartel del café",
+      "about": "Practicas buscar datos en un cartel.",
+      "instruction": "Lee el cartel y contesta.",
+      "text": "THE CORNER CAFÉ\nOpen every day from 8 a.m. to 5 p.m.\nBreakfast: until 11 a.m.\nTea: £2   Coffee: £3\nSandwiches: £5 (cheese, egg or chicken)\nToday: buy a sandwich and get a free tea!\nSorry, we do not take cards.",
+      "items": [
+        {
+          "question": "What time does the café close?",
+          "options": [
+            "At 8 a.m.",
+            "At 11 a.m.",
+            "At 5 p.m."
+          ],
+          "answer": "At 5 p.m.",
+          "why": "«From 8 a.m. to 5 p.m.»: abre a las 8 y cierra a las 5."
+        },
+        {
+          "question": "How much is a coffee?",
+          "options": [
+            "£2",
+            "£3",
+            "£5"
+          ],
+          "answer": "£3",
+          "why": "El té cuesta 2 libras y el café, 3."
+        },
+        {
+          "question": "What is free with a sandwich today?",
+          "options": [
+            "A tea",
+            "A coffee",
+            "A biscuit"
+          ],
+          "answer": "A tea",
+          "why": "«Get a free tea»: te regalan un té."
+        },
+        {
+          "question": "How can you pay?",
+          "options": [
+            "With a card",
+            "With cash",
+            "With a card or cash"
+          ],
+          "answer": "With cash",
+          "why": "«We do not take cards»: solo efectivo, «cash»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "En el mostrador",
+      "about": "Practicas el oído con frases cortas.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Can I have a cup of tea, please?",
+          "why": "«Cup of» se dice todo junto, casi como «cuppa»."
+        },
+        {
+          "text": "We would like some water.",
+          "why": "«Would like» es la forma educada de pedir."
+        },
+        {
+          "text": "How much is the chicken sandwich?",
+          "why": "«How much is…?» sirve para preguntar el precio de una sola cosa."
+        },
+        {
+          "text": "The coffee is very hot.",
+          "why": "La hache de «hot» se oye, como un soplido."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Ahora pides tú",
+      "about": "Practicas una conversación corta en la cafetería.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hello! What would you like?"
+        },
+        {
+          "you": "I'd like a coffee, please.",
+          "ask": "Pide un café, por favor.",
+          "must": [
+            "coffee",
+            "please"
+          ]
+        },
+        {
+          "app": "Of course. Would you like something to eat?"
+        },
+        {
+          "you": "Yes, a cheese sandwich, please.",
+          "ask": "Di que sí: un bocadillo de queso.",
+          "must": [
+            "cheese",
+            "sandwich"
+          ]
+        },
+        {
+          "app": "Lovely. Anything else?"
+        },
+        {
+          "you": "No, thank you. How much is it?",
+          "ask": "Di que no, gracias, y pregunta cuánto es.",
+          "must": [
+            "how much"
+          ]
+        },
+        {
+          "app": "That's eight pounds, please."
+        },
+        {
+          "you": "Here you are. Thank you!",
+          "ask": "Dale el dinero diciendo «aquí tiene» y da las gracias.",
+          "must": [
+            "here you are"
+          ]
+        }
+      ],
+      "grammar": "peticiones"
+    }
+  ]
+}

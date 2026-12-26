@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { clips, heardAs, mark } from '../src/activity-marking.js';
 import { parseActivity, parseExercises, readExercise, type Exercise } from '../src/activity-format.js';
@@ -33,6 +33,20 @@ describe('activity files', () => {
       assert.ok(oks(exercise, answers).every(Boolean), exercise.type);
       assert.ok(oks(exercise, []).every((ok) => !ok), exercise.type);
       assert.ok(clips(exercise).every((text) => text && !text.includes('___')), exercise.type);
+    }
+  });
+
+  it('has ready-made activities with nothing to put right', () => {
+    const folder = new URL('../content/activities/', import.meta.url);
+    for (const name of readdirSync(folder)) {
+      const { exercises } = parseActivity(readFileSync(new URL(name, folder), 'utf8'));
+      assert.ok(exercises.length >= 5 && exercises.length <= 15, name);
+      for (const one of exercises) {
+        if ('problem' in one) assert.fail(`${name}: ${one.problem}`);
+        const { exercise } = one;
+        const right = mark(exercise, [], 'en').map(({ answer }) => answer);
+        assert.ok(oks(exercise, exercise.type === 'corregir' ? clips(exercise) : right).every(Boolean), `${name}: ${exercise.title}`);
+      }
     }
   });
 

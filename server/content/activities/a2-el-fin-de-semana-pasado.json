@@ -1,0 +1,383 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "El fin de semana pasado",
+  "subtitle": "Contar lo que hiciste y preguntar a los demás",
+  "description": "Ocho ejercicios para hablar del pasado: verbos regulares e irregulares, preguntas con «did» y una charla de lunes por la mañana.",
+  "level": "A2",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Presente y pasado",
+      "about": "Practicas verbos irregulares muy usados.",
+      "instruction": "Une cada verbo con su pasado.",
+      "pairs": [
+        [
+          "go",
+          "went"
+        ],
+        [
+          "buy",
+          "bought"
+        ],
+        [
+          "see",
+          "saw"
+        ],
+        [
+          "eat",
+          "ate"
+        ],
+        [
+          "take",
+          "took"
+        ],
+        [
+          "meet",
+          "met"
+        ]
+      ],
+      "why": "Son irregulares: no acaban en -ed y hay que aprenderlos de memoria."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Did o no?",
+      "about": "Practicas las preguntas y las negaciones en pasado.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ you go out on Saturday?",
+          "options": [
+            "Did",
+            "Do",
+            "Were"
+          ],
+          "answer": "Did",
+          "why": "Con un verbo como «go», la pregunta en pasado lleva «did»."
+        },
+        {
+          "text": "We didn't ___ the match.",
+          "options": [
+            "watched",
+            "watch",
+            "watching"
+          ],
+          "answer": "watch",
+          "why": "Detrás de «didn't», el verbo no cambia."
+        },
+        {
+          "text": "Where ___ you yesterday afternoon?",
+          "options": [
+            "did",
+            "was",
+            "were"
+          ],
+          "answer": "were",
+          "why": "No hay otro verbo: es «to be», y con «you» va «were»."
+        },
+        {
+          "text": "What did she ___ at the market?",
+          "options": [
+            "buy",
+            "bought",
+            "buys"
+          ],
+          "answer": "buy",
+          "why": "«Did» ya indica el pasado: «buy» no cambia."
+        },
+        {
+          "text": "Who ___ to the party with you?",
+          "options": [
+            "did come",
+            "came",
+            "come"
+          ],
+          "answer": "came",
+          "why": "Si se pregunta por quien hace la acción, no hace falta «did»."
+        }
+      ],
+      "grammar": "do-does-did"
+    },
+    {
+      "type": "huecos",
+      "title": "El sábado de Laura",
+      "about": "Practicas a seguir una historia en pasado.",
+      "instruction": "Pon cada verbo en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "On Saturday Laura ___ up late and ___ a big breakfast. Then she ___ the bus to the city centre. She ___ an old friend there, and they ___ for hours in a café.",
+          "answers": [
+            "got",
+            "had",
+            "caught",
+            "met",
+            "talked"
+          ],
+          "why": "En inglés se dice «have breakfast» y «catch the bus»."
+        }
+      ],
+      "bank": [
+        "got",
+        "had",
+        "caught",
+        "met",
+        "talked"
+      ],
+      "extra": [
+        "did",
+        "slept"
+      ],
+      "grammar": "past-simple"
+    },
+    {
+      "type": "huecos",
+      "title": "Escríbelo en pasado",
+      "about": "Practicas a poner los verbos en pasado.",
+      "instruction": "Escribe el verbo entre paréntesis en past simple.",
+      "items": [
+        {
+          "text": "We ___ (visit) my grandparents on Sunday.",
+          "answers": [
+            "visited"
+          ],
+          "why": "Regular: se añade -ed."
+        },
+        {
+          "text": "It ___ (rain) all day, so we ___ (stay) at home.",
+          "answers": [
+            "rained",
+            "stayed"
+          ],
+          "why": "«Stay» acaba en vocal más y: solo se añade -ed."
+        },
+        {
+          "text": "I ___ (not / sleep) very well.",
+          "answers": [
+            "didn't sleep"
+          ],
+          "why": "La negación es «didn't» y el verbo sin cambiar."
+        },
+        {
+          "text": "They ___ (make) a cake and ___ (give) me a piece.",
+          "answers": [
+            "made",
+            "gave"
+          ],
+          "why": "Los dos son irregulares."
+        },
+        {
+          "text": "The film ___ (stop) in the middle!",
+          "answers": [
+            "stopped"
+          ],
+          "why": "Una vocal y una consonante al final: la consonante se dobla."
+        }
+      ],
+      "grammar": "past-simple"
+    },
+    {
+      "type": "ordenar",
+      "title": "Pregunta por su fin de semana",
+      "about": "Practicas el orden de las preguntas en pasado.",
+      "instruction": "Toca las palabras en orden. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Qué hiciste el domingo?",
+          "answer": [
+            "What",
+            "did",
+            "you",
+            "do",
+            "on Sunday"
+          ],
+          "end": "?",
+          "extra": [
+            "does"
+          ],
+          "why": "El primer «did» hace la pregunta y «do» es «hacer»."
+        },
+        {
+          "hint": "¿Lo pasaste bien?",
+          "answer": [
+            "Did",
+            "you",
+            "have",
+            "a good time"
+          ],
+          "end": "?",
+          "extra": [
+            "had"
+          ],
+          "why": "Con «did», el verbo no cambia: «have»."
+        },
+        {
+          "hint": "¿A qué hora llegaste a casa?",
+          "answer": [
+            "What time",
+            "did",
+            "you",
+            "get",
+            "home"
+          ],
+          "end": "?",
+          "extra": [
+            "got"
+          ],
+          "why": "«Llegar a casa» es «get home», sin «to»."
+        },
+        {
+          "hint": "No fui a trabajar el viernes.",
+          "answer": [
+            "I",
+            "didn't",
+            "go",
+            "to work on Friday"
+          ],
+          "end": ".",
+          "extra": [
+            "went"
+          ],
+          "why": "Detrás de «didn't» va «go», no «went»."
+        }
+      ],
+      "grammar": "do-does-did"
+    },
+    {
+      "type": "comprender",
+      "title": "Un mensaje de Tom",
+      "about": "Practicas a entender un mensaje sobre el pasado.",
+      "instruction": "Lee el mensaje y marca si cada frase es verdadera, falsa o no se menciona.",
+      "text": "Hi Ana! How was your weekend? Mine was great. On Saturday I went to the beach with my brother. The water was too cold, so we didn't swim, but we played football and ate fish and chips. We missed the last bus and walked home. It took two hours! On Sunday I was very tired and I stayed in bed until noon. Tom",
+      "items": [
+        {
+          "question": "Tom went to the beach alone.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "Fue «with my brother», con su hermano."
+        },
+        {
+          "question": "They swam in the sea.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "«We didn't swim»: el agua estaba demasiado fría."
+        },
+        {
+          "question": "They walked home for two hours.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "True",
+          "why": "«It took two hours»: tardaron dos horas."
+        },
+        {
+          "question": "The fish and chips were expensive.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "Not mentioned",
+          "why": "Dice que comieron, pero no cuánto costó."
+        },
+        {
+          "question": "Tom got up early on Sunday.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "Se quedó en la cama «until noon», hasta mediodía."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "El lunes en la oficina",
+      "about": "Practicas el oído con frases en pasado.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "We watched a film and went to bed early.",
+          "why": "La -ed de «watched» suena como una t."
+        },
+        {
+          "text": "Did you go anywhere nice?",
+          "why": "Es una pregunta muy típica después de un fin de semana."
+        },
+        {
+          "text": "I didn't do anything special.",
+          "why": "Con «didn't» se usa «anything», no «nothing»."
+        },
+        {
+          "text": "My sister came to see us on Sunday.",
+          "why": "«Came» es el pasado de «come»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Charla de lunes",
+      "about": "Practicas a contar tu fin de semana.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Morning! How was your weekend?"
+        },
+        {
+          "you": "It was great, thanks.",
+          "ask": "Di que fue genial y da las gracias.",
+          "must": [
+            "great"
+          ]
+        },
+        {
+          "app": "What did you do?"
+        },
+        {
+          "you": "I went to the cinema with my friends.",
+          "ask": "Di que fuiste al cine con tus amigos.",
+          "must": [
+            "went",
+            "cinema",
+            "friends"
+          ]
+        },
+        {
+          "app": "Nice! Did you like the film?"
+        },
+        {
+          "you": "Yes, it was very funny.",
+          "ask": "Di que sí, que fue muy divertida.",
+          "must": [
+            "funny"
+          ]
+        },
+        {
+          "app": "I need to see it, then!"
+        },
+        {
+          "you": "What did you do on Sunday?",
+          "ask": "Pregúntale qué hizo el domingo.",
+          "must": [
+            "what did you do",
+            "Sunday"
+          ]
+        }
+      ],
+      "grammar": "past-simple"
+    }
+  ]
+}

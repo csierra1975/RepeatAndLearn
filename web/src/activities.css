@@ -31,7 +31,8 @@
 .activity-card .cover { flex: none; width: 66px; height: 84px; display: grid; place-items: center; border-radius: 8px 14px 14px 8px; background: var(--act); color: var(--on-act); box-shadow: inset 7px 0 0 rgb(0 0 0 / 0.18); }
 .activity-card .cover svg { width: 30px; height: 30px; }
 .activity-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.activity-card .book-title { font-size: 1.3125rem; }
+.activity-card .book-title { margin: 0; font-size: 1.3125rem; }
+.activity-card .add-ready { align-self: start; margin-top: auto; }
 a.activity-card { transition: translate 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease; }
 @media (hover: hover) { a.activity-card:hover { translate: 0 -2px; box-shadow: 0 6px 14px rgb(0 0 0 / 0.16); border-color: var(--act); } }
 

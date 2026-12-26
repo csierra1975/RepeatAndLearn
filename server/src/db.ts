@@ -422,6 +422,9 @@ CREATE TABLE IF NOT EXISTS activities (
   created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX IF NOT EXISTS activities_owner ON activities (user_id, created_at);
+-- The ready-made activity it was copied from, the name of its file.
+ALTER TABLE activities ADD COLUMN IF NOT EXISTS ready text;
+CREATE UNIQUE INDEX IF NOT EXISTS activities_ready_once ON activities (user_id, ready);
 -- The last mark of each exercise since the activity was started.
 CREATE TABLE IF NOT EXISTS activity_marks (
   activity_id uuid NOT NULL REFERENCES activities ON DELETE CASCADE,

@@ -1,0 +1,453 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un problema en el hotel",
+  "subtitle": "Quejarse con educación y conseguir que lo arreglen",
+  "description": "Diez ejercicios para explicar qué va mal, preguntar sin sonar brusco y entender lo que te ofrecen.",
+  "level": "B1",
+  "language": "en",
+  "color": "grafito",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Qué pasa en la habitación",
+      "about": "Practicas a describir averías.",
+      "instruction": "Une cada comienzo con su final.",
+      "pairs": [
+        [
+          "The air conditioning is making",
+          "a strange noise."
+        ],
+        [
+          "The shower is leaking, so",
+          "the bathroom floor is wet."
+        ],
+        [
+          "We've run out of",
+          "clean towels."
+        ],
+        [
+          "The key card won't",
+          "open the door."
+        ],
+        [
+          "I can't sleep because",
+          "the people next door are shouting."
+        ]
+      ],
+      "why": "«Won't open» no habla del futuro: se usa cuando algo se niega a funcionar."
+    },
+    {
+      "type": "elegir",
+      "title": "Más educado",
+      "about": "Practicas las preguntas indirectas.",
+      "instruction": "Elige la opción correcta.",
+      "items": [
+        {
+          "text": "Could you tell me what time ___?",
+          "options": [
+            "does breakfast start",
+            "breakfast starts",
+            "starts breakfast"
+          ],
+          "answer": "breakfast starts",
+          "why": "Dentro de otra pregunta no hay «does» y el sujeto va delante."
+        },
+        {
+          "text": "I'd like to know ___ there is a lift.",
+          "options": [
+            "if",
+            "that",
+            "what"
+          ],
+          "answer": "if",
+          "why": "Cuando la respuesta es sí o no, se une con «if»."
+        },
+        {
+          "text": "Do you know where ___?",
+          "options": [
+            "is the manager",
+            "the manager is",
+            "does the manager"
+          ],
+          "answer": "the manager is",
+          "why": "El verbo va al final: «where the manager is»."
+        },
+        {
+          "text": "Would you mind ___ someone to fix it?",
+          "options": [
+            "to send",
+            "send",
+            "sending"
+          ],
+          "answer": "sending",
+          "why": "Detrás de «would you mind» va el verbo en -ing."
+        },
+        {
+          "text": "I'm afraid the heating ___.",
+          "options": [
+            "isn't working",
+            "doesn't working",
+            "not works"
+          ],
+          "answer": "isn't working",
+          "why": "«I'm afraid» suaviza la queja, y lo que pasa ahora va en present continuous."
+        }
+      ],
+      "grammar": "indirectas"
+    },
+    {
+      "type": "huecos",
+      "title": "Una queja bien contada",
+      "about": "Practicas las palabras que ordenan una queja.",
+      "instruction": "Pon cada palabra en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "I booked a quiet room with a sea view. ___, my room is next to the lift and looks onto the car park. I didn't sleep at all ___ the noise. I told the receptionist last night, ___ nothing has changed. ___ you can't move me today, I would like some of my money ___.",
+          "answers": [
+            "However",
+            "because of",
+            "but",
+            "If",
+            "back"
+          ],
+          "why": "Detrás de «because of» va un nombre; detrás de «because», una frase con verbo."
+        }
+      ],
+      "bank": [
+        "However",
+        "because of",
+        "but",
+        "If",
+        "back"
+      ],
+      "extra": [
+        "because",
+        "although"
+      ],
+      "grammar": "conectores"
+    },
+    {
+      "type": "huecos",
+      "title": "¿Ya lo han arreglado?",
+      "about": "Practicas el present perfect y el past simple.",
+      "instruction": "Escribe el verbo entre paréntesis en el tiempo correcto.",
+      "items": [
+        {
+          "text": "I ___ (call) reception an hour ago.",
+          "answers": [
+            "called"
+          ],
+          "why": "«An hour ago» es un momento terminado: past simple."
+        },
+        {
+          "text": "Nobody ___ (come) to look at it yet.",
+          "answers": [
+            "has come"
+          ],
+          "why": "«Yet» une el pasado con ahora: present perfect."
+        },
+        {
+          "text": "We ___ (be) here since Monday and the lift ___ (not / work) once.",
+          "answers": [
+            "have been",
+            "hasn't worked"
+          ],
+          "why": "«Since Monday» llega hasta ahora: present perfect."
+        },
+        {
+          "text": "When we ___ (arrive), the room was dirty.",
+          "answers": [
+            "arrived"
+          ],
+          "why": "Es un momento concreto y terminado."
+        }
+      ],
+      "grammar": "present-perfect-pasado"
+    },
+    {
+      "type": "ordenar",
+      "title": "Pídelo sin exigir",
+      "about": "Practicas el orden en las peticiones educadas.",
+      "instruction": "Toca las palabras en orden. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Podría decirme cuándo estará lista la habitación?",
+          "answer": [
+            "Could you",
+            "tell me",
+            "when",
+            "the room",
+            "will be",
+            "ready"
+          ],
+          "end": "?",
+          "extra": [
+            "it"
+          ],
+          "why": "El sujeto, «the room», va delante de «will be»."
+        },
+        {
+          "hint": "¿Le importaría cambiarnos de habitación?",
+          "answer": [
+            "Would you",
+            "mind",
+            "moving",
+            "us",
+            "to another room"
+          ],
+          "end": "?",
+          "extra": [
+            "to move"
+          ],
+          "why": "«Would you mind» lleva detrás el verbo en -ing."
+        },
+        {
+          "hint": "Me preguntaba si podría hablar con el encargado.",
+          "answer": [
+            "I was wondering",
+            "if",
+            "I",
+            "could",
+            "speak",
+            "to the manager"
+          ],
+          "end": ".",
+          "extra": [
+            "to speak"
+          ],
+          "why": "Detrás de «could», el verbo va sin «to»."
+        }
+      ],
+      "grammar": "indirectas"
+    },
+    {
+      "type": "comprender",
+      "title": "La respuesta del hotel",
+      "about": "Practicas a entender un correo formal.",
+      "instruction": "Lee el correo y elige la respuesta.",
+      "text": "Dear Ms Romero,\n\nThank you for your email. I am very sorry about the problems you had during your stay. The noise came from repair work on the lift, which we had to do at night because of an emergency. We should have told you when you checked in.\n\nI have returned the cost of one night to your card. You should see the money within five working days. I would also like to offer you a free dinner for two if you stay with us again before the end of June.\n\nYours sincerely,\nPeter Walsh\nManager",
+      "items": [
+        {
+          "question": "Why was there noise at night?",
+          "options": [
+            "The lift was being repaired.",
+            "There was a party.",
+            "The guests next door were shouting."
+          ],
+          "answer": "The lift was being repaired.",
+          "why": "«Repair work on the lift»: obras en el ascensor."
+        },
+        {
+          "question": "What does the manager admit?",
+          "options": [
+            "The hotel should have warned her.",
+            "The room was too small.",
+            "The price was wrong."
+          ],
+          "answer": "The hotel should have warned her.",
+          "why": "«We should have told you»: debimos avisarla y no lo hicimos."
+        },
+        {
+          "question": "How much money will she get back?",
+          "options": [
+            "The whole stay",
+            "One night",
+            "Nothing"
+          ],
+          "answer": "One night",
+          "why": "«The cost of one night»: lo que cuesta una noche."
+        },
+        {
+          "question": "When can she have the free dinner?",
+          "options": [
+            "Any time",
+            "Within five days",
+            "If she comes back before July"
+          ],
+          "answer": "If she comes back before July",
+          "why": "«Before the end of June»: tiene que volver antes de que acabe junio."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Llamadas a recepción",
+      "about": "Practicas el oído con quejas y peticiones.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "There's no hot water in my room.",
+          "why": "«There's no» dice lo mismo que «there isn't any»."
+        },
+        {
+          "text": "Could you send someone up, please?",
+          "why": "«Send up» es enviar a alguien arriba, a la habitación."
+        },
+        {
+          "text": "I'm afraid there's been a mistake.",
+          "why": "«There's been» es «there has been»."
+        },
+        {
+          "text": "We were told it was included in the price.",
+          "why": "«We were told» significa «nos dijeron»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Errores al quejarse",
+      "about": "Practicas fallos típicos de quien habla español.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "Can you explain me why the lift is closed?",
+          "wrong": "explain me",
+          "answers": [
+            "explain to me",
+            "explain",
+            "tell me"
+          ],
+          "why": "Se dice «explain something to someone»: «explain to me why…»."
+        },
+        {
+          "text": "I am agree with you, but it is too late.",
+          "wrong": "am agree",
+          "answers": [
+            "agree"
+          ],
+          "why": "«Agree» ya es el verbo: no lleva «am»."
+        },
+        {
+          "text": "Could you tell me where is the lift?",
+          "wrong": "where is the lift",
+          "answers": [
+            "where the lift is"
+          ],
+          "why": "En una pregunta indirecta, el verbo va al final."
+        },
+        {
+          "text": "The website gave us the wrong informations.",
+          "wrong": "informations",
+          "answers": [
+            "information"
+          ],
+          "why": "«Information» no tiene plural en inglés."
+        }
+      ],
+      "grammar": "errores-preposiciones"
+    },
+    {
+      "type": "transformar",
+      "title": "Dilo con más tacto",
+      "about": "Practicas a convertir preguntas directas en educadas.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "Where is the car park?",
+          "key": "KNOW",
+          "words": [
+            5,
+            6
+          ],
+          "text": "Do you ___?",
+          "answers": [
+            "know where the car park is"
+          ],
+          "why": "En la pregunta indirecta, «is» pasa al final."
+        },
+        {
+          "from": "Please change the towels.",
+          "key": "MIND",
+          "words": [
+            2,
+            3
+          ],
+          "text": "Would you ___ the towels?",
+          "answers": [
+            "mind changing"
+          ]
+        },
+        {
+          "from": "Is breakfast included?",
+          "key": "IF",
+          "words": [
+            4,
+            5
+          ],
+          "text": "Could you tell me ___?",
+          "answers": [
+            "if breakfast is included"
+          ],
+          "why": "Para una pregunta de sí o no se usa «if»."
+        },
+        {
+          "from": "The television is broken.",
+          "key": "WORKING",
+          "words": [
+            2,
+            3
+          ],
+          "text": "I'm afraid the television ___.",
+          "answers": [
+            "isn't working"
+          ],
+          "why": "«Not working» es la forma más corriente de decir que algo está estropeado."
+        }
+      ],
+      "grammar": "indirectas"
+    },
+    {
+      "type": "hablar",
+      "title": "En recepción",
+      "about": "Practicas una queja de principio a fin.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Good evening. How can I help you?"
+        },
+        {
+          "you": "I'm afraid there's a problem with my room. The heating isn't working.",
+          "ask": "Di que hay un problema con tu habitación: la calefacción no funciona.",
+          "must": [
+            "problem",
+            "heating"
+          ]
+        },
+        {
+          "app": "Oh, I'm sorry to hear that. Which room are you in?"
+        },
+        {
+          "you": "I'm in room twelve.",
+          "ask": "Di que estás en la habitación doce.",
+          "must": [
+            "room"
+          ]
+        },
+        {
+          "app": "I'm afraid the engineer can't come until tomorrow morning."
+        },
+        {
+          "you": "Would you mind moving me to another room?",
+          "ask": "Pregunta si le importaría cambiarte de habitación. Usa «mind».",
+          "must": [
+            "mind",
+            "another room"
+          ]
+        },
+        {
+          "app": "Of course. We have one on the second floor."
+        },
+        {
+          "you": "Could you tell me if it has a bath?",
+          "ask": "Pregunta si tiene bañera. Empieza con «Could you tell me…».",
+          "must": [
+            "could you tell me",
+            "bath"
+          ]
+        }
+      ],
+      "grammar": "indirectas"
+    }
+  ]
+}

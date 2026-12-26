@@ -1,0 +1,558 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un artículo de opinión",
+  "subtitle": "Defender una idea, matizarla y rebatir la contraria",
+  "description": "Doce ejercicios en torno a un debate: ¿habría que sacar los coches del centro de las ciudades?",
+  "level": "C1",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Palabras que van juntas",
+      "about": "Practicas combinaciones típicas de los textos de opinión.",
+      "instruction": "Une cada verbo con lo que lo acompaña.",
+      "pairs": [
+        [
+          "raise",
+          "awareness of an issue"
+        ],
+        [
+          "draw",
+          "a conclusion"
+        ],
+        [
+          "pose",
+          "a threat to small shops"
+        ],
+        [
+          "strike",
+          "a balance between two needs"
+        ],
+        [
+          "bear",
+          "the cost of a measure"
+        ],
+        [
+          "take",
+          "responsibility for a mistake"
+        ]
+      ],
+      "why": "No se traducen palabra por palabra: «llegar a una conclusión» es «draw a conclusion»."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Para qué sirve?",
+      "about": "Practicas la función de cada conector.",
+      "instruction": "Escucha cada expresión y ponla en su grupo.",
+      "groups": {
+        "Añadir": [
+          "furthermore",
+          "what is more",
+          "in addition"
+        ],
+        "Conceder": [
+          "admittedly",
+          "granted",
+          "it is true that"
+        ],
+        "Contrastar": [
+          "nevertheless",
+          "by contrast",
+          "on the other hand"
+        ],
+        "Concluir": [
+          "all in all",
+          "in short",
+          "to sum up"
+        ]
+      },
+      "speak": true,
+      "why": "Conceder es dar parte de razón al contrario antes de responderle: «Admittedly… Nevertheless…».",
+      "grammar": "conectores-avanzados"
+    },
+    {
+      "type": "elegir",
+      "title": "El matiz justo",
+      "about": "Practicas a afirmar algo con la fuerza adecuada.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "The scheme has been ___ successful: pollution fell, but so did sales.",
+          "options": [
+            "partially",
+            "utterly",
+            "deeply"
+          ],
+          "answer": "partially",
+          "why": "La frase da una de cal y otra de arena: éxito parcial."
+        },
+        {
+          "text": "There is ___ evidence that wider pavements help local shops: dozens of studies agree.",
+          "options": [
+            "scant",
+            "mounting",
+            "slim"
+          ],
+          "answer": "mounting",
+          "why": "«Mounting evidence» son pruebas que no dejan de acumularse."
+        },
+        {
+          "text": "Critics ___ that the figures are misleading, although they offer no proof.",
+          "options": [
+            "claim",
+            "prove",
+            "reveal"
+          ],
+          "answer": "claim",
+          "why": "«Claim» marca distancia: lo dicen ellos, no se ha demostrado."
+        },
+        {
+          "text": "The ban is ___ to please everyone.",
+          "options": [
+            "improbable",
+            "unlikely",
+            "doubtful"
+          ],
+          "answer": "unlikely",
+          "why": "Solo «unlikely» admite esta estructura: «be unlikely to do»."
+        },
+        {
+          "text": "The council has been ___ criticised for ignoring residents.",
+          "options": [
+            "widely",
+            "tightly",
+            "closely"
+          ],
+          "answer": "widely",
+          "why": "«Widely criticised» es criticado por muchos."
+        }
+      ],
+      "grammar": "matices"
+    },
+    {
+      "type": "huecos",
+      "title": "El arranque del artículo",
+      "about": "Practicas a enlazar los argumentos de un texto.",
+      "instruction": "Pon cada expresión en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Few people would choose to breathe exhaust fumes with their coffee, ___ any attempt to remove cars from city centres is met with outrage. ___, some of that anger is justified: ___ reliable buses, many workers have no alternative. ___, the question is not whether cities should change, but how quickly they can do so ___ leaving anyone behind.",
+          "answers": [
+            "yet",
+            "Admittedly",
+            "in the absence of",
+            "Even so",
+            "without"
+          ],
+          "why": "«Admittedly» concede un punto y «even so» retoma tu argumento."
+        }
+      ],
+      "bank": [
+        "yet",
+        "Admittedly",
+        "in the absence of",
+        "Even so",
+        "without"
+      ],
+      "extra": [
+        "despite",
+        "owing to"
+      ],
+      "grammar": "conectores-avanzados"
+    },
+    {
+      "type": "huecos",
+      "title": "Una sola palabra",
+      "about": "Practicas las palabras pequeñas que sostienen un texto formal.",
+      "instruction": "Escribe una sola palabra en cada hueco.",
+      "items": [
+        {
+          "text": "Not only ___ traffic fall, but the air became noticeably cleaner.",
+          "answers": [
+            "did"
+          ],
+          "why": "Al empezar por «not only», el orden se invierte: «did traffic fall»."
+        },
+        {
+          "text": "The measure was introduced with a view ___ reducing noise.",
+          "answers": [
+            "to"
+          ],
+          "why": "«With a view to» lleva detrás el verbo en -ing."
+        },
+        {
+          "text": "It is high time the council ___ (listen) to residents.",
+          "answers": [
+            "listened"
+          ],
+          "why": "«It is high time» lleva el verbo en pasado, aunque hable de ahora."
+        },
+        {
+          "text": "Were the plan ___ fail, taxpayers would foot the bill.",
+          "answers": [
+            "to"
+          ],
+          "why": "«Were the plan to fail» es una forma culta de decir «if the plan failed»."
+        },
+        {
+          "text": "Shops lost customers at first, ___ of whom later returned.",
+          "answers": [
+            [
+              "many",
+              "most",
+              "some",
+              "all",
+              "several",
+              "half",
+              "few"
+            ]
+          ],
+          "why": "Para unir las dos frases hace falta una cantidad más «of whom»."
+        }
+      ],
+      "grammar": "inversion"
+    },
+    {
+      "type": "comprender",
+      "title": "Calles para quedarse",
+      "about": "Practicas a seguir un argumento y reconocer la postura del autor.",
+      "instruction": "Lee el artículo y contesta.",
+      "text": "When our council announced that the old town would be closed to traffic, I signed the petition against it. My father had run a hardware shop there for thirty years, and nobody, I reasoned, carries a ladder home on the bus.\n\nFour years on, the shop is still open, though not for the reasons its supporters like to give. The famous \"crowds of strolling shoppers\" buy ice cream, not hinges. What saved my father was a shared delivery service that the traders set up themselves, after months of asking the council for one in vain.\n\nSo when I am told that car-free streets are good for business, I ask: whose business? The policy was right. The air is cleaner, children play where vans used to park, and I would not go back. But a good idea badly prepared makes enemies it does not deserve, and those who bear the cost of change should not have to design the solution as well.",
+      "items": [
+        {
+          "question": "Why did the writer oppose the plan at first?",
+          "options": [
+            "It seemed to threaten the family shop.",
+            "It was too expensive for the council.",
+            "The buses were already full."
+          ],
+          "answer": "It seemed to threaten the family shop.",
+          "why": "Pensaba en la ferretería de su padre: nadie lleva una escalera en autobús."
+        },
+        {
+          "question": "What does the writer suggest about the \"crowds of strolling shoppers\"?",
+          "options": [
+            "They have ruined the area.",
+            "They do little for shops like his.",
+            "They do not exist."
+          ],
+          "answer": "They do little for shops like his.",
+          "why": "Compran helados, «not hinges»: no bisagras."
+        },
+        {
+          "question": "What kept the shop open?",
+          "options": [
+            "Money from the council",
+            "A service organised by the traders",
+            "Selling different products"
+          ],
+          "answer": "A service organised by the traders",
+          "why": "Lo montaron ellos mismos, tras pedirlo «in vain», en vano."
+        },
+        {
+          "question": "What is the writer's view now?",
+          "options": [
+            "The policy was a mistake.",
+            "The policy was right but poorly prepared.",
+            "The policy was perfect from the start."
+          ],
+          "answer": "The policy was right but poorly prepared.",
+          "why": "«A good idea badly prepared»: buena idea, mala preparación."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "En la radio",
+      "about": "Practicas a captar la postura de quien habla.",
+      "instruction": "Escucha la intervención y contesta. Al terminar podrás leer el texto.",
+      "text": "I have nothing against pedestrians. I am one, most of the day. What worries me is the way this debate is framed, as if anyone who asks a question must be in love with traffic. I drive a van for a living. I have been told to use a cargo bike. Have you ever tried to move a washing machine on a bike? Give us two hours every morning to load and unload, and you will not hear another word from me.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What bothers the speaker most?",
+          "options": [
+            "The way critics are portrayed",
+            "The price of cargo bikes",
+            "The number of pedestrians"
+          ],
+          "answer": "The way critics are portrayed",
+          "why": "«The way this debate is framed»: cómo se plantea el debate."
+        },
+        {
+          "question": "Why does he mention a washing machine?",
+          "options": [
+            "To advertise his company",
+            "To show the advice is unrealistic",
+            "To complain about his customers"
+          ],
+          "answer": "To show the advice is unrealistic",
+          "why": "Es un ejemplo de algo que no cabe en una bicicleta de carga."
+        },
+        {
+          "question": "What is he asking for?",
+          "options": [
+            "A complete return of traffic",
+            "Help to buy a new van",
+            "A limited time for deliveries"
+          ],
+          "answer": "A limited time for deliveries",
+          "why": "«Two hours every morning to load and unload»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Frases de debate",
+      "about": "Practicas el oído con frases largas y formales.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "The benefits far outweigh the drawbacks.",
+          "why": "«Outweigh» lleva una gh que no suena."
+        },
+        {
+          "text": "No sooner had it opened than complaints began to pour in.",
+          "why": "«No sooner had… than…» invierte el orden."
+        },
+        {
+          "text": "That is easier said than done.",
+          "why": "Equivale a «del dicho al hecho hay mucho trecho»."
+        },
+        {
+          "text": "We cannot afford to ignore the evidence.",
+          "why": "«Cannot afford to» aquí es «no podemos permitirnos»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Casi perfecto",
+      "about": "Practicas errores que sobreviven en niveles altos.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "Despite the plan is popular, it has its critics.",
+          "wrong": "Despite",
+          "answers": [
+            "Although",
+            "Though",
+            "Even though",
+            "While"
+          ],
+          "why": "«Despite» no va con sujeto y verbo; «although», sí."
+        },
+        {
+          "text": "The council should do an effort to consult residents.",
+          "wrong": "do",
+          "answers": [
+            "make"
+          ],
+          "why": "Se dice «make an effort»."
+        },
+        {
+          "text": "Rarely the authorities have acted so quickly.",
+          "wrong": "the authorities have",
+          "answers": [
+            "have the authorities"
+          ],
+          "why": "Con «rarely» al principio, el verbo auxiliar va delante del sujeto."
+        },
+        {
+          "text": "Over a hundred residents assisted to the meeting.",
+          "wrong": "assisted to",
+          "answers": [
+            "attended",
+            "went to",
+            "came to",
+            "were at"
+          ],
+          "why": "«Assist» es «ayudar»; «asistir a» un acto se dice «attend», sin «to»."
+        }
+      ],
+      "grammar": "falsos-amigos"
+    },
+    {
+      "type": "transformar",
+      "title": "Dale énfasis",
+      "about": "Practicas estructuras para destacar una idea.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "The lack of information annoyed residents most.",
+          "key": "WHAT",
+          "words": [
+            4,
+            5
+          ],
+          "text": "___ was the lack of information.",
+          "answers": [
+            "What annoyed residents most",
+            "What most annoyed residents",
+            "What residents found most annoying"
+          ],
+          "why": "«What…» al principio pone el foco en lo que viene después."
+        },
+        {
+          "from": "We had never seen such a quiet city centre.",
+          "key": "NEVER",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___ such a quiet city centre.",
+          "answers": [
+            "Never had we seen"
+          ],
+          "why": "«Never» al principio obliga a invertir: «had we seen»."
+        },
+        {
+          "from": "They only understood the problem when the shops closed.",
+          "key": "UNTIL",
+          "words": [
+            4,
+            5
+          ],
+          "text": "It was ___ closed that they understood the problem.",
+          "answers": [
+            "not until the shops"
+          ],
+          "why": "«It was not until… that…» destaca el momento."
+        },
+        {
+          "from": "The noise is worse than the pollution, in my opinion.",
+          "key": "SO",
+          "words": [
+            4,
+            5
+          ],
+          "text": "It is not ___ the noise that bothers me.",
+          "answers": [
+            "so much the pollution as"
+          ],
+          "why": "«Not so much A as B»: no tanto A como B."
+        }
+      ],
+      "grammar": "enfasis"
+    },
+    {
+      "type": "transformar",
+      "title": "En tono de artículo",
+      "about": "Practicas a condensar y a tomar distancia.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "People believe that the measure has cut noise by half.",
+          "key": "BELIEVED",
+          "words": [
+            3,
+            4
+          ],
+          "text": "The measure is ___ cut noise by half.",
+          "answers": [
+            "believed to have"
+          ],
+          "why": "La opinión general se expresa con «is believed to have» más participio."
+        },
+        {
+          "from": "Because they had not been consulted, the traders protested.",
+          "key": "HAVING",
+          "words": [
+            3,
+            3
+          ],
+          "text": "___ consulted, the traders protested.",
+          "answers": [
+            "Not having been",
+            "Having not been"
+          ],
+          "why": "El participio sustituye a la frase con «because»."
+        },
+        {
+          "from": "If the council hadn't stepped in, the market would have closed.",
+          "key": "FOR",
+          "words": [
+            2,
+            3
+          ],
+          "text": "Had it not ___ the council, the market would have closed.",
+          "answers": [
+            "been for"
+          ],
+          "why": "«Had it not been for» es «de no haber sido por»."
+        },
+        {
+          "from": "The plan will probably be delayed.",
+          "key": "LIKELY",
+          "words": [
+            3,
+            4
+          ],
+          "text": "The plan ___ delayed.",
+          "answers": [
+            "is likely to be",
+            "seems likely to be"
+          ]
+        }
+      ],
+      "grammar": "participios"
+    },
+    {
+      "type": "hablar",
+      "title": "Tu turno en el debate",
+      "about": "Practicas a conceder, matizar y rebatir.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "So, should cars be banned from city centres?"
+        },
+        {
+          "you": "On the whole, I'm in favour, provided that public transport improves.",
+          "ask": "Di que en general estás a favor, siempre que mejore el transporte público. Usa «provided».",
+          "must": [
+            "in favour",
+            "provided",
+            "public transport"
+          ]
+        },
+        {
+          "app": "But surely small shops will lose customers?"
+        },
+        {
+          "you": "Admittedly, some shops may suffer at first. Nevertheless, most of them recover.",
+          "ask": "Admite que algunas tiendas pueden sufrir al principio y responde que, aun así, la mayoría se recupera. Usa «admittedly» y «nevertheless».",
+          "must": [
+            "admittedly",
+            "nevertheless",
+            "recover"
+          ]
+        },
+        {
+          "app": "And what about people who can't walk far?"
+        },
+        {
+          "you": "They should be exempt from the ban.",
+          "ask": "Di que deberían estar exentos de la prohibición. Usa «exempt».",
+          "must": [
+            "exempt"
+          ]
+        },
+        {
+          "app": "Could you sum up your position in one sentence?"
+        },
+        {
+          "you": "What matters is not whether we change, but how we do it.",
+          "ask": "Di que lo que importa no es si cambiamos, sino cómo lo hacemos. Empieza con «What matters…».",
+          "must": [
+            "what matters",
+            "whether",
+            "how"
+          ]
+        }
+      ],
+      "grammar": "matices"
+    }
+  ]
+}
