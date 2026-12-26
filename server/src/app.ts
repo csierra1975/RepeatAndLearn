@@ -7,7 +7,8 @@ import { activityRoutes } from './activities.js';
 import { adminRoutes, administrators } from './admin.js';
 import type { Moderator } from './moderation.js';
 import { phraseFilter, phraseFilterRoutes } from './phrase-filter.js';
-import { authRoutes } from './auth.js';
+import { assistantRoutes } from './assistants.js';
+import { actingTickets, authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
 import { noDictionary, type Dictionary } from './dictionary.js';
 import { notebookRoutes, type DescribeItem } from './notebook.js';
@@ -111,7 +112,8 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   await app.register(cookie);
   const staff = administrators(db, admins);
   const filter = phraseFilter(db, moderator);
-  authRoutes(app, db, { secureCookie, mailer, appUrl, admins: staff, filter });
+  const tickets = actingTickets();
+  authRoutes(app, db, { secureCookie, mailer, appUrl, admins: staff, filter, tickets });
   adminRoutes(app, db, staff, admins);
   const translations = translationQueue(db, translator);
   phraseFilterRoutes(app, db, filter, staff);
@@ -134,6 +136,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   courseRoutes(app, db);
   activityRoutes(app, db, { speech, recognizer, filter });
   marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
+  await assistantRoutes(app, db, { appUrl, tickets });
   if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {
     await translations.close();
@@ -142,7 +145,8 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   if (webRoot && existsSync(webRoot)) {
     await app.register(staticFiles, { root: webRoot });
     app.setNotFoundHandler((request, reply) => {
-      if (request.method === 'GET' && !request.url.startsWith('/api/')) return reply.sendFile('index.html');
+      // Programs look for things under «/.well-known/»: a page there would confuse them.
+      if (request.method === 'GET' && !/^\/(api|\.well-known)\//.test(request.url)) return reply.sendFile('index.html');
       return reply.code(404).send({ message: 'No encontramos lo que buscas.' });
     });
   }

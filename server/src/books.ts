@@ -335,6 +335,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       baseLanguage: string;
       phrasesPerPage?: number;
       phrases?: string[];
+      entries?: Entry[];
       languages?: string[];
       draft?: boolean;
     };
@@ -354,6 +355,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
             baseLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             phrasesPerPage: perPageSchema,
             phrases: phrasesSchema,
+            entries: entriesSchema,
             languages: targetsSchema,
             draft: { type: 'boolean' },
           },
@@ -364,7 +366,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const { level = 'principiante', baseLanguage, phrasesPerPage = 25, draft = false } = request.body;
       const title = cleanText(request.body.title ?? '');
       const collection = request.body.collection ?? '';
-      const phrases = typed(baseLanguage, request.body.phrases);
+      const phrases = typed(baseLanguage, request.body.phrases, request.body.entries);
       // A draft can start empty and be filled phrase by phrase.
       if (!phrases.length && !draft) throw new AppError(400, 'Escribe al menos una frase.');
       await filter.check(phrases);

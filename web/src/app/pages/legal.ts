@@ -70,6 +70,10 @@ export class LegalNoticePage {
 
       <p>Quienes administran dejan anotado lo que deciden (bloquear, ocultar, cambiar permisos o ajustes), para poder revisarlo.</p>
 
+      <h2>Si conectas un asistente de IA</h2>
+      <p>Puedes conectar a tu cuenta un asistente de otra empresa, como Claude o ChatGPT. Es opcional y lo decides tú. Mientras esté conectado, y cuando lo uses, esa empresa recibe lo que el asistente lea de tu cuenta: tus idiomas, libros, actividades, aprendizajes, progreso, vocabulario, notas y favoritas, y lo que otras personas han publicado en el market. No recibe tu correo ni tu contraseña. Lo que haga con esos datos depende de sus condiciones y de su política de privacidad.</p>
+      <p>Guardamos el nombre del asistente, lo que le has permitido y cuándo se conectó y se usó por última vez. Puedes desconectarlo cuando quieras en <a routerLink="/cuenta">Mi cuenta</a>.</p>
+
       <h2>Cuánto tiempo</h2>
       <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, actividades, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De una reseña oculta guardamos una huella del correo de quien la escribió. De un libro que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
 

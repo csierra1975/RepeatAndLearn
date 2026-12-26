@@ -28,6 +28,8 @@ const ACTIONS: Record<string, string> = {
   'review-kept': 'Dejó una reseña denunciada como estaba',
   'filter-on': 'Activó el filtro de frases',
   'filter-off': 'Desactivó el filtro de frases',
+  'assistants-on': 'Permitió conectar asistentes de IA',
+  'assistants-off': 'Dejó de permitir los asistentes de IA',
   'max-books': 'Cambió el máximo de libros por persona',
   'new-account-days': 'Cambió los días de espera de las cuentas nuevas',
 };
@@ -85,6 +87,17 @@ const ACTIONS: Record<string, string> = {
               <button class="primary start" [disabled]="busy()">Guardar</button>
               <p role="status">{{ saved() ? 'Guardado.' : '' }}</p>
             </form>
+          }
+        </section>
+        <section class="panel stack" aria-labelledby="assistants-title">
+          <h2 id="assistants-title">Asistentes de IA</h2>
+          <p>Cada persona puede conectar su propio asistente, como Claude, para que lea lo suyo y cree libros, actividades, palabras y notas. No puede cambiar, borrar ni publicar nada.</p>
+          @if (settings(); as current) {
+            <label class="inline">
+              <input type="checkbox" [checked]="current.assistants" [disabled]="busy()" (change)="allowAssistants($any($event.target), current)" />
+              <span>Permitir que se conecten asistentes</span>
+            </label>
+            <p class="hint">Al quitarlo, los que ya están conectados dejan de funcionar hasta que lo vuelvas a permitir.</p>
           }
         </section>
         <section class="panel stack" aria-labelledby="filter-title">
@@ -303,10 +316,22 @@ export class AdminPage {
     });
   }
 
+  protected allowAssistants(box: HTMLInputElement, current: Settings) {
+    const assistants = box.checked;
+    void this.act(async () => {
+      try {
+        await this.admin.saveSettings({ ...current, assistants });
+      } catch (error) {
+        box.checked = !assistants;
+        throw error;
+      }
+    });
+  }
+
   protected async saveSettings(event: Event) {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
-    const settings = { maxBooks: Number(data.get('max')), newAccountDays: Number(data.get('days')) };
+    const settings = { maxBooks: Number(data.get('max')), newAccountDays: Number(data.get('days')), assistants: this.settings()!.assistants };
     this.busy.set(true);
     this.error.set('');
     try {
