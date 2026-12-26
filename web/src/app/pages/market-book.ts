@@ -37,7 +37,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
                   {{ current.review ? 'Cambiar mi valoración' : 'Valorar' }}
                 </button>
               } @else {
-                <button type="button" class="primary" [disabled]="busy()" (click)="add()">Añadir a mis frases</button>
+                <button type="button" class="primary" [disabled]="busy()" (click)="add()">{{ current.kind === 'situacion' ? 'Añadir a mis situaciones' : 'Añadir a mis frases' }}</button>
                 @if (current.review && !current.review.removed) { <button type="button" (click)="open({ kind: 'review' })">Cambiar mi valoración</button> }
               }
               @if (!current.own) { <button type="button" class="link" (click)="open({ kind: 'report' })">Denunciar</button> }
@@ -219,7 +219,7 @@ export class MarketBookPage implements OnInit {
   protected add() {
     this.ask().add(this.book()!.title, async () => {
       await this.market.copy(this.id());
-      this.notice.set('Ya está en tus frases. Las conservas aunque su autor las quite del market.');
+      this.notice.set(`Ya está en tus ${this.book()!.kind === 'situacion' ? 'situaciones' : 'frases'}. Se conserva aunque su autor la quite del market.`);
       await this.load();
     });
   }

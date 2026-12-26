@@ -143,7 +143,8 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       async ({ cuales, pagina }) => {
         const found: Json[] = await get(cuales === 'mios' ? '/api/books' : '/api/situations');
         // Of the situations, those in the person's Biblioteca.
-        const books = cuales === 'mios' ? found : found.filter((book) => book['added']);
+        const books = cuales === 'mios' ? found
+          : [...found.filter((book) => book['added']), ...((await get('/api/books')) as Json[]).filter((book) => book['asSituation'])];
         return { data: pageOf(books.map(bookView), pagina), byOthers: books.some((book) => book['copied']) };
       },
     );

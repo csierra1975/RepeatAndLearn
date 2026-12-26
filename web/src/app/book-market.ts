@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, computed, inject, input, output, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Book, BookUpdate, KINDS, Kind, Listing, Market, Session, errorMessage } from './api';
+import { Book, BookUpdate, Kind, Listing, Market, Session, errorMessage } from './api';
 import { ICONS, Icon } from './icon';
 import { Stars, oneDecimal } from './stars';
 import { Wait } from './wait';
@@ -71,17 +71,6 @@ import { Wait } from './wait';
           <span>Descripción: de qué va</span>
           <textarea name="description" rows="3" maxlength="500" required data-ask="Cuenta de qué van las frases." [value]="listing()?.description ?? ''"></textarea>
         </label>
-        <fieldset>
-          <legend>Tipo</legend>
-          <div class="kinds">
-            @for (option of kinds; track option.id) {
-              <label class="choice">
-                <input type="radio" name="kind" [value]="option.id" [checked]="option.id === kind()" />
-                <span><strong>{{ option.name }}</strong><span class="hint">{{ option.what }}</span></span>
-              </label>
-            }
-          </div>
-        </fieldset>
         @if (!listing()?.published) { <p><strong>¿Seguro que quieres publicarla?</strong> Aparecerá en el market y seguirás teniéndola en «Mías».</p> }
         <p class="hint">Cualquiera con cuenta podrá verlo y añadirlo, con todas sus frases. No pongas datos personales. Si lo despublicas, quien ya lo tenga lo conserva.</p>
         @if (session.profile()?.publicName; as name) {
@@ -116,7 +105,6 @@ export class BookMarket implements OnInit {
   /** Grows when the phrases of the book change, to count again what is not published. */
   readonly edits = input(0);
   protected readonly icons = ICONS;
-  protected readonly kinds = KINDS;
   protected readonly mark = oneDecimal;
   protected readonly listing = signal<Listing | null>(null);
   protected readonly loaded = signal(false);
@@ -125,7 +113,6 @@ export class BookMarket implements OnInit {
   /** What the page is blocked for, if it is. */
   protected readonly waiting = signal('');
   protected readonly error = signal('');
-  protected readonly kind = computed<Kind>(() => this.listing()?.kind ?? 'personalizado');
   protected readonly pending = computed(() => !!(this.listing()?.changes || this.listing()?.levelChanged));
   protected readonly pendingText = computed(() => {
     const changes = this.listing()?.changes ?? 0;
@@ -184,7 +171,7 @@ export class BookMarket implements OnInit {
       this.market.publish(this.book().id, {
         title: String(data.get('title')),
         description: String(data.get('description')),
-        kind: data.get('kind') as Kind,
+        kind: this.book().asSituation ? 'situacion' : 'personalizado',
       }),
       this.listing()?.published ? 'Guardando los cambios…' : 'Publicando la lista…',
     );

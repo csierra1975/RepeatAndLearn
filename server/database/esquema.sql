@@ -90,7 +90,9 @@ CREATE TABLE books (
   -- The version the person chose not to update to, so it is not offered again.
   market_skipped int,
   -- What a list of phrases is about.
-  description text NOT NULL DEFAULT ''
+  description text NOT NULL DEFAULT '',
+  -- A list its owner made as a situation: it works like any list, and goes with the situations.
+  as_situation boolean NOT NULL DEFAULT false
 );
 CREATE INDEX books_owner ON books (owner_id, created_at);
 

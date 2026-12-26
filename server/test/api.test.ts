@@ -1937,3 +1937,24 @@ describe('activities in the market', () => {
     assert.equal((await call('GET', `/api/activities/${copy}`, other)).body.fromMarket, true);
   });
 });
+
+describe('situations people make', () => {
+  it('are lists that go with the situations, also once published and added by others', async () => {
+    const author = await register('situacion-autora@example.com');
+    const other = await register('situacion-otra@example.com');
+    const { bookId } = (await call('POST', '/api/books', author, {
+      title: 'En el gimnasio', level: 'medio', baseLanguage: 'es', situation: true, draft: true,
+      entries: [{ text: { es: '¿Está libre?', en: 'Is this free?' } }],
+    })).body;
+    await call('POST', `/api/books/${bookId}/close`, author, { level: 'medio' });
+    assert.equal((await call('GET', `/api/books/${bookId}`, author)).body.asSituation, true);
+    await call('PATCH', '/api/me', author, { publicName: 'Autora de situaciones' });
+    // Whatever is asked, a situation is published as one.
+    const published = await call('PUT', `/api/books/${bookId}/market`, author, { title: 'En el gimnasio', description: 'Para el gimnasio', kind: 'personalizado' });
+    assert.equal(published.body.listing.kind, 'situacion');
+    const [shown] = (await call('GET', '/api/market?kind=situacion&q=gimnasio', other)).body.books;
+    const copy = (await call('POST', `/api/market/${shown.id}/copy`, other)).body.bookId;
+    assert.equal((await call('GET', `/api/books/${copy}`, other)).body.asSituation, true);
+    assert.equal((await call('POST', '/api/courses', other, { title: 'Gimnasio', language: 'en', bookIds: [copy] })).status, 201);
+  });
+});

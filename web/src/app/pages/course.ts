@@ -14,12 +14,18 @@ import { TodayReview } from '../today-review';
   imports: [Icon, LanguagePair, RouterLink, TodayReview],
   // Everything sits on one card, so what goes inside is told apart by its background.
   styles: `
-    .title { font-weight: 700; color: inherit; }
-    .course-panel :is(.panel, .entries li) { background: var(--bg); }
+    .course-panel :is(.panel, .progress-card.nuevo) { background: var(--bg); }
     .head { flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
     .head h1 { min-width: 0; overflow-wrap: anywhere; }
     .kind { flex: none; font-size: 1rem; padding: 6px 14px; }
-    .bin { flex: none; width: 44px; padding: 0; color: var(--bad); }
+    /* Everything chosen is a small card, three in a row also on a phone. */
+    .minis { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .minis > li { position: relative; display: flex; }
+    .minis > li.hint { grid-column: 1 / -1; }
+    .mini { flex: 1; min-width: 0; gap: 6px; padding: 10px 10px 50px; border-radius: 16px; font-size: 0.8125rem; line-height: 1.3; overflow-wrap: anywhere; hyphens: auto; }
+    .mini strong { font-size: 0.9375rem; line-height: 1.2; }
+    .mini progress { flex: none; height: 6px; margin-top: auto; }
+    .bin { position: absolute; right: 6px; bottom: 6px; width: 40px; min-height: 40px; padding: 0; color: var(--bad); }
   `,
   template: `
     <div class="page">
@@ -65,26 +71,21 @@ import { TodayReview } from '../today-review';
               <h2>{{ part.name }}</h2>
               <a class="button" [routerLink]="['/aprendizajes', current.id, 'anadir', part.id]" [attr.aria-label]="'Añadir ' + part.name.toLowerCase()">+ Añadir</a>
             </div>
-            <ul class="books">
+            <ul class="minis">
               @for (book of part.books; track book.id) {
                 @let far = progressOf(book.id);
-                <li class="course-card">
-                  <a class="progress-card" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
-                    <span class="row between"><strong>{{ name(book) }}</strong><span class="badge">{{ stateOf(far).name }}</span></span>
+                <li>
+                  <a class="progress-card mini" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
+                    <strong>{{ name(book) }}</strong>
                     <span>{{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ levelName(book.level) }}</span>
                     @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
                       <span>{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}</span>
                     }
                     <progress [value]="far.done" [max]="far.pages || 1" [attr.aria-label]="far.done + ' de ' + far.pages + ' páginas'"></progress>
-                    <span>
-                      @if (stateOf(far).id === 'superado') { {{ far.mastered }} de {{ far.pages }} páginas superadas }
-                      @else if (stateOf(far).id === 'repasado') { {{ far.done }} de {{ far.pages }} páginas hechas · te falta superarlas }
-                      @else if (far.done) { {{ far.done }} de {{ far.pages }} páginas hechas }
-                      @else { Sin empezar }
-                    </span>
+                    <span>{{ stateOf(far).name }}@if (far.done) { · {{ far.done }} de {{ far.pages }} pág. }</span>
                     @if (book.due) { <strong>{{ book.due }} para repasar hoy</strong> }
                   </a>
-                  <button type="button" class="option edit-course bin" [attr.aria-label]="'Quitar ' + name(book)" title="Quitar del aprendizaje"
+                  <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + name(book)" title="Quitar del aprendizaje"
                     (click)="ask(name(book), 'bookIds', [book.id])"><app-icon [path]="icons.trash" /></button>
                 </li>
               } @empty {
@@ -99,12 +100,15 @@ import { TodayReview } from '../today-review';
             <h2>Actividades</h2>
             <a class="button" [routerLink]="['/aprendizajes', current.id, 'anadir', 'actividades']" aria-label="Añadir actividades">+ Añadir</a>
           </div>
-          <ul class="entries">
+          <ul class="minis">
             @for (activity of current.activities; track activity.id) {
               <li>
-                <div class="grow"><a class="title" [routerLink]="['/actividades', activity.id]" [queryParams]="{ aprendizaje: current.id }">{{ activity.title }}</a>
-                  <div class="hint">{{ activity.level }} · {{ activity.done }} de {{ activity.total }} ejercicios hechos</div></div>
-                <span class="badge">{{ activity.done >= activity.total ? 'hecha' : activity.done ? 'en marcha' : 'nueva' }}</span>
+                <a class="progress-card mini" [class]="share(activity.done, activity.total)" [routerLink]="['/actividades', activity.id]" [queryParams]="{ aprendizaje: current.id }">
+                  <strong>{{ activity.title }}</strong>
+                  <span>{{ activity.level }} · {{ activity.total === 1 ? '1 ejercicio' : activity.total + ' ejercicios' }}</span>
+                  <progress [value]="activity.done" [max]="activity.total || 1" [attr.aria-label]="activity.done + ' de ' + activity.total + ' ejercicios hechos'"></progress>
+                  <span>{{ activity.done >= activity.total ? 'Hecha' : activity.done ? activity.done + ' de ' + activity.total + ' hechos' : 'Nueva' }}</span>
+                </a>
                 <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + activity.title" title="Quitar del aprendizaje"
                   (click)="ask(activity.title, 'activityIds', [activity.id])"><app-icon [path]="icons.trash" /></button>
               </li>
@@ -119,11 +123,15 @@ import { TodayReview } from '../today-review';
             <h2>Fichas</h2>
             <a class="button" [routerLink]="['/aprendizajes', current.id, 'anadir', 'fichas']" aria-label="Añadir fichas">+ Añadir</a>
           </div>
-          <ul class="entries">
+          <ul class="minis">
             @for (card of current.fichas; track card.id) {
               <li>
-                <div class="grow"><a class="title" [routerLink]="['/fichas', card.id]" [queryParams]="{ aprendizaje: current.id }">{{ card.title }}</a>
-                  <div class="hint">{{ card.learned }} de {{ card.total }} palabras</div></div>
+                <a class="progress-card mini" [class]="share(card.learned, card.total)" [routerLink]="['/fichas', card.id]" [queryParams]="{ aprendizaje: current.id }">
+                  <strong>{{ card.title }}</strong>
+                  <span>{{ card.total }} palabras</span>
+                  <progress [value]="card.learned" [max]="card.total || 1" [attr.aria-label]="card.learned + ' de ' + card.total + ' palabras'"></progress>
+                  <span>{{ card.learned }} de {{ card.total }}</span>
+                </a>
                 <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + card.title" title="Quitar del aprendizaje"
                   (click)="ask(card.title, 'cardIds', [card.id])"><app-icon [path]="icons.trash" /></button>
               </li>
@@ -139,11 +147,15 @@ import { TodayReview } from '../today-review';
               <h2>Palabras y expresiones</h2>
               <a class="button" [routerLink]="['/aprendizajes', current.id, 'anadir', 'palabras']" aria-label="Añadir palabras y expresiones">+ Añadir</a>
             </div>
-            <ul class="entries">
+            <ul class="minis">
               @for (pack of packs(); track pack.id) {
                 <li>
-                  <div class="grow"><a class="title" [routerLink]="['/aprendizajes', current.id, 'anadir', 'palabras']" [queryParams]="{ nivel: pack.level }">{{ pack.name }} {{ pack.level }}</a>
-                    <div class="hint">{{ pack.learned }} de {{ pack.total }} aprendidos</div></div>
+                  <a class="progress-card mini" [class]="share(pack.learned, pack.total)" [routerLink]="['/aprendizajes', current.id, 'anadir', 'palabras']" [queryParams]="{ nivel: pack.level }">
+                    <strong>{{ pack.name }}</strong>
+                    <span>{{ pack.level }} · {{ pack.total }}</span>
+                    <progress [value]="pack.learned" [max]="pack.total || 1" [attr.aria-label]="pack.learned + ' de ' + pack.total + ' aprendidos'"></progress>
+                    <span>{{ pack.learned }} aprendidos</span>
+                  </a>
                   <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + pack.name + ' ' + pack.level" title="Quitar del aprendizaje"
                     (click)="ask(pack.name + ' ' + pack.level, 'items', keysOf(pack.id))"><app-icon [path]="icons.trash" /></button>
                 </li>
@@ -207,8 +219,8 @@ export class CoursePage implements OnInit {
   protected readonly course = signal<CourseDetail | null>(null);
   protected readonly today = signal<{ review: StudyCard[]; fresh: StudyCard[] } | null>(null);
   protected readonly bookParts = computed(() => [
-    { id: 'frases', name: 'Frases', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => !book.standard) },
-    { id: 'situaciones', name: 'Situaciones', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => book.standard) },
+    { id: 'frases', name: 'Frases', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => !book.standard && !book.asSituation) },
+    { id: 'situaciones', name: 'Situaciones', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => book.standard || book.asSituation) },
   ]);
   /** The expressions, gathered by kind and level. */
   protected readonly packs = computed(() => {
@@ -229,6 +241,10 @@ export class CoursePage implements OnInit {
   protected readonly total = computed(() => sum(this.progress()));
   protected readonly states = STATES;
   protected readonly stateOf = stateOf;
+  /** The colour of what is counted in exercises or words, like that of the lists of phrases. */
+  protected share(done: number, total: number) {
+    return total && done >= total ? 'superado' : done ? 'marcha' : 'nuevo';
+  }
   protected readonly error = signal('');
   protected readonly removing = signal(false);
   protected readonly name = bookName;

@@ -1,6 +1,6 @@
 import { Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { KINDS, LEVELS, Market, MarketBook, MarketSort, Session, errorMessage } from './api';
+import { LEVELS, Market, MarketBook, MarketSort, Session, errorMessage } from './api';
 import { levelName } from './book-name';
 import { Stars, oneDecimal } from './stars';
 
@@ -10,14 +10,12 @@ import { Stars, oneDecimal } from './stars';
   imports: [RouterLink, Stars],
   template: `
     <div class="stack">
+      @if (kind() === 'personalizado') {
       <p class="hint">Listas de frases que han publicado otras personas. Añade las que te gusten a las tuyas.</p>
+      }
       <div class="filters" role="search">
         <input type="search" maxlength="100" placeholder="Buscar por nombre o descripción" aria-label="Buscar"
           (input)="search($any($event.target).value)" />
-        <select aria-label="Tipo" (change)="filter('kind', $any($event.target).value)">
-          <option value="">Todos los tipos</option>
-          @for (kind of kinds; track kind.id) { <option [value]="kind.id">{{ kind.name }}</option> }
-        </select>
         <select aria-label="Nivel" (change)="filter('level', $any($event.target).value)">
           <option value="">Todos los niveles</option>
           @for (level of levels; track level) { <option [value]="level">{{ levelName(level) }}</option> }
@@ -34,7 +32,7 @@ import { Stars, oneDecimal } from './stars';
           @for (book of list; track book.id) {
             <li>
               <a class="market-card" [routerLink]="['/market', book.id]" [queryParams]="{ idioma: session.libraryQuery(language()) }">
-                <span class="badges"><span class="badge">{{ kindName(book) }}</span><span class="badge">{{ levelName(book.level) }}</span></span>
+                <span class="badges"><span class="badge">{{ levelName(book.level) }}</span></span>
                 <strong class="book-title">{{ book.title }}</strong>
                 <span>{{ book.description }}</span>
                 <span class="hint">De {{ book.author }} · {{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }}{{ languages(book) }}</span>
@@ -51,7 +49,7 @@ import { Stars, oneDecimal } from './stars';
           }
         </ul>
         @if (!list.length) {
-          <p class="callout">{{ filtered() ? 'No hay ninguna lista así. Prueba con otra búsqueda.' : 'Todavía no hay listas publicadas en ' + session.languageName(language()).toLowerCase() + '. Puedes publicar una de las tuyas desde su página.' }}</p>
+          <p class="callout">{{ filtered() ? 'No hay ninguna así. Prueba con otra búsqueda.' : kind() === 'situacion' ? 'Todavía nadie ha publicado una situación en ' + session.languageName(language()).toLowerCase() + '.' : 'Todavía no hay listas publicadas en ' + session.languageName(language()).toLowerCase() + '. Puedes publicar una de las tuyas desde su página.' }}</p>
         }
         @if (more()) { <button type="button" class="start" [disabled]="busy()" (click)="load(true)">Ver más</button> }
       }
@@ -59,11 +57,12 @@ import { Stars, oneDecimal } from './stars';
   `,
 })
 export class MarketList {
+  /** Lists of phrases, or situations people made. */
+  readonly kind = input.required<'personalizado' | 'situacion'>();
   protected readonly session = inject(Session);
   /** Only the lists that have this language. */
   readonly language = input.required<string>();
   private readonly market = inject(Market);
-  protected readonly kinds = KINDS;
   protected readonly levels = LEVELS;
   protected readonly levelName = levelName;
   protected readonly mark = oneDecimal;
@@ -71,7 +70,7 @@ export class MarketList {
   protected readonly more = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
-  private filters = { q: '', kind: '', level: '', sort: 'valorados' as MarketSort };
+  private filters = { q: '', level: '', sort: 'valorados' as MarketSort };
   private page = 1;
   /** Only the answer to the last question is shown. */
   private asked = 0;
@@ -81,6 +80,7 @@ export class MarketList {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.typing));
     effect(() => {
       this.language();
+      this.kind();
       untracked(() => void this.load());
     });
   }
@@ -90,13 +90,13 @@ export class MarketList {
     this.typing = setTimeout(() => this.filter('q', q), 300);
   }
 
-  protected filter(name: 'q' | 'kind' | 'level' | 'sort', value: string) {
+  protected filter(name: 'q' | 'level' | 'sort', value: string) {
     this.filters = { ...this.filters, [name]: value };
     void this.load();
   }
 
   protected filtered() {
-    return !!(this.filters.q || this.filters.kind || this.filters.level);
+    return !!(this.filters.q || this.filters.level);
   }
 
   protected async load(next = false) {
@@ -105,7 +105,7 @@ export class MarketList {
     this.busy.set(true);
     this.error.set('');
     try {
-      const found = await this.market.list({ ...this.filters, language: this.language(), page });
+      const found = await this.market.list({ ...this.filters, kind: this.kind(), language: this.language(), page });
       if (asked !== this.asked) return;
       this.page = page;
       this.books.update((books) => (next ? [...(books ?? []), ...found.books] : found.books));
@@ -117,9 +117,6 @@ export class MarketList {
     }
   }
 
-  protected kindName(book: MarketBook) {
-    return KINDS.find((kind) => kind.id === book.kind)?.name;
-  }
 
   protected languages(book: MarketBook) {
     const names = Object.keys(book.languages)

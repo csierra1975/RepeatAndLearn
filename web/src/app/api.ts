@@ -102,6 +102,8 @@ export interface Book {
   closed: boolean;
   /** Languages it is translated into. */
   targets: string[];
+  /** A situation the person made, or added from another person. */
+  asSituation?: boolean;
   /** For a situation: whether the person has it in their Biblioteca. */
   added?: boolean;
   /** A ready-made book of situations. */
@@ -510,7 +512,7 @@ export class Books {
   addSituation = (id: string) => firstValueFrom(this.http.put(`/api/library/situations/${id}`, {}));
   removeSituation = (id: string) => firstValueFrom(this.http.delete(`/api/library/situations/${id}`));
   /** An empty book, to fill phrase by phrase or from a file and close later. */
-  draft = (book: { title: string; description: string; level: Level; baseLanguage: string }) =>
+  draft = (book: { title: string; description: string; level: Level; baseLanguage: string; situation?: boolean }) =>
     firstValueFrom(this.http.post<Added>('/api/books', { ...book, draft: true }));
   addEntries = (id: string, entries: Entry[]) =>
     firstValueFrom(this.http.post<Added>(`/api/books/${id}/phrases`, { entries }));
