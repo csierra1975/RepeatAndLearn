@@ -6,13 +6,13 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros, salvo los que publica en el market.
 - Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Por cada denuncia llega un correo a todos los administradores.
-- Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador, ve el historial de lo que se ha decidido y, en «Configuración», cambia el máximo de libros por persona (50 de inicio) y activa el filtro de frases. Un administrador no decide sobre sus propios libros ni reseñas, y para entrar necesita, además de la contraseña, un código que se envía a su correo. En «Configuración» también se puede hacer esperar unos días a las cuentas nuevas antes de publicar o valorar. Los libros copiados del market no se pueden exportar. Los textos del market y los nombres públicos pasan el mismo filtro que las frases. Un libro oculto no se puede publicar de nuevo como otro, y el bloqueo sigue aunque se borre la cuenta y se cree otra con el mismo correo. Al actualizar, si había una sola cuenta, queda como superadministradora; las cuentas de `ADMIN_EMAILS` también lo son.
+- Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador, ve el historial de lo que se ha decidido y, en «Configuración», cambia el máximo de libros por persona (50 de inicio) y activa el filtro de frases. Un administrador no decide sobre sus propios libros ni reseñas, y para entrar necesita, además de la contraseña, un código que se envía a su correo. En «Configuración» también se puede hacer esperar unos días a las cuentas nuevas antes de publicar o valorar. Los libros copiados del market no se pueden exportar. Los textos del market y los nombres públicos pasan el mismo filtro que las frases. Un libro oculto no se puede publicar de nuevo como otro, y el bloqueo sigue aunque se borre la cuenta y se cree otra con el mismo correo. Son superadministradoras las cuentas de `ADMIN_EMAILS`.
 - Asistentes de IA (MCP), desactivado de inicio. Cada persona puede conectar su propio asistente, como Claude, para que lea sus libros, actividades, progreso y cuaderno, la gramática, las fichas y el market, y para que cree libros en borrador, actividades, aprendizajes, palabras y notas. No puede cambiar, borrar, publicar ni valorar, ni llega a la administración. Se explica en «Conectar un asistente de IA».
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés, alemán o neerlandés), y se elige al crearla.
 - Al crear la cuenta se elige también el idioma que se quiere aprender, que se puede cambiar en «Mi cuenta». La Biblioteca se abre en él, y su selector permite ver y probar las cosas en otro idioma sin tener un aprendizaje. Lo elegido va en la dirección (`idioma`) y no cambia el de la cuenta.
 - Aprendizajes: un título, un idioma, un nivel y lo que cada persona elija: listas de frases, situaciones, actividades, fichas y expresiones de la gramática (phrasal verbs, idioms, verbos con preposición). Al añadir algo de un nivel más alto avisa. Las expresiones se practican con tarjetas, con 10 nuevas al día como máximo. Puede haber varios del mismo idioma.
 - En la aplicación, los «libros» se llaman listas de frases (en el código y en la API siguen siendo `books`). La «Biblioteca» reúne Frases, Situaciones, Actividades y Fichas, sin estadísticas: el progreso se ve al entrar desde un aprendizaje, y es el mismo en todos los que tengan esa cosa.
-- La Biblioteca tiene «Mías», que es lo de cada persona y lo único que puede poner en un aprendizaje, y «Market», que es común. Las situaciones, las actividades preparadas y las fichas están en el market y se añaden con un botón, que pregunta antes. Lo que viene del market no se puede cambiar; se puede quitar, y sigue en el market. Al actualizar, cada persona conserva en «Mías» las situaciones y fichas que ya tenía en un aprendizaje o había practicado.
+- La Biblioteca tiene «Mías», que es lo de cada persona y lo único que puede poner en un aprendizaje, y «Market», que es común. Las situaciones, las actividades preparadas y las fichas están en el market y se añaden con un botón, que pregunta antes. Lo que viene del market no se puede cambiar; se puede quitar, y sigue en el market.
 - Cada persona puede publicar sus actividades en el market (con nick y confirmación) y despublicarlas. Quien las añade no puede cambiarlas ni bajarlas, y las conserva aunque se despubliquen o se borren. Se pueden denunciar, y quien administra puede ocultarlas. Solo las ve quien habla el mismo idioma que quien las publicó.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas también: lo practicado de unas frases, una situación o una actividad cuenta en todos los aprendizajes del mismo idioma que la tengan, y cada idioma va por separado.
 - Libros propios: se escriben frase a frase (con la traducción a mano o con el botón «Traducir») o se importan, quedan en borrador hasta que se marcan como listos para practicar, con su nivel (inicial, medio o avanzado), y entonces se traduce lo que falte.
@@ -124,7 +124,7 @@ La primera vez, `npm run services` construye la imagen de voz y descarga sus mod
 
 El correo de pruebas **no entrega nada a internet**: los mensajes, como los enlaces para confirmar la cuenta o recuperar la contraseña, se leen en http://localhost:8125. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
 
-Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean y se ponen al día solas al arrancar, y también los libros de situaciones. `docker compose down` para los contenedores y conserva los datos.
+Para cambiar la configuración, copia `.env.example` como `.env`. Arrancar no cambia la base de datos: si no existe o le faltan migraciones, lo dice y no arranca. `docker compose down` para los contenedores y conserva los datos.
 
 Para desarrollar, con recarga automática, en dos terminales: `npm run dev:server` y `npm run dev:web` (http://localhost:4200, y pon `APP_URL=http://localhost:4200` en `.env`).
 
@@ -144,7 +144,26 @@ Para actualizar, con las imágenes base y sus arreglos de seguridad al día:
 git pull && docker compose pull --ignore-buildable && docker compose build --pull && docker compose up -d
 ```
 
+Antes de arrancar la aplicación, el servicio `migrate` ejecuta las migraciones que falten y termina.
+
 Con todo cargado usa unos 2,5 GB de memoria, y unos 350 MB más por cada par de idiomas que se traduzca. Con 512 MB solo para el servidor de Node, traducir lo tumba.
+
+## La base de datos
+
+La crea el propio contenedor de PostgreSQL con `server/database/crear.sh`, **solo la primera vez**, cuando todavía no tiene datos. Ese script borra la base de datos si existe y la crea entera:
+
+- `esquema.sql`: todas las tablas, relaciones e índices.
+- `datos.sql`: las situaciones del market. Lo escribe `npm run bd:escribir-datos` a partir de `server/content/situations`. Las actividades preparadas y las fichas salen en el market desde sus propios ficheros.
+
+Los dos están siempre al día. Además, cada cambio posterior, de estructura o de datos, lleva su migración en `server/database/migraciones` ([cómo se escribe](server/database/migraciones/LEEME.md)), para las bases de datos que ya existen.
+
+```sh
+npm run services     # si el contenedor no está al día
+npm run bd:migrar    # ejecuta las migraciones que falten y conserva los datos
+npm run bd:crear     # empieza de cero: borra la base de datos ENTERA, también las cuentas, sin preguntar
+```
+
+Al crearla de nuevo las cuentas se pierden: quien administre tiene que estar en `ADMIN_EMAILS` (en `.env`) y registrarse otra vez con ese correo.
 
 ## Copias de seguridad
 
@@ -159,10 +178,9 @@ La copia incluye cuentas, libros y progreso. Se cifra con `BACKUP_PASSPHRASE` (e
 
 Las voces son es_ES-davefx, en_GB-cori, de_DE-thorsten y fr_FR-siwis. Sus licencias (CC0 o CC BY 4.0) permiten usarlas citándolas, y están en la página de créditos; si cambias de voz, cambia también esa página.
 
-Las pruebas **borran los usuarios** de la base que usen, así que usa una aparte:
+Las pruebas **borran entera** la base de datos que usen, así que usan una aparte, `repeat_test`:
 
 ```sh
-docker compose exec db createdb -U repeat repeat_test
 npm test
 ```
 

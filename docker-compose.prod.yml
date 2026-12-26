@@ -26,8 +26,8 @@ services:
     image: repeatandlearn-app
     restart: unless-stopped
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     environment:
       DATABASE_URL: postgres://repeat:${DB_PASSWORD:?}@db:5432/repeat
       PIPER_URL: http://piper:8000
@@ -56,9 +56,27 @@ services:
       POSTGRES_DB: repeat
     volumes:
       - db:/var/lib/postgresql/data
+      - ./server/database:/database:ro
+      # PostgreSQL runs it by itself only when it has no data yet: the first time.
+      - ./server/database/crear.sh:/docker-entrypoint-initdb.d/crear.sh:ro
     healthcheck:
       test: ['CMD', 'pg_isready', '-h', '127.0.0.1', '-U', 'repeat']
       interval: 5s
+
+  # Runs the migrations that are missing, if any, and ends. The app waits for it.
+  migrate:
+    image: postgres:17
+    command: ['sh', '/database/migrar.sh']
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_USER: repeat
+      POSTGRES_DB: repeat
+    volumes:
+      - ./server/database:/database:ro
 
   whisper:
     <<: *voice

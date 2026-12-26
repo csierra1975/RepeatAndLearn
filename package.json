@@ -17,6 +17,9 @@
     "cards": "node scripts/cards/build.mjs",
     "services": "docker compose up -d --build --wait",
     "backup": "sh scripts/backup.sh",
-    "restore": "sh scripts/restore.sh"
+    "restore": "sh scripts/restore.sh",
+    "bd:crear": "docker compose exec db sh /database/crear.sh",
+    "bd:migrar": "docker compose exec db sh /database/migrar.sh",
+    "bd:escribir-datos": "npm run bd:escribir-datos -w server"
   }
 }
