@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 
@@ -46,13 +46,22 @@ import { Session, errorMessage } from '../api';
             <span id="password-help" class="hint">Al menos 12 caracteres.</span>
             <label class="field">
               <span>Mi idioma (el que ya hablas)</span>
-              <select name="base">
+              <select name="base" (change)="base.set($any($event.target).value)">
                 @for (language of session.languages(); track language.code) {
-                  <option [value]="language.code" [selected]="language.code === 'es'">{{ language.name }}</option>
+                  <option [value]="language.code" [selected]="language.code === base()">{{ language.name }}</option>
                 }
               </select>
             </label>
             <span class="hint">No se puede cambiar después.</span>
+            <label class="field">
+              <span>Idioma que quiero aprender</span>
+              <select name="learn" (change)="learn.set($any($event.target).value)">
+                @for (language of targets(); track language.code) {
+                  <option [value]="language.code" [selected]="language.code === learning()">{{ language.name }}</option>
+                }
+              </select>
+            </label>
+            <span class="hint">Podrás cambiarlo en tu cuenta y aprender también otros.</span>
           }
           <label class="tick">
             <input name="remember" type="checkbox" />
@@ -86,6 +95,11 @@ export class AuthPage {
     ? inject(ActivatedRoute).snapshot.queryParamMap.get('volver')!
     : '/';
   protected readonly creating = signal(false);
+  protected readonly base = signal('es');
+  protected readonly learn = signal('en');
+  protected readonly targets = computed(() => this.session.languages().filter(({ code }) => code !== this.base()));
+  /** The one chosen, unless it has become one's own. */
+  protected readonly learning = computed(() => (this.learn() !== this.base() ? this.learn() : this.base() === 'en' ? 'es' : 'en'));
   /** Where the link to finish creating the account has been sent. */
   protected readonly sentTo = signal('');
   /** Set while the second step of who administers is pending. */
@@ -127,7 +141,7 @@ export class AuthPage {
       const password = String(data.get('password'));
       const remember = data.has('remember');
       if (this.creating()) {
-        await this.session.register(email, password, { remember, baseLanguage: String(data.get('base')) });
+        await this.session.register(email, password, { remember, baseLanguage: this.base(), learnLanguage: this.learning() });
         this.sentTo.set(email);
         return;
       }

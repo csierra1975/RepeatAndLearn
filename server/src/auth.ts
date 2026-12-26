@@ -144,7 +144,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
 
   async function profile(userId: string) {
     const { rows } = await db.query(
-      `SELECT u.id, u.email, u.public_name AS "publicName", u.public_name_locked AS "publicNameLocked", u.base_language AS "baseLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
+      `SELECT u.id, u.email, u.public_name AS "publicName", u.public_name_locked AS "publicNameLocked", u.base_language AS "baseLanguage", u.default_language AS "defaultLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
               u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
@@ -259,7 +259,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         );
         if (!made[0]) throw new AppError(409, 'Ya existe una cuenta con ese correo.');
         await useLanguages(tx, made[0].id, asked.speak, asked.learn);
-        await tx.query('UPDATE users SET base_language = $2 WHERE id = $1', [made[0].id, asked.speak]);
+        await tx.query('UPDATE users SET base_language = $2, default_language = $3 WHERE id = $1', [made[0].id, asked.speak, asked.learn]);
         await tx.query('DELETE FROM registrations WHERE email = $1', [asked.email]);
         await restoreBlock(tx, made[0].id, asked.email);
         return made[0].id as string;
@@ -422,6 +422,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     Body: {
       speakLanguage?: string;
       learnLanguage?: string;
+      defaultLanguage?: string;
       rhythm?: string;
       correction?: boolean;
       theme?: string;
@@ -444,6 +445,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
           properties: {
             speakLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             learnLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
+            defaultLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             rhythm: { type: 'string', enum: RHYTHMS },
             correction: { type: 'boolean' },
             theme: { type: 'string', enum: THEMES },
@@ -460,8 +462,13 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       },
     },
     async (request, reply) => {
-      const { speakLanguage, learnLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword, publicName } =
-        request.body;
+      const {
+        speakLanguage, learnLanguage, defaultLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword, publicName,
+      } = request.body;
+      if (defaultLanguage !== undefined) {
+        const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
+        needLanguages(rows[0].base, defaultLanguage);
+      }
       // Judged before anything is changed. A blocked person's name is not changed for another one.
       if (publicName !== undefined) {
         await needCanPublish(db, request.userId);
@@ -506,8 +513,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
                           rest_seconds = coalesce($5, rest_seconds),
                           correction = coalesce($6, correction),
                           theme = coalesce($7, theme),
-                          mode = coalesce($8, mode) WHERE id = $1`,
-        [request.userId, rhythm, think, calm, rest, correction, theme, mode].map((value) => value ?? null),
+                          mode = coalesce($8, mode),
+                          default_language = coalesce($9, default_language) WHERE id = $1`,
+        [request.userId, rhythm, think, calm, rest, correction, theme, mode, defaultLanguage].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

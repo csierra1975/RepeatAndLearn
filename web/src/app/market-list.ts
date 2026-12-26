@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { KINDS, LEVELS, Market, MarketBook, MarketSort, Session, errorMessage } from './api';
 import { levelName } from './book-name';
@@ -33,7 +33,7 @@ import { Stars, oneDecimal } from './stars';
         <ul class="books">
           @for (book of list; track book.id) {
             <li>
-              <a class="market-card" [routerLink]="['/market', book.id]">
+              <a class="market-card" [routerLink]="['/market', book.id]" [queryParams]="{ idioma: session.libraryQuery(language()) }">
                 <span class="badges"><span class="badge">{{ kindName(book) }}</span><span class="badge">{{ levelName(book.level) }}</span></span>
                 <strong class="book-title">{{ book.title }}</strong>
                 <span>{{ book.description }}</span>
@@ -51,7 +51,7 @@ import { Stars, oneDecimal } from './stars';
           }
         </ul>
         @if (!list.length) {
-          <p class="callout">{{ filtered() ? 'No hay ninguna lista así. Prueba con otra búsqueda.' : 'Todavía no hay listas publicadas. Puedes publicar una de las tuyas desde su página.' }}</p>
+          <p class="callout">{{ filtered() ? 'No hay ninguna lista así. Prueba con otra búsqueda.' : 'Todavía no hay listas publicadas en ' + session.languageName(language()).toLowerCase() + '. Puedes publicar una de las tuyas desde su página.' }}</p>
         }
         @if (more()) { <button type="button" class="start" [disabled]="busy()" (click)="load(true)">Ver más</button> }
       }
@@ -59,7 +59,9 @@ import { Stars, oneDecimal } from './stars';
   `,
 })
 export class MarketList {
-  private readonly session = inject(Session);
+  protected readonly session = inject(Session);
+  /** Only the lists that have this language. */
+  readonly language = input.required<string>();
   private readonly market = inject(Market);
   protected readonly kinds = KINDS;
   protected readonly levels = LEVELS;
@@ -77,7 +79,10 @@ export class MarketList {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.typing));
-    void this.load();
+    effect(() => {
+      this.language();
+      untracked(() => void this.load());
+    });
   }
 
   protected search(q: string) {
@@ -100,7 +105,7 @@ export class MarketList {
     this.busy.set(true);
     this.error.set('');
     try {
-      const found = await this.market.list({ ...this.filters, page });
+      const found = await this.market.list({ ...this.filters, language: this.language(), page });
       if (asked !== this.asked) return;
       this.page = page;
       this.books.update((books) => (next ? [...(books ?? []), ...found.books] : found.books));

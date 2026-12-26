@@ -31,7 +31,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
   template: `
     <div class="page">
       <nav class="row between">
-        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">Volver a la biblioteca</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null, idioma: session.libraryQuery(session.libraryLanguage(idioma())) }">Volver a la biblioteca</a>
         @if (book(); as current) {
           <div class="row">
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
@@ -65,7 +65,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
         @if (current.copied) {
           <app-book-update [book]="current" (answered)="reloadAll()" />
           <div class="row">
-            <a class="button primary" [routerLink]="['/libros', current.id, 'elegir']">Practicar</a>
+            <a class="button primary" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="{ idioma: idioma() }">Practicar</a>
             @if (current.published) { <a class="button" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
           </div>
         } @else if (!current.standard) {
@@ -303,6 +303,8 @@ export class BookPage implements OnInit {
   private leaving?: (leave: boolean) => void;
   protected removed = false;
   readonly id = input.required<string>();
+  /** The language chosen in the Biblioteca, to go back to it. */
+  readonly idioma = input<string>();
   protected readonly levels: Level[] = LEVELS;
   protected readonly pageSizes = PAGE_SIZES;
   private readonly market = viewChild(BookMarket);

@@ -12,10 +12,13 @@ import { LibraryAsk } from './library-ask';
   template: `
     <p role="alert" class="error">{{ error() }}</p>
     @if (list(); as all) {
+      @if (!market() && all.length && !here().length) {
+        <p class="hint">No tienes actividades en {{ languageName() }}. Elige otro idioma o añade alguna desde Market.</p>
+      }
       @if (!market() && !all.length) {
         <p class="callout">Una actividad es un conjunto de ejercicios: huecos, unir con líneas, dictados, contestar en voz alta… Todavía no tienes ninguna: añade alguna desde Market o crea la tuya con un fichero JSON.</p>
       }
-      @if (market() && !ready().length && !shared().length) { <p class="hint">No hay actividades en el market para tu idioma.</p> }
+      @if (market() && !here().length) { <p class="hint">Todavía no hay actividades en {{ languageName() }} en el market.</p> }
       @if (levels().length > 2) {
         <div class="tabs" role="group" aria-label="Nivel">
           @for (one of levels(); track one) {
@@ -107,6 +110,9 @@ import { LibraryAsk } from './library-ask';
 })
 export class ActivityList {
   readonly market = input(false);
+  /** Only the activities in this language. */
+  readonly language = input.required<string>();
+  protected readonly languageName = computed(() => this.session.languageName(this.language()).toLowerCase());
   protected readonly session = inject(Session);
   private readonly activities = inject(Activities);
   private readonly ask = viewChild.required(LibraryAsk);
@@ -117,18 +123,19 @@ export class ActivityList {
   protected readonly list = signal<ActivitySummary[] | null>(null);
   protected readonly error = signal('');
   protected readonly level = signal('');
+  private readonly hereReady = computed(() => this.ready().filter((one) => one.language === this.language()));
+  private readonly hereShared = computed(() => this.shared().filter((one) => one.language === this.language()));
+  private readonly hereOwn = computed(() => this.list()?.filter((one) => one.language === this.language()) ?? []);
+  protected readonly here = computed<{ level: string }[]>(() => (this.market() ? [...this.hereReady(), ...this.hereShared()] : this.hereOwn()));
   /** Only the levels there is something of. */
-  protected readonly levels = computed(() => {
-    const here: { level: string }[] = this.market() ? [...this.ready(), ...this.shared()] : (this.list() ?? []);
-    return ['', ...ACTIVITY_LEVELS.filter((level) => here.some((one) => one.level === level))];
-  });
+  protected readonly levels = computed(() => ['', ...ACTIVITY_LEVELS.filter((level) => this.here().some((one) => one.level === level))]);
   /** The level chosen, unless there is nothing of it on this side. */
   protected readonly chosen = computed(() => (this.levels().includes(this.level()) ? this.level() : ''));
-  protected readonly shown = computed(() => this.list()?.filter((one) => !this.chosen() || one.level === this.chosen()) ?? []);
-  protected readonly shownReady = computed(() => this.ready().filter((one) => !this.chosen() || one.level === this.chosen()));
+  protected readonly shown = computed(() => this.hereOwn().filter((one) => !this.chosen() || one.level === this.chosen()));
+  protected readonly shownReady = computed(() => this.hereReady().filter((one) => !this.chosen() || one.level === this.chosen()));
 
   protected readonly shared = signal<SharedActivity[]>([]);
-  protected readonly shownShared = computed(() => this.shared().filter((one) => !this.chosen() || one.level === this.chosen()));
+  protected readonly shownShared = computed(() => this.hereShared().filter((one) => !this.chosen() || one.level === this.chosen()));
   protected readonly reporting = signal<SharedActivity | null>(null);
   protected readonly problem = signal('');
   protected readonly notice = signal('');

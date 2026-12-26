@@ -11,7 +11,7 @@ import { LibraryAsk } from '../library-ask';
   template: `
     <div class="page act book-page" [attr.data-color]="activity()?.color">
       @if (aprendizaje()) { <a class="button go-back" [routerLink]="['/aprendizajes', aprendizaje()]">Volver al aprendizaje</a> }
-      @else { <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'actividades' }">Volver a las actividades</a> }
+      @else { <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'actividades', idioma: back() }">Volver a las actividades</a> }
       <p role="alert" class="error">{{ error() }}</p>
       @if (activity(); as one) {
         <article class="book-card" aria-labelledby="activity-name">
@@ -107,6 +107,8 @@ export class ActivityPage implements OnInit {
   protected readonly problem = signal('');
   protected readonly busy = signal(false);
   protected readonly able = computed(() => this.activity()?.exercises.filter(({ problem }) => !problem) ?? []);
+  /** The Biblioteca is opened again in the language of the activity, where it is. */
+  protected readonly back = computed(() => this.session.libraryQuery(this.activity()?.language ?? this.session.profile()!.defaultLanguage));
   protected readonly done = computed(() => this.able().filter(({ mark }) => mark).length);
   /** The number of the first exercise without doing, as it is seen in the list; 0 when there is none. */
   protected readonly left = computed(() => (this.activity()?.exercises.findIndex(({ mark, problem }) => !mark && !problem) ?? -1) + 1);
@@ -170,7 +172,7 @@ export class ActivityPage implements OnInit {
     this.problem.set('');
     try {
       await this.activities.remove(this.id());
-      await this.router.navigateByUrl('/libros?ver=actividades');
+      await this.router.navigate(['/libros'], { queryParams: { ver: 'actividades', idioma: this.back() } });
     } catch (error) {
       this.problem.set(errorMessage(error));
     } finally {

@@ -1,6 +1,6 @@
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { CardWord, bare, nearest } from './card-words';
-import { CardDrawing, Cards } from './cards-api';
+import { CardDrawing } from './cards-api';
 
 /** What each word shows on the drawing: its name, its number, only a point to press, or nothing. */
 export type Marks = 'names' | 'numbers' | 'points';
@@ -27,7 +27,7 @@ const ROOM = 580;
       @for (word of drawing().words; track word.key; let i = $index) {
         <button type="button" [class]="'mark ' + (states()[word.key] ?? '')" [class.on]="word.key === chosen()"
           [class.left]="word.side === 'L'" [class.right]="word.side === 'R'" [style.--x.%]="place(word)[0]" [style.--y.%]="place(word)[1]"
-          [attr.lang]="showsName(word) ? cards.to() : null" [attr.aria-label]="showsName(word) ? null : (marks() === 'points' ? 'Punto ' : 'Palabra ') + (i + 1)"
+          [attr.lang]="showsName(word) ? lang() : null" [attr.aria-label]="showsName(word) ? null : (marks() === 'points' ? 'Punto ' : 'Palabra ') + (i + 1)"
           (click)="$event.stopPropagation(); choose.emit(word)">
           @if (showsName(word)) { {{ short(word.text) }} } @else if (marks() === 'numbers') { {{ i + 1 }} }
         </button>
@@ -36,8 +36,9 @@ const ROOM = 580;
   `,
 })
 export class CardPicture {
-  protected readonly cards = inject(Cards);
   readonly drawing = input.required<CardDrawing>();
+  /** The language of the words. */
+  readonly lang = input.required<string>();
   readonly name = input.required<string>();
   readonly marks = input<Marks>('names');
   readonly chosen = input<string | null>(null);
@@ -53,7 +54,7 @@ export class CardPicture {
     return this.sides() && this.marks() !== 'names' && width > ROOM ? [x + (width - ROOM) / 2, y, ROOM, height] : [x, y, width, height];
   });
   protected readonly image = computed(() => `fichas/${this.drawing().id}.svg#svgView(viewBox(${this.box().join(',')}))`);
-  protected short = (text: string) => bare(text, this.cards.to());
+  protected short = (text: string) => bare(text, this.lang());
   protected showsName = (word: CardWord) => this.marks() === 'names' || word.key in this.states();
   protected lead = ({ tag, at }: CardWord) => `M${tag}L${at}`;
 

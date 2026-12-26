@@ -1,5 +1,6 @@
-import { Component, computed, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, input } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Session } from './api';
 
 const TABS = [
   { id: 'frases', name: 'Frases' },
@@ -8,14 +9,14 @@ const TABS = [
   { id: 'fichas', name: 'Fichas' },
 ];
 
-/** The address of a part of the library, of the person or of the market. */
+/** The address of a part of the library, of the person or of the market. The language chosen stays in it. */
 function address(part: string, market: boolean) {
-  if (part === 'fichas') return { link: '/fichas', query: { de: market ? 'market' : null } };
+  if (part === 'fichas') return { link: '/fichas', query: { ver: null, de: market ? 'market' : null } };
   if (part === 'frases') return { link: '/libros', query: { ver: market ? 'market' : null, de: null } };
   return { link: '/libros', query: { ver: part, de: market ? 'market' : null } };
 }
 
-/** The top of the library: the four kinds of things it holds and whose they are. */
+/** The top of the library: the four kinds of things it holds, whose they are and in which language. */
 @Component({
   selector: 'app-library-tabs',
   imports: [RouterLink],
@@ -25,16 +26,24 @@ function address(part: string, market: boolean) {
       <nav class="tabs owners" aria-label="De quién son">
         @for (owner of owners(); track owner.name) {
           <a class="button chip" [class.on]="owner.on" [attr.aria-current]="owner.on ? 'page' : null" [routerLink]="owner.link"
-            [queryParams]="owner.query">{{ owner.name }}</a>
+            [queryParams]="owner.query" queryParamsHandling="merge">{{ owner.name }}</a>
         }
       </nav>
     </div>
     <nav class="tabs library-tabs" aria-label="Partes de la biblioteca">
       @for (tab of tabs(); track tab.id) {
         <a class="button chip" [class.on]="current() === tab.id" [attr.aria-current]="current() === tab.id ? 'page' : null"
-          [routerLink]="tab.link" [queryParams]="tab.query">{{ tab.name }}</a>
+          [routerLink]="tab.link" [queryParams]="tab.query" queryParamsHandling="merge">{{ tab.name }}</a>
       }
     </nav>
+    <label class="inline start">
+      <span>Idioma</span>
+      <select (change)="choose($any($event.target).value)">
+        @for (option of session.targets(); track option.code) {
+          <option [value]="option.code" [selected]="option.code === language()">{{ option.name }}</option>
+        }
+      </select>
+    </label>
   `,
   styles: `:host { display: contents; }
     /* Also on phones, whose they are stays at the right of the title. */
@@ -45,7 +54,11 @@ function address(part: string, market: boolean) {
     .library-tabs a.chip { min-width: 0; padding: 0 2px; font-size: clamp(0.7rem, 3.05vw, 1rem); white-space: nowrap; }`,
 })
 export class LibraryTabs {
+  protected readonly session = inject(Session);
+  private readonly router = inject(Router);
   readonly current = input.required<string>();
+  /** The language things are shown in. */
+  readonly language = input.required<string>();
   /** Whether what is shown is the market. */
   readonly market = input(false);
   protected readonly owners = computed(() =>
@@ -54,4 +67,8 @@ export class LibraryTabs {
     })),
   );
   protected readonly tabs = computed(() => TABS.map((tab) => ({ ...tab, ...address(tab.id, this.market()) })));
+
+  protected choose(language: string) {
+    void this.router.navigate([], { queryParams: { idioma: this.session.libraryQuery(language) }, queryParamsHandling: 'merge', replaceUrl: true });
+  }
 }
