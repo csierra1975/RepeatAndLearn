@@ -83,14 +83,10 @@ import { TodayReview } from '../today-review';
           }
         </section>
 
-        <section class="row between panel">
-          <div>
-            <h2>Biblioteca</h2>
-            <p class="hint">{{ mine.length === 1 ? '1 lista de frases tuya' : mine.length + ' listas de frases tuyas' }} y {{ situations().length }} situaciones</p>
-            @if (changed(mine); as total) { <p><span class="badge warn">{{ total === 1 ? '1 lista del market tiene cambios' : total + ' listas del market tienen cambios' }}</span></p> }
-          </div>
-          <a class="button" routerLink="/libros">Ver la biblioteca</a>
-        </section>
+        <!-- The library is in the menu; only news from the market is worth saying here. -->
+        @if (changed(mine); as total) {
+          <a class="badge warn" routerLink="/libros">{{ total === 1 ? '1 lista del market tiene cambios' : total + ' listas del market tienen cambios' }}</a>
+        }
       }
     </div>
 
@@ -112,7 +108,6 @@ export class LibraryPage {
   private readonly router = inject(Router);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('first');
   protected readonly books = signal<Book[] | null>(null);
-  protected readonly situations = signal<Book[]>([]);
   protected readonly courses = signal<Course[]>([]);
   protected readonly notebook = signal<Summary | null>(null);
   private readonly progress = signal<CourseProgress[]>([]);
@@ -136,7 +131,6 @@ export class LibraryPage {
       ([mine, situations, courses, progress, notebook]) => {
         this.last.set(this.whereLeft([...mine, ...situations], courses));
         this.books.set(mine);
-        this.situations.set(situations);
         this.courses.set(courses);
         this.progress.set(progress);
         this.notebook.set(notebook);
