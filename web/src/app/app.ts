@@ -31,7 +31,7 @@ function focusTitle() {
   selector: 'app-root',
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
-    @if (session.profile()) { <app-nav /> }
+    @if (session.profile() && nav()) { <app-nav /> }
     <main id="contenido" tabindex="-1"><router-outlet /></main>
     @if (footer()) { <app-footer /> }
   `,
@@ -41,6 +41,8 @@ export class App {
   protected readonly session = inject(Session);
   /** Not while practising, where it would only distract, nor before there is a page above it. */
   protected readonly footer = signal(false);
+  /** Not where there is only one thing to decide. */
+  protected readonly nav = signal(false);
   private path = '';
 
   constructor() {
@@ -49,6 +51,7 @@ export class App {
       let route = this.router.routerState.snapshot.root;
       while (route.firstChild) route = route.firstChild;
       this.footer.set(route.data['footer'] !== false);
+      this.nav.set(route.data['nav'] !== false);
       // The footer is at the bottom, so another page would open already scrolled. Going back is left to the browser.
       const path = event.urlAfterRedirects.split(/[?#]/)[0]!;
       const back = this.router.currentNavigation()?.trigger === 'popstate';

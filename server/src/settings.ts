@@ -23,6 +23,11 @@ export async function newAccountDays(db: Db | Tx): Promise<number> {
   return typeof value === 'number' ? value : 0;
 }
 
+/** Whether people can connect AI assistants. Off until the superadministrator turns it on. */
+export async function assistantsAllowed(db: Db | Tx): Promise<boolean> {
+  return (await readSetting(db, 'assistants')) === true;
+}
+
 export async function maxBooks(db: Db | Tx): Promise<number> {
   const value = await readSetting(db, 'max-books');
   return typeof value === 'number' ? value : MAX_BOOKS;

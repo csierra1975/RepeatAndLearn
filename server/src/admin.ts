@@ -4,7 +4,7 @@ import type { Db, Tx } from './db.js';
 import { AppError } from './errors.js';
 import { cleanText } from './format.js';
 import { record } from './moderation-records.js';
-import { maxBooks, newAccountDays, saveSetting } from './settings.js';
+import { assistantsAllowed, maxBooks, newAccountDays, saveSetting } from './settings.js';
 
 const PAGE = 30;
 
@@ -131,10 +131,10 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
   // How the app is set up, besides the filter of the phrases.
   app.get('/api/admin/settings', async (request) => {
     await needSuperadmin(request.userId);
-    return { maxBooks: await maxBooks(db), newAccountDays: await newAccountDays(db) };
+    return { maxBooks: await maxBooks(db), newAccountDays: await newAccountDays(db), assistants: await assistantsAllowed(db) };
   });
 
-  app.put<{ Body: { maxBooks: number; newAccountDays?: number } }>(
+  app.put<{ Body: { maxBooks: number; newAccountDays?: number; assistants?: boolean } }>(
     '/api/admin/settings',
     {
       schema: {
@@ -145,6 +145,7 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
           properties: {
             maxBooks: { type: 'integer', minimum: 1, maximum: 1000 },
             newAccountDays: { type: 'integer', minimum: 0, maximum: 90 },
+            assistants: { type: 'boolean' },
           },
         },
       },
@@ -160,6 +161,11 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       if (days !== undefined && days !== (await newAccountDays(db))) {
         await saveSetting(db, 'new-account-days', days);
         await record(db, request.userId, 'new-account-days', { detail: String(days) });
+      }
+      const { assistants } = request.body;
+      if (assistants !== undefined && assistants !== (await assistantsAllowed(db))) {
+        await saveSetting(db, 'assistants', assistants);
+        await record(db, request.userId, assistants ? 'assistants-on' : 'assistants-off');
       }
       reply.code(204);
     },

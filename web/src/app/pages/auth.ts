@@ -1,5 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 
 @Component({
@@ -28,6 +28,7 @@ import { Session, errorMessage } from '../api';
         <button type="button" class="link back" (click)="codeToken.set(''); error.set('')">Volver</button>
       } @else {
         <h1>{{ creating() ? 'Crear cuenta' : 'Entrar' }}</h1>
+        @if (back !== '/') { <p class="callout">Entra en tu cuenta para conectar tu asistente.</p> }
         <p>Aprende idiomas repitiendo frases en voz alta, con gramática, un cuaderno para tus dudas y vocabulario, y estadísticas de tu progreso.</p>
         <form (submit)="submit($event)" class="stack">
           <label class="field">
@@ -80,6 +81,10 @@ import { Session, errorMessage } from '../api';
 export class AuthPage {
   protected readonly session = inject(Session);
   private readonly router = inject(Router);
+  /** Only the page to connect an assistant sends people here to come back; any other address is not followed. */
+  protected readonly back = (inject(ActivatedRoute).snapshot.queryParamMap.get('volver') ?? '').startsWith('/conectar?')
+    ? inject(ActivatedRoute).snapshot.queryParamMap.get('volver')!
+    : '/';
   protected readonly creating = signal(false);
   /** Where the link to finish creating the account has been sent. */
   protected readonly sentTo = signal('');
@@ -104,7 +109,7 @@ export class AuthPage {
     this.error.set('');
     try {
       await this.session.signInWithCode(this.codeToken(), code);
-      await this.router.navigateByUrl('/');
+      await this.router.navigateByUrl(this.back);
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {
@@ -128,7 +133,7 @@ export class AuthPage {
       }
       const token = await this.session.signIn(email, password, remember);
       if (token) this.codeToken.set(token);
-      else await this.router.navigateByUrl('/');
+      else await this.router.navigateByUrl(this.back);
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {

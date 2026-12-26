@@ -638,6 +638,8 @@ export interface Settings {
   maxBooks: number;
   /** Days an account must have before it publishes or reviews. */
   newAccountDays: number;
+  /** Whether people can connect AI assistants. */
+  assistants: boolean;
 }
 
 /** A line of the history of the administration. */

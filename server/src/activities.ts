@@ -50,6 +50,14 @@ const readyMade = new Map(
     .map((name) => [name.replace(/\.json$/, ''), parseActivity(readFileSync(new URL(name, folder), 'utf8'))] as const)
     .sort(([a, one], [b, other]) => one.details.level.localeCompare(other.details.level) || a.localeCompare(b)),
 );
+/** One exercise of each type, to show how they are written. */
+export const exampleExercises = () => {
+  const found = new Map<string, Exercise>();
+  for (const { exercises } of readyMade.values()) {
+    for (const kept of exercises) if ('exercise' in kept && !found.has(kept.exercise.type)) found.set(kept.exercise.type, kept.exercise);
+  }
+  return [...found.values()];
+};
 /** Their explanations are only in Spanish. */
 const READY_LANGUAGE = 'es';
 

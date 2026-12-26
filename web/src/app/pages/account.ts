@@ -2,12 +2,13 @@ import { Component, ElementRef, afterNextRender, inject, signal, viewChild } fro
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AccountTabs } from '../account-tabs';
 import { Session, errorMessage } from '../api';
+import { ConnectedAssistants } from '../assistants';
 import { Look, MODES, THEMES } from '../look';
 
 type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
 
 @Component({
-  imports: [AccountTabs, RouterLink],
+  imports: [AccountTabs, ConnectedAssistants, RouterLink],
   styles: `.nick { font-size: 1.2rem; overflow-wrap: anywhere; }`,
   template: `
     <div class="page narrow-page">
@@ -95,6 +96,8 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         @if (renamed() && back) { <a class="button start" [routerLink]="back">Volver a lo que estabas haciendo</a> }
         <p role="alert" class="error">{{ errorIn('name') }}</p>
       </section>
+
+      <app-connected-assistants />
 
       <form class="panel stack" (submit)="change($event)" aria-labelledby="password-title">
         <h2 id="password-title">Cambiar la contraseña</h2>

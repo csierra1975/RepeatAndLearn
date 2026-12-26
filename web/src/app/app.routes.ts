@@ -7,6 +7,12 @@ const signedIn: CanActivateFn = async () => {
   return (await inject(Session).load()) || router.parseUrl('/entrar');
 };
 
+/** Comes from an assistant: whoever has to sign in returns here afterwards. */
+const connecting: CanActivateFn = async (_route, { url }) => {
+  const router = inject(Router);
+  return (await inject(Session).load()) || router.createUrlTree(['/entrar'], { queryParams: { volver: url } });
+};
+
 const grammar: CanActivateFn = async () => {
   const session = inject(Session);
   const router = inject(Router);
@@ -43,6 +49,13 @@ export const routes: Routes = [
     path: 'confirmar',
     title: 'Confirmar la cuenta · RepeatAndLearn',
     loadComponent: () => import('./pages/confirm').then((m) => m.ConfirmPage),
+  },
+  {
+    path: 'conectar',
+    data: { footer: false, nav: false },
+    title: 'Conectar un asistente · RepeatAndLearn',
+    canActivate: [connecting],
+    loadComponent: () => import('./pages/connect').then((m) => m.ConnectPage),
   },
   {
     path: 'olvidada',

@@ -433,6 +433,42 @@ CREATE TABLE IF NOT EXISTS activity_marks (
   total int NOT NULL,
   PRIMARY KEY (activity_id, exercise)
 );
+-- AI assistants. Each program registers itself before asking a person for access.
+CREATE TABLE IF NOT EXISTS assistant_clients (
+  id text PRIMARY KEY,
+  name text NOT NULL,
+  redirect_uris text[] NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+-- What a person has accepted, until the program changes it for its keys. Used once.
+CREATE TABLE IF NOT EXISTS assistant_codes (
+  code_hash text PRIMARY KEY,
+  client_id text NOT NULL REFERENCES assistant_clients ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  redirect_uri text NOT NULL,
+  challenge text NOT NULL,
+  can_create boolean NOT NULL,
+  expires_at timestamptz NOT NULL
+);
+-- An assistant connected to an account.
+CREATE TABLE IF NOT EXISTS assistants (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  client_id text NOT NULL REFERENCES assistant_clients ON DELETE CASCADE,
+  can_create boolean NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  last_used_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS assistants_user ON assistants (user_id);
+-- Its keys, only as fingerprints: one to work with, which lasts little, and one to ask for the next.
+CREATE TABLE IF NOT EXISTS assistant_tokens (
+  token_hash text PRIMARY KEY,
+  assistant_id uuid NOT NULL REFERENCES assistants ON DELETE CASCADE,
+  refresh boolean NOT NULL,
+  expires_at timestamptz NOT NULL,
+  used_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS assistant_tokens_assistant ON assistant_tokens (assistant_id);
 `;
 
 export type Db = pg.Pool;

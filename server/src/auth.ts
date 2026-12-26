@@ -23,6 +23,32 @@ const THEMES = ['entrenador', 'cuaderno', 'pista'];
 const MODES = ['dia', 'noche', 'auto'];
 const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
 
+/** Carries a ticket. Of no use from outside: tickets are made and spent inside the server. */
+export const TICKET_HEADER = 'x-acting-ticket';
+
+/**
+ * Lets the server call its own routes for a person who has no session there: what an assistant does goes
+ * through the same checks as the web. Each ticket is a secret that lasts for one call.
+ */
+export function actingTickets() {
+  const people = new Map<string, string>();
+  return {
+    issue(userId: string) {
+      const ticket = randomBytes(32).toString('base64url');
+      people.set(ticket, userId);
+      return ticket;
+    },
+    redeem(ticket: string | string[] | undefined) {
+      if (typeof ticket !== 'string') return undefined;
+      const userId = people.get(ticket);
+      people.delete(ticket);
+      return userId;
+    },
+  };
+}
+
+export type ActingTickets = ReturnType<typeof actingTickets>;
+
 declare module 'fastify' {
   interface FastifyRequest {
     userId: string;
@@ -31,7 +57,7 @@ declare module 'fastify' {
   }
 }
 
-const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
+export const hashToken = (token: string) => createHash('sha256').update(token).digest('hex');
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
 const credentials = {
@@ -73,9 +99,10 @@ export interface AuthOptions {
   appUrl: string;
   admins: Administrators;
   filter: PhraseFilter;
+  tickets: ActingTickets;
 }
 
-export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins, filter }: AuthOptions) {
+export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer, appUrl, admins, filter, tickets }: AuthOptions) {
   const tooMany = `Demasiados intentos. Espera ${LOCK_MINUTES} minutos.`;
   const tooManyMails = 'Has pedido demasiados correos. Espera una hora y vuelve a intentarlo.';
   // Wrong passwords: for one account, for all those tried from one place, and once inside.
@@ -142,6 +169,11 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   // as it was written: «/%61pi/me» is also «/api/me».
   app.addHook('onRequest', async (request: FastifyRequest, reply) => {
     if (!request.routeOptions.url?.startsWith('/api/') || request.routeOptions.config.public) return;
+    const acting = tickets.redeem(request.headers[TICKET_HEADER]);
+    if (acting) {
+      request.userId = acting;
+      return;
+    }
     const token = request.cookies[COOKIE];
     if (token) {
       const { rows } = await db.query(
@@ -358,6 +390,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
       await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [rows[0].user_id, hash]);
       await db.query('DELETE FROM sessions WHERE user_id = $1', [rows[0].user_id]);
+      // Whoever knew the old password could have connected an assistant of their own.
+      await db.query('DELETE FROM assistants WHERE user_id = $1', [rows[0].user_id]);
+      await db.query('DELETE FROM assistant_codes WHERE user_id = $1', [rows[0].user_id]);
       await db.query('DELETE FROM login_codes WHERE user_id = $1', [rows[0].user_id]);
       reply.code(204);
     },
@@ -441,6 +476,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
         const hash = await argon2.hash(password, { type: argon2.argon2id });
         await db.query('UPDATE users SET password_hash = $2 WHERE id = $1', [request.userId, hash]);
         await db.query('DELETE FROM sessions WHERE user_id = $1', [request.userId]);
+        await db.query('DELETE FROM assistants WHERE user_id = $1', [request.userId]);
+        await db.query('DELETE FROM assistant_codes WHERE user_id = $1', [request.userId]);
         await db.query('DELETE FROM password_resets WHERE user_id = $1', [request.userId]);
         await db.query('DELETE FROM login_codes WHERE user_id = $1', [request.userId]);
         await startSession(reply, request.userId, request.remember);

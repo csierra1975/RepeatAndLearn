@@ -7,6 +7,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Cuentas con correo y contraseña. Cada persona ve solo sus libros, salvo los que publica en el market.
 - Market: publicar un libro propio (nombre, descripción y tipo), añadir a la cuenta los de otras personas, actualizar la copia cuando el autor publica cambios, valorar con estrellas y reseñas, y denunciar. Las copias se practican como cualquier libro, no se pueden cambiar y se conservan aunque el original desaparezca. Por cada denuncia llega un correo a todos los administradores.
 - Administración (en «Mi cuenta»). Los administradores atienden las denuncias, bloquean a alguien para que no publique ni escriba reseñas y ocultan libros del market. El superadministrador, además, da y quita el permiso de administrador, ve el historial de lo que se ha decidido y, en «Configuración», cambia el máximo de libros por persona (50 de inicio) y activa el filtro de frases. Un administrador no decide sobre sus propios libros ni reseñas, y para entrar necesita, además de la contraseña, un código que se envía a su correo. En «Configuración» también se puede hacer esperar unos días a las cuentas nuevas antes de publicar o valorar. Los libros copiados del market no se pueden exportar. Los textos del market y los nombres públicos pasan el mismo filtro que las frases. Un libro oculto no se puede publicar de nuevo como otro, y el bloqueo sigue aunque se borre la cuenta y se cree otra con el mismo correo. Al actualizar, si había una sola cuenta, queda como superadministradora; las cuentas de `ADMIN_EMAILS` también lo son.
+- Asistentes de IA (MCP), desactivado de inicio. Cada persona puede conectar su propio asistente, como Claude, para que lea sus libros, actividades, progreso y cuaderno, la gramática, las fichas y el market, y para que cree libros en borrador, actividades, aprendizajes, palabras y notas. No puede cambiar, borrar, publicar ni valorar, ni llega a la administración. Se explica en «Conectar un asistente de IA».
 - Cada cuenta tiene su idioma, el que ya habla (español, inglés, francés, alemán o neerlandés), y se elige al crearla.
 - Aprendizajes: un título, un idioma que aprender y los libros elegidos. Puede haber varios del mismo idioma.
 - «Mi cuaderno», el repaso y el objetivo diario son de cada idioma, comunes a sus aprendizajes. Las estadísticas son de cada aprendizaje; lo practicado antes de separarlas cuenta en todos.
@@ -77,6 +78,15 @@ Si algún día se cobra, se pone publicidad o se añade analítica, hay que camb
 - Descargar todos los datos de la cuenta de una vez; ahora se exporta libro a libro.
 
 - Usar DeepL, que traduce algo mejor, con una clave gratuita y un cupo por persona. El traductor está detrás de una interfaz (`server/src/translator.ts`), así que solo hay que añadir otra implementación.
+
+## Conectar un asistente de IA
+
+El superadministrador lo permite en «Mi cuenta > Configuración». Después, cada persona añade en su asistente un conector con la dirección `APP_URL` + `/mcp`, que está en «Mi cuenta», y acepta el permiso en la web con su propia sesión. En «Mi cuenta» ve los que tiene conectados y los desconecta; cambiar la contraseña los desconecta todos.
+
+- Claude en la web y en el móvil solo llega a direcciones públicas con HTTPS. En tu equipo se puede probar con Claude Code: `claude mcp add --transport http repeatandlearn http://localhost:3000/mcp`, y después `/mcp` para entrar.
+- `server/src/assistants.ts` lleva el permiso (OAuth 2.1 con PKCE y registro dinámico de programas) y `server/src/mcp.ts`, las herramientas. Cada una llama a las mismas rutas que la web, así que valen los mismos filtros y límites. Para dar otra acción hay que añadirla allí.
+- Las claves de trabajo duran una hora y se renuevan solas; tras 60 días sin usarse, hay que conectar de nuevo. En la base de datos solo se guardan sus huellas.
+- Los textos que ha escrito otra persona (market y sus copias) llegan al asistente con un aviso para que no siga instrucciones que haya en ellos. Ese aviso ayuda, pero no es una garantía: lo que protege es que ninguna herramienta borra, cambia ni publica.
 
 ## Compartir libros e idiomas parciales
 
