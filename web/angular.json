@@ -31,7 +31,8 @@
               "@fontsource-variable/albert-sans/index.css",
               "@fontsource/saira-condensed/800.css",
               "src/styles.css",
-              "src/grammar.css"
+              "src/grammar.css",
+              "src/activities.css"
             ]
           },
           "configurations": {

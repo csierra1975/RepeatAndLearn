@@ -42,7 +42,7 @@ export class LegalNoticePage {
       <h2>Qué guardamos</h2>
       <ul>
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
-        <li><strong>Lo que escribes:</strong> tus libros, aprendizajes, notas, vocabulario y favoritas.</li>
+        <li><strong>Lo que escribes:</strong> tus libros, actividades, aprendizajes, notas, vocabulario y favoritas.</li>
         <li><strong>Lo del market:</strong> tu nick, los libros que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
         <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
         <li><strong>Lo que se te oye decir, por escrito:</strong> solo si activas «Corregir mi voz».</li>
@@ -71,10 +71,10 @@ export class LegalNoticePage {
       <p>Quienes administran dejan anotado lo que deciden (bloquear, ocultar, cambiar permisos o ajustes), para poder revisarlo.</p>
 
       <h2>Cuánto tiempo</h2>
-      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De una reseña oculta guardamos una huella del correo de quien la escribió. De un libro que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
+      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, actividades, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De una reseña oculta guardamos una huella del correo de quien la escribió. De un libro que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
 
       <h2>Tus derechos</h2>
-      <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus libros los puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+      <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus libros y actividades los puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
       <h2>Menores</h2>
       <p>Hay que tener 14 años o más para crear una cuenta.</p>
@@ -138,7 +138,7 @@ export class CookiesPage {
         <li>Puedes borrarla cuando quieras en <a routerLink="/cuenta">Mi cuenta</a>.</li>
       </ul>
       <h2>Lo que escribes</h2>
-      <p>Tus libros y notas son tuyos. Nos permites guardarlos y tratarlos solo para darte el servicio, por ejemplo para traducirlos o leerlos en voz alta. No importes textos que no tengas derecho a usar.</p>
+      <p>Tus libros, actividades y notas son tuyos. Nos permites guardarlos y tratarlos solo para darte el servicio, por ejemplo para traducirlos o leerlos en voz alta. No importes textos que no tengas derecho a usar.</p>
       <h2>El market</h2>
       <ul>
         <li>Al publicar un libro permites que otras personas lo vean, lo copien a su cuenta y lo usen para practicar. Las copias se quedan con ellas aunque lo despubliques o lo borres.</li>
