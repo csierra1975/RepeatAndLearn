@@ -26,7 +26,7 @@ const ROOM = 580;
       </svg>
       @for (word of drawing().words; track word.key; let i = $index) {
         <button type="button" [class]="'mark ' + (states()[word.key] ?? '')" [class.on]="word.key === chosen()"
-          [class.left]="word.side === 'L'" [class.right]="word.side === 'R'" [style.left.%]="place(word)[0]" [style.top.%]="place(word)[1]"
+          [class.left]="word.side === 'L'" [class.right]="word.side === 'R'" [style.--x.%]="place(word)[0]" [style.--y.%]="place(word)[1]"
           [attr.lang]="showsName(word) ? cards.to() : null" [attr.aria-label]="showsName(word) ? null : (marks() === 'points' ? 'Punto ' : 'Palabra ') + (i + 1)"
           (click)="$event.stopPropagation(); choose.emit(word)">
           @if (showsName(word)) { {{ short(word.text) }} } @else if (marks() === 'numbers') { {{ i + 1 }} }

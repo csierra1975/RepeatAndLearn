@@ -24,7 +24,7 @@
 .picture svg circle.on { fill: #ffc94d; stroke: #10231f; stroke-width: 2.4; }
 /* Always the colours of the day, like the drawing. */
 :root[data-theme] .picture button.mark {
-  position: absolute; translate: -50% -50%; min-height: 0; padding: 0.3em 0.62em; border: 1.5px solid #0f4a3f; border-radius: 2em;
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; min-height: 0; padding: 0.3em 0.62em; border: 1.5px solid #0f4a3f; border-radius: 2em;
   background: #fff; color: #10231f; box-shadow: none; font-size: clamp(11px, 2.05cqw, 17px); line-height: 1.15; font-weight: 700; white-space: nowrap;
 }
 :root[data-theme] .picture.sides button.mark { font-size: clamp(11px, 2.35cqw, 18px); }
@@ -35,6 +35,9 @@
 :root[data-theme] .picture.numbers button.mark { width: 2em; height: 2em; padding: 0; font-size: clamp(10px, 2.4cqw, 15px); }
 :root[data-theme] .picture.points button.mark { translate: -50% -50%; width: 14px; height: 14px; padding: 0; border: 2px solid #10231f; background: rgb(255 255 255 / 0.85); }
 :root[data-theme] .picture.points button.mark:is(.good, .bad) { z-index: 1; width: auto; height: auto; padding: 0.3em 0.62em; border-width: 2.5px; font-size: clamp(14px, 2.4cqw, 18px); }
+/* Moved as much of their own size as they are across the drawing, so that they never stick out of it. */
+:root[data-theme] .picture.numbers:not(.sides) button.mark,
+:root[data-theme] .picture.points button.mark:is(.good, .bad) { translate: calc(var(--x) * -1) calc(var(--y) * -1); }
 :root[data-theme] .picture button.mark.good { z-index: 2; border-color: #0b6b45; background: #d8f0e2; }
 :root[data-theme] .picture button.mark.bad { border-color: #a1211b; background: #fde3e0; }
 .picture button.mark:focus-visible { outline: 3px solid #1f6fc4; outline-offset: 2px; }

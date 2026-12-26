@@ -55,7 +55,7 @@ for (const file of (await readdir(new URL('families/', here))).sort()) {
     for (const { id = card.id, box = [0, 0, 800, 600], draw } of card.drawings) {
       const svg = draw();
       if (/NaN|undefined/.test(svg)) throw new Error(`${id}: something is missing in the drawing`);
-      await writeFile(new URL(`${id}.svg`, drawings), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}">${svg.replace(/\n\s*/g, '')}</svg>\n`);
+      await writeFile(new URL(`${id}.svg`, drawings), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${box.join(' ')}" font-family="Arial, Helvetica, sans-serif">${svg.replace(/\n\s*/g, '')}</svg>\n`);
     }
   }
 }
