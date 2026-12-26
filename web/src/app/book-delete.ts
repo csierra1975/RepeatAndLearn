@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Book, Books, errorMessage } from './api';
 import { ICONS, Icon } from './icon';
 
-/** The button that deletes a book, or takes a copy off one's books, once the person confirms it. */
+/** The button that deletes a list, or takes a copy off one's books, once the person confirms it. */
 @Component({
   selector: 'app-book-delete',
   imports: [Icon],
@@ -12,10 +12,10 @@ import { ICONS, Icon } from './icon';
 
     <dialog #dialogElement closedby="any" aria-labelledby="delete-title">
       <div class="stack">
-        <h2 id="delete-title">{{ book().copied ? '¿Quitar este libro?' : '¿Borrar este libro?' }}</h2>
+        <h2 id="delete-title">{{ book().copied ? '¿Quitar esta lista?' : '¿Borrar esta lista?' }}</h2>
         <p>Se borran sus {{ book().phraseCount }} frases y tu progreso en ellas, también de tus aprendizajes. No se puede deshacer.</p>
-        @if (book().copied) { <p class="hint">Mientras siga en el market, puedes volver a añadirlo.</p> }
-        @else if (book().published) { <p class="hint">Está en el market: desaparecerá de allí con sus reseñas. Quien lo haya añadido lo conserva. Si solo quieres que no se vea, despublícalo.</p> }
+        @if (book().copied) { <p class="hint">Mientras siga en el market, puedes volver a añadirla.</p> }
+        @else if (book().published) { <p class="hint">Está en el market: desaparecerá de allí con sus reseñas. Quien la haya añadido la conserva. Si solo quieres que no se vea, despublícala.</p> }
         <p role="alert" class="error">{{ error() }}</p>
         <div class="row end">
           <button type="button" (click)="dialogElement.close()">Cancelar</button>

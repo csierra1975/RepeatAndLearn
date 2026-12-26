@@ -294,7 +294,7 @@ describe('what an assistant can do', () => {
     assert.equal((await use(keys.access_token, 'anadir_frases', { libro: kept.id, frases: [phrases[0]] })).data.anadidas, 1);
     // Once the person says it is ready, only they change it.
     await web(cookie, 'POST', `/api/books/${kept.id}/close`, { level: 'medio' });
-    assert.match((await use(keys.access_token, 'anadir_frases', { libro: kept.id, frases: phrases })).error, /ya está listo/);
+    assert.match((await use(keys.access_token, 'anadir_frases', { libro: kept.id, frases: phrases })).error, /ya está lista/);
     const course = await use(keys.access_token, 'crear_aprendizaje', { titulo: 'Viajes', idioma: 'en', nivel: 'medio', libros: [kept.id] });
     assert.equal(course.error, '');
     assert.equal((await use(keys.access_token, 'ver_aprendizajes')).data.aprendizajes[0].libros[0].titulo, 'En el aeropuerto');
@@ -304,7 +304,7 @@ describe('what an assistant can do', () => {
   it('reads a long book by pages of its own', async () => {
     const cookie = await register('largo@example.com');
     const { keys } = await connect(cookie);
-    const { body } = await web(cookie, 'POST', '/api/books', { baseLanguage: 'es', draft: true, phrasesPerPage: 7, phrases: Array.from({ length: 120 }, (_, i) => `Frase ${i + 1}`) });
+    const { body } = await web(cookie, 'POST', '/api/books', { baseLanguage: 'es', draft: true, title: 'Largo', phrasesPerPage: 7, phrases: Array.from({ length: 120 }, (_, i) => `Frase ${i + 1}`) });
     const numbers = [];
     for (const pagina of [1, 2, 3]) {
       const { data } = await use(keys.access_token, 'leer_libro', { libro: body.bookId, pagina });
@@ -334,7 +334,7 @@ describe('what an assistant can do', () => {
 
   it('sees nothing of other people', async () => {
     const owner = await register('duena@example.com');
-    const { body } = await web(owner, 'POST', '/api/books', { baseLanguage: 'es', draft: true, phrases: ['Es mío'] });
+    const { body } = await web(owner, 'POST', '/api/books', { baseLanguage: 'es', draft: true, title: 'Mío', phrases: ['Es mío'] });
     const { keys } = await connect(await register('curiosa@example.com'));
     assert.match((await use(keys.access_token, 'leer_libro', { libro: body.bookId })).error, /No encontramos/);
     assert.match((await use(keys.access_token, 'anadir_frases', { libro: body.bookId, frases: phrases })).error, /No encontramos/);

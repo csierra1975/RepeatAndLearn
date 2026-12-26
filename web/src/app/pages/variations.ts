@@ -80,7 +80,7 @@ import { EarMark, Progress, Varied } from '../progress';
             <button type="button" class="start" (click)="restart()">Otra vez</button>
           </section>
         } @else if (loaded()) {
-          <p>Este libro no tiene variaciones en estos idiomas.</p>
+          <p>Estas frases no tienen variaciones en estos idiomas.</p>
         }
       }
     </div>

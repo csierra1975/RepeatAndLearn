@@ -10,7 +10,7 @@ import { Stars, oneDecimal } from './stars';
   imports: [RouterLink, Stars],
   template: `
     <div class="stack">
-      <p class="hint">Libros que han publicado otras personas. Añade los que te gusten a los tuyos.</p>
+      <p class="hint">Listas de frases que han publicado otras personas. Añade las que te gusten a las tuyas.</p>
       <div class="filters" role="search">
         <input type="search" maxlength="100" placeholder="Buscar por nombre o descripción" aria-label="Buscar"
           (input)="search($any($event.target).value)" />
@@ -51,9 +51,9 @@ import { Stars, oneDecimal } from './stars';
           }
         </ul>
         @if (!list.length) {
-          <p class="callout">{{ filtered() ? 'No hay ningún libro así. Prueba con otra búsqueda.' : 'Todavía no hay libros publicados. Puedes publicar uno de los tuyos desde su página.' }}</p>
+          <p class="callout">{{ filtered() ? 'No hay ninguna lista así. Prueba con otra búsqueda.' : 'Todavía no hay listas publicadas. Puedes publicar una de las tuyas desde su página.' }}</p>
         }
-        @if (more()) { <button type="button" class="start" [disabled]="busy()" (click)="load(true)">Ver más libros</button> }
+        @if (more()) { <button type="button" class="start" [disabled]="busy()" (click)="load(true)">Ver más</button> }
       }
     </div>
   `,

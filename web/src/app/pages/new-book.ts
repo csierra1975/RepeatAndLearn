@@ -1,35 +1,35 @@
-import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Books, Session, errorMessage } from '../api';
+import { Books, LEVELS, Level, Session, errorMessage } from '../api';
+import { levelName } from '../book-name';
 
-/** Starts a book: its name and the languages it will be translated into. */
+/** Starts a list of phrases: what it is called, what it is about and its level. */
 @Component({
   imports: [RouterLink],
   template: `
     <div class="page narrow">
-      <a class="button go-back" routerLink="/libros">Volver a los libros</a>
-      <h1>Crear un libro</h1>
-      <form class="stack" (submit)="create($event)">
-        <p>Las frases van en {{ session.languageName(base()).toLowerCase() }}. ¿A qué idiomas quieres traducirlas?</p>
-        <div #languages class="row" role="group" aria-label="Idiomas a los que traducir" [class.unfilled]="lacksLanguage()"
-          [attr.aria-describedby]="lacksLanguage() ? 'languages-missing' : null">
-          @for (option of others(); track option.code) {
-            <button type="button" class="chip" [attr.aria-pressed]="chosen().has(option.code)" (click)="toggle(option.code)">
-              {{ option.name }}
-            </button>
-          }
-        </div>
-        @if (lacksLanguage()) { <p id="languages-missing" class="error">Elige al menos un idioma.</p> }
+      <a class="button go-back" routerLink="/libros">Volver a la biblioteca</a>
+      <h1>Nueva lista de frases</h1>
+      <form class="stack" novalidate (submit)="create($event)">
         <label class="field">
-          <span>Nombre del libro (opcional; se numera solo)</span>
-          <input name="title" maxlength="200" />
+          <span>Nombre</span>
+          <input name="title" maxlength="200" aria-required="true" [attr.aria-invalid]="lacksName() || null"
+            [value]="title()" (input)="title.set($any($event.target).value)" />
+          @if (lacksName()) { <span class="error">Ponle un nombre.</span> }
         </label>
         <label class="field">
-          <span>Colección (opcional)</span>
-          <input name="collection" maxlength="200" placeholder="General" />
+          <span>Descripción (opcional)</span>
+          <textarea name="description" rows="2" maxlength="500" placeholder="De qué van estas frases"></textarea>
         </label>
+        <label class="inline">
+          <span>Nivel</span>
+          <select name="level">
+            @for (option of levels; track option) { <option [value]="option">{{ levelName(option) }}</option> }
+          </select>
+        </label>
+        <p class="hint">Las frases van en {{ session.languageName(base()).toLowerCase() }}. A cada una le añades los idiomas que quieras.</p>
         <p role="alert" class="error">{{ error() }}</p>
-        <button class="primary" [disabled]="busy()">Empezar a escribirlo</button>
+        <button class="primary" [disabled]="busy()">Crear y añadir frases</button>
       </form>
     </div>
   `,
@@ -39,38 +39,31 @@ export class NewBookPage {
   private readonly books = inject(Books);
   private readonly router = inject(Router);
   protected readonly base = computed(() => this.session.profile()!.baseLanguage);
-  protected readonly others = computed(() => this.session.languages().filter((language) => language.code !== this.base()));
-  protected readonly chosen = signal<ReadonlySet<string>>(new Set());
+  protected readonly levels: Level[] = LEVELS;
+  protected readonly levelName = levelName;
+  protected readonly title = signal('');
   private readonly tried = signal(false);
-  protected readonly lacksLanguage = computed(() => this.tried() && !this.chosen().size);
-  private readonly languages = viewChild.required<ElementRef<HTMLElement>>('languages');
+  protected readonly lacksName = computed(() => this.tried() && !this.title().trim());
   protected readonly busy = signal(false);
   protected readonly error = signal('');
 
-  protected toggle(code: string) {
-    this.chosen.update((chosen) => {
-      const next = new Set(chosen);
-      if (!next.delete(code)) next.add(code);
-      return next;
-    });
-  }
-
   protected async create(event: Event) {
     event.preventDefault();
+    const form = event.target as HTMLFormElement;
     this.tried.set(true);
-    if (this.lacksLanguage()) {
-      this.languages().nativeElement.querySelector('button')?.focus();
+    if (this.lacksName()) {
+      form.querySelector<HTMLElement>('[name=title]')?.focus();
       return;
     }
-    const data = new FormData(event.target as HTMLFormElement);
+    const data = new FormData(form);
     this.busy.set(true);
     this.error.set('');
     try {
       const { bookId } = await this.books.draft({
-        title: String(data.get('title')),
-        collection: String(data.get('collection')),
+        title: this.title(),
+        description: String(data.get('description')),
+        level: data.get('level') as Level,
         baseLanguage: this.base(),
-        languages: [...this.chosen()],
       });
       await this.router.navigate(['/libros', bookId, 'editar']);
     } catch (error) {

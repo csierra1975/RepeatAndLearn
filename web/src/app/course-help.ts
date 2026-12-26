@@ -7,10 +7,10 @@ import { Help } from './help';
   imports: [Help],
   template: `
     <app-help name="aprendizaje" heading="Qué es un aprendizaje">
-      <p>Un aprendizaje reúne los libros con los que practicas un idioma.</p>
+      <p>Un aprendizaje es tu plan para un idioma: reúne frases, situaciones, actividades, fichas y expresiones.</p>
       <ul>
         <li><strong>Puedes tener varios:</strong> uno por idioma, o varios del mismo con distinto tema o nivel, como «Inglés para viajar» e «Inglés para el trabajo».</li>
-        <li><strong>Cada uno tiene sus estadísticas</strong>, aunque compartan libros.</li>
+        <li><strong>Cada uno tiene sus estadísticas</strong>, aunque compartan frases.</li>
         <li><strong>Mi cuaderno es de cada idioma:</strong> tus notas, vocabulario y favoritas, y también el repaso de hoy, son los mismos en todos los aprendizajes de ese idioma.</li>
       </ul>
     </app-help>

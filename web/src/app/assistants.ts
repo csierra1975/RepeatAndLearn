@@ -45,7 +45,7 @@ export class Assistants {
         <section class="panel stack" aria-labelledby="assistants-title">
           <h2 id="assistants-title">Asistentes de IA</h2>
           @if (current.allowed) {
-            <p>Conecta tu asistente, como Claude, y pídele que te prepare un libro o que mire qué te cuesta más. Añade en él un conector con esta dirección:</p>
+            <p>Conecta tu asistente, como Claude, y pídele que te prepare una lista de frases o que mire qué te cuesta más. Añade en él un conector con esta dirección:</p>
             <div class="row">
               <code class="address">{{ current.address }}</code>
               <button type="button" class="option" (click)="copy(current.address)"><app-icon [path]="icons.copy" />Copiar</button>

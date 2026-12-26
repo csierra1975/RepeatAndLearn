@@ -136,8 +136,8 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
     tool(
       'ver_libros',
       {
-        title: 'Ver los libros',
-        description: 'Los libros de la persona, o los de situaciones que trae la aplicación, sin sus frases. Para leer las frases usa leer_libro.',
+        title: 'Ver las listas de frases y las situaciones',
+        description: 'Las listas de frases de la persona («libros»), o las situaciones que trae la aplicación, sin sus frases. Para leer las frases usa leer_libro.',
         input: { cuales: z.enum(['mios', 'situaciones']).default('mios'), pagina: page },
       },
       async ({ cuales, pagina }) => {
@@ -411,7 +411,7 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       async ({ libro }) => {
         const book = await get(`/api/market/${libro}`);
         // Who administers can see hidden books in the web; their assistant cannot.
-        if (!book.visible) throw new AppError(404, 'Ese libro ya no está en el market.');
+        if (!book.visible) throw new AppError(404, 'Esas frases ya no están en el market.');
         const { reviews } = await get(`/api/market/${libro}/reviews`);
         return {
           byOthers: true,
@@ -445,8 +445,8 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
     tool(
       'crear_libro',
       {
-        title: 'Crear un libro',
-        description: `Crea un libro nuevo en borrador, con hasta ${MAX_NEW_PHRASES} frases. La persona lo revisa y lo marca como listo en la web.`,
+        title: 'Crear una lista de frases',
+        description: `Crea una lista de frases («libro») nueva en borrador, con hasta ${MAX_NEW_PHRASES} frases. La persona lo revisa y lo marca como listo en la web.`,
         input: {
           titulo: z.string().min(1).max(MAX_NAME_LENGTH),
           coleccion: z.string().max(MAX_NAME_LENGTH).optional().describe('El grupo de libros en el que va. Sin él, «General»'),
@@ -475,7 +475,7 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       },
       async ({ libro, frases }) => {
         const book = await get(`/api/books/${libro}`);
-        if (book.closed) throw new AppError(400, 'Ese libro ya está listo para practicar: sus frases solo las cambia la persona, en la web. Puedes crear otro.');
+        if (book.closed) throw new AppError(400, 'Esa lista ya está lista para practicar: sus frases solo las cambia la persona, en la web. Puedes crear otra.');
         const { added } = await post(`/api/books/${libro}/phrases`, { entries: entriesOf(frases, book.baseLanguage) });
         return { data: { anadidas: added, enlace: `${appUrl}/libros/${libro}/editar` } };
       },

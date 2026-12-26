@@ -82,7 +82,7 @@ export function streakOf(days: string[], today: string): number {
   return streak;
 }
 
-async function practised(db: Db, userId: string, day: string, count: number) {
+export async function practised(db: Db, userId: string, day: string, count: number) {
   await db.query(
     `INSERT INTO practice_days (user_id, learning_id, day, count) SELECT id, learning_id, $2, $3 FROM users WHERE id = $1
      ON CONFLICT (learning_id, day) DO UPDATE SET count = practice_days.count + excluded.count`,

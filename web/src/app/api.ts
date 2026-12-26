@@ -55,6 +55,28 @@ export interface Course {
   baseLanguage: string;
   language: string;
   bookIds: string[];
+  activityIds: string[];
+  cardIds: string[];
+  /** Keys of the expressions of the grammar guide. */
+  items: string[];
+}
+export interface CourseDetail extends Course {
+  books: Book[];
+  activities: { id: string; title: string; level: string; color: string; total: number; done: number }[];
+  fichas: { id: string; title: string; total: number; learned: number }[];
+  expressions: { key: string; kind: string; level: string; text: string; meaning: string; learned: boolean }[];
+}
+export interface StudyCard {
+  key: string;
+  kind: string;
+  lang: string;
+  text: string;
+  level: string;
+  meaning: string;
+  example: string;
+  /** The example in Spanish. */
+  es: string;
+  type?: string;
 }
 export interface Language {
   code: string;
@@ -66,6 +88,7 @@ export interface Book {
   /** Position inside its collection, by level. */
   number: number;
   title: string;
+  description: string;
   level: Level;
   baseLanguage: string;
   phrasesPerPage: number;
@@ -463,7 +486,7 @@ export class Books {
     );
   situations = () => firstValueFrom(this.http.get<Book[]>('/api/situations', { params: { day: localDay() } }));
   /** An empty book, to fill phrase by phrase or from a file and close later. */
-  draft = (book: { collection: string; title: string; baseLanguage: string; languages: string[] }) =>
+  draft = (book: { title: string; description: string; level: Level; baseLanguage: string }) =>
     firstValueFrom(this.http.post<Added>('/api/books', { ...book, draft: true }));
   addEntries = (id: string, entries: Entry[]) =>
     firstValueFrom(this.http.post<Added>(`/api/books/${id}/phrases`, { entries }));
@@ -472,7 +495,7 @@ export class Books {
     firstValueFrom(this.http.post<{ text: string }>('/api/translate', { from, to, text }));
   validate = (id: string, phraseId: string, lang: string) =>
     firstValueFrom(this.http.post(`/api/books/${id}/phrases/${phraseId}/validate`, { lang }));
-  update = (id: string, changes: Partial<Pick<Book, 'collection' | 'title' | 'level' | 'phrasesPerPage'>>) =>
+  update = (id: string, changes: Partial<Pick<Book, 'collection' | 'title' | 'description' | 'level' | 'phrasesPerPage'>>) =>
     firstValueFrom(this.http.patch<Book>(`/api/books/${id}`, changes));
   remove = (id: string) => firstValueFrom(this.http.delete(`/api/books/${id}`));
   setText = (id: string, phraseId: string, lang: string, text: string, automatic = false) =>
@@ -699,11 +722,18 @@ export class Courses {
   list = () => firstValueFrom(this.http.get<Course[]>('/api/courses'));
   get = (id: string) =>
     firstValueFrom(
-      this.http.get<Course & { books: Book[] }>(`/api/courses/${encodeURIComponent(id)}`, { params: { day: localDay() } }),
+      this.http.get<CourseDetail>(`/api/courses/${encodeURIComponent(id)}`, { params: { day: localDay() } }),
     );
-  create = (course: { title: string; level: Level; language: string; bookIds: string[] }) =>
+  create = (course: { title: string; level: Level; language: string }) =>
     firstValueFrom(this.http.post<Course>('/api/courses', course));
-  update = (id: string, changes: { title?: string; level?: Level; bookIds?: string[] }) =>
+  update = (id: string, changes: Partial<Pick<Course, 'title' | 'level' | 'bookIds' | 'activityIds' | 'cardIds' | 'items'>>) =>
     firstValueFrom(this.http.patch<Course>(`/api/courses/${id}`, changes));
   remove = (id: string) => firstValueFrom(this.http.delete(`/api/courses/${id}`));
+  /** The cards of today: what is due to be repeated and a few new ones. */
+  study = (id: string) =>
+    firstValueFrom(
+      this.http.get<{ review: StudyCard[]; fresh: StudyCard[] }>(`/api/courses/${encodeURIComponent(id)}/study`, { params: { day: localDay() } }),
+    );
+  answer = (id: string, item: string, knew: boolean) =>
+    firstValueFrom(this.http.post(`/api/courses/${encodeURIComponent(id)}/study`, { item, knew, day: localDay() }));
 }

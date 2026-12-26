@@ -17,7 +17,7 @@ const UPDATED = '25 de diciembre de 2026';
         <li><strong>Correo:</strong> <a [href]="'mailto:' + email">{{ email }}</a></li>
       </ul>
       <h2>Contenidos</h2>
-      <p>Los libros de situaciones y la guía de gramática forman parte de la aplicación. Los libros que escribes o importas son tuyos. Los del market los publican quienes usan la aplicación y responden de ellos; puedes denunciarlos desde su ficha. Lo que viene de otros proyectos está en <a routerLink="/creditos">créditos y licencias</a>.</p>
+      <p>Las situaciones y la guía de gramática forman parte de la aplicación. Las listas de frases que escribes o importas son tuyas. Las del market las publican quienes usan la aplicación y responden de ellas; puedes denunciarlas desde su ficha. Lo que viene de otros proyectos está en <a routerLink="/creditos">créditos y licencias</a>.</p>
       <p>Si crees que algo de la aplicación vulnera tus derechos, escríbenos y lo revisaremos.</p>
       <h2>Más información</h2>
       <p>El uso de la aplicación se rige por las <a routerLink="/condiciones">condiciones de uso</a>. En <a routerLink="/privacidad">privacidad</a> y <a routerLink="/cookies">cookies</a> explicamos qué guardamos. Se aplica la ley española.</p>
@@ -42,8 +42,8 @@ export class LegalNoticePage {
       <h2>Qué guardamos</h2>
       <ul>
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
-        <li><strong>Lo que escribes:</strong> tus libros, actividades, aprendizajes, notas, vocabulario y favoritas.</li>
-        <li><strong>Lo del market:</strong> tu nick, los libros que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
+        <li><strong>Lo que escribes:</strong> tus listas de frases, actividades, aprendizajes, notas, vocabulario y favoritas.</li>
+        <li><strong>Lo del market:</strong> tu nick, las listas que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
         <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
         <li><strong>Lo que se te oye decir, por escrito:</strong> solo si activas «Corregir mi voz».</li>
         <li><strong>Datos técnicos:</strong> el servidor anota las peticiones que recibe, con la dirección IP, para encontrar fallos y evitar abusos.</li>
@@ -60,7 +60,7 @@ export class LegalNoticePage {
       <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
-      <p>Solo lo que tú publiques: los libros que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y los libros sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
+      <p>Solo lo que tú publiques: las listas de frases que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y las listas sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>
@@ -71,14 +71,14 @@ export class LegalNoticePage {
       <p>Quienes administran dejan anotado lo que deciden (bloquear, ocultar, cambiar permisos o ajustes), para poder revisarlo.</p>
 
       <h2>Si conectas un asistente de IA</h2>
-      <p>Puedes conectar a tu cuenta un asistente de otra empresa, como Claude o ChatGPT. Es opcional y lo decides tú. Mientras esté conectado, y cuando lo uses, esa empresa recibe lo que el asistente lea de tu cuenta: tus idiomas, libros, actividades, aprendizajes, progreso, vocabulario, notas y favoritas, y lo que otras personas han publicado en el market. No recibe tu correo ni tu contraseña. Lo que haga con esos datos depende de sus condiciones y de su política de privacidad.</p>
+      <p>Puedes conectar a tu cuenta un asistente de otra empresa, como Claude o ChatGPT. Es opcional y lo decides tú. Mientras esté conectado, y cuando lo uses, esa empresa recibe lo que el asistente lea de tu cuenta: tus idiomas, listas de frases, actividades, aprendizajes, progreso, vocabulario, notas y favoritas, y lo que otras personas han publicado en el market. No recibe tu correo ni tu contraseña. Lo que haga con esos datos depende de sus condiciones y de su política de privacidad.</p>
       <p>Guardamos el nombre del asistente, lo que le has permitido y cuándo se conectó y se usó por última vez. Puedes desconectarlo cuando quieras en <a routerLink="/cuenta">Mi cuenta</a>.</p>
 
       <h2>Cuánto tiempo</h2>
-      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus libros, actividades, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido un libro tuyo del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De una reseña oculta guardamos una huella del correo de quien la escribió. De un libro que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
+      <p>Mientras tengas la cuenta. Al borrarla en <a routerLink="/cuenta">Mi cuenta</a> se borran también tus listas de frases, actividades, notas, progreso, reseñas y lo que tengas publicado. Quien haya añadido una lista tuya del market conserva su copia de las frases, sin tu nombre. Pueden seguir un tiempo en las copias de seguridad, que solo se usan para recuperar la aplicación si algo falla. Si borras una cuenta bloqueada, guardamos una huella de su correo, que no permite leerlo, para que el bloqueo siga si vuelve a crearse. De una reseña oculta guardamos una huella del correo de quien la escribió. De una lista que se ha ocultado del market guardamos una huella del correo de su autor, de su nombre y de sus frases, para que no vuelva a publicarse. Lo hacemos por nuestro interés legítimo en que se cumplan las condiciones de uso. Las sesiones caducan a los 30 días sin usarse. Si pides crear una cuenta y no la confirmas, el enlace caduca en 24 horas y esos datos se borran.</p>
 
       <h2>Tus derechos</h2>
-      <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus libros y actividades los puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+      <p>Puedes pedir ver, corregir, borrar o llevarte tus datos, y limitar u oponerte a su uso, escribiendo a <a [href]="'mailto:' + email">{{ email }}</a>. Tus listas de frases y actividades las puedes exportar tú desde la aplicación. Si crees que no lo hemos hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
 
       <h2>Menores</h2>
       <p>Hay que tener 14 años o más para crear una cuenta.</p>
@@ -114,7 +114,7 @@ export class PrivacyPage {
             <tr><td>self-grade, cards</td><td>Recordar si te pones nota al practicar y qué lado de las tarjetas ves primero</td><td>Hasta que lo borras</td></tr>
             <tr><td>grammar-lang</td><td>Recordar en qué idioma lees la gramática</td><td>Hasta que lo borras</td></tr>
             <tr><td>help-…</td><td>Recordar qué explicaciones has cerrado</td><td>Hasta que lo borras</td></tr>
-            <tr><td>last-practice:…</td><td>Recordar, con el identificador de tu cuenta en el nombre, el libro y la página que practicabas, para continuar desde ahí</td><td>Hasta que lo borras</td></tr>
+            <tr><td>last-practice:…</td><td>Recordar, con el identificador de tu cuenta en el nombre, las frases y la página que practicabas, para continuar desde ahí</td><td>Hasta que lo borras</td></tr>
           </tbody>
         </table>
       </div>
@@ -134,7 +134,7 @@ export class CookiesPage {
     <app-document heading="Condiciones de uso" [updated]="updated">
       <p>Al crear una cuenta aceptas estas condiciones.</p>
       <h2>El servicio</h2>
-      <p>RepeatAndLearn es gratuita y no tiene publicidad. Puede cambiar, fallar o dejar de ofrecerse. Si fuera a cerrar, procuraremos avisar con tiempo para que exportes tus libros.</p>
+      <p>RepeatAndLearn es gratuita y no tiene publicidad. Puede cambiar, fallar o dejar de ofrecerse. Si fuera a cerrar, procuraremos avisar con tiempo para que exportes tus frases.</p>
       <h2>Tu cuenta</h2>
       <ul>
         <li>Tienes que tener 14 años o más y usar un correo tuyo.</li>
@@ -142,18 +142,18 @@ export class CookiesPage {
         <li>Puedes borrarla cuando quieras en <a routerLink="/cuenta">Mi cuenta</a>.</li>
       </ul>
       <h2>Lo que escribes</h2>
-      <p>Tus libros, actividades y notas son tuyos. Nos permites guardarlos y tratarlos solo para darte el servicio, por ejemplo para traducirlos o leerlos en voz alta. No importes textos que no tengas derecho a usar.</p>
+      <p>Tus frases, actividades y notas son tuyas. Nos permites guardarlas y tratarlas solo para darte el servicio, por ejemplo para traducirlos o leerlos en voz alta. No importes textos que no tengas derecho a usar.</p>
       <h2>El market</h2>
       <ul>
-        <li>Al publicar un libro permites que otras personas lo vean, lo copien a su cuenta y lo usen para practicar. Las copias se quedan con ellas aunque lo despubliques o lo borres.</li>
+        <li>Al publicar una lista de frases permites que otras personas la vean, la copien a su cuenta y la usen para practicar. Las copias se quedan con ellas aunque la despubliques o la borres.</li>
         <li>Publica solo textos que tengas derecho a compartir, sin datos personales tuyos ni de otros.</li>
         <li>No publiques contenidos ni reseñas ilegales, ofensivos, engañosos o publicitarios, ni te valores con otras cuentas.</li>
-        <li>Podemos ocultar libros y reseñas que no lo cumplan, y bloquear a una cuenta para que no publique mientras se revisa una denuncia o si incumple estas condiciones. Puedes denunciar desde la ficha de cada libro.</li>
+        <li>Podemos ocultar listas y reseñas que no lo cumplan, y bloquear a una cuenta para que no publique mientras se revisa una denuncia o si incumple estas condiciones. Puedes denunciar desde la ficha de cada lista.</li>
       </ul>
       <h2>Lo que no se puede hacer</h2>
       <p>Usar la aplicación para algo ilegal, intentar entrar en cuentas de otras personas o sobrecargar el servicio. Podemos cerrar las cuentas que lo hagan.</p>
       <h2>Traducciones, voces y notas</h2>
-      <p>Las traducciones automáticas, las voces y la corrección de voz las hacen programas y pueden equivocarse. La guía de gramática y los libros de situaciones se han preparado con inteligencia artificial y también pueden tener errores. Sirven para practicar, no para un examen oficial ni para traducir documentos importantes.</p>
+      <p>Las traducciones automáticas, las voces y la corrección de voz las hacen programas y pueden equivocarse. La guía de gramática y las situaciones se han preparado con inteligencia artificial y también pueden tener errores. Sirven para practicar, no para un examen oficial ni para traducir documentos importantes.</p>
       <h2>Cambios y ley aplicable</h2>
       <p>Si cambiamos algo importante de estas condiciones, lo avisaremos en la aplicación. Se aplica la ley española, sin quitarte los derechos que tengas como consumidor donde vives. Para cualquier duda, <a routerLink="/contacto">escríbenos</a>.</p>
     </app-document>

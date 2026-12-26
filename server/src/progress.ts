@@ -19,7 +19,7 @@ export function ownership(db: Db) {
       const { rows } = await db.query('SELECT 1 FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL)', [bookId, userId]);
       if (rows.length) return bookId;
     }
-    throw new AppError(404, 'No encontramos ese libro.');
+    throw new AppError(404, 'No encontramos esa lista de frases.');
   }
 
   async function ownCourse(userId: string, courseId: string | undefined) {

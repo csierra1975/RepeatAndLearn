@@ -78,12 +78,12 @@ async function lockPublicName(tx: Tx, userId: string) {
 
 function checkDetails({ title, description }: { title: string; description: string }) {
   const clean = { title: cleanText(title), description: cleanText(description) };
-  if (!clean.title) throw new AppError(400, 'Ponle un nombre al libro.');
+  if (!clean.title) throw new AppError(400, 'Ponle un nombre a la lista.');
   // Everybody has a «Libro 1»: it says nothing to others.
   if (/^(mi\s+)?libro\s*(n[.º°]*\s*)?\d*$/i.test(clean.title)) {
-    throw new AppError(400, 'Ponle un nombre que diga de qué va el libro, no solo «Libro 1».');
+    throw new AppError(400, 'Ponle un nombre que diga de qué van las frases, no solo «Libro 1».');
   }
-  if (!clean.description) throw new AppError(400, 'Cuenta en la descripción de qué va el libro.');
+  if (!clean.description) throw new AppError(400, 'Cuenta en la descripción de qué van las frases.');
   return clean;
 }
 
@@ -230,7 +230,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     );
     const found = rows[0];
     if (!found || (!found.visible && found.author_id !== userId && !(await isAdmin(userId)))) {
-      throw new AppError(404, 'Ese libro ya no está en el market.');
+      throw new AppError(404, 'Esas frases ya no están en el market.');
     }
     return found;
   }
@@ -369,7 +369,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
 
   function checkPhrases(phrases: MarketPhrase[]) {
     if (!phrases.some((phrase) => Object.keys(phrase.text).length > 1)) {
-      throw new AppError(400, 'Traduce alguna frase antes de publicar el libro.');
+      throw new AppError(400, 'Traduce alguna frase antes de publicar la lista.');
     }
   }
 
@@ -392,16 +392,16 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         await needCanPublish(tx, request.userId);
-        if (!book.closed) throw new AppError(400, 'Marca el libro como listo antes de publicarlo.');
+        if (!book.closed) throw new AppError(400, 'Márcala como preparada antes de publicarla.');
         await lockPublicName(tx, request.userId);
         const { rows: same } = await tx.query(
           `SELECT 1 FROM market_books m WHERE author_id = $1 AND book_id <> $2 AND ${VISIBLE} AND lower(title) = lower($3)`,
           [request.userId, book.id, title],
         );
-        if (same.length) throw new AppError(409, 'Ya tienes otro libro publicado con ese nombre.');
+        if (same.length) throw new AppError(409, 'Ya tienes otra lista publicada con ese nombre.');
         const { rows } = await tx.query('SELECT id, published, removed FROM market_books WHERE book_id = $1 FOR UPDATE', [book.id]);
         const before = rows[0];
-        if (before?.removed) throw new AppError(403, 'Este libro está oculto en el market mientras se revisa: no se puede volver a publicar.');
+        if (before?.removed) throw new AppError(403, 'Esta lista está oculta en el market mientras se revisa: no se puede volver a publicar.');
         if (before) {
           if (!before.published) await publishContent(tx, request.userId, before.id, book, title);
           else await needNotHidden(tx, request.userId, { title, baseLanguage: book.baseLanguage, content: [] });
@@ -429,7 +429,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
   async function published(tx: Tx, userId: string, bookId: string) {
     const book = await ownBook(tx, userId, bookId, true);
     const { rows } = await tx.query(`SELECT m.id FROM market_books m WHERE m.book_id = $1 AND ${VISIBLE}`, [book.id]);
-    if (!rows[0]) throw new AppError(404, 'Este libro no está publicado.');
+    if (!rows[0]) throw new AppError(404, 'Esta lista no está publicada.');
     return { book, marketId: rows[0].id as string };
   }
 
@@ -456,8 +456,8 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     const bookId = await transaction(db, async (tx) => {
       const { rows } = await tx.query(`SELECT * FROM market_books m WHERE m.id = $1 AND ${VISIBLE} FOR SHARE`, [request.params.id]);
       const market = rows[0];
-      if (!market) throw new AppError(404, 'Ese libro ya no está en el market.');
-      if (market.author_id === request.userId) throw new AppError(400, 'Este libro es tuyo: ya lo tienes en tus libros.');
+      if (!market) throw new AppError(404, 'Esas frases ya no están en el market.');
+      if (market.author_id === request.userId) throw new AppError(400, 'Estas frases son tuyas: ya las tienes en tu biblioteca.');
       await needRoom(tx, request.userId);
       const { rows: made } = await tx.query(
         `INSERT INTO books (owner_id, collection, title, level, base_language, phrases_per_page, targets, copied, market_id, market_version)
@@ -465,7 +465,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
         [request.userId, COPIES, market.title, market.level, market.base_language,
           complete(market.languages, market.phrase_count, market.base_language), market.id, market.version],
       );
-      if (!made[0]) throw new AppError(409, 'Ya tienes este libro.');
+      if (!made[0]) throw new AppError(409, 'Ya tienes estas frases.');
       await writeCopy(tx, made[0].id, market.base_language, market.content);
       return made[0].id as string;
     });
@@ -518,7 +518,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       await transaction(db, async (tx) => {
         const { book, market } = await copyOf(tx, request.userId, id, true);
         if (!market) return;
-        if (market.version !== version) throw new AppError(409, 'El autor ha vuelto a cambiar el libro. Mira los cambios nuevos.');
+        if (market.version !== version) throw new AppError(409, 'El autor ha vuelto a cambiar las frases. Mira los cambios nuevos.');
         if (!accept) {
           await tx.query('UPDATE books SET market_skipped = $2 WHERE id = $1', [book.id, version]);
           return;
@@ -555,7 +555,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     },
     async (request, reply) => {
       const found = await listing(request.userId, request.params.id);
-      if (found.author_id === request.userId) throw new AppError(403, 'No puedes valorar tu propio libro.');
+      if (found.author_id === request.userId) throw new AppError(403, 'No puedes valorar tus propias frases.');
       await needCanPublish(db, request.userId);
       await checkTexts(request.userId, found.base_language, request.body.comment);
       await transaction(db, async (tx) => {
@@ -564,7 +564,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
                            (SELECT version FROM market_reviews WHERE market_id = $1 AND user_id = $2)) AS version`,
           [found.id, request.userId],
         );
-        if (!rows[0].version) throw new AppError(403, 'Añade el libro a los tuyos antes de valorarlo.');
+        if (!rows[0].version) throw new AppError(403, 'Añade las frases a las tuyas antes de valorarlas.');
         await needCanPublish(tx, request.userId);
         await needNoHiddenReview(tx, request.userId, found.id);
         if (!(await isAdmin(request.userId))) await needOldEnough(tx, request.userId);

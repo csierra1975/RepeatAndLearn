@@ -74,8 +74,8 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
       phrases: data.map((item) => (isObject(item) && !isObject(item['text']) ? { text: item } : item)),
     };
   }
-  if (!isObject(data)) invalid('Este fichero no parece un libro. Compáralo con el ejemplo.');
-  if (data['formatVersion'] !== 1) invalid('Este fichero no parece un libro. Compáralo con el ejemplo.');
+  if (!isObject(data)) invalid('Este fichero no parece una lista de frases. Compáralo con el ejemplo.');
+  if (data['formatVersion'] !== 1) invalid('Este fichero no parece una lista de frases. Compáralo con el ejemplo.');
 
   const name = (key: string, label: string) => {
     const value = data[key] ?? '';
@@ -93,7 +93,7 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
 
   const baseLanguage = data['baseLanguage'];
   if (typeof baseLanguage !== 'string' || !LANGUAGE_PATTERN.test(baseLanguage)) {
-    invalid('El fichero no dice cuál es el idioma original del libro.');
+    invalid('El fichero no dice cuál es el idioma original de las frases.');
   }
 
   const perPage = data['phrasesPerPage'] ?? 25;

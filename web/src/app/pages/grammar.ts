@@ -1,6 +1,8 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Session, errorMessage } from '../api';
+import { Course, Courses, Session, errorMessage } from '../api';
+import { levelName } from '../book-name';
+import { above } from '../levels';
 import { favoriteItems } from '../favorite-items';
 import { Expression, Grammar, GrammarBlock, Target, plain } from '../grammar-api';
 import { grammarNotes } from '../grammar-notes';
@@ -102,6 +104,12 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
             Repasar con tarjetas mis expresiones guardadas ({{ savedExpressions() }})
           </button>
         }
+        @if (level() && expressions().length) {
+          <button type="button" class="chip" [disabled]="adding()" (click)="addToCourse()">
+            Añadir estas {{ expressions().length }} a un aprendizaje
+          </button>
+        }
+        <p role="status">{{ added() }}</p>
         <ul class="entries">
           @for (item of expressions(); track item.key) {
             <li [class.open]="opened() === item.key">
@@ -164,6 +172,21 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
         </div>
       }
     </div>
+
+    <dialog #chooser closedby="any" aria-labelledby="chooser-title">
+      <div class="stack">
+        <h2 id="chooser-title">¿A qué aprendizaje?</h2>
+        @for (course of choices(); track course.id) {
+          <button type="button" (click)="chooser.close(); putIn(course)">
+            {{ course.title }} · {{ levelName(course.level) }}@if (higher(course)) { (es de un nivel más alto) }
+          </button>
+        } @empty {
+          <p>No tienes ningún aprendizaje de este idioma.</p>
+          <a class="button primary" routerLink="/aprendizajes/nuevo">Crear uno</a>
+        }
+        <button type="button" (click)="chooser.close()">Cancelar</button>
+      </div>
+    </dialog>
   `,
 })
 export class GrammarPage {
@@ -191,6 +214,11 @@ export class GrammarPage {
   protected readonly error = signal('');
   protected readonly adding = signal(false);
   protected readonly voice = speaker();
+  private readonly courses = inject(Courses);
+  private readonly chooser = viewChild.required<ElementRef<HTMLDialogElement>>('chooser');
+  protected readonly choices = signal<Course[]>([]);
+  protected readonly added = signal('');
+  protected readonly levelName = levelName;
 
   protected readonly found = computed(() => {
     const query = plain(this.query().trim());
@@ -222,6 +250,38 @@ export class GrammarPage {
     const failed = (error: unknown) => this.error.set(errorMessage(error));
     this.grammar.guide(this.lang).then(({ blocks }) => this.blocks.set(blocks), failed);
     this.grammar.expressions(this.lang).then((expressions) => this.everyExpression.set(expressions), failed);
+  }
+
+  protected higher(course: Course) {
+    return above(this.level()!, course.level);
+  }
+
+  /** Asks to which aprendizaje, unless there is no doubt: the one this was opened from, at its level. */
+  protected async addToCourse() {
+    this.added.set('');
+    this.error.set('');
+    try {
+      const all = (await this.courses.list()).filter((course) => course.language === this.lang);
+      const inside = all.find((course) => course.id === this.session.course()?.id);
+      if (inside && !this.higher(inside)) return void (await this.putIn(inside));
+      this.choices.set(inside ? [inside] : all);
+      this.chooser().nativeElement.showModal();
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    }
+  }
+
+  protected async putIn(course: Course) {
+    this.adding.set(true);
+    try {
+      const keys = this.expressions().map((item) => item.key);
+      await this.courses.update(course.id, { items: [...new Set([...course.items, ...keys])] });
+      this.added.set(`Añadidas a «${course.title}».`);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.adding.set(false);
+    }
   }
 
   /** The expression, its translation, the example and the translation of the example. */

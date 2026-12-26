@@ -24,11 +24,11 @@ interface Fill {
               <h2 id="translate-title" tabindex="-1" autofocus>Comprobando qué frases faltan…</h2>
             }
             @case ('complete') {
-              <h2 id="translate-title">El libro ya está traducido al {{ language() }}</h2>
+              <h2 id="translate-title">Las frases ya están traducidas al {{ language() }}</h2>
               <p>{{ now.total === 1 ? 'Su única frase ya tiene' : 'Sus ' + now.total + ' frases ya tienen' }} traducción. No hay nada que traducir.</p>
             }
             @case ('ask') {
-              <h2 id="translate-title">¿Traducir el libro al {{ language() }}?</h2>
+              <h2 id="translate-title">¿Traducir las frases al {{ language() }}?</h2>
               @if (now.done) {
                 <p>{{ left() === 1 ? 'Falta 1 frase' : 'Faltan ' + left() + ' frases' }} de {{ now.total }}. Las que ya están traducidas no se tocan.</p>
                 <ul class="missing">
@@ -41,14 +41,14 @@ interface Fill {
               <p class="hint">Mientras se traduce no podrás hacer nada más en esta página.</p>
             }
             @case ('running') {
-              <h2 id="translate-title" tabindex="-1">Traduciendo el libro al {{ language() }}</h2>
+              <h2 id="translate-title" tabindex="-1">Traduciendo las frases al {{ language() }}</h2>
               <p class="translate-percent">{{ percent() }} %</p>
               <progress [value]="now.done" [max]="now.total" [attr.aria-label]="'Traducido al ' + language()"></progress>
               <p>{{ now.done }} de {{ now.total }} frases</p>
               <p class="hint">Espera a que termine para seguir. Puede tardar unos minutos.</p>
             }
             @case ('done') {
-              <h2 id="translate-title">Listo, el libro está traducido al {{ language() }}</h2>
+              <h2 id="translate-title">Listo, las frases están traducidas al {{ language() }}</h2>
               <p>{{ now.total === 1 ? 'Su única frase ya tiene' : 'Sus ' + now.total + ' frases ya tienen' }} traducción.</p>
             }
             @case ('failed') {

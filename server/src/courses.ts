@@ -1,9 +1,12 @@
-// An aprendizaje as people see it: a title, a language to learn and the books chosen for it. Several
-// can share a language; «Mi cuaderno» belongs to the language, not to each of them.
+// An aprendizaje as people see it: a title, a language to learn and what was chosen for it: lists of phrases
+// and situations (both books), activities, fichas and expressions of the grammar guide. Several can share a
+// language; «Mi cuaderno» and how well each expression is known belong to the language, not to each of them.
 import type { FastifyInstance } from 'fastify';
 import { listBooks } from './books.js';
+import { cards } from './cards.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
+import { expressionOf } from './grammar.js';
 import { LANGUAGES, LANGUAGE_PATTERN, LEVELS, MAX_NAME_LENGTH, cleanText, type Level } from './format.js';
 import { dayFormat, daySchema, localDay, statsOf } from './practice.js';
 import { courseStats } from './stats.js';
@@ -13,12 +16,24 @@ const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const titleSchema = { type: 'string', maxLength: MAX_NAME_LENGTH } as const;
 const levelSchema = { type: 'string', enum: LEVELS } as const;
 const bookIdsSchema = { type: 'array', maxItems: 500, items: { type: 'string', maxLength: 36 } } as const;
+const cardIdsSchema = { type: 'array', maxItems: 200, items: { type: 'string', maxLength: 80 } } as const;
+const itemsSchema = { type: 'array', maxItems: 2000, items: { type: 'string', maxLength: 120 } } as const;
+
+interface Contents {
+  bookIds?: string[];
+  activityIds?: string[];
+  cardIds?: string[];
+  items?: string[];
+}
 const daySchemaQuery = { type: 'object', properties: { day: daySchema } } as const;
 
 const COURSES = `
   SELECT c.id, c.title, c.level, u.base_language AS "baseLanguage",
     CASE WHEN l.base_language = u.base_language THEN l.target_language ELSE l.base_language END AS language,
-    coalesce((SELECT jsonb_agg(cb.book_id) FROM course_books cb WHERE cb.course_id = c.id), '[]') AS "bookIds"
+    coalesce((SELECT jsonb_agg(cb.book_id) FROM course_books cb WHERE cb.course_id = c.id), '[]') AS "bookIds",
+    coalesce((SELECT jsonb_agg(ca.activity_id) FROM course_activities ca WHERE ca.course_id = c.id), '[]') AS "activityIds",
+    coalesce((SELECT jsonb_agg(cc.card ORDER BY cc.card) FROM course_cards cc WHERE cc.course_id = c.id), '[]') AS "cardIds",
+    coalesce((SELECT jsonb_agg(ci.item ORDER BY ci.created_at, ci.item) FROM course_items ci WHERE ci.course_id = c.id), '[]') AS items
   FROM courses c JOIN users u ON u.id = c.user_id JOIN learnings l ON l.id = c.learning_id
   WHERE c.user_id = $1`;
 
@@ -31,21 +46,53 @@ function written(title: string) {
 /** Books that can be chosen: the person's closed ones and the books of situations. */
 async function chooseBooks(tx: Tx, userId: string, courseId: string, bookIds: string[]) {
   const ids = [...new Set(bookIds)];
-  if (!ids.length) throw new AppError(400, 'Elige al menos un libro.');
   await tx.query('DELETE FROM course_books WHERE course_id = $1', [courseId]);
   const result = await tx.query(
     `INSERT INTO course_books (course_id, book_id)
      SELECT $1, id FROM books WHERE id = ANY($2::uuid[]) AND closed AND (owner_id = $3 OR owner_id IS NULL)`,
     [courseId, ids.filter((id) => UUID.test(id)), userId],
   );
-  if (result.rowCount !== ids.length) throw new AppError(400, 'Alguno de los libros no se puede elegir.');
+  if (result.rowCount !== ids.length) throw new AppError(400, 'Alguna de las listas de frases no se puede elegir.');
+}
+
+/** Puts in the aprendizaje whatever is given of each kind, in place of what it had of it. */
+async function choose(tx: Tx, userId: string, courseId: string, language: string, contents: Contents) {
+  if (contents.bookIds) await chooseBooks(tx, userId, courseId, contents.bookIds);
+  if (contents.activityIds) {
+    const ids = [...new Set(contents.activityIds)];
+    await tx.query('DELETE FROM course_activities WHERE course_id = $1', [courseId]);
+    const result = await tx.query(
+      `INSERT INTO course_activities (course_id, activity_id)
+       SELECT $1, id FROM activities WHERE id = ANY($2::uuid[]) AND user_id = $3 AND language = $4`,
+      [courseId, ids.filter((id) => UUID.test(id)), userId, language],
+    );
+    if (result.rowCount !== ids.length) throw new AppError(400, 'Alguna de las actividades no se puede elegir.');
+  }
+  if (contents.cardIds) {
+    const ids = [...new Set(contents.cardIds)];
+    if (!ids.every((id) => cards.some((card) => card.id === id))) throw new AppError(400, 'No encontramos esa ficha.');
+    await tx.query('DELETE FROM course_cards WHERE course_id = $1', [courseId]);
+    await tx.query('INSERT INTO course_cards (course_id, card) SELECT $1, unnest($2::text[])', [courseId, ids]);
+  }
+  if (contents.items) {
+    const items = [...new Set(contents.items)];
+    if (!items.every((key) => expressionOf(key)?.lang === language)) throw new AppError(400, 'Alguna de las expresiones no es de este idioma.');
+    // Those that stay keep their place.
+    await tx.query('DELETE FROM course_items WHERE course_id = $1 AND NOT item = ANY($2::text[])', [courseId, items]);
+    await tx.query('INSERT INTO course_items (course_id, item) SELECT $1, unnest($2::text[]) ON CONFLICT DO NOTHING', [courseId, items]);
+  }
 }
 
 export function courseRoutes(app: FastifyInstance, db: Db) {
   async function ownCourse(userId: string, id: string) {
     if (UUID.test(id)) {
       const { rows } = await db.query(`${COURSES} AND c.id = $2`, [userId, id]);
-      if (rows[0]) return rows[0] as { id: string; title: string; baseLanguage: string; language: string; bookIds: string[] };
+      if (rows[0]) {
+        return rows[0] as {
+          id: string; title: string; level: Level; baseLanguage: string; language: string;
+          bookIds: string[]; activityIds: string[]; cardIds: string[]; items: string[];
+        };
+      }
     }
     throw new AppError(404, 'No encontramos ese aprendizaje.');
   }
@@ -58,6 +105,45 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     return [...own, ...standard].filter((book) => chosen.has(book.id));
   }
 
+  /** How far each thing chosen has got: exercises of an activity, words of a ficha, expressions known. */
+  async function restOf(userId: string, course: { language: string; activityIds: string[]; cardIds: string[]; items: string[] }) {
+    const { rows: activities } = await db.query(
+      `SELECT a.id, a.title, a.level, a.color, json_array_length(a.exercises)::int AS total,
+         (SELECT count(*)::int FROM activity_marks m WHERE m.activity_id = a.id) AS done
+       FROM activities a WHERE a.id = ANY($1::uuid[]) AND a.user_id = $2 ORDER BY a.level, a.title, a.id`,
+      [course.activityIds, userId],
+    );
+    const { rows: me } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [userId]);
+    const { rows: found } = await db.query(
+      `SELECT word FROM card_words WHERE lang = $2
+         AND learning_id = (SELECT id FROM learnings WHERE user_id = $1 AND $2 IN (base_language, target_language) AND $3 IN (base_language, target_language))`,
+      [userId, course.language, me[0].base],
+    );
+    const known = new Set(found.map((row) => row.word as string));
+    const fichas = cards
+      .filter((card) => course.cardIds.includes(card.id))
+      .map((card) => {
+        const keys = card.drawings.flatMap((drawing) => drawing.words.map((word) => `${drawing.id}:${word.id}`));
+        return {
+          id: card.id,
+          title: card.title[me[0].base as keyof typeof card.title],
+          total: keys.length,
+          learned: keys.filter((key) => known.has(key)).length,
+        };
+      });
+    const { rows: reviews } = await db.query(
+      `SELECT r.item FROM item_reviews r JOIN learnings l ON l.id = r.learning_id
+       WHERE l.user_id = $1 AND NOT r.lapsed AND r.item = ANY($2::text[])`,
+      [userId, course.items],
+    );
+    const learned = new Set(reviews.map((row) => row.item as string));
+    const expressions = course.items.flatMap((key) => {
+      const item = expressionOf(key);
+      return item ? [{ key, kind: item.kind, level: item.level, text: item.text, meaning: item.meaning, learned: learned.has(key) }] : [];
+    });
+    return { activities, fichas, expressions };
+  }
+
   app.get('/api/courses', async (request) => (await db.query(`${COURSES} ORDER BY c.created_at, c.id`, [request.userId])).rows);
 
   // One aprendizaje with its books, the person's own first and then those of situations.
@@ -67,7 +153,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     async (request) => {
       const course = await ownCourse(request.userId, request.params.id);
       const day = localDay(request.query.day);
-      return { ...course, books: await booksOf(request.userId, course.bookIds, day) };
+      return { ...course, books: await booksOf(request.userId, course.bookIds, day), ...(await restOf(request.userId, course)) };
     },
   );
 
@@ -87,13 +173,13 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
   );
 
-  app.post<{ Body: { title: string; level?: Level; language: string; bookIds: string[] } }>(
+  app.post<{ Body: { title: string; level?: Level; language: string; bookIds?: string[] } }>(
     '/api/courses',
     {
       schema: {
         body: {
           type: 'object',
-          required: ['title', 'language', 'bookIds'],
+          required: ['title', 'language'],
           additionalProperties: false,
           properties: {
             title: titleSchema,
@@ -106,7 +192,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
     async (request, reply) => {
       const title = written(request.body.title);
-      const { language, bookIds, level = 'principiante' } = request.body;
+      const { language, bookIds = [], level = 'principiante' } = request.body;
       if (!LANGUAGES.some((known) => known.code === language)) throw new AppError(400, 'Ese idioma todavía no está disponible.');
       const id = await transaction(db, async (tx) => {
         const { rows: me } = await tx.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
@@ -131,19 +217,19 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
     },
   );
 
-  app.patch<{ Params: { id: string }; Body: { title?: string; level?: Level; bookIds?: string[] } }>(
+  app.patch<{ Params: { id: string }; Body: { title?: string; level?: Level } & Contents }>(
     '/api/courses/:id',
     {
       schema: {
         body: {
           type: 'object',
           additionalProperties: false,
-          properties: { title: titleSchema, level: levelSchema, bookIds: bookIdsSchema },
+          properties: { title: titleSchema, level: levelSchema, bookIds: bookIdsSchema, activityIds: bookIdsSchema, cardIds: cardIdsSchema, items: itemsSchema },
         },
       },
     },
     async (request) => {
-      await ownCourse(request.userId, request.params.id);
+      const course = await ownCourse(request.userId, request.params.id);
       const title = request.body.title === undefined ? null : written(request.body.title);
       await transaction(db, async (tx) => {
         await tx.query('UPDATE courses SET title = coalesce($2, title), level = coalesce($3, level) WHERE id = $1', [
@@ -151,7 +237,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
           title,
           request.body.level ?? null,
         ]);
-        if (request.body.bookIds) await chooseBooks(tx, request.userId, request.params.id, request.body.bookIds);
+        await choose(tx, request.userId, request.params.id, course.language, request.body);
       });
       return ownCourse(request.userId, request.params.id);
     },

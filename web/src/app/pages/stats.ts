@@ -160,9 +160,9 @@ export class StatsPage implements OnInit {
   }
 
   private bookAdvice({ next, pages, words }: Stats): Advice {
-    const base = { kind: 'Por dónde seguir', words, wordsTitle: 'Palabras que más se te escapan en el libro' };
+    const base = { kind: 'Por dónde seguir', words, wordsTitle: 'Palabras que más se te escapan' };
     if (next.kind === 'done') {
-      return { ...base, title: '¡Libro superado!', text: 'Mezcla las frases para no aprendértelas en orden.', action: 'Practicar al azar', query: { orden: 'azar' } };
+      return { ...base, title: '¡Todo superado!', text: 'Mezcla las frases para no aprendértelas en orden.', action: 'Practicar al azar', query: { orden: 'azar' } };
     }
     const query = { pagina: next.page };
     if (next.kind === 'new') {

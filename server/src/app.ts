@@ -15,6 +15,7 @@ import { notebookRoutes, type DescribeItem } from './notebook.js';
 import { grammarRoutes, grammarItem, type Target } from './grammar.js';
 import { matchText } from './grammar-match.js';
 import { courseRoutes } from './courses.js';
+import { studyRoutes } from './study.js';
 import { marketRoutes } from './market.js';
 import { learningRoutes } from './learnings.js';
 import { loadSituations } from './situations.js';
@@ -134,6 +135,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
+  studyRoutes(app, db);
   activityRoutes(app, db, { speech, recognizer, filter });
   marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
   await assistantRoutes(app, db, { appUrl, tickets });

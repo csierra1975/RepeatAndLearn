@@ -52,20 +52,20 @@ const STATES: Record<BookState, string> = {
               @if (next(); as go) {
                 <h2>{{ go.title }}</h2>
                 <p>{{ go.text }}</p>
-                <a class="button" [routerLink]="['/libros', go.book.id]" [queryParams]="{ aprendizaje: id(), pagina: go.page }">{{ go.page ? 'Practicar la página ' + go.page : 'Practicar el libro' }}</a>
+                <a class="button" [routerLink]="['/libros', go.book.id]" [queryParams]="{ aprendizaje: id(), pagina: go.page }">{{ go.page ? 'Practicar la página ' + go.page : 'Practicar' }}</a>
               } @else if (data.total) {
                 <h2>¡Aprendizaje superado!</h2>
-                <p>Tienes todos los libros superados. Vuelve a ellos cuando te toque el repaso, o añade otro.</p>
+                <p>Lo tienes todo superado. Vuelve a ello cuando te toque el repaso, o añade más.</p>
               } @else {
                 <h2>Todavía no hay frases traducidas</h2>
-                <p>Cuando los libros estén traducidos a este idioma, podrás practicarlos.</p>
+                <p>Cuando las frases estén traducidas a este idioma, podrás practicarlas.</p>
               }
             </section>
           }
         </div>
 
         <section class="summary">
-          <h2>Libro a libro</h2>
+          <h2>Una a una</h2>
           <ul class="stat-list">
             @for (book of data.books; track book.id) {
               <li>
@@ -86,10 +86,10 @@ const STATES: Record<BookState, string> = {
                 </a>
               </li>
             } @empty {
-              <li>Este aprendizaje no tiene libros.</li>
+              <li>Este aprendizaje no tiene frases ni situaciones.</li>
             }
           </ul>
-          <p class="hint">El porcentaje es el de frases que te salen bien en cada libro.</p>
+          <p class="hint">El porcentaje es el de frases que te salen bien en cada una.</p>
         </section>
       }
     </div>
@@ -121,7 +121,7 @@ export class CourseStatsPage implements OnInit {
     const before = weekAgo === null ? '' : `Hace una semana ${weekAgo === 1 ? 'era' : 'eran'} ${weekAgo}. `;
     const started = books.filter((book) => book.state !== 'nuevo' || book.listens).length;
     const mastered = books.filter((book) => book.state === 'superada').length;
-    return `${before}Has empezado ${started} de ${plural(books.length, 'libro', 'libros')}${mastered ? ` y superado ${mastered}` : ''}.`;
+    return `${before}Has empezado ${started} de ${plural(books.length, 'lista o situación', 'listas y situaciones')}${mastered ? ` y superado ${mastered}` : ''}.`;
   });
   protected readonly next = computed(() => {
     const { next, books } = this.stats()!;

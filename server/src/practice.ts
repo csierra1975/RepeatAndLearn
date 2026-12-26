@@ -165,7 +165,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       );
       if (rows[0]) return rows[0] as { id: string; perPage: number };
     }
-    throw new AppError(404, 'No encontramos ese libro.');
+    throw new AppError(404, 'No encontramos esa lista de frases.');
   }
 
   async function ownCourse(userId: string, courseId: string) {

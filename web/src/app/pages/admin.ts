@@ -7,7 +7,7 @@ import { Reports } from '../reports';
 
 const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
-  { id: 'libros', name: 'Libros' },
+  { id: 'libros', name: 'Frases' },
   { id: 'denuncias', name: 'Denuncias' },
   { id: 'configuracion', name: 'Ajustes' },
   { id: 'historial', name: 'Historial' },
@@ -20,9 +20,9 @@ const ACTIONS: Record<string, string> = {
   unblock: 'Desbloqueó una cuenta',
   'admin-on': 'Hizo administrador',
   'admin-off': 'Quitó el permiso de administrador',
-  'book-hidden': 'Ocultó un libro',
-  'book-shown': 'Volvió a mostrar un libro',
-  'book-kept': 'Dejó un libro denunciado como estaba',
+  'book-hidden': 'Ocultó una lista',
+  'book-shown': 'Volvió a mostrar una lista',
+  'book-kept': 'Dejó una lista denunciada como estaba',
   'review-hidden': 'Ocultó una reseña',
   'review-shown': 'Volvió a mostrar una reseña',
   'review-kept': 'Dejó una reseña denunciada como estaba',
@@ -30,7 +30,7 @@ const ACTIONS: Record<string, string> = {
   'filter-off': 'Desactivó el filtro de frases',
   'assistants-on': 'Permitió conectar asistentes de IA',
   'assistants-off': 'Dejó de permitir los asistentes de IA',
-  'max-books': 'Cambió el máximo de libros por persona',
+  'max-books': 'Cambió el máximo de listas por persona',
   'new-account-days': 'Cambió los días de espera de las cuentas nuevas',
 };
 
@@ -75,7 +75,7 @@ const ACTIONS: Record<string, string> = {
           @if (settings(); as current) {
             <form class="stack" (submit)="saveSettings($event)">
               <label class="field">
-                <span>Máximo de libros que puede tener una persona, contando los que añade del market</span>
+                <span>Máximo de listas de frases que puede tener una persona, contando las que añade del market</span>
                 <input name="max" type="number" inputmode="numeric" min="1" max="1000" required [value]="current.maxBooks" (input)="saved.set(false)" />
               </label>
               <p class="hint">Si alguien ya tiene más, los conserva, pero no puede añadir otros.</p>
@@ -91,7 +91,7 @@ const ACTIONS: Record<string, string> = {
         </section>
         <section class="panel stack" aria-labelledby="assistants-title">
           <h2 id="assistants-title">Asistentes de IA</h2>
-          <p>Cada persona puede conectar su propio asistente, como Claude, para que lea lo suyo y cree libros, actividades, palabras y notas. No puede cambiar, borrar ni publicar nada.</p>
+          <p>Cada persona puede conectar su propio asistente, como Claude, para que lea lo suyo y cree listas de frases, actividades, palabras y notas. No puede cambiar, borrar ni publicar nada.</p>
           @if (settings(); as current) {
             <label class="inline">
               <input type="checkbox" [checked]="current.assistants" [disabled]="busy()" (change)="allowAssistants($any($event.target), current)" />
@@ -117,7 +117,7 @@ const ACTIONS: Record<string, string> = {
         </section>
       } @else {
         <input #search type="search" maxlength="254" [value]="text()" (input)="find(search.value)"
-          [attr.aria-label]="current() === 'libros' ? 'Buscar un libro' : 'Buscar una cuenta'"
+          [attr.aria-label]="current() === 'libros' ? 'Buscar una lista' : 'Buscar una cuenta'"
           [placeholder]="current() === 'libros' ? 'Buscar por título, autor o correo' : 'Buscar por correo o nick'" />
         <p role="alert" class="error">{{ error() }}</p>
         <ul class="entries">
@@ -132,9 +132,9 @@ const ACTIONS: Record<string, string> = {
                     @if (user.blocked) { <span class="badge warn">Bloqueado</span> }
                   </span>
                   <strong>{{ user.email }}</strong>
-                  <span class="hint">{{ user.publicName ?? 'Sin nick' }} · {{ user.published === 1 ? '1 libro publicado' : user.published + ' libros publicados' }}</span>
+                  <span class="hint">{{ user.publicName ?? 'Sin nick' }} · {{ user.published === 1 ? '1 lista publicada' : user.published + ' listas publicadas' }}</span>
                   @if (asking() === user.id) {
-                    <p>Recibirá las denuncias, y podrá bloquear cuentas y ocultar libros.</p>
+                    <p>Recibirá las denuncias, y podrá bloquear cuentas y ocultar listas.</p>
                     <div class="row">
                       <button type="button" class="primary" [disabled]="busy()" (click)="change(user, { admin: true })">Sí, hacer administrador</button>
                       <button type="button" (click)="asking.set('')">Cancelar</button>
@@ -152,7 +152,7 @@ const ACTIONS: Record<string, string> = {
                         <button type="button" [disabled]="busy()" (click)="change(user, { admin: false })">Quitar administrador</button>
                       }
                       @if (user.published) {
-                        <a class="link" routerLink="/admin" [queryParams]="{ ver: 'libros', q: user.email }">Ver sus libros</a>
+                        <a class="link" routerLink="/admin" [queryParams]="{ ver: 'libros', q: user.email }">Ver sus listas</a>
                       }
                     </div>
                   }
@@ -174,7 +174,7 @@ const ACTIONS: Record<string, string> = {
                   <p>{{ book.description }}</p>
                   <span class="hint">{{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ book.authorEmail }}</span>
                   <div class="row">
-                    <a class="link" [routerLink]="['/market', book.marketId]">Ver el libro</a>
+                    <a class="link" [routerLink]="['/market', book.marketId]">Ver la lista</a>
                     <a class="link" routerLink="/admin" [queryParams]="{ q: book.authorEmail }">Ver su cuenta</a>
                     @if (book.own && !session.profile()?.superadmin) {
                       <span class="hint">Es tuyo: lo tiene que decidir otra persona.</span>
@@ -187,7 +187,7 @@ const ACTIONS: Record<string, string> = {
                 </div>
               </li>
             } @empty {
-              @if (!busy()) { <li>No hay ningún libro así.</li> }
+              @if (!busy()) { <li>No hay ninguna lista así.</li> }
             }
           }
         </ul>
