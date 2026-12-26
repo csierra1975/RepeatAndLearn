@@ -16,6 +16,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Las traducciones automáticas quedan sin validar hasta que se marcan o se corrigen.
 - 16 libros de situaciones (760 frases en español, inglés, francés, alemán y neerlandés, redactadas por Claude), iguales para todos y que no se pueden cambiar. Están en `server/content/situations`.
 - Importar texto, JSON, Excel o CSV, y exportar en JSON.
+- Actividades (en «Libros > Actividades»): conjuntos de ejercicios de nivel A1 a C2 que se crean con un JSON, se editan con campos o en JSON y se hacen en orden. Hay 10 tipos: huecos, elegir, unir, ordenar, transformar, corregir, clasificar, dictado, comprender y hablar. Un ejercicio con errores se importa igual y queda aparte hasta que se arregla. Se guarda el último resultado de cada ejercicio; todavía no cuentan en los aprendizajes, en el repaso ni en el market.
 - Traducción automática entre español, inglés, francés, alemán y neerlandés con Opus-MT en el propio servidor. El neerlandés solo tiene modelo directo con el inglés (y hacia el francés); el resto pasa por el inglés. Se traduce en segundo plano y nunca pisa lo que hayas corregido.
 - Páginas de 10, 25 o 50 frases, con la traducción oculta.
 - Escuchar y repetir: play de página y de cada frase, pausa, cinco ritmos y uno personalizado.
@@ -169,3 +170,29 @@ npm test
 ```
 
 Obligatorio: `formatVersion`, `baseLanguage`, el texto de cada frase en ese idioma y al menos una traducción. Sin `collection`, el libro va a General.
+
+## Formato JSON de una actividad
+
+```json
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un fin de semana en Londres",
+  "subtitle": "Viajar, preguntar y contar lo que has hecho",
+  "description": "Ejercicios para repasar lo que más se usa en una escapada.",
+  "level": "B1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "huecos",
+      "title": "Contar lo que pasó",
+      "about": "Practicas los tiempos del pasado.",
+      "instruction": "Escribe el verbo en el tiempo correcto.",
+      "items": [{ "text": "We ___ (arrive) at noon.", "answers": ["arrived"], "why": "Un momento ya terminado." }]
+    }
+  ]
+}
+```
+
+En `web/public/ejemplo-actividad.json` hay un ejemplo con los 10 tipos; se baja también al crear una actividad, donde un botón copia las instrucciones para pedírsela a una IA. El formato se lee en `server/src/activity-format.ts` y se corrige en `server/src/activity-marking.ts`. Colores: verde, azul, morado, rosa, naranja y grafito. Como mucho, 60 ejercicios y 1 MB.

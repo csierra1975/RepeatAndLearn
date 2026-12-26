@@ -32,7 +32,8 @@
               "@fontsource/saira-condensed/800.css",
               "src/styles.css",
               "src/grammar.css",
-              "src/cards.css"
+              "src/cards.css",
+              "src/activities.css"
             ]
           },
           "configurations": {

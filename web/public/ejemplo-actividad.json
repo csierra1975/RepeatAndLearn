@@ -1,0 +1,310 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un fin de semana en Londres",
+  "subtitle": "Viajar, preguntar y contar lo que has hecho",
+  "description": "Once ejercicios para repasar lo que más se usa en una escapada: el pasado, las preguntas educadas y las conversaciones de hotel y restaurante.",
+  "level": "B1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "huecos",
+      "title": "Contar lo que pasó",
+      "about": "Practicas los tiempos del pasado con frases de un viaje.",
+      "instruction": "Escribe en cada hueco el verbo que va entre paréntesis, en el tiempo correcto.",
+      "items": [
+        {
+          "text": "We ___ (arrive) in London at noon.",
+          "answers": [
+            "arrived"
+          ],
+          "why": "«At noon» sitúa el viaje en un momento ya terminado: past simple."
+        },
+        {
+          "text": "I'm so happy! I ___ (never / be) to London before.",
+          "answers": [
+            "have never been"
+          ],
+          "why": "Una experiencia de tu vida hasta ahora: present perfect."
+        },
+        {
+          "text": "While we ___ (wait) for the bus, it ___ (start) to rain.",
+          "answers": [
+            "were waiting",
+            "started"
+          ],
+          "why": "Lo que estaba en marcha va en past continuous; lo que lo interrumpe, en past simple."
+        }
+      ],
+      "grammar": "past-continuous"
+    },
+    {
+      "type": "huecos",
+      "title": "Unir ideas en un texto",
+      "about": "Practicas las palabras que conectan una frase con otra.",
+      "instruction": "Toca cada palabra para ponerla en su hueco, o arrástrala. Sobran dos.",
+      "bank": [
+        "although",
+        "because",
+        "so",
+        "until"
+      ],
+      "extra": [
+        "despite",
+        "during"
+      ],
+      "items": [
+        {
+          "text": "On Saturday we got up early ___ we wanted to avoid the queues. We walked to the museum ___ it was raining. It was still closed, ___ we had a coffee and waited ___ it opened.",
+          "answers": [
+            "because",
+            "although",
+            "so",
+            "until"
+          ],
+          "why": "Detrás de «despite» y «during» no va una frase con sujeto y verbo."
+        }
+      ]
+    },
+    {
+      "type": "elegir",
+      "title": "Look forward to",
+      "about": "Practicas qué forma del verbo va detrás de una expresión.",
+      "instruction": "Lee la frase y elige la opción que completa el hueco.",
+      "items": [
+        {
+          "text": "I'm really looking forward ___ the show tonight.",
+          "options": [
+            "to see",
+            "to seeing",
+            "seeing",
+            "for seeing"
+          ],
+          "answer": "to seeing",
+          "why": "En «look forward to», «to» es una preposición, y detrás va el verbo en -ing."
+        }
+      ]
+    },
+    {
+      "type": "unir",
+      "title": "Preguntas de viaje",
+      "about": "Practicas respuestas naturales a preguntas que oirás de viaje.",
+      "instruction": "Toca una frase y después su respuesta para unirlas con una línea.",
+      "pairs": [
+        [
+          "Could I have the bill, please?",
+          "Of course. Cash or card?"
+        ],
+        [
+          "How was your flight?",
+          "A bit bumpy, but fine."
+        ],
+        [
+          "Do you mind if I sit here?",
+          "Not at all, go ahead."
+        ],
+        [
+          "How long does it take to get there?",
+          "About twenty minutes by tube."
+        ],
+        [
+          "What's your room like?",
+          "Small, but very clean."
+        ]
+      ],
+      "why": "A «Do you mind…?» se contesta «Not at all» para decir que sí puede."
+    },
+    {
+      "type": "ordenar",
+      "title": "Preguntar con educación",
+      "about": "Practicas el orden de las palabras en una pregunta indirecta.",
+      "instruction": "Toca las palabras en orden para formar la frase en inglés. Sobra una.",
+      "items": [
+        {
+          "hint": "¿Podrías decirme dónde está la estación más cercana?",
+          "answer": [
+            "Could",
+            "you",
+            "tell me",
+            "where",
+            "the nearest",
+            "station",
+            "is"
+          ],
+          "end": "?",
+          "extra": [
+            "does"
+          ],
+          "why": "Dentro de otra pregunta, el verbo va al final: «where the station is»."
+        }
+      ]
+    },
+    {
+      "type": "transformar",
+      "title": "Decirlo de otra manera",
+      "about": "Practicas cómo decir lo mismo con otra estructura, como en los exámenes.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I haven't been to London for five years.",
+          "key": "LAST",
+          "words": [
+            2,
+            5
+          ],
+          "text": "The ___ to London was five years ago.",
+          "answers": [
+            [
+              "last time I went",
+              "last time I travelled"
+            ]
+          ],
+          "why": "«Haven't been for five years» equivale a «the last time I went was five years ago»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Errores muy nuestros",
+      "about": "Practicas fallos típicos de quien habla español.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "The people in the hotel was very friendly.",
+          "wrong": "was",
+          "answers": [
+            "were"
+          ],
+          "why": "«People» es plural en inglés."
+        },
+        {
+          "text": "She explained me the way to the museum.",
+          "wrong": "explained me",
+          "answers": [
+            "explained to me",
+            "told me"
+          ],
+          "why": "Se dice «explain something to someone»."
+        },
+        {
+          "text": "I'm agree with you about the food.",
+          "wrong": "I'm agree",
+          "answers": [
+            "I agree"
+          ],
+          "why": "«Agree» ya es el verbo: no lleva «am»."
+        }
+      ],
+      "grammar": "errores-preposiciones"
+    },
+    {
+      "type": "clasificar",
+      "title": "Cómo suena -ed",
+      "about": "Practicas los tres sonidos con los que acaba el pasado.",
+      "instruction": "Escucha cada verbo y ponlo en el grupo de su sonido.",
+      "groups": {
+        "/t/": [
+          "walked",
+          "booked",
+          "missed"
+        ],
+        "/d/": [
+          "arrived",
+          "stayed",
+          "enjoyed"
+        ],
+        "/ɪd/": [
+          "visited",
+          "wanted",
+          "waited"
+        ]
+      },
+      "speak": true,
+      "why": "Suena /ɪd/ solo cuando el verbo acaba en sonido de t o de d."
+    },
+    {
+      "type": "dictado",
+      "title": "En la estación",
+      "about": "Practicas el oído con un aviso de tren.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "The next train to Brighton leaves from platform nine.",
+          "why": "«Leaves» (sale) tiene la i larga; «lives» (vive), la i corta."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Un mensaje del hotel",
+      "about": "Practicas buscar datos concretos en un texto corto.",
+      "instruction": "Lee el mensaje y marca si cada frase es verdadera, falsa o no se menciona.",
+      "text": "Hi Marta! Welcome to Camden. Check-in starts at 3 p.m., but you can leave your bags with us from 10. Breakfast is served until 9:30 on weekdays and until 11 at weekends. The Tube station is five minutes away on foot. See you on Friday! Joe",
+      "items": [
+        {
+          "question": "Marta can leave her bags before check-in.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "True",
+          "why": "«You can leave your bags with us from 10»."
+        },
+        {
+          "question": "On Saturday, breakfast finishes at 9:30.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "9:30 es entre semana; el sábado es hasta las 11."
+        },
+        {
+          "question": "Breakfast is included in the price.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "Not mentioned",
+          "why": "El mensaje da el horario, no el precio."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Cenar fuera",
+      "about": "Practicas una conversación corta en un restaurante.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Good evening! Do you have a reservation?"
+        },
+        {
+          "you": "Yes, I booked a table for two.",
+          "ask": "Di que sí, que reservaste una mesa para dos.",
+          "must": [
+            "booked",
+            "table",
+            "two"
+          ]
+        },
+        {
+          "app": "Lovely. Would you like to sit inside or outside?"
+        },
+        {
+          "you": "Outside, please, if it's not too cold.",
+          "ask": "Di que fuera, si no hace demasiado frío.",
+          "must": [
+            "outside",
+            "cold"
+          ]
+        }
+      ],
+      "why": "También se admite «I reserved a table»."
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import cookie from '@fastify/cookie';
 import staticFiles from '@fastify/static';
 import Fastify from 'fastify';
+import { activityRoutes } from './activities.js';
 import { adminRoutes, administrators } from './admin.js';
 import type { Moderator } from './moderation.js';
 import { phraseFilter, phraseFilterRoutes } from './phrase-filter.js';
@@ -131,6 +132,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
+  activityRoutes(app, db, { speech, recognizer, filter });
   marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
   if (situationsDir) await loadSituations(db, situationsDir);
   app.addHook('onClose', async () => {

@@ -1718,3 +1718,89 @@ describe('fichas', () => {
     assert.equal((await call('GET', `/api/cards/nada?${pair}`, cookie)).status, 404);
   });
 });
+
+describe('activities', () => {
+  const file = (over: object = {}) => ({
+    title: 'En el hotel', subtitle: 'Llegar y preguntar', level: 'A2',
+    exercises: [
+      { type: 'huecos', title: 'Llegar', items: [{ text: 'I ___ a room.', answers: ['booked'] }] },
+      { type: 'elegir', title: 'Roto', items: [{ text: 'I ___ here.', options: ['am', 'is'], answer: 'are' }] },
+      { type: 'clasificar', groups: { '/t/': ['booked'], '/d/': ['stayed'] } },
+    ],
+    ...over,
+  });
+  const send = (cookie: string, url: string, content: object) => call('POST', url, cookie, { content: JSON.stringify(content) });
+
+  it('imports, does, changes and exports an activity', async () => {
+    const cookie = await register('activities@example.com');
+    const seen = await send(cookie, '/api/activities/read', file());
+    assert.deepEqual(seen.body.exercises.map((one: { problem: string | null }) => !one.problem), [true, false, true]);
+    assert.deepEqual((await call('GET', '/api/activities', cookie)).body, []);
+
+    const { status, body: { id } } = await send(cookie, '/api/activities', file());
+    assert.equal(status, 201);
+    const at = `/api/activities/${id}`;
+    const activity = (await call('GET', at, cookie)).body;
+    const [first, broken, last] = activity.exercises;
+    assert.equal(first.title, 'Llegar');
+    assert.deepEqual(first.clips, ['I booked a room.']);
+    // The order of the groups is the one of the file.
+    assert.deepEqual(Object.keys(last.content.groups), ['/t/', '/d/']);
+
+    assert.equal((await call('POST', `${at}/exercises/${broken.id}/check`, cookie, { answers: [] })).status, 400);
+    assert.deepEqual((await call('POST', `${at}/exercises/${first.id}/check`, cookie, { answers: ['Booked'] })).body, { good: 1, total: 1, items: [{ ok: true, answer: 'booked' }] });
+    const [listed] = (await call('GET', '/api/activities', cookie)).body;
+    assert.deepEqual([listed.ready, listed.problems, listed.done, listed.good, listed.total], [2, 1, 1, 1, 1]);
+    assert.equal((await call('GET', `${at}/exercises/${first.id}/audio/0`, cookie)).response.body, 'en:I booked a room.');
+    assert.equal((await call('GET', `${at}/exercises/${first.id}/audio/1`, cookie)).status, 404);
+
+    const say = async (query: string, text: string) =>
+      (await app.inject({ method: 'POST', url: `${at}/exercises/${first.id}/voice${query}`, headers: { cookie, 'content-type': 'audio/wav' }, payload: Buffer.from(text) })).json();
+    assert.deepEqual((await say('?item=0', 'I booked a room')).answer, ['booked']);
+    assert.equal((await say('?clip=0', 'I booked a room')).repeated.score, 100);
+
+    // Putting an exercise right; one still wrong is not kept.
+    const right = { ...broken.content, items: [{ text: 'I ___ here.', options: ['am', 'is'], answer: 'am' }] };
+    assert.equal((await call('PUT', `${at}/exercises/${broken.id}`, cookie, { ...right, items: [] })).status, 400);
+    assert.equal((await call('POST', `${at}/try`, cookie, { ...right, items: [] })).body.problem, 'la lista «items» está vacía.');
+    assert.equal((await call('PUT', `${at}/exercises/${broken.id}`, cookie, right)).body.exercises[1].problem, null);
+    // Changing one that was done takes its mark away.
+    const changed = await call('PUT', `${at}/exercises/${first.id}`, cookie, { ...first.content, title: 'Otro' });
+    assert.equal(changed.body.exercises[0].mark, null);
+
+    const order = [last.id, first.id, broken.id];
+    assert.deepEqual((await call('PUT', `${at}/order`, cookie, { ids: order })).body.exercises.map((one: { id: string }) => one.id), order);
+    for (const ids of [[last.id], [last.id, last.id, first.id], [last.id, first.id, 'x']]) assert.equal((await call('PUT', `${at}/order`, cookie, { ids })).status, 409);
+    assert.equal((await send(cookie, `${at}/exercises`, { type: 'dictado', items: [{ text: 'Hello.' }] })).body.exercises.length, 4);
+    assert.equal((await call('DELETE', `${at}/exercises/${last.id}`, cookie)).body.exercises.length, 3);
+    const details = await call('PUT', at, cookie, { title: 'Nuevo', subtitle: '', description: 'Dos\nlíneas', level: 'B1', color: 'rosa' });
+    assert.deepEqual([details.body.title, details.body.description, details.body.level], ['Nuevo', 'Dos\nlíneas', 'B1']);
+    assert.equal((await call('PUT', at, cookie, { title: ' ', level: 'B1' })).status, 400);
+
+    // What is exported can be imported again.
+    const exported = (await call('GET', `${at}/export`, cookie)).body;
+    assert.equal(exported.exercises[0].title, 'Otro');
+    assert.equal((await send(cookie, '/api/activities', exported)).status, 201);
+
+    assert.equal((await call('DELETE', at, cookie)).status, 204);
+    assert.equal((await call('GET', at, cookie)).status, 404);
+  });
+
+  it('keeps the activities of each person apart and refuses words that are not allowed', async () => {
+    const cookie = await register('activities-own@example.com');
+    const other = await register('activities-other@example.com');
+    const { body: { id } } = await send(cookie, '/api/activities', file());
+    const { exercises: [first] } = (await call('GET', `/api/activities/${id}`, cookie)).body;
+    const at = `/api/activities/${id}`;
+    for (const [method, url, body] of [
+      ['GET', at], ['GET', `${at}/export`], ['DELETE', at], ['DELETE', `${at}/marks`], ['PUT', at, { title: 'x', level: 'A1' }],
+      ['PUT', `${at}/order`, { ids: [] }], ['POST', `${at}/try`, {}], ['POST', `${at}/exercises`, { content: '[]' }],
+      ['PUT', `${at}/exercises/${first.id}`, {}], ['DELETE', `${at}/exercises/${first.id}`],
+      ['POST', `${at}/exercises/${first.id}/check`, { answers: [] }], ['GET', `${at}/exercises/${first.id}/audio/0`],
+    ] as [Method, string, object?][]) assert.equal((await call(method, url, other, body)).status, 404, `${method} ${url}`);
+    assert.equal((await call('GET', at)).status, 401);
+    const bad = await send(cookie, '/api/activities', file({ description: 'Eres gilipollas' }));
+    assert.equal(bad.status, 400);
+    assert.match(bad.body.message, /apropiado/);
+  });
+});

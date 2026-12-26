@@ -407,6 +407,29 @@ CREATE TABLE IF NOT EXISTS practice_days (
   count int NOT NULL,
   PRIMARY KEY (learning_id, day)
 );
+-- Activities: a set of exercises, in the order they are done. «json» and not «jsonb», which would lose the
+-- order of the groups an exercise may have.
+CREATE TABLE IF NOT EXISTS activities (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  title text NOT NULL,
+  subtitle text NOT NULL,
+  description text NOT NULL,
+  level text NOT NULL,
+  language text NOT NULL,
+  color text NOT NULL,
+  exercises json NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+CREATE INDEX IF NOT EXISTS activities_owner ON activities (user_id, created_at);
+-- The last mark of each exercise since the activity was started.
+CREATE TABLE IF NOT EXISTS activity_marks (
+  activity_id uuid NOT NULL REFERENCES activities ON DELETE CASCADE,
+  exercise text NOT NULL,
+  good int NOT NULL,
+  total int NOT NULL,
+  PRIMARY KEY (activity_id, exercise)
+);
 `;
 
 export type Db = pg.Pool;

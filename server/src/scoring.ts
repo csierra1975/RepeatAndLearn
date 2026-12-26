@@ -21,6 +21,9 @@ const CONTRACTIONS: [RegExp, string][] = [
   [/\blet's\b/g, 'let us'],
 ];
 
+/** English in lower case with every contraction written in full. */
+export const withoutContractions = (text: string) => CONTRACTIONS.reduce((full, [pattern, words]) => full.replace(pattern, words), text);
+
 const NUMBERS: Record<string, string> = {
   es: 'cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte',
   en: 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty',
@@ -173,7 +176,7 @@ function pieces(word: string, lang: string): string[] {
   if (lang === 'fr') return frenchPieces(text);
   if (lang === 'de') return germanPieces(text);
   if (lang === 'nl') return dutchPieces(text);
-  if (lang === 'en') for (const [pattern, full] of CONTRACTIONS) text = text.replace(pattern, full);
+  if (lang === 'en') text = withoutContractions(text);
   const numbers = (NUMBERS[lang] ?? '').split(' ').map(plain);
   return (plain(text).match(/[\p{L}\p{N}]+/gu) ?? []).map((piece) => {
     const value = numbers.indexOf(piece);

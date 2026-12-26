@@ -1,27 +1,30 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ActivityList } from '../activity-list';
 import { Book, Books, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
 import { MarketList } from '../market-list';
 
 const TABS = [
   { id: 'mios', name: 'Mis libros' },
+  { id: 'actividades', name: 'Actividades' },
   { id: 'situaciones', name: 'Situaciones' },
   { id: 'market', name: 'Market' },
 ];
 
-/** Every book: the person's own and those taken from the market, those of situations and the market. */
+/** Every book: the person's own and those taken from the market, those of situations and the market. Also the activities. */
 @Component({
-  imports: [MarketList, RouterLink],
+  imports: [ActivityList, MarketList, RouterLink],
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
       <section class="panel stack">
       <div class="row between">
         <h1>Libros</h1>
-        <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a>
+        @if (current() === 'actividades') { <a class="button primary" routerLink="/actividades/nueva">Crear una actividad</a> }
+        @else { <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a> }
       </div>
-      <nav class="tabs" aria-label="Clases de libros">
+      <nav class="tabs" aria-label="Clases de libros y actividades">
         @for (option of tabs; track option.id) {
           <a class="button chip" [class.on]="current() === option.id" [attr.aria-current]="current() === option.id ? 'page' : null"
             routerLink="/libros" [queryParams]="{ ver: option.id === 'mios' ? null : option.id }">{{ option.name }}</a>
@@ -30,6 +33,8 @@ const TABS = [
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
         <app-market-list />
+      } @else if (current() === 'actividades') {
+        <app-activity-list />
       } @else if (current() === 'situaciones') {
         <ul class="books">
           @for (book of situations(); track book.id) {
