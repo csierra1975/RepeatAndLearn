@@ -52,20 +52,21 @@ import { ICONS, Icon } from '../icon';
             </ol>
           </section>
           <footer class="book-actions" role="group" aria-label="Esta actividad">
-            <a class="button" [routerLink]="['/actividades', one.id, 'editar']"><app-icon [path]="icons.edit" />Editar</a>
+            @if (!one.fromMarket) { <a class="button" [routerLink]="['/actividades', one.id, 'editar']"><app-icon [path]="icons.edit" />Editar</a> }
             <a class="button" [href]="download()" download><app-icon [path]="icons.download" />Bajar JSON</a>
-            <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />Borrar</button>
+            <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />{{ one.fromMarket ? 'Quitar' : 'Borrar' }}</button>
           </footer>
         </article>
 
         <dialog #dialog closedby="any" aria-labelledby="delete-title">
           <div class="stack">
-            <h2 id="delete-title">¿Borrar esta actividad?</h2>
-            <p>Se borran sus ejercicios y lo que has hecho en ellos. No se puede deshacer.</p>
+            <h2 id="delete-title">{{ one.fromMarket ? '¿Quitar esta actividad?' : '¿Borrar esta actividad?' }}</h2>
+            @if (one.fromMarket) { <p>Sale de «Mías», con lo que has hecho en ella. Sigue en el market, y puedes volver a añadirla.</p> }
+            @else { <p>Se borran sus ejercicios y lo que has hecho en ellos. No se puede deshacer.</p> }
             <p role="alert" class="error">{{ problem() }}</p>
             <div class="row end">
               <button type="button" (click)="dialog.close()">Cancelar</button>
-              <button type="button" class="primary danger" [disabled]="busy()" (click)="remove()">Borrar</button>
+              <button type="button" class="primary danger" [disabled]="busy()" (click)="remove()">{{ one.fromMarket ? 'Quitar' : 'Borrar' }}</button>
             </div>
           </div>
         </dialog>

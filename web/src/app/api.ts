@@ -100,6 +100,8 @@ export interface Book {
   closed: boolean;
   /** Languages it is translated into. */
   targets: string[];
+  /** For a situation: whether the person has it in their Biblioteca. */
+  added?: boolean;
   /** A ready-made book of situations. */
   standard: boolean;
   /** Taken from the market: its phrases cannot be changed. */
@@ -485,6 +487,8 @@ export class Books {
       }),
     );
   situations = () => firstValueFrom(this.http.get<Book[]>('/api/situations', { params: { day: localDay() } }));
+  addSituation = (id: string) => firstValueFrom(this.http.put(`/api/library/situations/${id}`, {}));
+  removeSituation = (id: string) => firstValueFrom(this.http.delete(`/api/library/situations/${id}`));
   /** An empty book, to fill phrase by phrase or from a file and close later. */
   draft = (book: { title: string; description: string; level: Level; baseLanguage: string }) =>
     firstValueFrom(this.http.post<Added>('/api/books', { ...book, draft: true }));

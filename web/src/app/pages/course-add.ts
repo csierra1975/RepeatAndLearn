@@ -27,8 +27,8 @@ interface Row {
 const PARTS: Record<string, { name: string; key: Part; empty: string }> = {
   frases: { name: 'Frases', key: 'bookIds', empty: 'Todavía no tienes ninguna lista de frases. Créala en la biblioteca o añade una del market.' },
   situaciones: { name: 'Situaciones', key: 'bookIds', empty: 'No hay situaciones.' },
-  actividades: { name: 'Actividades', key: 'activityIds', empty: 'No tienes actividades de este idioma en tu Biblioteca. Crea una allí o coge una de las preparadas.' },
-  fichas: { name: 'Fichas', key: 'cardIds', empty: 'No hay fichas.' },
+  actividades: { name: 'Actividades', key: 'activityIds', empty: 'No tienes actividades de este idioma en tu Biblioteca. Añade alguna desde Market o crea la tuya allí.' },
+  fichas: { name: 'Fichas', key: 'cardIds', empty: 'No tienes fichas en tu Biblioteca. Añádelas allí desde Market.' },
   palabras: { name: 'Palabras y expresiones', key: 'items', empty: 'No hay expresiones de este idioma.' },
 };
 
@@ -217,7 +217,7 @@ export class CourseAddPage implements OnInit {
           this.own.set(await this.activities.list());
           break;
         case 'fichas':
-          this.fichas.set(await this.cards.all());
+          this.fichas.set((await this.cards.all()).filter((card) => card.added));
           break;
         case 'palabras': {
           const lang = this.session.grammar();
@@ -228,7 +228,7 @@ export class CourseAddPage implements OnInit {
           break;
         }
         case 'situaciones':
-          this.lists.set(await this.books.situations());
+          this.lists.set((await this.books.situations()).filter((book) => book.added));
           break;
         default:
           this.lists.set(await this.books.list());

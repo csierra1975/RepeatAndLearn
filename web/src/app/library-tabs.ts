@@ -1,12 +1,19 @@
-import { Component, input, signal } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 const TABS = [
-  { id: 'frases', name: 'Frases', link: '/libros', ver: null },
-  { id: 'situaciones', name: 'Situaciones', link: '/libros', ver: 'situaciones' },
-  { id: 'actividades', name: 'Actividades', link: '/libros', ver: 'actividades' },
-  { id: 'fichas', name: 'Fichas', link: '/fichas', ver: null },
+  { id: 'frases', name: 'Frases' },
+  { id: 'situaciones', name: 'Situaciones' },
+  { id: 'actividades', name: 'Actividades' },
+  { id: 'fichas', name: 'Fichas' },
 ];
+
+/** The address of a part of the library, of the person or of the market. */
+function address(part: string, market: boolean) {
+  if (part === 'fichas') return { link: '/fichas', query: { de: market ? 'market' : null } };
+  if (part === 'frases') return { link: '/libros', query: { ver: market ? 'market' : null, de: null } };
+  return { link: '/libros', query: { ver: part, de: market ? 'market' : null } };
+}
 
 /** The top of the library: the four kinds of things it holds and whose they are. */
 @Component({
@@ -16,21 +23,16 @@ const TABS = [
     <div class="row between library-head">
       <h1>Biblioteca</h1>
       <nav class="tabs owners" aria-label="De quién son">
-        @if (current() === 'frases') {
-          <a class="button chip" [class.on]="!market()" [attr.aria-current]="market() ? null : 'page'" routerLink="/libros">Mías</a>
-          <a class="button chip" [class.on]="market()" [attr.aria-current]="market() ? 'page' : null" routerLink="/libros"
-            [queryParams]="{ ver: 'market' }">Market</a>
-        } @else {
-          <!-- Only lists of phrases have a market so far: here the choice does not change what is shown yet. -->
-          <button type="button" class="chip" [class.on]="!other()" [attr.aria-pressed]="!other()" (click)="other.set(false)">Mías</button>
-          <button type="button" class="chip" [class.on]="other()" [attr.aria-pressed]="other()" (click)="other.set(true)">Market</button>
+        @for (owner of owners(); track owner.name) {
+          <a class="button chip" [class.on]="owner.on" [attr.aria-current]="owner.on ? 'page' : null" [routerLink]="owner.link"
+            [queryParams]="owner.query">{{ owner.name }}</a>
         }
       </nav>
     </div>
     <nav class="tabs library-tabs" aria-label="Partes de la biblioteca">
-      @for (tab of tabs; track tab.id) {
+      @for (tab of tabs(); track tab.id) {
         <a class="button chip" [class.on]="current() === tab.id" [attr.aria-current]="current() === tab.id ? 'page' : null"
-          [routerLink]="tab.link" [queryParams]="{ ver: tab.ver }">{{ tab.name }}</a>
+          [routerLink]="tab.link" [queryParams]="tab.query">{{ tab.name }}</a>
       }
     </nav>
   `,
@@ -44,8 +46,12 @@ const TABS = [
 })
 export class LibraryTabs {
   readonly current = input.required<string>();
-  /** Whether the lists of the market are the ones shown. */
+  /** Whether what is shown is the market. */
   readonly market = input(false);
-  protected readonly other = signal(false);
-  protected readonly tabs = TABS;
+  protected readonly owners = computed(() =>
+    [{ name: 'Mías', market: false }, { name: 'Market', market: true }].map((owner) => ({
+      name: owner.name, on: owner.market === this.market(), ...address(this.current(), owner.market),
+    })),
+  );
+  protected readonly tabs = computed(() => TABS.map((tab) => ({ ...tab, ...address(tab.id, this.market()) })));
 }

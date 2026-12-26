@@ -1,8 +1,10 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ActivityList } from '../activity-list';
 import { Book, Books, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
+import { Icon, ICONS } from '../icon';
+import { LibraryAsk } from '../library-ask';
 import { LibraryTabs } from '../library-tabs';
 import { MarketList } from '../market-list';
 
@@ -11,30 +13,48 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
 
 /** The library: the person's lists of phrases and those of the market, the situations and the activities. */
 @Component({
-  imports: [ActivityList, LibraryTabs, MarketList, RouterLink],
+  imports: [ActivityList, Icon, LibraryAsk, LibraryTabs, MarketList, RouterLink],
   template: `
     <div class="page">
       <section class="panel stack">
-      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" [market]="current() === 'market'" />
-      @if (current() === 'actividades') { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
-      @else if (current() !== 'situaciones') { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
+      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" [market]="market()" />
+      @if (!market()) {
+        @if (current() === 'actividades') { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
+        @else if (current() === 'mios') { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
+      }
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
         <app-market-list />
       } @else if (current() === 'actividades') {
-        <app-activity-list />
+        <app-activity-list [market]="market()" />
       } @else if (current() === 'situaciones') {
-        <ul class="books">
-          @for (book of situations(); track book.id) {
-            <li>
-              <a class="progress-card" [routerLink]="['/libros', book.id, 'elegir']">
-                <span class="badges"><span class="badge">situación</span></span>
-                <strong class="book-title">{{ book.title }}</strong>
-                <span>{{ book.phraseCount }} frases</span>
-              </a>
-            </li>
+        @if (situations(); as all) {
+          @if (!market() && !shownSituations().length) {
+            <p class="hint">Todavía no tienes situaciones. Añade las que quieras desde <a routerLink="/libros" [queryParams]="{ ver: 'situaciones', de: 'market' }">Market</a>.</p>
           }
-        </ul>
+          <ul class="books">
+            @for (book of shownSituations(); track book.id) {
+              <li [class.takeable]="!market()">
+                @if (market()) {
+                  <div class="progress-card">
+                    <span class="badges"><span class="badge">{{ levelName(book.level) }}</span></span>
+                    <strong class="book-title">{{ book.title }}</strong>
+                    <span>{{ book.phraseCount }} frases</span>
+                    @if (book.added) { <span class="in-library">✓ En «Mías»</span> }
+                    @else { <button type="button" class="primary start" [attr.aria-label]="'Añadir ' + book.title" (click)="add(book)">Añadir</button> }
+                  </div>
+                } @else {
+                  <a class="progress-card" [routerLink]="['/libros', book.id, 'elegir']">
+                    <span class="badges"><span class="badge">{{ levelName(book.level) }}</span> <span class="badge">del market</span></span>
+                    <strong class="book-title">{{ book.title }}</strong>
+                    <span>{{ book.phraseCount }} frases</span>
+                  </a>
+                  <button type="button" class="take-out" [attr.aria-label]="'Quitar ' + book.title" (click)="remove(book)"><app-icon [path]="icons.trash" /></button>
+                }
+              </li>
+            }
+          </ul>
+        }
       } @else if (books(); as mine) {
         @if (!mine.length) {
           <p class="hint">Crea tu primera lista con las frases que quieras aprender, una a una o desde un fichero, o añade una del market.</p>
@@ -79,6 +99,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
         }
       }
       </section>
+      <app-library-ask />
     </div>
   `,
 })
@@ -87,8 +108,15 @@ export class BooksPage {
   /** Which tab, from the address. */
   readonly ver = input<string>();
   protected readonly current = computed(() => (TABS.includes(this.ver() ?? '') ? this.ver()! : 'mios'));
+  /** «market» to see the market of situations or activities; phrases use `ver`. */
+  readonly de = input<string>();
+  protected readonly market = computed(() => this.current() === 'market' || (this.current() !== 'mios' && this.de() === 'market'));
+  private readonly api = inject(Books);
+  private readonly ask = viewChild.required(LibraryAsk);
+  protected readonly icons = ICONS;
   protected readonly books = signal<Book[] | null>(null);
-  protected readonly situations = signal<Book[]>([]);
+  protected readonly situations = signal<Book[] | null>(null);
+  protected readonly shownSituations = computed(() => (this.situations() ?? []).filter((book) => this.market() || book.added));
   protected readonly error = signal('');
   protected readonly name = bookName;
   protected readonly levelName = levelName;
@@ -103,14 +131,31 @@ export class BooksPage {
 
   constructor() {
     this.session.course.set(null);
-    const books = inject(Books);
-    Promise.all([books.list(), books.situations()]).then(
+    Promise.all([this.api.list(), this.api.situations()]).then(
       ([mine, situations]) => {
         this.books.set(mine);
         this.situations.set(situations);
       },
       (error) => this.error.set(errorMessage(error)),
     );
+  }
+
+  protected add(book: Book) {
+    this.ask().add(book.title, async () => {
+      await this.api.addSituation(book.id);
+      this.mark(book, true);
+    });
+  }
+
+  protected remove(book: Book) {
+    this.ask().remove(book.title, async () => {
+      await this.api.removeSituation(book.id);
+      this.mark(book, false);
+    });
+  }
+
+  private mark({ id }: Book, added: boolean) {
+    this.situations.update((all) => all?.map((one) => (one.id === id ? { ...one, added } : one)) ?? null);
   }
 
   protected summary(book: Book) {

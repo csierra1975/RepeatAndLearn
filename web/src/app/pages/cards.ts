@@ -1,5 +1,7 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Icon, ICONS } from '../icon';
+import { LibraryAsk } from '../library-ask';
 import { LibraryTabs } from '../library-tabs';
 import { Session, errorMessage } from '../api';
 import { CardSummary, Cards } from '../cards-api';
@@ -17,11 +19,11 @@ const GROUPS = [
 
 /** Every ficha, as a small card with its drawing. */
 @Component({
-  imports: [LibraryTabs, RouterLink],
+  imports: [Icon, LibraryAsk, LibraryTabs, RouterLink],
   template: `
     <div class="page">
       <section class="panel stack">
-      <app-library-tabs current="fichas" />
+      <app-library-tabs current="fichas" [market]="market()" />
       <header>
         <p class="hint">Aprende palabras viendo dibujos, en {{ session.languageName(cards.to()).toLowerCase() }}. Elige una familia.</p>
       </header>
@@ -40,31 +42,54 @@ const GROUPS = [
       @if (all(); as all) {
         <ul class="cards">
           @for (card of found(); track card.id) {
-            <li>
-              <a [routerLink]="['/fichas', card.id]">
-                <img [src]="picture(card)" alt="" loading="lazy" width="340" height="221" />
-                <span class="card-text">
-                  <strong>{{ card.title }}</strong>
-                  <span class="hint" [lang]="card.match ? null : cards.to()">{{ card.match || card.translation }}</span>
-                  <small>{{ card.total }} palabras</small>
-                </span>
-              </a>
+            <li [class.takeable]="!market()">
+              @if (market()) {
+                <div class="offer-card">
+                  <img [src]="picture(card)" alt="" loading="lazy" width="340" height="221" />
+                  <span class="card-text">
+                    <strong>{{ card.title }}</strong>
+                    <span class="hint" [lang]="card.match ? null : cards.to()">{{ card.match || card.translation }}</span>
+                    <small>{{ card.total }} palabras</small>
+                    @if (card.added) { <span class="in-library">✓ En «Mías»</span> }
+                    @else { <button type="button" class="primary" [attr.aria-label]="'Añadir ' + card.title" (click)="add(card)">Añadir</button> }
+                  </span>
+                </div>
+              } @else {
+                <a [routerLink]="['/fichas', card.id]">
+                  <img [src]="picture(card)" alt="" loading="lazy" width="340" height="221" />
+                  <span class="card-text">
+                    <strong>{{ card.title }}</strong>
+                    <span class="hint" [lang]="card.match ? null : cards.to()">{{ card.match || card.translation }}</span>
+                    <small>{{ card.total }} palabras · del market</small>
+                  </span>
+                </a>
+                <button type="button" class="take-out" [attr.aria-label]="'Quitar ' + card.title" (click)="remove(card)"><app-icon [path]="icons.trash" /></button>
+              }
             </li>
           }
         </ul>
-        @if (all.length && !found().length) {
+        @if (!market() && !mine()) {
+          <p class="hint">Todavía no tienes fichas. Añade las que quieras desde <a routerLink="/fichas" [queryParams]="{ de: 'market' }">Market</a>.</p>
+        } @else if (!found().length) {
           <p>No hay ninguna ficha con esa búsqueda.</p>
         }
       } @else if (!error()) {
         <p role="status">Cargando…</p>
       }
       </section>
+      <app-library-ask />
     </div>
   `,
 })
 export class CardsPage {
   protected readonly session = inject(Session);
   protected readonly cards = inject(Cards);
+  /** «market» to see all of them, to add. */
+  readonly de = input<string>();
+  protected readonly market = computed(() => this.de() === 'market');
+  private readonly ask = viewChild.required(LibraryAsk);
+  protected readonly icons = ICONS;
+  protected readonly mine = computed(() => (this.all() ?? []).filter((card) => card.added).length);
   protected readonly groups = GROUPS;
   protected readonly all = signal<CardSummary[] | null>(null);
   protected readonly error = signal('');
@@ -75,6 +100,7 @@ export class CardsPage {
   protected readonly found = computed(() => {
     const wanted = plain(this.query().trim());
     return (this.all() ?? [])
+      .filter((card) => this.market() || card.added)
       .filter((card) => !this.group() || card.group === this.group())
       .map((card) => {
         const named = plain(`${card.title} ${card.translation}`).includes(wanted);
@@ -89,6 +115,24 @@ export class CardsPage {
       this.session.pairSaved();
       untracked(() => this.cards.all().then((all) => this.all.set(all), (error) => this.error.set(errorMessage(error))));
     });
+  }
+
+  protected add(card: CardSummary) {
+    this.ask().add(card.title, async () => {
+      await this.cards.add(card.id);
+      this.mark(card.id, true);
+    });
+  }
+
+  protected remove(card: CardSummary) {
+    this.ask().remove(card.title, async () => {
+      await this.cards.remove(card.id);
+      this.mark(card.id, false);
+    });
+  }
+
+  private mark(id: string, added: boolean) {
+    this.all.update((all) => all?.map((one) => (one.id === id ? { ...one, added } : one)) ?? null);
   }
 
   protected picture = ({ image, thumb }: CardSummary) => `fichas/${image}.svg#svgView(viewBox(${thumb.join(',')}))`;

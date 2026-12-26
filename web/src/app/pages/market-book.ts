@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { KINDS, Market, MarketDetail, MarketReview, ReviewSort, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
+import { LibraryAsk } from '../library-ask';
 import { STAR, Stars, oneDecimal } from '../stars';
 
 type Dialog = { kind: 'review' } | { kind: 'report'; review?: MarketReview };
@@ -10,7 +11,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
 
 /** A book of the market: what it is, what others say of it, and adding it to one's own. */
 @Component({
-  imports: [DatePipe, RouterLink, Stars],
+  imports: [DatePipe, LibraryAsk, RouterLink, Stars],
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'market' }">Volver al market</a>
@@ -150,6 +151,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
         </form>
       }
     </dialog>
+    <app-library-ask />
   `,
 })
 export class MarketBookPage implements OnInit {
@@ -158,6 +160,7 @@ export class MarketBookPage implements OnInit {
   private readonly market = inject(Market);
   private readonly dialogElement = viewChild.required<ElementRef<HTMLDialogElement>>('dialogElement');
   readonly id = input.required<string>();
+  private readonly ask = viewChild.required(LibraryAsk);
   protected readonly path = STAR;
   protected readonly levelName = levelName;
   protected readonly mark = oneDecimal;
@@ -212,7 +215,7 @@ export class MarketBookPage implements OnInit {
   }
 
   protected add() {
-    void this.run(async () => {
+    this.ask().add(this.book()!.title, async () => {
       await this.market.copy(this.id());
       this.notice.set('Ya está en tus frases. Las conservas aunque su autor las quite del market.');
       await this.load();

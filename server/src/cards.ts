@@ -4,6 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import { ACTIVE } from './learnings.js';
+import { inLibrary } from './library.js';
 import type { Speech } from './speech.js';
 
 type Lang = 'es' | 'en' | 'fr' | 'de' | 'nl';
@@ -56,10 +57,12 @@ export function cardRoutes(app: FastifyInstance, db: Db, voice: Speech) {
   app.get<Pair>('/api/cards', { schema: pair }, async (request) => {
     const { from, to } = request.query;
     const learned = await learnedBy(request.userId, to);
+    const added = await inLibrary(db, request.userId, 'card');
     return cards.map((card) => {
       const words = wordsOf(card);
       return {
         id: card.id,
+        added: added.has(card.id),
         group: card.group,
         title: card.title[from],
         translation: card.title[to],
