@@ -18,7 +18,8 @@
     "services": "docker compose up -d --build --wait",
     "backup": "sh scripts/backup.sh",
     "restore": "sh scripts/restore.sh",
-    "market": "npm run --silent market -w server",
-    "reset": "npm run --silent reset -w server"
+    "migrar:tablas": "npm run --silent migrar:tablas -w server",
+    "migrar:datos": "npm run --silent migrar:datos -w server",
+    "market": "npm run --silent market -w server"
   }
 }

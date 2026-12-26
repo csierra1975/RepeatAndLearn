@@ -2,16 +2,12 @@
 // everybody, already validated. They are copied into the database so they work like any other book.
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { transaction, type Db } from './db.js';
 import { parseBookFile } from './format.js';
 
 const PER_PAGE = 25;
-
-/** For a new database, which has none yet. After that they only change with «npm run market». */
-export async function loadFirstSituations(db: Db, dir: string) {
-  const { rowCount } = await db.query('SELECT 1 FROM books WHERE situation IS NOT NULL LIMIT 1');
-  if (!rowCount) await loadSituations(db, dir);
-}
+export const SITUATIONS = fileURLToPath(new URL('../content/situations', import.meta.url));
 
 /** Adds the books of the folder and brings the ones already there up to date. Says how many there are. */
 export async function loadSituations(db: Db, dir: string) {

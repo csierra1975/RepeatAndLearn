@@ -1,32 +1,34 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
-import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { openDb, type Db } from '../src/db.js';
-import { CLEARED, KEPT, startAgain, whatGoes } from '../src/reset.js';
-import { loadFirstSituations, loadSituations } from '../src/situations.js';
+import { connect, openDb, TablesOutdated, type Db } from '../src/db.js';
+import { DATA, emptyAccounts, whatGoes } from '../src/data-migration.js';
 
 const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
-url.pathname = '/repeat_reset_test';
+url.pathname = '/repeat_migrations_test';
 const server = new pg.Client({ connectionString: new URL('/postgres', url).href });
 let db: Db;
 
 before(async () => {
   await server.connect();
-  await server.query('DROP DATABASE IF EXISTS repeat_reset_test');
+  await server.query('DROP DATABASE IF EXISTS repeat_migrations_test');
   db = await openDb(url.href);
 });
 after(async () => {
   await db.end();
-  await server.query('DROP DATABASE IF EXISTS repeat_reset_test');
+  await server.query('DROP DATABASE IF EXISTS repeat_migrations_test');
   await server.end();
 });
+
+// How a person enters, their assistants and the record of the administration.
+const KEPT = ['sessions', 'password_resets', 'login_codes', 'assistants', 'assistant_codes', 'admin_actions'];
 
 test('knows what to do with every table that hangs from a person', async () => {
   const { rows } = await db.query(
     `SELECT DISTINCT conrelid::regclass::text AS name FROM pg_constraint WHERE contype = 'f' AND confrelid = 'users'::regclass`,
   );
-  assert.deepEqual(rows.map((row) => row.name).sort(), [...KEPT, ...CLEARED].sort(), 'Add the new table to KEPT or to CLEARED, in reset.ts');
+  const cleared = [...DATA.matchAll(/^DELETE FROM (\w+)/gm)].map((match) => match[1]!);
+  assert.deepEqual(rows.map((row) => row.name).sort(), [...KEPT, ...cleared].sort(), 'Delete the new table in migrations/datos.sql, or add it here to KEPT');
 });
 
 test('empties the accounts and leaves them, and what comes with the app, as they were', async () => {
@@ -99,7 +101,7 @@ test('empties the accounts and leaves them, and what comes with the app, as they
   const accounts = async () => (await db.query(`SELECT to_jsonb(u) - 'learning_id' AS account FROM users u ORDER BY email`)).rows;
   const before = await accounts();
 
-  await startAgain(db);
+  await emptyAccounts(db);
 
   assert.deepEqual((await whatGoes(db)).things.filter(([, many]) => many > 0), []);
   assert.deepEqual(await accounts(), before);
@@ -107,28 +109,23 @@ test('empties the accounts and leaves them, and what comes with the app, as they
   const { rows } = await db.query(`SELECT table_name AS name FROM information_schema.tables WHERE table_schema = current_schema()`);
   const left: Record<string, number> = {};
   for (const { name } of rows) if (await count(name)) left[name] = await count(name);
-  assert.deepEqual(left, { users: 2, sessions: 2, learnings: 2, books: 1, phrases: 1, phrase_texts: 1 });
+  assert.deepEqual(left, { settings: 1, users: 2, sessions: 2, learnings: 2, books: 1, phrases: 1, phrase_texts: 1 });
   const { rows: pairs } = await db.query(
     `SELECT l.base_language AS base, l.target_language AS target, l.daily_goal AS goal FROM users u JOIN learnings l ON l.id = u.learning_id AND l.user_id = u.id ORDER BY u.email`,
   );
   assert.deepEqual(pairs, [{ base: 'es', target: 'en', goal: 30 }, { base: 'es', target: 'de', goal: 30 }]);
 
   // Doing it twice is the same as once.
-  await startAgain(db);
+  await emptyAccounts(db);
   assert.equal(await count('learnings'), 2);
 });
 
-test('loads the situations by itself only when there are none', async () => {
-  const dir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
-  const titles = async () => (await db.query('SELECT title FROM books WHERE situation IS NOT NULL ORDER BY situation')).rows.map((row) => row.title);
-  await db.query('DELETE FROM books');
-  await loadFirstSituations(db, dir);
-  const loaded = await titles();
-  assert.ok(loaded.length > 0);
-  await db.query(`UPDATE books SET title = 'antes'`);
-  await loadFirstSituations(db, dir);
-  assert.deepEqual(await titles(), loaded.map(() => 'antes'));
-  // «npm run market» does bring them up to date.
-  assert.equal(await loadSituations(db, dir), loaded.length);
-  assert.deepEqual(await titles(), loaded);
+test('the app opens only a database whose tables have been migrated', async () => {
+  await (await connect(url.href)).end();
+  await db.query(`UPDATE settings SET value = '"older"' WHERE name = 'tables'`);
+  await assert.rejects(connect(url.href), TablesOutdated);
+  await (await openDb(url.href)).end();
+  await (await connect(url.href)).end();
+  const missing = new URL('/repeat_not_there', url);
+  await assert.rejects(connect(missing.href), TablesOutdated);
 });

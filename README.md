@@ -109,6 +109,8 @@ Necesitas Node 22.22.3 o posterior (recomendado Node 24) y Docker con Docker Com
 ```sh
 npm run services         # base de datos, Whisper, Piper y correo, en contenedores
 npm install
+npm run migrar:tablas    # crea las tablas
+npm run market           # carga las situaciones del market
 npm run build
 npm start                # http://localhost:3000
 ```
@@ -124,7 +126,7 @@ La primera vez, `npm run services` construye la imagen de voz y descarga sus mod
 
 El correo de pruebas **no entrega nada a internet**: los mensajes, como los enlaces para confirmar la cuenta o recuperar la contraseña, se leen en http://localhost:8125. Para enviar de verdad, cambia `SMTP_URL` y `MAIL_FROM` en `.env`.
 
-Para cambiar la configuración, copia `.env.example` como `.env`. Las tablas se crean y se ponen al día solas al arrancar. Las situaciones del market se cargan solo la primera vez, cuando no hay ninguna. `docker compose down` para los contenedores y conserva los datos.
+Para cambiar la configuración, copia `.env.example` como `.env`. Arrancar no cambia tablas ni carga datos: si falta la migración de las tablas, lo dice y no arranca. `docker compose down` para los contenedores y conserva los datos.
 
 Para desarrollar, con recarga automática, en dos terminales: `npm run dev:server` y `npm run dev:web` (http://localhost:4200, y pon `APP_URL=http://localhost:4200` en `.env`).
 
@@ -134,27 +136,39 @@ Para desarrollar, con recarga automática, en dos terminales: `npm run dev:serve
 
 ```sh
 cp .env.prod.example .env    # y rellena los valores
-docker compose up -d --build
+docker compose build
+docker compose run --rm app node server/dist/migrate-tables.js
+docker compose run --rm app node server/dist/load-market.js
+docker compose up -d
 sh scripts/backup.sh         # copia de la base de datos
 ```
 
 Para actualizar, con las imágenes base y sus arreglos de seguridad al día:
 
 ```sh
-git pull && docker compose pull --ignore-buildable && docker compose build --pull && docker compose up -d
+git pull && docker compose pull --ignore-buildable && docker compose build --pull
+docker compose run --rm app node server/dist/migrate-tables.js   # tablas nuevas
+docker compose run --rm app node server/dist/load-market.js      # situaciones nuevas o cambiadas
+docker compose up -d
 ```
 
 Con todo cargado usa unos 2,5 GB de memoria, y unos 350 MB más por cada par de idiomas que se traduzca. Con 512 MB solo para el servidor de Node, traducir lo tumba.
 
-## Situaciones del market
+## Migraciones
 
-Están en `server/content/situations` y se guardan en la base de datos. Arrancar la aplicación no las vuelve a cargar: si se añaden o se cambian esos ficheros, hay que lanzar
+Se lanzan a mano, con la aplicación parada y la base de datos en marcha:
 
 ```sh
-npm run market    # añade las nuevas y pone al día las que han cambiado, sin tocar lo de nadie
+npm run backup           # por si quieres volver atrás
+npm run migrar:tablas    # server/migrations/tablas.sql
+npm run migrar:datos     # server/migrations/datos.sql
 ```
 
-Las actividades preparadas y las fichas se leen de sus ficheros y no necesitan nada.
+- **`migrar:tablas`** crea las tablas y columnas que faltan, sin borrar datos. Hay que lanzarla cuando un cambio trae tablas nuevas; repetirla no hace nada. Las tablas y columnas nuevas se escriben al final de su fichero.
+- **`migrar:datos`** es para empezar de cero, **una sola vez**. Enseña lo que va a borrar y no hace nada hasta que se escribe `BORRAR`. Guarda en el market las situaciones y deja todas las cuentas como recién creadas:
+  - **Borra**, de todas las personas: aprendizajes, listas de frases, situaciones, actividades y fichas de su Biblioteca, lo que hayan publicado en el market con sus reseñas y denuncias, y todo el progreso, los repasos y «Mi cuaderno».
+  - **Conserva** las cuentas (contraseña, nick, idiomas, ajustes, permisos y asistentes conectados), lo que trae la aplicación y el registro de la administración.
+- **`npm run market`** solo pone al día las situaciones del market (`server/content/situations`), sin tocar lo de nadie. Hace falta en una base de datos nueva y cuando cambien esos ficheros. Las actividades preparadas y las fichas se leen de los suyos y no necesitan nada.
 
 ## Copias de seguridad
 
@@ -164,22 +178,6 @@ npm run restore -- backups/repeat-FECHA.dump.gpg    # la sustituye por una copia
 ```
 
 La copia incluye cuentas, libros y progreso. Se cifra con `BACKUP_PASSPHRASE` (en `.env`), que hay que guardar también en otro sitio. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
-
-## Empezar de cero
-
-Deja todas las cuentas como recién creadas. Con la aplicación parada y la base de datos en marcha:
-
-```sh
-npm run backup    # por si quieres volver atrás
-npm run reset     # enseña lo que va a borrar y no borra nada hasta que escribas BORRAR
-```
-
-- **Borra**, de todas las personas: aprendizajes, listas de frases, situaciones, actividades y fichas de su Biblioteca, lo que hayan publicado en el market con sus reseñas y denuncias, y todo el progreso, los repasos y «Mi cuaderno».
-- **Conserva** las cuentas (contraseña, nick, idiomas, ajustes, permisos y asistentes conectados), las situaciones, actividades y fichas que trae la aplicación, y el registro de la administración.
-
-No es una migración: solo se ejecuta cuando lo lanzas tú. Las tablas se ponen al día solas al arrancar la aplicación, y también al lanzar este comando.
-
-Quien añada una tabla con datos de las personas tiene que decir en `server/src/reset.ts` si se borra o se queda; si no, falla una prueba.
 
 ## Pruebas
 

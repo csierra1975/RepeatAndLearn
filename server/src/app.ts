@@ -18,9 +18,8 @@ import { activityMarketRoutes } from './activity-market.js';
 import { courseRoutes } from './courses.js';
 import { studyRoutes } from './study.js';
 import { marketRoutes } from './market.js';
-import { libraryRoutes, startLibraries } from './library.js';
+import { libraryRoutes } from './library.js';
 import { learningRoutes } from './learnings.js';
-import { loadFirstSituations } from './situations.js';
 import { practiceRoutes } from './practice.js';
 import { progressRoutes } from './progress.js';
 import { cardRoutes } from './cards.js';
@@ -143,8 +142,6 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
   activityMarketRoutes(app, db, { admins: staff, mailer, appUrl, filter });
   await assistantRoutes(app, db, { appUrl, tickets });
-  if (situationsDir) await loadFirstSituations(db, situationsDir);
-  await startLibraries(db);
   app.addHook('onClose', async () => {
     await translations.close();
   });

@@ -7,6 +7,7 @@ import writeXlsxFile from 'write-excel-file/node';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../src/app.js';
 import { openDb, type Db } from '../src/db.js';
+import { loadSituations } from '../src/situations.js';
 
 let db: Db;
 const mails: { to: string; text: string }[] = [];
@@ -43,6 +44,7 @@ before(async () => {
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
+  await loadSituations(db, situationsDir);
   app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
 after(async () => {
@@ -1046,7 +1048,7 @@ describe('aprendizajes', () => {
     const { rows } = await db.query("SELECT id FROM users WHERE email = 'learnings-old@example.com'");
     await db.query("UPDATE users SET learn_language = 'de' WHERE id = $1", [rows[0].id]);
     await db.query('DELETE FROM learnings WHERE user_id = $1', [rows[0].id]);
-    // Opening the database again runs the schema, as on starting the new version.
+    // Opening the database again migrates the tables, as on updating the app.
     await (await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test')).end();
     assert.deepEqual((await pairs(cookie)).sort(), ['es-de', 'es-en']);
     assert.equal((await call('GET', '/api/me', cookie)).body.learnLanguage, 'de');

@@ -21,6 +21,7 @@ COPY --from=build /app/server/package.json server/
 COPY --from=build /app/server/node_modules server/node_modules
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/server/content server/content
+COPY --from=build /app/server/migrations server/migrations
 COPY --from=build /app/web/dist/web/browser web/dist/web/browser
 RUN mkdir /data && chown node /data
 USER node

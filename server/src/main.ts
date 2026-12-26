@@ -1,18 +1,19 @@
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
-import { openDb } from './db.js';
 import { wikdictDictionary } from './dictionary.js';
 import { smtpMailer } from './mail.js';
 import { moderatorFrom } from './moderation.js';
 import { whisperRecognizer } from './recognizer.js';
 import { piperSpeech } from './speech.js';
+import { SITUATIONS } from './situations.js';
+import { openMigrated } from './terminal.js';
 import { opusTranslator } from './translator.js';
 
 const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 const env = (name: string, byDefault: string) => process.env[name] || byDefault;
 
 const port = Number(env('PORT', '3000'));
-const db = await openDb(env('DATABASE_URL', 'postgres://repeat:repeat@localhost:5440/repeat'));
+const db = await openMigrated();
 const app = await buildApp({
   db,
   speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8102'), env('AUDIO_DIR', fromHere('../../data/audio')), Number(env('AUDIO_MAX_MB', '2048')) * 1024 ** 2),
@@ -23,7 +24,7 @@ const app = await buildApp({
   appUrl: env('APP_URL', `http://localhost:${port}`),
   logger: true,
   moderator: moderatorFrom(process.env),
-  situationsDir: fromHere('../content/situations'),
+  situationsDir: SITUATIONS,
   admins: env('ADMIN_EMAILS', '').split(',').map((email) => email.trim().toLowerCase()).filter(Boolean),
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
   trustProxy: process.env['TRUST_PROXY'] === 'true',
