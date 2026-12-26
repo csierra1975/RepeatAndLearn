@@ -1,0 +1,399 @@
+{
+ "id": "playa",
+ "group": "ocio",
+ "title": {
+  "es": "La playa",
+  "en": "The beach",
+  "fr": "La plage",
+  "de": "Der Strand",
+  "nl": "Het strand"
+ },
+ "thumb": [
+  80,
+  290,
+  480,
+  310
+ ],
+ "drawings": [
+  {
+   "id": "playa",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "sun",
+     "text": {
+      "es": "el sol",
+      "en": "sun",
+      "fr": "le soleil",
+      "de": "die Sonne",
+      "nl": "de zon"
+     },
+     "example": {
+      "es": "El sol quema mucho.",
+      "en": "The sun is very strong.",
+      "fr": "Le soleil tape fort.",
+      "de": "Die Sonne brennt.",
+      "nl": "De zon brandt."
+     },
+     "tag": [
+      660,
+      54
+     ]
+    },
+    {
+     "id": "sea",
+     "text": {
+      "es": "el mar",
+      "en": "sea",
+      "fr": "la mer",
+      "de": "das Meer",
+      "nl": "de zee"
+     },
+     "example": {
+      "es": "El mar está tranquilo.",
+      "en": "The sea is calm.",
+      "fr": "La mer est calme.",
+      "de": "Das Meer ist ruhig.",
+      "nl": "De zee is rustig."
+     },
+     "tag": [
+      360,
+      276
+     ]
+    },
+    {
+     "id": "wave",
+     "text": {
+      "es": "la ola",
+      "en": "wave",
+      "fr": "la vague",
+      "de": "die Welle",
+      "nl": "de golf"
+     },
+     "example": {
+      "es": "Viene una ola enorme.",
+      "en": "A huge wave is coming.",
+      "fr": "Une énorme vague arrive.",
+      "de": "Eine riesige Welle kommt.",
+      "nl": "Er komt een enorme golf aan."
+     },
+     "tag": [
+      74,
+      298
+     ]
+    },
+    {
+     "id": "boat",
+     "text": {
+      "es": "el velero",
+      "en": "sailing boat",
+      "fr": "le voilier",
+      "de": "das Segelboot",
+      "nl": "de zeilboot"
+     },
+     "example": {
+      "es": "El velero se aleja.",
+      "en": "The sailing boat is moving away.",
+      "fr": "Le voilier s'éloigne.",
+      "de": "Das Segelboot fährt weg.",
+      "nl": "De zeilboot vaart weg."
+     },
+     "tag": [
+      196,
+      96
+     ]
+    },
+    {
+     "id": "island",
+     "text": {
+      "es": "la isla",
+      "en": "island",
+      "fr": "l'île",
+      "de": "die Insel",
+      "nl": "het eiland"
+     },
+     "example": {
+      "es": "Vamos nadando hasta la isla.",
+      "en": "We're swimming to the island.",
+      "fr": "On nage jusqu'à l'île.",
+      "de": "Wir schwimmen bis zur Insel.",
+      "nl": "We zwemmen naar het eiland."
+     },
+     "tag": [
+      670,
+      192
+     ]
+    },
+    {
+     "id": "umbrella",
+     "text": {
+      "es": "la sombrilla",
+      "en": "beach umbrella",
+      "fr": "le parasol",
+      "de": "der Sonnenschirm",
+      "nl": "de parasol"
+     },
+     "example": {
+      "es": "Ponte debajo de la sombrilla.",
+      "en": "Sit under the beach umbrella.",
+      "fr": "Mets-toi sous le parasol.",
+      "de": "Setz dich unter den Sonnenschirm.",
+      "nl": "Ga onder de parasol zitten."
+     },
+     "tag": [
+      176,
+      356
+     ]
+    },
+    {
+     "id": "towel",
+     "text": {
+      "es": "la toalla",
+      "en": "towel",
+      "fr": "la serviette",
+      "de": "das Handtuch",
+      "nl": "de handdoek"
+     },
+     "example": {
+      "es": "La toalla está llena de arena.",
+      "en": "The towel is full of sand.",
+      "fr": "La serviette est pleine de sable.",
+      "de": "Das Handtuch ist voller Sand.",
+      "nl": "De handdoek zit vol zand."
+     },
+     "tag": [
+      160,
+      540
+     ]
+    },
+    {
+     "id": "bag",
+     "text": {
+      "es": "la bolsa",
+      "en": "beach bag",
+      "fr": "le sac de plage",
+      "de": "die Strandtasche",
+      "nl": "de strandtas"
+     },
+     "example": {
+      "es": "La crema está en la bolsa.",
+      "en": "The sun cream is in the beach bag.",
+      "fr": "La crème est dans le sac de plage.",
+      "de": "Die Sonnencreme ist in der Strandtasche.",
+      "nl": "De zonnebrand zit in de strandtas."
+     },
+     "tag": [
+      296,
+      440
+     ]
+    },
+    {
+     "id": "sunglasses",
+     "text": {
+      "es": "las gafas de sol",
+      "en": "sunglasses",
+      "fr": "les lunettes de soleil",
+      "de": "die Sonnenbrille",
+      "nl": "de zonnebril"
+     },
+     "example": {
+      "es": "¿Dónde están mis gafas de sol?",
+      "en": "Where are my sunglasses?",
+      "fr": "Où sont mes lunettes de soleil ?",
+      "de": "Wo ist meine Sonnenbrille?",
+      "nl": "Waar is mijn zonnebril?"
+     },
+     "tag": [
+      314,
+      562
+     ]
+    },
+    {
+     "id": "castle",
+     "text": {
+      "es": "el castillo de arena",
+      "en": "sandcastle",
+      "fr": "le château de sable",
+      "de": "die Sandburg",
+      "nl": "het zandkasteel"
+     },
+     "example": {
+      "es": "Una ola rompió el castillo de arena.",
+      "en": "A wave broke the sandcastle.",
+      "fr": "Une vague a cassé le château de sable.",
+      "de": "Eine Welle hat die Sandburg zerstört.",
+      "nl": "Een golf heeft het zandkasteel kapotgemaakt."
+     },
+     "tag": [
+      456,
+      494
+     ]
+    },
+    {
+     "id": "palm",
+     "text": {
+      "es": "la palmera",
+      "en": "palm tree",
+      "fr": "le palmier",
+      "de": "die Palme",
+      "nl": "de palmboom"
+     },
+     "example": {
+      "es": "Hay un coco en la palmera.",
+      "en": "There is a coconut in the palm tree.",
+      "fr": "Il y a une noix de coco sur le palmier.",
+      "de": "An der Palme hängt eine Kokosnuss.",
+      "nl": "Er hangt een kokosnoot in de palmboom."
+     },
+     "tag": [
+      586,
+      250
+     ]
+    },
+    {
+     "id": "lifeguard",
+     "text": {
+      "es": "el socorrista",
+      "en": "lifeguard",
+      "fr": "le maître-nageur",
+      "de": "der Rettungsschwimmer",
+      "nl": "de strandwacht"
+     },
+     "example": {
+      "es": "El socorrista vigila a los bañistas.",
+      "en": "The lifeguard watches the swimmers.",
+      "fr": "Le maître-nageur surveille les baigneurs.",
+      "de": "Der Rettungsschwimmer passt auf die Badenden auf.",
+      "nl": "De strandwacht let op de zwemmers."
+     },
+     "tag": [
+      704,
+      376
+     ]
+    },
+    {
+     "id": "sand",
+     "text": {
+      "es": "la arena",
+      "en": "sand",
+      "fr": "le sable",
+      "de": "der Sand",
+      "nl": "het zand"
+     },
+     "example": {
+      "es": "La arena quema los pies.",
+      "en": "The sand burns your feet.",
+      "fr": "Le sable brûle les pieds.",
+      "de": "Der Sand ist sehr heiß.",
+      "nl": "Het zand is heel heet."
+     },
+     "tag": [
+      420,
+      404
+     ]
+    },
+    {
+     "id": "bucket",
+     "text": {
+      "es": "el cubo",
+      "en": "bucket",
+      "fr": "le seau",
+      "de": "der Eimer",
+      "nl": "de emmer"
+     },
+     "example": {
+      "es": "Llena el cubo de agua.",
+      "en": "Fill the bucket with water.",
+      "fr": "Remplis le seau d'eau.",
+      "de": "Füll den Eimer mit Wasser.",
+      "nl": "Vul de emmer met water."
+     },
+     "tag": [
+      570,
+      584
+     ]
+    },
+    {
+     "id": "spade",
+     "text": {
+      "es": "la pala",
+      "en": "spade",
+      "fr": "la pelle",
+      "de": "die Schaufel",
+      "nl": "de schep"
+     },
+     "example": {
+      "es": "Cavo con la pala.",
+      "en": "I dig with the spade.",
+      "fr": "Je creuse avec la pelle.",
+      "de": "Ich grabe mit der Schaufel.",
+      "nl": "Ik graaf met de schep."
+     },
+     "tag": [
+      650,
+      474
+     ],
+     "at": [
+      652,
+      500
+     ]
+    },
+    {
+     "id": "starfish",
+     "text": {
+      "es": "la estrella de mar",
+      "en": "starfish",
+      "fr": "l'étoile de mer",
+      "de": "der Seestern",
+      "nl": "de zeester"
+     },
+     "example": {
+      "es": "He visto una estrella de mar.",
+      "en": "I saw a starfish.",
+      "fr": "J'ai vu une étoile de mer.",
+      "de": "Ich habe einen Seestern gesehen.",
+      "nl": "Ik heb een zeester gezien."
+     },
+     "tag": [
+      466,
+      556
+     ],
+     "at": [
+      414,
+      574
+     ]
+    },
+    {
+     "id": "crab",
+     "text": {
+      "es": "el cangrejo",
+      "en": "crab",
+      "fr": "le crabe",
+      "de": "die Krabbe",
+      "nl": "de krab"
+     },
+     "example": {
+      "es": "El cangrejo se esconde en la arena.",
+      "en": "The crab hides in the sand.",
+      "fr": "Le crabe se cache dans le sable.",
+      "de": "Die Krabbe versteckt sich im Sand.",
+      "nl": "De krab verstopt zich in het zand."
+     },
+     "tag": [
+      754,
+      582
+     ],
+     "at": [
+      700,
+      578
+     ]
+    }
+   ]
+  }
+ ]
+}

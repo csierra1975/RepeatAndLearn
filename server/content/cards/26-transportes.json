@@ -1,0 +1,366 @@
+{
+ "id": "transportes",
+ "group": "calle",
+ "title": {
+  "es": "Los transportes",
+  "en": "Transport",
+  "fr": "Les transports",
+  "de": "Verkehrsmittel",
+  "nl": "Vervoer"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "transportes",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "car",
+     "text": {
+      "es": "el coche",
+      "en": "car",
+      "fr": "la voiture",
+      "de": "das Auto",
+      "nl": "de auto"
+     },
+     "example": {
+      "es": "Vamos al pueblo en coche.",
+      "en": "We go to the village by car.",
+      "fr": "On va au village en voiture.",
+      "de": "Wir fahren mit dem Auto ins Dorf.",
+      "nl": "We gaan met de auto naar het dorp."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "bus",
+     "text": {
+      "es": "el autobús",
+      "en": "bus",
+      "fr": "le bus",
+      "de": "der Bus",
+      "nl": "de bus"
+     },
+     "example": {
+      "es": "El autobús llega tarde.",
+      "en": "The bus is late.",
+      "fr": "Le bus est en retard.",
+      "de": "Der Bus kommt zu spät.",
+      "nl": "De bus komt te laat."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "lorry",
+     "text": {
+      "es": "el camión",
+      "en": "lorry",
+      "fr": "le camion",
+      "de": "der Lkw",
+      "nl": "de vrachtwagen"
+     },
+     "example": {
+      "es": "El camión lleva fruta.",
+      "en": "The lorry carries fruit.",
+      "fr": "Le camion transporte des fruits.",
+      "de": "Der Lkw transportiert Obst.",
+      "nl": "De vrachtwagen vervoert fruit."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "van",
+     "text": {
+      "es": "la furgoneta",
+      "en": "van",
+      "fr": "la camionnette",
+      "de": "der Lieferwagen",
+      "nl": "het busje"
+     },
+     "example": {
+      "es": "La furgoneta reparte paquetes.",
+      "en": "The van delivers parcels.",
+      "fr": "La camionnette livre des colis.",
+      "de": "Der Lieferwagen bringt Pakete.",
+      "nl": "Het busje bezorgt pakjes."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "bike",
+     "text": {
+      "es": "la bicicleta",
+      "en": "bicycle",
+      "fr": "le vélo",
+      "de": "das Fahrrad",
+      "nl": "de fiets"
+     },
+     "example": {
+      "es": "Voy al cole en bicicleta.",
+      "en": "I go to school by bicycle.",
+      "fr": "Je vais à l'école à vélo.",
+      "de": "Ich fahre mit dem Fahrrad zur Schule.",
+      "nl": "Ik ga met de fiets naar school."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "motorbike",
+     "text": {
+      "es": "la moto",
+      "en": "motorbike",
+      "fr": "la moto",
+      "de": "das Motorrad",
+      "nl": "de motor"
+     },
+     "example": {
+      "es": "La moto hace mucho ruido.",
+      "en": "The motorbike makes a lot of noise.",
+      "fr": "La moto fait beaucoup de bruit.",
+      "de": "Das Motorrad macht viel Lärm.",
+      "nl": "De motor maakt veel lawaai."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "train",
+     "text": {
+      "es": "el tren",
+      "en": "train",
+      "fr": "le train",
+      "de": "der Zug",
+      "nl": "de trein"
+     },
+     "example": {
+      "es": "El tren sale a las nueve.",
+      "en": "The train leaves at nine.",
+      "fr": "Le train part à neuf heures.",
+      "de": "Der Zug fährt um neun ab.",
+      "nl": "De trein vertrekt om negen uur."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "underground",
+     "text": {
+      "es": "el metro",
+      "en": "underground",
+      "fr": "le métro",
+      "de": "die U-Bahn",
+      "nl": "de metro"
+     },
+     "example": {
+      "es": "El metro va lleno.",
+      "en": "The underground is crowded.",
+      "fr": "Le métro est plein.",
+      "de": "Die U-Bahn ist voll.",
+      "nl": "De metro zit vol."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "tram",
+     "text": {
+      "es": "el tranvía",
+      "en": "tram",
+      "fr": "le tramway",
+      "de": "die Straßenbahn",
+      "nl": "de tram"
+     },
+     "example": {
+      "es": "El tranvía cruza la ciudad.",
+      "en": "The tram crosses the city.",
+      "fr": "Le tramway traverse la ville.",
+      "de": "Die Straßenbahn fährt durch die Stadt.",
+      "nl": "De tram rijdt door de stad."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "taxi",
+     "text": {
+      "es": "el taxi",
+      "en": "taxi",
+      "fr": "le taxi",
+      "de": "das Taxi",
+      "nl": "de taxi"
+     },
+     "example": {
+      "es": "Pedimos un taxi.",
+      "en": "We called a taxi.",
+      "fr": "On a appelé un taxi.",
+      "de": "Wir haben ein Taxi gerufen.",
+      "nl": "We hebben een taxi gebeld."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "plane",
+     "text": {
+      "es": "el avión",
+      "en": "plane",
+      "fr": "l'avion",
+      "de": "das Flugzeug",
+      "nl": "het vliegtuig"
+     },
+     "example": {
+      "es": "El avión vuela muy alto.",
+      "en": "The plane flies very high.",
+      "fr": "L'avion vole très haut.",
+      "de": "Das Flugzeug fliegt sehr hoch.",
+      "nl": "Het vliegtuig vliegt heel hoog."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "helicopter",
+     "text": {
+      "es": "el helicóptero",
+      "en": "helicopter",
+      "fr": "l'hélicoptère",
+      "de": "der Hubschrauber",
+      "nl": "de helikopter"
+     },
+     "example": {
+      "es": "El helicóptero aterriza en el tejado.",
+      "en": "The helicopter lands on the roof.",
+      "fr": "L'hélicoptère atterrit sur le toit.",
+      "de": "Der Hubschrauber landet auf dem Dach.",
+      "nl": "De helikopter landt op het dak."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "sailing",
+     "text": {
+      "es": "el velero",
+      "en": "sailing boat",
+      "fr": "le voilier",
+      "de": "das Segelboot",
+      "nl": "de zeilboot"
+     },
+     "example": {
+      "es": "El velero necesita viento.",
+      "en": "The sailing boat needs wind.",
+      "fr": "Le voilier a besoin de vent.",
+      "de": "Das Segelboot braucht Wind.",
+      "nl": "De zeilboot heeft wind nodig."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "ship",
+     "text": {
+      "es": "el barco",
+      "en": "ship",
+      "fr": "le bateau",
+      "de": "das Schiff",
+      "nl": "het schip"
+     },
+     "example": {
+      "es": "El barco cruza el mar.",
+      "en": "The ship crosses the sea.",
+      "fr": "Le bateau traverse la mer.",
+      "de": "Das Schiff fährt über das Meer.",
+      "nl": "Het schip vaart over de zee."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "ambulance",
+     "text": {
+      "es": "la ambulancia",
+      "en": "ambulance",
+      "fr": "l'ambulance",
+      "de": "der Krankenwagen",
+      "nl": "de ambulance"
+     },
+     "example": {
+      "es": "Llama a una ambulancia.",
+      "en": "Call an ambulance.",
+      "fr": "Appelle une ambulance.",
+      "de": "Ruf einen Krankenwagen.",
+      "nl": "Bel een ambulance."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "fireengine",
+     "text": {
+      "es": "el camión de bomberos",
+      "en": "fire engine",
+      "fr": "le camion de pompiers",
+      "de": "das Feuerwehrauto",
+      "nl": "de brandweerwagen"
+     },
+     "example": {
+      "es": "El camión de bomberos es rojo.",
+      "en": "The fire engine is red.",
+      "fr": "Le camion de pompiers est rouge.",
+      "de": "Das Feuerwehrauto ist rot.",
+      "nl": "De brandweerwagen is rood."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

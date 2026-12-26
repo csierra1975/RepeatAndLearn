@@ -1,0 +1,345 @@
+{
+ "id": "montana",
+ "group": "naturaleza",
+ "title": {
+  "es": "El campo y la montaña",
+  "en": "Countryside and mountains",
+  "fr": "La campagne et la montagne",
+  "de": "Land und Berge",
+  "nl": "Platteland en bergen"
+ },
+ "thumb": [
+  170,
+  40,
+  460,
+  299
+ ],
+ "drawings": [
+  {
+   "id": "montana",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "mountain",
+     "text": {
+      "es": "la montaña",
+      "en": "mountain",
+      "fr": "la montagne",
+      "de": "der Berg",
+      "nl": "de berg"
+     },
+     "example": {
+      "es": "Subimos a la montaña.",
+      "en": "We climbed the mountain.",
+      "fr": "On a grimpé la montagne.",
+      "de": "Wir sind auf den Berg gestiegen.",
+      "nl": "We hebben de berg beklommen."
+     },
+     "tag": [
+      178,
+      196
+     ]
+    },
+    {
+     "id": "snow",
+     "text": {
+      "es": "la nieve",
+      "en": "snow",
+      "fr": "la neige",
+      "de": "der Schnee",
+      "nl": "de sneeuw"
+     },
+     "example": {
+      "es": "En la cima hay nieve.",
+      "en": "There is snow at the top.",
+      "fr": "Il y a de la neige au sommet.",
+      "de": "Auf dem Gipfel liegt Schnee.",
+      "nl": "Op de top ligt sneeuw."
+     },
+     "tag": [
+      280,
+      100
+     ]
+    },
+    {
+     "id": "waterfall",
+     "text": {
+      "es": "la cascada",
+      "en": "waterfall",
+      "fr": "la cascade",
+      "de": "der Wasserfall",
+      "nl": "de waterval"
+     },
+     "example": {
+      "es": "La cascada hace mucho ruido.",
+      "en": "The waterfall is very loud.",
+      "fr": "La cascade fait beaucoup de bruit.",
+      "de": "Der Wasserfall ist sehr laut.",
+      "nl": "De waterval maakt veel lawaai."
+     },
+     "tag": [
+      304,
+      238
+     ]
+    },
+    {
+     "id": "cave",
+     "text": {
+      "es": "la cueva",
+      "en": "cave",
+      "fr": "la grotte",
+      "de": "die Höhle",
+      "nl": "de grot"
+     },
+     "example": {
+      "es": "En la cueva hay murciélagos.",
+      "en": "There are bats in the cave.",
+      "fr": "Il y a des chauves-souris dans la grotte.",
+      "de": "In der Höhle gibt es Fledermäuse.",
+      "nl": "In de grot zijn vleermuizen."
+     },
+     "tag": [
+      422,
+      250
+     ]
+    },
+    {
+     "id": "forest",
+     "text": {
+      "es": "el bosque",
+      "en": "forest",
+      "fr": "la forêt",
+      "de": "der Wald",
+      "nl": "het bos"
+     },
+     "example": {
+      "es": "Nos perdimos en el bosque.",
+      "en": "We got lost in the forest.",
+      "fr": "On s'est perdus dans la forêt.",
+      "de": "Wir haben uns im Wald verlaufen.",
+      "nl": "We zijn verdwaald in het bos."
+     },
+     "tag": [
+      640,
+      316
+     ]
+    },
+    {
+     "id": "field",
+     "text": {
+      "es": "el campo",
+      "en": "field",
+      "fr": "le champ",
+      "de": "das Feld",
+      "nl": "het veld"
+     },
+     "example": {
+      "es": "El campo está lleno de trigo.",
+      "en": "The field is full of wheat.",
+      "fr": "Le champ est plein de blé.",
+      "de": "Das Feld ist voller Weizen.",
+      "nl": "Het veld staat vol graan."
+     },
+     "tag": [
+      76,
+      404
+     ]
+    },
+    {
+     "id": "bridge",
+     "text": {
+      "es": "el puente",
+      "en": "bridge",
+      "fr": "le pont",
+      "de": "die Brücke",
+      "nl": "de brug"
+     },
+     "example": {
+      "es": "Cruzamos el puente andando.",
+      "en": "We walked across the bridge.",
+      "fr": "On a traversé le pont à pied.",
+      "de": "Wir sind zu Fuß über die Brücke gegangen.",
+      "nl": "We zijn over de brug gelopen."
+     },
+     "tag": [
+      270,
+      392
+     ]
+    },
+    {
+     "id": "river",
+     "text": {
+      "es": "el río",
+      "en": "river",
+      "fr": "la rivière",
+      "de": "der Fluss",
+      "nl": "de rivier"
+     },
+     "example": {
+      "es": "El agua del río está helada.",
+      "en": "The water in the river is freezing.",
+      "fr": "L'eau de la rivière est glacée.",
+      "de": "Das Wasser im Fluss ist eiskalt.",
+      "nl": "Het water in de rivier is ijskoud."
+     },
+     "tag": [
+      230,
+      456
+     ]
+    },
+    {
+     "id": "lake",
+     "text": {
+      "es": "el lago",
+      "en": "lake",
+      "fr": "le lac",
+      "de": "der See",
+      "nl": "het meer"
+     },
+     "example": {
+      "es": "Nos bañamos en el lago.",
+      "en": "We swam in the lake.",
+      "fr": "On s'est baignés dans le lac.",
+      "de": "Wir haben im See gebadet.",
+      "nl": "We hebben in het meer gezwommen."
+     },
+     "tag": [
+      180,
+      564
+     ]
+    },
+    {
+     "id": "tent",
+     "text": {
+      "es": "la tienda de campaña",
+      "en": "tent",
+      "fr": "la tente",
+      "de": "das Zelt",
+      "nl": "de tent"
+     },
+     "example": {
+      "es": "Dormimos en una tienda de campaña.",
+      "en": "We slept in a tent.",
+      "fr": "On a dormi dans une tente.",
+      "de": "Wir haben im Zelt geschlafen.",
+      "nl": "We hebben in een tent geslapen."
+     },
+     "tag": [
+      476,
+      364
+     ]
+    },
+    {
+     "id": "campfire",
+     "text": {
+      "es": "la hoguera",
+      "en": "campfire",
+      "fr": "le feu de camp",
+      "de": "das Lagerfeuer",
+      "nl": "het kampvuur"
+     },
+     "example": {
+      "es": "Cantamos alrededor de la hoguera.",
+      "en": "We sang around the campfire.",
+      "fr": "On a chanté autour du feu de camp.",
+      "de": "Wir haben am Lagerfeuer gesungen.",
+      "nl": "We hebben bij het kampvuur gezongen."
+     },
+     "tag": [
+      438,
+      562
+     ]
+    },
+    {
+     "id": "signpost",
+     "text": {
+      "es": "la señal",
+      "en": "signpost",
+      "fr": "le panneau",
+      "de": "der Wegweiser",
+      "nl": "de wegwijzer"
+     },
+     "example": {
+      "es": "Sigue la señal.",
+      "en": "Follow the signpost.",
+      "fr": "Suis le panneau.",
+      "de": "Folge dem Wegweiser.",
+      "nl": "Volg de wegwijzer."
+     },
+     "tag": [
+      594,
+      584
+     ]
+    },
+    {
+     "id": "hiker",
+     "text": {
+      "es": "la excursionista",
+      "en": "hiker",
+      "fr": "la randonneuse",
+      "de": "die Wanderin",
+      "nl": "de wandelaarster"
+     },
+     "example": {
+      "es": "La excursionista lleva buenas botas.",
+      "en": "The hiker has good boots.",
+      "fr": "La randonneuse a de bonnes chaussures.",
+      "de": "Die Wanderin trägt gute Schuhe.",
+      "nl": "De wandelaarster draagt goede schoenen."
+     },
+     "tag": [
+      722,
+      478
+     ]
+    },
+    {
+     "id": "path",
+     "text": {
+      "es": "el sendero",
+      "en": "path",
+      "fr": "le sentier",
+      "de": "der Pfad",
+      "nl": "het pad"
+     },
+     "example": {
+      "es": "El sendero sube hasta la cima.",
+      "en": "The path goes up to the top.",
+      "fr": "Le sentier monte jusqu'au sommet.",
+      "de": "Der Pfad führt zum Gipfel.",
+      "nl": "Het pad loopt naar de top."
+     },
+     "tag": [
+      616,
+      446
+     ]
+    },
+    {
+     "id": "rock",
+     "text": {
+      "es": "la roca",
+      "en": "rock",
+      "fr": "le rocher",
+      "de": "der Fels",
+      "nl": "de rots"
+     },
+     "example": {
+      "es": "Descansamos en una roca.",
+      "en": "We rested on a rock.",
+      "fr": "On s'est reposés sur un rocher.",
+      "de": "Wir haben auf einem Fels Pause gemacht.",
+      "nl": "We hebben op een rots uitgerust."
+     },
+     "tag": [
+      760,
+      574
+     ]
+    }
+   ]
+  }
+ ]
+}

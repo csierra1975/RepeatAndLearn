@@ -1,0 +1,444 @@
+{
+ "id": "calle",
+ "group": "calle",
+ "title": {
+  "es": "La calle",
+  "en": "The street",
+  "fr": "La rue",
+  "de": "Die Straße",
+  "nl": "De straat"
+ },
+ "thumb": [
+  0,
+  60,
+  800,
+  520
+ ],
+ "drawings": [
+  {
+   "id": "calle",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "flats",
+     "text": {
+      "es": "el bloque de pisos",
+      "en": "block of flats",
+      "fr": "l'immeuble",
+      "de": "das Wohnhaus",
+      "nl": "het flatgebouw"
+     },
+     "example": {
+      "es": "Vivo en un bloque de pisos.",
+      "en": "I live in a block of flats.",
+      "fr": "J'habite dans un immeuble.",
+      "de": "Ich wohne in einem Wohnhaus.",
+      "nl": "Ik woon in een flatgebouw."
+     },
+     "tag": [
+      93,
+      48
+     ]
+    },
+    {
+     "id": "school",
+     "text": {
+      "es": "el colegio",
+      "en": "school",
+      "fr": "l'école",
+      "de": "die Schule",
+      "nl": "de school"
+     },
+     "example": {
+      "es": "Voy al colegio a pie.",
+      "en": "I walk to school.",
+      "fr": "Je vais à l'école à pied.",
+      "de": "Ich gehe zu Fuß zur Schule.",
+      "nl": "Ik ga lopend naar school."
+     },
+     "tag": [
+      364,
+      112
+     ],
+     "at": [
+      330,
+      148
+     ]
+    },
+    {
+     "id": "bakery",
+     "text": {
+      "es": "la panadería",
+      "en": "bakery",
+      "fr": "la boulangerie",
+      "de": "die Bäckerei",
+      "nl": "de bakker"
+     },
+     "example": {
+      "es": "Compro pan en la panadería.",
+      "en": "I buy bread at the bakery.",
+      "fr": "J'achète du pain à la boulangerie.",
+      "de": "Ich kaufe Brot in der Bäckerei.",
+      "nl": "Ik koop brood bij de bakker."
+     },
+     "tag": [
+      482,
+      122
+     ],
+     "at": [
+      482,
+      146
+     ]
+    },
+    {
+     "id": "house",
+     "text": {
+      "es": "la casa",
+      "en": "house",
+      "fr": "la maison",
+      "de": "das Haus",
+      "nl": "het huis"
+     },
+     "example": {
+      "es": "La casa tiene la puerta roja.",
+      "en": "The house has a red door.",
+      "fr": "La maison a une porte rouge.",
+      "de": "Das Haus hat eine rote Tür.",
+      "nl": "Het huis heeft een rode deur."
+     },
+     "tag": [
+      655,
+      258
+     ]
+    },
+    {
+     "id": "tree",
+     "text": {
+      "es": "el árbol",
+      "en": "tree",
+      "fr": "l'arbre",
+      "de": "der Baum",
+      "nl": "de boom"
+     },
+     "example": {
+      "es": "Hay un pájaro en el árbol.",
+      "en": "There is a bird in the tree.",
+      "fr": "Il y a un oiseau dans l'arbre.",
+      "de": "Im Baum sitzt ein Vogel.",
+      "nl": "Er zit een vogel in de boom."
+     },
+     "tag": [
+      762,
+      250
+     ]
+    },
+    {
+     "id": "streetlamp",
+     "text": {
+      "es": "la farola",
+      "en": "streetlamp",
+      "fr": "le lampadaire",
+      "de": "die Straßenlaterne",
+      "nl": "de straatlantaarn"
+     },
+     "example": {
+      "es": "La farola se enciende de noche.",
+      "en": "The streetlamp comes on at night.",
+      "fr": "Le lampadaire s'allume la nuit.",
+      "de": "Die Straßenlaterne geht nachts an.",
+      "nl": "De straatlantaarn gaat 's nachts aan."
+     },
+     "tag": [
+      96,
+      214
+     ],
+     "at": [
+      80,
+      182
+     ]
+    },
+    {
+     "id": "bus-stop",
+     "text": {
+      "es": "la parada de autobús",
+      "en": "bus stop",
+      "fr": "l'arrêt de bus",
+      "de": "die Bushaltestelle",
+      "nl": "de bushalte"
+     },
+     "example": {
+      "es": "Te espero en la parada de autobús.",
+      "en": "I'll wait for you at the bus stop.",
+      "fr": "Je t'attends à l'arrêt de bus.",
+      "de": "Ich warte an der Bushaltestelle auf dich.",
+      "nl": "Ik wacht op je bij de bushalte."
+     },
+     "tag": [
+      118,
+      250
+     ],
+     "at": [
+      118,
+      268
+     ]
+    },
+    {
+     "id": "traffic-light",
+     "text": {
+      "es": "el semáforo",
+      "en": "traffic light",
+      "fr": "le feu",
+      "de": "die Ampel",
+      "nl": "het stoplicht"
+     },
+     "example": {
+      "es": "¡Para! El semáforo está en rojo.",
+      "en": "Stop! The traffic light is red.",
+      "fr": "Stop ! Le feu est rouge.",
+      "de": "Halt! Die Ampel ist rot.",
+      "nl": "Stop! Het stoplicht staat op rood."
+     },
+     "tag": [
+      384,
+      276
+     ],
+     "at": [
+      334,
+      290
+     ]
+    },
+    {
+     "id": "bench",
+     "text": {
+      "es": "el banco",
+      "en": "bench",
+      "fr": "le banc",
+      "de": "die Bank",
+      "nl": "de bank"
+     },
+     "example": {
+      "es": "Nos sentamos en el banco.",
+      "en": "We sit on the bench.",
+      "fr": "On s'assoit sur le banc.",
+      "de": "Wir setzen uns auf die Bank.",
+      "nl": "We gaan op de bank zitten."
+     },
+     "tag": [
+      206,
+      346
+     ],
+     "at": [
+      215,
+      366
+     ]
+    },
+    {
+     "id": "bin",
+     "text": {
+      "es": "la papelera",
+      "en": "litter bin",
+      "fr": "la poubelle",
+      "de": "der Abfalleimer",
+      "nl": "de prullenbak"
+     },
+     "example": {
+      "es": "Usa la papelera.",
+      "en": "Use the litter bin.",
+      "fr": "Utilise la poubelle.",
+      "de": "Benutz den Abfalleimer.",
+      "nl": "Gebruik de prullenbak."
+     },
+     "tag": [
+      282,
+      398
+     ]
+    },
+    {
+     "id": "postbox",
+     "text": {
+      "es": "el buzón",
+      "en": "postbox",
+      "fr": "la boîte aux lettres",
+      "de": "der Briefkasten",
+      "nl": "de brievenbus"
+     },
+     "example": {
+      "es": "Echa la carta al buzón.",
+      "en": "Put the letter in the postbox.",
+      "fr": "Mets la lettre dans la boîte aux lettres.",
+      "de": "Wirf den Brief in den Briefkasten.",
+      "nl": "Doe de brief in de brievenbus."
+     },
+     "tag": [
+      584,
+      320
+     ],
+     "at": [
+      583,
+      348
+     ]
+    },
+    {
+     "id": "pavement",
+     "text": {
+      "es": "la acera",
+      "en": "pavement",
+      "fr": "le trottoir",
+      "de": "der Gehweg",
+      "nl": "de stoep"
+     },
+     "example": {
+      "es": "Camina por la acera.",
+      "en": "Walk on the pavement.",
+      "fr": "Marche sur le trottoir.",
+      "de": "Geh auf dem Gehweg.",
+      "nl": "Loop op de stoep."
+     },
+     "tag": [
+      500,
+      414
+     ]
+    },
+    {
+     "id": "car",
+     "text": {
+      "es": "el coche",
+      "en": "car",
+      "fr": "la voiture",
+      "de": "das Auto",
+      "nl": "de auto"
+     },
+     "example": {
+      "es": "El coche es amarillo.",
+      "en": "The car is yellow.",
+      "fr": "La voiture est jaune.",
+      "de": "Das Auto ist gelb.",
+      "nl": "De auto is geel."
+     },
+     "tag": [
+      722,
+      422
+     ],
+     "at": [
+      722,
+      446
+     ]
+    },
+    {
+     "id": "pedestrian",
+     "text": {
+      "es": "la peatona",
+      "en": "pedestrian",
+      "fr": "la piétonne",
+      "de": "die Fußgängerin",
+      "nl": "de voetganger"
+     },
+     "example": {
+      "es": "La peatona cruza la calle.",
+      "en": "The pedestrian crosses the street.",
+      "fr": "La piétonne traverse la rue.",
+      "de": "Die Fußgängerin geht über die Straße.",
+      "nl": "De voetganger steekt de straat over."
+     },
+     "tag": [
+      404,
+      506
+     ]
+    },
+    {
+     "id": "bus",
+     "text": {
+      "es": "el autobús",
+      "en": "bus",
+      "fr": "le bus",
+      "de": "der Bus",
+      "nl": "de bus"
+     },
+     "example": {
+      "es": "El autobús llega tarde.",
+      "en": "The bus is late.",
+      "fr": "Le bus est en retard.",
+      "de": "Der Bus hat Verspätung.",
+      "nl": "De bus is te laat."
+     },
+     "tag": [
+      112,
+      502
+     ]
+    },
+    {
+     "id": "road",
+     "text": {
+      "es": "la calzada",
+      "en": "road",
+      "fr": "la chaussée",
+      "de": "die Fahrbahn",
+      "nl": "de rijbaan"
+     },
+     "example": {
+      "es": "No juegues en la calzada.",
+      "en": "Don't play in the road.",
+      "fr": "Ne joue pas sur la chaussée.",
+      "de": "Spiel nicht auf der Fahrbahn.",
+      "nl": "Speel niet op de rijbaan."
+     },
+     "tag": [
+      516,
+      482
+     ]
+    },
+    {
+     "id": "bike",
+     "text": {
+      "es": "la bici",
+      "en": "bike",
+      "fr": "le vélo",
+      "de": "das Fahrrad",
+      "nl": "de fiets"
+     },
+     "example": {
+      "es": "Voy en bici al parque.",
+      "en": "I ride my bike to the park.",
+      "fr": "Je vais au parc à vélo.",
+      "de": "Ich fahre mit dem Fahrrad in den Park.",
+      "nl": "Ik ga met de fiets naar het park."
+     },
+     "tag": [
+      622,
+      490
+     ],
+     "at": [
+      604,
+      518
+     ]
+    },
+    {
+     "id": "crossing",
+     "text": {
+      "es": "el paso de cebra",
+      "en": "zebra crossing",
+      "fr": "le passage piéton",
+      "de": "der Zebrastreifen",
+      "nl": "het zebrapad"
+     },
+     "example": {
+      "es": "Cruza por el paso de cebra.",
+      "en": "Cross at the zebra crossing.",
+      "fr": "Traverse au passage piéton.",
+      "de": "Geh über den Zebrastreifen.",
+      "nl": "Steek over bij het zebrapad."
+     },
+     "tag": [
+      404,
+      584
+     ]
+    }
+   ]
+  }
+ ]
+}

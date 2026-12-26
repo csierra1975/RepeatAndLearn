@@ -1,0 +1,366 @@
+{
+ "id": "emociones",
+ "group": "yo",
+ "title": {
+  "es": "Las emociones",
+  "en": "Feelings",
+  "fr": "Les émotions",
+  "de": "Die Gefühle",
+  "nl": "Gevoelens"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "emociones",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "happy",
+     "text": {
+      "es": "contento",
+      "en": "happy",
+      "fr": "content",
+      "de": "fröhlich",
+      "nl": "blij"
+     },
+     "example": {
+      "es": "Hoy estoy muy contento.",
+      "en": "I'm very happy today.",
+      "fr": "Je suis très content aujourd'hui.",
+      "de": "Heute bin ich sehr fröhlich.",
+      "nl": "Vandaag ben ik heel blij."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "sad",
+     "text": {
+      "es": "triste",
+      "en": "sad",
+      "fr": "triste",
+      "de": "traurig",
+      "nl": "verdrietig"
+     },
+     "example": {
+      "es": "Está triste porque llueve.",
+      "en": "She is sad because it's raining.",
+      "fr": "Elle est triste parce qu'il pleut.",
+      "de": "Sie ist traurig, weil es regnet.",
+      "nl": "Ze is verdrietig omdat het regent."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "angry",
+     "text": {
+      "es": "enfadado",
+      "en": "angry",
+      "fr": "fâché",
+      "de": "wütend",
+      "nl": "boos"
+     },
+     "example": {
+      "es": "¿Por qué estás enfadado?",
+      "en": "Why are you angry?",
+      "fr": "Pourquoi es-tu fâché ?",
+      "de": "Warum bist du wütend?",
+      "nl": "Waarom ben je boos?"
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "scared",
+     "text": {
+      "es": "asustado",
+      "en": "scared",
+      "fr": "effrayé",
+      "de": "ängstlich",
+      "nl": "bang"
+     },
+     "example": {
+      "es": "El niño está asustado.",
+      "en": "The boy is scared.",
+      "fr": "Le garçon est effrayé.",
+      "de": "Der Junge ist ängstlich.",
+      "nl": "De jongen is bang."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "surprised",
+     "text": {
+      "es": "sorprendido",
+      "en": "surprised",
+      "fr": "surpris",
+      "de": "überrascht",
+      "nl": "verrast"
+     },
+     "example": {
+      "es": "Se quedó muy sorprendido.",
+      "en": "He was very surprised.",
+      "fr": "Il a été très surpris.",
+      "de": "Er war sehr überrascht.",
+      "nl": "Hij was erg verrast."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "tired",
+     "text": {
+      "es": "cansado",
+      "en": "tired",
+      "fr": "fatigué",
+      "de": "müde",
+      "nl": "moe"
+     },
+     "example": {
+      "es": "Estoy cansado de correr.",
+      "en": "I'm tired from running.",
+      "fr": "Je suis fatigué d'avoir couru.",
+      "de": "Ich bin müde vom Laufen.",
+      "nl": "Ik ben moe van het rennen."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "bored",
+     "text": {
+      "es": "aburrido",
+      "en": "bored",
+      "fr": "ennuyé",
+      "de": "gelangweilt",
+      "nl": "verveeld"
+     },
+     "example": {
+      "es": "Está aburrido en casa.",
+      "en": "He is bored at home.",
+      "fr": "Il a l'air ennuyé à la maison.",
+      "de": "Er sitzt gelangweilt zu Hause.",
+      "nl": "Hij zit verveeld thuis."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "proud",
+     "text": {
+      "es": "orgulloso",
+      "en": "proud",
+      "fr": "fier",
+      "de": "stolz",
+      "nl": "trots"
+     },
+     "example": {
+      "es": "Estoy orgulloso de ti.",
+      "en": "I'm proud of you.",
+      "fr": "Je suis fier de toi.",
+      "de": "Ich bin stolz auf dich.",
+      "nl": "Ik ben trots op je."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "inlove",
+     "text": {
+      "es": "enamorado",
+      "en": "in love",
+      "fr": "amoureux",
+      "de": "verliebt",
+      "nl": "verliefd"
+     },
+     "example": {
+      "es": "Creo que está enamorado.",
+      "en": "I think he is in love.",
+      "fr": "Je crois qu'il est amoureux.",
+      "de": "Ich glaube, er ist verliebt.",
+      "nl": "Ik denk dat hij verliefd is."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "shy",
+     "text": {
+      "es": "tímido",
+      "en": "shy",
+      "fr": "timide",
+      "de": "schüchtern",
+      "nl": "verlegen"
+     },
+     "example": {
+      "es": "Es un chico tímido.",
+      "en": "He is a shy boy.",
+      "fr": "C'est un garçon timide.",
+      "de": "Er ist ein schüchterner Junge.",
+      "nl": "Hij is een verlegen jongen."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "nervous",
+     "text": {
+      "es": "nervioso",
+      "en": "nervous",
+      "fr": "nerveux",
+      "de": "nervös",
+      "nl": "zenuwachtig"
+     },
+     "example": {
+      "es": "Me pongo nervioso en los exámenes.",
+      "en": "I get nervous in exams.",
+      "fr": "Je suis nerveux pendant les examens.",
+      "de": "Bei Prüfungen bin ich nervös.",
+      "nl": "Bij toetsen ben ik zenuwachtig."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "calm",
+     "text": {
+      "es": "tranquila",
+      "en": "calm",
+      "fr": "calme",
+      "de": "ruhig",
+      "nl": "rustig"
+     },
+     "example": {
+      "es": "Respira y quédate tranquila.",
+      "en": "Breathe and stay calm.",
+      "fr": "Respire et reste calme.",
+      "de": "Atme und bleib ruhig.",
+      "nl": "Adem in en blijf rustig."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "ill",
+     "text": {
+      "es": "enfermo",
+      "en": "ill",
+      "fr": "malade",
+      "de": "krank",
+      "nl": "ziek"
+     },
+     "example": {
+      "es": "Está enfermo y no va a clase.",
+      "en": "He is ill and isn't going to school.",
+      "fr": "Il est malade et ne va pas à l'école.",
+      "de": "Er ist krank und geht nicht zur Schule.",
+      "nl": "Hij is ziek en gaat niet naar school."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "sleepy",
+     "text": {
+      "es": "tener sueño",
+      "en": "to be sleepy",
+      "fr": "avoir sommeil",
+      "de": "schläfrig sein",
+      "nl": "slaap hebben"
+     },
+     "example": {
+      "es": "Es normal tener sueño a estas horas.",
+      "en": "It's normal to be sleepy at this time.",
+      "fr": "C'est normal d'avoir sommeil à cette heure.",
+      "de": "Um diese Zeit ist es normal, schläfrig zu sein.",
+      "nl": "Het is normaal om nu slaap te hebben."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "hungry",
+     "text": {
+      "es": "tener hambre",
+      "en": "to be hungry",
+      "fr": "avoir faim",
+      "de": "Hunger haben",
+      "nl": "honger hebben"
+     },
+     "example": {
+      "es": "No me gusta tener hambre.",
+      "en": "I don't like to be hungry.",
+      "fr": "Je n'aime pas avoir faim.",
+      "de": "Ich mag es nicht, Hunger zu haben.",
+      "nl": "Ik hou er niet van om honger te hebben."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "thirsty",
+     "text": {
+      "es": "tener sed",
+      "en": "to be thirsty",
+      "fr": "avoir soif",
+      "de": "Durst haben",
+      "nl": "dorst hebben"
+     },
+     "example": {
+      "es": "Es fácil tener sed en verano.",
+      "en": "It's easy to be thirsty in summer.",
+      "fr": "On peut vite avoir soif en été.",
+      "de": "Im Sommer kann man schnell Durst haben.",
+      "nl": "In de zomer kun je snel dorst hebben."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -72,6 +72,8 @@ export const routes: Routes = [
       { path: 'aprendizajes/:id/editar', title: 'Cambiar el aprendizaje · RepeatAndLearn', loadComponent: courseForm },
       { path: 'aprendizajes/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/course-stats').then((m) => m.CourseStatsPage) },
       { path: 'aprendizajes/:id', title: 'Aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course').then((m) => m.CoursePage) },
+      { path: 'fichas', title: 'Fichas · RepeatAndLearn', loadComponent: () => import('./pages/cards').then((m) => m.CardsPage) },
+      { path: 'fichas/:id', title: 'Ficha · RepeatAndLearn', loadComponent: () => import('./pages/card').then((m) => m.CardPage) },
       { path: 'cuaderno', title: 'Mi cuaderno · RepeatAndLearn', loadComponent: () => import('./pages/notebook').then((m) => m.NotebookPage) },
       { path: 'cuaderno/practicar/:mezcla', data: { footer: false }, title: 'Practicar · RepeatAndLearn', loadComponent: () => import('./pages/practice').then((m) => m.PracticePage) },
       { path: 'market/:id', title: 'Market · RepeatAndLearn', loadComponent: () => import('./pages/market-book').then((m) => m.MarketBookPage) },

@@ -1,0 +1,394 @@
+{
+ "id": "bano",
+ "group": "casa",
+ "title": {
+  "es": "El cuarto de baño",
+  "en": "The bathroom",
+  "fr": "La salle de bains",
+  "de": "Das Badezimmer",
+  "nl": "De badkamer"
+ },
+ "thumb": [
+  20,
+  250,
+  480,
+  312
+ ],
+ "drawings": [
+  {
+   "id": "bano",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "shower",
+     "text": {
+      "es": "la ducha",
+      "en": "shower",
+      "fr": "la douche",
+      "de": "die Dusche",
+      "nl": "de douche"
+     },
+     "example": {
+      "es": "Me doy una ducha.",
+      "en": "I'm having a shower.",
+      "fr": "Je prends une douche.",
+      "de": "Ich nehme eine Dusche.",
+      "nl": "Ik neem een douche."
+     },
+     "tag": [
+      118,
+      62
+     ]
+    },
+    {
+     "id": "curtain",
+     "text": {
+      "es": "la cortina de ducha",
+      "en": "shower curtain",
+      "fr": "le rideau de douche",
+      "de": "der Duschvorhang",
+      "nl": "het douchegordijn"
+     },
+     "example": {
+      "es": "Corre la cortina de ducha.",
+      "en": "Pull the shower curtain.",
+      "fr": "Tire le rideau de douche.",
+      "de": "Zieh den Duschvorhang zu.",
+      "nl": "Doe het douchegordijn dicht."
+     },
+     "tag": [
+      330,
+      170
+     ]
+    },
+    {
+     "id": "bath",
+     "text": {
+      "es": "la bañera",
+      "en": "bath",
+      "fr": "la baignoire",
+      "de": "die Badewanne",
+      "nl": "het bad"
+     },
+     "example": {
+      "es": "La bañera está llena de espuma.",
+      "en": "The bath is full of bubbles.",
+      "fr": "La baignoire est pleine de mousse.",
+      "de": "Die Badewanne ist voller Schaum.",
+      "nl": "Het bad zit vol schuim."
+     },
+     "tag": [
+      200,
+      476
+     ]
+    },
+    {
+     "id": "duck",
+     "text": {
+      "es": "el patito de goma",
+      "en": "rubber duck",
+      "fr": "le canard en plastique",
+      "de": "die Quietscheente",
+      "nl": "het badeendje"
+     },
+     "example": {
+      "es": "El patito de goma flota.",
+      "en": "The rubber duck floats.",
+      "fr": "Le canard en plastique flotte.",
+      "de": "Die Quietscheente schwimmt.",
+      "nl": "Het badeendje drijft."
+     },
+     "tag": [
+      258,
+      378
+     ],
+     "at": [
+      226,
+      404
+     ]
+    },
+    {
+     "id": "mirror",
+     "text": {
+      "es": "el espejo",
+      "en": "mirror",
+      "fr": "le miroir",
+      "de": "der Spiegel",
+      "nl": "de spiegel"
+     },
+     "example": {
+      "es": "Hay un espejo en la pared.",
+      "en": "There is a mirror on the wall.",
+      "fr": "Il y a un miroir au mur.",
+      "de": "An der Wand hängt ein Spiegel.",
+      "nl": "Er hangt een spiegel aan de muur."
+     },
+     "tag": [
+      490,
+      150
+     ]
+    },
+    {
+     "id": "toothbrush",
+     "text": {
+      "es": "el cepillo de dientes",
+      "en": "toothbrush",
+      "fr": "la brosse à dents",
+      "de": "die Zahnbürste",
+      "nl": "de tandenborstel"
+     },
+     "example": {
+      "es": "Este es mi cepillo de dientes.",
+      "en": "This is my toothbrush.",
+      "fr": "C'est ma brosse à dents.",
+      "de": "Das ist meine Zahnbürste.",
+      "nl": "Dit is mijn tandenborstel."
+     },
+     "tag": [
+      406,
+      222
+     ],
+     "at": [
+      404,
+      248
+     ]
+    },
+    {
+     "id": "toothpaste",
+     "text": {
+      "es": "la pasta de dientes",
+      "en": "toothpaste",
+      "fr": "le dentifrice",
+      "de": "die Zahnpasta",
+      "nl": "de tandpasta"
+     },
+     "example": {
+      "es": "La pasta de dientes sabe a menta.",
+      "en": "The toothpaste tastes of mint.",
+      "fr": "Le dentifrice a un goût de menthe.",
+      "de": "Die Zahnpasta schmeckt nach Minze.",
+      "nl": "De tandpasta smaakt naar munt."
+     },
+     "tag": [
+      424,
+      322
+     ],
+     "at": [
+      438,
+      284
+     ]
+    },
+    {
+     "id": "washbasin",
+     "text": {
+      "es": "el lavabo",
+      "en": "washbasin",
+      "fr": "le lavabo",
+      "de": "das Waschbecken",
+      "nl": "de wastafel"
+     },
+     "example": {
+      "es": "Lávate las manos en el lavabo.",
+      "en": "Wash your hands in the washbasin.",
+      "fr": "Lave-toi les mains au lavabo.",
+      "de": "Wasch dir die Hände im Waschbecken.",
+      "nl": "Was je handen in de wastafel."
+     },
+     "tag": [
+      490,
+      420
+     ]
+    },
+    {
+     "id": "soap",
+     "text": {
+      "es": "el jabón",
+      "en": "soap",
+      "fr": "le savon",
+      "de": "die Seife",
+      "nl": "de zeep"
+     },
+     "example": {
+      "es": "Usa jabón.",
+      "en": "Use soap.",
+      "fr": "Utilise du savon.",
+      "de": "Benutz Seife.",
+      "nl": "Gebruik zeep."
+     },
+     "tag": [
+      566,
+      366
+     ],
+     "at": [
+      542,
+      384
+     ]
+    },
+    {
+     "id": "towel",
+     "text": {
+      "es": "la toalla",
+      "en": "towel",
+      "fr": "la serviette",
+      "de": "das Handtuch",
+      "nl": "de handdoek"
+     },
+     "example": {
+      "es": "Sécate con la toalla.",
+      "en": "Dry yourself with the towel.",
+      "fr": "Sèche-toi avec la serviette.",
+      "de": "Trockne dich mit dem Handtuch ab.",
+      "nl": "Droog je af met de handdoek."
+     },
+     "tag": [
+      652,
+      270
+     ]
+    },
+    {
+     "id": "shampoo",
+     "text": {
+      "es": "el champú",
+      "en": "shampoo",
+      "fr": "le shampoing",
+      "de": "das Shampoo",
+      "nl": "de shampoo"
+     },
+     "example": {
+      "es": "El champú huele bien.",
+      "en": "The shampoo smells nice.",
+      "fr": "Le shampoing sent bon.",
+      "de": "Das Shampoo riecht gut.",
+      "nl": "De shampoo ruikt lekker."
+     },
+     "tag": [
+      630,
+      60
+     ],
+     "at": [
+      630,
+      84
+     ]
+    },
+    {
+     "id": "sponge",
+     "text": {
+      "es": "la esponja",
+      "en": "sponge",
+      "fr": "l'éponge",
+      "de": "der Schwamm",
+      "nl": "de spons"
+     },
+     "example": {
+      "es": "La esponja está mojada.",
+      "en": "The sponge is wet.",
+      "fr": "L'éponge est mouillée.",
+      "de": "Der Schwamm ist nass.",
+      "nl": "De spons is nat."
+     },
+     "tag": [
+      730,
+      94
+     ],
+     "at": [
+      724,
+      112
+     ]
+    },
+    {
+     "id": "toilet",
+     "text": {
+      "es": "el váter",
+      "en": "toilet",
+      "fr": "les toilettes",
+      "de": "die Toilette",
+      "nl": "het toilet"
+     },
+     "example": {
+      "es": "¿Dónde está el váter?",
+      "en": "Where is the toilet?",
+      "fr": "Où sont les toilettes ?",
+      "de": "Wo ist die Toilette?",
+      "nl": "Waar is het toilet?"
+     },
+     "tag": [
+      650,
+      500
+     ]
+    },
+    {
+     "id": "paper",
+     "text": {
+      "es": "el papel higiénico",
+      "en": "toilet paper",
+      "fr": "le papier toilette",
+      "de": "das Toilettenpapier",
+      "nl": "het wc-papier"
+     },
+     "example": {
+      "es": "No queda papel higiénico.",
+      "en": "There is no toilet paper left.",
+      "fr": "Il n'y a plus de papier toilette.",
+      "de": "Es gibt kein Toilettenpapier mehr.",
+      "nl": "Er is geen wc-papier meer."
+     },
+     "tag": [
+      722,
+      382
+     ],
+     "at": [
+      754,
+      410
+     ]
+    },
+    {
+     "id": "mat",
+     "text": {
+      "es": "la alfombrilla",
+      "en": "bath mat",
+      "fr": "le tapis de bain",
+      "de": "die Badematte",
+      "nl": "de badmat"
+     },
+     "example": {
+      "es": "Pisa la alfombrilla.",
+      "en": "Step on the bath mat.",
+      "fr": "Marche sur le tapis de bain.",
+      "de": "Tritt auf die Badematte.",
+      "nl": "Ga op de badmat staan."
+     },
+     "tag": [
+      330,
+      572
+     ]
+    },
+    {
+     "id": "basket",
+     "text": {
+      "es": "el cesto de la ropa",
+      "en": "laundry basket",
+      "fr": "le panier à linge",
+      "de": "der Wäschekorb",
+      "nl": "de wasmand"
+     },
+     "example": {
+      "es": "Pon la camiseta en el cesto de la ropa.",
+      "en": "Put the T-shirt in the laundry basket.",
+      "fr": "Mets le tee-shirt dans le panier à linge.",
+      "de": "Leg das T-Shirt in den Wäschekorb.",
+      "nl": "Doe het T-shirt in de wasmand."
+     },
+     "tag": [
+      76,
+      560
+     ]
+    }
+   ]
+  }
+ ]
+}

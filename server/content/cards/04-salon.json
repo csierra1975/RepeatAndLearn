@@ -1,0 +1,378 @@
+{
+ "id": "salon",
+ "group": "casa",
+ "title": {
+  "es": "El salón",
+  "en": "The living room",
+  "fr": "Le salon",
+  "de": "Das Wohnzimmer",
+  "nl": "De woonkamer"
+ },
+ "thumb": [
+  150,
+  220,
+  470,
+  305
+ ],
+ "drawings": [
+  {
+   "id": "salon",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "sofa",
+     "text": {
+      "es": "el sofá",
+      "en": "sofa",
+      "fr": "le canapé",
+      "de": "das Sofa",
+      "nl": "de bank"
+     },
+     "example": {
+      "es": "Nos sentamos en el sofá.",
+      "en": "We sit on the sofa.",
+      "fr": "On s'assoit sur le canapé.",
+      "de": "Wir setzen uns auf das Sofa.",
+      "nl": "We gaan op de bank zitten."
+     },
+     "tag": [
+      360,
+      440
+     ]
+    },
+    {
+     "id": "cushion",
+     "text": {
+      "es": "el cojín",
+      "en": "cushion",
+      "fr": "le coussin",
+      "de": "das Sofakissen",
+      "nl": "het kussen"
+     },
+     "example": {
+      "es": "El cojín es amarillo.",
+      "en": "The cushion is yellow.",
+      "fr": "Le coussin est jaune.",
+      "de": "Das Sofakissen ist gelb.",
+      "nl": "Het kussen is geel."
+     },
+     "tag": [
+      360,
+      366
+     ],
+     "at": [
+      274,
+      392
+     ]
+    },
+    {
+     "id": "armchair",
+     "text": {
+      "es": "el sillón",
+      "en": "armchair",
+      "fr": "le fauteuil",
+      "de": "der Sessel",
+      "nl": "de fauteuil"
+     },
+     "example": {
+      "es": "El abuelo lee en el sillón.",
+      "en": "Grandpa reads in the armchair.",
+      "fr": "Papi lit dans le fauteuil.",
+      "de": "Opa liest im Sessel.",
+      "nl": "Opa leest in de fauteuil."
+     },
+     "tag": [
+      78,
+      462
+     ]
+    },
+    {
+     "id": "tv",
+     "text": {
+      "es": "la televisión",
+      "en": "television",
+      "fr": "la télévision",
+      "de": "der Fernseher",
+      "nl": "de televisie"
+     },
+     "example": {
+      "es": "Apaga la televisión.",
+      "en": "Turn off the television.",
+      "fr": "Éteins la télévision.",
+      "de": "Mach den Fernseher aus.",
+      "nl": "Zet de televisie uit."
+     },
+     "tag": [
+      686,
+      470
+     ]
+    },
+    {
+     "id": "remote",
+     "text": {
+      "es": "el mando",
+      "en": "remote control",
+      "fr": "la télécommande",
+      "de": "die Fernbedienung",
+      "nl": "de afstandsbediening"
+     },
+     "example": {
+      "es": "¿Has visto el mando?",
+      "en": "Have you seen the remote control?",
+      "fr": "Tu as vu la télécommande ?",
+      "de": "Hast du die Fernbedienung gesehen?",
+      "nl": "Heb je de afstandsbediening gezien?"
+     },
+     "tag": [
+      560,
+      580
+     ],
+     "at": [
+      576,
+      544
+     ]
+    },
+    {
+     "id": "coffee-table",
+     "text": {
+      "es": "la mesa baja",
+      "en": "coffee table",
+      "fr": "la table basse",
+      "de": "der Couchtisch",
+      "nl": "de salontafel"
+     },
+     "example": {
+      "es": "La taza está en la mesa baja.",
+      "en": "The cup is on the coffee table.",
+      "fr": "La tasse est sur la table basse.",
+      "de": "Die Tasse steht auf dem Couchtisch.",
+      "nl": "De kop staat op de salontafel."
+     },
+     "tag": [
+      390,
+      540
+     ]
+    },
+    {
+     "id": "rug",
+     "text": {
+      "es": "la alfombra",
+      "en": "rug",
+      "fr": "le tapis",
+      "de": "der Teppich",
+      "nl": "het vloerkleed"
+     },
+     "example": {
+      "es": "La alfombra es redonda.",
+      "en": "The rug is round.",
+      "fr": "Le tapis est rond.",
+      "de": "Der Teppich ist rund.",
+      "nl": "Het vloerkleed is rond."
+     },
+     "tag": [
+      216,
+      560
+     ]
+    },
+    {
+     "id": "bookcase",
+     "text": {
+      "es": "la librería",
+      "en": "bookcase",
+      "fr": "la bibliothèque",
+      "de": "das Bücherregal",
+      "nl": "de boekenkast"
+     },
+     "example": {
+      "es": "La librería está llena.",
+      "en": "The bookcase is full.",
+      "fr": "La bibliothèque est pleine.",
+      "de": "Das Bücherregal ist voll.",
+      "nl": "De boekenkast is vol."
+     },
+     "tag": [
+      695,
+      98
+     ]
+    },
+    {
+     "id": "books",
+     "text": {
+      "es": "los libros",
+      "en": "books",
+      "fr": "les livres",
+      "de": "die Bücher",
+      "nl": "de boeken"
+     },
+     "example": {
+      "es": "Me gustan los libros de aventuras.",
+      "en": "I like adventure books.",
+      "fr": "J'aime les livres d'aventures.",
+      "de": "Ich mag Abenteuerbücher.",
+      "nl": "Ik hou van avonturenboeken."
+     },
+     "tag": [
+      724,
+      220
+     ]
+    },
+    {
+     "id": "photo",
+     "text": {
+      "es": "la foto",
+      "en": "photo",
+      "fr": "la photo",
+      "de": "das Foto",
+      "nl": "de foto"
+     },
+     "example": {
+      "es": "Es una foto de mi familia.",
+      "en": "It's a photo of my family.",
+      "fr": "C'est une photo de ma famille.",
+      "de": "Das ist ein Foto von meiner Familie.",
+      "nl": "Het is een foto van mijn familie."
+     },
+     "tag": [
+      652,
+      272
+     ],
+     "at": [
+      652,
+      240
+     ]
+    },
+    {
+     "id": "floor-lamp",
+     "text": {
+      "es": "la lámpara de pie",
+      "en": "floor lamp",
+      "fr": "le lampadaire",
+      "de": "die Stehlampe",
+      "nl": "de staande lamp"
+     },
+     "example": {
+      "es": "Enciende la lámpara de pie.",
+      "en": "Turn on the floor lamp.",
+      "fr": "Allume le lampadaire.",
+      "de": "Mach die Stehlampe an.",
+      "nl": "Doe de staande lamp aan."
+     },
+     "tag": [
+      560,
+      240
+     ]
+    },
+    {
+     "id": "picture",
+     "text": {
+      "es": "el cuadro",
+      "en": "picture",
+      "fr": "le tableau",
+      "de": "das Bild",
+      "nl": "het schilderij"
+     },
+     "example": {
+      "es": "El cuadro es de un paisaje.",
+      "en": "The picture shows a landscape.",
+      "fr": "Le tableau représente un paysage.",
+      "de": "Das Bild zeigt eine Landschaft.",
+      "nl": "Op het schilderij staat een landschap."
+     },
+     "tag": [
+      400,
+      196
+     ]
+    },
+    {
+     "id": "clock",
+     "text": {
+      "es": "el reloj",
+      "en": "clock",
+      "fr": "l'horloge",
+      "de": "die Uhr",
+      "nl": "de klok"
+     },
+     "example": {
+      "es": "El reloj marca las cinco.",
+      "en": "The clock says five.",
+      "fr": "L'horloge indique cinq heures.",
+      "de": "Die Uhr zeigt fünf.",
+      "nl": "De klok staat op vijf uur."
+     },
+     "tag": [
+      520,
+      158
+     ]
+    },
+    {
+     "id": "window",
+     "text": {
+      "es": "la ventana",
+      "en": "window",
+      "fr": "la fenêtre",
+      "de": "das Fenster",
+      "nl": "het raam"
+     },
+     "example": {
+      "es": "Hay luz junto a la ventana.",
+      "en": "There is light by the window.",
+      "fr": "Il y a de la lumière près de la fenêtre.",
+      "de": "Am Fenster ist es hell.",
+      "nl": "Bij het raam is het licht."
+     },
+     "tag": [
+      150,
+      170
+     ]
+    },
+    {
+     "id": "curtains",
+     "text": {
+      "es": "las cortinas",
+      "en": "curtains",
+      "fr": "les rideaux",
+      "de": "die Vorhänge",
+      "nl": "de gordijnen"
+     },
+     "example": {
+      "es": "Abre las cortinas.",
+      "en": "Open the curtains.",
+      "fr": "Ouvre les rideaux.",
+      "de": "Zieh die Vorhänge auf.",
+      "nl": "Doe de gordijnen open."
+     },
+     "tag": [
+      52,
+      270
+     ]
+    },
+    {
+     "id": "plant",
+     "text": {
+      "es": "la planta",
+      "en": "plant",
+      "fr": "la plante",
+      "de": "die Pflanze",
+      "nl": "de plant"
+     },
+     "example": {
+      "es": "Riega la planta.",
+      "en": "Water the plant.",
+      "fr": "Arrose la plante.",
+      "de": "Gieß die Pflanze.",
+      "nl": "Geef de plant water."
+     },
+     "tag": [
+      740,
+      140
+     ]
+    }
+   ]
+  }
+ ]
+}

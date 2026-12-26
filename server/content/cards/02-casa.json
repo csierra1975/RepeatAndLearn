@@ -1,0 +1,282 @@
+{
+ "id": "casa",
+ "group": "casa",
+ "title": {
+  "es": "La casa",
+  "en": "The house",
+  "fr": "La maison",
+  "de": "Das Haus",
+  "nl": "Het huis"
+ },
+ "thumb": [
+  60,
+  30,
+  680,
+  442
+ ],
+ "drawings": [
+  {
+   "id": "casa",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "roof",
+     "text": {
+      "es": "el tejado",
+      "en": "roof",
+      "fr": "le toit",
+      "de": "das Dach",
+      "nl": "het dak"
+     },
+     "example": {
+      "es": "Hay un gato en el tejado.",
+      "en": "There is a cat on the roof.",
+      "fr": "Il y a un chat sur le toit.",
+      "de": "Auf dem Dach ist eine Katze.",
+      "nl": "Er zit een kat op het dak."
+     },
+     "tag": [
+      232,
+      150
+     ]
+    },
+    {
+     "id": "chimney",
+     "text": {
+      "es": "la chimenea",
+      "en": "chimney",
+      "fr": "la cheminée",
+      "de": "der Schornstein",
+      "nl": "de schoorsteen"
+     },
+     "example": {
+      "es": "Sale humo de la chimenea.",
+      "en": "Smoke comes out of the chimney.",
+      "fr": "De la fumée sort de la cheminée.",
+      "de": "Aus dem Schornstein kommt Rauch.",
+      "nl": "Er komt rook uit de schoorsteen."
+     },
+     "tag": [
+      582,
+      92
+     ]
+    },
+    {
+     "id": "attic",
+     "text": {
+      "es": "la buhardilla",
+      "en": "attic",
+      "fr": "le grenier",
+      "de": "der Dachboden",
+      "nl": "de zolder"
+     },
+     "example": {
+      "es": "Hay cajas en la buhardilla.",
+      "en": "There are boxes in the attic.",
+      "fr": "Il y a des cartons au grenier.",
+      "de": "Auf dem Dachboden sind Kisten.",
+      "nl": "Er staan dozen op zolder."
+     },
+     "tag": [
+      400,
+      186
+     ]
+    },
+    {
+     "id": "bedroom",
+     "text": {
+      "es": "el dormitorio",
+      "en": "bedroom",
+      "fr": "la chambre",
+      "de": "das Schlafzimmer",
+      "nl": "de slaapkamer"
+     },
+     "example": {
+      "es": "Duermo en mi dormitorio.",
+      "en": "I sleep in my bedroom.",
+      "fr": "Je dors dans ma chambre.",
+      "de": "Ich schlafe in meinem Schlafzimmer.",
+      "nl": "Ik slaap in mijn slaapkamer."
+     },
+     "tag": [
+      206,
+      240
+     ]
+    },
+    {
+     "id": "bathroom",
+     "text": {
+      "es": "el cuarto de baño",
+      "en": "bathroom",
+      "fr": "la salle de bains",
+      "de": "das Badezimmer",
+      "nl": "de badkamer"
+     },
+     "example": {
+      "es": "El cuarto de baño está arriba.",
+      "en": "The bathroom is upstairs.",
+      "fr": "La salle de bains est en haut.",
+      "de": "Das Badezimmer ist oben.",
+      "nl": "De badkamer is boven."
+     },
+     "tag": [
+      530,
+      240
+     ]
+    },
+    {
+     "id": "living",
+     "text": {
+      "es": "el salón",
+      "en": "living room",
+      "fr": "le salon",
+      "de": "das Wohnzimmer",
+      "nl": "de woonkamer"
+     },
+     "example": {
+      "es": "Vemos la tele en el salón.",
+      "en": "We watch TV in the living room.",
+      "fr": "On regarde la télé dans le salon.",
+      "de": "Wir sehen im Wohnzimmer fern.",
+      "nl": "We kijken tv in de woonkamer."
+     },
+     "tag": [
+      212,
+      452
+     ]
+    },
+    {
+     "id": "stairs",
+     "text": {
+      "es": "la escalera",
+      "en": "stairs",
+      "fr": "l'escalier",
+      "de": "die Treppe",
+      "nl": "de trap"
+     },
+     "example": {
+      "es": "Sube por la escalera.",
+      "en": "Go up the stairs.",
+      "fr": "Monte l'escalier.",
+      "de": "Geh die Treppe hinauf.",
+      "nl": "Ga de trap op."
+     },
+     "tag": [
+      438,
+      494
+     ]
+    },
+    {
+     "id": "kitchen",
+     "text": {
+      "es": "la cocina",
+      "en": "kitchen",
+      "fr": "la cuisine",
+      "de": "die Küche",
+      "nl": "de keuken"
+     },
+     "example": {
+      "es": "Cenamos en la cocina.",
+      "en": "We have dinner in the kitchen.",
+      "fr": "On dîne dans la cuisine.",
+      "de": "Wir essen in der Küche zu Abend.",
+      "nl": "We eten 's avonds in de keuken."
+     },
+     "tag": [
+      582,
+      508
+     ]
+    },
+    {
+     "id": "garage",
+     "text": {
+      "es": "el garaje",
+      "en": "garage",
+      "fr": "le garage",
+      "de": "die Garage",
+      "nl": "de garage"
+     },
+     "example": {
+      "es": "El coche está en el garaje.",
+      "en": "The car is in the garage.",
+      "fr": "La voiture est dans le garage.",
+      "de": "Das Auto ist in der Garage.",
+      "nl": "De auto staat in de garage."
+     },
+     "tag": [
+      746,
+      480
+     ]
+    },
+    {
+     "id": "garden",
+     "text": {
+      "es": "el jardín",
+      "en": "garden",
+      "fr": "le jardin",
+      "de": "der Garten",
+      "nl": "de tuin"
+     },
+     "example": {
+      "es": "Jugamos en el jardín.",
+      "en": "We play in the garden.",
+      "fr": "On joue dans le jardin.",
+      "de": "Wir spielen im Garten.",
+      "nl": "We spelen in de tuin."
+     },
+     "tag": [
+      64,
+      566
+     ]
+    },
+    {
+     "id": "wall",
+     "text": {
+      "es": "la pared",
+      "en": "wall",
+      "fr": "le mur",
+      "de": "die Wand",
+      "nl": "de muur"
+     },
+     "example": {
+      "es": "La pared es azul.",
+      "en": "The wall is blue.",
+      "fr": "Le mur est bleu.",
+      "de": "Die Wand ist blau.",
+      "nl": "De muur is blauw."
+     },
+     "tag": [
+      360,
+      284
+     ]
+    },
+    {
+     "id": "floor",
+     "text": {
+      "es": "el suelo",
+      "en": "floor",
+      "fr": "le sol",
+      "de": "der Boden",
+      "nl": "de vloer"
+     },
+     "example": {
+      "es": "El suelo es de madera.",
+      "en": "The floor is made of wood.",
+      "fr": "Le sol est en bois.",
+      "de": "Der Boden ist aus Holz.",
+      "nl": "De vloer is van hout."
+     },
+     "tag": [
+      250,
+      540
+     ]
+    }
+   ]
+  }
+ ]
+}

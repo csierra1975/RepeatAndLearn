@@ -1,0 +1,408 @@
+{
+ "id": "granja",
+ "group": "naturaleza",
+ "title": {
+  "es": "La granja",
+  "en": "The farm",
+  "fr": "La ferme",
+  "de": "Der Bauernhof",
+  "nl": "De boerderij"
+ },
+ "thumb": [
+  20,
+  230,
+  430,
+  280
+ ],
+ "drawings": [
+  {
+   "id": "granja",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "barn",
+     "text": {
+      "es": "el granero",
+      "en": "barn",
+      "fr": "la grange",
+      "de": "die Scheune",
+      "nl": "de schuur"
+     },
+     "example": {
+      "es": "La paja está en el granero.",
+      "en": "The straw is in the barn.",
+      "fr": "La paille est dans la grange.",
+      "de": "Das Stroh ist in der Scheune.",
+      "nl": "Het stro ligt in de schuur."
+     },
+     "tag": [
+      134,
+      156
+     ]
+    },
+    {
+     "id": "tractor",
+     "text": {
+      "es": "el tractor",
+      "en": "tractor",
+      "fr": "le tracteur",
+      "de": "der Traktor",
+      "nl": "de tractor"
+     },
+     "example": {
+      "es": "El granjero conduce el tractor.",
+      "en": "The farmer drives the tractor.",
+      "fr": "Le fermier conduit le tracteur.",
+      "de": "Der Bauer fährt den Traktor.",
+      "nl": "De boer rijdt op de tractor."
+     },
+     "tag": [
+      676,
+      146
+     ]
+    },
+    {
+     "id": "field",
+     "text": {
+      "es": "el campo de trigo",
+      "en": "wheat field",
+      "fr": "le champ de blé",
+      "de": "das Weizenfeld",
+      "nl": "het korenveld"
+     },
+     "example": {
+      "es": "El campo de trigo es dorado.",
+      "en": "The wheat field is golden.",
+      "fr": "Le champ de blé est doré.",
+      "de": "Das Weizenfeld ist golden.",
+      "nl": "Het korenveld is goudgeel."
+     },
+     "tag": [
+      510,
+      238
+     ]
+    },
+    {
+     "id": "fence",
+     "text": {
+      "es": "la valla",
+      "en": "fence",
+      "fr": "la clôture",
+      "de": "der Zaun",
+      "nl": "het hek"
+     },
+     "example": {
+      "es": "La vaca no salta la valla.",
+      "en": "The cow doesn't jump the fence.",
+      "fr": "La vache ne saute pas la clôture.",
+      "de": "Die Kuh springt nicht über den Zaun.",
+      "nl": "De koe springt niet over het hek."
+     },
+     "tag": [
+      54,
+      310
+     ]
+    },
+    {
+     "id": "cow",
+     "text": {
+      "es": "la vaca",
+      "en": "cow",
+      "fr": "la vache",
+      "de": "die Kuh",
+      "nl": "de koe"
+     },
+     "example": {
+      "es": "La vaca da leche.",
+      "en": "The cow gives milk.",
+      "fr": "La vache donne du lait.",
+      "de": "Die Kuh gibt Milch.",
+      "nl": "De koe geeft melk."
+     },
+     "tag": [
+      346,
+      316
+     ]
+    },
+    {
+     "id": "horse",
+     "text": {
+      "es": "el caballo",
+      "en": "horse",
+      "fr": "le cheval",
+      "de": "das Pferd",
+      "nl": "het paard"
+     },
+     "example": {
+      "es": "El caballo corre mucho.",
+      "en": "The horse runs fast.",
+      "fr": "Le cheval court vite.",
+      "de": "Das Pferd läuft schnell.",
+      "nl": "Het paard rent hard."
+     },
+     "tag": [
+      512,
+      306
+     ]
+    },
+    {
+     "id": "donkey",
+     "text": {
+      "es": "el burro",
+      "en": "donkey",
+      "fr": "l'âne",
+      "de": "der Esel",
+      "nl": "de ezel"
+     },
+     "example": {
+      "es": "El burro lleva la carga.",
+      "en": "The donkey carries the load.",
+      "fr": "L'âne porte la charge.",
+      "de": "Der Esel trägt die Last.",
+      "nl": "De ezel draagt de last."
+     },
+     "tag": [
+      678,
+      324
+     ]
+    },
+    {
+     "id": "pig",
+     "text": {
+      "es": "el cerdo",
+      "en": "pig",
+      "fr": "le cochon",
+      "de": "das Schwein",
+      "nl": "het varken"
+     },
+     "example": {
+      "es": "El cerdo se revuelca en el barro.",
+      "en": "The pig rolls in the mud.",
+      "fr": "Le cochon se roule dans la boue.",
+      "de": "Das Schwein wälzt sich im Schlamm.",
+      "nl": "Het varken rolt in de modder."
+     },
+     "tag": [
+      116,
+      400
+     ]
+    },
+    {
+     "id": "sheep",
+     "text": {
+      "es": "la oveja",
+      "en": "sheep",
+      "fr": "le mouton",
+      "de": "das Schaf",
+      "nl": "het schaap"
+     },
+     "example": {
+      "es": "La oveja tiene mucha lana.",
+      "en": "The sheep has a lot of wool.",
+      "fr": "Le mouton a beaucoup de laine.",
+      "de": "Das Schaf hat viel Wolle.",
+      "nl": "Het schaap heeft veel wol."
+     },
+     "tag": [
+      242,
+      400
+     ]
+    },
+    {
+     "id": "goat",
+     "text": {
+      "es": "la cabra",
+      "en": "goat",
+      "fr": "la chèvre",
+      "de": "die Ziege",
+      "nl": "de geit"
+     },
+     "example": {
+      "es": "La cabra come hierba.",
+      "en": "The goat eats grass.",
+      "fr": "La chèvre mange de l'herbe.",
+      "de": "Die Ziege frisst Gras.",
+      "nl": "De geit eet gras."
+     },
+     "tag": [
+      424,
+      420
+     ]
+    },
+    {
+     "id": "cock",
+     "text": {
+      "es": "el gallo",
+      "en": "cockerel",
+      "fr": "le coq",
+      "de": "der Hahn",
+      "nl": "de haan"
+     },
+     "example": {
+      "es": "El gallo canta por la mañana.",
+      "en": "The cockerel crows in the morning.",
+      "fr": "Le coq chante le matin.",
+      "de": "Der Hahn kräht am Morgen.",
+      "nl": "De haan kraait 's ochtends."
+     },
+     "tag": [
+      50,
+      480
+     ]
+    },
+    {
+     "id": "hen",
+     "text": {
+      "es": "la gallina",
+      "en": "hen",
+      "fr": "la poule",
+      "de": "die Henne",
+      "nl": "de kip"
+     },
+     "example": {
+      "es": "La gallina pone huevos.",
+      "en": "The hen lays eggs.",
+      "fr": "La poule pond des œufs.",
+      "de": "Die Henne legt Eier.",
+      "nl": "De kip legt eieren."
+     },
+     "tag": [
+      146,
+      494
+     ]
+    },
+    {
+     "id": "chicks",
+     "text": {
+      "es": "los pollitos",
+      "en": "chicks",
+      "fr": "les poussins",
+      "de": "die Küken",
+      "nl": "de kuikens"
+     },
+     "example": {
+      "es": "Los pollitos siguen a su madre.",
+      "en": "The chicks follow their mother.",
+      "fr": "Les poussins suivent leur mère.",
+      "de": "Die Küken folgen ihrer Mutter.",
+      "nl": "De kuikens lopen achter hun moeder aan."
+     },
+     "tag": [
+      238,
+      536
+     ]
+    },
+    {
+     "id": "farmer",
+     "text": {
+      "es": "el granjero",
+      "en": "farmer",
+      "fr": "le fermier",
+      "de": "der Bauer",
+      "nl": "de boer"
+     },
+     "example": {
+      "es": "El granjero se levanta temprano.",
+      "en": "The farmer gets up early.",
+      "fr": "Le fermier se lève tôt.",
+      "de": "Der Bauer steht früh auf.",
+      "nl": "De boer staat vroeg op."
+     },
+     "tag": [
+      330,
+      562
+     ]
+    },
+    {
+     "id": "turkey",
+     "text": {
+      "es": "el pavo",
+      "en": "turkey",
+      "fr": "la dinde",
+      "de": "der Truthahn",
+      "nl": "de kalkoen"
+     },
+     "example": {
+      "es": "El pavo abre la cola.",
+      "en": "The turkey opens its tail.",
+      "fr": "La dinde ouvre sa queue.",
+      "de": "Der Truthahn spreizt den Schwanz.",
+      "nl": "De kalkoen spreidt zijn staart."
+     },
+     "tag": [
+      430,
+      508
+     ]
+    },
+    {
+     "id": "rabbit",
+     "text": {
+      "es": "el conejo",
+      "en": "rabbit",
+      "fr": "le lapin",
+      "de": "das Kaninchen",
+      "nl": "het konijn"
+     },
+     "example": {
+      "es": "El conejo tiene orejas largas.",
+      "en": "The rabbit has long ears.",
+      "fr": "Le lapin a de longues oreilles.",
+      "de": "Das Kaninchen hat lange Ohren.",
+      "nl": "Het konijn heeft lange oren."
+     },
+     "tag": [
+      522,
+      560
+     ]
+    },
+    {
+     "id": "duck",
+     "text": {
+      "es": "el pato",
+      "en": "duck",
+      "fr": "le canard",
+      "de": "die Ente",
+      "nl": "de eend"
+     },
+     "example": {
+      "es": "El pato nada en el estanque.",
+      "en": "The duck swims in the pond.",
+      "fr": "Le canard nage dans la mare.",
+      "de": "Die Ente schwimmt im Teich.",
+      "nl": "De eend zwemt in de vijver."
+     },
+     "tag": [
+      628,
+      488
+     ]
+    },
+    {
+     "id": "pond",
+     "text": {
+      "es": "el estanque",
+      "en": "pond",
+      "fr": "la mare",
+      "de": "der Teich",
+      "nl": "de vijver"
+     },
+     "example": {
+      "es": "El agua del estanque está fría.",
+      "en": "The water in the pond is cold.",
+      "fr": "L'eau de la mare est froide.",
+      "de": "Das Wasser im Teich ist kalt.",
+      "nl": "Het water in de vijver is koud."
+     },
+     "tag": [
+      690,
+      538
+     ]
+    }
+   ]
+  }
+ ]
+}

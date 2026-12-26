@@ -1,0 +1,402 @@
+{
+ "id": "clase",
+ "group": "cole",
+ "title": {
+  "es": "La clase",
+  "en": "The classroom",
+  "fr": "La classe",
+  "de": "Das Klassenzimmer",
+  "nl": "Het klaslokaal"
+ },
+ "thumb": [
+  230,
+  300,
+  420,
+  273
+ ],
+ "drawings": [
+  {
+   "id": "clase",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "board",
+     "text": {
+      "es": "la pizarra",
+      "en": "board",
+      "fr": "le tableau",
+      "de": "die Tafel",
+      "nl": "het bord"
+     },
+     "example": {
+      "es": "Sal a la pizarra.",
+      "en": "Come to the board.",
+      "fr": "Viens au tableau.",
+      "de": "Komm an die Tafel.",
+      "nl": "Kom naar het bord."
+     },
+     "tag": [
+      396,
+      226
+     ]
+    },
+    {
+     "id": "clock",
+     "text": {
+      "es": "el reloj",
+      "en": "clock",
+      "fr": "l'horloge",
+      "de": "die Uhr",
+      "nl": "de klok"
+     },
+     "example": {
+      "es": "Mira el reloj: son las nueve.",
+      "en": "Look at the clock: it's nine.",
+      "fr": "Regarde l'horloge : il est neuf heures.",
+      "de": "Schau auf die Uhr: Es ist neun.",
+      "nl": "Kijk op de klok: het is negen uur."
+     },
+     "tag": [
+      460,
+      34
+     ],
+     "at": [
+      422,
+      38
+     ]
+    },
+    {
+     "id": "map",
+     "text": {
+      "es": "el mapa",
+      "en": "map",
+      "fr": "la carte",
+      "de": "die Landkarte",
+      "nl": "de kaart"
+     },
+     "example": {
+      "es": "Busca España en el mapa.",
+      "en": "Find Spain on the map.",
+      "fr": "Cherche l'Espagne sur la carte.",
+      "de": "Such Spanien auf der Landkarte.",
+      "nl": "Zoek Spanje op de kaart."
+     },
+     "tag": [
+      66,
+      176
+     ]
+    },
+    {
+     "id": "globe",
+     "text": {
+      "es": "el globo terráqueo",
+      "en": "globe",
+      "fr": "le globe",
+      "de": "der Globus",
+      "nl": "de wereldbol"
+     },
+     "example": {
+      "es": "El globo terráqueo gira.",
+      "en": "The globe spins.",
+      "fr": "Le globe tourne.",
+      "de": "Der Globus dreht sich.",
+      "nl": "De wereldbol draait."
+     },
+     "tag": [
+      172,
+      234
+     ],
+     "at": [
+      126,
+      232
+     ]
+    },
+    {
+     "id": "teacher",
+     "text": {
+      "es": "la profesora",
+      "en": "teacher",
+      "fr": "la professeure",
+      "de": "die Lehrerin",
+      "nl": "de lerares"
+     },
+     "example": {
+      "es": "La profesora explica la lección.",
+      "en": "The teacher explains the lesson.",
+      "fr": "La professeure explique la leçon.",
+      "de": "Die Lehrerin erklärt die Lektion.",
+      "nl": "De lerares legt de les uit."
+     },
+     "tag": [
+      684,
+      330
+     ],
+     "at": [
+      650,
+      320
+     ]
+    },
+    {
+     "id": "window",
+     "text": {
+      "es": "la ventana",
+      "en": "window",
+      "fr": "la fenêtre",
+      "de": "das Fenster",
+      "nl": "het raam"
+     },
+     "example": {
+      "es": "No mires por la ventana.",
+      "en": "Don't look out of the window.",
+      "fr": "Ne regarde pas par la fenêtre.",
+      "de": "Schau nicht aus dem Fenster.",
+      "nl": "Kijk niet uit het raam."
+     },
+     "tag": [
+      690,
+      130
+     ]
+    },
+    {
+     "id": "books",
+     "text": {
+      "es": "los libros",
+      "en": "books",
+      "fr": "les livres",
+      "de": "die Bücher",
+      "nl": "de boeken"
+     },
+     "example": {
+      "es": "Abrid los libros.",
+      "en": "Open your books.",
+      "fr": "Ouvrez vos livres.",
+      "de": "Macht eure Bücher auf.",
+      "nl": "Doe jullie boeken open."
+     },
+     "tag": [
+      76,
+      384
+     ]
+    },
+    {
+     "id": "desk",
+     "text": {
+      "es": "el pupitre",
+      "en": "desk",
+      "fr": "le bureau",
+      "de": "der Tisch",
+      "nl": "de tafel"
+     },
+     "example": {
+      "es": "Siéntate en tu pupitre.",
+      "en": "Sit at your desk.",
+      "fr": "Assieds-toi à ton bureau.",
+      "de": "Setz dich an deinen Tisch.",
+      "nl": "Ga aan je tafel zitten."
+     },
+     "tag": [
+      404,
+      540
+     ]
+    },
+    {
+     "id": "chair",
+     "text": {
+      "es": "la silla",
+      "en": "chair",
+      "fr": "la chaise",
+      "de": "der Stuhl",
+      "nl": "de stoel"
+     },
+     "example": {
+      "es": "Empuja la silla.",
+      "en": "Push your chair in.",
+      "fr": "Range ta chaise.",
+      "de": "Schieb den Stuhl ran.",
+      "nl": "Schuif je stoel aan."
+     },
+     "tag": [
+      196,
+      476
+     ]
+    },
+    {
+     "id": "notebook",
+     "text": {
+      "es": "el cuaderno",
+      "en": "notebook",
+      "fr": "le cahier",
+      "de": "das Heft",
+      "nl": "het schrift"
+     },
+     "example": {
+      "es": "Escribe en el cuaderno.",
+      "en": "Write in your notebook.",
+      "fr": "Écris dans ton cahier.",
+      "de": "Schreib in dein Heft.",
+      "nl": "Schrijf in je schrift."
+     },
+     "tag": [
+      362,
+      430
+     ],
+     "at": [
+      340,
+      462
+     ]
+    },
+    {
+     "id": "pencil",
+     "text": {
+      "es": "el lápiz",
+      "en": "pencil",
+      "fr": "le crayon",
+      "de": "der Bleistift",
+      "nl": "het potlood"
+     },
+     "example": {
+      "es": "¿Me dejas un lápiz?",
+      "en": "Can I borrow a pencil?",
+      "fr": "Tu me prêtes un crayon ?",
+      "de": "Leihst du mir einen Bleistift?",
+      "nl": "Mag ik een potlood lenen?"
+     },
+     "tag": [
+      446,
+      438
+     ],
+     "at": [
+      446,
+      466
+     ]
+    },
+    {
+     "id": "rubber",
+     "text": {
+      "es": "la goma",
+      "en": "rubber",
+      "fr": "la gomme",
+      "de": "der Radiergummi",
+      "nl": "de gum"
+     },
+     "example": {
+      "es": "Bórralo con la goma.",
+      "en": "Rub it out with the rubber.",
+      "fr": "Efface-le avec la gomme.",
+      "de": "Radier es mit dem Radiergummi aus.",
+      "nl": "Gum het uit met de gum."
+     },
+     "tag": [
+      504,
+      502
+     ],
+     "at": [
+      502,
+      474
+     ]
+    },
+    {
+     "id": "scissors",
+     "text": {
+      "es": "las tijeras",
+      "en": "scissors",
+      "fr": "les ciseaux",
+      "de": "die Schere",
+      "nl": "de schaar"
+     },
+     "example": {
+      "es": "Corta el papel con las tijeras.",
+      "en": "Cut the paper with the scissors.",
+      "fr": "Coupe le papier avec les ciseaux.",
+      "de": "Schneid das Papier mit der Schere.",
+      "nl": "Knip het papier met de schaar."
+     },
+     "tag": [
+      252,
+      430
+     ],
+     "at": [
+      268,
+      458
+     ]
+    },
+    {
+     "id": "ruler",
+     "text": {
+      "es": "la regla",
+      "en": "ruler",
+      "fr": "la règle",
+      "de": "das Lineal",
+      "nl": "de liniaal"
+     },
+     "example": {
+      "es": "Haz una línea con la regla.",
+      "en": "Draw a line with the ruler.",
+      "fr": "Trace une ligne avec la règle.",
+      "de": "Zieh eine Linie mit dem Lineal.",
+      "nl": "Trek een lijn met de liniaal."
+     },
+     "tag": [
+      370,
+      502
+     ],
+     "at": [
+      380,
+      490
+     ]
+    },
+    {
+     "id": "backpack",
+     "text": {
+      "es": "la mochila",
+      "en": "backpack",
+      "fr": "le sac à dos",
+      "de": "der Rucksack",
+      "nl": "de rugzak"
+     },
+     "example": {
+      "es": "La mochila pesa mucho.",
+      "en": "The backpack is very heavy.",
+      "fr": "Le sac à dos est très lourd.",
+      "de": "Der Rucksack ist sehr schwer.",
+      "nl": "De rugzak is heel zwaar."
+     },
+     "tag": [
+      662,
+      560
+     ]
+    },
+    {
+     "id": "bin",
+     "text": {
+      "es": "la papelera",
+      "en": "bin",
+      "fr": "la corbeille",
+      "de": "der Papierkorb",
+      "nl": "de prullenbak"
+     },
+     "example": {
+      "es": "Tira el papel a la papelera.",
+      "en": "Throw the paper in the bin.",
+      "fr": "Jette le papier à la corbeille.",
+      "de": "Wirf das Papier in den Papierkorb.",
+      "nl": "Gooi het papier in de prullenbak."
+     },
+     "tag": [
+      738,
+      502
+     ],
+     "at": [
+      756,
+      526
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "id": "instrumentos",
+ "group": "ocio",
+ "title": {
+  "es": "Instrumentos musicales",
+  "en": "Musical instruments",
+  "fr": "Les instruments de musique",
+  "de": "Musikinstrumente",
+  "nl": "Muziekinstrumenten"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "instrumentos",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "piano",
+     "text": {
+      "es": "el piano",
+      "en": "piano",
+      "fr": "le piano",
+      "de": "das Klavier",
+      "nl": "de piano"
+     },
+     "example": {
+      "es": "El piano tiene teclas blancas y negras.",
+      "en": "The piano has black and white keys.",
+      "fr": "Le piano a des touches blanches et noires.",
+      "de": "Das Klavier hat weiße und schwarze Tasten.",
+      "nl": "De piano heeft witte en zwarte toetsen."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "guitar",
+     "text": {
+      "es": "la guitarra",
+      "en": "guitar",
+      "fr": "la guitare",
+      "de": "die Gitarre",
+      "nl": "de gitaar"
+     },
+     "example": {
+      "es": "La guitarra tiene seis cuerdas.",
+      "en": "The guitar has six strings.",
+      "fr": "La guitare a six cordes.",
+      "de": "Die Gitarre hat sechs Saiten.",
+      "nl": "De gitaar heeft zes snaren."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "violin",
+     "text": {
+      "es": "el violín",
+      "en": "violin",
+      "fr": "le violon",
+      "de": "die Geige",
+      "nl": "de viool"
+     },
+     "example": {
+      "es": "Aprendo a tocar el violín.",
+      "en": "I'm learning to play the violin.",
+      "fr": "J'apprends le violon.",
+      "de": "Ich lerne, die Geige zu spielen.",
+      "nl": "Ik leer op de viool spelen."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "cello",
+     "text": {
+      "es": "el violonchelo",
+      "en": "cello",
+      "fr": "le violoncelle",
+      "de": "das Cello",
+      "nl": "de cello"
+     },
+     "example": {
+      "es": "El violonchelo se toca sentado.",
+      "en": "You play the cello sitting down.",
+      "fr": "On joue du violoncelle assis.",
+      "de": "Das Cello spielt man im Sitzen.",
+      "nl": "De cello speel je zittend."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "drums",
+     "text": {
+      "es": "la batería",
+      "en": "drum kit",
+      "fr": "la batterie",
+      "de": "das Schlagzeug",
+      "nl": "het drumstel"
+     },
+     "example": {
+      "es": "Mi vecino toca la batería.",
+      "en": "My neighbour has a drum kit.",
+      "fr": "Mon voisin joue de la batterie.",
+      "de": "Mein Nachbar spielt Schlagzeug.",
+      "nl": "Mijn buurman heeft een drumstel."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "drum",
+     "text": {
+      "es": "el tambor",
+      "en": "drum",
+      "fr": "le tambour",
+      "de": "die Trommel",
+      "nl": "de trommel"
+     },
+     "example": {
+      "es": "Marca el ritmo con el tambor.",
+      "en": "Keep the beat with the drum.",
+      "fr": "Marque le rythme avec le tambour.",
+      "de": "Schlag den Takt auf der Trommel.",
+      "nl": "Sla de maat op de trommel."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "trumpet",
+     "text": {
+      "es": "la trompeta",
+      "en": "trumpet",
+      "fr": "la trompette",
+      "de": "die Trompete",
+      "nl": "de trompet"
+     },
+     "example": {
+      "es": "La trompeta suena muy fuerte.",
+      "en": "The trumpet sounds very loud.",
+      "fr": "La trompette sonne très fort.",
+      "de": "Die Trompete klingt sehr laut.",
+      "nl": "De trompet klinkt heel hard."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "trombone",
+     "text": {
+      "es": "el trombón",
+      "en": "trombone",
+      "fr": "le trombone",
+      "de": "die Posaune",
+      "nl": "de trombone"
+     },
+     "example": {
+      "es": "El trombón es de metal.",
+      "en": "The trombone is made of metal.",
+      "fr": "Le trombone est en métal.",
+      "de": "Die Posaune ist aus Metall.",
+      "nl": "De trombone is van metaal."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "saxophone",
+     "text": {
+      "es": "el saxofón",
+      "en": "saxophone",
+      "fr": "le saxophone",
+      "de": "das Saxofon",
+      "nl": "de saxofoon"
+     },
+     "example": {
+      "es": "Me gusta el sonido del saxofón.",
+      "en": "I like the sound of the saxophone.",
+      "fr": "J'aime le son du saxophone.",
+      "de": "Ich mag, wie das Saxofon klingt.",
+      "nl": "Ik hou van de klank van de saxofoon."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "flute",
+     "text": {
+      "es": "la flauta travesera",
+      "en": "flute",
+      "fr": "la flûte traversière",
+      "de": "die Querflöte",
+      "nl": "de dwarsfluit"
+     },
+     "example": {
+      "es": "Ella toca la flauta travesera.",
+      "en": "She plays the flute.",
+      "fr": "Elle joue de la flûte traversière.",
+      "de": "Sie spielt Querflöte.",
+      "nl": "Zij speelt op de dwarsfluit."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "recorder",
+     "text": {
+      "es": "la flauta dulce",
+      "en": "recorder",
+      "fr": "la flûte à bec",
+      "de": "die Blockflöte",
+      "nl": "de blokfluit"
+     },
+     "example": {
+      "es": "En clase tocamos la flauta dulce.",
+      "en": "We play the recorder in class.",
+      "fr": "En classe, on joue de la flûte à bec.",
+      "de": "In der Schule spielen wir Blockflöte.",
+      "nl": "In de klas spelen we op de blokfluit."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "clarinet",
+     "text": {
+      "es": "el clarinete",
+      "en": "clarinet",
+      "fr": "la clarinette",
+      "de": "die Klarinette",
+      "nl": "de klarinet"
+     },
+     "example": {
+      "es": "El clarinete es de madera.",
+      "en": "The clarinet is made of wood.",
+      "fr": "La clarinette est en bois.",
+      "de": "Die Klarinette ist aus Holz.",
+      "nl": "De klarinet is van hout."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "harp",
+     "text": {
+      "es": "el arpa",
+      "en": "harp",
+      "fr": "la harpe",
+      "de": "die Harfe",
+      "nl": "de harp"
+     },
+     "example": {
+      "es": "El arpa pesa mucho.",
+      "en": "The harp is very heavy.",
+      "fr": "La harpe est très lourde.",
+      "de": "Die Harfe ist sehr schwer.",
+      "nl": "De harp is erg zwaar."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "accordion",
+     "text": {
+      "es": "el acordeón",
+      "en": "accordion",
+      "fr": "l'accordéon",
+      "de": "das Akkordeon",
+      "nl": "de accordeon"
+     },
+     "example": {
+      "es": "El abuelo toca el acordeón.",
+      "en": "Grandpa plays the accordion.",
+      "fr": "Papi joue de l'accordéon.",
+      "de": "Opa spielt Akkordeon.",
+      "nl": "Opa speelt op de accordeon."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "xylophone",
+     "text": {
+      "es": "el xilófono",
+      "en": "xylophone",
+      "fr": "le xylophone",
+      "de": "das Xylofon",
+      "nl": "de xylofoon"
+     },
+     "example": {
+      "es": "El xilófono es de colores.",
+      "en": "The xylophone is colourful.",
+      "fr": "Le xylophone est de toutes les couleurs.",
+      "de": "Das Xylofon ist bunt.",
+      "nl": "De xylofoon heeft veel kleuren."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "maracas",
+     "text": {
+      "es": "las maracas",
+      "en": "maracas",
+      "fr": "les maracas",
+      "de": "die Maracas",
+      "nl": "de maracas"
+     },
+     "example": {
+      "es": "Agita las maracas.",
+      "en": "Shake the maracas.",
+      "fr": "Secoue les maracas.",
+      "de": "Schüttle die Maracas.",
+      "nl": "Schud de maracas."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

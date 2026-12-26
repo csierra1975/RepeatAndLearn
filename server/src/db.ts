@@ -276,6 +276,14 @@ CREATE TABLE IF NOT EXISTS words (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE UNIQUE INDEX IF NOT EXISTS words_once ON words (learning_id, lang, lower(word));
+-- The words of the fichas the person has found in the drawing, by language.
+CREATE TABLE IF NOT EXISTS card_words (
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
+  lang text NOT NULL,
+  word text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (learning_id, lang, word)
+);
 -- The market: books people publish for everybody. What others see and copy is the version published, in
 -- «content», not the book its author goes on changing.
 ALTER TABLE users ADD COLUMN IF NOT EXISTS public_name text;

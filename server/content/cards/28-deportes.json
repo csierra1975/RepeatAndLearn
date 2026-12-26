@@ -1,0 +1,366 @@
+{
+ "id": "deportes",
+ "group": "ocio",
+ "title": {
+  "es": "Los deportes",
+  "en": "Sports",
+  "fr": "Les sports",
+  "de": "Der Sport",
+  "nl": "Sporten"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "deportes",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "football",
+     "text": {
+      "es": "el fútbol",
+      "en": "football",
+      "fr": "le football",
+      "de": "der Fußball",
+      "nl": "het voetbal"
+     },
+     "example": {
+      "es": "Jugamos al fútbol en el recreo.",
+      "en": "We play football at break time.",
+      "fr": "On joue au football à la récréation.",
+      "de": "In der Pause spielen wir Fußball.",
+      "nl": "In de pauze spelen we voetbal."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "basketball",
+     "text": {
+      "es": "el baloncesto",
+      "en": "basketball",
+      "fr": "le basket",
+      "de": "der Basketball",
+      "nl": "het basketbal"
+     },
+     "example": {
+      "es": "El baloncesto se juega con las manos.",
+      "en": "Basketball is played with your hands.",
+      "fr": "Le basket se joue avec les mains.",
+      "de": "Basketball spielt man mit den Händen.",
+      "nl": "Basketbal speel je met je handen."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "tennis",
+     "text": {
+      "es": "el tenis",
+      "en": "tennis",
+      "fr": "le tennis",
+      "de": "das Tennis",
+      "nl": "het tennis"
+     },
+     "example": {
+      "es": "Juego al tenis los sábados.",
+      "en": "I play tennis on Saturdays.",
+      "fr": "Je joue au tennis le samedi.",
+      "de": "Samstags spiele ich Tennis.",
+      "nl": "Op zaterdag speel ik tennis."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "swimming",
+     "text": {
+      "es": "la natación",
+      "en": "swimming",
+      "fr": "la natation",
+      "de": "das Schwimmen",
+      "nl": "het zwemmen"
+     },
+     "example": {
+      "es": "La natación es muy completa.",
+      "en": "Swimming works the whole body.",
+      "fr": "La natation fait travailler tout le corps.",
+      "de": "Schwimmen trainiert den ganzen Körper.",
+      "nl": "Zwemmen is goed voor je hele lichaam."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "cycling",
+     "text": {
+      "es": "el ciclismo",
+      "en": "cycling",
+      "fr": "le cyclisme",
+      "de": "das Radfahren",
+      "nl": "het wielrennen"
+     },
+     "example": {
+      "es": "Para el ciclismo hace falta casco.",
+      "en": "You need a helmet for cycling.",
+      "fr": "Pour le cyclisme, il faut un casque.",
+      "de": "Zum Radfahren braucht man einen Helm.",
+      "nl": "Voor wielrennen heb je een helm nodig."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "running",
+     "text": {
+      "es": "la carrera",
+      "en": "running",
+      "fr": "la course à pied",
+      "de": "das Laufen",
+      "nl": "het hardlopen"
+     },
+     "example": {
+      "es": "Me gusta la carrera de fondo.",
+      "en": "I like long-distance running.",
+      "fr": "J'aime la course à pied.",
+      "de": "Ich mag das Laufen.",
+      "nl": "Ik hou van hardlopen."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "skiing",
+     "text": {
+      "es": "el esquí",
+      "en": "skiing",
+      "fr": "le ski",
+      "de": "das Skifahren",
+      "nl": "het skiën"
+     },
+     "example": {
+      "es": "El esquí se practica en la nieve.",
+      "en": "Skiing is done on snow.",
+      "fr": "Le ski se pratique sur la neige.",
+      "de": "Zum Skifahren braucht man Schnee.",
+      "nl": "Skiën doe je in de sneeuw."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "gymnastics",
+     "text": {
+      "es": "la gimnasia",
+      "en": "gymnastics",
+      "fr": "la gymnastique",
+      "de": "das Turnen",
+      "nl": "het turnen"
+     },
+     "example": {
+      "es": "Hace gimnasia dos días a la semana.",
+      "en": "She does gymnastics twice a week.",
+      "fr": "Elle fait de la gymnastique deux fois par semaine.",
+      "de": "Sie geht zweimal pro Woche zum Turnen.",
+      "nl": "Ze gaat twee keer per week naar het turnen."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "judo",
+     "text": {
+      "es": "el yudo",
+      "en": "judo",
+      "fr": "le judo",
+      "de": "das Judo",
+      "nl": "het judo"
+     },
+     "example": {
+      "es": "Soy cinturón negro de yudo.",
+      "en": "I'm a black belt in judo.",
+      "fr": "Je suis ceinture noire de judo.",
+      "de": "Ich habe den schwarzen Gürtel im Judo.",
+      "nl": "Ik heb de zwarte band in judo."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "skating",
+     "text": {
+      "es": "el patinaje",
+      "en": "ice skating",
+      "fr": "le patinage",
+      "de": "das Eislaufen",
+      "nl": "het schaatsen"
+     },
+     "example": {
+      "es": "El patinaje sobre hielo es difícil.",
+      "en": "Ice skating is difficult.",
+      "fr": "Le patinage sur glace est difficile.",
+      "de": "Eislaufen ist schwierig.",
+      "nl": "Schaatsen is moeilijk."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "riding",
+     "text": {
+      "es": "la equitación",
+      "en": "horse riding",
+      "fr": "l'équitation",
+      "de": "das Reiten",
+      "nl": "het paardrijden"
+     },
+     "example": {
+      "es": "Va a clases de equitación.",
+      "en": "He has horse riding lessons.",
+      "fr": "Il prend des cours d'équitation.",
+      "de": "Er nimmt Unterricht im Reiten.",
+      "nl": "Hij heeft les in paardrijden."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "skateboarding",
+     "text": {
+      "es": "el monopatín",
+      "en": "skateboarding",
+      "fr": "le skateboard",
+      "de": "das Skateboarden",
+      "nl": "het skateboarden"
+     },
+     "example": {
+      "es": "El monopatín es muy divertido.",
+      "en": "Skateboarding is great fun.",
+      "fr": "Le skateboard est très amusant.",
+      "de": "Skateboarden macht viel Spaß.",
+      "nl": "Skateboarden is heel leuk."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "golf",
+     "text": {
+      "es": "el golf",
+      "en": "golf",
+      "fr": "le golf",
+      "de": "das Golf",
+      "nl": "het golf"
+     },
+     "example": {
+      "es": "Al golf se juega sobre hierba.",
+      "en": "Golf is played on grass.",
+      "fr": "Le golf se joue sur l'herbe.",
+      "de": "Golf spielt man auf Rasen.",
+      "nl": "Golf speel je op gras."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "climbing",
+     "text": {
+      "es": "la escalada",
+      "en": "climbing",
+      "fr": "l'escalade",
+      "de": "das Klettern",
+      "nl": "het klimmen"
+     },
+     "example": {
+      "es": "En la escalada se usa cuerda.",
+      "en": "In climbing you use a rope.",
+      "fr": "En escalade, on utilise une corde.",
+      "de": "Beim Klettern benutzt man ein Seil.",
+      "nl": "Bij het klimmen gebruik je een touw."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "volleyball",
+     "text": {
+      "es": "el voleibol",
+      "en": "volleyball",
+      "fr": "le volley",
+      "de": "der Volleyball",
+      "nl": "het volleybal"
+     },
+     "example": {
+      "es": "En la playa jugamos al voleibol.",
+      "en": "We play volleyball on the beach.",
+      "fr": "À la plage, on joue au volley.",
+      "de": "Am Strand spielen wir Volleyball.",
+      "nl": "Op het strand spelen we volleybal."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "surfing",
+     "text": {
+      "es": "el surf",
+      "en": "surfing",
+      "fr": "le surf",
+      "de": "das Surfen",
+      "nl": "het surfen"
+     },
+     "example": {
+      "es": "Para el surf hacen falta olas.",
+      "en": "You need waves for surfing.",
+      "fr": "Pour le surf, il faut des vagues.",
+      "de": "Zum Surfen braucht man Wellen.",
+      "nl": "Voor surfen heb je golven nodig."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

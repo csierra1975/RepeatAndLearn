@@ -1,0 +1,303 @@
+{
+ "id": "juguetes-parque",
+ "group": "ocio",
+ "title": {
+  "es": "Juguetes y parque",
+  "en": "Toys and playground",
+  "fr": "Les jouets et l'aire de jeux",
+  "de": "Spielzeug und Spielplatz",
+  "nl": "Speelgoed en speeltuin"
+ },
+ "thumb": [
+  120,
+  80,
+  460,
+  299
+ ],
+ "drawings": [
+  {
+   "id": "juguetes-parque",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "swing",
+     "text": {
+      "es": "el columpio",
+      "en": "swing",
+      "fr": "la balançoire",
+      "de": "die Schaukel",
+      "nl": "de schommel"
+     },
+     "example": {
+      "es": "Empújame en el columpio.",
+      "en": "Push me on the swing.",
+      "fr": "Pousse-moi sur la balançoire.",
+      "de": "Schubs mich auf der Schaukel an.",
+      "nl": "Duw me op de schommel."
+     },
+     "tag": [
+      228,
+      92
+     ]
+    },
+    {
+     "id": "slide",
+     "text": {
+      "es": "el tobogán",
+      "en": "slide",
+      "fr": "le toboggan",
+      "de": "die Rutsche",
+      "nl": "de glijbaan"
+     },
+     "example": {
+      "es": "Me tiro por el tobogán.",
+      "en": "I go down the slide.",
+      "fr": "Je descends le toboggan.",
+      "de": "Ich rutsche die Rutsche hinunter.",
+      "nl": "Ik ga van de glijbaan."
+     },
+     "tag": [
+      438,
+      206
+     ]
+    },
+    {
+     "id": "kite",
+     "text": {
+      "es": "la cometa",
+      "en": "kite",
+      "fr": "le cerf-volant",
+      "de": "der Drachen",
+      "nl": "de vlieger"
+     },
+     "example": {
+      "es": "La cometa vuela muy alto.",
+      "en": "The kite flies very high.",
+      "fr": "Le cerf-volant vole très haut.",
+      "de": "Der Drachen fliegt sehr hoch.",
+      "nl": "De vlieger vliegt heel hoog."
+     },
+     "tag": [
+      692,
+      64
+     ]
+    },
+    {
+     "id": "seesaw",
+     "text": {
+      "es": "el balancín",
+      "en": "seesaw",
+      "fr": "la bascule",
+      "de": "die Wippe",
+      "nl": "de wip"
+     },
+     "example": {
+      "es": "En el balancín hacen falta dos.",
+      "en": "You need two people for the seesaw.",
+      "fr": "Il faut être deux pour la bascule.",
+      "de": "Für die Wippe braucht man zwei.",
+      "nl": "Voor de wip moet je met z'n tweeën zijn."
+     },
+     "tag": [
+      650,
+      306
+     ]
+    },
+    {
+     "id": "sandpit",
+     "text": {
+      "es": "el arenero",
+      "en": "sandpit",
+      "fr": "le bac à sable",
+      "de": "der Sandkasten",
+      "nl": "de zandbak"
+     },
+     "example": {
+      "es": "Hago un castillo en el arenero.",
+      "en": "I'm making a castle in the sandpit.",
+      "fr": "Je fais un château dans le bac à sable.",
+      "de": "Ich baue eine Burg im Sandkasten.",
+      "nl": "Ik maak een kasteel in de zandbak."
+     },
+     "tag": [
+      148,
+      436
+     ]
+    },
+    {
+     "id": "bench",
+     "text": {
+      "es": "el banco",
+      "en": "bench",
+      "fr": "le banc",
+      "de": "die Bank",
+      "nl": "de bank"
+     },
+     "example": {
+      "es": "Papá me espera en el banco.",
+      "en": "Dad is waiting for me on the bench.",
+      "fr": "Papa m'attend sur le banc.",
+      "de": "Papa wartet auf der Bank auf mich.",
+      "nl": "Papa wacht op de bank op mij."
+     },
+     "tag": [
+      338,
+      390
+     ]
+    },
+    {
+     "id": "tree",
+     "text": {
+      "es": "el árbol",
+      "en": "tree",
+      "fr": "l'arbre",
+      "de": "der Baum",
+      "nl": "de boom"
+     },
+     "example": {
+      "es": "Nos sentamos debajo del árbol.",
+      "en": "We sit under the tree.",
+      "fr": "On s'assoit sous l'arbre.",
+      "de": "Wir sitzen unter dem Baum.",
+      "nl": "We zitten onder de boom."
+     },
+     "tag": [
+      744,
+      176
+     ]
+    },
+    {
+     "id": "teddy",
+     "text": {
+      "es": "el osito de peluche",
+      "en": "teddy bear",
+      "fr": "l'ours en peluche",
+      "de": "der Teddybär",
+      "nl": "de teddybeer"
+     },
+     "example": {
+      "es": "Duermo con mi osito de peluche.",
+      "en": "I sleep with my teddy bear.",
+      "fr": "Je dors avec mon ours en peluche.",
+      "de": "Ich schlafe mit meinem Teddybär.",
+      "nl": "Ik slaap met mijn teddybeer."
+     },
+     "tag": [
+      78,
+      474
+     ]
+    },
+    {
+     "id": "doll",
+     "text": {
+      "es": "la muñeca",
+      "en": "doll",
+      "fr": "la poupée",
+      "de": "die Puppe",
+      "nl": "de pop"
+     },
+     "example": {
+      "es": "La muñeca lleva un vestido rosa.",
+      "en": "The doll is wearing a pink dress.",
+      "fr": "La poupée porte une robe rose.",
+      "de": "Die Puppe trägt ein rosa Kleid.",
+      "nl": "De pop draagt een roze jurk."
+     },
+     "tag": [
+      186,
+      560
+     ]
+    },
+    {
+     "id": "blocks",
+     "text": {
+      "es": "los bloques",
+      "en": "building blocks",
+      "fr": "les cubes",
+      "de": "die Bauklötze",
+      "nl": "de blokken"
+     },
+     "example": {
+      "es": "Hago una torre con los bloques.",
+      "en": "I'm making a tower with the building blocks.",
+      "fr": "Je fais une tour avec les cubes.",
+      "de": "Mit den Bauklötzen baue ich einen Turm.",
+      "nl": "Ik bouw een toren met de blokken."
+     },
+     "tag": [
+      290,
+      484
+     ]
+    },
+    {
+     "id": "ball",
+     "text": {
+      "es": "la pelota",
+      "en": "ball",
+      "fr": "le ballon",
+      "de": "der Ball",
+      "nl": "de bal"
+     },
+     "example": {
+      "es": "Pásame la pelota.",
+      "en": "Pass me the ball.",
+      "fr": "Passe-moi le ballon.",
+      "de": "Gib mir den Ball.",
+      "nl": "Geef me de bal."
+     },
+     "tag": [
+      398,
+      502
+     ]
+    },
+    {
+     "id": "toytrain",
+     "text": {
+      "es": "el tren de juguete",
+      "en": "toy train",
+      "fr": "le petit train",
+      "de": "die Spielzeugeisenbahn",
+      "nl": "het speelgoedtreintje"
+     },
+     "example": {
+      "es": "El tren de juguete tiene tres vagones.",
+      "en": "The toy train has three carriages.",
+      "fr": "Le petit train a trois wagons.",
+      "de": "Die Spielzeugeisenbahn hat drei Wagen.",
+      "nl": "Het speelgoedtreintje heeft drie wagons."
+     },
+     "tag": [
+      520,
+      502
+     ]
+    },
+    {
+     "id": "bike",
+     "text": {
+      "es": "la bici",
+      "en": "bike",
+      "fr": "le vélo",
+      "de": "das Fahrrad",
+      "nl": "de fiets"
+     },
+     "example": {
+      "es": "Aprendo a montar en bici.",
+      "en": "I'm learning to ride a bike.",
+      "fr": "J'apprends à faire du vélo.",
+      "de": "Ich lerne, Fahrrad zu fahren.",
+      "nl": "Ik leer op de fiets rijden."
+     },
+     "tag": [
+      700,
+      492
+     ]
+    }
+   ]
+  }
+ ]
+}

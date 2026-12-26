@@ -1,0 +1,450 @@
+{
+ "id": "paises",
+ "group": "calle",
+ "title": {
+  "es": "Los países",
+  "en": "Countries",
+  "fr": "Les pays",
+  "de": "Die Länder",
+  "nl": "Landen"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "paises",
+   "box": [
+    0,
+    0,
+    800,
+    750
+   ],
+   "words": [
+    {
+     "id": "spain",
+     "text": {
+      "es": "España",
+      "en": "Spain",
+      "fr": "l'Espagne",
+      "de": "Spanien",
+      "nl": "Spanje"
+     },
+     "example": {
+      "es": "En España se cena tarde.",
+      "en": "People have dinner late in Spain.",
+      "fr": "En Espagne, on dîne tard.",
+      "de": "In Spanien isst man spät zu Abend.",
+      "nl": "In Spanje eten ze laat."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "portugal",
+     "text": {
+      "es": "Portugal",
+      "en": "Portugal",
+      "fr": "le Portugal",
+      "de": "Portugal",
+      "nl": "Portugal"
+     },
+     "example": {
+      "es": "Portugal está al lado de España.",
+      "en": "Portugal is next to Spain.",
+      "fr": "Le Portugal est à côté de l'Espagne.",
+      "de": "Portugal liegt neben Spanien.",
+      "nl": "Portugal ligt naast Spanje."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "france",
+     "text": {
+      "es": "Francia",
+      "en": "France",
+      "fr": "la France",
+      "de": "Frankreich",
+      "nl": "Frankrijk"
+     },
+     "example": {
+      "es": "La torre Eiffel está en Francia.",
+      "en": "The Eiffel Tower is in France.",
+      "fr": "La tour Eiffel est en France.",
+      "de": "Der Eiffelturm steht in Frankreich.",
+      "nl": "De Eiffeltoren staat in Frankrijk."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "italy",
+     "text": {
+      "es": "Italia",
+      "en": "Italy",
+      "fr": "l'Italie",
+      "de": "Italien",
+      "nl": "Italië"
+     },
+     "example": {
+      "es": "La pizza viene de Italia.",
+      "en": "Pizza comes from Italy.",
+      "fr": "La pizza vient d'Italie.",
+      "de": "Pizza kommt aus Italien.",
+      "nl": "Pizza komt uit Italië."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "uk",
+     "text": {
+      "es": "el Reino Unido",
+      "en": "United Kingdom",
+      "fr": "le Royaume-Uni",
+      "de": "Großbritannien",
+      "nl": "het Verenigd Koninkrijk"
+     },
+     "example": {
+      "es": "Londres está en el Reino Unido.",
+      "en": "London is in the United Kingdom.",
+      "fr": "Londres est au Royaume-Uni.",
+      "de": "London ist die Hauptstadt von Großbritannien.",
+      "nl": "Londen ligt in het Verenigd Koninkrijk."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "ireland",
+     "text": {
+      "es": "Irlanda",
+      "en": "Ireland",
+      "fr": "l'Irlande",
+      "de": "Irland",
+      "nl": "Ierland"
+     },
+     "example": {
+      "es": "En Irlanda llueve a menudo.",
+      "en": "It often rains in Ireland.",
+      "fr": "Il pleut souvent en Irlande.",
+      "de": "In Irland regnet es oft.",
+      "nl": "In Ierland regent het vaak."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "germany",
+     "text": {
+      "es": "Alemania",
+      "en": "Germany",
+      "fr": "l'Allemagne",
+      "de": "Deutschland",
+      "nl": "Duitsland"
+     },
+     "example": {
+      "es": "Berlín es la capital de Alemania.",
+      "en": "Berlin is the capital of Germany.",
+      "fr": "Berlin est la capitale de l'Allemagne.",
+      "de": "Berlin ist die Hauptstadt von Deutschland.",
+      "nl": "Berlijn is de hoofdstad van Duitsland."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "netherlands",
+     "text": {
+      "es": "los Países Bajos",
+      "en": "Netherlands",
+      "fr": "les Pays-Bas",
+      "de": "die Niederlande",
+      "nl": "Nederland"
+     },
+     "example": {
+      "es": "En los Países Bajos hay muchas bicis.",
+      "en": "There are lots of bikes in the Netherlands.",
+      "fr": "Il y a beaucoup de vélos aux Pays-Bas.",
+      "de": "Die Niederlande haben viele Fahrräder.",
+      "nl": "In Nederland zijn er veel fietsen."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "belgium",
+     "text": {
+      "es": "Bélgica",
+      "en": "Belgium",
+      "fr": "la Belgique",
+      "de": "Belgien",
+      "nl": "België"
+     },
+     "example": {
+      "es": "El chocolate de Bélgica es famoso.",
+      "en": "Chocolate from Belgium is famous.",
+      "fr": "Le chocolat de Belgique est célèbre.",
+      "de": "Schokolade aus Belgien ist berühmt.",
+      "nl": "Chocola uit België is beroemd."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "switzerland",
+     "text": {
+      "es": "Suiza",
+      "en": "Switzerland",
+      "fr": "la Suisse",
+      "de": "die Schweiz",
+      "nl": "Zwitserland"
+     },
+     "example": {
+      "es": "En Suiza hay montañas muy altas.",
+      "en": "There are very high mountains in Switzerland.",
+      "fr": "En Suisse, il y a de très hautes montagnes.",
+      "de": "Die Schweiz hat sehr hohe Berge.",
+      "nl": "In Zwitserland zijn heel hoge bergen."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "greece",
+     "text": {
+      "es": "Grecia",
+      "en": "Greece",
+      "fr": "la Grèce",
+      "de": "Griechenland",
+      "nl": "Griekenland"
+     },
+     "example": {
+      "es": "Grecia tiene muchas islas.",
+      "en": "Greece has many islands.",
+      "fr": "La Grèce a beaucoup d'îles.",
+      "de": "Griechenland hat viele Inseln.",
+      "nl": "Griekenland heeft veel eilanden."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "sweden",
+     "text": {
+      "es": "Suecia",
+      "en": "Sweden",
+      "fr": "la Suède",
+      "de": "Schweden",
+      "nl": "Zweden"
+     },
+     "example": {
+      "es": "En Suecia nieva en invierno.",
+      "en": "It snows in winter in Sweden.",
+      "fr": "En Suède, il neige en hiver.",
+      "de": "In Schweden schneit es im Winter.",
+      "nl": "In Zweden sneeuwt het in de winter."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "usa",
+     "text": {
+      "es": "Estados Unidos",
+      "en": "United States",
+      "fr": "les États-Unis",
+      "de": "die USA",
+      "nl": "de Verenigde Staten"
+     },
+     "example": {
+      "es": "Nueva York está en Estados Unidos.",
+      "en": "New York is in the United States.",
+      "fr": "New York se trouve aux États-Unis.",
+      "de": "Die USA sind sehr groß.",
+      "nl": "New York ligt in de Verenigde Staten."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "canada",
+     "text": {
+      "es": "Canadá",
+      "en": "Canada",
+      "fr": "le Canada",
+      "de": "Kanada",
+      "nl": "Canada"
+     },
+     "example": {
+      "es": "En Canadá hay osos.",
+      "en": "There are bears in Canada.",
+      "fr": "Au Canada, il y a des ours.",
+      "de": "In Kanada gibt es Bären.",
+      "nl": "In Canada zijn er beren."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "argentina",
+     "text": {
+      "es": "Argentina",
+      "en": "Argentina",
+      "fr": "l'Argentine",
+      "de": "Argentinien",
+      "nl": "Argentinië"
+     },
+     "example": {
+      "es": "El tango es de Argentina.",
+      "en": "Tango comes from Argentina.",
+      "fr": "Le tango vient d'Argentine.",
+      "de": "Tango kommt aus Argentinien.",
+      "nl": "De tango komt uit Argentinië."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "brazil",
+     "text": {
+      "es": "Brasil",
+      "en": "Brazil",
+      "fr": "le Brésil",
+      "de": "Brasilien",
+      "nl": "Brazilië"
+     },
+     "example": {
+      "es": "En Brasil hablan portugués.",
+      "en": "They speak Portuguese in Brazil.",
+      "fr": "Au Brésil, on parle portugais.",
+      "de": "In Brasilien spricht man Portugiesisch.",
+      "nl": "In Brazilië spreken ze Portugees."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    },
+    {
+     "id": "morocco",
+     "text": {
+      "es": "Marruecos",
+      "en": "Morocco",
+      "fr": "le Maroc",
+      "de": "Marokko",
+      "nl": "Marokko"
+     },
+     "example": {
+      "es": "Marruecos está en África.",
+      "en": "Morocco is in Africa.",
+      "fr": "Le Maroc est en Afrique.",
+      "de": "Marokko liegt in Afrika.",
+      "nl": "Marokko ligt in Afrika."
+     },
+     "tag": [
+      100,
+      725
+     ]
+    },
+    {
+     "id": "india",
+     "text": {
+      "es": "la India",
+      "en": "India",
+      "fr": "l'Inde",
+      "de": "Indien",
+      "nl": "India"
+     },
+     "example": {
+      "es": "En la India hay tigres.",
+      "en": "There are tigers in India.",
+      "fr": "Il y a des tigres en Inde.",
+      "de": "In Indien gibt es Tiger.",
+      "nl": "In India zijn er tijgers."
+     },
+     "tag": [
+      300,
+      725
+     ]
+    },
+    {
+     "id": "china",
+     "text": {
+      "es": "China",
+      "en": "China",
+      "fr": "la Chine",
+      "de": "China",
+      "nl": "China"
+     },
+     "example": {
+      "es": "China es un país enorme.",
+      "en": "China is a huge country.",
+      "fr": "La Chine est un pays immense.",
+      "de": "China ist ein riesiges Land.",
+      "nl": "China is een enorm land."
+     },
+     "tag": [
+      500,
+      725
+     ]
+    },
+    {
+     "id": "japan",
+     "text": {
+      "es": "Japón",
+      "en": "Japan",
+      "fr": "le Japon",
+      "de": "Japan",
+      "nl": "Japan"
+     },
+     "example": {
+      "es": "En Japón comen con palillos.",
+      "en": "They eat with chopsticks in Japan.",
+      "fr": "Au Japon, on mange avec des baguettes.",
+      "de": "In Japan isst man mit Stäbchen.",
+      "nl": "In Japan eten ze met stokjes."
+     },
+     "tag": [
+      700,
+      725
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,408 @@
+{
+ "id": "comida",
+ "group": "comida",
+ "title": {
+  "es": "Comida y bebida",
+  "en": "Food and drink",
+  "fr": "La nourriture et les boissons",
+  "de": "Essen und Trinken",
+  "nl": "Eten en drinken"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "comida",
+   "box": [
+    0,
+    0,
+    800,
+    640
+   ],
+   "words": [
+    {
+     "id": "bread",
+     "text": {
+      "es": "el pan",
+      "en": "bread",
+      "fr": "le pain",
+      "de": "das Brot",
+      "nl": "het brood"
+     },
+     "example": {
+      "es": "El pan está recién hecho.",
+      "en": "The bread is freshly baked.",
+      "fr": "Le pain sort du four.",
+      "de": "Das Brot ist frisch gebacken.",
+      "nl": "Het brood is vers gebakken."
+     },
+     "tag": [
+      80,
+      135
+     ]
+    },
+    {
+     "id": "cheese",
+     "text": {
+      "es": "el queso",
+      "en": "cheese",
+      "fr": "le fromage",
+      "de": "der Käse",
+      "nl": "de kaas"
+     },
+     "example": {
+      "es": "Me encanta el queso.",
+      "en": "I love cheese.",
+      "fr": "J'adore le fromage.",
+      "de": "Ich liebe Käse.",
+      "nl": "Ik ben dol op kaas."
+     },
+     "tag": [
+      240,
+      135
+     ]
+    },
+    {
+     "id": "egg",
+     "text": {
+      "es": "el huevo",
+      "en": "egg",
+      "fr": "l'œuf",
+      "de": "das Ei",
+      "nl": "het ei"
+     },
+     "example": {
+      "es": "Desayuno un huevo.",
+      "en": "I have an egg for breakfast.",
+      "fr": "Je mange un œuf au petit déjeuner.",
+      "de": "Ich esse ein Ei zum Frühstück.",
+      "nl": "Ik eet een ei bij het ontbijt."
+     },
+     "tag": [
+      400,
+      135
+     ]
+    },
+    {
+     "id": "meat",
+     "text": {
+      "es": "la carne",
+      "en": "meat",
+      "fr": "la viande",
+      "de": "das Fleisch",
+      "nl": "het vlees"
+     },
+     "example": {
+      "es": "No como carne.",
+      "en": "I don't eat meat.",
+      "fr": "Je ne mange pas de viande.",
+      "de": "Ich esse kein Fleisch.",
+      "nl": "Ik eet geen vlees."
+     },
+     "tag": [
+      560,
+      135
+     ]
+    },
+    {
+     "id": "chicken",
+     "text": {
+      "es": "el pollo",
+      "en": "chicken",
+      "fr": "le poulet",
+      "de": "das Hähnchen",
+      "nl": "de kip"
+     },
+     "example": {
+      "es": "Hoy hay pollo con patatas.",
+      "en": "Today there is chicken and chips.",
+      "fr": "Aujourd'hui, il y a du poulet et des frites.",
+      "de": "Heute gibt es Hähnchen mit Pommes.",
+      "nl": "Vandaag eten we kip met friet."
+     },
+     "tag": [
+      720,
+      135
+     ]
+    },
+    {
+     "id": "fish",
+     "text": {
+      "es": "el pescado",
+      "en": "fish",
+      "fr": "le poisson",
+      "de": "der Fisch",
+      "nl": "de vis"
+     },
+     "example": {
+      "es": "El pescado es muy sano.",
+      "en": "Fish is very healthy.",
+      "fr": "Le poisson est très bon pour la santé.",
+      "de": "Fisch ist sehr gesund.",
+      "nl": "Vis is heel gezond."
+     },
+     "tag": [
+      80,
+      295
+     ]
+    },
+    {
+     "id": "rice",
+     "text": {
+      "es": "el arroz",
+      "en": "rice",
+      "fr": "le riz",
+      "de": "der Reis",
+      "nl": "de rijst"
+     },
+     "example": {
+      "es": "El arroz está en su punto.",
+      "en": "The rice is just right.",
+      "fr": "Le riz est cuit à point.",
+      "de": "Der Reis ist genau richtig.",
+      "nl": "De rijst is precies goed."
+     },
+     "tag": [
+      240,
+      295
+     ]
+    },
+    {
+     "id": "pasta",
+     "text": {
+      "es": "la pasta",
+      "en": "pasta",
+      "fr": "les pâtes",
+      "de": "die Nudeln",
+      "nl": "de pasta"
+     },
+     "example": {
+      "es": "La pasta lleva tomate.",
+      "en": "The pasta has tomato sauce.",
+      "fr": "Les pâtes sont à la tomate.",
+      "de": "Die Nudeln sind mit Tomatensoße.",
+      "nl": "Bij de pasta zit tomatensaus."
+     },
+     "tag": [
+      400,
+      295
+     ]
+    },
+    {
+     "id": "soup",
+     "text": {
+      "es": "la sopa",
+      "en": "soup",
+      "fr": "la soupe",
+      "de": "die Suppe",
+      "nl": "de soep"
+     },
+     "example": {
+      "es": "La sopa está muy caliente.",
+      "en": "The soup is very hot.",
+      "fr": "La soupe est très chaude.",
+      "de": "Die Suppe ist sehr heiß.",
+      "nl": "De soep is heel warm."
+     },
+     "tag": [
+      560,
+      295
+     ]
+    },
+    {
+     "id": "salad",
+     "text": {
+      "es": "la ensalada",
+      "en": "salad",
+      "fr": "la salade",
+      "de": "der Salat",
+      "nl": "de salade"
+     },
+     "example": {
+      "es": "Ponle aceite a la ensalada.",
+      "en": "Put some oil on the salad.",
+      "fr": "Mets de l'huile dans la salade.",
+      "de": "Gib Öl an den Salat.",
+      "nl": "Doe olie op de salade."
+     },
+     "tag": [
+      720,
+      295
+     ]
+    },
+    {
+     "id": "sandwich",
+     "text": {
+      "es": "el sándwich",
+      "en": "sandwich",
+      "fr": "le sandwich",
+      "de": "das Sandwich",
+      "nl": "de sandwich"
+     },
+     "example": {
+      "es": "Llevo un sándwich para el recreo.",
+      "en": "I have a sandwich for break time.",
+      "fr": "J'ai un sandwich pour la récréation.",
+      "de": "Ich habe ein Sandwich für die Pause.",
+      "nl": "Ik heb een sandwich voor de pauze."
+     },
+     "tag": [
+      80,
+      455
+     ]
+    },
+    {
+     "id": "pizza",
+     "text": {
+      "es": "la pizza",
+      "en": "pizza",
+      "fr": "la pizza",
+      "de": "die Pizza",
+      "nl": "de pizza"
+     },
+     "example": {
+      "es": "Pedimos una pizza grande.",
+      "en": "We ordered a big pizza.",
+      "fr": "On a commandé une grande pizza.",
+      "de": "Wir haben eine große Pizza bestellt.",
+      "nl": "We hebben een grote pizza besteld."
+     },
+     "tag": [
+      240,
+      455
+     ]
+    },
+    {
+     "id": "icecream",
+     "text": {
+      "es": "el helado",
+      "en": "ice cream",
+      "fr": "la glace",
+      "de": "das Eis",
+      "nl": "het ijs"
+     },
+     "example": {
+      "es": "Quiero un helado de chocolate.",
+      "en": "I want a chocolate ice cream.",
+      "fr": "Je veux une glace au chocolat.",
+      "de": "Ich möchte ein Eis mit Schokolade.",
+      "nl": "Ik wil een ijs met chocola."
+     },
+     "tag": [
+      400,
+      455
+     ]
+    },
+    {
+     "id": "cake",
+     "text": {
+      "es": "la tarta",
+      "en": "cake",
+      "fr": "le gâteau",
+      "de": "der Kuchen",
+      "nl": "de taart"
+     },
+     "example": {
+      "es": "La tarta es para mi cumpleaños.",
+      "en": "The cake is for my birthday.",
+      "fr": "Le gâteau est pour mon anniversaire.",
+      "de": "Der Kuchen ist für meinen Geburtstag.",
+      "nl": "De taart is voor mijn verjaardag."
+     },
+     "tag": [
+      560,
+      455
+     ]
+    },
+    {
+     "id": "water",
+     "text": {
+      "es": "el agua",
+      "en": "water",
+      "fr": "l'eau",
+      "de": "das Wasser",
+      "nl": "het water"
+     },
+     "example": {
+      "es": "Bebe más agua.",
+      "en": "Drink more water.",
+      "fr": "Bois plus d'eau.",
+      "de": "Trink mehr Wasser.",
+      "nl": "Drink meer water."
+     },
+     "tag": [
+      720,
+      455
+     ]
+    },
+    {
+     "id": "milk",
+     "text": {
+      "es": "la leche",
+      "en": "milk",
+      "fr": "le lait",
+      "de": "die Milch",
+      "nl": "de melk"
+     },
+     "example": {
+      "es": "La leche está en la nevera.",
+      "en": "The milk is in the fridge.",
+      "fr": "Le lait est au frigo.",
+      "de": "Die Milch ist im Kühlschrank.",
+      "nl": "De melk staat in de koelkast."
+     },
+     "tag": [
+      240,
+      615
+     ]
+    },
+    {
+     "id": "juice",
+     "text": {
+      "es": "el zumo",
+      "en": "juice",
+      "fr": "le jus",
+      "de": "der Saft",
+      "nl": "het sap"
+     },
+     "example": {
+      "es": "Un zumo de naranja, por favor.",
+      "en": "An orange juice, please.",
+      "fr": "Un jus d'orange, s'il vous plaît.",
+      "de": "Einen Saft aus Orangen, bitte.",
+      "nl": "Een sap van sinaasappels, alstublieft."
+     },
+     "tag": [
+      400,
+      615
+     ]
+    },
+    {
+     "id": "coffee",
+     "text": {
+      "es": "el café",
+      "en": "coffee",
+      "fr": "le café",
+      "de": "der Kaffee",
+      "nl": "de koffie"
+     },
+     "example": {
+      "es": "Mamá toma café por la mañana.",
+      "en": "Mum drinks coffee in the morning.",
+      "fr": "Maman boit du café le matin.",
+      "de": "Mama trinkt morgens Kaffee.",
+      "nl": "Mama drinkt 's ochtends koffie."
+     },
+     "tag": [
+      560,
+      615
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,366 @@
+{
+ "id": "herramientas",
+ "group": "casa",
+ "title": {
+  "es": "Las herramientas",
+  "en": "Tools",
+  "fr": "Les outils",
+  "de": "Werkzeuge",
+  "nl": "Gereedschap"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "herramientas",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "hammer",
+     "text": {
+      "es": "el martillo",
+      "en": "hammer",
+      "fr": "le marteau",
+      "de": "der Hammer",
+      "nl": "de hamer"
+     },
+     "example": {
+      "es": "Dame el martillo.",
+      "en": "Give me the hammer.",
+      "fr": "Donne-moi le marteau.",
+      "de": "Gib mir den Hammer.",
+      "nl": "Geef me de hamer."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "nail",
+     "text": {
+      "es": "el clavo",
+      "en": "nail",
+      "fr": "le clou",
+      "de": "der Nagel",
+      "nl": "de spijker"
+     },
+     "example": {
+      "es": "El clavo está torcido.",
+      "en": "The nail is bent.",
+      "fr": "Le clou est tordu.",
+      "de": "Der Nagel ist krumm.",
+      "nl": "De spijker is krom."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "screwdriver",
+     "text": {
+      "es": "el destornillador",
+      "en": "screwdriver",
+      "fr": "le tournevis",
+      "de": "der Schraubenzieher",
+      "nl": "de schroevendraaier"
+     },
+     "example": {
+      "es": "Aprieta el tornillo con el destornillador.",
+      "en": "Tighten it with the screwdriver.",
+      "fr": "Serre la vis avec le tournevis.",
+      "de": "Zieh die Schraube mit dem Schraubenzieher fest.",
+      "nl": "Draai de schroef vast met de schroevendraaier."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "screw",
+     "text": {
+      "es": "el tornillo",
+      "en": "screw",
+      "fr": "la vis",
+      "de": "die Schraube",
+      "nl": "de schroef"
+     },
+     "example": {
+      "es": "Falta un tornillo.",
+      "en": "There is a screw missing.",
+      "fr": "Il manque une vis.",
+      "de": "Es fehlt eine Schraube.",
+      "nl": "Er ontbreekt een schroef."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "saw",
+     "text": {
+      "es": "la sierra",
+      "en": "saw",
+      "fr": "la scie",
+      "de": "die Säge",
+      "nl": "de zaag"
+     },
+     "example": {
+      "es": "La sierra corta la madera.",
+      "en": "The saw cuts the wood.",
+      "fr": "La scie coupe le bois.",
+      "de": "Die Säge schneidet das Holz.",
+      "nl": "De zaag gaat door het hout."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "pliers",
+     "text": {
+      "es": "los alicates",
+      "en": "pliers",
+      "fr": "la pince",
+      "de": "die Zange",
+      "nl": "de tang"
+     },
+     "example": {
+      "es": "Corta el cable con los alicates.",
+      "en": "Cut the wire with the pliers.",
+      "fr": "Coupe le fil avec la pince.",
+      "de": "Schneide den Draht mit der Zange durch.",
+      "nl": "Knip de draad door met de tang."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "spanner",
+     "text": {
+      "es": "la llave inglesa",
+      "en": "spanner",
+      "fr": "la clé",
+      "de": "der Schraubenschlüssel",
+      "nl": "de moersleutel"
+     },
+     "example": {
+      "es": "Necesito una llave inglesa.",
+      "en": "I need a spanner.",
+      "fr": "J'ai besoin d'une clé.",
+      "de": "Ich brauche einen Schraubenschlüssel.",
+      "nl": "Ik heb een moersleutel nodig."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "drill",
+     "text": {
+      "es": "el taladro",
+      "en": "drill",
+      "fr": "la perceuse",
+      "de": "die Bohrmaschine",
+      "nl": "de boormachine"
+     },
+     "example": {
+      "es": "El taladro hace mucho ruido.",
+      "en": "The drill is very noisy.",
+      "fr": "La perceuse fait beaucoup de bruit.",
+      "de": "Die Bohrmaschine ist sehr laut.",
+      "nl": "De boormachine maakt veel lawaai."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "ladder",
+     "text": {
+      "es": "la escalera",
+      "en": "ladder",
+      "fr": "l'échelle",
+      "de": "die Leiter",
+      "nl": "de ladder"
+     },
+     "example": {
+      "es": "Sujeta bien la escalera.",
+      "en": "Hold the ladder tight.",
+      "fr": "Tiens bien l'échelle.",
+      "de": "Halt die Leiter gut fest.",
+      "nl": "Houd de ladder goed vast."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "toolbox",
+     "text": {
+      "es": "la caja de herramientas",
+      "en": "toolbox",
+      "fr": "la boîte à outils",
+      "de": "der Werkzeugkasten",
+      "nl": "de gereedschapskist"
+     },
+     "example": {
+      "es": "Guárdalo en la caja de herramientas.",
+      "en": "Put it in the toolbox.",
+      "fr": "Range-le dans la boîte à outils.",
+      "de": "Leg es in den Werkzeugkasten.",
+      "nl": "Leg het in de gereedschapskist."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "brush",
+     "text": {
+      "es": "la brocha",
+      "en": "paintbrush",
+      "fr": "le pinceau",
+      "de": "der Pinsel",
+      "nl": "de kwast"
+     },
+     "example": {
+      "es": "Limpia la brocha con agua.",
+      "en": "Clean the paintbrush with water.",
+      "fr": "Nettoie le pinceau à l'eau.",
+      "de": "Mach den Pinsel mit Wasser sauber.",
+      "nl": "Maak de kwast schoon met water."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "roller",
+     "text": {
+      "es": "el rodillo",
+      "en": "paint roller",
+      "fr": "le rouleau",
+      "de": "die Farbrolle",
+      "nl": "de verfroller"
+     },
+     "example": {
+      "es": "Con el rodillo se pinta más rápido.",
+      "en": "You paint faster with a paint roller.",
+      "fr": "On peint plus vite avec le rouleau.",
+      "de": "Mit der Farbrolle malt man schneller.",
+      "nl": "Met de verfroller verf je sneller."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "tape",
+     "text": {
+      "es": "la cinta métrica",
+      "en": "tape measure",
+      "fr": "le mètre ruban",
+      "de": "das Maßband",
+      "nl": "het meetlint"
+     },
+     "example": {
+      "es": "Mide la mesa con la cinta métrica.",
+      "en": "Measure the table with the tape measure.",
+      "fr": "Mesure la table avec le mètre ruban.",
+      "de": "Miss den Tisch mit dem Maßband.",
+      "nl": "Meet de tafel met het meetlint."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "axe",
+     "text": {
+      "es": "el hacha",
+      "en": "axe",
+      "fr": "la hache",
+      "de": "die Axt",
+      "nl": "de bijl"
+     },
+     "example": {
+      "es": "El hacha es peligrosa.",
+      "en": "The axe is dangerous.",
+      "fr": "La hache est dangereuse.",
+      "de": "Die Axt ist gefährlich.",
+      "nl": "De bijl is gevaarlijk."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "glue",
+     "text": {
+      "es": "el pegamento",
+      "en": "glue",
+      "fr": "la colle",
+      "de": "der Klebstoff",
+      "nl": "de lijm"
+     },
+     "example": {
+      "es": "El pegamento ya está seco.",
+      "en": "The glue is dry now.",
+      "fr": "La colle est sèche.",
+      "de": "Der Klebstoff ist schon trocken.",
+      "nl": "De lijm is al droog."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "nut",
+     "text": {
+      "es": "la tuerca",
+      "en": "nut",
+      "fr": "l'écrou",
+      "de": "die Mutter",
+      "nl": "de moer"
+     },
+     "example": {
+      "es": "La tuerca no entra.",
+      "en": "The nut doesn't fit.",
+      "fr": "L'écrou ne rentre pas.",
+      "de": "Die Mutter passt nicht.",
+      "nl": "De moer past niet."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

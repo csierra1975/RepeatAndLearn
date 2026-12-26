@@ -1681,3 +1681,40 @@ describe('configuration and moderation', () => {
     assert.equal(response.headers['strict-transport-security'], undefined);
   });
 });
+
+describe('fichas', () => {
+  const pair = 'from=es&to=en';
+
+  it('lists them in two languages, with their words to search by', async () => {
+    assert.equal((await call('GET', `/api/cards?${pair}`)).status, 401);
+    const cookie = await register('fichas@example.com');
+    const { status, body } = await call('GET', `/api/cards?${pair}`, cookie);
+    assert.equal(status, 200);
+    const kitchen = body.find((card: { id: string }) => card.id === 'cocina');
+    assert.equal(kitchen.translation, 'The kitchen');
+    assert.equal(kitchen.learned, 0);
+    assert.equal(kitchen.words.length, kitchen.total);
+    assert.equal((await call('GET', '/api/cards?from=es&to=xx', cookie)).status, 400);
+  });
+
+  it('says a word and its example, and keeps the ones that are learned by language', async () => {
+    const cookie = await register('fichas2@example.com');
+    const { body: card } = await call('GET', `/api/cards/cocina?${pair}`, cookie);
+    const [word] = card.drawings[0].words;
+    const audio = (extra = '') => call('GET', `/api/cards/cocina/audio?word=${encodeURIComponent(word.key)}&lang=en${extra}`, cookie);
+    assert.equal((await audio()).response.body, `en:${word.text}`);
+    assert.equal((await audio('&example=true')).response.body, `en:${word.example}`);
+    assert.equal((await call('GET', '/api/cards/cocina/audio?word=cocina:nada&lang=en', cookie)).status, 404);
+
+    const learn = (words: string[]) => call('POST', '/api/cards/cocina/learned', cookie, { lang: 'en', words });
+    assert.equal((await learn([word.key])).status, 204);
+    // Twice is the same as once.
+    assert.equal((await learn([word.key])).status, 204);
+    assert.equal((await learn(['cocina:nada'])).status, 404);
+    const learned = async (to: string) =>
+      (await call('GET', `/api/cards?from=es&to=${to}`, cookie)).body.find((item: { id: string }) => item.id === 'cocina').learned;
+    assert.equal(await learned('en'), 1);
+    assert.equal(await learned('fr'), 0);
+    assert.equal((await call('GET', `/api/cards/nada?${pair}`, cookie)).status, 404);
+  });
+});

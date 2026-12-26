@@ -1,0 +1,366 @@
+{
+ "id": "mascotas",
+ "group": "naturaleza",
+ "title": {
+  "es": "Las mascotas",
+  "en": "Pets",
+  "fr": "Les animaux de compagnie",
+  "de": "Haustiere",
+  "nl": "Huisdieren"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "mascotas",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "dog",
+     "text": {
+      "es": "el perro",
+      "en": "dog",
+      "fr": "le chien",
+      "de": "der Hund",
+      "nl": "de hond"
+     },
+     "example": {
+      "es": "Saco al perro a pasear.",
+      "en": "I take the dog for a walk.",
+      "fr": "Je promène le chien.",
+      "de": "Ich gehe mit dem Hund spazieren.",
+      "nl": "Ik ga met de hond wandelen."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "cat",
+     "text": {
+      "es": "el gato",
+      "en": "cat",
+      "fr": "le chat",
+      "de": "die Katze",
+      "nl": "de kat"
+     },
+     "example": {
+      "es": "El gato persigue una pelota.",
+      "en": "The cat is chasing a ball.",
+      "fr": "Le chat court après une balle.",
+      "de": "Die Katze jagt einem Ball nach.",
+      "nl": "De kat rent achter een bal aan."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "rabbit",
+     "text": {
+      "es": "el conejo",
+      "en": "rabbit",
+      "fr": "le lapin",
+      "de": "das Kaninchen",
+      "nl": "het konijn"
+     },
+     "example": {
+      "es": "El conejo come zanahorias.",
+      "en": "The rabbit eats carrots.",
+      "fr": "Le lapin mange des carottes.",
+      "de": "Das Kaninchen frisst Karotten.",
+      "nl": "Het konijn eet wortels."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "hamster",
+     "text": {
+      "es": "el hámster",
+      "en": "hamster",
+      "fr": "le hamster",
+      "de": "der Hamster",
+      "nl": "de hamster"
+     },
+     "example": {
+      "es": "El hámster corre en su rueda.",
+      "en": "The hamster runs in its wheel.",
+      "fr": "Le hamster court dans sa roue.",
+      "de": "Der Hamster läuft in seinem Rad.",
+      "nl": "De hamster rent in zijn rad."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "fish",
+     "text": {
+      "es": "el pez",
+      "en": "fish",
+      "fr": "le poisson",
+      "de": "der Fisch",
+      "nl": "de vis"
+     },
+     "example": {
+      "es": "El pez nada en círculos.",
+      "en": "The fish swims in circles.",
+      "fr": "Le poisson nage en rond.",
+      "de": "Der Fisch schwimmt im Kreis.",
+      "nl": "De vis zwemt rondjes."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "parrot",
+     "text": {
+      "es": "el loro",
+      "en": "parrot",
+      "fr": "le perroquet",
+      "de": "der Papagei",
+      "nl": "de papegaai"
+     },
+     "example": {
+      "es": "Mi loro sabe hablar.",
+      "en": "My parrot can talk.",
+      "fr": "Mon perroquet sait parler.",
+      "de": "Mein Papagei kann sprechen.",
+      "nl": "Mijn papegaai kan praten."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "canary",
+     "text": {
+      "es": "el canario",
+      "en": "canary",
+      "fr": "le canari",
+      "de": "der Kanarienvogel",
+      "nl": "de kanarie"
+     },
+     "example": {
+      "es": "El canario canta todas las mañanas.",
+      "en": "The canary sings every morning.",
+      "fr": "Le canari chante tous les matins.",
+      "de": "Der Kanarienvogel singt jeden Morgen.",
+      "nl": "De kanarie zingt elke ochtend."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "turtle",
+     "text": {
+      "es": "la tortuga",
+      "en": "tortoise",
+      "fr": "la tortue",
+      "de": "die Schildkröte",
+      "nl": "de schildpad"
+     },
+     "example": {
+      "es": "La tortuga camina despacio.",
+      "en": "The tortoise walks slowly.",
+      "fr": "La tortue marche lentement.",
+      "de": "Die Schildkröte läuft langsam.",
+      "nl": "De schildpad loopt langzaam."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "puppy",
+     "text": {
+      "es": "el cachorro",
+      "en": "puppy",
+      "fr": "le chiot",
+      "de": "der Welpe",
+      "nl": "de puppy"
+     },
+     "example": {
+      "es": "El cachorro quiere jugar.",
+      "en": "The puppy wants to play.",
+      "fr": "Le chiot veut jouer.",
+      "de": "Der Welpe will spielen.",
+      "nl": "De puppy wil spelen."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "kitten",
+     "text": {
+      "es": "el gatito",
+      "en": "kitten",
+      "fr": "le chaton",
+      "de": "das Kätzchen",
+      "nl": "het katje"
+     },
+     "example": {
+      "es": "El gatito juega con un ovillo.",
+      "en": "The kitten is playing with a ball of wool.",
+      "fr": "Le chaton joue avec une pelote de laine.",
+      "de": "Das Kätzchen spielt mit einem Wollknäuel.",
+      "nl": "Het katje speelt met een bolletje wol."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "cage",
+     "text": {
+      "es": "la jaula",
+      "en": "cage",
+      "fr": "la cage",
+      "de": "der Käfig",
+      "nl": "de kooi"
+     },
+     "example": {
+      "es": "Limpio la jaula del canario.",
+      "en": "I clean the canary's cage.",
+      "fr": "Je nettoie la cage du canari.",
+      "de": "Ich putze den Käfig des Kanarienvogels.",
+      "nl": "Ik maak de kooi van de kanarie schoon."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "tank",
+     "text": {
+      "es": "la pecera",
+      "en": "fish tank",
+      "fr": "l'aquarium",
+      "de": "das Aquarium",
+      "nl": "het aquarium"
+     },
+     "example": {
+      "es": "Hay dos peces en la pecera.",
+      "en": "There are two fish in the fish tank.",
+      "fr": "Il y a deux poissons dans l'aquarium.",
+      "de": "Im Aquarium sind zwei Fische.",
+      "nl": "Er zitten twee vissen in het aquarium."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "kennel",
+     "text": {
+      "es": "la caseta",
+      "en": "kennel",
+      "fr": "la niche",
+      "de": "die Hundehütte",
+      "nl": "het hondenhok"
+     },
+     "example": {
+      "es": "El perro duerme en su caseta.",
+      "en": "The dog sleeps in its kennel.",
+      "fr": "Le chien dort dans sa niche.",
+      "de": "Der Hund schläft in seiner Hundehütte.",
+      "nl": "De hond slaapt in zijn hondenhok."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "lead",
+     "text": {
+      "es": "la correa",
+      "en": "lead",
+      "fr": "la laisse",
+      "de": "die Leine",
+      "nl": "de riem"
+     },
+     "example": {
+      "es": "Ponle la correa al perro.",
+      "en": "Put the dog on its lead.",
+      "fr": "Mets la laisse au chien.",
+      "de": "Nimm den Hund an die Leine.",
+      "nl": "Doe de hond aan de riem."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "paw",
+     "text": {
+      "es": "la pata",
+      "en": "paw",
+      "fr": "la patte",
+      "de": "die Pfote",
+      "nl": "de poot"
+     },
+     "example": {
+      "es": "El perro me da la pata.",
+      "en": "The dog gives me its paw.",
+      "fr": "Le chien me donne la patte.",
+      "de": "Der Hund gibt mir die Pfote.",
+      "nl": "De hond geeft me een poot."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "feather",
+     "text": {
+      "es": "la pluma",
+      "en": "feather",
+      "fr": "la plume",
+      "de": "die Feder",
+      "nl": "de veer"
+     },
+     "example": {
+      "es": "He encontrado una pluma azul.",
+      "en": "I found a blue feather.",
+      "fr": "J'ai trouvé une plume bleue.",
+      "de": "Ich habe eine blaue Feder gefunden.",
+      "nl": "Ik heb een blauwe veer gevonden."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

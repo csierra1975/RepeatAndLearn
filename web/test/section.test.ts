@@ -12,6 +12,8 @@ test('every screen of the application belongs to a part of the menu', () => {
     ['/libros?ver=market', '/libros'],
     ['/libros/1/elegir', '/libros'],
     ['/market/1', '/libros'],
+    ['/fichas', '/fichas'],
+    ['/fichas/cocina?ver=cocina', '/fichas'],
     ['/repaso', '/repaso'],
     ['/cuaderno/practicar/repaso', '/repaso'],
     ['/cuaderno/practicar/favoritas', '/cuaderno'],
