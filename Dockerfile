@@ -10,12 +10,15 @@ RUN npm ci
 COPY server server
 COPY web web
 RUN npm run build && npm prune --omit=dev --workspace server --include-workspace-root
+# Packages whose version differs from the web's are kept apart, in the server's own folder.
+RUN mkdir -p server/node_modules
 
 FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 AUDIO_DIR=/data/audio MODELS_DIR=/data/models DICTIONARY_DIR=/data/dictionaries
 COPY --from=build /app/node_modules node_modules
 COPY --from=build /app/server/package.json server/
+COPY --from=build /app/server/node_modules server/node_modules
 COPY --from=build /app/server/dist server/dist
 COPY --from=build /app/server/content server/content
 COPY --from=build /app/web/dist/web/browser web/dist/web/browser
