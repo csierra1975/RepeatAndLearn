@@ -53,10 +53,10 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
       [request.userId],
     );
     const { rows: done } = await db.query(
-      `SELECT book_id AS book, course_id AS course, page, signature, speak, learn, mastered, started_at AS at
+      `SELECT book_id AS book, page, signature, speak, learn, mastered, started_at AS at
          FROM practice_runs WHERE user_id = $1 AND completed
        UNION ALL
-       SELECT book_id, course_id, page, signature, speak, learn, NULL, listened_at FROM page_listens WHERE user_id = $1
+       SELECT book_id, page, signature, speak, learn, NULL, listened_at FROM page_listens WHERE user_id = $1
        ORDER BY at`,
       [request.userId],
     );
@@ -67,8 +67,8 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
       const gone = new Set<number>();
       const mastered = new Map<number, boolean>();
       for (const row of done) {
-        // Runs from before there were aprendizajes count in all of them.
-        if (row.book !== book || (row.course && row.course !== course)) continue;
+        // Wherever it was practised, it counts in every aprendizaje of these languages.
+        if (row.book !== book) continue;
         if ([row.speak, row.learn].sort().join() !== [one, other].sort().join()) continue;
         if (signatures[row.page - 1] !== row.signature) continue;
         gone.add(row.page);
@@ -132,7 +132,7 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
     { schema: { querystring: { type: 'object', properties: { course: { type: 'string' } } } } },
     async (request) => {
       const bookId = await ownBook(request.userId, request.params.id);
-      const course = await ownCourse(request.userId, request.query.course);
+      await ownCourse(request.userId, request.query.course);
       const { rows: total } = await db.query(
         `SELECT count(*)::int AS total FROM phrases p JOIN users u ON u.id = $2
          JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = u.speak_language
@@ -146,9 +146,9 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
          JOIN phrases p ON p.id = e.phrase_id
          JOIN phrase_texts s ON s.phrase_id = p.id AND s.lang = e.speak
          JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = e.learn
-         WHERE e.user_id = $1 AND e.book_id = $2 AND e.variant IS NULL AND ($3::uuid IS NULL OR e.course_id = $3)
+         WHERE e.user_id = $1 AND e.book_id = $2 AND e.variant IS NULL
          ORDER BY p.position, p.id, e.id DESC`,
-        [request.userId, bookId, course],
+        [request.userId, bookId],
       );
       return {
         total: total[0].total as number,
@@ -251,14 +251,14 @@ export function progressRoutes(app: FastifyInstance, db: Db, speech: Speech, var
     { schema: { querystring: { type: 'object', properties: { course: { type: 'string' } } } } },
     async (request) => {
       const bookId = await ownBook(request.userId, request.params.id);
-      const course = await ownCourse(request.userId, request.query.course);
+      await ownCourse(request.userId, request.query.course);
       const phrases = await variationsOf(request.userId, bookId);
       const { rows: marks } = await db.query(
         `SELECT DISTINCT ON (e.phrase_id, e.variant) e.phrase_id::int AS "phraseId", e.variant AS n, e.score
          FROM ear_results e JOIN users u ON u.id = e.user_id AND u.speak_language = e.speak AND u.learn_language = e.learn
-         WHERE e.user_id = $1 AND e.book_id = $2 AND e.variant IS NOT NULL AND ($3::uuid IS NULL OR e.course_id = $3)
+         WHERE e.user_id = $1 AND e.book_id = $2 AND e.variant IS NOT NULL
          ORDER BY e.phrase_id, e.variant, e.id DESC`,
-        [request.userId, bookId, course],
+        [request.userId, bookId],
       );
       const last = new Map(marks.map((mark) => [`${mark.phraseId}:${mark.n}`, mark.score as number]));
       const all = phrases.flatMap((phrase) =>

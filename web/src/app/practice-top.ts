@@ -103,7 +103,7 @@ export class CommonOptions {
         </button>
         @if (book(); as current) {
           @if (session.course()) {
-            <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso con estas frases dentro del aprendizaje y las frases que más te cuestan">
+            <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso con estas frases y las frases que más te cuestan">
               <app-icon [path]="icons.stats" />Estadísticas
             </a>
           }

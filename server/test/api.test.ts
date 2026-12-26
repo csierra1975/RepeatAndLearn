@@ -726,7 +726,7 @@ describe('voice correction, statistics and review', () => {
     assert.equal((await call('GET', `/api/books?day=${later}`, cookie)).body[0].due, 2);
   });
 
-  it('keeps the statistics of each aprendizaje apart', async () => {
+  it('shares the statistics between the aprendizajes of a language, and keeps each language apart', async () => {
     const { cookie, bookId, start, say } = await setup('apart@example.com');
     const course = async (title: string) =>
       (await call('POST', '/api/courses', cookie, { title, language: 'en', bookIds: [bookId] })).body.id as string;
@@ -735,24 +735,29 @@ describe('voice correction, statistics and review', () => {
     const work = await course('Trabajo');
     const { runId } = (await call('POST', '/api/runs', cookie, { bookId, page: 1, courseId: travel })).body;
     await say(runId, 'p0001', 'what time is it');
-    assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`), await good()], [1, 0, 1]);
+    assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`), await good()], [1, 1, 1]);
 
     // Going through a page with «Solo escuchar» is counted apart, and changes no mark.
     const listen = async (page: number, courseId: string) => (await call('POST', '/api/listens', cookie, { bookId, page, courseId })).status;
     assert.deepEqual([await listen(1, travel), await listen(1, travel), await listen(9, travel)], [204, 204, 404]);
     const listened = async (course: string) => (await call('GET', `/api/books/${bookId}/stats?course=${course}`, cookie)).body.listened;
-    assert.deepEqual([await listened(travel), await listened(work), await good(`?course=${travel}`)], [[{ page: 1, times: 2 }], [], 1]);
+    assert.deepEqual([await listened(travel), await listened(work), await good(`?course=${travel}`)], [[{ page: 1, times: 2 }], [{ page: 1, times: 2 }], 1]);
 
-    // Practised without an aprendizaje, as before they had their own: it counts in all of them.
+    // Practised without an aprendizaje it counts in all of them too.
     await say(await start(1), 'p0002', 'I am hungry');
-    assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`)], [2, 1]);
+    assert.deepEqual([await good(`?course=${travel}`), await good(`?course=${work}`)], [2, 2]);
 
     const whole = (await call('GET', `/api/courses/${travel}/stats?day=${today}`, cookie)).body;
     assert.deepEqual([whole.good, whole.total, whole.next, whole.books[0].id, whole.books[0].state], [2, 2, { book: 0, page: 1 }, bookId, 'empezando']);
 
-    // Deleting one does not pass its results on to the others.
+    // Another language has its own.
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'fr' });
+    assert.equal(await good(), 0);
+    await call('PATCH', '/api/me', cookie, { speakLanguage: 'es', learnLanguage: 'en' });
+
+    // Deleting one keeps what was practised.
     await call('DELETE', `/api/courses/${travel}`, cookie);
-    assert.deepEqual([await good(`?course=${work}`), (await call('GET', `/api/books/${bookId}/stats?course=${travel}`, cookie)).status], [1, 404]);
+    assert.deepEqual([await good(`?course=${work}`), (await call('GET', `/api/books/${bookId}/stats?course=${travel}`, cookie)).status], [2, 404]);
     const other = await register('apart-other@example.com');
     const theirs = await call('POST', '/api/runs', other, { bookId: null, page: null, courseId: work });
     assert.equal(theirs.status, 404);

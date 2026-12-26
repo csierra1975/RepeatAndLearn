@@ -167,7 +167,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
       const books = await booksOf(request.userId, course.bookIds, day);
       const all = [];
       for (const { id, title, number, standard, copied, phrasesPerPage: perPage } of books) {
-        all.push({ book: { id, title, number, standard, copied }, stats: await statsOf(db, request.userId, { id, perPage }, course.id, day, dayOf) });
+        all.push({ book: { id, title, number, standard, copied }, stats: await statsOf(db, request.userId, { id, perPage }, day, dayOf) });
       }
       return courseStats(all);
     },

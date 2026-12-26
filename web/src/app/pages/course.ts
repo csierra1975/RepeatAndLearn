@@ -189,7 +189,7 @@ import { TodayReview } from '../today-review';
     <dialog #confirmDelete closedby="any" aria-labelledby="delete-course-title">
       <div class="stack">
         <h2 id="delete-course-title">¿Borrar este aprendizaje?</h2>
-        <p>Dejarás de ver sus estadísticas. Tus frases, actividades y el cuaderno no se borran.</p>
+        <p>Tus frases, actividades, lo que has practicado y el cuaderno no se borran.</p>
         <div class="row end">
           <button type="button" (click)="confirmDelete.close()">Cancelar</button>
           <button type="button" class="primary danger" [disabled]="removing()" (click)="remove()">Borrar el aprendizaje</button>
