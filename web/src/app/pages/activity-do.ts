@@ -98,6 +98,8 @@ export class ActivityDoPage implements OnInit {
   protected readonly round = signal<ActivityExercise[]>([]);
   protected readonly at = signal(0);
   protected readonly current = computed(() => this.round()[this.at()] ?? null);
+  /** The round has every exercise, and not only those with mistakes. */
+  private whole = false;
   /** Grows with each exercise shown, so that repeating one starts it clean. */
   protected readonly turn = signal(0);
   protected readonly mark = signal<ExerciseMark | null>(null);
@@ -120,6 +122,7 @@ export class ActivityDoPage implements OnInit {
         // Goes on where it was left. With everything done, it shows how it went.
         if (!this.left()) return;
         this.start(this.able());
+        this.whole = true;
         while (this.current()?.mark) this.at.update((at) => at + 1);
         this.show();
       } catch (error) {
@@ -130,6 +133,7 @@ export class ActivityDoPage implements OnInit {
 
   protected start(exercises: ActivityExercise[]) {
     this.round.set(exercises);
+    this.whole = false;
     this.at.set(0);
     this.show();
   }
@@ -151,9 +155,8 @@ export class ActivityDoPage implements OnInit {
 
   protected next() {
     // In a whole round, those already done are not asked again.
-    const round = this.round();
     let at = this.at() + 1;
-    if (round.length === this.able().length) while (round[at]?.mark) at++;
+    if (this.whole) while (this.round()[at]?.mark) at++;
     this.at.set(at);
     this.show();
   }

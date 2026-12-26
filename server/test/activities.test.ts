@@ -111,6 +111,12 @@ describe('marking exercises', () => {
     const gaps = read({ type: 'huecos', items: [{ text: 'While we ___ (wait) for the bus, it ___ (start) to rain.', answers: ['were waiting', 'started'] }] });
     assert.deepEqual(heardAs(gaps, 0, 'While we were waiting for the bus, it started to rain.', 'en'), ['were waiting', 'started']);
     assert.equal(heardAs(gaps, 0, 'Something else.', 'en'), null);
+    assert.deepEqual(heardAs(gaps, 0, 'While we, while we were waiting for the bus, it started to rain.', 'en'), ['were waiting', 'started']);
+    // The same word again and again is not a reason to stop the server.
+    const same = { ...gaps, items: [{ text: `a ${'___ a '.repeat(20)}___ b`, answers: [] }] } as typeof gaps;
+    const begun = performance.now();
+    assert.equal(heardAs(same, 0, 'a '.repeat(500), 'en'), null);
+    assert.ok(performance.now() - begun < 1000);
     const start = read({ type: 'huecos', items: [{ text: '___ you like it ___?', answers: ['do', 'here'] }] });
     assert.deepEqual(heardAs(start, 0, 'Did you like it there?', 'en'), ['did', 'there']);
     const choose = read({ type: 'elegir', items: [{ text: 'I look forward ___ you.', options: ['to see', 'to seeing'], answer: 'to seeing' }] });

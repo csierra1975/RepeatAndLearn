@@ -53,3 +53,8 @@ test('what is shuffled has the same things in another order', () => {
   }
   assert.deepEqual(shuffled(['a']), ['a']);
 });
+
+test('no word is lost when two groups have the same name', () => {
+  const form = { top: {}, rows: [{ name: 'uno', words: 'a' }, { name: 'uno', words: 'b\nc' }] };
+  assert.deepEqual(fromForm('clasificar', form)['groups'], { uno: ['a', 'b', 'c'] });
+});

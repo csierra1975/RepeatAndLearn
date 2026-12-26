@@ -147,6 +147,13 @@ export function toForm(type: ExerciseType, content: object): ExerciseForm {
   return { top: Object.fromEntries(topFields(type).map(({ key, kind }) => [key, toText(data[key], kind)])), rows: list.map(row) };
 }
 
+/** Two groups with the same name are one, with the words of both. */
+function joined(groups: Record<string, unknown>[]) {
+  const all = new Map<unknown, unknown[]>();
+  for (const { name = '', words = [] } of groups) all.set(name, [...(all.get(name) ?? []), ...(words as unknown[])]);
+  return Object.fromEntries(all);
+}
+
 /** `before` keeps what has no field, such as the topic of the grammar guide. */
 export function fromForm(type: ExerciseType, form: ExerciseForm, before: object = {}): Record<string, unknown> {
   const { rows } = SHAPES[type];
@@ -161,7 +168,7 @@ export function fromForm(type: ExerciseType, form: ExerciseForm, before: object 
     ...top,
     [rows]:
       rows === 'pairs' ? list.map((pair) => [pair['0'] ?? '', pair['1'] ?? ''])
-      : rows === 'groups' ? Object.fromEntries(list.map(({ name, words }) => [name ?? '', words ?? []]))
+      : rows === 'groups' ? joined(list)
       : list,
   };
 }

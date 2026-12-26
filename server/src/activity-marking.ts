@@ -105,6 +105,52 @@ export function clips(exercise: Exercise): string[] {
   }
 }
 
+/** Where these words are, one after another, from a place on. */
+const placeOf = (words: string[], said: string[], from: number) => {
+  for (let at = from; at + words.length <= said.length; at++) if (words.every((word, i) => word === said[at + i])) return at;
+  return -1;
+};
+
+/**
+ * What was said in each gap. `parts` are the words around them; two on each side are enough to find a gap,
+ * and leave room for what was not heard well. By hand and not with a pattern, which can take minutes when
+ * the same words come again and again.
+ */
+function gapsHeard(parts: string[][], said: string[]): string[] | null {
+  const [first = [], ...rest] = parts;
+  const before = first.slice(-2);
+  // From the last place where it may start, so that a false start is left out.
+  for (let start = before.length ? said.length : 0; start >= 0; start--) {
+    if (before.length && placeOf(before, said, start) !== start) continue;
+    let at = start + before.length;
+    const gaps: string[] = [];
+    const found = rest.every((words, i) => {
+      const last = i === rest.length - 1;
+      // Every gap has at least one word.
+      if (at >= said.length) return false;
+      let end = last ? said.length : at + 1;
+      let next = end;
+      if (words.length) {
+        const head = words.slice(0, 2);
+        end = placeOf(head, said, at + 1);
+        if (end < 0) return false;
+        next = end + head.length;
+        if (!last && words.length > 2) {
+          const tail = words.slice(2).slice(-2);
+          const close = placeOf(tail, said, next);
+          if (close < 0) return false;
+          next = close + tail.length;
+        }
+      }
+      gaps.push(said.slice(at, end).join(' '));
+      at = next;
+      return true;
+    });
+    if (found) return gaps;
+  }
+  return null;
+}
+
 /**
  * What was said aloud, as an answer to the exercise: the gaps of a sentence said whole, the option chosen
  * or the pieces in order. Null when it does not fit.
@@ -115,19 +161,7 @@ export function heardAs(exercise: Exercise, item: number, heard: string, lang: s
   if (exercise.type === 'huecos' || exercise.type === 'transformar') {
     const text = exercise.items[item]?.text;
     if (!text) return null;
-    const parts = withoutHints(text).split(GAP).map((part) => plainText(part).split(' ').filter(Boolean));
-    const escape = (words: string[]) => words.map((word) => word.replace(/[$()*+.?[\\\]^{|}/-]/g, '\\$&')).join(' ');
-    // Two words on each side are enough to find a gap, and leave room for what was not heard well.
-    const pattern = parts
-      .map((words, i) => {
-        if (i === 0) return words.length ? `(?:^|.* )${escape(words.slice(-2))} ` : '^';
-        const last = i === parts.length - 1;
-        if (!words.length) return last ? '$' : ' ';
-        const middle = last || words.length <= 2 ? escape(last ? words.slice(0, 2) : words) : `${escape(words.slice(0, 2))}(?: .*)? ${escape(words.slice(words.length === 3 ? -1 : -2))}`;
-        return last ? ` ${middle}(?: .*)?$` : ` ${middle} `;
-      })
-      .join('(.+?)');
-    return new RegExp(pattern, 'u').exec(said)?.slice(1) ?? null;
+    return gapsHeard(withoutHints(text).split(GAP).map((part) => plainText(part).split(' ').filter(Boolean)), said.split(' '));
   }
   if (exercise.type === 'elegir') {
     const question = exercise.items[item];

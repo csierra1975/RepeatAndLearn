@@ -9,6 +9,7 @@ import {
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { guides, type Target } from './grammar.js';
+import { limiter } from './limits.js';
 import type { PhraseFilter } from './phrase-filter.js';
 import type { Recognizer } from './recognizer.js';
 import { compare } from './scoring.js';
@@ -48,6 +49,8 @@ function textsOf(value: unknown): string[] {
 
 export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognizer, filter }: { speech: Speech; recognizer: Recognizer; filter: PhraseFilter }) {
   const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises FROM activities';
+
+  const imports = limiter(30, 60, 'Has importado muchos ficheros seguidos. Espera un rato y vuelve a intentarlo.');
 
   async function own(userId: string, id: string, tx: Db | Tx = db, lock = ''): Promise<Row> {
     if (UUID.test(id)) {
@@ -127,6 +130,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   app.post<{ Body: { content: string } }>('/api/activities', { bodyLimit: BODY_LIMIT, schema: contentBody }, async (request, reply) => {
     const { details, exercises } = parseActivity(request.body.content);
+    imports.use(request.userId);
     await checkWords(details.language, details, exercises);
     const { rows: [count] } = await db.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [request.userId]);
     if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para crear otra.`);
@@ -180,6 +184,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   app.post<{ Params: { id: string }; Body: { content: string } }>('/api/activities/:id/exercises', { bodyLimit: BODY_LIMIT, schema: contentBody }, async (request) => {
     const { language } = await own(request.userId, request.params.id);
     const added = parseExercises(request.body.content, language);
+    imports.use(request.userId);
     await checkWords(language, null, added);
     await change(request.userId, request.params.id, ({ exercises }) => {
       if (exercises.length + added.length > MAX_EXERCISES) throw new AppError(400, `Una actividad puede tener ${MAX_EXERCISES} ejercicios como mucho.`);
