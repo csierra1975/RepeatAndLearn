@@ -34,6 +34,8 @@ export interface Profile extends RhythmSettings, Look {
   blocked: boolean;
   /** The language the person speaks, the same for every aprendizaje. */
   baseLanguage: string;
+  /** The language the Biblioteca opens in. */
+  defaultLanguage: string;
   /** The direction being practised: the languages of the active aprendizaje, either way round. */
   speakLanguage: string;
   learnLanguage: string;
@@ -353,7 +355,7 @@ export class Session {
   }
 
   /** Asks for an account: it is made when the link sent to that email is opened. */
-  async register(email: string, password: string, options: { remember: boolean; baseLanguage: string }) {
+  async register(email: string, password: string, options: { remember: boolean; baseLanguage: string; learnLanguage: string }) {
     await firstValueFrom(this.http.post('/api/auth/register', { email, password, ...options }));
   }
 
@@ -377,10 +379,28 @@ export class Session {
   }
 
   /** The language being learned, also while practising the other way round. */
-  readonly studied = computed(() => {
+  readonly studiedCode = computed(() => {
     const { speakLanguage, learnLanguage, baseLanguage } = this.profile()!;
-    return this.languageName(learnLanguage === baseLanguage ? speakLanguage : learnLanguage);
+    return learnLanguage === baseLanguage ? speakLanguage : learnLanguage;
   });
+  readonly studied = computed(() => this.languageName(this.studiedCode()));
+
+  /** The languages the person can learn: all but their own. */
+  readonly targets = computed(() => this.languages().filter(({ code }) => code !== this.profile()?.baseLanguage));
+
+  /** The language the Biblioteca is seen in: the one in the address, or the person's usual one. */
+  libraryLanguage(idioma: string | undefined) {
+    return this.targets().some(({ code }) => code === idioma) ? idioma! : this.profile()!.defaultLanguage;
+  }
+
+  /** The opposite: what goes in the address, which is nothing for the usual one. */
+  libraryQuery(language: string) {
+    return language === this.profile()?.defaultLanguage ? null : language;
+  }
+
+  async setDefaultLanguage(defaultLanguage: string) {
+    this.profile.set(await firstValueFrom(this.http.patch<Profile>('/api/me', { defaultLanguage })));
+  }
 
   /** Practises a language: its notebook and progress become the active ones, keeping the direction. */
   async practise(baseLanguage: string, language: string) {
@@ -606,7 +626,7 @@ export class Market {
   private readonly http = inject(HttpClient);
   private readonly of = (id: string) => `/api/market/${encodeURIComponent(id)}`;
 
-  list = (filters: { q: string; kind: string; level: string; sort: MarketSort; page: number }) =>
+  list = (filters: { q: string; kind: string; level: string; language: string; sort: MarketSort; page: number }) =>
     firstValueFrom(
       this.http.get<{ books: MarketBook[]; total: number; page: number; pages: number }>('/api/market', {
         // An empty filter is not sent.

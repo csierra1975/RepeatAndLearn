@@ -125,3 +125,27 @@ test('the first time, keeps in the Biblioteca the situations and fichas each per
     await server.end();
   }
 });
+
+test('accounts from before open the Biblioteca in the first language they learned', async () => {
+  const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
+  url.pathname = '/repeat_language_test';
+  const server = new pg.Client({ connectionString: new URL('/postgres', url).href });
+  await server.connect();
+  try {
+    await server.query('DROP DATABASE IF EXISTS repeat_language_test');
+    let db = await openDb(url.href);
+    await db.query('ALTER TABLE users DROP COLUMN default_language');
+    const { rows: [user] } = await db.query(
+      `INSERT INTO users (email, password_hash, base_language, speak_language, learn_language) VALUES ('a@b.es', 'x', 'es', 'es', 'de') RETURNING id`);
+    // Written the other way round, which is the same pair.
+    await db.query(`INSERT INTO learnings (user_id, base_language, target_language) VALUES ($1, 'fr', 'es')`, [user.id]);
+    await db.query(`INSERT INTO learnings (user_id, base_language, target_language) VALUES ($1, 'es', 'de')`, [user.id]);
+    await db.end();
+    db = await openDb(url.href);
+    assert.equal((await db.query('SELECT default_language FROM users')).rows[0].default_language, 'fr');
+    await db.end();
+  } finally {
+    await server.query('DROP DATABASE IF EXISTS repeat_language_test');
+    await server.end();
+  }
+});

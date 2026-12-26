@@ -16,7 +16,7 @@ import { Progress } from '../progress';
       @if (session.course(); as course) {
         <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
       } @else {
-        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">Volver a la biblioteca</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null, idioma: session.libraryQuery(session.studiedCode()) }">Volver a la biblioteca</a>
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (book(); as current) {
@@ -51,7 +51,7 @@ import { Progress } from '../progress';
           <footer class="book-actions" role="group" aria-label="Estas frases">
             @if (session.course()) { <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()"><app-icon [path]="icons.stats" />Estadísticas</a> }
             @if (!current.standard && !current.copied) { <app-book-market [book]="current" [compact]="true" /> }
-            <a class="button" [routerLink]="['/libros', current.id, 'editar']">
+            <a class="button" [routerLink]="['/libros', current.id, 'editar']" [queryParams]="{ idioma: session.course() ? null : session.studiedCode() }">
               @if (current.standard || current.copied) { <app-icon [path]="icons.translations" />Ver frases }
               @else { <app-icon [path]="icons.edit" /><span>Editar<span class="long"> frases</span></span> }
             </a>
@@ -69,6 +69,8 @@ export class ChoosePage implements OnInit {
   private readonly courses = inject(Courses);
   readonly id = input.required<string>();
   readonly aprendizaje = input<string>();
+  /** The language chosen in the Biblioteca, when it was opened from there. */
+  readonly idioma = input<string>();
   protected readonly book = signal<Book | null>(null);
   protected readonly error = signal('');
   protected readonly name = bookName;
@@ -120,7 +122,10 @@ export class ChoosePage implements OnInit {
     void (async () => {
       try {
         if (this.aprendizaje()) await this.courses.enter(this.aprendizaje());
-        else this.session.course.set(null);
+        else {
+          this.session.course.set(null);
+          if (this.idioma()) await this.session.practise(this.session.profile()!.baseLanguage, this.session.libraryLanguage(this.idioma()));
+        }
         this.book.set(await this.books.get(this.id()));
         await this.look();
       } catch (error) {

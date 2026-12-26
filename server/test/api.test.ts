@@ -284,6 +284,20 @@ describe('sessions and limits', () => {
   });
 });
 
+describe('the language of the Biblioteca', () => {
+  it('is chosen with the account, can be changed and is apart from the one being practised', async () => {
+    const asked = { email: 'idioma@example.com', baseLanguage: 'es', learnLanguage: 'de' };
+    const { body, response } = await confirmed(asked);
+    assert.equal(body.defaultLanguage, 'de');
+    const cookie = `session=${response.cookies.find((c) => c.name === 'session')!.value}`;
+    const { body: changed } = await call('PATCH', '/api/me', cookie, { defaultLanguage: 'fr' });
+    assert.deepEqual([changed.defaultLanguage, changed.learnLanguage], ['fr', 'de']);
+    assert.equal((await call('PATCH', '/api/me', cookie, { learnLanguage: 'en' })).body.defaultLanguage, 'fr');
+    for (const wrong of ['es', 'xx']) assert.equal((await call('PATCH', '/api/me', cookie, { defaultLanguage: wrong })).status, 400);
+    assert.equal((await call('GET', '/api/me', cookie)).body.defaultLanguage, 'fr');
+  });
+});
+
 describe('forgotten password', () => {
   it('emails a link that works once and closes the sessions', async () => {
     const cookie = await register('olvido@example.com');
@@ -1363,6 +1377,9 @@ describe('the market', () => {
     assert.equal((await call('PATCH', '/api/me', ben, { publicName: 'ANA' })).status, 409);
 
     const [book] = await found(ben, '?q=peluqueria');
+    // Only the lists that have the language chosen in the Biblioteca.
+    assert.equal((await found(ben, '?q=peluqueria&language=en')).length, 1);
+    assert.equal((await found(ben, '?q=peluqueria&language=nl')).length, 0);
     assert.deepEqual([book.title, book.author, book.phraseCount, book.ratings, book.copyId], [details.title, 'Ana', 3, 0, null]);
     marketId = book.id;
     assert.doesNotMatch(JSON.stringify((await call('GET', `/api/market/${marketId}`, ben)).body), /market-ana@/);

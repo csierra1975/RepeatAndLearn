@@ -5,7 +5,7 @@ import { Session, errorMessage } from '../api';
 import { ConnectedAssistants } from '../assistants';
 import { Look, MODES, THEMES } from '../look';
 
-type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
+type Part = 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete';
 
 @Component({
   imports: [AccountTabs, ConnectedAssistants, RouterLink],
@@ -25,6 +25,16 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <h2 id="profile-title">Tu perfil</h2>
         <p>{{ session.profile()?.email }}</p>
         <p>Tu idioma: <strong>{{ session.languageName(session.profile()?.baseLanguage ?? '') }}</strong></p>
+        <label class="inline">
+          <span>Idioma que aprendes por defecto</span>
+          <select aria-describedby="default-help" (change)="setDefaultLanguage($event)">
+            @for (language of session.targets(); track language.code) {
+              <option [value]="language.code" [selected]="session.profile()?.defaultLanguage === language.code">{{ language.name }}</option>
+            }
+          </select>
+        </label>
+        <p id="default-help" class="hint">La Biblioteca se abre en este idioma. Allí puedes cambiar a otro cuando quieras.</p>
+        <p role="alert" class="error">{{ errorIn('language') }}</p>
         <label class="inline">
           <span>Objetivo diario en {{ session.languageName(session.profile()?.learnLanguage ?? '').toLowerCase() }} (frases y palabras)</span>
           <select (change)="setGoal($event)">
@@ -171,6 +181,17 @@ export class AccountPage {
       await this.session.setDailyGoal(Number((event.target as HTMLSelectElement).value));
     } catch (error) {
       this.fail('goal', error);
+    }
+  }
+
+  protected async setDefaultLanguage(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    this.clear();
+    try {
+      await this.session.setDefaultLanguage(select.value);
+    } catch (error) {
+      select.value = this.session.profile()!.defaultLanguage;
+      this.fail('language', error);
     }
   }
 

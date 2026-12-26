@@ -35,21 +35,27 @@ export interface CardContent {
   drawings: CardDrawing[];
 }
 
+/** The language of the meanings and the one of the words. */
+export interface CardPair {
+  from: string;
+  to: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class Cards {
   private readonly http = inject(HttpClient);
   private readonly session = inject(Session);
-  readonly from = () => this.session.profile()!.speakLanguage;
-  readonly to = () => this.session.profile()!.learnLanguage;
+  /** The languages being practised, in their direction. */
+  readonly practised = (): CardPair => ({ from: this.session.profile()!.speakLanguage, to: this.session.profile()!.learnLanguage });
+  /** Seen from the Biblioteca: always from one's own language. */
+  readonly inLibrary = (to: string): CardPair => ({ from: this.session.profile()!.baseLanguage, to });
 
-  all = () => firstValueFrom(this.http.get<CardSummary[]>('/api/cards', { params: this.pair() }));
-  one = (id: string) => firstValueFrom(this.http.get<CardContent>(`/api/cards/${encodeURIComponent(id)}`, { params: this.pair() }));
+  all = (pair = this.practised()) => firstValueFrom(this.http.get<CardSummary[]>('/api/cards', { params: { ...pair } }));
+  one = (id: string, pair: CardPair) => firstValueFrom(this.http.get<CardContent>(`/api/cards/${encodeURIComponent(id)}`, { params: { ...pair } }));
   add = (id: string) => firstValueFrom(this.http.put(`/api/library/cards/${encodeURIComponent(id)}`, {}));
   remove = (id: string) => firstValueFrom(this.http.delete(`/api/library/cards/${encodeURIComponent(id)}`));
-  learned = (id: string, words: string[]) =>
-    firstValueFrom(this.http.post(`/api/cards/${encodeURIComponent(id)}/learned`, { lang: this.to(), words }));
-  audio = (id: string, word: string, example = false) =>
-    `/api/cards/${encodeURIComponent(id)}/audio?${new URLSearchParams({ word, lang: this.to(), ...(example && { example: 'true' }) })}`;
-
-  private pair = () => ({ from: this.from(), to: this.to() });
+  learned = (id: string, lang: string, words: string[]) =>
+    firstValueFrom(this.http.post(`/api/cards/${encodeURIComponent(id)}/learned`, { lang, words }));
+  audio = (id: string, lang: string, word: string, example = false) =>
+    `/api/cards/${encodeURIComponent(id)}/audio?${new URLSearchParams({ word, lang, ...(example && { example: 'true' }) })}`;
 }

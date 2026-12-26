@@ -6,7 +6,7 @@ import { needCanPublish, needOldEnough, type Administrators } from './admin.js';
 import { UUID, listBooks, needRoom, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
-import { LEVELS, cleanText } from './format.js';
+import { LANGUAGE_PATTERN, LEVELS, cleanText } from './format.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
 import { needNoHiddenReview, needNotHidden, record, rememberHidden, rememberHiddenReview, type Action } from './moderation-records.js';
@@ -235,7 +235,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     return found;
   }
 
-  app.get<{ Querystring: { q?: string; kind?: string; level?: string; sort: keyof typeof SORTS; page: number } }>(
+  app.get<{ Querystring: { q?: string; kind?: string; level?: string; language?: string; sort: keyof typeof SORTS; page: number } }>(
     '/api/market',
     {
       schema: {
@@ -245,6 +245,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
             q: { type: 'string', maxLength: 100 },
             kind: { type: 'string', enum: KINDS },
             level: { type: 'string', enum: LEVELS },
+            language: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             sort: { type: 'string', enum: Object.keys(SORTS), default: 'valorados' },
             page: { type: 'integer', minimum: 1, maximum: 1000, default: 1 },
           },
@@ -252,15 +253,16 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       },
     },
     async (request) => {
-      const { q = '', kind = null, level = null, sort, page } = request.query;
+      const { q = '', kind = null, level = null, language = null, sort, page } = request.query;
       const search = `%${cleanText(q).replace(/[\\%_]/g, '\\$&')}%`;
       // Only books that have the person's own language: without it they could not practise them.
       const where = `${VISIBLE} AND m.languages ? (SELECT base_language FROM users WHERE id = $1)
         AND ($2::text IS NULL OR m.kind = $2) AND ($3::text IS NULL OR m.level = $3)
+        AND ($5::text IS NULL OR m.languages ? $5)
         AND ${plain("m.title || ' ' || m.description || ' ' || a.public_name")} LIKE ${plain('$4')}`;
-      const values = [request.userId, kind, level, search];
+      const values = [request.userId, kind, level, search, language];
       const { rows } = await db.query(
-        `${LISTING} WHERE ${where} ORDER BY ${SORTS[sort]}, m.created_at DESC, m.id LIMIT $5 OFFSET $6`,
+        `${LISTING} WHERE ${where} ORDER BY ${SORTS[sort]}, m.created_at DESC, m.id LIMIT $6 OFFSET $7`,
         [...values, LIST_SIZE, (page - 1) * LIST_SIZE],
       );
       const { rows: count } = await db.query(
