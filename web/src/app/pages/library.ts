@@ -14,12 +14,14 @@ import { TodayReview } from '../today-review';
 /** The first screen: go on where you were, today's review and the aprendizajes with how far they are. */
 @Component({
   imports: [CourseHelp, Help, Icon, RouterLink, Tip, TodayReview],
+  // Where there is room the menu already has «Mi cuenta»; on phones this is the way to it.
+  styles: `@media (min-width: 701px) { .to-account { display: none; } }`,
   template: `
     <div class="page home">
       <header class="row between">
         <span class="brand">RepeatAndLearn</span>
         <div class="option-buttons">
-          <a class="button option" routerLink="/cuenta" aria-label="Mi cuenta" tip="Mi cuenta"><app-icon [path]="icons.account" /><span class="long">Mi cuenta</span></a>
+          <a class="button option to-account" routerLink="/cuenta" aria-label="Mi cuenta" tip="Mi cuenta"><app-icon [path]="icons.account" /><span class="long">Mi cuenta</span></a>
           <button type="button" class="option" (click)="signOut()" aria-label="Salir" tip="Cerrar la sesión"><app-icon [path]="icons.exit" /><span class="long">Salir</span></button>
         </div>
       </header>
@@ -83,14 +85,10 @@ import { TodayReview } from '../today-review';
           }
         </section>
 
-        <section class="row between panel">
-          <div>
-            <h2>Biblioteca</h2>
-            <p class="hint">{{ mine.length === 1 ? '1 lista de frases tuya' : mine.length + ' listas de frases tuyas' }} y {{ situations().length }} situaciones</p>
-            @if (changed(mine); as total) { <p><span class="badge warn">{{ total === 1 ? '1 lista del market tiene cambios' : total + ' listas del market tienen cambios' }}</span></p> }
-          </div>
-          <a class="button" routerLink="/libros">Ver la biblioteca</a>
-        </section>
+        <!-- The library is in the menu; only news from the market is worth saying here. -->
+        @if (changed(mine); as total) {
+          <a class="badge warn" routerLink="/libros">{{ total === 1 ? '1 lista del market tiene cambios' : total + ' listas del market tienen cambios' }}</a>
+        }
       }
     </div>
 
@@ -112,7 +110,6 @@ export class LibraryPage {
   private readonly router = inject(Router);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('first');
   protected readonly books = signal<Book[] | null>(null);
-  protected readonly situations = signal<Book[]>([]);
   protected readonly courses = signal<Course[]>([]);
   protected readonly notebook = signal<Summary | null>(null);
   private readonly progress = signal<CourseProgress[]>([]);
@@ -136,7 +133,6 @@ export class LibraryPage {
       ([mine, situations, courses, progress, notebook]) => {
         this.last.set(this.whereLeft([...mine, ...situations], courses));
         this.books.set(mine);
-        this.situations.set(situations);
         this.courses.set(courses);
         this.progress.set(progress);
         this.notebook.set(notebook);
