@@ -1,0 +1,121 @@
+import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { Activities, Activity, typeOf } from '../activities';
+import { Session, errorMessage } from '../api';
+import { ICONS, Icon } from '../icon';
+
+/** An activity: what it is about, its exercises in order and what can be done with it. */
+@Component({
+  imports: [Icon, RouterLink],
+  template: `
+    <div class="page act book-page" [attr.data-color]="activity()?.color">
+      <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'actividades' }">Volver a las actividades</a>
+      <p role="alert" class="error">{{ error() }}</p>
+      @if (activity(); as one) {
+        <article class="book-card" aria-labelledby="activity-name">
+          <header>
+            <span class="book-cover"><app-icon [path]="kind(one.exercises[0]!.type).icon" /></span>
+            <div>
+              <h1 id="activity-name">{{ one.title }}</h1>
+              @if (one.subtitle) { <p class="subtitle">{{ one.subtitle }}</p> }
+              <ul class="book-facts">
+                <li>Nivel {{ one.level }}</li>
+                <li>{{ able().length === 1 ? '1 ejercicio' : able().length + ' ejercicios' }}</li>
+                <li>{{ session.languageName(one.language) }}</li>
+              </ul>
+            </div>
+          </header>
+          <section class="stack">
+            @if (one.description) { <p class="lines">{{ one.description }}</p> }
+            @if (able().length) {
+              @if (done() && !left()) {
+                <button type="button" class="primary tall" [disabled]="busy()" (click)="again()">Hacerla otra vez</button>
+              } @else {
+                <a class="button primary tall" [routerLink]="['/actividades', one.id, 'hacer']">{{ done() ? 'Seguir por el ejercicio ' + left() : 'Empezar' }}</a>
+              }
+            }
+            @if (able().length < one.exercises.length) {
+              <p class="notice">Hay ejercicios por arreglar. Hasta entonces no salen al hacer la actividad. <a [routerLink]="['/actividades', one.id, 'editar']">Arreglarlos</a></p>
+            }
+            <ol class="exlist">
+              @for (exercise of one.exercises; track exercise.id) {
+                <li>
+                  <b class="num">{{ $index + 1 }}</b><span class="n"><app-icon [path]="kind(exercise.type).icon" /></span>
+                  <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}</small></div>
+                  @if (exercise.problem) { <span class="score casi">Por arreglar</span> }
+                  @else if (exercise.mark; as mark) {
+                    <span class="score" [class]="mark.good === mark.total ? 'bien' : mark.good ? 'casi' : 'repetir'">{{ mark.good }} de {{ mark.total }}</span>
+                  }
+                </li>
+              }
+            </ol>
+          </section>
+          <footer class="book-actions" role="group" aria-label="Esta actividad">
+            <a class="button" [routerLink]="['/actividades', one.id, 'editar']"><app-icon [path]="icons.edit" />Editar</a>
+            <a class="button" [href]="download()" download><app-icon [path]="icons.download" />Bajar JSON</a>
+            <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />Borrar</button>
+          </footer>
+        </article>
+
+        <dialog #dialog closedby="any" aria-labelledby="delete-title">
+          <div class="stack">
+            <h2 id="delete-title">¿Borrar esta actividad?</h2>
+            <p>Se borran sus ejercicios y lo que has hecho en ellos. No se puede deshacer.</p>
+            <p role="alert" class="error">{{ problem() }}</p>
+            <div class="row end">
+              <button type="button" (click)="dialog.close()">Cancelar</button>
+              <button type="button" class="primary danger" [disabled]="busy()" (click)="remove()">Borrar</button>
+            </div>
+          </div>
+        </dialog>
+      }
+    </div>
+  `,
+})
+export class ActivityPage implements OnInit {
+  protected readonly session = inject(Session);
+  private readonly activities = inject(Activities);
+  private readonly router = inject(Router);
+  readonly id = input.required<string>();
+  protected readonly icons = ICONS;
+  protected readonly kind = typeOf;
+  protected readonly activity = signal<Activity | null>(null);
+  protected readonly error = signal('');
+  protected readonly problem = signal('');
+  protected readonly busy = signal(false);
+  protected readonly able = computed(() => this.activity()?.exercises.filter(({ problem }) => !problem) ?? []);
+  protected readonly done = computed(() => this.able().filter(({ mark }) => mark).length);
+  /** The number of the first exercise without doing, as it is seen in the list; 0 when there is none. */
+  protected readonly left = computed(() => (this.activity()?.exercises.findIndex(({ mark, problem }) => !mark && !problem) ?? -1) + 1);
+  protected readonly download = computed(() => this.activities.exportUrl(this.id()));
+
+  ngOnInit() {
+    this.activities.get(this.id()).then((activity) => this.activity.set(activity), (error) => this.error.set(errorMessage(error)));
+  }
+
+  protected async again() {
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await this.activities.restart(this.id());
+      await this.router.navigate(['/actividades', this.id(), 'hacer']);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async remove() {
+    this.busy.set(true);
+    this.problem.set('');
+    try {
+      await this.activities.remove(this.id());
+      await this.router.navigateByUrl('/libros?ver=actividades');
+    } catch (error) {
+      this.problem.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}

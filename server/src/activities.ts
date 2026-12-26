@@ -1,0 +1,309 @@
+// «Actividades»: sets of exercises that a person imports from a JSON file, changes and does.
+import { randomBytes } from 'node:crypto';
+import type { FastifyInstance } from 'fastify';
+import { clips, heardAs, mark } from './activity-marking.js';
+import {
+  MAX_ACTIVITY_BYTES, MAX_EXERCISES, isObject, isType, parseActivity, parseExercises, readDetails, readExercise,
+  type ActivityDetails, type Exercise, type Kept,
+} from './activity-format.js';
+import { transaction, type Db, type Tx } from './db.js';
+import { AppError } from './errors.js';
+import { guides, type Target } from './grammar.js';
+import type { PhraseFilter } from './phrase-filter.js';
+import type { Recognizer } from './recognizer.js';
+import { compare } from './scoring.js';
+import type { Speech } from './speech.js';
+
+const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+const MAX_ACTIVITIES = 200;
+/** Escaped inside another JSON, a file can take twice as much. */
+const BODY_LIMIT = 2 * MAX_ACTIVITY_BYTES + 1024;
+const MAX_VOICE_BYTES = 2 * 1024 * 1024;
+
+type Row = ActivityDetails & { id: string; exercises: Kept[] };
+type Unkept = { exercise: Exercise } | { problem: string; raw: Record<string, unknown> };
+type OfExercise = { Params: { id: string; exercise: string } };
+
+const contentBody = { body: { type: 'object', required: ['content'], additionalProperties: false, properties: { content: { type: 'string' } } } } as const;
+const keep = (exercise: Unkept): Kept => ({ id: randomBytes(6).toString('hex'), ...exercise });
+const fileOf = (kept: Unkept) => ('exercise' in kept ? kept.exercise : kept.raw);
+
+/** What lists show of an exercise, also when it is not right. */
+function outline(kept: Unkept, index: number) {
+  const data = fileOf(kept) as Record<string, unknown>;
+  const title = typeof data['title'] === 'string' ? data['title'].trim().slice(0, 200) : '';
+  return {
+    type: isType(data['type']) ? data['type'] : null,
+    title: title || `Ejercicio ${index + 1}`,
+    problem: 'problem' in kept ? kept.problem : null,
+  };
+}
+
+/** Every text of an exercise, to look for words that are not allowed. */
+function textsOf(value: unknown): string[] {
+  if (typeof value === 'string') return [value];
+  if (Array.isArray(value)) return value.flatMap(textsOf);
+  return isObject(value) ? Object.entries(value).flatMap(([key, inside]) => [key, ...textsOf(inside)]) : [];
+}
+
+export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognizer, filter }: { speech: Speech; recognizer: Recognizer; filter: PhraseFilter }) {
+  const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises FROM activities';
+
+  async function own(userId: string, id: string, tx: Db | Tx = db, lock = ''): Promise<Row> {
+    if (UUID.test(id)) {
+      const { rows } = await tx.query(`${SELECT} WHERE id = $1 AND user_id = $2 ${lock}`, [id, userId]);
+      if (rows[0]) return rows[0] as Row;
+    }
+    throw new AppError(404, 'No encontramos esa actividad.');
+  }
+
+  function find(activity: Row, id: string) {
+    const kept = activity.exercises.find((one) => one.id === id);
+    if (!kept) throw new AppError(404, 'No encontramos ese ejercicio.');
+    return kept;
+  }
+  /** An exercise that can be done. */
+  async function ready(userId: string, params: OfExercise['Params']) {
+    const activity = await own(userId, params.id);
+    const kept = find(activity, params.exercise);
+    if ('problem' in kept) throw new AppError(400, 'Antes hay que arreglar este ejercicio.');
+    return { activity, exercise: kept.exercise };
+  }
+
+  /** Changes the exercises, one change at a time so that none is lost. */
+  const change = (userId: string, id: string, work: (activity: Row, tx: Tx) => Kept[] | Promise<Kept[]>) =>
+    transaction(db, async (tx) => {
+      const activity = await own(userId, id, tx, 'FOR UPDATE');
+      const exercises = await work(activity, tx);
+      await tx.query('UPDATE activities SET exercises = $2 WHERE id = $1', [id, JSON.stringify(exercises)]);
+    });
+
+  const checkWords = (language: string, details: object | null, exercises: Unkept[]) =>
+    filter.checkText([language, 'es'], ...(details ? [textsOf(Object.values(details)).join('\n')] : []), ...exercises.map((one) => textsOf(fileOf(one)).join('\n')));
+
+  async function view(activity: Row) {
+    const { rows } = await db.query('SELECT exercise, good, total FROM activity_marks WHERE activity_id = $1', [activity.id]);
+    const marks = new Map(rows.map(({ exercise, good, total }) => [exercise as string, { good: good as number, total: total as number }]));
+    return {
+      ...activity,
+      exercises: activity.exercises.map((kept, index) => ({
+        id: kept.id,
+        ...outline(kept, index),
+        content: fileOf(kept),
+        clips: 'exercise' in kept ? clips(kept.exercise) : [],
+        guide: 'exercise' in kept && kept.exercise.grammar ? (guides[activity.language as Target]?.topics.get(kept.exercise.grammar)?.title ?? null) : null,
+        mark: marks.get(kept.id) ?? null,
+      })),
+    };
+  }
+
+  app.get('/api/activities', async (request) => {
+    const { rows } = await db.query(
+      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises,
+         coalesce((SELECT jsonb_object_agg(m.exercise, jsonb_build_array(m.good, m.total)) FROM activity_marks m WHERE m.activity_id = a.id), '{}') AS marks
+       FROM activities a WHERE a.user_id = $1 ORDER BY a.created_at DESC, a.id`,
+      [request.userId],
+    );
+    return rows.map(({ exercises, marks, ...activity }: Row & { marks: Record<string, [number, number]> }) => {
+      const able = exercises.filter((one) => 'exercise' in one);
+      const done = able.flatMap(({ id }) => (marks[id] ? [marks[id]] : []));
+      return {
+        ...activity,
+        types: [...new Set(exercises.map((one, index) => outline(one, index).type).filter(Boolean))],
+        ready: able.length,
+        problems: exercises.length - able.length,
+        done: done.length,
+        good: done.reduce((sum, [good]) => sum + good, 0),
+        total: done.reduce((sum, [, total]) => sum + total, 0),
+      };
+    });
+  });
+
+  // Says what is in a file, without keeping anything.
+  app.post<{ Body: { content: string } }>('/api/activities/read', { bodyLimit: BODY_LIMIT, schema: contentBody }, async (request) => {
+    const { details, exercises } = parseActivity(request.body.content);
+    return { ...details, exercises: exercises.map(outline) };
+  });
+
+  app.post<{ Body: { content: string } }>('/api/activities', { bodyLimit: BODY_LIMIT, schema: contentBody }, async (request, reply) => {
+    const { details, exercises } = parseActivity(request.body.content);
+    await checkWords(details.language, details, exercises);
+    const { rows: [count] } = await db.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [request.userId]);
+    if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para crear otra.`);
+    const { title, subtitle, description, level, language, color } = details;
+    const { rows } = await db.query(
+      `INSERT INTO activities (user_id, title, subtitle, description, level, language, color, exercises)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
+      [request.userId, title, subtitle, description, level, language, color, JSON.stringify(exercises.map(keep))],
+    );
+    return reply.code(201).send({ id: rows[0].id });
+  });
+
+  app.get<{ Params: { id: string } }>('/api/activities/:id', async (request) => view(await own(request.userId, request.params.id)));
+
+  app.get<{ Params: { id: string } }>('/api/activities/:id/export', async (request, reply) => {
+    const { id: _, exercises, ...details } = await own(request.userId, request.params.id);
+    const name = details.title.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'actividad';
+    reply
+      .header('content-disposition', `attachment; filename="actividad.json"; filename*=UTF-8''${encodeURIComponent(name)}.json`)
+      .type('application/json; charset=utf-8');
+    return JSON.stringify({ formatVersion: 1, kind: 'actividad', ...details, exercises: exercises.map(fileOf) }, null, 2);
+  });
+
+  app.put<{ Params: { id: string }; Body: Record<string, unknown> }>(
+    '/api/activities/:id',
+    { schema: { body: { type: 'object' } } },
+    async (request) => {
+      const { language } = await own(request.userId, request.params.id);
+      const details = readDetails(request.body);
+      await checkWords(language, details, []);
+      await db.query('UPDATE activities SET title = $2, subtitle = $3, description = $4, level = $5, color = $6 WHERE id = $1', [
+        request.params.id, details.title, details.subtitle, details.description, details.level, details.color,
+      ]);
+      return view(await own(request.userId, request.params.id));
+    },
+  );
+
+  app.delete<{ Params: { id: string } }>('/api/activities/:id', async (request, reply) => {
+    await own(request.userId, request.params.id);
+    await db.query('DELETE FROM activities WHERE id = $1', [request.params.id]);
+    return reply.code(204).send();
+  });
+
+  // Starts it again.
+  app.delete<{ Params: { id: string } }>('/api/activities/:id/marks', async (request, reply) => {
+    await own(request.userId, request.params.id);
+    await db.query('DELETE FROM activity_marks WHERE activity_id = $1', [request.params.id]);
+    return reply.code(204).send();
+  });
+
+  app.post<{ Params: { id: string }; Body: { content: string } }>('/api/activities/:id/exercises', { bodyLimit: BODY_LIMIT, schema: contentBody }, async (request) => {
+    const { language } = await own(request.userId, request.params.id);
+    const added = parseExercises(request.body.content, language);
+    await checkWords(language, null, added);
+    await change(request.userId, request.params.id, ({ exercises }) => {
+      if (exercises.length + added.length > MAX_EXERCISES) throw new AppError(400, `Una actividad puede tener ${MAX_EXERCISES} ejercicios como mucho.`);
+      return [...exercises, ...added.map(keep)];
+    });
+    return view(await own(request.userId, request.params.id));
+  });
+
+  app.put<{ Params: { id: string }; Body: { ids: string[] } }>(
+    '/api/activities/:id/order',
+    {
+      schema: {
+        body: {
+          type: 'object', required: ['ids'], additionalProperties: false,
+          properties: { ids: { type: 'array', maxItems: MAX_EXERCISES, items: { type: 'string', maxLength: 64 } } },
+        },
+      },
+    },
+    async (request) => {
+      const { ids } = request.body;
+      await change(request.userId, request.params.id, ({ exercises }) => {
+        const ordered = ids.map((id) => exercises.find((one) => one.id === id));
+        if (new Set(ids).size !== exercises.length || ordered.length !== exercises.length || ordered.includes(undefined)) {
+          throw new AppError(409, 'Los ejercicios han cambiado mientras tanto. Vuelve a abrir la actividad.');
+        }
+        return ordered as Kept[];
+      });
+      return view(await own(request.userId, request.params.id));
+    },
+  );
+
+  // Says whether an exercise being written is right, to show how it looks.
+  app.post<{ Params: { id: string }; Body: Record<string, unknown> }>(
+    '/api/activities/:id/try',
+    { schema: { body: { type: 'object' } } },
+    async (request) => readExercise(request.body, (await own(request.userId, request.params.id)).language),
+  );
+
+  app.put<OfExercise & { Body: Record<string, unknown> }>(
+    '/api/activities/:id/exercises/:exercise',
+    { schema: { body: { type: 'object' } } },
+    async (request) => {
+      const activity = await own(request.userId, request.params.id);
+      find(activity, request.params.exercise);
+      const read = readExercise(request.body, activity.language);
+      if ('problem' in read) throw new AppError(400, `Todavía no está bien: ${read.problem}`);
+      await checkWords(activity.language, null, [read]);
+      await change(request.userId, request.params.id, async (current, tx) => {
+        const before = find(current, request.params.exercise);
+        // Its mark was for what it said before.
+        if (JSON.stringify(fileOf(before)) !== JSON.stringify(read.exercise)) {
+          await tx.query('DELETE FROM activity_marks WHERE activity_id = $1 AND exercise = $2', [current.id, before.id]);
+        }
+        return current.exercises.map((one) => (one.id === before.id ? { id: one.id, ...read } : one));
+      });
+      return view(await own(request.userId, request.params.id));
+    },
+  );
+
+  app.delete<OfExercise>('/api/activities/:id/exercises/:exercise', async (request) => {
+    await change(request.userId, request.params.id, async (activity, tx) => {
+      const gone = find(activity, request.params.exercise);
+      if (activity.exercises.length === 1) throw new AppError(400, 'Es el único ejercicio. Si ya no quieres la actividad, bórrala entera.');
+      await tx.query('DELETE FROM activity_marks WHERE activity_id = $1 AND exercise = $2', [activity.id, gone.id]);
+      return activity.exercises.filter((one) => one !== gone);
+    });
+    return view(await own(request.userId, request.params.id));
+  });
+
+  app.post<OfExercise & { Body: { answers: string[] } }>(
+    '/api/activities/:id/exercises/:exercise/check',
+    {
+      schema: {
+        body: {
+          type: 'object', required: ['answers'], additionalProperties: false,
+          properties: { answers: { type: 'array', maxItems: 1000, items: { type: 'string', maxLength: 1000 } } },
+        },
+      },
+    },
+    async (request) => {
+      const { activity, exercise } = await ready(request.userId, request.params);
+      const marked = mark(exercise, request.body.answers, activity.language);
+      const good = marked.filter(({ ok }) => ok).length;
+      await db.query(
+        `INSERT INTO activity_marks (activity_id, exercise, good, total) VALUES ($1, $2, $3, $4)
+         ON CONFLICT (activity_id, exercise) DO UPDATE SET good = excluded.good, total = excluded.total`,
+        [activity.id, request.params.exercise, good, marked.length],
+      );
+      return { good, total: marked.length, items: marked };
+    },
+  );
+
+  app.get<{ Params: { id: string; exercise: string; clip: number } }>(
+    '/api/activities/:id/exercises/:exercise/audio/:clip',
+    { schema: { params: { type: 'object', properties: { clip: { type: 'integer', minimum: 0 } } } } },
+    async (request, reply) => {
+      const { activity, exercise } = await ready(request.userId, request.params);
+      const text = clips(exercise)[request.params.clip];
+      if (!text) throw new AppError(404, 'No encontramos esa frase.');
+      const audio = await speech.say(activity.language, text);
+      reply.type('audio/wav');
+      return audio;
+    },
+  );
+
+  // Passes a recording to text; nothing of it is kept. With «item» it is an answer to that part of the
+  // exercise, and with «clip» a sentence repeated aloud, which gets a mark.
+  app.post<OfExercise & { Querystring: { item?: number; clip?: number }; Body: Buffer }>(
+    '/api/activities/:id/exercises/:exercise/voice',
+    {
+      bodyLimit: MAX_VOICE_BYTES,
+      schema: { querystring: { type: 'object', properties: { item: { type: 'integer', minimum: 0 }, clip: { type: 'integer', minimum: 0 } } } },
+    },
+    async (request) => {
+      if (!Buffer.isBuffer(request.body)) throw new AppError(400, 'No ha llegado ninguna grabación.');
+      const { activity, exercise } = await ready(request.userId, request.params);
+      const { item, clip } = request.query;
+      const wanted = clip === undefined ? undefined : clips(exercise)[clip];
+      const heard = (await recognizer.transcribe(activity.language, request.body)).trim().slice(0, 1000);
+      return {
+        heard,
+        answer: item === undefined ? null : heardAs(exercise, item, heard, activity.language),
+        repeated: wanted ? compare(wanted, heard, activity.language) : null,
+      };
+    },
+  );
+}
