@@ -87,7 +87,7 @@ import { TodayReview } from '../today-review';
           <ul class="entries">
             @for (activity of current.activities; track activity.id) {
               <li>
-                <div class="grow"><a class="title" [routerLink]="['/actividades', activity.id]">{{ activity.title }}</a>
+                <div class="grow"><a class="title" [routerLink]="['/actividades', activity.id]" [queryParams]="{ aprendizaje: current.id }">{{ activity.title }}</a>
                   <div class="hint">{{ activity.level }} · {{ activity.done }} de {{ activity.total }} ejercicios hechos</div></div>
                 <span class="badge">{{ activity.done >= activity.total ? 'hecha' : activity.done ? 'en marcha' : 'nueva' }}</span>
               </li>
@@ -105,7 +105,7 @@ import { TodayReview } from '../today-review';
           <ul class="entries">
             @for (card of current.fichas; track card.id) {
               <li>
-                <div class="grow"><a class="title" [routerLink]="['/fichas', card.id]">{{ card.title }}</a>
+                <div class="grow"><a class="title" [routerLink]="['/fichas', card.id]" [queryParams]="{ aprendizaje: current.id }">{{ card.title }}</a>
                   <div class="hint">{{ card.learned }} de {{ card.total }} palabras</div></div>
               </li>
             } @empty {

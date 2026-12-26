@@ -102,9 +102,11 @@ export class CommonOptions {
           <app-icon [path]="icons.help" /><span class="long">Cómo se practica</span><span class="short">Ayuda</span>
         </button>
         @if (book(); as current) {
-          <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso con estas frases dentro del aprendizaje y las frases que más te cuestan">
-            <app-icon [path]="icons.stats" />Estadísticas
-          </a>
+          @if (session.course()) {
+            <a class="button option" [routerLink]="stats()" [queryParams]="query()" tip="Tu progreso con estas frases dentro del aprendizaje y las frases que más te cuestan">
+              <app-icon [path]="icons.stats" />Estadísticas
+            </a>
+          }
           @if (!current.standard && !current.copied) {
             <a class="button option" [routerLink]="['/libros', current.id, 'editar']" tip="Cambiar las frases y sus datos">
               <app-icon [path]="icons.edit" />Editar

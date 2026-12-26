@@ -186,7 +186,8 @@ export class PracticePage implements OnInit {
   protected readonly groups = computed<OptionGroup[]>(() => {
     const correction = this.session.profile()!.correction;
     const order = this.order();
-    const due = this.book()?.due;
+    // How many are due is only said inside an aprendizaje.
+    const due = this.session.course() ? this.book()?.due : 0;
     const grade: Option = { icon: ICONS.grade, name: 'Ponerme nota', hint: 'Tras cada frase, la práctica espera a que digas si te ha salido. Las que no, vuelven en el repaso', on: this.selfGrade(), press: () => this.toggleSelfGrade() };
     const groups: OptionGroup[] = [
       oneOf({

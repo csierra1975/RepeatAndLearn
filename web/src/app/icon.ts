@@ -21,7 +21,7 @@ export const ICONS = {
   talk: 'M4 5h12v8H9l-4 3v-3H4zM19 9h1v8h-1v3l-4-3h-4',
   go: 'M9 5l7 7-7 7',
   gaps: 'M3 17h5M16 17h5M10 17h4M4 7h16M4 12h9',
-  match: 'M5 6h.01M5 18h.01M19 6h.01M19 18h.01M6 7l12 10M6 17L18 7',
+  match: 'M4 6h.01M4 12h.01M4 18h.01M20 6h.01M20 12h.01M20 18h.01M7 6l10 6M7 12l10 6M7 18L17 6',
   order: 'M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3',
   transform: 'M4 12a8 8 0 0 1 14-5M18 3v4h-4M20 12a8 8 0 0 1-14 5M6 21v-4h4',
   sort: 'M3 13h5v7H3zM9.5 13h5v7h-5zM16 13h5v7h-5zM12 3v6M9 6l3 3 3-3',
