@@ -11,8 +11,8 @@ type Part = 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete';
   imports: [AccountTabs, ConnectedAssistants, RouterLink],
   styles: `.nick { font-size: 1.2rem; overflow-wrap: anywhere; }`,
   template: `
-    <div class="page narrow-page">
-      <a class="button go-back" routerLink="/">Volver al inicio</a>
+    <div class="page">
+      <a class="button go-back phone-only" routerLink="/">Volver al inicio</a>
       <div class="panel stack">
         <h1>Mi cuenta</h1>
         <app-account-tabs current="cuenta" />

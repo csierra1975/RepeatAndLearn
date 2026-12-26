@@ -18,6 +18,7 @@ import { TodayReview } from '../today-review';
   styles: `@media (min-width: 701px) { .to-account { display: none; } }`,
   template: `
     <div class="page home">
+      <h1 class="unseen">Inicio</h1>
       <header class="row between">
         <span class="brand">RepeatAndLearn</span>
         <div class="option-buttons">
@@ -59,7 +60,7 @@ import { TodayReview } from '../today-review';
 
         <section class="panel stack" aria-labelledby="courses-title">
           <div class="row between">
-            <h1 id="courses-title">Mis aprendizajes</h1>
+            <h2 id="courses-title" class="main-title">Mis aprendizajes</h2>
             <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a>
           </div>
           @if (!courses().length) { <app-course-help /> }
@@ -155,8 +156,17 @@ export class LibraryPage {
   }
 
   protected contents(course: Course) {
-    const count = course.bookIds.length + course.activityIds.length + course.cardIds.length + (course.items.length ? 1 : 0);
-    return count === 0 ? 'vacío' : count === 1 ? '1 cosa dentro' : `${count} cosas dentro`;
+    // Of what is in it, only one's own lists are known here: the rest of its phrases are situations.
+    const lists = course.bookIds.filter((id) => this.books()?.some((book) => book.id === id && !book.asSituation)).length;
+    const count = (total: number, one: string, many: string) => (total ? [`${total} ${total === 1 ? one : many}`] : []);
+    const parts = [
+      ...count(lists, 'lista de frases', 'listas de frases'),
+      ...count(course.bookIds.length - lists, 'situación', 'situaciones'),
+      ...count(course.activityIds.length, 'actividad', 'actividades'),
+      ...count(course.cardIds.length, 'ficha', 'fichas'),
+      ...(course.items.length ? ['expresiones'] : []),
+    ];
+    return parts.join(', ') || 'vacío';
   }
 
   protected changed(books: Book[]) {

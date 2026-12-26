@@ -37,12 +37,10 @@ import { TodayReview } from '../today-review';
           <h1>{{ current.title }}</h1>
           <span class="badge kind">Aprendizaje</span>
         </div>
-        <div class="row between">
-          <div>
-            <p class="hint">{{ session.languageName(current.language) }} · nivel {{ levelName(current.level) }}</p>
-            <app-language-pair />
-          </div>
-          <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
+        <div class="stack">
+          <p class="hint">{{ session.languageName(current.language) }} · nivel {{ levelName(current.level) }}</p>
+          <app-language-pair />
+          <a class="button start" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
         </div>
 
         @if (books().length) {
