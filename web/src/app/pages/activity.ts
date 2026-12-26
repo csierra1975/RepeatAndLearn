@@ -9,7 +9,8 @@ import { ICONS, Icon } from '../icon';
   imports: [Icon, RouterLink],
   template: `
     <div class="page act book-page" [attr.data-color]="activity()?.color">
-      <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'actividades' }">Volver a las actividades</a>
+      @if (aprendizaje()) { <a class="button go-back" [routerLink]="['/aprendizajes', aprendizaje()]">Volver al aprendizaje</a> }
+      @else { <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'actividades' }">Volver a las actividades</a> }
       <p role="alert" class="error">{{ error() }}</p>
       @if (activity(); as one) {
         <article class="book-card" aria-labelledby="activity-name">
@@ -28,10 +29,10 @@ import { ICONS, Icon } from '../icon';
           <section class="stack">
             @if (one.description) { <p class="lines">{{ one.description }}</p> }
             @if (able().length) {
-              @if (done() && !left()) {
+              @if (aprendizaje() && done() && !left()) {
                 <button type="button" class="primary tall" [disabled]="busy()" (click)="again()">Hacerla otra vez</button>
               } @else {
-                <a class="button primary tall" [routerLink]="['/actividades', one.id, 'hacer']">{{ done() ? 'Seguir por el ejercicio ' + left() : 'Empezar' }}</a>
+                <a class="button primary tall" [routerLink]="['/actividades', one.id, 'hacer']" [queryParams]="{ aprendizaje: aprendizaje() }">{{ aprendizaje() && done() ? 'Seguir por el ejercicio ' + left() : 'Empezar' }}</a>
               }
             }
             @if (able().length < one.exercises.length) {
@@ -43,7 +44,7 @@ import { ICONS, Icon } from '../icon';
                   <b class="num">{{ $index + 1 }}</b><span class="n"><app-icon [path]="kind(exercise.type).icon" /></span>
                   <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}</small></div>
                   @if (exercise.problem) { <span class="score casi">Por arreglar</span> }
-                  @else if (exercise.mark; as mark) {
+                  @else if (aprendizaje() && exercise.mark; as mark) {
                     <span class="score" [class]="mark.good === mark.total ? 'bien' : mark.good ? 'casi' : 'repetir'">{{ mark.good }} de {{ mark.total }}</span>
                   }
                 </li>
@@ -77,6 +78,8 @@ export class ActivityPage implements OnInit {
   private readonly activities = inject(Activities);
   private readonly router = inject(Router);
   readonly id = input.required<string>();
+  /** The aprendizaje it was opened from. From the library nothing of what has been done is shown. */
+  readonly aprendizaje = input<string>();
   protected readonly icons = ICONS;
   protected readonly kind = typeOf;
   protected readonly activity = signal<Activity | null>(null);
@@ -98,7 +101,7 @@ export class ActivityPage implements OnInit {
     this.error.set('');
     try {
       await this.activities.restart(this.id());
-      await this.router.navigate(['/actividades', this.id(), 'hacer']);
+      await this.router.navigate(['/actividades', this.id(), 'hacer'], { queryParams: { aprendizaje: this.aprendizaje() } });
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {

@@ -34,7 +34,8 @@ interface Test {
   imports: [RouterLink, CardPicture, Icon],
   template: `
     <div class="page">
-      <a class="button go-back" routerLink="/fichas">Volver a Fichas</a>
+      @if (aprendizaje()) { <a class="button go-back" [routerLink]="['/aprendizajes', aprendizaje()]">Volver al aprendizaje</a> }
+      @else { <a class="button go-back" routerLink="/fichas">Volver a Fichas</a> }
       <p role="alert" class="error">{{ error() || voice.error() }}</p>
 
       @if (card(); as card) {
@@ -136,7 +137,7 @@ interface Test {
                         <strong [lang]="cards.to()"><span [class.veil]="hidden() && word !== chosen()" [attr.aria-hidden]="hidden() && word !== chosen()">{{ word.text }}</span></strong>
                         <span class="hint">{{ word.meaning }}</span>
                       </span>
-                      @if (word.learned) { <span class="learned" title="Aprendida"><span aria-hidden="true">✓</span><span class="unseen">Aprendida</span></span> }
+                      @if (aprendizaje() && word.learned) { <span class="learned" title="Aprendida"><span aria-hidden="true">✓</span><span class="unseen">Aprendida</span></span> }
                     </button>
                   </li>
                 }
@@ -153,6 +154,8 @@ interface Test {
 export class CardPage {
   /** From the address: the ficha, and which of its drawings. */
   readonly id = input.required<string>();
+  /** The aprendizaje it was opened from, which is where the words learnt are shown. */
+  readonly aprendizaje = input<string>();
   protected readonly session = inject(Session);
   protected readonly cards = inject(Cards);
   protected readonly transcriptions = inject(Transcriptions);

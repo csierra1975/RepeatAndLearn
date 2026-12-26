@@ -20,7 +20,7 @@ const GROUPS = [
   imports: [LibraryTabs, RouterLink],
   template: `
     <div class="page">
-      <h1>Biblioteca</h1>
+      <section class="panel stack">
       <app-library-tabs current="fichas" />
       <header>
         <p class="hint">Aprende palabras viendo dibujos, en {{ session.languageName(cards.to()).toLowerCase() }}. Elige una familia.</p>
@@ -46,8 +46,7 @@ const GROUPS = [
                 <span class="card-text">
                   <strong>{{ card.title }}</strong>
                   <span class="hint" [lang]="card.match ? null : cards.to()">{{ card.match || card.translation }}</span>
-                  <span class="card-bar" aria-hidden="true"><span [style.width.%]="(card.learned / card.total) * 100"></span></span>
-                  <small>{{ card.learned ? card.learned + ' de ' + card.total + ' aprendidas' : card.total + ' palabras' }}</small>
+                  <small>{{ card.total }} palabras</small>
                 </span>
               </a>
             </li>
@@ -59,6 +58,7 @@ const GROUPS = [
       } @else if (!error()) {
         <p role="status">Cargando…</p>
       }
+      </section>
     </div>
   `,
 })

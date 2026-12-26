@@ -49,7 +49,7 @@ import { Progress } from '../progress';
             </ul>
           </section>
           <footer class="book-actions" role="group" aria-label="Estas frases">
-            <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()"><app-icon [path]="icons.stats" />Estadísticas</a>
+            @if (session.course()) { <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()"><app-icon [path]="icons.stats" />Estadísticas</a> }
             @if (!current.standard && !current.copied) { <app-book-market [book]="current" [compact]="true" /> }
             <a class="button" [routerLink]="['/libros', current.id, 'editar']">
               @if (current.standard || current.copied) { <app-icon [path]="icons.translations" />Ver frases }

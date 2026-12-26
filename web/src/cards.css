@@ -8,6 +8,8 @@
 .card-text strong { font-size: 1.1875rem; line-height: 1.2; }
 .card-text .card-bar { margin-top: auto; }
 .card-text small { color: var(--muted); font-size: 0.875rem; }
+.card-text small { margin-top: auto; }
+.panel .cards a { background: var(--bg); }
 .card-bar { display: block; flex: none; height: 8px; border-radius: 4px; overflow: hidden; background: var(--off); }
 .card-text .card-bar { margin-block: auto 5px; }
 .card-text .hint { margin-bottom: 10px; }

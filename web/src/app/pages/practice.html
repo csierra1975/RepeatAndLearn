@@ -244,7 +244,7 @@
       <section class="summary stack" aria-label="Resultado" role="status">
         <h2>{{ done.completed ? 'Nota de la página: ' : 'Nota de la sesión: ' }}{{ done.score ?? 'sin nota' }}</h2>
         <p>{{ done.good }} de {{ done.total }} frases bien.
-          @if (done.mastered) { <strong>Página superada.</strong> }</p>
+          @if (done.mastered && session.course()) { <strong>Página superada.</strong> }</p>
         @if (done.words.length) {
           <p>Palabras para practicar: {{ done.words.join(', ') }}</p>
         }
@@ -252,7 +252,7 @@
           @if (done.retry.length) {
             <button type="button" class="primary" (click)="repeatMissing(done.retry)">Repetir las que faltan ({{ done.retry.length }})</button>
           }
-          @if (!mixed()) { <a class="button" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }">Ver estadísticas</a> }
+          @if (!mixed() && session.course()) { <a class="button" [routerLink]="['/libros', id(), 'estadisticas']" [queryParams]="{ aprendizaje: session.course()?.id }">Ver estadísticas</a> }
         </div>
       </section>
     }

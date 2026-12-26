@@ -33,7 +33,7 @@ import { Icon } from './icon';
                     @if (activity.problems) { <span class="badge warn">{{ activity.problems }} por arreglar</span> }</span>
                   <strong class="book-title">{{ activity.title }}</strong>
                   @if (activity.subtitle) { <span>{{ activity.subtitle }}</span> }
-                  <span class="hint">{{ session.languageName(activity.language) }} · {{ state(activity) }}</span>
+                  <span class="hint">{{ session.languageName(activity.language) }} · {{ size(activity) }}</span>
                 </span>
               </a>
             </li>
@@ -107,9 +107,7 @@ export class ActivityList {
     }
   }
 
-  protected state({ ready, done, good, total }: ActivitySummary) {
-    const exercises = ready === 1 ? '1 ejercicio' : `${ready} ejercicios`;
-    if (!done) return exercises;
-    return done < ready ? `${done} de ${ready} hechos` : `${Math.round((100 * good) / total)} % bien`;
+  protected size({ ready }: ActivitySummary) {
+    return ready === 1 ? '1 ejercicio' : `${ready} ejercicios`;
   }
 }

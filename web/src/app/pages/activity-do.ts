@@ -15,7 +15,7 @@ import { ICONS, Icon } from '../icon';
     <div class="page act" [attr.data-color]="activity()?.color">
       @if (activity(); as all) {
         <div class="act-head">
-          <a class="button go-back" [routerLink]="['/actividades', all.id]">{{ current() ? 'Salir' : 'Volver a la actividad' }}</a>
+          <a class="button go-back" [routerLink]="['/actividades', all.id]" [queryParams]="{ aprendizaje: aprendizaje() }">{{ current() ? 'Salir' : 'Volver a la actividad' }}</a>
           <span class="lvl">{{ all.level }}</span>
         </div>
         @if (current(); as exercise) {
@@ -69,7 +69,7 @@ import { ICONS, Icon } from '../icon';
             <footer>
               @if (failed().length) { <button type="button" class="option" (click)="start(failed())">Repetir solo los que tienen fallos</button> }
               @if (left()) { <button type="button" class="primary" (click)="start(missing())">Seguir con los que faltan</button> }
-              @else { <a class="button primary" [routerLink]="['/actividades', all.id]">Terminar</a> }
+              @else { <a class="button primary" [routerLink]="['/actividades', all.id]" [queryParams]="{ aprendizaje: aprendizaje() }">Terminar</a> }
             </footer>
           </section>
         } @else {
@@ -85,6 +85,8 @@ export class ActivityDoPage implements OnInit {
   protected readonly icons = ICONS;
   protected readonly kind = typeOf;
   readonly id = input.required<string>();
+  /** The aprendizaje it is done in. Without one, it starts from the first exercise every time. */
+  readonly aprendizaje = input<string>();
   protected readonly view = viewChild(ExerciseView);
   protected readonly activity = signal<Activity | null>(null);
   protected readonly able = computed(() => this.activity()?.exercises.filter(({ problem }) => !problem) ?? []);
@@ -120,6 +122,7 @@ export class ActivityDoPage implements OnInit {
       try {
         this.activity.set(await this.activities.get(this.id()));
         // Goes on where it was left. With everything done, it shows how it went.
+        if (!this.aprendizaje()) return this.start(this.able());
         if (!this.left()) return;
         this.start(this.able());
         this.whole = true;

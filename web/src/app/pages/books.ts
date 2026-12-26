@@ -14,21 +14,10 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
   imports: [ActivityList, LibraryTabs, MarketList, RouterLink],
   template: `
     <div class="page">
-      <a class="button go-back" routerLink="/">Volver al inicio</a>
       <section class="panel stack">
-      <div class="row between">
-        <h1>Biblioteca</h1>
-        @if (current() === 'actividades') { <a class="button primary" routerLink="/actividades/nueva">Crear una actividad</a> }
-        @else if (current() !== 'situaciones') { <a class="button primary" routerLink="/libros/nuevo">Crear una lista de frases</a> }
-      </div>
-      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" />
-      @if (current() === 'mios' || current() === 'market') {
-        <nav class="tabs" aria-label="De quién son las frases">
-          <a class="button chip" [class.on]="current() === 'mios'" [attr.aria-current]="current() === 'mios' ? 'page' : null" routerLink="/libros">Mías</a>
-          <a class="button chip" [class.on]="current() === 'market'" [attr.aria-current]="current() === 'market' ? 'page' : null"
-            routerLink="/libros" [queryParams]="{ ver: 'market' }">Market</a>
-        </nav>
-      }
+      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" [market]="current() === 'market'" />
+      @if (current() === 'actividades') { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
+      @else if (current() !== 'situaciones') { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
         <app-market-list />
