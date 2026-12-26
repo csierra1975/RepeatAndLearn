@@ -82,6 +82,7 @@ import { Wait } from './wait';
             }
           </div>
         </fieldset>
+        @if (!listing()?.published) { <p><strong>¿Seguro que quieres publicarla?</strong> Aparecerá en el market y seguirás teniéndola en «Mías».</p> }
         <p class="hint">Cualquiera con cuenta podrá verlo y añadirlo, con todas sus frases. No pongas datos personales. Si lo despublicas, quien ya lo tenga lo conserva.</p>
         @if (session.profile()?.publicName; as name) {
           @if (!session.profile()?.publicNameLocked) {

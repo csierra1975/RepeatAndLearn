@@ -3,6 +3,7 @@
 // language; «Mi cuaderno» and how well each expression is known belong to the language, not to each of them.
 import type { FastifyInstance } from 'fastify';
 import { listBooks } from './books.js';
+import { inLibrary } from './library.js';
 import { cards } from './cards.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
@@ -43,13 +44,14 @@ function written(title: string) {
   return clean;
 }
 
-/** Books that can be chosen: the person's closed ones and the books of situations. */
+/** Books that can be chosen: what is in the person's Biblioteca, their closed lists and their situations. */
 async function chooseBooks(tx: Tx, userId: string, courseId: string, bookIds: string[]) {
   const ids = [...new Set(bookIds)];
   await tx.query('DELETE FROM course_books WHERE course_id = $1', [courseId]);
   const result = await tx.query(
     `INSERT INTO course_books (course_id, book_id)
-     SELECT $1, id FROM books WHERE id = ANY($2::uuid[]) AND closed AND (owner_id = $3 OR owner_id IS NULL)`,
+     SELECT $1, id FROM books b WHERE id = ANY($2::uuid[]) AND closed AND (owner_id = $3 OR (owner_id IS NULL
+       AND EXISTS (SELECT 1 FROM library_items WHERE user_id = $3 AND kind = 'situation' AND item = b.id::text)))`,
     [courseId, ids.filter((id) => UUID.test(id)), userId],
   );
   if (result.rowCount !== ids.length) throw new AppError(400, 'Alguna de las listas de frases no se puede elegir.');
@@ -70,7 +72,8 @@ async function choose(tx: Tx, userId: string, courseId: string, language: string
   }
   if (contents.cardIds) {
     const ids = [...new Set(contents.cardIds)];
-    if (!ids.every((id) => cards.some((card) => card.id === id))) throw new AppError(400, 'No encontramos esa ficha.');
+    const added = await inLibrary(tx, userId, 'card');
+    if (!ids.every((id) => added.has(id))) throw new AppError(400, 'Antes hay que añadir esa ficha a tu Biblioteca.');
     await tx.query('DELETE FROM course_cards WHERE course_id = $1', [courseId]);
     await tx.query('INSERT INTO course_cards (course_id, card) SELECT $1, unnest($2::text[])', [courseId, ids]);
   }

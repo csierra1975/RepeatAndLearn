@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import pg from 'pg';
+import { cards } from '../src/cards.js';
 import { openDb } from '../src/db.js';
+import { inLibrary, startLibraries } from '../src/library.js';
 
 test('creates the database when the server does not have it yet', async () => {
   const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
@@ -80,6 +82,46 @@ test('deleting a book takes everything that points at it', async () => {
     );
   } finally {
     await server.query('DROP DATABASE IF EXISTS repeat_links_test');
+    await server.end();
+  }
+});
+
+test('the first time, keeps in the Biblioteca the situations and fichas each person had used, and only then', async () => {
+  const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
+  url.pathname = '/repeat_library_test';
+  const server = new pg.Client({ connectionString: new URL('/postgres', url).href });
+  await server.connect();
+  try {
+    await server.query('DROP DATABASE IF EXISTS repeat_library_test');
+    const db = await openDb(url.href);
+    try {
+      const one = async (text: string, values: unknown[] = []) => (await db.query(`${text} RETURNING id`, values)).rows[0].id as string;
+      const user = await one(`INSERT INTO users (email, password_hash, base_language) VALUES ('a@b.es', 'x', 'es')`);
+      const learning = await one(`INSERT INTO learnings (user_id, base_language, target_language) VALUES ($1, 'es', 'en')`, [user]);
+      const course = await one(`INSERT INTO courses (user_id, learning_id, title) VALUES ($1, $2, 'Uno')`, [user, learning]);
+      const situation = async (name: string) =>
+        one(`INSERT INTO books (situation, collection, title, level, base_language, phrases_per_page) VALUES ($1, 'c', $1, 'medio', 'es', 25)`, [name]);
+      const chosen = await situation('chosen');
+      const listened = await situation('listened');
+      await situation('untouched');
+      await db.query('INSERT INTO course_books (course_id, book_id) VALUES ($1, $2)', [course, chosen]);
+      await db.query(`INSERT INTO page_listens (user_id, book_id, page, signature, speak, learn) VALUES ($1, $2, 1, 's', 'es', 'en')`, [user, listened]);
+      await db.query(`INSERT INTO course_cards (course_id, card) VALUES ($1, 'cocina')`, [course]);
+      const other = cards.find((card) => card.id !== 'cocina')!;
+      await db.query(`INSERT INTO card_words (learning_id, lang, word) VALUES ($1, 'en', $2)`, [learning, `${other.drawings.at(-1)!.id}:x`]);
+
+      await startLibraries(db);
+      assert.deepEqual([...(await inLibrary(db, user, 'situation'))].sort(), [chosen, listened].sort());
+      assert.deepEqual([...(await inLibrary(db, user, 'card'))].sort(), ['cocina', other.id].sort());
+      // What is taken out later stays out.
+      await db.query('DELETE FROM library_items');
+      await startLibraries(db);
+      assert.equal((await inLibrary(db, user, 'card')).size, 0);
+    } finally {
+      await db.end();
+    }
+  } finally {
+    await server.query('DROP DATABASE IF EXISTS repeat_library_test');
     await server.end();
   }
 });

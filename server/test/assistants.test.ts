@@ -423,7 +423,8 @@ describe('what an assistant can do', () => {
   });
 
   it('reads the grammar, the fichas, the review and the books of situations', async () => {
-    const { keys } = await connect(await register('guia@example.com'));
+    const cookie = await register('guia@example.com');
+    const { keys } = await connect(cookie);
     const topics = (await use(keys.access_token, 'buscar_gramatica', { idioma: 'en', texto: 'perfect' })).data;
     assert.ok(topics.total > 0);
     assert.equal((await use(keys.access_token, 'leer_tema', { tema: topics.elementos[0].tema })).error, '');
@@ -431,7 +432,12 @@ describe('what an assistant can do', () => {
     const ficha = (await use(keys.access_token, 'ver_fichas', { idioma: 'en', ficha: fichas[0].ficha })).data;
     assert.ok(ficha.palabras.length > 5);
     assert.equal((await use(keys.access_token, 'ver_repaso')).error, '');
-    assert.ok((await use(keys.access_token, 'ver_libros', { cuales: 'situaciones' })).data.total > 0);
+    const situations = async () => (await use(keys.access_token, 'ver_libros', { cuales: 'situaciones' })).data.total;
+    // Only those the person has added to their Biblioteca.
+    assert.equal(await situations(), 0);
+    const [first] = (await web(cookie, 'GET', '/api/situations')).body;
+    assert.equal((await web(cookie, 'PUT', `/api/library/situations/${first.id}`)).status, 204);
+    assert.equal(await situations(), 1);
   });
 });
 

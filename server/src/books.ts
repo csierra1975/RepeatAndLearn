@@ -2,6 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
+import { inLibrary } from './library.js';
 import { limiter } from './limits.js';
 import { maxBooks } from './settings.js';
 import { readPhraseFile, type TableFormat } from './files.js';
@@ -291,7 +292,12 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
   app.get<{ Querystring: { day?: string } }>(
     '/api/situations',
     { schema: { querystring: { type: 'object', properties: { day: daySchema } } } },
-    async (request) => listBooks(db, request.userId, { day: localDay(request.query.day), standard: true }),
+    async (request) => {
+      const added = await inLibrary(db, request.userId, 'situation');
+      const all = await listBooks(db, request.userId, { day: localDay(request.query.day), standard: true });
+      // All of them are in the market; «added» are the ones in the person's Biblioteca.
+      return all.map((book) => ({ ...book, added: added.has(book.id) }));
+    },
   );
 
   app.get<{ Params: { id: string } }>('/api/books/:id', async (request) => {

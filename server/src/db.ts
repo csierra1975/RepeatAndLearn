@@ -501,6 +501,14 @@ CREATE TABLE IF NOT EXISTS item_reviews (
   lapsed boolean NOT NULL,
   PRIMARY KEY (learning_id, item)
 );
+-- The situations and fichas each person has taken from the market into their Biblioteca (see library.ts).
+CREATE TABLE IF NOT EXISTS library_items (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  kind text NOT NULL CHECK (kind IN ('situation', 'card')),
+  item text NOT NULL,
+  added_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (user_id, kind, item)
+);
 `;
 
 export type Db = pg.Pool;

@@ -900,3 +900,9 @@ app-pagination { display: block; container-type: inline-size; }
   .pagination .numbers :is(button, select) { flex: 0 1 44px; }
 }
 @container (max-width: 345px) { .pagination .numbers { gap: 4px; } }
+
+/* What came from the market is taken out of the Biblioteca from its card. */
+.takeable { position: relative; }
+.takeable > .take-out { position: absolute; top: 8px; right: 8px; width: 44px; min-height: 44px; padding: 0; background: var(--card); color: var(--bad); }
+.takeable > .progress-card { padding-right: 60px; }
+.in-library { font-weight: 700; color: var(--good); }

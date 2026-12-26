@@ -73,6 +73,8 @@ export interface ActivityDetails {
 }
 export interface Activity extends ActivityDetails {
   id: string;
+  /** A copy of one of the market: it cannot be changed. */
+  fromMarket: boolean;
   language: string;
   exercises: ActivityExercise[];
 }
@@ -81,6 +83,8 @@ export interface ActivitySummary extends Omit<ActivityDetails, 'description'> {
   language: string;
   types: ExerciseType[];
   ready: number;
+  /** A copy of one of the market: it cannot be changed. */
+  fromMarket: boolean;
   problems: number;
   done: number;
   good: number;
@@ -88,7 +92,7 @@ export interface ActivitySummary extends Omit<ActivityDetails, 'description'> {
 }
 export type ActivityReading = ActivityDetails & { language: string; exercises: Outline[] };
 /** One made by RepeatAndLearn, to add to one's own. */
-export type ReadyActivity = ActivityReading & { name: string };
+export type ReadyActivity = ActivityReading & { name: string; added: boolean };
 
 export interface Marked {
   ok: boolean;
@@ -112,7 +116,7 @@ export class Activities {
   private readonly of = (id: string, ...rest: string[]) => ['/api/activities', id, ...rest].map((part, i) => (i ? encodeURIComponent(part) : part)).join('/');
 
   list = () => firstValueFrom(this.http.get<ActivitySummary[]>('/api/activities'));
-  /** The ready-made ones that have not been added yet. */
+  /** The ready-made ones: the market of activities. */
   ready = () => firstValueFrom(this.http.get<ReadyActivity[]>('/api/activities/ready'));
   addReady = (name: string) => firstValueFrom(this.http.post<{ id: string }>(this.of('ready', name), {}));
   get = (id: string) => firstValueFrom(this.http.get<Activity>(this.of(id)));

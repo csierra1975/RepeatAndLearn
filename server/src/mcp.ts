@@ -137,11 +137,13 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       'ver_libros',
       {
         title: 'Ver las listas de frases y las situaciones',
-        description: 'Las listas de frases de la persona («libros»), o las situaciones que trae la aplicación, sin sus frases. Para leer las frases usa leer_libro.',
+        description: 'Las listas de frases de la persona («libros»), o las situaciones que tiene en su Biblioteca, sin sus frases. Para leer las frases usa leer_libro.',
         input: { cuales: z.enum(['mios', 'situaciones']).default('mios'), pagina: page },
       },
       async ({ cuales, pagina }) => {
-        const books: Json[] = await get(cuales === 'mios' ? '/api/books' : '/api/situations');
+        const found: Json[] = await get(cuales === 'mios' ? '/api/books' : '/api/situations');
+        // Of the situations, those in the person's Biblioteca.
+        const books = cuales === 'mios' ? found : found.filter((book) => book['added']);
         return { data: pageOf(books.map(bookView), pagina), byOthers: books.some((book) => book['copied']) };
       },
     );
@@ -485,7 +487,7 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       'crear_aprendizaje',
       {
         title: 'Crear un aprendizaje',
-        description: 'Crea un aprendizaje con libros que ya estén listos: los de la persona o los de situaciones. Los borradores no se pueden elegir.',
+        description: 'Crea un aprendizaje con libros que ya estén listos: los de la persona o las situaciones de su Biblioteca. Los borradores no se pueden elegir.',
         input: {
           titulo: z.string().min(1).max(MAX_NAME_LENGTH),
           idioma: language.describe('El idioma que se aprende'),

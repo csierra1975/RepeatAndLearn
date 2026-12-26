@@ -1135,6 +1135,9 @@ describe('aprendizajes with activities, fichas and expressions', () => {
     assert.equal((await patch({ items: ['expression:no-such'] })).status, 400);
 
     const cards = (await call('GET', '/api/cards?from=es&to=en', cookie)).body;
+    // A ficha has to be in the Biblioteca first.
+    assert.equal((await patch({ cardIds: [cards[0].id] })).status, 400);
+    assert.equal((await call('PUT', `/api/library/cards/${cards[0].id}`, cookie)).status, 204);
     const list = (await call('GET', '/api/grammar/expressions?lang=en', cookie)).body;
     const keys = list.filter((item: { level: string }) => item.level === 'A1').map((item: { key: string }) => item.key);
     assert.ok(keys.length > 10);
@@ -1170,6 +1173,14 @@ describe('aprendizajes with books', () => {
     const draft = (await call('POST', '/api/books', cookie, { baseLanguage: 'es', draft: true, title: 'Prueba' })).body.bookId;
     const create = (body: object, who = cookie) => call('POST', '/api/courses', who, body);
 
+    // Situations come from the market: until added they are not there to choose.
+    assert.equal(situation.added, false);
+    assert.equal((await create({ title: 'x', language: 'en', bookIds: [situation.id] })).status, 400);
+    assert.equal((await call('PUT', `/api/library/situations/${situation.id}`, cookie)).status, 204);
+    assert.equal((await call('PUT', `/api/library/situations/${situation.id}`, cookie)).status, 204);
+    assert.equal((await call('PUT', `/api/library/situations/${bookId}`, cookie)).status, 404);
+    assert.equal((await call('PUT', '/api/library/cards/nada', cookie)).status, 404);
+
     assert.equal((await create({ title: 'x', language: 'es', bookIds: [bookId] })).status, 400);
     assert.equal((await create({ title: ' ', language: 'en', bookIds: [bookId] })).status, 400);
     assert.equal((await create({ title: 'x', language: 'en', bookIds: [draft] })).status, 400);
@@ -1196,6 +1207,12 @@ describe('aprendizajes with books', () => {
     assert.equal((await call('DELETE', `/api/courses/${travel.id}`, other)).status, 404);
     assert.equal((await call('DELETE', `/api/courses/${travel.id}`, cookie)).status, 204);
     assert.equal((await call('GET', '/api/courses', cookie)).body.length, 2);
+
+    // Taking it out of the Biblioteca also takes it out of the aprendizajes.
+    const last = (await create({ title: 'Con situación', language: 'en', bookIds: [bookId, situation.id] })).body;
+    assert.equal((await call('DELETE', `/api/library/situations/${situation.id}`, cookie)).status, 204);
+    assert.deepEqual((await call('GET', `/api/courses/${last.id}`, cookie)).body.bookIds, [bookId]);
+    assert.equal((await call('GET', '/api/situations', cookie)).body[0].added, false);
   });
 });
 
@@ -1842,12 +1859,16 @@ describe('activities', () => {
     assert.equal(status, 201);
     const added = (await call('GET', `/api/activities/${id}`, cookie)).body;
     assert.deepEqual([added.title, added.exercises.length], [title, exercises.length]);
-    assert.equal((await call('GET', '/api/activities/ready', cookie)).body.length, ready.length - 1);
+    const mine = async () => (await call('GET', '/api/activities/ready', cookie)).body.filter((one: { added: boolean }) => one.added).length;
+    assert.equal(await mine(), 1);
+    // What comes from the market cannot be changed.
+    assert.equal((await call('GET', `/api/activities/${id}`, cookie)).body.fromMarket, true);
+    assert.equal((await call('PUT', `/api/activities/${id}`, cookie, { title: 'Otra', level: 'A1' })).status, 403);
     assert.equal((await call('POST', `/api/activities/ready/${name}`, cookie, {})).status, 409);
     assert.equal((await call('POST', '/api/activities/ready/ninguna', cookie, {})).status, 404);
     // Once deleted it can be added again.
     await call('DELETE', `/api/activities/${id}`, cookie);
-    assert.equal((await call('GET', '/api/activities/ready', cookie)).body.length, ready.length);
+    assert.equal(await mine(), 0);
   });
 
   it('keeps the activities of each person apart and refuses words that are not allowed', async () => {

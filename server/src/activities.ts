@@ -22,7 +22,7 @@ const MAX_ACTIVITIES = 200;
 const BODY_LIMIT = 2 * MAX_ACTIVITY_BYTES + 1024;
 const MAX_VOICE_BYTES = 2 * 1024 * 1024;
 
-type Row = ActivityDetails & { id: string; exercises: Kept[] };
+type Row = ActivityDetails & { id: string; exercises: Kept[]; ready: string | null };
 type Unkept = { exercise: Exercise } | { problem: string; raw: Record<string, unknown> };
 type OfExercise = { Params: { id: string; exercise: string } };
 
@@ -69,7 +69,7 @@ function textsOf(value: unknown): string[] {
 }
 
 export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognizer, filter }: { speech: Speech; recognizer: Recognizer; filter: PhraseFilter }) {
-  const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises FROM activities';
+  const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises, ready FROM activities';
 
   const imports = limiter(30, 60, 'Has importado muchos ficheros seguidos. Espera un rato y vuelve a intentarlo.');
 
@@ -79,6 +79,11 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       if (rows[0]) return rows[0] as Row;
     }
     throw new AppError(404, 'No encontramos esa actividad.');
+  }
+
+  /** What comes from the market can be done and taken out of the Biblioteca, not changed. */
+  function changeable({ ready }: Row) {
+    if (ready) throw new AppError(403, 'Las actividades del market no se pueden cambiar.');
   }
 
   function find(activity: Row, id: string) {
@@ -98,6 +103,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   const change = (userId: string, id: string, work: (activity: Row, tx: Tx) => Kept[] | Promise<Kept[]>) =>
     transaction(db, async (tx) => {
       const activity = await own(userId, id, tx, 'FOR UPDATE');
+      changeable(activity);
       const exercises = await work(activity, tx);
       await tx.query('UPDATE activities SET exercises = $2 WHERE id = $1', [id, JSON.stringify(exercises)]);
     });
@@ -122,8 +128,10 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   async function view(activity: Row) {
     const { rows } = await db.query('SELECT exercise, good, total FROM activity_marks WHERE activity_id = $1', [activity.id]);
     const marks = new Map(rows.map(({ exercise, good, total }) => [exercise as string, { good: good as number, total: total as number }]));
+    const { ready, ...kept } = activity;
     return {
-      ...activity,
+      ...kept,
+      fromMarket: !!ready,
       exercises: activity.exercises.map((kept, index) => ({
         id: kept.id,
         ...outline(kept, index),
@@ -137,7 +145,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   app.get('/api/activities', async (request) => {
     const { rows } = await db.query(
-      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises,
+      `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises, a.ready IS NOT NULL AS "fromMarket",
          coalesce((SELECT jsonb_object_agg(m.exercise, jsonb_build_array(m.good, m.total)) FROM activity_marks m WHERE m.activity_id = a.id), '{}') AS marks
        FROM activities a WHERE a.user_id = $1 ORDER BY a.created_at DESC, a.id`,
       [request.userId],
@@ -170,7 +178,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     return reply.code(201).send({ id: await add(request.userId, details, exercises) });
   });
 
-  // The ready-made ones the person has not added yet.
+  // The ready-made ones, which are the market of activities; «added» is whether the person has it.
   app.get('/api/activities/ready', async (request) => {
     const { rows: [person] } = await db.query(
       `SELECT base_language AS base, ARRAY(SELECT ready FROM activities WHERE user_id = $1 AND ready IS NOT NULL) AS added
@@ -178,9 +186,9 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       [request.userId],
     );
     if (person.base !== READY_LANGUAGE) return [];
-    return [...readyMade]
-      .filter(([name]) => !person.added.includes(name))
-      .map(([name, { details, exercises }]) => ({ name, ...details, exercises: exercises.map(outline) }));
+    return [...readyMade].map(([name, { details, exercises }]) => ({
+      name, ...details, exercises: exercises.map(outline), added: person.added.includes(name),
+    }));
   });
 
   app.post<{ Params: { name: string } }>('/api/activities/ready/:name', async (request, reply) => {
@@ -193,7 +201,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   app.get<{ Params: { id: string } }>('/api/activities/:id', async (request) => view(await own(request.userId, request.params.id)));
 
   app.get<{ Params: { id: string } }>('/api/activities/:id/export', async (request, reply) => {
-    const { id: _, exercises, ...details } = await own(request.userId, request.params.id);
+    const { id: _, ready: __, exercises, ...details } = await own(request.userId, request.params.id);
     const name = details.title.replace(/[^\p{L}\p{N} _-]/gu, '').trim() || 'actividad';
     reply
       .header('content-disposition', `attachment; filename="actividad.json"; filename*=UTF-8''${encodeURIComponent(name)}.json`)
@@ -205,7 +213,9 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     '/api/activities/:id',
     { schema: { body: { type: 'object' } } },
     async (request) => {
-      const { language } = await own(request.userId, request.params.id);
+      const activity = await own(request.userId, request.params.id);
+      changeable(activity);
+      const { language } = activity;
       const details = readDetails(request.body);
       await checkWords(language, details, []);
       await db.query('UPDATE activities SET title = $2, subtitle = $3, description = $4, level = $5, color = $6 WHERE id = $1', [

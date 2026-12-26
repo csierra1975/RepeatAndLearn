@@ -7,6 +7,8 @@ import { CardWord } from './card-words';
 type Box = [x: number, y: number, width: number, height: number];
 export interface CardSummary {
   id: string;
+  /** Whether the person has it in their Biblioteca. */
+  added: boolean;
   group: string;
   title: string;
   translation: string;
@@ -42,6 +44,8 @@ export class Cards {
 
   all = () => firstValueFrom(this.http.get<CardSummary[]>('/api/cards', { params: this.pair() }));
   one = (id: string) => firstValueFrom(this.http.get<CardContent>(`/api/cards/${encodeURIComponent(id)}`, { params: this.pair() }));
+  add = (id: string) => firstValueFrom(this.http.put(`/api/library/cards/${encodeURIComponent(id)}`, {}));
+  remove = (id: string) => firstValueFrom(this.http.delete(`/api/library/cards/${encodeURIComponent(id)}`));
   learned = (id: string, words: string[]) =>
     firstValueFrom(this.http.post(`/api/cards/${encodeURIComponent(id)}/learned`, { lang: this.to(), words }));
   audio = (id: string, word: string, example = false) =>
