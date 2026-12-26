@@ -1,12 +1,11 @@
 <div class="page notebook">
-  <nav>
-    @if (session.course(); as course) {
+  @if (session.course(); as course) {
+    <nav>
       <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
-    } @else {
-      <a class="button go-back" routerLink="/">Volver al inicio</a>
-    }
-  </nav>
+    </nav>
+  }
 
+  <section class="panel stack sheet">
   <div class="row between">
     <div>
       <h1>Mi cuaderno</h1>
@@ -213,6 +212,7 @@
       }
     }
   }
+  </section>
 </div>
 
 <dialog #dialogElement closedby="any" aria-labelledby="dialog-title" (close)="dialog.set(null)">

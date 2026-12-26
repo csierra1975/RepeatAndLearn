@@ -7,8 +7,8 @@ import { Notebook, Summary } from '../notebook';
 @Component({
   imports: [RouterLink],
   template: `
-    <div class="page narrow-page">
-      <a class="button go-back" routerLink="/">Volver al inicio</a>
+    <div class="page">
+      <section class="panel stack sheet">
       <div>
         <h1>Repaso de hoy</h1>
         <span class="hint">{{ session.studied() }}</span>
@@ -46,6 +46,7 @@ import { Notebook, Summary } from '../notebook';
           <progress class="bar-progress" [value]="mine.today" [max]="mine.goal">{{ mine.today }}</progress>
         </section>
       }
+      </section>
     </div>
   `,
 })

@@ -63,21 +63,20 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
     <div class="page">
       @if (session.course(); as course) {
         <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
-      } @else {
-        <a class="button go-back" routerLink="/">Volver al inicio</a>
       }
+      <section class="panel stack sheet">
       <header>
         <h1>{{ guide().title }}</h1>
         <p class="hint">Para consultar y repasar</p>
       </header>
 
-      <nav class="row parts" aria-label="Partes de la gramática">
-        <a class="button tab" routerLink="/gramatica" [attr.aria-current]="open() || sounds() ? null : 'page'">Guía</a>
+      <nav class="tabs" aria-label="Partes de la gramática">
+        <a class="button chip" routerLink="/gramatica" [class.on]="!open() && !sounds()" [attr.aria-current]="open() || sounds() ? null : 'page'">Guía</a>
         @for (tab of tabs(); track tab.kind) {
-          <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: tab.kind }" [attr.aria-current]="ver() === tab.kind ? 'page' : null">{{ tab.name }}</a>
+          <a class="button chip" routerLink="/gramatica" [queryParams]="{ ver: tab.kind }" [class.on]="ver() === tab.kind" [attr.aria-current]="ver() === tab.kind ? 'page' : null">{{ tab.name }}</a>
         }
         @if (lang === 'en') {
-          <a class="button tab" routerLink="/gramatica" [queryParams]="{ ver: 'fonetica' }" [attr.aria-current]="sounds() ? 'page' : null">Fonética</a>
+          <a class="button chip" routerLink="/gramatica" [queryParams]="{ ver: 'fonetica' }" [class.on]="sounds()" [attr.aria-current]="sounds() ? 'page' : null">Fonética</a>
         }
       </nav>
 
@@ -171,6 +170,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
           }
         </div>
       }
+      </section>
     </div>
 
     <dialog #chooser closedby="any" aria-labelledby="chooser-title">

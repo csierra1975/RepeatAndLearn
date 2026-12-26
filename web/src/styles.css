@@ -247,10 +247,12 @@ h1, h2, p { margin: 0; }
 h1, h2, .headline strong, .total, .book-title, .big, .brand, .stat-page .last { font-family: var(--display); }
 h1 { font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
 h1.hero { font-size: clamp(2rem, 6vw, 3rem); max-width: 620px; }
+/* The title one reads first, where the heading of the page is only heard. */
+h2.main-title { font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
 h2 { font-size: 1.1875rem; font-weight: 700; }
 p { text-wrap: pretty; }
 
-.page { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; gap: 24px; }
+.page { width: 100%; box-sizing: border-box; max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; display: flex; flex-direction: column; gap: 24px; }
 .page.narrow { max-width: 640px; padding-top: 48px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
 .row.between { justify-content: space-between; }
@@ -310,7 +312,7 @@ input:user-invalid:focus-visible, [aria-invalid='true']:focus-visible, .unfilled
 textarea { width: 100%; line-height: 1.6; resize: vertical; }
 input[type='file'] { max-width: 100%; font: inherit; font-size: 1rem; }
 
-.books { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.books { list-style: none; margin: 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 
 .phrases { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .phrases li { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 10px 12px; border-radius: 14px; background: var(--card); }
@@ -581,7 +583,7 @@ main { flex: 1 0 auto; }
 .footer { border-top: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 0.9375rem; }
 .footer a { display: inline-flex; align-items: center; min-height: 36px; color: var(--ink); text-decoration: none; }
 .footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.footer-columns, .footer-end, .footer-line { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+.footer-columns, .footer-end, .footer-line { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 .footer-columns { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px 32px; padding-top: 32px; }
 .footer-about { display: flex; flex-direction: column; gap: 8px; }
 .footer h2 { margin-bottom: 4px; font-size: 0.9375rem; color: var(--ink); }
@@ -624,6 +626,9 @@ app-nav { order: -1; }
 }
 
 .page.narrow-page { max-width: 640px; }
+/* A page inside one card: what is in it stands out on the background colour. */
+.sheet :is(.panel, .entries li, .tile, .note-section) { background: var(--bg); }
+@media (min-width: 701px) { .phone-only { display: none !important; } }
 .badge { white-space: nowrap; }
 .today.continue h2 { font-size: 1.375rem; }
 
@@ -637,12 +642,12 @@ app-nav { order: -1; }
 .superado { --state: var(--good-bg); }
 .progress-card:is(.marcha, .repasado, .superado) { background: var(--state); }
 .progress-card.nuevo .badge { background: var(--soft); }
-.progress-card progress, .bar-progress, .ear-bar { display: block; width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.progress-card progress, .bar-progress, .ear-bar { display: block; width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 :is(.progress-card progress, .bar-progress)::-webkit-progress-bar { background: transparent; }
 :is(.progress-card progress, .bar-progress)::-webkit-progress-value { background: var(--brand); }
 :is(.progress-card progress, .bar-progress)::-moz-progress-bar { background: var(--brand); }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; list-style: none; font-size: 0.875rem; color: var(--muted); }
-.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 4px; border: 1.5px solid var(--line); background: var(--state, var(--card)); }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; border-radius: 4px; border: 1.5px solid var(--field); background: var(--state, var(--card)); }
 
 /* Choosing what to do with a book. */
 .modes { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
@@ -744,7 +749,7 @@ a.option.edit-course { padding: 0; }
 .pick label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 6px; }
 .market-book { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .histogram { display: grid; grid-template-columns: auto 1fr auto; gap: 8px 10px; align-items: center; font-size: 0.9375rem; }
-.track { display: block; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.track { display: block; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 .track span { display: block; height: 100%; background: var(--accent); }
 .review { display: flex; flex-direction: column; gap: 6px; padding: 14px 0; border-top: 1px solid var(--hairline); }
 .row + .review { margin-top: 12px; }
@@ -778,12 +783,12 @@ dialog h2[tabindex='-1']:focus { outline: none; }
 /* The page is blocked at once, but it is only told when it takes long enough to be noticed. */
 dialog.wait, dialog.wait::backdrop { animation: wait-in 0.15s 0.25s backwards; }
 @keyframes wait-in { from { opacity: 0; } }
-.wait progress { background: linear-gradient(90deg, transparent, var(--brand), transparent) 0 / 40% 100% no-repeat color-mix(in srgb, var(--ink) 10%, transparent); animation: wait-run 1.2s linear infinite; }
+.wait progress { background: linear-gradient(90deg, transparent, var(--brand), transparent) 0 / 40% 100% no-repeat color-mix(in srgb, var(--ink) 22%, transparent); animation: wait-run 1.2s linear infinite; }
 @keyframes wait-run { from { background-position: -70% 0; } to { background-position: 170% 0; } }
 @media (prefers-reduced-motion: reduce) { .wait progress { animation: none; background-position: 50% 0; } }
 .translate-percent { font: 700 3rem/1 var(--text); text-align: center; font-variant-numeric: tabular-nums; }
 .missing { display: grid; gap: 6px; padding-left: 20px; overflow-wrap: anywhere; }
-progress { width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 10%, transparent); }
+progress { width: 100%; height: 10px; border: 0; border-radius: 5px; overflow: hidden; appearance: none; background: color-mix(in srgb, var(--ink) 22%, transparent); }
 progress::-webkit-progress-bar { background: transparent; }
 progress::-webkit-progress-value { background: var(--brand); }
 progress::-moz-progress-bar { background: var(--brand); }

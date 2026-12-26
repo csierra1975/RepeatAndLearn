@@ -41,8 +41,8 @@ const ACTIONS: Record<string, string> = {
 @Component({
   imports: [AccountTabs, DatePipe, Reports, RouterLink],
   template: `
-    <div class="page narrow-page">
-      <a class="button go-back" routerLink="/">Volver al inicio</a>
+    <div class="page">
+      <a class="button go-back phone-only" routerLink="/">Volver al inicio</a>
       <div class="panel stack">
         <h1>Mi cuenta</h1>
         <app-account-tabs [current]="setup() ? 'configuracion' : 'admin'" />
