@@ -469,6 +469,38 @@ CREATE TABLE IF NOT EXISTS assistant_tokens (
   used_at timestamptz
 );
 CREATE INDEX IF NOT EXISTS assistant_tokens_assistant ON assistant_tokens (assistant_id);
+-- What a list of phrases is about. Its name is asked for when it is made; those from before may have none.
+ALTER TABLE books ADD COLUMN IF NOT EXISTS description text NOT NULL DEFAULT '';
+-- Besides books (lists of phrases and situations), an aprendizaje holds activities, fichas and expressions.
+CREATE TABLE IF NOT EXISTS course_activities (
+  course_id uuid NOT NULL REFERENCES courses ON DELETE CASCADE,
+  activity_id uuid NOT NULL REFERENCES activities ON DELETE CASCADE,
+  PRIMARY KEY (course_id, activity_id)
+);
+CREATE TABLE IF NOT EXISTS course_cards (
+  course_id uuid NOT NULL REFERENCES courses ON DELETE CASCADE,
+  card text NOT NULL,
+  PRIMARY KEY (course_id, card)
+);
+-- Phrasal verbs, idioms and the like of the grammar guide, by the key they have there.
+CREATE TABLE IF NOT EXISTS course_items (
+  course_id uuid NOT NULL REFERENCES courses ON DELETE CASCADE,
+  item text NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  PRIMARY KEY (course_id, item)
+);
+-- How well each one is known, for every aprendizaje of the language. The step and dates work as in words;
+-- «first» is the day it was seen for the first time, to bring only a few new ones a day.
+CREATE TABLE IF NOT EXISTS item_reviews (
+  learning_id uuid NOT NULL REFERENCES learnings ON DELETE CASCADE,
+  item text NOT NULL,
+  step int NOT NULL,
+  due date NOT NULL,
+  graded date NOT NULL,
+  first date NOT NULL,
+  lapsed boolean NOT NULL,
+  PRIMARY KEY (learning_id, item)
+);
 `;
 
 export type Db = pg.Pool;

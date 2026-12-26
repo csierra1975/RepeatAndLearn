@@ -30,6 +30,8 @@ interface Book {
   id: string;
   collection: string;
   title: string;
+  /** What it is about; optional. */
+  description: string;
   level: Level;
   baseLanguage: string;
   phrasesPerPage: number;
@@ -43,11 +45,12 @@ interface Book {
   copied: boolean;
 }
 
-const BOOK_COLUMNS = `b.id, b.collection, b.title, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
+const BOOK_COLUMNS = `b.id, b.collection, b.title, b.description, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
   b.closed, b.targets, b.owner_id IS NULL AS standard, b.copied`;
 export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const nameSchema = { type: 'string', maxLength: MAX_NAME_LENGTH } as const;
+const descriptionSchema = { type: 'string', maxLength: 500 } as const;
 const levelSchema = { type: 'string', enum: LEVELS } as const;
 const perPageSchema = { type: 'integer', minimum: 1, maximum: 1000 } as const;
 const phrasesSchema = {
@@ -71,7 +74,7 @@ export async function readableBook(db: Db | Tx, userId: string, bookId: string):
     );
     if (rows[0]) return rows[0];
   }
-  throw new AppError(404, 'No encontramos ese libro.');
+  throw new AppError(404, 'No encontramos esa lista de frases.');
 }
 
 /**
@@ -84,13 +87,13 @@ export async function ownBook(db: Db | Tx, userId: string, bookId: string, lock 
       `SELECT ${BOOK_COLUMNS} FROM books b WHERE b.id = $1 AND b.owner_id = $2 ${lock ? 'FOR UPDATE' : ''}`,
       [bookId, userId],
     );
-    if (rows[0]?.copied && !copies) throw new AppError(403, 'Los libros del market no se pueden cambiar.');
+    if (rows[0]?.copied && !copies) throw new AppError(403, 'Las frases del market no se pueden cambiar.');
     if (rows[0]) return rows[0];
     if ((await readableBook(db, userId, bookId)).standard) {
-      throw new AppError(403, 'Los libros de situaciones no se pueden cambiar.');
+      throw new AppError(403, 'Las situaciones no se pueden cambiar.');
     }
   }
-  throw new AppError(404, 'No encontramos ese libro.');
+  throw new AppError(404, 'No encontramos esa lista de frases.');
 }
 
 /** Reuses the spelling of a collection the person already has, whatever case it is typed in. */
@@ -108,11 +111,11 @@ export async function needRoom(tx: Tx, userId: string) {
   const { rows } = await tx.query('SELECT count(*)::int AS total FROM books WHERE owner_id = $1', [userId]);
   const max = await maxBooks(tx);
   if (rows[0].total >= max) {
-    throw new AppError(400, `Ya tienes ${rows[0].total} libros y el máximo es ${max}. Borra alguno para añadir otro.`);
+    throw new AppError(400, `Ya tienes ${rows[0].total} listas de frases y el máximo es ${max}. Borra alguna para añadir otra.`);
   }
 }
 
-type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied'> & { closed?: boolean; targets?: string[] };
+type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied' | 'description'> & { closed?: boolean; targets?: string[]; description?: string };
 
 async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> {
   const targets = [...new Set(book.targets ?? [])].filter((lang) => lang !== book.baseLanguage);
@@ -121,10 +124,10 @@ async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> 
   }
   await needRoom(tx, userId);
   const { rows } = await tx.query(
-    `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING ${BOOK_COLUMNS}`,
+    `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets, description)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING ${BOOK_COLUMNS}`,
     [userId, await collectionName(tx, userId, book.collection), book.title, book.level, book.baseLanguage,
-      book.phrasesPerPage, book.closed ?? true, targets],
+      book.phrasesPerPage, book.closed ?? true, targets, book.description ?? ''],
   );
   return rows[0];
 }
@@ -133,7 +136,7 @@ async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> 
 async function addPhrases(tx: Tx, book: Book, phrases: Phrase[]) {
   const { rows: existing } = await tx.query('SELECT code, position FROM phrases WHERE book_id = $1', [book.id]);
   if (existing.length + phrases.length > MAX_PHRASES) {
-    throw new AppError(400, `Un libro admite como máximo ${MAX_PHRASES} frases.`);
+    throw new AppError(400, `Una lista admite como máximo ${MAX_PHRASES} frases.`);
   }
   const codes = existing.map((row) => row.code as string);
   const last = existing.reduce((max, row) => Math.max(max, row.position), 0);
@@ -331,6 +334,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     Body: {
       collection?: string;
       title?: string;
+      description?: string;
       level?: Level;
       baseLanguage: string;
       phrasesPerPage?: number;
@@ -351,6 +355,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           properties: {
             collection: nameSchema,
             title: nameSchema,
+            description: descriptionSchema,
             level: levelSchema,
             baseLanguage: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             phrasesPerPage: perPageSchema,
@@ -367,12 +372,16 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const title = cleanText(request.body.title ?? '');
       const collection = request.body.collection ?? '';
       const phrases = typed(baseLanguage, request.body.phrases, request.body.entries);
+      // A list written in the application is named from the start.
+      if (draft && !title) throw new AppError(400, 'Ponle un nombre a la lista de frases.');
+      const description = cleanText(request.body.description ?? '');
       // A draft can start empty and be filled phrase by phrase.
       if (!phrases.length && !draft) throw new AppError(400, 'Escribe al menos una frase.');
       await filter.check(phrases);
+      if (description) await filter.checkText([baseLanguage, 'es'], `${title}\n${description}`);
       const result = await transaction(db, async (tx) => {
         const book = await insertBook(tx, request.userId, {
-          collection, title, level, baseLanguage, phrasesPerPage, closed: !draft, targets: request.body.languages,
+          collection, title, description, level, baseLanguage, phrasesPerPage, closed: !draft, targets: request.body.languages,
         });
         return { bookId: book.id, ...(await addPhrases(tx, book, phrases)) };
       });
@@ -394,7 +403,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       await transaction(db, async (tx) => {
         const book = await ownBook(tx, request.userId, request.params.id, true);
         const { rows } = await tx.query('SELECT 1 FROM phrases WHERE book_id = $1 LIMIT 1', [book.id]);
-        if (!rows.length) throw new AppError(400, 'Añade alguna frase antes de marcar el libro como listo.');
+        if (!rows.length) throw new AppError(400, 'Añade alguna frase antes de marcar la lista como preparada.');
         await tx.query('UPDATE books SET closed = true, level = $2 WHERE id = $1', [book.id, request.body.level]);
       });
       await translateMissing(request.userId, request.params.id);
@@ -454,21 +463,21 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     },
   );
 
-  app.patch<{ Params: { id: string }; Body: { collection?: string; title?: string; level?: Level; phrasesPerPage?: number } }>(
+  app.patch<{ Params: { id: string }; Body: { collection?: string; title?: string; description?: string; level?: Level; phrasesPerPage?: number } }>(
     '/api/books/:id',
     {
       schema: {
         body: {
           type: 'object',
           additionalProperties: false,
-          properties: { collection: nameSchema, title: nameSchema, level: levelSchema, phrasesPerPage: perPageSchema },
+          properties: { collection: nameSchema, title: nameSchema, description: descriptionSchema, level: levelSchema, phrasesPerPage: perPageSchema },
         },
       },
     },
     async (request) => {
       // A book of the market can be paged differently, but the rest is its author's.
       const { title: newTitle, collection: newCollection, level: newLevel } = request.body;
-      const pagesOnly = newTitle === undefined && newCollection === undefined && newLevel === undefined;
+      const pagesOnly = newTitle === undefined && newCollection === undefined && newLevel === undefined && request.body.description === undefined;
       await ownBook(db, request.userId, request.params.id, false, pagesOnly);
       const title = request.body.title === undefined ? null : cleanText(request.body.title);
       const collection =
@@ -478,8 +487,9 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       await db.query(
         `UPDATE books SET title = coalesce($2, title), level = coalesce($3, level),
                           phrases_per_page = coalesce($4, phrases_per_page),
-                          collection = coalesce($5, collection) WHERE id = $1`,
-        [request.params.id, title, request.body.level ?? null, request.body.phrasesPerPage ?? null, collection],
+                          collection = coalesce($5, collection), description = coalesce($6, description) WHERE id = $1`,
+        [request.params.id, title, request.body.level ?? null, request.body.phrasesPerPage ?? null, collection,
+          request.body.description === undefined ? null : cleanText(request.body.description)],
       );
       return (await listBooks(db, request.userId, { bookId: request.params.id }))[0];
     },
@@ -695,7 +705,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
 
   app.get<{ Params: { id: string } }>('/api/books/:id/export', async (request, reply) => {
     const book = await readableBook(db, request.userId, request.params.id);
-    if (book.copied) throw new AppError(403, 'Un libro del market no se puede exportar: es de quien lo publicó.');
+    if (book.copied) throw new AppError(403, 'Las frases del market no se pueden exportar: son de quien las publicó.');
     const phrases = await readPhrases(db, book, null);
     const file: BookFile = {
       formatVersion: 1,
@@ -735,7 +745,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         translated: true,
       });
       if (book && book.baseLanguage !== file.baseLanguage) {
-        throw new AppError(400, 'El idioma original del fichero no es el mismo que el del libro.');
+        throw new AppError(400, 'El idioma original del fichero no es el mismo que el de la lista.');
       }
     } else {
       // These files only have phrases; the rest comes from the form when confirming.

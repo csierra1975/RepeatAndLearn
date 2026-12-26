@@ -246,6 +246,14 @@ const expressionByKey = new Map<string, Expression & { lang: Target; origin: str
   Object.entries(LISTS).flatMap(([kind, { lang, origin, items }]) => items.map((item) => [`${kind}:${item.id}`, { ...item, lang, origin }] as const)),
 );
 
+/** An expression by its key, with what it takes to put it on a card. Its kind is the first half of the key. */
+export function expressionOf(key: string) {
+  const found = expressionByKey.get(key);
+  if (!found) return null;
+  const { id: _, origin: __, ...expression } = found;
+  return { key, kind: key.slice(0, key.indexOf(':')), ...expression };
+}
+
 /** What a saved key ('phrasal:give-up', 'topic:to-be') stands for, to show it among the favourites. */
 export function grammarItem(key: string): { text: string; translation: string; lang: string; origin: string } | null {
   const expression = expressionByKey.get(key);

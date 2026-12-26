@@ -69,7 +69,7 @@ export async function needNoHiddenReview(tx: Tx, userId: string, marketId: strin
      WHERE h.market_id = $2 AND NOT EXISTS (SELECT 1 FROM market_reviews WHERE market_id = $2 AND user_id = $1)`,
     [userId, marketId],
   );
-  if (rows.length) throw new AppError(403, 'Tu reseña de este libro está oculta: no se puede escribir otra.');
+  if (rows.length) throw new AppError(403, 'Tu reseña de estas frases está oculta: no se puede escribir otra.');
 }
 
 /** Refuses to publish again, as another book, what has been hidden: the same name or half of its phrases. */
@@ -92,5 +92,5 @@ export async function needNotHidden(
     // Adding other phrases, or taking some out, does not make it another book.
     return shared > 0 && shared >= Math.min(3, known.size) && (shared * 2 >= phrases.length || shared * 2 >= known.size);
   });
-  if (same) throw new AppError(403, 'Ese libro es como uno tuyo que está oculto mientras se revisa: no se puede publicar.');
+  if (same) throw new AppError(403, 'Esa lista es como una tuya que está oculta mientras se revisa: no se puede publicar.');
 }
