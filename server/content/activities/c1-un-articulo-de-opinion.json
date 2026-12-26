@@ -361,16 +361,15 @@
           "why": "Con «rarely» al principio, el verbo auxiliar va delante del sujeto."
         },
         {
-          "text": "The bridge is actually closed for repairs, but it will reopen in May.",
-          "wrong": "actually",
+          "text": "Over a hundred residents assisted to the meeting.",
+          "wrong": "assisted to",
           "answers": [
-            "currently",
-            "now",
-            "at present",
-            "at the moment",
-            "presently"
+            "attended",
+            "went to",
+            "came to",
+            "were at"
           ],
-          "why": "«Actually» es «en realidad»; «actualmente» se dice «currently»."
+          "why": "«Assist» es «ayudar»; «asistir a» un acto se dice «attend», sin «to»."
         }
       ],
       "grammar": "falsos-amigos"
