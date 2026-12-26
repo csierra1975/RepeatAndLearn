@@ -6,9 +6,7 @@
     "build": "tsc -p tsconfig.json",
     "start": "node --env-file-if-exists=../.env dist/main.js",
     "dev": "tsx watch --env-file-if-exists=../.env src/main.ts",
-    "migrar:tablas": "tsx --env-file-if-exists=../.env src/migrate-tables.ts",
-    "migrar:datos": "tsx --env-file-if-exists=../.env src/migrate-data.ts",
-    "market": "tsx --env-file-if-exists=../.env src/load-market.ts",
+    "bd:escribir-datos": "tsx src/write-data.ts",
     "test": "tsc -p tsconfig.json --noEmit && tsx --test test/*.test.ts"
   },
   "dependencies": {

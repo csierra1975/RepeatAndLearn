@@ -1,4 +1,4 @@
-// Runs against a real PostgreSQL. TEST_DATABASE_URL must point to a disposable database.
+// Runs against a real PostgreSQL. The database of TEST_DATABASE_URL is deleted and made again.
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { after, before, describe, it } from 'node:test';
@@ -6,8 +6,8 @@ import type { FastifyInstance } from 'fastify';
 import writeXlsxFile from 'write-excel-file/node';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../src/app.js';
-import { openDb, type Db } from '../src/db.js';
-import { loadSituations } from '../src/situations.js';
+import { createDb, type Db } from '../src/db.js';
+import { situationsSql } from '../src/situations.js';
 
 let db: Db;
 const mails: { to: string; text: string }[] = [];
@@ -24,12 +24,7 @@ const moderator = {
 };
 
 before(async () => {
-  db = await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
-  await db.query('DELETE FROM users');
-  // What outlives the accounts.
-  await db.query('TRUNCATE hidden_books, hidden_reviews, blocked_emails, admin_actions, settings');
-  // Books of situations have no owner, and translations made for them in an earlier run would stay.
-  await db.query('DELETE FROM books WHERE owner_id IS NULL');
+  db = await createDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
   // A fake voice: the real one needs Piper and its models.
   const speech = {
     say: async (lang: string, text: string) => Buffer.from(`${lang}:${text}`),
@@ -44,7 +39,7 @@ before(async () => {
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
-  await loadSituations(db, situationsDir);
+  await db.query(await situationsSql(situationsDir));
   app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
 after(async () => {
@@ -1038,20 +1033,6 @@ describe('aprendizajes', () => {
     for (const learnLanguage of ['es', 'it']) {
       assert.equal((await call('PATCH', '/api/me', cookie, { learnLanguage })).status, 400, learnLanguage);
     }
-  });
-
-  it('gives accounts from before one aprendizaje for each pair they practised', async () => {
-    const cookie = await register('learnings-old@example.com');
-    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola']))).body;
-    await translated(cookie, bookId, 'en');
-    await call('POST', '/api/runs', cookie, { bookId, page: 1 });
-    const { rows } = await db.query("SELECT id FROM users WHERE email = 'learnings-old@example.com'");
-    await db.query("UPDATE users SET learn_language = 'de' WHERE id = $1", [rows[0].id]);
-    await db.query('DELETE FROM learnings WHERE user_id = $1', [rows[0].id]);
-    // Opening the database again migrates the tables, as on updating the app.
-    await (await openDb(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test')).end();
-    assert.deepEqual((await pairs(cookie)).sort(), ['es-de', 'es-en']);
-    assert.equal((await call('GET', '/api/me', cookie)).body.learnLanguage, 'de');
   });
 });
 

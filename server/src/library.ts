@@ -14,46 +14,6 @@ export async function inLibrary(db: Pick<Db, 'query'>, userId: string, kind: Kin
   return new Set(rows.map((row) => row.item as string));
 }
 
-/**
- * Before there was a market for them everybody had every situation and ficha. The first time, each person
- * keeps in their Biblioteca those they had put in an aprendizaje or practised. Once only, so that what is
- * taken out later stays out.
- */
-export async function startLibraries(db: Db) {
-  await transaction(db, async (tx) => {
-    const first = await tx.query(`INSERT INTO settings (name, value) VALUES ('librariesStarted', 'true') ON CONFLICT DO NOTHING`);
-    if (!first.rowCount) return;
-    await tx.query(
-      `INSERT INTO library_items (user_id, kind, item)
-       SELECT used.user_id, 'situation', b.id::text FROM (
-         SELECT c.user_id, cb.book_id FROM course_books cb JOIN courses c ON c.id = cb.course_id
-         UNION SELECT user_id, book_id FROM practice_runs
-         UNION SELECT user_id, book_id FROM page_listens
-         UNION SELECT user_id, book_id FROM ear_results
-         UNION SELECT user_id, book_id FROM conversation_results
-         UNION SELECT u.user_id, p.book_id FROM (
-           SELECT user_id, phrase_id FROM phrase_reviews
-           UNION SELECT user_id, phrase_id FROM favorites
-           UNION SELECT user_id, phrase_id FROM phrase_notes
-           UNION SELECT user_id, phrase_id FROM words
-         ) u JOIN phrases p ON p.id = u.phrase_id
-       ) used JOIN books b ON b.id = used.book_id AND b.owner_id IS NULL
-       ON CONFLICT DO NOTHING`,
-    );
-    // The words learned are kept as «drawing:word»: the content says which ficha each drawing is of.
-    const drawings = cards.flatMap((card) => card.drawings.map((drawing) => ({ drawing: drawing.id, card: card.id })));
-    await tx.query(
-      `INSERT INTO library_items (user_id, kind, item)
-       SELECT c.user_id, 'card', cc.card FROM course_cards cc JOIN courses c ON c.id = cc.course_id
-       UNION
-       SELECT l.user_id, 'card', d.card FROM card_words w JOIN learnings l ON l.id = w.learning_id
-         JOIN jsonb_to_recordset($1::jsonb) AS d(drawing text, card text) ON d.drawing = split_part(w.word, ':', 1)
-       ON CONFLICT DO NOTHING`,
-      [JSON.stringify(drawings)],
-    );
-  });
-}
-
 type OfOne = { Params: { id: string } };
 
 export function libraryRoutes(app: FastifyInstance, db: Db) {

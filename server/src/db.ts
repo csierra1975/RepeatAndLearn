@@ -1,69 +1,51 @@
-import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import pg from 'pg';
 
-const TABLES = readFileSync(new URL('../migrations/tablas.sql', import.meta.url), 'utf8');
-/** Which version of the tables this is, kept in the database when it is migrated. */
-const VERSION = JSON.stringify(createHash('sha256').update(TABLES.replaceAll('\r\n', '\n')).digest('hex'));
-
+const folder = new URL('../database/', import.meta.url);
+const SCHEMA = readFileSync(new URL('esquema.sql', folder), 'utf8');
+/** The changes of the database since it was first made. The scripts of that folder run them, not the app. */
+export const MIGRATIONS = readdirSync(new URL('migraciones/', folder)).filter((name) => name.endsWith('.sql')).map((name) => name.slice(0, -4)).sort();
 
 export type Db = pg.Pool;
 export type Tx = pg.PoolClient;
 
-/**
- * PostgreSQL in Docker only creates its database the first time it starts with an empty volume. If that
- * start is cut short, or the volume comes from somewhere else, the database is never made, so make it here.
- */
-async function createDatabaseIfMissing(connectionString: string): Promise<void> {
-  const client = new pg.Client({ connectionString });
-  try {
-    await client.connect();
-    await client.end();
-    return;
-  } catch (error) {
-    if ((error as { code?: string }).code !== '3D000') throw error; // 3D000: the database does not exist
-  }
+/** For the tests: the same as database/crear.sh, without the data. */
+export async function createDb(connectionString: string): Promise<Db> {
   const url = new URL(connectionString);
-  const name = decodeURIComponent(url.pathname.slice(1));
+  const name = pg.escapeIdentifier(decodeURIComponent(url.pathname.slice(1)));
   url.pathname = '/postgres';
   const server = new pg.Client({ connectionString: url.href });
   await server.connect();
   try {
-    await server.query(`CREATE DATABASE ${pg.escapeIdentifier(name)}`);
-  } catch (error) {
-    if ((error as { code?: string }).code !== '42P04') throw error; // 42P04: somebody else just created it
+    await server.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
+    await server.query(`CREATE DATABASE ${name}`);
   } finally {
     await server.end();
   }
-}
-
-/** Opens the database after migrating its tables. The app does not: see `connect`. */
-export async function openDb(connectionString: string): Promise<Db> {
-  await createDatabaseIfMissing(connectionString);
   const db = new pg.Pool({ connectionString });
-  await db.query(TABLES);
-  await db.query(`INSERT INTO settings (name, value) VALUES ('tables', $1) ON CONFLICT (name) DO UPDATE SET value = excluded.value`, [VERSION]);
+  await db.query(SCHEMA);
+  await db.query('INSERT INTO migrations (name) SELECT unnest($1::text[])', [MIGRATIONS]);
   return db;
 }
 
-/** Its tables are not those this version of the app needs. */
-export class TablesOutdated extends Error {}
+/** The database is not the one this version of the app needs. Its message says what to run. */
+export class DatabaseOutdated extends Error {}
 
-/** Opens the database as it is, and refuses if its tables have not been migrated. */
+/** Opens the database as it is, and refuses if it has not been made or lacks migrations. */
 export async function connect(connectionString: string): Promise<Db> {
   const db = new pg.Pool({ connectionString });
   try {
-    const { rowCount } = await db.query(`SELECT 1 FROM settings WHERE name = 'tables' AND value = $1::jsonb`, [VERSION]);
-    if (rowCount) return db;
+    const { rows } = await db.query('SELECT name FROM migrations');
+    const done = new Set(rows.map((row) => row.name));
+    const missing = MIGRATIONS.filter((name) => !done.has(name));
+    if (missing.length) throw new DatabaseOutdated(`A la base de datos le faltan migraciones (${missing.join(', ')}). Lánzalas con: npm run bd:migrar`);
+    return db;
   } catch (error) {
-    // 3D000: the database does not exist; 42P01: nor does the table.
-    if (!['3D000', '42P01'].includes((error as { code?: string }).code ?? '')) {
-      await db.end();
-      throw error;
-    }
+    await db.end();
+    // 3D000: the database does not exist; 42P01: nor does the table, so it is from before the migrations.
+    if (!['3D000', '42P01'].includes((error as { code?: string }).code ?? '')) throw error;
+    throw new DatabaseOutdated('La base de datos no existe o es de antes de las migraciones. Créala de nuevo (borra lo que tenga): npm run bd:crear');
   }
-  await db.end();
-  throw new TablesOutdated();
 }
 
 export async function transaction<T>(db: Db, work: (tx: Tx) => Promise<T>): Promise<T> {
