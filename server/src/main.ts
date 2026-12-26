@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
-import { openDb } from './db.js';
+import { connect, DatabaseOutdated } from './db.js';
 import { wikdictDictionary } from './dictionary.js';
 import { smtpMailer } from './mail.js';
 import { moderatorFrom } from './moderation.js';
@@ -12,7 +12,11 @@ const fromHere = (path: string) => fileURLToPath(new URL(path, import.meta.url))
 const env = (name: string, byDefault: string) => process.env[name] || byDefault;
 
 const port = Number(env('PORT', '3000'));
-const db = await openDb(env('DATABASE_URL', 'postgres://repeat:repeat@localhost:5440/repeat'));
+const db = await connect(env('DATABASE_URL', 'postgres://repeat:repeat@localhost:5440/repeat')).catch((error) => {
+  if (!(error instanceof DatabaseOutdated)) throw error;
+  console.error(error.message);
+  process.exit(1);
+});
 const app = await buildApp({
   db,
   speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8102'), env('AUDIO_DIR', fromHere('../../data/audio')), Number(env('AUDIO_MAX_MB', '2048')) * 1024 ** 2),

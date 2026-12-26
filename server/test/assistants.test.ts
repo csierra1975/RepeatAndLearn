@@ -8,7 +8,8 @@ import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/cli
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { TICKET_HEADER } from '../src/auth.js';
-import { openDb, type Db } from '../src/db.js';
+import { createDb, type Db } from '../src/db.js';
+import { situationsSql } from '../src/situations.js';
 
 const APP = 'https://app.example';
 const CALLBACK = 'https://claude.ai/api/mcp/auth_callback';
@@ -21,17 +22,16 @@ before(async () => {
   // Its own database, made here: the tests of the API empty theirs at the same time.
   const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
   url.pathname += '_assistants';
-  db = await openDb(url.href);
-  await db.query('DELETE FROM users');
-  await db.query('TRUNCATE settings, admin_actions, assistant_clients CASCADE');
-  await db.query('DELETE FROM books WHERE owner_id IS NULL');
+  db = await createDb(url.href);
+  const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
+  await db.query(await situationsSql(situationsDir));
   app = await buildApp({
     db,
     speech: { say: async () => Buffer.from(''), phonemes: async () => [] },
     translator: { supports: () => true, translate: async (_from, to, text) => `${to}: ${text}` },
     recognizer: { transcribe: async () => '' },
     mailer: { send: async (_to, _subject, text) => void (mail = text) },
-    situationsDir: fileURLToPath(new URL('./fixtures/situations', import.meta.url)),
+    situationsDir,
     appUrl: APP,
     admins: ['jefa@example.com'],
   });
