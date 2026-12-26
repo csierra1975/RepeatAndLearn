@@ -1,0 +1,326 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Una excursión",
+  "subtitle": "Primaria, 5.º y 6.º: contar un día fuera del cole",
+  "description": "Siete ejercicios para contar en inglés una excursión: adónde fuisteis, qué visteis y qué hicisteis.",
+  "level": "A2",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Hoy y ayer",
+      "about": "Practicas verbos que cambian en pasado.",
+      "instruction": "Une cada verbo con su pasado.",
+      "pairs": [
+        [
+          "go",
+          "went"
+        ],
+        [
+          "see",
+          "saw"
+        ],
+        [
+          "eat",
+          "ate"
+        ],
+        [
+          "have",
+          "had"
+        ],
+        [
+          "take",
+          "took"
+        ],
+        [
+          "swim",
+          "swam"
+        ]
+      ],
+      "why": "Estos verbos no llevan -ed: cambian de forma."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Lleva -ed?",
+      "about": "Practicas a distinguir los verbos regulares de los irregulares.",
+      "instruction": "Escucha cada verbo y ponlo en su grupo.",
+      "groups": {
+        "Con -ed": [
+          "play",
+          "walk",
+          "visit",
+          "listen"
+        ],
+        "Cambia de forma": [
+          "make",
+          "run",
+          "give",
+          "come"
+        ]
+      },
+      "speak": true,
+      "why": "«Played», «walked», «visited», «listened»; pero «made», «ran», «gave» y «came».",
+      "grammar": "past-simple"
+    },
+    {
+      "type": "elegir",
+      "title": "Un día en la granja",
+      "about": "Practicas el pasado en frases.",
+      "instruction": "Elige la palabra correcta.",
+      "items": [
+        {
+          "text": "Yesterday we ___ to a farm.",
+          "options": [
+            "go",
+            "went",
+            "goes"
+          ],
+          "answer": "went",
+          "why": "«Yesterday» es ayer: hace falta el pasado."
+        },
+        {
+          "text": "There ___ ten little pigs.",
+          "options": [
+            "was",
+            "were",
+            "are"
+          ],
+          "answer": "were",
+          "why": "Son varios: «were»."
+        },
+        {
+          "text": "We ___ see any horses.",
+          "options": [
+            "didn't",
+            "don't",
+            "wasn't"
+          ],
+          "answer": "didn't",
+          "why": "Para decir que no en pasado: «didn't» y el verbo."
+        },
+        {
+          "text": "___ you feed the ducks?",
+          "options": [
+            "Did",
+            "Do",
+            "Was"
+          ],
+          "answer": "Did",
+          "why": "La pregunta en pasado empieza por «did»."
+        },
+        {
+          "text": "The bus was ___ than the train.",
+          "options": [
+            "slow",
+            "slower",
+            "slowest"
+          ],
+          "answer": "slower",
+          "why": "Con «than» se comparan dos cosas: «slower»."
+        }
+      ],
+      "grammar": "past-simple"
+    },
+    {
+      "type": "huecos",
+      "title": "El diario de Nora",
+      "about": "Practicas a leer y completar un diario.",
+      "instruction": "Pon cada palabra en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Dear diary,\nToday was fantastic! In the morning we ___ a bus to the mountains. We ___ up a big hill and we ___ an eagle in the sky! At one o'clock we ___ our sandwiches next to the river. I was very ___ when I got home.",
+          "answers": [
+            "took",
+            "walked",
+            "saw",
+            "ate",
+            "tired"
+          ],
+          "why": "«Took a bus» es coger un autobús."
+        }
+      ],
+      "bank": [
+        "took",
+        "walked",
+        "saw",
+        "ate",
+        "tired"
+      ],
+      "extra": [
+        "drank",
+        "rainy"
+      ],
+      "grammar": "past-simple"
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras en pasado.",
+      "instruction": "Toca las palabras en orden. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Visitamos un castillo antiguo.",
+          "answer": [
+            "We",
+            "visited",
+            "an",
+            "old",
+            "castle"
+          ],
+          "end": ".",
+          "extra": [
+            "visit"
+          ],
+          "why": "«Old» va delante de «castle»."
+        },
+        {
+          "hint": "¿Viste los osos?",
+          "answer": [
+            "Did",
+            "you",
+            "see",
+            "the bears"
+          ],
+          "end": "?",
+          "extra": [
+            "saw"
+          ],
+          "why": "Con «did», el verbo no cambia: «see»."
+        },
+        {
+          "hint": "No comimos helado.",
+          "answer": [
+            "We",
+            "didn't",
+            "eat",
+            "ice cream"
+          ],
+          "end": ".",
+          "extra": [
+            "ate"
+          ],
+          "why": "Con «didn't», el verbo no cambia: «eat»."
+        },
+        {
+          "hint": "El museo era muy grande.",
+          "answer": [
+            "The museum",
+            "was",
+            "very",
+            "big"
+          ],
+          "end": ".",
+          "extra": [
+            "were"
+          ],
+          "why": "Es uno solo: «was»."
+        }
+      ],
+      "grammar": "do-does-did"
+    },
+    {
+      "type": "comprender",
+      "title": "La postal de Sam",
+      "about": "Practicas a buscar información en un texto.",
+      "instruction": "Lee la postal y contesta.",
+      "text": "Hi Grandma!\nYesterday my class went to the aquarium. We saw sharks, turtles and a very funny octopus. My favourite animal was the baby penguin. It was grey, not black and white! After lunch we made paper fish. I made a blue one for you. My friend Ben lost his hat, but the teacher found it on the bus.\nLove, Sam",
+      "items": [
+        {
+          "question": "Where did Sam go?",
+          "options": [
+            "To the beach",
+            "To the aquarium",
+            "To the zoo"
+          ],
+          "answer": "To the aquarium",
+          "why": "«My class went to the aquarium»."
+        },
+        {
+          "question": "What colour was the baby penguin?",
+          "options": [
+            "Grey",
+            "Blue",
+            "Black and white"
+          ],
+          "answer": "Grey",
+          "why": "Era gris: «not black and white»."
+        },
+        {
+          "question": "What did Sam make?",
+          "options": [
+            "A hat",
+            "A paper fish",
+            "A cake"
+          ],
+          "answer": "A paper fish",
+          "why": "«We made paper fish»: peces de papel."
+        },
+        {
+          "question": "Where was Ben's hat?",
+          "options": [
+            "At school",
+            "In the aquarium",
+            "On the bus"
+          ],
+          "answer": "On the bus",
+          "why": "La encontró su profe «on the bus»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Cuéntamelo",
+      "about": "Practicas a contar tu excursión en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hello! Where did you go yesterday?"
+        },
+        {
+          "you": "We went to a farm.",
+          "ask": "Di que fuisteis a una granja.",
+          "must": [
+            "went",
+            "farm"
+          ]
+        },
+        {
+          "app": "Fun! What did you see?"
+        },
+        {
+          "you": "We saw cows and sheep.",
+          "ask": "Di que visteis vacas y ovejas.",
+          "must": [
+            "saw",
+            "cows",
+            "sheep"
+          ]
+        },
+        {
+          "app": "And what did you eat?"
+        },
+        {
+          "you": "I ate a cheese sandwich.",
+          "ask": "Di que comiste un bocadillo de queso.",
+          "must": [
+            "ate",
+            "cheese"
+          ]
+        },
+        {
+          "app": "Yummy! Did you have a good time?"
+        },
+        {
+          "you": "Yes, it was great!",
+          "ask": "Di que sí, que fue genial.",
+          "must": [
+            "great"
+          ]
+        }
+      ],
+      "grammar": "past-simple"
+    }
+  ]
+}

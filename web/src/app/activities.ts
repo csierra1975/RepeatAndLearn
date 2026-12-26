@@ -87,6 +87,8 @@ export interface ActivitySummary extends Omit<ActivityDetails, 'description'> {
   total: number;
 }
 export type ActivityReading = ActivityDetails & { language: string; exercises: Outline[] };
+/** One made by RepeatAndLearn, to add to one's own. */
+export type ReadyActivity = ActivityReading & { name: string };
 
 export interface Marked {
   ok: boolean;
@@ -110,6 +112,9 @@ export class Activities {
   private readonly of = (id: string, ...rest: string[]) => ['/api/activities', id, ...rest].map((part, i) => (i ? encodeURIComponent(part) : part)).join('/');
 
   list = () => firstValueFrom(this.http.get<ActivitySummary[]>('/api/activities'));
+  /** The ready-made ones that have not been added yet. */
+  ready = () => firstValueFrom(this.http.get<ReadyActivity[]>('/api/activities/ready'));
+  addReady = (name: string) => firstValueFrom(this.http.post<{ id: string }>(this.of('ready', name), {}));
   get = (id: string) => firstValueFrom(this.http.get<Activity>(this.of(id)));
   /** What is in a file, without keeping it. */
   read = (content: string) => firstValueFrom(this.http.post<ActivityReading>('/api/activities/read', { content }));

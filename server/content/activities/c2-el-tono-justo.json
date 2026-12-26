@@ -1,0 +1,580 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "El tono justo",
+  "subtitle": "Decir lo mismo a un amigo, a un cliente o a un juez",
+  "description": "Doce ejercicios para reconocer el registro de un texto, cambiarlo y entender lo que se insinúa sin decirlo.",
+  "level": "C2",
+  "language": "en",
+  "color": "rosa",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "De la calle al despacho",
+      "about": "Practicas pares de expresiones con distinto registro.",
+      "instruction": "Une cada expresión informal con su equivalente formal.",
+      "pairs": [
+        [
+          "put off",
+          "postpone"
+        ],
+        [
+          "get in touch with",
+          "contact"
+        ],
+        [
+          "look into",
+          "investigate"
+        ],
+        [
+          "make up for",
+          "compensate for"
+        ],
+        [
+          "go up",
+          "increase"
+        ],
+        [
+          "put up with",
+          "tolerate"
+        ],
+        [
+          "get rid of",
+          "dispose of"
+        ]
+      ],
+      "why": "El inglés formal suele preferir verbos de origen latino, que a un hispanohablante le resultan familiares.",
+      "grammar": "registro"
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Dónde lo leerías?",
+      "about": "Practicas a reconocer el registro de una expresión.",
+      "instruction": "Escucha cada expresión y ponla en su grupo.",
+      "groups": {
+        "Coloquial": [
+          "I'm knackered",
+          "it's a piece of cake",
+          "no worries"
+        ],
+        "Neutro": [
+          "I am very tired",
+          "it is quite easy",
+          "that's all right"
+        ],
+        "Muy formal": [
+          "notwithstanding the above",
+          "the undersigned",
+          "we hereby confirm"
+        ]
+      },
+      "speak": true,
+      "why": "«Hereby», «the undersigned» y «notwithstanding» son propios de contratos y cartas oficiales.",
+      "grammar": "registro"
+    },
+    {
+      "type": "elegir",
+      "title": "La palabra que desentona",
+      "about": "Practicas a elegir según quién habla y a quién.",
+      "instruction": "Elige la opción que encaja con el tono de cada frase.",
+      "items": [
+        {
+          "text": "We regret to inform you that your application has been ___.",
+          "options": [
+            "knocked back",
+            "unsuccessful",
+            "binned"
+          ],
+          "answer": "unsuccessful",
+          "why": "«Unsuccessful» es la fórmula de cortesía en estas cartas."
+        },
+        {
+          "text": "Mate, you ___ see his face when the cake fell!",
+          "options": [
+            "ought to have beheld",
+            "should have seen",
+            "would have been advised to see"
+          ],
+          "answer": "should have seen",
+          "why": "Entre amigos lo natural es «you should have seen»."
+        },
+        {
+          "text": "Should you ___ any further assistance, please do not hesitate to contact us.",
+          "options": [
+            "require",
+            "be after",
+            "want"
+          ],
+          "answer": "require",
+          "why": "«Should you require» pertenece al mismo registro formal."
+        },
+        {
+          "text": "The minister ___ the allegations as \"pure fiction\".",
+          "options": [
+            "pooh-poohed",
+            "dismissed",
+            "binned"
+          ],
+          "answer": "dismissed",
+          "why": "En una noticia, «dismiss… as» es rechazar algo por falto de base."
+        },
+        {
+          "text": "He passed ___ peacefully, surrounded by his family.",
+          "options": [
+            "out",
+            "away",
+            "by"
+          ],
+          "answer": "away",
+          "why": "«Pass away» es el eufemismo de «die»; «pass out» es desmayarse."
+        }
+      ],
+      "grammar": "registro"
+    },
+    {
+      "type": "huecos",
+      "title": "Carta formal: una palabra",
+      "about": "Practicas las fórmulas fijas del inglés escrito.",
+      "instruction": "Escribe una sola palabra en cada hueco.",
+      "items": [
+        {
+          "text": "I am writing with ___ to your letter of 3 May.",
+          "answers": [
+            [
+              "reference",
+              "regard",
+              "respect"
+            ]
+          ],
+          "why": "Las tres son correctas: «with reference / regard / respect to»."
+        },
+        {
+          "text": "We would be grateful ___ you could reply at your earliest convenience.",
+          "answers": [
+            "if"
+          ],
+          "why": "«We would be grateful if you could» es la petición formal por excelencia."
+        },
+        {
+          "text": "Under no circumstances ___ this document be copied.",
+          "answers": [
+            [
+              "should",
+              "may",
+              "must",
+              "can",
+              "shall",
+              "will"
+            ]
+          ],
+          "why": "«Under no circumstances» al principio obliga a invertir el orden."
+        },
+        {
+          "text": "The matter has ___ to our attention only recently.",
+          "answers": [
+            "come"
+          ],
+          "why": "«Come to our attention» es llegar a nuestro conocimiento."
+        },
+        {
+          "text": "Please find ___ a copy of the contract.",
+          "answers": [
+            [
+              "enclosed",
+              "attached"
+            ]
+          ],
+          "why": "«Enclosed» en una carta y «attached» en un correo."
+        }
+      ],
+      "grammar": "registro"
+    },
+    {
+      "type": "huecos",
+      "title": "Transforma la palabra",
+      "about": "Practicas a formar palabras a partir de otra.",
+      "instruction": "Escribe en cada hueco la palabra que se forma con la que va entre paréntesis.",
+      "items": [
+        {
+          "text": "Her reply was polite, but its ___ (cold) surprised everyone.",
+          "answers": [
+            "coldness"
+          ],
+          "why": "De adjetivo a nombre, con -ness."
+        },
+        {
+          "text": "He is ___ (repute) to be the best lawyer in the city.",
+          "answers": [
+            "reputed"
+          ],
+          "why": "«Be reputed to be» es tener fama de."
+        },
+        {
+          "text": "The remark was so ambiguous as to be open to ___ (interpret).",
+          "answers": [
+            [
+              "interpretation",
+              "misinterpretation"
+            ]
+          ],
+          "why": "«Open to interpretation» es que se puede entender de varias maneras."
+        },
+        {
+          "text": "It would be ___ (wise) to sign before reading the small print.",
+          "answers": [
+            "unwise"
+          ],
+          "why": "El sentido pide lo contrario: «unwise», imprudente."
+        },
+        {
+          "text": "Such behaviour is wholly ___ (accept) in a court of law.",
+          "answers": [
+            "unacceptable"
+          ],
+          "why": "«Wholly unacceptable» es una combinación muy frecuente."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Una carta de recomendación",
+      "about": "Practicas a leer lo que no se dice.",
+      "instruction": "Lee la carta y contesta.",
+      "text": "To whom it may concern,\n\nMr Harding worked in our department for eighteen months. He was invariably well dressed and, on the whole, punctual. He has a remarkable confidence in his own judgement, which the views of his colleagues rarely disturbed.\n\nHis reports were, without exception, brief. When a project interested him, he was capable of real energy, and those of us who witnessed it on that occasion will not forget it. He leaves us at his own request, a decision that the whole team was quick to support.\n\nI am confident that he will bring to his next post everything he brought to this one.\n\nYours faithfully,\nHelen Marsh",
+      "items": [
+        {
+          "question": "What is the writer's real opinion of Mr Harding?",
+          "options": [
+            "She admires him.",
+            "She was glad to see him go.",
+            "She hardly knew him."
+          ],
+          "answer": "She was glad to see him go.",
+          "why": "El equipo «was quick to support» su marcha: se alegró."
+        },
+        {
+          "question": "What does the second sentence about his judgement imply?",
+          "options": [
+            "He ignored other people's opinions.",
+            "He made excellent decisions.",
+            "He lacked confidence."
+          ],
+          "answer": "He ignored other people's opinions.",
+          "why": "Las opiniones de los demás «rarely disturbed» su confianza."
+        },
+        {
+          "question": "What does \"on that occasion\" reveal?",
+          "options": [
+            "He was often energetic.",
+            "He showed energy only once.",
+            "The project was a failure."
+          ],
+          "answer": "He showed energy only once.",
+          "why": "«On that occasion», en singular: pasó una vez."
+        },
+        {
+          "question": "Why is the last sentence ironic?",
+          "options": [
+            "He brought very little.",
+            "He is changing profession.",
+            "He took things from the office."
+          ],
+          "answer": "He brought very little.",
+          "why": "Parece un elogio, pero la carta ha dejado claro que aportó poco."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Una negativa muy educada",
+      "about": "Practicas a entender un rechazo que no dice «no».",
+      "instruction": "Escucha el mensaje y contesta. Al terminar podrás leer el texto.",
+      "text": "Thank you so much for sending us your novel. It is certainly long, and there is a great deal in it. Several of us had a look, and one of us very nearly finished it. I do wonder whether the talking horse is strictly necessary, but then I am rather old-fashioned. I am afraid our list is terribly full at the moment, and likely to remain so. Do try elsewhere, and please don't feel you have to let us know how you get on.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What is the speaker's answer?",
+          "options": [
+            "Yes, with changes",
+            "A definite no",
+            "Perhaps next year"
+          ],
+          "answer": "A definite no",
+          "why": "La lista está llena «and likely to remain so»: y así seguirá."
+        },
+        {
+          "question": "What does \"very nearly finished it\" suggest?",
+          "options": [
+            "The novel was hard to get through.",
+            "The reader was very busy.",
+            "The novel was unfinished."
+          ],
+          "answer": "The novel was hard to get through.",
+          "why": "Si nadie lo acabó, es que no enganchaba."
+        },
+        {
+          "question": "What does the last sentence really mean?",
+          "options": [
+            "Keep us informed.",
+            "We would rather not hear from you.",
+            "Good luck with your next book."
+          ],
+          "answer": "We would rather not hear from you.",
+          "why": "«Don't feel you have to» es una forma cortés de decir «mejor no lo hagas»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Fórmulas y sobreentendidos",
+      "about": "Practicas el oído con frases formales y con doble sentido.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "With all due respect, I beg to differ.",
+          "why": "Es una fórmula cortés para llevar la contraria."
+        },
+        {
+          "text": "I would be inclined to think otherwise.",
+          "why": "Una manera muy suave de decir «no estoy de acuerdo»."
+        },
+        {
+          "text": "That is a rather brave decision, if I may say so.",
+          "why": "En boca de un británico, «brave» puede querer decir «imprudente»."
+        },
+        {
+          "text": "Had we been informed, we would have acted accordingly.",
+          "why": "«Had we been informed» equivale a «if we had been informed»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Fuera de tono",
+      "about": "Practicas a detectar lo que rompe el registro de una frase.",
+      "instruction": "Son frases formales. Toca lo que está mal o no encaja y escríbelo bien.",
+      "items": [
+        {
+          "text": "We look forward to hear from you.",
+          "wrong": "hear",
+          "answers": [
+            "hearing"
+          ],
+          "why": "En «look forward to», «to» es preposición: lleva -ing."
+        },
+        {
+          "text": "I would appreciate if you could send me the invoice.",
+          "wrong": "appreciate",
+          "answers": [
+            "appreciate it",
+            "be grateful"
+          ],
+          "why": "«Appreciate» necesita complemento: «I would appreciate it if…»."
+        },
+        {
+          "text": "The committee suggested to postpone the vote.",
+          "wrong": "to postpone",
+          "answers": [
+            "postponing",
+            "that we postpone",
+            "that they postpone",
+            "that they should postpone",
+            "that we should postpone"
+          ],
+          "why": "«Suggest» va con -ing o con «that», nunca con «to»."
+        },
+        {
+          "text": "Hardly had the meeting begun that the alarm went off.",
+          "wrong": "that",
+          "answers": [
+            "when",
+            "before"
+          ],
+          "why": "La pareja es «hardly… when»; «than» va con «no sooner»."
+        }
+      ],
+      "grammar": "registro"
+    },
+    {
+      "type": "transformar",
+      "title": "Súbelo de registro",
+      "about": "Practicas a pasar de lo coloquial a lo formal.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "If you need anything else, just ask.",
+          "key": "SHOULD",
+          "words": [
+            3,
+            3
+          ],
+          "text": "___ anything further, please do not hesitate to ask.",
+          "answers": [
+            "Should you need",
+            "Should you require"
+          ],
+          "why": "«Should you need» es la versión formal de «if you need»."
+        },
+        {
+          "from": "You can't smoke anywhere in the building.",
+          "key": "PERMITTED",
+          "words": [
+            2,
+            3
+          ],
+          "text": "Smoking ___ anywhere in the building.",
+          "answers": [
+            "is not permitted",
+            "isn't permitted"
+          ]
+        },
+        {
+          "from": "We can't give you your money back.",
+          "key": "UNABLE",
+          "words": [
+            3,
+            4
+          ],
+          "text": "We ___ offer you a refund.",
+          "answers": [
+            "are unable to"
+          ],
+          "why": "«We are unable to» suena menos tajante que «we can't»."
+        },
+        {
+          "from": "It's not our fault that the parcel arrived late.",
+          "key": "HELD",
+          "words": [
+            3,
+            4
+          ],
+          "text": "We ___ responsible for the late arrival of the parcel.",
+          "answers": [
+            "cannot be held",
+            "can not be held",
+            "can't be held",
+            "should not be held",
+            "will not be held"
+          ],
+          "why": "«Be held responsible» es que te hagan responsable."
+        }
+      ],
+      "grammar": "registro"
+    },
+    {
+      "type": "transformar",
+      "title": "Con segundas",
+      "about": "Practicas estructuras cultas y modismos.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "He is so stubborn that he never admits a mistake.",
+          "key": "TOO",
+          "words": [
+            3,
+            4
+          ],
+          "text": "He is far ___ admit a mistake.",
+          "answers": [
+            "too stubborn to",
+            "too stubborn to ever"
+          ],
+          "why": "«Too… to» lleva la negación dentro."
+        },
+        {
+          "from": "I had no idea that she was the owner.",
+          "key": "LITTLE",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___ that she was the owner.",
+          "answers": [
+            "Little did I know",
+            "Little did I realise",
+            "Little did I suspect"
+          ],
+          "why": "«Little» al principio obliga a invertir: «did I know»."
+        },
+        {
+          "from": "She didn't say it directly, but she made it clear she was leaving.",
+          "key": "MANY",
+          "words": [
+            3,
+            3
+          ],
+          "text": "She told us, though not in ___, that she was leaving.",
+          "answers": [
+            "so many words"
+          ],
+          "why": "«Not in so many words» es dar a entender sin decirlo."
+        },
+        {
+          "from": "Whatever you do, he will complain.",
+          "key": "MATTER",
+          "words": [
+            4,
+            4
+          ],
+          "text": "He will complain ___ do.",
+          "answers": [
+            "no matter what you"
+          ]
+        }
+      ],
+      "grammar": "anteposicion"
+    },
+    {
+      "type": "hablar",
+      "title": "Tres maneras de decir que no",
+      "about": "Practicas a rechazar algo sin ofender.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "We'd be honoured if you would speak at our annual dinner."
+        },
+        {
+          "you": "I'm deeply flattered, but I'm afraid I have a prior engagement.",
+          "ask": "Di que te sientes muy halagado, pero que por desgracia ya tienes un compromiso. Usa «flattered» y «prior engagement».",
+          "must": [
+            "flattered",
+            "prior engagement"
+          ]
+        },
+        {
+          "app": "What a pity. Might you be persuaded to change your plans?"
+        },
+        {
+          "you": "Much as I would love to, I'm not in a position to do so.",
+          "ask": "Di que, por mucho que te encantaría, no estás en condiciones de hacerlo. Empieza con «Much as…».",
+          "must": [
+            "much as",
+            "position"
+          ]
+        },
+        {
+          "app": "I see. Between you and me, it was the food, wasn't it?"
+        },
+        {
+          "you": "I couldn't possibly comment.",
+          "ask": "Contesta con humor que no puedes hacer comentarios. Usa «possibly».",
+          "must": [
+            "possibly comment"
+          ]
+        },
+        {
+          "app": "Ha! Well, do let me know if anything changes."
+        },
+        {
+          "you": "Rest assured, you'll be the first to know.",
+          "ask": "Dile que no se preocupe, que lo sabrá antes que nadie. Empieza con «Rest assured…».",
+          "must": [
+            "rest assured",
+            "first to know"
+          ]
+        }
+      ],
+      "grammar": "registro"
+    }
+  ]
+}

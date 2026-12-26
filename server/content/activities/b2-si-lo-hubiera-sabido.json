@@ -1,0 +1,471 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Si lo hubiera sabido",
+  "subtitle": "Hablar de lo que pudo ser y de lo que lamentas",
+  "description": "Diez ejercicios sobre decisiones que salieron mal: condicionales del pasado, «wish», «should have» y cómo consolar a alguien.",
+  "level": "B2",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Causa y consecuencia",
+      "about": "Practicas a imaginar un pasado distinto.",
+      "instruction": "Une cada condición con su consecuencia.",
+      "pairs": [
+        [
+          "If I'd set an alarm,",
+          "I wouldn't have overslept."
+        ],
+        [
+          "If we'd booked in advance,",
+          "we'd have got better seats."
+        ],
+        [
+          "If she'd read the contract,",
+          "she would have noticed the extra fees."
+        ],
+        [
+          "If they'd checked the forecast,",
+          "they'd have packed umbrellas."
+        ],
+        [
+          "If he'd saved the file,",
+          "he wouldn't have lost all his work."
+        ]
+      ],
+      "why": "«If I'd» es «if I had», y «we'd have» es «we would have».",
+      "grammar": "cond-tercero"
+    },
+    {
+      "type": "elegir",
+      "title": "Wish, if only y should have",
+      "about": "Practicas distintas maneras de lamentar algo.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I wish I ___ to my sister like that yesterday.",
+          "options": [
+            "didn't speak",
+            "hadn't spoken",
+            "wouldn't speak"
+          ],
+          "answer": "hadn't spoken",
+          "why": "Para lamentar algo pasado, «wish» lleva past perfect."
+        },
+        {
+          "text": "If only we ___ a bigger flat! There is no room for the children.",
+          "options": [
+            "had",
+            "have",
+            "would have"
+          ],
+          "answer": "had",
+          "why": "Es una situación de ahora: «if only» lleva el verbo en pasado."
+        },
+        {
+          "text": "You ___ me. I could have helped you.",
+          "options": [
+            "should tell",
+            "should have told",
+            "must have told"
+          ],
+          "answer": "should have told",
+          "why": "«Should have» más participio: debiste hacerlo y no lo hiciste."
+        },
+        {
+          "text": "I wish you ___ leaving your bike in the hall. It's so annoying!",
+          "options": [
+            "stopped",
+            "had stopped",
+            "would stop"
+          ],
+          "answer": "would stop",
+          "why": "«Wish… would» expresa que te molesta lo que hace otra persona."
+        },
+        {
+          "text": "I regret ___ my old camera. I miss it.",
+          "options": [
+            "to sell",
+            "selling",
+            "sell"
+          ],
+          "answer": "selling",
+          "why": "«Regret» más -ing es arrepentirse de algo hecho."
+        }
+      ],
+      "grammar": "wish"
+    },
+    {
+      "type": "huecos",
+      "title": "La entrevista que perdí",
+      "about": "Practicas a unir ideas en un relato.",
+      "instruction": "Pon cada expresión en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "I had been looking for a job for months, ___ when a design studio called me, I was thrilled. ___, I decided to drive there ___ taking the train. ___ I left an hour early, I got stuck in traffic and arrived forty minutes late. They had already chosen someone else. I still think about it ___ I see a train.",
+          "answers": [
+            "so",
+            "Unfortunately",
+            "instead of",
+            "Even though",
+            "every time"
+          ],
+          "why": "«Even though» va con sujeto y verbo; «despite», con un nombre o con -ing."
+        }
+      ],
+      "bank": [
+        "so",
+        "Unfortunately",
+        "instead of",
+        "Even though",
+        "every time"
+      ],
+      "extra": [
+        "Despite",
+        "unless"
+      ],
+      "grammar": "conectores"
+    },
+    {
+      "type": "huecos",
+      "title": "El verbo en su sitio",
+      "about": "Practicas el tercer condicional y los mixtos.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "If you ___ (tell) me, I would have come to the airport.",
+          "answers": [
+            "had told"
+          ],
+          "why": "La condición del tercer condicional va en past perfect."
+        },
+        {
+          "text": "We ___ (not / miss) the flight if we had left on time.",
+          "answers": [
+            "wouldn't have missed"
+          ],
+          "why": "La consecuencia va con «would have» más participio."
+        },
+        {
+          "text": "If I had studied medicine, I ___ (be) a doctor now.",
+          "answers": [
+            [
+              "would be",
+              "might be",
+              "could be"
+            ]
+          ],
+          "why": "Condición pasada y resultado presente: es un condicional mixto."
+        },
+        {
+          "text": "If she ___ (not / be) so stubborn, she would have apologised by now.",
+          "answers": [
+            [
+              "weren't",
+              "wasn't",
+              "hadn't been"
+            ]
+          ],
+          "why": "Su carácter es algo permanente: «weren't» o «wasn't»."
+        }
+      ],
+      "grammar": "cond-mixtos"
+    },
+    {
+      "type": "comprender",
+      "title": "El correo que no debí enviar",
+      "about": "Practicas a entender lo que se dice y lo que se sugiere.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Three years ago, I wrote a furious email about my boss and, instead of sending it to my best friend, I sent it to my boss. I noticed about two seconds too late. For an hour I considered blaming a virus. In the end, I knocked on her door and told her the truth.\n\nShe didn't shout. She asked me to sit down and explain what was wrong, point by point. Some of it, she said, was unfair. Some of it wasn't. By the end of the month we had changed the way the whole team planned its work.\n\nPeople expect me to say I wish I had never pressed that button. I certainly wish I had chosen kinder words. But if I had sent the email to my friend, he would have agreed with me, and nothing would have changed.",
+      "items": [
+        {
+          "question": "What was the mistake?",
+          "options": [
+            "Sending the email to the wrong person",
+            "Sending an email with a virus",
+            "Forgetting to send the email"
+          ],
+          "answer": "Sending the email to the wrong person",
+          "why": "Era para su mejor amigo y se lo envió a su jefa."
+        },
+        {
+          "question": "What did the writer think of doing at first?",
+          "options": [
+            "Resigning",
+            "Lying about it",
+            "Writing to a friend"
+          ],
+          "answer": "Lying about it",
+          "why": "«I considered blaming a virus»: pensó en echarle la culpa a un virus."
+        },
+        {
+          "question": "How did the boss react?",
+          "options": [
+            "She rejected every criticism.",
+            "She accepted part of the criticism.",
+            "She got angry and shouted."
+          ],
+          "answer": "She accepted part of the criticism.",
+          "why": "Parte era injusta, «some of it wasn't»: otra parte no lo era."
+        },
+        {
+          "question": "What does the writer regret?",
+          "options": [
+            "The tone of the email",
+            "Telling the truth",
+            "The changes in the team"
+          ],
+          "answer": "The tone of the email",
+          "why": "«I wish I had chosen kinder words»: lamenta las palabras, no el resultado."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Lamentaciones",
+      "about": "Practicas a oír las formas cortas del condicional.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I wouldn't have said anything if I'd known.",
+          "why": "«I'd known» es «I had known»."
+        },
+        {
+          "text": "You should have asked me first.",
+          "why": "«Should have» suena casi como «shoulda»."
+        },
+        {
+          "text": "If only we'd taken the earlier train.",
+          "why": "«We'd taken» es «we had taken»."
+        },
+        {
+          "text": "It could have been much worse.",
+          "why": "«Could have been» se dice muy seguido."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Condicionales con fallos",
+      "about": "Practicas errores frecuentes al hablar de un pasado imaginario.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "If I would have known, I would have called you.",
+          "wrong": "would have known",
+          "answers": [
+            "had known"
+          ],
+          "why": "Detrás de «if» no va «would have», sino past perfect."
+        },
+        {
+          "text": "You should have went to the doctor sooner.",
+          "wrong": "went",
+          "answers": [
+            "gone",
+            "been"
+          ],
+          "why": "Detrás de «have» va el participio: «gone»."
+        },
+        {
+          "text": "I regret to tell him my secret last week.",
+          "wrong": "to tell",
+          "answers": [
+            "telling",
+            "having told"
+          ],
+          "why": "«Regret telling» es arrepentirse; «regret to tell» es dar una mala noticia."
+        },
+        {
+          "text": "I wish I can turn back time.",
+          "wrong": "can",
+          "answers": [
+            "could"
+          ],
+          "why": "Detrás de «wish», el verbo va un paso atrás: «could»."
+        }
+      ],
+      "grammar": "cond-tercero"
+    },
+    {
+      "type": "transformar",
+      "title": "De los hechos al «si…»",
+      "about": "Practicas a decir lo mismo con un condicional.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I didn't see the sign, so I got lost.",
+          "key": "IF",
+          "words": [
+            3,
+            5
+          ],
+          "text": "I wouldn't have got lost ___ the sign.",
+          "answers": [
+            "if I had seen",
+            "if I'd seen"
+          ],
+          "why": "Lo que no pasó se imagina al revés: «if I had seen»."
+        },
+        {
+          "from": "He was tired, so he didn't come out with us.",
+          "key": "WOULD",
+          "words": [
+            3,
+            3
+          ],
+          "text": "If he hadn't been tired, he ___ out with us.",
+          "answers": [
+            "would have come"
+          ]
+        },
+        {
+          "from": "We lost the match because our captain was injured.",
+          "key": "BEEN",
+          "words": [
+            2,
+            3
+          ],
+          "text": "If our captain ___ injured, we might have won the match.",
+          "answers": [
+            "hadn't been",
+            "had not been"
+          ]
+        },
+        {
+          "from": "I didn't learn to drive, so now I depend on buses.",
+          "key": "DEPEND",
+          "words": [
+            2,
+            3
+          ],
+          "text": "If I had learnt to drive, I ___ on buses now.",
+          "answers": [
+            "wouldn't depend"
+          ],
+          "why": "El resultado es de ahora: «wouldn't depend», no «wouldn't have depended»."
+        }
+      ],
+      "grammar": "cond-tercero"
+    },
+    {
+      "type": "transformar",
+      "title": "Lo que lamentas",
+      "about": "Practicas «wish», «regret» y «should have».",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I'm sorry I didn't listen to you.",
+          "key": "WISH",
+          "words": [
+            3,
+            4
+          ],
+          "text": "I ___ to you.",
+          "answers": [
+            "wish I had listened",
+            "wish I'd listened"
+          ],
+          "why": "Un pasado que lamentas: «wish» y past perfect."
+        },
+        {
+          "from": "It was a mistake to lend him my car.",
+          "key": "LENT",
+          "words": [
+            3,
+            4
+          ],
+          "text": "I ___ him my car.",
+          "answers": [
+            "shouldn't have lent",
+            "wish I hadn't lent",
+            "regret having lent"
+          ]
+        },
+        {
+          "from": "I'm sorry I moved to such a small town.",
+          "key": "REGRET",
+          "words": [
+            2,
+            3
+          ],
+          "text": "I ___ to such a small town.",
+          "answers": [
+            "regret moving",
+            "regret having moved"
+          ],
+          "why": "«Regret» va seguido de -ing."
+        },
+        {
+          "from": "It's a pity we live so far away.",
+          "key": "LIVE",
+          "words": [
+            2,
+            3
+          ],
+          "text": "I wish we ___ so far away.",
+          "answers": [
+            "didn't live",
+            "did not live"
+          ],
+          "why": "Una situación de ahora: «wish» y pasado simple."
+        }
+      ],
+      "grammar": "wish"
+    },
+    {
+      "type": "hablar",
+      "title": "Consolar a alguien",
+      "about": "Practicas a reaccionar cuando alguien se arrepiente.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "I failed my driving test again. I feel so stupid."
+        },
+        {
+          "you": "Don't be so hard on yourself. It could have happened to anyone.",
+          "ask": "Dile que no sea tan duro consigo mismo, que le podría haber pasado a cualquiera. Usa «could have».",
+          "must": [
+            "could have happened"
+          ]
+        },
+        {
+          "app": "I should have practised more. I only had three lessons."
+        },
+        {
+          "you": "If you'd had more lessons, you would have passed.",
+          "ask": "Dile que, si hubiera dado más clases, habría aprobado.",
+          "must": [
+            "more lessons",
+            "passed"
+          ]
+        },
+        {
+          "app": "Maybe. Have you ever regretted something like that?"
+        },
+        {
+          "you": "Yes, I wish I had studied harder at school.",
+          "ask": "Di que sí, que ojalá hubieras estudiado más en el colegio. Usa «wish».",
+          "must": [
+            "wish",
+            "studied"
+          ]
+        },
+        {
+          "app": "Really? You seem to be doing fine now!"
+        },
+        {
+          "you": "Thanks. I'm sure you'll pass next time.",
+          "ask": "Dale las gracias y dile que seguro que aprueba la próxima vez.",
+          "must": [
+            "pass",
+            "next time"
+          ]
+        }
+      ],
+      "grammar": "wish"
+    }
+  ]
+}
