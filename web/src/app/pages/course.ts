@@ -1,7 +1,8 @@
-import { Component, OnInit, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { Component, ElementRef, OnInit, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, CourseDetail, Courses, Session, StudyCard, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
+import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
 import { KIND_NAMES } from '../levels';
 import { Notebook, Summary } from '../notebook';
@@ -10,17 +11,29 @@ import { TodayReview } from '../today-review';
 
 /** Inside an aprendizaje: what was chosen for it, and the notebook and review of its language. */
 @Component({
-  imports: [LanguagePair, RouterLink, TodayReview],
-  styles: `.title { font-weight: 700; color: inherit; }`,
+  imports: [Icon, LanguagePair, RouterLink, TodayReview],
+  // Everything sits on one card, so what goes inside is told apart by its background.
+  styles: `
+    .title { font-weight: 700; color: inherit; }
+    .course-panel :is(.panel, .entries li) { background: var(--bg); }
+    .head { flex-wrap: nowrap; align-items: flex-start; gap: 8px; }
+    .head h1 { min-width: 0; overflow-wrap: anywhere; }
+    .kind { flex: none; font-size: 1rem; padding: 6px 14px; }
+    .bin { flex: none; width: 44px; padding: 0; color: var(--bad); }
+  `,
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
       <p role="alert" class="error">{{ error() }}</p>
       @if (course(); as current) {
+        <section class="panel stack course-panel">
+        <div class="row between head">
+          <h1>{{ current.title }}</h1>
+          <span class="badge kind">Aprendizaje</span>
+        </div>
         <div class="row between">
           <div>
-            <h1>{{ current.title }}</h1>
-            <p class="hint">Nivel {{ levelName(current.level) }}</p>
+            <p class="hint">{{ session.languageName(current.language) }} · nivel {{ levelName(current.level) }}</p>
             <app-language-pair />
           </div>
           <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
@@ -55,10 +68,10 @@ import { TodayReview } from '../today-review';
             <ul class="books">
               @for (book of part.books; track book.id) {
                 @let far = progressOf(book.id);
-                <li>
+                <li class="course-card">
                   <a class="progress-card" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
                     <span class="row between"><strong>{{ name(book) }}</strong><span class="badge">{{ stateOf(far).name }}</span></span>
-                    <span>{{ book.phraseCount }} frases · {{ levelName(book.level) }}</span>
+                    <span>{{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ levelName(book.level) }}</span>
                     @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
                       <span>{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}</span>
                     }
@@ -71,6 +84,8 @@ import { TodayReview } from '../today-review';
                     </span>
                     @if (book.due) { <strong>{{ book.due }} para repasar hoy</strong> }
                   </a>
+                  <button type="button" class="option edit-course bin" [attr.aria-label]="'Quitar ' + name(book)" title="Quitar del aprendizaje"
+                    (click)="ask(name(book), 'bookIds', [book.id])"><app-icon [path]="icons.trash" /></button>
                 </li>
               } @empty {
                 <li class="hint">{{ part.empty }}</li>
@@ -90,6 +105,8 @@ import { TodayReview } from '../today-review';
                 <div class="grow"><a class="title" [routerLink]="['/actividades', activity.id]" [queryParams]="{ aprendizaje: current.id }">{{ activity.title }}</a>
                   <div class="hint">{{ activity.level }} · {{ activity.done }} de {{ activity.total }} ejercicios hechos</div></div>
                 <span class="badge">{{ activity.done >= activity.total ? 'hecha' : activity.done ? 'en marcha' : 'nueva' }}</span>
+                <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + activity.title" title="Quitar del aprendizaje"
+                  (click)="ask(activity.title, 'activityIds', [activity.id])"><app-icon [path]="icons.trash" /></button>
               </li>
             } @empty {
               <li class="hint">Todavía no hay ninguna.</li>
@@ -107,6 +124,8 @@ import { TodayReview } from '../today-review';
               <li>
                 <div class="grow"><a class="title" [routerLink]="['/fichas', card.id]" [queryParams]="{ aprendizaje: current.id }">{{ card.title }}</a>
                   <div class="hint">{{ card.learned }} de {{ card.total }} palabras</div></div>
+                <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + card.title" title="Quitar del aprendizaje"
+                  (click)="ask(card.title, 'cardIds', [card.id])"><app-icon [path]="icons.trash" /></button>
               </li>
             } @empty {
               <li class="hint">Todavía no hay ninguna.</li>
@@ -125,6 +144,8 @@ import { TodayReview } from '../today-review';
                 <li>
                   <div class="grow"><a class="title" [routerLink]="['/aprendizajes', current.id, 'anadir', 'palabras']" [queryParams]="{ nivel: pack.level }">{{ pack.name }} {{ pack.level }}</a>
                     <div class="hint">{{ pack.learned }} de {{ pack.total }} aprendidos</div></div>
+                  <button type="button" class="option bin" [attr.aria-label]="'Quitar ' + pack.name + ' ' + pack.level" title="Quitar del aprendizaje"
+                    (click)="ask(pack.name + ' ' + pack.level, 'items', keysOf(pack.id))"><app-icon [path]="icons.trash" /></button>
                 </li>
               } @empty {
                 <li class="hint">Todavía no hay ninguna. Añade las de tu nivel de una vez.</li>
@@ -148,8 +169,22 @@ import { TodayReview } from '../today-review';
           <a class="link" [routerLink]="['/aprendizajes', current.id, 'editar']">Cambiar el título o el nivel</a>
           <button type="button" class="link danger" (click)="confirmDelete.showModal()">Borrar el aprendizaje</button>
         </div>
+        </section>
       }
     </div>
+
+    <dialog #confirmTake closedby="any" aria-labelledby="take-title" (close)="taking.set(null)">
+      @if (taking(); as one) {
+        <div class="stack">
+          <h2 id="take-title">¿Seguro que quieres quitar «{{ one.name }}»?</h2>
+          <p>Sale de este aprendizaje. Sigue en la Biblioteca y no se pierde lo que has practicado.</p>
+          <div class="row end">
+            <button type="button" (click)="confirmTake.close()">Cancelar</button>
+            <button type="button" class="primary danger" [disabled]="removing()" (click)="take()">Quitar</button>
+          </div>
+        </div>
+      }
+    </dialog>
 
     <dialog #confirmDelete closedby="any" aria-labelledby="delete-course-title">
       <div class="stack">
@@ -198,6 +233,10 @@ export class CoursePage implements OnInit {
   protected readonly removing = signal(false);
   protected readonly name = bookName;
   protected readonly levelName = levelName;
+  protected readonly icons = ICONS;
+  /** What is about to be taken out, while it is confirmed. */
+  protected readonly taking = signal<{ name: string; part: 'bookIds' | 'activityIds' | 'cardIds' | 'items'; ids: string[] } | null>(null);
+  private readonly takeDialog = viewChild.required<ElementRef<HTMLDialogElement>>('confirmTake');
 
   constructor() {
     // What is due depends on the direction being practised.
@@ -246,6 +285,28 @@ export class CoursePage implements OnInit {
 
   protected progressOf(id: string): BookProgress {
     return this.progress().find((book) => book.id === id) ?? { id, pages: 0, done: 0, mastered: 0 };
+  }
+
+  protected keysOf(pack: string) {
+    return (this.course()?.expressions ?? []).filter((item) => `${item.kind}:${item.level}` === pack).map((item) => item.key);
+  }
+
+  protected ask(name: string, part: 'bookIds' | 'activityIds' | 'cardIds' | 'items', ids: string[]) {
+    this.taking.set({ name, part, ids });
+    this.takeDialog().nativeElement.showModal();
+  }
+
+  protected take() {
+    const one = this.taking();
+    if (!one || this.removing()) return;
+    this.removing.set(true);
+    void this.attempt(async () => {
+      await this.courses.update(this.id(), { [one.part]: this.course()![one.part].filter((id) => !one.ids.includes(id)) });
+      await this.load();
+    }).finally(() => {
+      this.removing.set(false);
+      this.takeDialog().nativeElement.close();
+    });
   }
 
   protected remove() {
