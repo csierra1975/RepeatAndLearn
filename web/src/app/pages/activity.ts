@@ -1,12 +1,13 @@
-import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Activities, Activity, typeOf } from '../activities';
+import { Activities, Activity, ActivityListing, typeOf } from '../activities';
 import { Session, errorMessage } from '../api';
 import { ICONS, Icon } from '../icon';
+import { LibraryAsk } from '../library-ask';
 
 /** An activity: what it is about, its exercises in order and what can be done with it. */
 @Component({
-  imports: [Icon, RouterLink],
+  imports: [Icon, LibraryAsk, RouterLink],
   template: `
     <div class="page act book-page" [attr.data-color]="activity()?.color">
       @if (aprendizaje()) { <a class="button go-back" [routerLink]="['/aprendizajes', aprendizaje()]">Volver al aprendizaje</a> }
@@ -51,9 +52,24 @@ import { ICONS, Icon } from '../icon';
               }
             </ol>
           </section>
+          @if (!one.fromMarket) {
+            <section class="stack" aria-label="En el market">
+              @if (one.listing?.removed) {
+                <p class="notice">Está oculta en el market mientras se revisa.</p>
+              } @else if (one.listing?.published) {
+                <p><span class="badge good">Publicada en el market</span></p>
+                <div class="row">
+                  @if (one.listing?.changed) { <button type="button" class="primary" (click)="publish(one)">Publicar los cambios</button> }
+                  <button type="button" (click)="unpublish(one)">Despublicar</button>
+                </div>
+              } @else {
+                <button type="button" class="start" (click)="publish(one)"><app-icon [path]="icons.market" />Publicar en el market</button>
+              }
+            </section>
+          }
           <footer class="book-actions" role="group" aria-label="Esta actividad">
             @if (!one.fromMarket) { <a class="button" [routerLink]="['/actividades', one.id, 'editar']"><app-icon [path]="icons.edit" />Editar</a> }
-            <a class="button" [href]="download()" download><app-icon [path]="icons.download" />Bajar JSON</a>
+            @if (one.downloadable) { <a class="button" [href]="download()" download><app-icon [path]="icons.download" />Bajar JSON</a> }
             <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />{{ one.fromMarket ? 'Quitar' : 'Borrar' }}</button>
           </footer>
         </article>
@@ -61,8 +77,9 @@ import { ICONS, Icon } from '../icon';
         <dialog #dialog closedby="any" aria-labelledby="delete-title">
           <div class="stack">
             <h2 id="delete-title">{{ one.fromMarket ? '¿Quitar esta actividad?' : '¿Borrar esta actividad?' }}</h2>
-            @if (one.fromMarket) { <p>Sale de «Mías», con lo que has hecho en ella. Sigue en el market, y puedes volver a añadirla.</p> }
+            @if (one.fromMarket) { <p>Sale de «Mías», con lo que has hecho en ella. Si sigue en el market, puedes volver a añadirla.</p> }
             @else { <p>Se borran sus ejercicios y lo que has hecho en ellos. No se puede deshacer.</p> }
+            @if (one.listing?.published) { <p class="hint">Está en el market: desaparecerá de allí. Quien la haya añadido la conserva.</p> }
             <p role="alert" class="error">{{ problem() }}</p>
             <div class="row end">
               <button type="button" (click)="dialog.close()">Cancelar</button>
@@ -71,6 +88,7 @@ import { ICONS, Icon } from '../icon';
           </div>
         </dialog>
       }
+      <app-library-ask />
     </div>
   `,
 })
@@ -78,6 +96,7 @@ export class ActivityPage implements OnInit {
   protected readonly session = inject(Session);
   private readonly activities = inject(Activities);
   private readonly router = inject(Router);
+  private readonly ask = viewChild.required(LibraryAsk);
   readonly id = input.required<string>();
   /** The aprendizaje it was opened from. From the library nothing of what has been done is shown. */
   readonly aprendizaje = input<string>();
@@ -95,6 +114,42 @@ export class ActivityPage implements OnInit {
 
   ngOnInit() {
     this.activities.get(this.id()).then((activity) => this.activity.set(activity), (error) => this.error.set(errorMessage(error)));
+  }
+
+  /** Asks before publishing; without a nick, which is how others see the person, there is that to do first. */
+  protected publish({ title, listing }: Activity) {
+    if (!this.session.profile()?.publicName) {
+      this.ask().ask({
+        title: 'Antes necesitas un nick',
+        text: 'Es como te verán los demás en el market.',
+        yes: 'Poner mi nick',
+        no: 'Cancelar',
+        go: () => this.router.navigate(['/cuenta'], { fragment: 'nick', queryParams: { volver: this.router.url } }),
+      });
+      return;
+    }
+    this.ask().ask({
+      title: listing?.published ? '¿Publicar los cambios?' : `¿Seguro que quieres publicar «${title}»?`,
+      text: listing?.published
+        ? 'En el market se verá como está ahora. Quien ya la haya añadido conserva la que tenía.'
+        : 'Aparecerá en el market con tu nick, y seguirás teniéndola en «Mías». No pongas datos personales.',
+      yes: 'Sí, publicar',
+      go: async () => this.changed((await this.activities.publish(this.id())).listing),
+    });
+  }
+
+  protected unpublish({ title }: Activity) {
+    this.ask().ask({
+      title: `¿Despublicar «${title}»?`,
+      text: 'Dejará de verse en el market. Quien ya la haya añadido la conserva.',
+      yes: 'Despublicar',
+      no: 'Cancelar',
+      go: async () => this.changed((await this.activities.unpublish(this.id())).listing),
+    });
+  }
+
+  private changed(listing: ActivityListing) {
+    this.activity.update((activity) => activity && { ...activity, listing });
   }
 
   protected async again() {

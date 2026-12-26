@@ -9,7 +9,7 @@ const fingerprint = (text: string) => createHash('sha256').update(text).digest('
 
 export type Action =
   | 'block' | 'unblock' | 'admin-on' | 'admin-off'
-  | 'book-hidden' | 'book-shown' | 'book-kept' | 'review-hidden' | 'review-shown' | 'review-kept'
+  | 'book-hidden' | 'book-shown' | 'book-kept' | 'activity-hidden' | 'activity-shown' | 'activity-kept' | 'review-hidden' | 'review-shown' | 'review-kept'
   | 'filter-on' | 'filter-off' | 'assistants-on' | 'assistants-off' | 'max-books' | 'new-account-days';
 
 /** Adds a line to the history of the administration. */
@@ -50,6 +50,33 @@ export async function rememberHidden(tx: Tx, marketId: string, hidden: boolean) 
   ]);
 }
 
+/** JSON with its keys in order, so that the same exercise is always written the same. */
+const stable = (value: unknown): string =>
+  Array.isArray(value) ? `[${value.map(stable).join(',')}]`
+    : value && typeof value === 'object'
+      ? `{${Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, inside]) => `${JSON.stringify(key)}:${stable(inside)}`).join(',')}}`
+      : JSON.stringify(value);
+
+/** An activity seen as a book is, each exercise as a phrase, to know it again when it has been hidden. */
+export const hiddenShape = (title: string, exercises: unknown[]) => ({
+  title, baseLanguage: 'x', content: exercises.map((one) => ({ text: { x: stable(one) } })),
+});
+
+export async function rememberHiddenActivity(tx: Tx, marketId: string, hidden: boolean) {
+  await tx.query('DELETE FROM hidden_books WHERE market_id = $1', [marketId]);
+  if (!hidden) return;
+  const { rows } = await tx.query(
+    'SELECT m.content, u.email FROM market_activities m JOIN users u ON u.id = m.author_id WHERE m.id = $1',
+    [marketId],
+  );
+  if (!rows[0]) return;
+  const { title, exercises } = rows[0].content as { title: string; exercises: { exercise?: unknown; raw?: unknown }[] };
+  const shape = hiddenShape(title, exercises.map((one) => one.exercise ?? one.raw));
+  await tx.query('INSERT INTO hidden_books (market_id, email_hash, title_hash, phrase_hashes) VALUES ($1, $2, $3, $4)', [
+    marketId, fingerprint(rows[0].email), titleKey(title), phraseKeys(shape.content, shape.baseLanguage),
+  ]);
+}
+
 /** The same for a review: who wrote it cannot write another one after deleting the account. */
 export async function rememberHiddenReview(tx: Tx, reviewId: string, hidden: boolean) {
   await tx.query('DELETE FROM hidden_reviews WHERE review_id = $1', [reviewId]);
@@ -77,6 +104,7 @@ export async function needNotHidden(
   tx: Tx,
   userId: string,
   book: { title: string; baseLanguage: string; content: { text: Record<string, string> }[] },
+  refusal = 'Esa lista es como una tuya que está oculta mientras se revisa: no se puede publicar.',
 ) {
   const { rows } = await tx.query(
     `SELECT h.title_hash AS title, h.phrase_hashes AS phrases FROM hidden_books h
@@ -92,5 +120,5 @@ export async function needNotHidden(
     // Adding other phrases, or taking some out, does not make it another book.
     return shared > 0 && shared >= Math.min(3, known.size) && (shared * 2 >= phrases.length || shared * 2 >= known.size);
   });
-  if (same) throw new AppError(403, 'Esa lista es como una tuya que está oculta mientras se revisa: no se puede publicar.');
+  if (same) throw new AppError(403, refusal);
 }
