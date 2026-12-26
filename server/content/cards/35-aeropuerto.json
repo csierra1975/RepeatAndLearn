@@ -1,0 +1,303 @@
+{
+ "id": "aeropuerto",
+ "group": "calle",
+ "title": {
+  "es": "El aeropuerto",
+  "en": "The airport",
+  "fr": "L'aéroport",
+  "de": "Der Flughafen",
+  "nl": "De luchthaven"
+ },
+ "thumb": [
+  20,
+  130,
+  420,
+  273
+ ],
+ "drawings": [
+  {
+   "id": "aeropuerto",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "plane",
+     "text": {
+      "es": "el avión",
+      "en": "plane",
+      "fr": "l'avion",
+      "de": "das Flugzeug",
+      "nl": "het vliegtuig"
+     },
+     "example": {
+      "es": "El avión sale a las diez.",
+      "en": "The plane leaves at ten.",
+      "fr": "L'avion part à dix heures.",
+      "de": "Das Flugzeug fliegt um zehn ab.",
+      "nl": "Het vliegtuig vertrekt om tien uur."
+     },
+     "tag": [
+      190,
+      180
+     ]
+    },
+    {
+     "id": "runway",
+     "text": {
+      "es": "la pista",
+      "en": "runway",
+      "fr": "la piste",
+      "de": "die Landebahn",
+      "nl": "de landingsbaan"
+     },
+     "example": {
+      "es": "El avión está en la pista.",
+      "en": "The plane is on the runway.",
+      "fr": "L'avion est sur la piste.",
+      "de": "Das Flugzeug steht auf der Landebahn.",
+      "nl": "Het vliegtuig staat op de landingsbaan."
+     },
+     "tag": [
+      520,
+      272
+     ]
+    },
+    {
+     "id": "tower",
+     "text": {
+      "es": "la torre de control",
+      "en": "control tower",
+      "fr": "la tour de contrôle",
+      "de": "der Tower",
+      "nl": "de verkeerstoren"
+     },
+     "example": {
+      "es": "Desde la torre de control se ve todo.",
+      "en": "You can see everything from the control tower.",
+      "fr": "De la tour de contrôle, on voit tout.",
+      "de": "Vom Tower aus sieht man alles.",
+      "nl": "Vanuit de verkeerstoren zie je alles."
+     },
+     "tag": [
+      702,
+      188
+     ]
+    },
+    {
+     "id": "screen",
+     "text": {
+      "es": "la pantalla",
+      "en": "screen",
+      "fr": "l'écran",
+      "de": "der Bildschirm",
+      "nl": "het scherm"
+     },
+     "example": {
+      "es": "Mira la hora en la pantalla.",
+      "en": "Check the time on the screen.",
+      "fr": "Regarde l'heure sur l'écran.",
+      "de": "Schau auf den Bildschirm.",
+      "nl": "Kijk op het scherm."
+     },
+     "tag": [
+      498,
+      128
+     ]
+    },
+    {
+     "id": "desk",
+     "text": {
+      "es": "el mostrador",
+      "en": "check-in desk",
+      "fr": "le comptoir",
+      "de": "der Schalter",
+      "nl": "de balie"
+     },
+     "example": {
+      "es": "Hay cola en el mostrador.",
+      "en": "There is a queue at the check-in desk.",
+      "fr": "Il y a la queue au comptoir.",
+      "de": "Am Schalter ist eine Schlange.",
+      "nl": "Er staat een rij bij de balie."
+     },
+     "tag": [
+      112,
+      440
+     ]
+    },
+    {
+     "id": "gate",
+     "text": {
+      "es": "la puerta de embarque",
+      "en": "gate",
+      "fr": "la porte d'embarquement",
+      "de": "das Gate",
+      "nl": "de gate"
+     },
+     "example": {
+      "es": "Vamos a la puerta de embarque.",
+      "en": "We're going to the gate.",
+      "fr": "On va à la porte d'embarquement.",
+      "de": "Wir gehen zum Gate.",
+      "nl": "We gaan naar de gate."
+     },
+     "tag": [
+      698,
+      466
+     ]
+    },
+    {
+     "id": "passenger",
+     "text": {
+      "es": "el pasajero",
+      "en": "passenger",
+      "fr": "le passager",
+      "de": "der Passagier",
+      "nl": "de passagier"
+     },
+     "example": {
+      "es": "El pasajero espera su vuelo.",
+      "en": "The passenger is waiting for his flight.",
+      "fr": "Le passager attend son vol.",
+      "de": "Der Passagier wartet auf seinen Flug.",
+      "nl": "De passagier wacht op zijn vlucht."
+     },
+     "tag": [
+      414,
+      488
+     ]
+    },
+    {
+     "id": "pilot",
+     "text": {
+      "es": "el piloto",
+      "en": "pilot",
+      "fr": "le pilote",
+      "de": "der Pilot",
+      "nl": "de piloot"
+     },
+     "example": {
+      "es": "El piloto lleva gorra.",
+      "en": "The pilot wears a cap.",
+      "fr": "Le pilote porte une casquette.",
+      "de": "Der Pilot trägt eine Mütze.",
+      "nl": "De piloot draagt een pet."
+     },
+     "tag": [
+      590,
+      534
+     ]
+    },
+    {
+     "id": "suitcase",
+     "text": {
+      "es": "la maleta",
+      "en": "suitcase",
+      "fr": "la valise",
+      "de": "der Koffer",
+      "nl": "de koffer"
+     },
+     "example": {
+      "es": "Mi maleta pesa mucho.",
+      "en": "My suitcase is very heavy.",
+      "fr": "Ma valise est très lourde.",
+      "de": "Mein Koffer ist sehr schwer.",
+      "nl": "Mijn koffer is erg zwaar."
+     },
+     "tag": [
+      492,
+      584
+     ]
+    },
+    {
+     "id": "trolley",
+     "text": {
+      "es": "el carrito",
+      "en": "luggage trolley",
+      "fr": "le chariot",
+      "de": "der Gepäckwagen",
+      "nl": "de bagagekar"
+     },
+     "example": {
+      "es": "Pon las bolsas en el carrito.",
+      "en": "Put the bags on the luggage trolley.",
+      "fr": "Mets les sacs sur le chariot.",
+      "de": "Stell die Taschen auf den Gepäckwagen.",
+      "nl": "Zet de tassen op de bagagekar."
+     },
+     "tag": [
+      318,
+      583
+     ]
+    },
+    {
+     "id": "passport",
+     "text": {
+      "es": "el pasaporte",
+      "en": "passport",
+      "fr": "le passeport",
+      "de": "der Reisepass",
+      "nl": "het paspoort"
+     },
+     "example": {
+      "es": "No olvides el pasaporte.",
+      "en": "Don't forget your passport.",
+      "fr": "N'oublie pas ton passeport.",
+      "de": "Vergiss den Reisepass nicht.",
+      "nl": "Vergeet je paspoort niet."
+     },
+     "tag": [
+      62,
+      583
+     ]
+    },
+    {
+     "id": "ticket",
+     "text": {
+      "es": "la tarjeta de embarque",
+      "en": "boarding pass",
+      "fr": "la carte d'embarquement",
+      "de": "die Bordkarte",
+      "nl": "de instapkaart"
+     },
+     "example": {
+      "es": "Enseña la tarjeta de embarque.",
+      "en": "Show your boarding pass.",
+      "fr": "Montre ta carte d'embarquement.",
+      "de": "Zeig deine Bordkarte.",
+      "nl": "Laat je instapkaart zien."
+     },
+     "tag": [
+      182,
+      486
+     ]
+    },
+    {
+     "id": "seats",
+     "text": {
+      "es": "los asientos",
+      "en": "seats",
+      "fr": "les sièges",
+      "de": "die Sitze",
+      "nl": "de stoelen"
+     },
+     "example": {
+      "es": "Los asientos están libres.",
+      "en": "The seats are free.",
+      "fr": "Les sièges sont libres.",
+      "de": "Die Sitze sind frei.",
+      "nl": "De stoelen zijn vrij."
+     },
+     "tag": [
+      728,
+      583
+     ]
+    }
+   ]
+  }
+ ]
+}

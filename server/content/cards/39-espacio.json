@@ -1,0 +1,307 @@
+{
+ "id": "espacio",
+ "group": "naturaleza",
+ "title": {
+  "es": "El espacio",
+  "en": "Space",
+  "fr": "L'espace",
+  "de": "Der Weltraum",
+  "nl": "De ruimte"
+ },
+ "thumb": [
+  190,
+  70,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "espacio",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "sun",
+     "text": {
+      "es": "el Sol",
+      "en": "Sun",
+      "fr": "le Soleil",
+      "de": "die Sonne",
+      "nl": "de zon"
+     },
+     "example": {
+      "es": "El Sol es una estrella.",
+      "en": "The Sun is a star.",
+      "fr": "Le Soleil est une étoile.",
+      "de": "Die Sonne ist ein Stern.",
+      "nl": "De zon is een ster."
+     },
+     "tag": [
+      58,
+      180
+     ]
+    },
+    {
+     "id": "earth",
+     "text": {
+      "es": "la Tierra",
+      "en": "Earth",
+      "fr": "la Terre",
+      "de": "die Erde",
+      "nl": "de aarde"
+     },
+     "example": {
+      "es": "La Tierra gira alrededor del Sol.",
+      "en": "The Earth goes round the Sun.",
+      "fr": "La Terre tourne autour du Soleil.",
+      "de": "Die Erde dreht sich um die Sonne.",
+      "nl": "De aarde draait om de zon."
+     },
+     "tag": [
+      268,
+      250
+     ]
+    },
+    {
+     "id": "moon",
+     "text": {
+      "es": "la Luna",
+      "en": "Moon",
+      "fr": "la Lune",
+      "de": "der Mond",
+      "nl": "de maan"
+     },
+     "example": {
+      "es": "La Luna gira alrededor de la Tierra.",
+      "en": "The Moon goes round the Earth.",
+      "fr": "La Lune tourne autour de la Terre.",
+      "de": "Der Mond dreht sich um die Erde.",
+      "nl": "De maan draait om de aarde."
+     },
+     "tag": [
+      382,
+      140
+     ]
+    },
+    {
+     "id": "planet",
+     "text": {
+      "es": "el planeta",
+      "en": "planet",
+      "fr": "la planète",
+      "de": "der Planet",
+      "nl": "de planeet"
+     },
+     "example": {
+      "es": "Marte es un planeta rojo.",
+      "en": "Mars is a red planet.",
+      "fr": "Mars est une planète rouge.",
+      "de": "Mars ist ein roter Planet.",
+      "nl": "Mars is een rode planeet."
+     },
+     "tag": [
+      474,
+      266
+     ]
+    },
+    {
+     "id": "rings",
+     "text": {
+      "es": "los anillos",
+      "en": "rings",
+      "fr": "les anneaux",
+      "de": "die Ringe",
+      "nl": "de ringen"
+     },
+     "example": {
+      "es": "Saturno tiene anillos.",
+      "en": "Saturn has rings.",
+      "fr": "Saturne a des anneaux.",
+      "de": "Saturn hat Ringe.",
+      "nl": "Saturnus heeft ringen."
+     },
+     "tag": [
+      690,
+      268
+     ],
+     "at": [
+      700,
+      196
+     ]
+    },
+    {
+     "id": "star",
+     "text": {
+      "es": "la estrella",
+      "en": "star",
+      "fr": "l'étoile",
+      "de": "der Stern",
+      "nl": "de ster"
+     },
+     "example": {
+      "es": "Esa estrella brilla mucho.",
+      "en": "That star is very bright.",
+      "fr": "Cette étoile brille beaucoup.",
+      "de": "Der Stern dort leuchtet sehr hell.",
+      "nl": "De ster daar schijnt heel fel."
+     },
+     "tag": [
+      604,
+      92
+     ]
+    },
+    {
+     "id": "rocket",
+     "text": {
+      "es": "el cohete",
+      "en": "rocket",
+      "fr": "la fusée",
+      "de": "die Rakete",
+      "nl": "de raket"
+     },
+     "example": {
+      "es": "El cohete despega a las diez.",
+      "en": "The rocket takes off at ten.",
+      "fr": "La fusée décolle à dix heures.",
+      "de": "Die Rakete startet um zehn.",
+      "nl": "De raket vertrekt om tien uur."
+     },
+     "tag": [
+      146,
+      440
+     ]
+    },
+    {
+     "id": "astronaut",
+     "text": {
+      "es": "la astronauta",
+      "en": "astronaut",
+      "fr": "l'astronaute",
+      "de": "die Astronautin",
+      "nl": "de astronaut"
+     },
+     "example": {
+      "es": "La astronauta flota en el espacio.",
+      "en": "The astronaut floats in space.",
+      "fr": "L'astronaute flotte dans l'espace.",
+      "de": "Die Astronautin schwebt im Weltraum.",
+      "nl": "De astronaut zweeft in de ruimte."
+     },
+     "tag": [
+      338,
+      546
+     ]
+    },
+    {
+     "id": "satellite",
+     "text": {
+      "es": "el satélite",
+      "en": "satellite",
+      "fr": "le satellite",
+      "de": "der Satellit",
+      "nl": "de satelliet"
+     },
+     "example": {
+      "es": "El satélite envía fotos de la Tierra.",
+      "en": "The satellite sends pictures of the Earth.",
+      "fr": "Le satellite envoie des photos de la Terre.",
+      "de": "Der Satellit schickt Fotos von der Erde.",
+      "nl": "De satelliet stuurt foto's van de aarde."
+     },
+     "tag": [
+      524,
+      410
+     ]
+    },
+    {
+     "id": "comet",
+     "text": {
+      "es": "el cometa",
+      "en": "comet",
+      "fr": "la comète",
+      "de": "der Komet",
+      "nl": "de komeet"
+     },
+     "example": {
+      "es": "El cometa tiene una cola larga.",
+      "en": "The comet has a long tail.",
+      "fr": "La comète a une longue queue.",
+      "de": "Der Komet hat einen langen Schweif.",
+      "nl": "De komeet heeft een lange staart."
+     },
+     "tag": [
+      720,
+      404
+     ]
+    },
+    {
+     "id": "galaxy",
+     "text": {
+      "es": "la galaxia",
+      "en": "galaxy",
+      "fr": "la galaxie",
+      "de": "die Galaxie",
+      "nl": "het sterrenstelsel"
+     },
+     "example": {
+      "es": "En una galaxia hay millones de estrellas.",
+      "en": "There are millions of stars in a galaxy.",
+      "fr": "Dans une galaxie, il y a des millions d'étoiles.",
+      "de": "In einer Galaxie gibt es Millionen Sterne.",
+      "nl": "In een sterrenstelsel zijn miljoenen sterren."
+     },
+     "tag": [
+      484,
+      560
+     ]
+    },
+    {
+     "id": "telescope",
+     "text": {
+      "es": "el telescopio",
+      "en": "telescope",
+      "fr": "le télescope",
+      "de": "das Teleskop",
+      "nl": "de telescoop"
+     },
+     "example": {
+      "es": "Con el telescopio vemos la Luna.",
+      "en": "We can see the Moon with the telescope.",
+      "fr": "Avec le télescope, on voit la Lune.",
+      "de": "Mit dem Teleskop sehen wir den Mond.",
+      "nl": "Met de telescoop zien we de maan."
+     },
+     "tag": [
+      700,
+      484
+     ]
+    },
+    {
+     "id": "asteroid",
+     "text": {
+      "es": "el asteroide",
+      "en": "asteroid",
+      "fr": "l'astéroïde",
+      "de": "der Asteroid",
+      "nl": "de asteroïde"
+     },
+     "example": {
+      "es": "Un asteroide es una roca del espacio.",
+      "en": "An asteroid is a rock in space.",
+      "fr": "Un astéroïde est un rocher de l'espace.",
+      "de": "Ein Asteroid ist ein Fels im Weltraum.",
+      "nl": "Een asteroïde is een rots in de ruimte."
+     },
+     "tag": [
+      80,
+      494
+     ]
+    }
+   ]
+  }
+ ]
+}

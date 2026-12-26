@@ -1,0 +1,547 @@
+{
+ "id": "colores-formas",
+ "group": "cole",
+ "title": {
+  "es": "Colores y formas",
+  "en": "Colours and shapes",
+  "fr": "Les couleurs et les formes",
+  "de": "Farben und Formen",
+  "nl": "Kleuren en vormen"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "colores",
+   "title": "Colores",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "red",
+     "text": {
+      "es": "rojo",
+      "en": "red",
+      "fr": "rouge",
+      "de": "rot",
+      "nl": "rood"
+     },
+     "example": {
+      "es": "El tomate es rojo.",
+      "en": "The tomato is red.",
+      "fr": "La tomate, c'est rouge.",
+      "de": "Die Tomate ist rot.",
+      "nl": "De tomaat is rood."
+     },
+     "tag": [
+      100,
+      175
+     ]
+    },
+    {
+     "id": "orange",
+     "text": {
+      "es": "naranja",
+      "en": "orange",
+      "fr": "orange",
+      "de": "orange",
+      "nl": "oranje"
+     },
+     "example": {
+      "es": "La zanahoria es naranja.",
+      "en": "The carrot is orange.",
+      "fr": "La carotte est orange.",
+      "de": "Die Karotte ist orange.",
+      "nl": "De wortel is oranje."
+     },
+     "tag": [
+      300,
+      175
+     ]
+    },
+    {
+     "id": "yellow",
+     "text": {
+      "es": "amarillo",
+      "en": "yellow",
+      "fr": "jaune",
+      "de": "gelb",
+      "nl": "geel"
+     },
+     "example": {
+      "es": "El sol es amarillo.",
+      "en": "The sun is yellow.",
+      "fr": "Le soleil est jaune.",
+      "de": "Die Sonne ist gelb.",
+      "nl": "De zon is geel."
+     },
+     "tag": [
+      500,
+      175
+     ]
+    },
+    {
+     "id": "green",
+     "text": {
+      "es": "verde",
+      "en": "green",
+      "fr": "vert",
+      "de": "grün",
+      "nl": "groen"
+     },
+     "example": {
+      "es": "El árbol es verde.",
+      "en": "The tree is green.",
+      "fr": "L'arbre est vert.",
+      "de": "Der Baum ist grün.",
+      "nl": "De boom is groen."
+     },
+     "tag": [
+      700,
+      175
+     ]
+    },
+    {
+     "id": "lightblue",
+     "text": {
+      "es": "azul claro",
+      "en": "light blue",
+      "fr": "bleu clair",
+      "de": "hellblau",
+      "nl": "lichtblauw"
+     },
+     "example": {
+      "es": "El cielo es azul claro.",
+      "en": "The sky is light blue.",
+      "fr": "Le ciel est bleu clair.",
+      "de": "Der Himmel ist hellblau.",
+      "nl": "De lucht is lichtblauw."
+     },
+     "tag": [
+      100,
+      375
+     ]
+    },
+    {
+     "id": "blue",
+     "text": {
+      "es": "azul",
+      "en": "blue",
+      "fr": "bleu",
+      "de": "blau",
+      "nl": "blauw"
+     },
+     "example": {
+      "es": "Mi pantalón es azul.",
+      "en": "My trousers are blue.",
+      "fr": "Mon pantalon est bleu.",
+      "de": "Meine Hose ist blau.",
+      "nl": "Mijn broek is blauw."
+     },
+     "tag": [
+      300,
+      375
+     ]
+    },
+    {
+     "id": "purple",
+     "text": {
+      "es": "morado",
+      "en": "purple",
+      "fr": "violet",
+      "de": "lila",
+      "nl": "paars"
+     },
+     "example": {
+      "es": "El globo es morado.",
+      "en": "The balloon is purple.",
+      "fr": "Le ballon est violet.",
+      "de": "Der Luftballon ist lila.",
+      "nl": "De ballon is paars."
+     },
+     "tag": [
+      500,
+      375
+     ]
+    },
+    {
+     "id": "pink",
+     "text": {
+      "es": "rosa",
+      "en": "pink",
+      "fr": "rose",
+      "de": "rosa",
+      "nl": "roze"
+     },
+     "example": {
+      "es": "El flamenco es rosa.",
+      "en": "The flamingo is pink.",
+      "fr": "Le flamant est rose.",
+      "de": "Der Flamingo ist rosa.",
+      "nl": "De flamingo is roze."
+     },
+     "tag": [
+      700,
+      375
+     ]
+    },
+    {
+     "id": "brown",
+     "text": {
+      "es": "marrón",
+      "en": "brown",
+      "fr": "marron",
+      "de": "braun",
+      "nl": "bruin"
+     },
+     "example": {
+      "es": "El oso es marrón.",
+      "en": "The bear is brown.",
+      "fr": "L'ours est marron.",
+      "de": "Der Bär ist braun.",
+      "nl": "De beer is bruin."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "black",
+     "text": {
+      "es": "negro",
+      "en": "black",
+      "fr": "noir",
+      "de": "schwarz",
+      "nl": "zwart"
+     },
+     "example": {
+      "es": "Mi gato es negro.",
+      "en": "My cat is black.",
+      "fr": "Mon chat est noir.",
+      "de": "Mein Kater ist schwarz.",
+      "nl": "Mijn kat is zwart."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "grey",
+     "text": {
+      "es": "gris",
+      "en": "grey",
+      "fr": "gris",
+      "de": "grau",
+      "nl": "grijs"
+     },
+     "example": {
+      "es": "El elefante es gris.",
+      "en": "The elephant is grey.",
+      "fr": "L'éléphant est gris.",
+      "de": "Der Elefant ist grau.",
+      "nl": "De olifant is grijs."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "white",
+     "text": {
+      "es": "blanco",
+      "en": "white",
+      "fr": "blanc",
+      "de": "weiß",
+      "nl": "wit"
+     },
+     "example": {
+      "es": "El papel es blanco.",
+      "en": "The paper is white.",
+      "fr": "Le papier est blanc.",
+      "de": "Das Papier ist weiß.",
+      "nl": "Het papier is wit."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  },
+  {
+   "id": "formas",
+   "title": "Formas",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "circle",
+     "text": {
+      "es": "el círculo",
+      "en": "circle",
+      "fr": "le cercle",
+      "de": "der Kreis",
+      "nl": "de cirkel"
+     },
+     "example": {
+      "es": "Dibuja un círculo.",
+      "en": "Draw a circle.",
+      "fr": "Dessine un cercle.",
+      "de": "Zeichne einen Kreis.",
+      "nl": "Teken een cirkel."
+     },
+     "tag": [
+      100,
+      175
+     ]
+    },
+    {
+     "id": "square",
+     "text": {
+      "es": "el cuadrado",
+      "en": "square",
+      "fr": "le carré",
+      "de": "das Quadrat",
+      "nl": "het vierkant"
+     },
+     "example": {
+      "es": "Un cuadrado tiene cuatro lados iguales.",
+      "en": "A square has four equal sides.",
+      "fr": "Un carré a quatre côtés égaux.",
+      "de": "Ein Quadrat hat vier gleiche Seiten.",
+      "nl": "Een vierkant heeft vier gelijke zijden."
+     },
+     "tag": [
+      300,
+      175
+     ]
+    },
+    {
+     "id": "triangle",
+     "text": {
+      "es": "el triángulo",
+      "en": "triangle",
+      "fr": "le triangle",
+      "de": "das Dreieck",
+      "nl": "de driehoek"
+     },
+     "example": {
+      "es": "El triángulo tiene tres lados.",
+      "en": "The triangle has three sides.",
+      "fr": "Le triangle a trois côtés.",
+      "de": "Das Dreieck hat drei Seiten.",
+      "nl": "De driehoek heeft drie zijden."
+     },
+     "tag": [
+      500,
+      175
+     ]
+    },
+    {
+     "id": "rectangle",
+     "text": {
+      "es": "el rectángulo",
+      "en": "rectangle",
+      "fr": "le rectangle",
+      "de": "das Rechteck",
+      "nl": "de rechthoek"
+     },
+     "example": {
+      "es": "La puerta es un rectángulo.",
+      "en": "The door is a rectangle.",
+      "fr": "La porte est un rectangle.",
+      "de": "Die Tür ist ein Rechteck.",
+      "nl": "De deur is een rechthoek."
+     },
+     "tag": [
+      700,
+      175
+     ]
+    },
+    {
+     "id": "oval",
+     "text": {
+      "es": "el óvalo",
+      "en": "oval",
+      "fr": "l'ovale",
+      "de": "das Oval",
+      "nl": "het ovaal"
+     },
+     "example": {
+      "es": "El espejo es un óvalo.",
+      "en": "The mirror is an oval.",
+      "fr": "Le miroir est un ovale.",
+      "de": "Der Spiegel ist ein Oval.",
+      "nl": "De spiegel is een ovaal."
+     },
+     "tag": [
+      100,
+      375
+     ]
+    },
+    {
+     "id": "diamond",
+     "text": {
+      "es": "el rombo",
+      "en": "diamond",
+      "fr": "le losange",
+      "de": "die Raute",
+      "nl": "de ruit"
+     },
+     "example": {
+      "es": "La cometa parece un rombo.",
+      "en": "The kite looks like a diamond.",
+      "fr": "Le cerf-volant ressemble à un losange.",
+      "de": "Der Drachen sieht aus wie eine Raute.",
+      "nl": "De vlieger lijkt op een ruit."
+     },
+     "tag": [
+      300,
+      375
+     ]
+    },
+    {
+     "id": "star",
+     "text": {
+      "es": "la estrella",
+      "en": "star",
+      "fr": "l'étoile",
+      "de": "der Stern",
+      "nl": "de ster"
+     },
+     "example": {
+      "es": "Recorta una estrella de papel.",
+      "en": "Cut out a paper star.",
+      "fr": "Découpe une étoile en papier.",
+      "de": "Schneide einen Stern aus Papier aus.",
+      "nl": "Knip een ster uit papier."
+     },
+     "tag": [
+      500,
+      375
+     ]
+    },
+    {
+     "id": "heart",
+     "text": {
+      "es": "el corazón",
+      "en": "heart",
+      "fr": "le cœur",
+      "de": "das Herz",
+      "nl": "het hart"
+     },
+     "example": {
+      "es": "Me ha dibujado un corazón.",
+      "en": "He has drawn me a heart.",
+      "fr": "Il m'a dessiné un cœur.",
+      "de": "Er hat mir ein Herz gemalt.",
+      "nl": "Hij heeft een hart voor me getekend."
+     },
+     "tag": [
+      700,
+      375
+     ]
+    },
+    {
+     "id": "cube",
+     "text": {
+      "es": "el cubo",
+      "en": "cube",
+      "fr": "le cube",
+      "de": "der Würfel",
+      "nl": "de kubus"
+     },
+     "example": {
+      "es": "El cubo tiene seis caras.",
+      "en": "The cube has six faces.",
+      "fr": "Le cube a six faces.",
+      "de": "Der Würfel hat sechs Flächen.",
+      "nl": "De kubus heeft zes vlakken."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "sphere",
+     "text": {
+      "es": "la esfera",
+      "en": "sphere",
+      "fr": "la sphère",
+      "de": "die Kugel",
+      "nl": "de bol"
+     },
+     "example": {
+      "es": "La Tierra es casi una esfera.",
+      "en": "The Earth is almost a sphere.",
+      "fr": "La Terre est presque une sphère.",
+      "de": "Die Erde ist fast eine Kugel.",
+      "nl": "De aarde is bijna een bol."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "cone",
+     "text": {
+      "es": "el cono",
+      "en": "cone",
+      "fr": "le cône",
+      "de": "der Kegel",
+      "nl": "de kegel"
+     },
+     "example": {
+      "es": "El cucurucho tiene forma de cono.",
+      "en": "An ice cream cornet is shaped like a cone.",
+      "fr": "Le cornet a la forme d'un cône.",
+      "de": "Die Eistüte hat die Form von einem Kegel.",
+      "nl": "Een ijshoorntje heeft de vorm van een kegel."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "cylinder",
+     "text": {
+      "es": "el cilindro",
+      "en": "cylinder",
+      "fr": "le cylindre",
+      "de": "der Zylinder",
+      "nl": "de cilinder"
+     },
+     "example": {
+      "es": "Una lata es un cilindro.",
+      "en": "A tin is a cylinder.",
+      "fr": "Une boîte de conserve est un cylindre.",
+      "de": "Eine Dose ist ein Zylinder.",
+      "nl": "Een blik is een cilinder."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

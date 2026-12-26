@@ -19,6 +19,7 @@ import { learningRoutes } from './learnings.js';
 import { loadSituations } from './situations.js';
 import { practiceRoutes } from './practice.js';
 import { progressRoutes } from './progress.js';
+import { cardRoutes } from './cards.js';
 import { conversationRoutes, type Dialogue } from './conversations.js';
 import type { BookVariations } from './variations.js';
 import { loadWritten } from './written.js';
@@ -122,6 +123,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   conversationRoutes(app, db, speech, await written<Dialogue[]>('conversations'));
   notebookRoutes(app, db, { speech, translator, dictionary, describeItem: describeItem ?? grammarItem });
   grammarRoutes(app, speech);
+  cardRoutes(app, db, speech);
   transcriptionRoutes(app, speech);
   app.get<{ Querystring: { text: string; lang: Target } }>(
     '/api/grammar/match',

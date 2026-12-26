@@ -1,0 +1,1277 @@
+{
+ "id": "cuerpo",
+ "group": "yo",
+ "title": {
+  "es": "El cuerpo humano",
+  "en": "The human body",
+  "fr": "Le corps humain",
+  "de": "Der menschliche Körper",
+  "nl": "Het menselijk lichaam"
+ },
+ "thumb": [
+  -170,
+  -30,
+  340,
+  221
+ ],
+ "drawings": [
+  {
+   "id": "cuerpo-partes",
+   "title": "Partes",
+   "box": [
+    -500,
+    -22,
+    1000,
+    896
+   ],
+   "words": [
+    {
+     "id": "hair",
+     "text": {
+      "es": "el pelo",
+      "en": "hair",
+      "fr": "les cheveux",
+      "de": "die Haare",
+      "nl": "het haar"
+     },
+     "example": {
+      "es": "Tengo el pelo corto.",
+      "en": "I have short hair.",
+      "fr": "J'ai les cheveux courts.",
+      "de": "Ich habe kurze Haare.",
+      "nl": "Ik heb kort haar."
+     },
+     "tag": [
+      -246,
+      20
+     ],
+     "side": "L",
+     "at": [
+      -30,
+      8
+     ]
+    },
+    {
+     "id": "eye",
+     "text": {
+      "es": "el ojo",
+      "en": "eye",
+      "fr": "l'œil",
+      "de": "das Auge",
+      "nl": "het oog"
+     },
+     "example": {
+      "es": "Cierra un ojo.",
+      "en": "Close one eye.",
+      "fr": "Ferme un œil.",
+      "de": "Mach ein Auge zu.",
+      "nl": "Doe één oog dicht."
+     },
+     "tag": [
+      -246,
+      72
+     ],
+     "side": "L",
+     "at": [
+      -22,
+      82
+     ]
+    },
+    {
+     "id": "nose",
+     "text": {
+      "es": "la nariz",
+      "en": "nose",
+      "fr": "le nez",
+      "de": "die Nase",
+      "nl": "de neus"
+     },
+     "example": {
+      "es": "Me pica la nariz.",
+      "en": "My nose is itchy.",
+      "fr": "J'ai le nez qui gratte.",
+      "de": "Meine Nase juckt.",
+      "nl": "Mijn neus jeukt."
+     },
+     "tag": [
+      -246,
+      124
+     ],
+     "side": "L",
+     "at": [
+      -5,
+      102
+     ]
+    },
+    {
+     "id": "neck",
+     "text": {
+      "es": "el cuello",
+      "en": "neck",
+      "fr": "le cou",
+      "de": "der Hals",
+      "nl": "de nek"
+     },
+     "example": {
+      "es": "La jirafa tiene el cuello largo.",
+      "en": "The giraffe has a long neck.",
+      "fr": "La girafe a un long cou.",
+      "de": "Die Giraffe hat einen langen Hals.",
+      "nl": "De giraf heeft een lange nek."
+     },
+     "tag": [
+      -246,
+      178
+     ],
+     "side": "L",
+     "at": [
+      -16,
+      160
+     ]
+    },
+    {
+     "id": "arm",
+     "text": {
+      "es": "el brazo",
+      "en": "arm",
+      "fr": "le bras",
+      "de": "der Arm",
+      "nl": "de arm"
+     },
+     "example": {
+      "es": "Levanta el brazo.",
+      "en": "Raise your arm.",
+      "fr": "Lève le bras.",
+      "de": "Heb den Arm.",
+      "nl": "Til je arm op."
+     },
+     "tag": [
+      -246,
+      312
+     ],
+     "side": "L",
+     "at": [
+      -124,
+      312
+     ]
+    },
+    {
+     "id": "hand",
+     "text": {
+      "es": "la mano",
+      "en": "hand",
+      "fr": "la main",
+      "de": "die Hand",
+      "nl": "de hand"
+     },
+     "example": {
+      "es": "Dame la mano.",
+      "en": "Give me your hand.",
+      "fr": "Donne-moi la main.",
+      "de": "Gib mir die Hand.",
+      "nl": "Geef me je hand."
+     },
+     "tag": [
+      -246,
+      440
+     ],
+     "side": "L",
+     "at": [
+      -186,
+      478
+     ]
+    },
+    {
+     "id": "leg",
+     "text": {
+      "es": "la pierna",
+      "en": "leg",
+      "fr": "la jambe",
+      "de": "das Bein",
+      "nl": "het been"
+     },
+     "example": {
+      "es": "Se ha roto la pierna.",
+      "en": "She has broken her leg.",
+      "fr": "Elle s'est cassé la jambe.",
+      "de": "Sie hat sich das Bein gebrochen.",
+      "nl": "Ze heeft haar been gebroken."
+     },
+     "tag": [
+      -246,
+      690
+     ],
+     "side": "L",
+     "at": [
+      -60,
+      690
+     ]
+    },
+    {
+     "id": "toes",
+     "text": {
+      "es": "los dedos del pie",
+      "en": "toes",
+      "fr": "les orteils",
+      "de": "die Zehen",
+      "nl": "de tenen"
+     },
+     "example": {
+      "es": "Tengo los dedos del pie fríos.",
+      "en": "My toes are cold.",
+      "fr": "J'ai froid aux orteils.",
+      "de": "Meine Zehen sind kalt.",
+      "nl": "Mijn tenen zijn koud."
+     },
+     "tag": [
+      -246,
+      846
+     ],
+     "side": "L",
+     "at": [
+      -62,
+      848
+     ]
+    },
+    {
+     "id": "head",
+     "text": {
+      "es": "la cabeza",
+      "en": "head",
+      "fr": "la tête",
+      "de": "der Kopf",
+      "nl": "het hoofd"
+     },
+     "example": {
+      "es": "Me duele la cabeza.",
+      "en": "My head hurts.",
+      "fr": "J'ai mal à la tête.",
+      "de": "Mein Kopf tut weh.",
+      "nl": "Mijn hoofd doet pijn."
+     },
+     "tag": [
+      246,
+      20
+     ],
+     "side": "R",
+     "at": [
+      34,
+      14
+     ]
+    },
+    {
+     "id": "ear",
+     "text": {
+      "es": "la oreja",
+      "en": "ear",
+      "fr": "l'oreille",
+      "de": "das Ohr",
+      "nl": "het oor"
+     },
+     "example": {
+      "es": "El conejo mueve una oreja.",
+      "en": "The rabbit moves one ear.",
+      "fr": "Le lapin bouge une oreille.",
+      "de": "Das Kaninchen bewegt ein Ohr.",
+      "nl": "Het konijn beweegt één oor."
+     },
+     "tag": [
+      246,
+      72
+     ],
+     "side": "R",
+     "at": [
+      59,
+      86
+     ]
+    },
+    {
+     "id": "mouth",
+     "text": {
+      "es": "la boca",
+      "en": "mouth",
+      "fr": "la bouche",
+      "de": "der Mund",
+      "nl": "de mond"
+     },
+     "example": {
+      "es": "Abre la boca.",
+      "en": "Open your mouth.",
+      "fr": "Ouvre la bouche.",
+      "de": "Mach den Mund auf.",
+      "nl": "Doe je mond open."
+     },
+     "tag": [
+      246,
+      124
+     ],
+     "side": "R",
+     "at": [
+      12,
+      121
+     ]
+    },
+    {
+     "id": "shoulder",
+     "text": {
+      "es": "el hombro",
+      "en": "shoulder",
+      "fr": "l'épaule",
+      "de": "die Schulter",
+      "nl": "de schouder"
+     },
+     "example": {
+      "es": "Lleva la mochila al hombro.",
+      "en": "He carries the bag on his shoulder.",
+      "fr": "Il porte le sac sur l'épaule.",
+      "de": "Er trägt die Tasche über der Schulter.",
+      "nl": "Hij draagt de tas over zijn schouder."
+     },
+     "tag": [
+      246,
+      178
+     ],
+     "side": "R",
+     "at": [
+      108,
+      196
+     ]
+    },
+    {
+     "id": "chest",
+     "text": {
+      "es": "el pecho",
+      "en": "chest",
+      "fr": "la poitrine",
+      "de": "die Brust",
+      "nl": "de borst"
+     },
+     "example": {
+      "es": "Pon la mano en el pecho.",
+      "en": "Put your hand on your chest.",
+      "fr": "Mets la main sur la poitrine.",
+      "de": "Leg die Hand auf die Brust.",
+      "nl": "Leg je hand op je borst."
+     },
+     "tag": [
+      246,
+      240
+     ],
+     "side": "R",
+     "at": [
+      44,
+      262
+     ]
+    },
+    {
+     "id": "elbow",
+     "text": {
+      "es": "el codo",
+      "en": "elbow",
+      "fr": "le coude",
+      "de": "der Ellbogen",
+      "nl": "de elleboog"
+     },
+     "example": {
+      "es": "Dobla el codo.",
+      "en": "Bend your elbow.",
+      "fr": "Plie le coude.",
+      "de": "Beug den Ellbogen.",
+      "nl": "Buig je elleboog."
+     },
+     "tag": [
+      246,
+      320
+     ],
+     "side": "R",
+     "at": [
+      133,
+      334
+     ]
+    },
+    {
+     "id": "stomach",
+     "text": {
+      "es": "la barriga",
+      "en": "stomach",
+      "fr": "le ventre",
+      "de": "der Bauch",
+      "nl": "de buik"
+     },
+     "example": {
+      "es": "Me duele la barriga.",
+      "en": "My stomach hurts.",
+      "fr": "J'ai mal au ventre.",
+      "de": "Mein Bauch tut weh.",
+      "nl": "Mijn buik doet pijn."
+     },
+     "tag": [
+      246,
+      386
+     ],
+     "side": "R",
+     "at": [
+      36,
+      384
+     ]
+    },
+    {
+     "id": "fingers",
+     "text": {
+      "es": "los dedos de la mano",
+      "en": "fingers",
+      "fr": "les doigts",
+      "de": "die Finger",
+      "nl": "de vingers"
+     },
+     "example": {
+      "es": "Cuenta con los dedos.",
+      "en": "Count on your fingers.",
+      "fr": "Compte sur tes doigts.",
+      "de": "Zähl mit den Fingern.",
+      "nl": "Tel op je vingers."
+     },
+     "tag": [
+      246,
+      560
+     ],
+     "side": "R",
+     "at": [
+      203,
+      530
+     ]
+    },
+    {
+     "id": "knee",
+     "text": {
+      "es": "la rodilla",
+      "en": "knee",
+      "fr": "le genou",
+      "de": "das Knie",
+      "nl": "de knie"
+     },
+     "example": {
+      "es": "Me he hecho daño en la rodilla.",
+      "en": "I hurt my knee.",
+      "fr": "Je me suis fait mal au genou.",
+      "de": "Ich habe mir am Knie wehgetan.",
+      "nl": "Ik heb mijn knie bezeerd."
+     },
+     "tag": [
+      246,
+      628
+     ],
+     "side": "R",
+     "at": [
+      46,
+      628
+     ]
+    },
+    {
+     "id": "foot",
+     "text": {
+      "es": "el pie",
+      "en": "foot",
+      "fr": "le pied",
+      "de": "der Fuß",
+      "nl": "de voet"
+     },
+     "example": {
+      "es": "Salta con un pie.",
+      "en": "Hop on one foot.",
+      "fr": "Saute sur un pied.",
+      "de": "Hüpf auf einem Fuß.",
+      "nl": "Spring op één voet."
+     },
+     "tag": [
+      246,
+      800
+     ],
+     "side": "R",
+     "at": [
+      46,
+      818
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuerpo-huesos",
+   "title": "Huesos",
+   "box": [
+    -500,
+    -22,
+    1000,
+    896
+   ],
+   "words": [
+    {
+     "id": "skull",
+     "text": {
+      "es": "el cráneo",
+      "en": "skull",
+      "fr": "le crâne",
+      "de": "der Schädel",
+      "nl": "de schedel"
+     },
+     "example": {
+      "es": "El cráneo protege el cerebro.",
+      "en": "The skull protects the brain.",
+      "fr": "Le crâne protège le cerveau.",
+      "de": "Der Schädel schützt das Gehirn.",
+      "nl": "De schedel beschermt de hersenen."
+     },
+     "tag": [
+      -246,
+      30
+     ],
+     "side": "L",
+     "at": [
+      -30,
+      40
+     ]
+    },
+    {
+     "id": "jaw",
+     "text": {
+      "es": "la mandíbula",
+      "en": "jaw",
+      "fr": "la mâchoire",
+      "de": "der Kiefer",
+      "nl": "de kaak"
+     },
+     "example": {
+      "es": "Movemos la mandíbula al masticar.",
+      "en": "We move our jaw when we chew.",
+      "fr": "On bouge la mâchoire pour mâcher.",
+      "de": "Beim Kauen bewegen wir den Kiefer.",
+      "nl": "We bewegen onze kaak als we kauwen."
+     },
+     "tag": [
+      -246,
+      112
+     ],
+     "side": "L",
+     "at": [
+      -30,
+      134
+     ]
+    },
+    {
+     "id": "collarbone",
+     "text": {
+      "es": "la clavícula",
+      "en": "collarbone",
+      "fr": "la clavicule",
+      "de": "das Schlüsselbein",
+      "nl": "het sleutelbeen"
+     },
+     "example": {
+      "es": "Se rompió la clavícula al caerse.",
+      "en": "He broke his collarbone when he fell.",
+      "fr": "Il s'est cassé la clavicule en tombant.",
+      "de": "Er hat sich beim Sturz das Schlüsselbein gebrochen.",
+      "nl": "Hij brak zijn sleutelbeen toen hij viel."
+     },
+     "tag": [
+      -246,
+      172
+     ],
+     "side": "L",
+     "at": [
+      -50,
+      198
+     ]
+    },
+    {
+     "id": "shoulder-blade",
+     "text": {
+      "es": "el omóplato",
+      "en": "shoulder blade",
+      "fr": "l'omoplate",
+      "de": "das Schulterblatt",
+      "nl": "het schouderblad"
+     },
+     "example": {
+      "es": "El omóplato es un hueso plano.",
+      "en": "The shoulder blade is a flat bone.",
+      "fr": "L'omoplate est un os plat.",
+      "de": "Das Schulterblatt ist ein flacher Knochen.",
+      "nl": "Het schouderblad is een plat bot."
+     },
+     "tag": [
+      -246,
+      232
+     ],
+     "side": "L",
+     "at": [
+      -84,
+      232
+     ]
+    },
+    {
+     "id": "humerus",
+     "text": {
+      "es": "el húmero",
+      "en": "humerus",
+      "fr": "l'humérus",
+      "de": "der Oberarmknochen",
+      "nl": "het opperarmbeen"
+     },
+     "example": {
+      "es": "El húmero está en el brazo.",
+      "en": "The humerus is in the upper arm.",
+      "fr": "L'humérus est dans le bras.",
+      "de": "Der Oberarmknochen ist im Oberarm.",
+      "nl": "Het opperarmbeen zit in de bovenarm."
+     },
+     "tag": [
+      -246,
+      292
+     ],
+     "side": "L",
+     "at": [
+      -117,
+      282
+     ]
+    },
+    {
+     "id": "spine",
+     "text": {
+      "es": "la columna",
+      "en": "spine",
+      "fr": "la colonne vertébrale",
+      "de": "die Wirbelsäule",
+      "nl": "de ruggengraat"
+     },
+     "example": {
+      "es": "La columna sostiene el cuerpo.",
+      "en": "The spine holds up the body.",
+      "fr": "La colonne vertébrale soutient le corps.",
+      "de": "Die Wirbelsäule stützt den Körper.",
+      "nl": "De ruggengraat ondersteunt het lichaam."
+     },
+     "tag": [
+      -246,
+      366
+     ],
+     "side": "L",
+     "at": [
+      -12,
+      388
+     ]
+    },
+    {
+     "id": "pelvis",
+     "text": {
+      "es": "la pelvis",
+      "en": "pelvis",
+      "fr": "le bassin",
+      "de": "das Becken",
+      "nl": "het bekken"
+     },
+     "example": {
+      "es": "La pelvis une la columna con las piernas.",
+      "en": "The pelvis joins the spine to the legs.",
+      "fr": "Le bassin relie la colonne aux jambes.",
+      "de": "Das Becken verbindet die Wirbelsäule mit den Beinen.",
+      "nl": "Het bekken verbindt de ruggengraat met de benen."
+     },
+     "tag": [
+      -246,
+      440
+     ],
+     "side": "L",
+     "at": [
+      -62,
+      430
+     ]
+    },
+    {
+     "id": "femur",
+     "text": {
+      "es": "el fémur",
+      "en": "femur",
+      "fr": "le fémur",
+      "de": "der Oberschenkelknochen",
+      "nl": "het dijbeen"
+     },
+     "example": {
+      "es": "El fémur es el hueso más largo.",
+      "en": "The femur is the longest bone.",
+      "fr": "Le fémur est l'os le plus long.",
+      "de": "Der Oberschenkelknochen ist der längste Knochen.",
+      "nl": "Het dijbeen is het langste bot."
+     },
+     "tag": [
+      -246,
+      570
+     ],
+     "side": "L",
+     "at": [
+      -60,
+      550
+     ]
+    },
+    {
+     "id": "fibula",
+     "text": {
+      "es": "el peroné",
+      "en": "fibula",
+      "fr": "le péroné",
+      "de": "das Wadenbein",
+      "nl": "het kuitbeen"
+     },
+     "example": {
+      "es": "El peroné es muy fino.",
+      "en": "The fibula is very thin.",
+      "fr": "Le péroné est très fin.",
+      "de": "Das Wadenbein ist sehr dünn.",
+      "nl": "Het kuitbeen is heel dun."
+     },
+     "tag": [
+      -246,
+      700
+     ],
+     "side": "L",
+     "at": [
+      -57,
+      700
+     ]
+    },
+    {
+     "id": "breastbone",
+     "text": {
+      "es": "el esternón",
+      "en": "breastbone",
+      "fr": "le sternum",
+      "de": "das Brustbein",
+      "nl": "het borstbeen"
+     },
+     "example": {
+      "es": "El esternón está en el centro del pecho.",
+      "en": "The breastbone is in the middle of the chest.",
+      "fr": "Le sternum est au milieu de la poitrine.",
+      "de": "Das Brustbein ist in der Mitte der Brust.",
+      "nl": "Het borstbeen zit midden in de borst."
+     },
+     "tag": [
+      246,
+      190
+     ],
+     "side": "R",
+     "at": [
+      4,
+      250
+     ]
+    },
+    {
+     "id": "ribs",
+     "text": {
+      "es": "las costillas",
+      "en": "ribs",
+      "fr": "les côtes",
+      "de": "die Rippen",
+      "nl": "de ribben"
+     },
+     "example": {
+      "es": "Las costillas protegen los pulmones.",
+      "en": "The ribs protect the lungs.",
+      "fr": "Les côtes protègent les poumons.",
+      "de": "Die Rippen schützen die Lunge.",
+      "nl": "De ribben beschermen de longen."
+     },
+     "tag": [
+      246,
+      262
+     ],
+     "side": "R",
+     "at": [
+      66,
+      296
+     ]
+    },
+    {
+     "id": "ulna",
+     "text": {
+      "es": "el cúbito",
+      "en": "ulna",
+      "fr": "le cubitus",
+      "de": "die Elle",
+      "nl": "de ellepijp"
+     },
+     "example": {
+      "es": "El cúbito llega hasta el codo.",
+      "en": "The ulna reaches the elbow.",
+      "fr": "Le cubitus va jusqu'au coude.",
+      "de": "Die Elle reicht bis zum Ellbogen.",
+      "nl": "De ellepijp loopt tot de elleboog."
+     },
+     "tag": [
+      246,
+      340
+     ],
+     "side": "R",
+     "at": [
+      146,
+      388
+     ]
+    },
+    {
+     "id": "radius",
+     "text": {
+      "es": "el radio",
+      "en": "radius",
+      "fr": "le radius",
+      "de": "die Speiche",
+      "nl": "het spaakbeen"
+     },
+     "example": {
+      "es": "El radio está en el lado del pulgar.",
+      "en": "The radius is on the thumb side.",
+      "fr": "Le radius est du côté du pouce.",
+      "de": "Die Speiche ist auf der Daumenseite.",
+      "nl": "Het spaakbeen zit aan de kant van de duim."
+     },
+     "tag": [
+      246,
+      410
+     ],
+     "side": "R",
+     "at": [
+      166,
+      408
+     ]
+    },
+    {
+     "id": "hand-bones",
+     "text": {
+      "es": "los huesos de la mano",
+      "en": "hand bones",
+      "fr": "les os de la main",
+      "de": "die Handknochen",
+      "nl": "de handbotten"
+     },
+     "example": {
+      "es": "Hay 27 huesos de la mano.",
+      "en": "There are 27 hand bones.",
+      "fr": "Il y a 27 os de la main.",
+      "de": "Es gibt 27 Handknochen.",
+      "nl": "Er zijn 27 handbotten."
+     },
+     "tag": [
+      246,
+      540
+     ],
+     "side": "R",
+     "at": [
+      196,
+      508
+     ]
+    },
+    {
+     "id": "kneecap",
+     "text": {
+      "es": "la rótula",
+      "en": "kneecap",
+      "fr": "la rotule",
+      "de": "die Kniescheibe",
+      "nl": "de knieschijf"
+     },
+     "example": {
+      "es": "La rótula protege la rodilla.",
+      "en": "The kneecap protects the knee.",
+      "fr": "La rotule protège le genou.",
+      "de": "Die Kniescheibe schützt das Knie.",
+      "nl": "De knieschijf beschermt de knie."
+     },
+     "tag": [
+      246,
+      625
+     ],
+     "side": "R",
+     "at": [
+      46,
+      625
+     ]
+    },
+    {
+     "id": "tibia",
+     "text": {
+      "es": "la tibia",
+      "en": "shin bone",
+      "fr": "le tibia",
+      "de": "das Schienbein",
+      "nl": "het scheenbeen"
+     },
+     "example": {
+      "es": "Me di un golpe en la tibia.",
+      "en": "I hit my shin bone.",
+      "fr": "Je me suis cogné le tibia.",
+      "de": "Ich habe mir das Schienbein gestoßen.",
+      "nl": "Ik heb mijn scheenbeen gestoten."
+     },
+     "tag": [
+      246,
+      710
+     ],
+     "side": "R",
+     "at": [
+      39,
+      710
+     ]
+    },
+    {
+     "id": "foot-bones",
+     "text": {
+      "es": "los huesos del pie",
+      "en": "foot bones",
+      "fr": "les os du pied",
+      "de": "die Fußknochen",
+      "nl": "de voetbotten"
+     },
+     "example": {
+      "es": "Los huesos del pie son pequeños.",
+      "en": "The foot bones are small.",
+      "fr": "Les os du pied sont petits.",
+      "de": "Die Fußknochen sind klein.",
+      "nl": "De voetbotten zijn klein."
+     },
+     "tag": [
+      246,
+      820
+     ],
+     "side": "R",
+     "at": [
+      50,
+      832
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cuerpo-musculos",
+   "title": "Músculos",
+   "box": [
+    -500,
+    -22,
+    1000,
+    896
+   ],
+   "words": [
+    {
+     "id": "trapezius",
+     "text": {
+      "es": "el trapecio",
+      "en": "trapezius",
+      "fr": "le trapèze",
+      "de": "der Kapuzenmuskel",
+      "nl": "de monnikskapspier"
+     },
+     "example": {
+      "es": "El trapecio mueve los hombros.",
+      "en": "The trapezius moves the shoulders.",
+      "fr": "Le trapèze fait bouger les épaules.",
+      "de": "Der Kapuzenmuskel bewegt die Schultern.",
+      "nl": "De monnikskapspier beweegt de schouders."
+     },
+     "tag": [
+      -246,
+      170
+     ],
+     "side": "L",
+     "at": [
+      -58,
+      190
+     ]
+    },
+    {
+     "id": "biceps",
+     "text": {
+      "es": "el bíceps",
+      "en": "biceps",
+      "fr": "le biceps",
+      "de": "der Bizeps",
+      "nl": "de biceps"
+     },
+     "example": {
+      "es": "El bíceps dobla el brazo.",
+      "en": "The biceps bends the arm.",
+      "fr": "Le biceps plie le bras.",
+      "de": "Der Bizeps beugt den Arm.",
+      "nl": "De biceps buigt de arm."
+     },
+     "tag": [
+      -246,
+      290
+     ],
+     "side": "L",
+     "at": [
+      -114,
+      296
+     ]
+    },
+    {
+     "id": "abdominals",
+     "text": {
+      "es": "los abdominales",
+      "en": "abdominals",
+      "fr": "les abdominaux",
+      "de": "die Bauchmuskeln",
+      "nl": "de buikspieren"
+     },
+     "example": {
+      "es": "Entreno los abdominales.",
+      "en": "I train my abdominals.",
+      "fr": "Je muscle mes abdominaux.",
+      "de": "Ich trainiere meine Bauchmuskeln.",
+      "nl": "Ik train mijn buikspieren."
+     },
+     "tag": [
+      -246,
+      370
+     ],
+     "side": "L",
+     "at": [
+      -20,
+      345
+     ]
+    },
+    {
+     "id": "adductors",
+     "text": {
+      "es": "los aductores",
+      "en": "adductors",
+      "fr": "les adducteurs",
+      "de": "die Adduktoren",
+      "nl": "de adductoren"
+     },
+     "example": {
+      "es": "Los aductores juntan las piernas.",
+      "en": "The adductors bring the legs together.",
+      "fr": "Les adducteurs rapprochent les jambes.",
+      "de": "Die Adduktoren ziehen die Beine zusammen.",
+      "nl": "De adductoren brengen de benen naar elkaar."
+     },
+     "tag": [
+      -246,
+      560
+     ],
+     "side": "L",
+     "at": [
+      -20,
+      530
+     ]
+    },
+    {
+     "id": "calf",
+     "text": {
+      "es": "el gemelo",
+      "en": "calf",
+      "fr": "le mollet",
+      "de": "der Wadenmuskel",
+      "nl": "de kuitspier"
+     },
+     "example": {
+      "es": "Me ha dado un tirón en el gemelo.",
+      "en": "I've pulled my calf.",
+      "fr": "Je me suis froissé le mollet.",
+      "de": "Ich habe mir den Wadenmuskel gezerrt.",
+      "nl": "Ik heb mijn kuitspier verrekt."
+     },
+     "tag": [
+      -246,
+      692
+     ],
+     "side": "L",
+     "at": [
+      -26,
+      692
+     ]
+    },
+    {
+     "id": "masseter",
+     "text": {
+      "es": "el masetero",
+      "en": "masseter",
+      "fr": "le masséter",
+      "de": "der Kaumuskel",
+      "nl": "de kauwspier"
+     },
+     "example": {
+      "es": "El masetero sirve para masticar.",
+      "en": "The masseter is for chewing.",
+      "fr": "Le masséter sert à mâcher.",
+      "de": "Der Kaumuskel ist zum Kauen da.",
+      "nl": "De kauwspier is om te kauwen."
+     },
+     "tag": [
+      246,
+      100
+     ],
+     "side": "R",
+     "at": [
+      41,
+      112
+     ]
+    },
+    {
+     "id": "deltoid",
+     "text": {
+      "es": "el deltoides",
+      "en": "deltoid",
+      "fr": "le deltoïde",
+      "de": "der Deltamuskel",
+      "nl": "de deltaspier"
+     },
+     "example": {
+      "es": "El deltoides levanta el brazo.",
+      "en": "The deltoid lifts the arm.",
+      "fr": "Le deltoïde lève le bras.",
+      "de": "Der Deltamuskel hebt den Arm.",
+      "nl": "De deltaspier tilt de arm op."
+     },
+     "tag": [
+      246,
+      186
+     ],
+     "side": "R",
+     "at": [
+      102,
+      212
+     ]
+    },
+    {
+     "id": "pectorals",
+     "text": {
+      "es": "los pectorales",
+      "en": "pectorals",
+      "fr": "les pectoraux",
+      "de": "die Brustmuskeln",
+      "nl": "de borstspieren"
+     },
+     "example": {
+      "es": "Nadar fortalece los pectorales.",
+      "en": "Swimming strengthens the pectorals.",
+      "fr": "Nager renforce les pectoraux.",
+      "de": "Schwimmen stärkt die Brustmuskeln.",
+      "nl": "Zwemmen versterkt de borstspieren."
+     },
+     "tag": [
+      246,
+      250
+     ],
+     "side": "R",
+     "at": [
+      48,
+      248
+     ]
+    },
+    {
+     "id": "obliques",
+     "text": {
+      "es": "los oblicuos",
+      "en": "obliques",
+      "fr": "les obliques",
+      "de": "der schräge Bauchmuskel",
+      "nl": "de schuine buikspieren"
+     },
+     "example": {
+      "es": "Los oblicuos giran el tronco.",
+      "en": "The obliques turn the trunk.",
+      "fr": "Les obliques font tourner le tronc.",
+      "de": "Die schrägen Bauchmuskeln drehen den Rumpf.",
+      "nl": "De schuine buikspieren draaien de romp."
+     },
+     "tag": [
+      246,
+      325
+     ],
+     "side": "R",
+     "at": [
+      62,
+      336
+     ]
+    },
+    {
+     "id": "forearm",
+     "text": {
+      "es": "el antebrazo",
+      "en": "forearm muscles",
+      "fr": "l'avant-bras",
+      "de": "die Unterarmmuskeln",
+      "nl": "de onderarmspieren"
+     },
+     "example": {
+      "es": "Los músculos del antebrazo mueven los dedos.",
+      "en": "The forearm muscles move the fingers.",
+      "fr": "Les muscles de l'avant-bras font bouger les doigts.",
+      "de": "Die Unterarmmuskeln bewegen die Finger.",
+      "nl": "De onderarmspieren bewegen de vingers."
+     },
+     "tag": [
+      246,
+      405
+     ],
+     "side": "R",
+     "at": [
+      158,
+      386
+     ]
+    },
+    {
+     "id": "quadriceps",
+     "text": {
+      "es": "el cuádriceps",
+      "en": "quadriceps",
+      "fr": "le quadriceps",
+      "de": "der Quadrizeps",
+      "nl": "de quadriceps"
+     },
+     "example": {
+      "es": "Usamos el cuádriceps para correr.",
+      "en": "We use the quadriceps to run.",
+      "fr": "On utilise le quadriceps pour courir.",
+      "de": "Zum Laufen brauchen wir den Quadrizeps.",
+      "nl": "We gebruiken de quadriceps om te rennen."
+     },
+     "tag": [
+      246,
+      560
+     ],
+     "side": "R",
+     "at": [
+      56,
+      556
+     ]
+    },
+    {
+     "id": "shin-muscle",
+     "text": {
+      "es": "el tibial anterior",
+      "en": "shin muscle",
+      "fr": "le tibial antérieur",
+      "de": "der Schienbeinmuskel",
+      "nl": "de scheenbeenspier"
+     },
+     "example": {
+      "es": "El tibial anterior levanta el pie.",
+      "en": "The shin muscle lifts the foot.",
+      "fr": "Le tibial antérieur lève le pied.",
+      "de": "Der Schienbeinmuskel hebt den Fuß.",
+      "nl": "De scheenbeenspier tilt de voet op."
+     },
+     "tag": [
+      246,
+      700
+     ],
+     "side": "R",
+     "at": [
+      52,
+      700
+     ]
+    }
+   ]
+  }
+ ]
+}

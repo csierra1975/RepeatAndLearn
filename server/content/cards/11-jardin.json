@@ -1,0 +1,374 @@
+{
+ "id": "jardin",
+ "group": "casa",
+ "title": {
+  "es": "El jardín",
+  "en": "The garden",
+  "fr": "Le jardin",
+  "de": "Der Garten",
+  "nl": "De tuin"
+ },
+ "thumb": [
+  280,
+  150,
+  460,
+  299
+ ],
+ "drawings": [
+  {
+   "id": "jardin",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "tree",
+     "text": {
+      "es": "el árbol",
+      "en": "tree",
+      "fr": "l'arbre",
+      "de": "der Baum",
+      "nl": "de boom"
+     },
+     "example": {
+      "es": "El árbol da sombra.",
+      "en": "The tree gives shade.",
+      "fr": "L'arbre donne de l'ombre.",
+      "de": "Der Baum spendet Schatten.",
+      "nl": "De boom geeft schaduw."
+     },
+     "tag": [
+      212,
+      104
+     ]
+    },
+    {
+     "id": "birdhouse",
+     "text": {
+      "es": "la casita de pájaros",
+      "en": "bird box",
+      "fr": "le nichoir",
+      "de": "das Vogelhaus",
+      "nl": "het vogelhuisje"
+     },
+     "example": {
+      "es": "Hay un nido en la casita de pájaros.",
+      "en": "There is a nest in the bird box.",
+      "fr": "Il y a un nid dans le nichoir.",
+      "de": "Im Vogelhaus ist ein Nest.",
+      "nl": "Er zit een nest in het vogelhuisje."
+     },
+     "tag": [
+      92,
+      196
+     ],
+     "at": [
+      196,
+      204
+     ]
+    },
+    {
+     "id": "hedge",
+     "text": {
+      "es": "el seto",
+      "en": "hedge",
+      "fr": "la haie",
+      "de": "die Hecke",
+      "nl": "de heg"
+     },
+     "example": {
+      "es": "Papá corta el seto.",
+      "en": "Dad is cutting the hedge.",
+      "fr": "Papa taille la haie.",
+      "de": "Papa schneidet die Hecke.",
+      "nl": "Papa knipt de heg."
+     },
+     "tag": [
+      516,
+      224
+     ]
+    },
+    {
+     "id": "fence",
+     "text": {
+      "es": "la valla",
+      "en": "fence",
+      "fr": "la clôture",
+      "de": "der Zaun",
+      "nl": "het hek"
+     },
+     "example": {
+      "es": "La valla es blanca.",
+      "en": "The fence is white.",
+      "fr": "La clôture est blanche.",
+      "de": "Der Zaun ist weiß.",
+      "nl": "Het hek is wit."
+     },
+     "tag": [
+      64,
+      346
+     ]
+    },
+    {
+     "id": "parasol",
+     "text": {
+      "es": "la sombrilla",
+      "en": "parasol",
+      "fr": "le parasol",
+      "de": "der Sonnenschirm",
+      "nl": "de parasol"
+     },
+     "example": {
+      "es": "Comemos debajo de la sombrilla.",
+      "en": "We eat under the parasol.",
+      "fr": "On mange sous le parasol.",
+      "de": "Wir essen unter dem Sonnenschirm.",
+      "nl": "We eten onder de parasol."
+     },
+     "tag": [
+      394,
+      166
+     ]
+    },
+    {
+     "id": "table",
+     "text": {
+      "es": "la mesa",
+      "en": "table",
+      "fr": "la table",
+      "de": "der Tisch",
+      "nl": "de tafel"
+     },
+     "example": {
+      "es": "Pon los vasos en la mesa.",
+      "en": "Put the glasses on the table.",
+      "fr": "Mets les verres sur la table.",
+      "de": "Stell die Gläser auf den Tisch.",
+      "nl": "Zet de glazen op de tafel."
+     },
+     "tag": [
+      394,
+      330
+     ]
+    },
+    {
+     "id": "path",
+     "text": {
+      "es": "el camino",
+      "en": "path",
+      "fr": "l'allée",
+      "de": "der Weg",
+      "nl": "het pad"
+     },
+     "example": {
+      "es": "El camino lleva a la casa.",
+      "en": "The path leads to the house.",
+      "fr": "L'allée mène à la maison.",
+      "de": "Der Weg führt zum Haus.",
+      "nl": "Het pad loopt naar het huis."
+     },
+     "tag": [
+      580,
+      374
+     ]
+    },
+    {
+     "id": "wheelbarrow",
+     "text": {
+      "es": "la carretilla",
+      "en": "wheelbarrow",
+      "fr": "la brouette",
+      "de": "die Schubkarre",
+      "nl": "de kruiwagen"
+     },
+     "example": {
+      "es": "Lleva la tierra en la carretilla.",
+      "en": "Carry the soil in the wheelbarrow.",
+      "fr": "Transporte la terre dans la brouette.",
+      "de": "Bring die Erde mit der Schubkarre.",
+      "nl": "Breng de aarde met de kruiwagen."
+     },
+     "tag": [
+      722,
+      384
+     ]
+    },
+    {
+     "id": "mower",
+     "text": {
+      "es": "el cortacésped",
+      "en": "lawnmower",
+      "fr": "la tondeuse",
+      "de": "der Rasenmäher",
+      "nl": "de grasmaaier"
+     },
+     "example": {
+      "es": "El cortacésped hace ruido.",
+      "en": "The lawnmower is noisy.",
+      "fr": "La tondeuse fait du bruit.",
+      "de": "Der Rasenmäher ist laut.",
+      "nl": "De grasmaaier maakt lawaai."
+     },
+     "tag": [
+      96,
+      530
+     ]
+    },
+    {
+     "id": "grass",
+     "text": {
+      "es": "el césped",
+      "en": "lawn",
+      "fr": "la pelouse",
+      "de": "der Rasen",
+      "nl": "het gazon"
+     },
+     "example": {
+      "es": "No pises el césped.",
+      "en": "Don't walk on the lawn.",
+      "fr": "Ne marche pas sur la pelouse.",
+      "de": "Tritt nicht auf den Rasen.",
+      "nl": "Loop niet over het gazon."
+     },
+     "tag": [
+      160,
+      398
+     ]
+    },
+    {
+     "id": "hose",
+     "text": {
+      "es": "la manguera",
+      "en": "hose",
+      "fr": "le tuyau d'arrosage",
+      "de": "der Gartenschlauch",
+      "nl": "de tuinslang"
+     },
+     "example": {
+      "es": "Riego las plantas con la manguera.",
+      "en": "I water the plants with the hose.",
+      "fr": "J'arrose les plantes avec le tuyau d'arrosage.",
+      "de": "Ich gieße die Pflanzen mit dem Gartenschlauch.",
+      "nl": "Ik geef de planten water met de tuinslang."
+     },
+     "tag": [
+      320,
+      446
+     ]
+    },
+    {
+     "id": "flowers",
+     "text": {
+      "es": "las flores",
+      "en": "flowers",
+      "fr": "les fleurs",
+      "de": "die Blumen",
+      "nl": "de bloemen"
+     },
+     "example": {
+      "es": "Las flores huelen muy bien.",
+      "en": "The flowers smell very nice.",
+      "fr": "Les fleurs sentent très bon.",
+      "de": "Die Blumen duften gut.",
+      "nl": "De bloemen ruiken lekker."
+     },
+     "tag": [
+      166,
+      582
+     ]
+    },
+    {
+     "id": "pot",
+     "text": {
+      "es": "la maceta",
+      "en": "flowerpot",
+      "fr": "le pot de fleurs",
+      "de": "der Blumentopf",
+      "nl": "de bloempot"
+     },
+     "example": {
+      "es": "La maceta es de barro.",
+      "en": "The flowerpot is made of clay.",
+      "fr": "Le pot de fleurs est en terre cuite.",
+      "de": "Der Blumentopf ist aus Ton.",
+      "nl": "De bloempot is van klei."
+     },
+     "tag": [
+      430,
+      576
+     ]
+    },
+    {
+     "id": "can",
+     "text": {
+      "es": "la regadera",
+      "en": "watering can",
+      "fr": "l'arrosoir",
+      "de": "die Gießkanne",
+      "nl": "de gieter"
+     },
+     "example": {
+      "es": "Llena la regadera de agua.",
+      "en": "Fill the watering can with water.",
+      "fr": "Remplis l'arrosoir d'eau.",
+      "de": "Mach die Gießkanne voll.",
+      "nl": "Vul de gieter met water."
+     },
+     "tag": [
+      602,
+      556
+     ]
+    },
+    {
+     "id": "spade",
+     "text": {
+      "es": "la pala",
+      "en": "spade",
+      "fr": "la bêche",
+      "de": "der Spaten",
+      "nl": "de schep"
+     },
+     "example": {
+      "es": "Haz un agujero con la pala.",
+      "en": "Dig a hole with the spade.",
+      "fr": "Fais un trou avec la bêche.",
+      "de": "Grab mit dem Spaten ein Loch.",
+      "nl": "Graaf een gat met de schep."
+     },
+     "tag": [
+      656,
+      492
+     ],
+     "at": [
+      707,
+      506
+     ]
+    },
+    {
+     "id": "rake",
+     "text": {
+      "es": "el rastrillo",
+      "en": "rake",
+      "fr": "le râteau",
+      "de": "der Rechen",
+      "nl": "de hark"
+     },
+     "example": {
+      "es": "Recoge las hojas con el rastrillo.",
+      "en": "Pick up the leaves with the rake.",
+      "fr": "Ramasse les feuilles avec le râteau.",
+      "de": "Hark die Blätter mit dem Rechen zusammen.",
+      "nl": "Hark de bladeren bij elkaar met de hark."
+     },
+     "tag": [
+      748,
+      470
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "id": "ropa",
+ "group": "yo",
+ "title": {
+  "es": "La ropa",
+  "en": "Clothes",
+  "fr": "Les vêtements",
+  "de": "Die Kleidung",
+  "nl": "De kleren"
+ },
+ "thumb": [
+  0,
+  0,
+  320,
+  208
+ ],
+ "drawings": [
+  {
+   "id": "ropa",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "tshirt",
+     "text": {
+      "es": "la camiseta",
+      "en": "T-shirt",
+      "fr": "le tee-shirt",
+      "de": "das T-Shirt",
+      "nl": "het T-shirt"
+     },
+     "example": {
+      "es": "La camiseta es verde.",
+      "en": "The T-shirt is green.",
+      "fr": "Le tee-shirt est vert.",
+      "de": "Das T-Shirt ist grün.",
+      "nl": "Het T-shirt is groen."
+     },
+     "tag": [
+      80,
+      125
+     ]
+    },
+    {
+     "id": "trousers",
+     "text": {
+      "es": "los pantalones",
+      "en": "trousers",
+      "fr": "le pantalon",
+      "de": "die Hose",
+      "nl": "de broek"
+     },
+     "example": {
+      "es": "Los pantalones son azules.",
+      "en": "The trousers are blue.",
+      "fr": "Le pantalon est bleu.",
+      "de": "Die Hose ist blau.",
+      "nl": "De broek is blauw."
+     },
+     "tag": [
+      240,
+      125
+     ]
+    },
+    {
+     "id": "dress",
+     "text": {
+      "es": "el vestido",
+      "en": "dress",
+      "fr": "la robe",
+      "de": "das Kleid",
+      "nl": "de jurk"
+     },
+     "example": {
+      "es": "Lleva un vestido rojo.",
+      "en": "She is wearing a red dress.",
+      "fr": "Elle porte une robe rouge.",
+      "de": "Sie trägt ein rotes Kleid.",
+      "nl": "Ze draagt een rode jurk."
+     },
+     "tag": [
+      400,
+      125
+     ]
+    },
+    {
+     "id": "skirt",
+     "text": {
+      "es": "la falda",
+      "en": "skirt",
+      "fr": "la jupe",
+      "de": "der Rock",
+      "nl": "de rok"
+     },
+     "example": {
+      "es": "La falda es corta.",
+      "en": "The skirt is short.",
+      "fr": "La jupe est courte.",
+      "de": "Der Rock ist kurz.",
+      "nl": "De rok is kort."
+     },
+     "tag": [
+      560,
+      125
+     ]
+    },
+    {
+     "id": "jumper",
+     "text": {
+      "es": "el jersey",
+      "en": "jumper",
+      "fr": "le pull",
+      "de": "der Pullover",
+      "nl": "de trui"
+     },
+     "example": {
+      "es": "Ponte un jersey: hace frío.",
+      "en": "Put on a jumper: it's cold.",
+      "fr": "Mets un pull : il fait froid.",
+      "de": "Zieh einen Pullover an: Es ist kalt.",
+      "nl": "Doe een trui aan: het is koud."
+     },
+     "tag": [
+      720,
+      125
+     ]
+    },
+    {
+     "id": "coat",
+     "text": {
+      "es": "el abrigo",
+      "en": "coat",
+      "fr": "le manteau",
+      "de": "der Mantel",
+      "nl": "de jas"
+     },
+     "example": {
+      "es": "Cuelga el abrigo.",
+      "en": "Hang up your coat.",
+      "fr": "Accroche ton manteau.",
+      "de": "Häng deinen Mantel auf.",
+      "nl": "Hang je jas op."
+     },
+     "tag": [
+      80,
+      275
+     ]
+    },
+    {
+     "id": "jacket",
+     "text": {
+      "es": "la chaqueta",
+      "en": "jacket",
+      "fr": "la veste",
+      "de": "die Jacke",
+      "nl": "het jack"
+     },
+     "example": {
+      "es": "La chaqueta tiene dos bolsillos.",
+      "en": "The jacket has two pockets.",
+      "fr": "La veste a deux poches.",
+      "de": "Die Jacke hat zwei Taschen.",
+      "nl": "Het jack heeft twee zakken."
+     },
+     "tag": [
+      240,
+      275
+     ]
+    },
+    {
+     "id": "shirt",
+     "text": {
+      "es": "la camisa",
+      "en": "shirt",
+      "fr": "la chemise",
+      "de": "das Hemd",
+      "nl": "het overhemd"
+     },
+     "example": {
+      "es": "Plancho la camisa.",
+      "en": "I'm ironing the shirt.",
+      "fr": "Je repasse la chemise.",
+      "de": "Ich bügle das Hemd.",
+      "nl": "Ik strijk het overhemd."
+     },
+     "tag": [
+      400,
+      275
+     ]
+    },
+    {
+     "id": "shorts",
+     "text": {
+      "es": "los pantalones cortos",
+      "en": "shorts",
+      "fr": "le short",
+      "de": "die Shorts",
+      "nl": "de korte broek"
+     },
+     "example": {
+      "es": "En verano llevo pantalones cortos.",
+      "en": "In summer I wear shorts.",
+      "fr": "En été, je porte un short.",
+      "de": "Im Sommer trage ich Shorts.",
+      "nl": "In de zomer draag ik een korte broek."
+     },
+     "tag": [
+      560,
+      275
+     ]
+    },
+    {
+     "id": "pyjamas",
+     "text": {
+      "es": "el pijama",
+      "en": "pyjamas",
+      "fr": "le pyjama",
+      "de": "der Schlafanzug",
+      "nl": "de pyjama"
+     },
+     "example": {
+      "es": "Ponte el pijama.",
+      "en": "Put your pyjamas on.",
+      "fr": "Mets ton pyjama.",
+      "de": "Zieh deinen Schlafanzug an.",
+      "nl": "Doe je pyjama aan."
+     },
+     "tag": [
+      720,
+      275
+     ]
+    },
+    {
+     "id": "hat",
+     "text": {
+      "es": "el sombrero",
+      "en": "hat",
+      "fr": "le chapeau",
+      "de": "der Hut",
+      "nl": "de hoed"
+     },
+     "example": {
+      "es": "El sombrero protege del sol.",
+      "en": "The hat protects you from the sun.",
+      "fr": "Le chapeau protège du soleil.",
+      "de": "Der Hut schützt vor der Sonne.",
+      "nl": "De hoed beschermt tegen de zon."
+     },
+     "tag": [
+      80,
+      425
+     ]
+    },
+    {
+     "id": "cap",
+     "text": {
+      "es": "la gorra",
+      "en": "cap",
+      "fr": "la casquette",
+      "de": "die Kappe",
+      "nl": "de pet"
+     },
+     "example": {
+      "es": "Lleva la gorra al revés.",
+      "en": "He wears his cap backwards.",
+      "fr": "Il porte sa casquette à l'envers.",
+      "de": "Er trägt seine Kappe verkehrt herum.",
+      "nl": "Hij draagt zijn pet achterstevoren."
+     },
+     "tag": [
+      240,
+      425
+     ]
+    },
+    {
+     "id": "scarf",
+     "text": {
+      "es": "la bufanda",
+      "en": "scarf",
+      "fr": "l'écharpe",
+      "de": "der Schal",
+      "nl": "de sjaal"
+     },
+     "example": {
+      "es": "La bufanda es de lana.",
+      "en": "The scarf is made of wool.",
+      "fr": "L'écharpe est en laine.",
+      "de": "Der Schal ist aus Wolle.",
+      "nl": "De sjaal is van wol."
+     },
+     "tag": [
+      400,
+      425
+     ]
+    },
+    {
+     "id": "gloves",
+     "text": {
+      "es": "los guantes",
+      "en": "gloves",
+      "fr": "les gants",
+      "de": "die Handschuhe",
+      "nl": "de handschoenen"
+     },
+     "example": {
+      "es": "He perdido los guantes.",
+      "en": "I've lost my gloves.",
+      "fr": "J'ai perdu mes gants.",
+      "de": "Ich habe meine Handschuhe verloren.",
+      "nl": "Ik ben mijn handschoenen kwijt."
+     },
+     "tag": [
+      560,
+      425
+     ]
+    },
+    {
+     "id": "socks",
+     "text": {
+      "es": "los calcetines",
+      "en": "socks",
+      "fr": "les chaussettes",
+      "de": "die Socken",
+      "nl": "de sokken"
+     },
+     "example": {
+      "es": "Los calcetines tienen rayas.",
+      "en": "The socks have stripes.",
+      "fr": "Les chaussettes ont des rayures.",
+      "de": "Die Socken haben Streifen.",
+      "nl": "De sokken hebben strepen."
+     },
+     "tag": [
+      720,
+      425
+     ]
+    },
+    {
+     "id": "shoes",
+     "text": {
+      "es": "los zapatos",
+      "en": "shoes",
+      "fr": "les chaussures",
+      "de": "die Schuhe",
+      "nl": "de schoenen"
+     },
+     "example": {
+      "es": "Átate los zapatos.",
+      "en": "Tie your shoes.",
+      "fr": "Attache tes chaussures.",
+      "de": "Binde dir die Schuhe zu.",
+      "nl": "Strik je schoenen."
+     },
+     "tag": [
+      80,
+      575
+     ]
+    },
+    {
+     "id": "boots",
+     "text": {
+      "es": "las botas",
+      "en": "boots",
+      "fr": "les bottes",
+      "de": "die Stiefel",
+      "nl": "de laarzen"
+     },
+     "example": {
+      "es": "Llevo botas cuando llueve.",
+      "en": "I wear boots when it rains.",
+      "fr": "Je porte des bottes quand il pleut.",
+      "de": "Bei Regen trage ich Stiefel.",
+      "nl": "Ik draag laarzen als het regent."
+     },
+     "tag": [
+      240,
+      575
+     ]
+    },
+    {
+     "id": "belt",
+     "text": {
+      "es": "el cinturón",
+      "en": "belt",
+      "fr": "la ceinture",
+      "de": "der Gürtel",
+      "nl": "de riem"
+     },
+     "example": {
+      "es": "El cinturón es marrón.",
+      "en": "The belt is brown.",
+      "fr": "La ceinture est marron.",
+      "de": "Der Gürtel ist braun.",
+      "nl": "De riem is bruin."
+     },
+     "tag": [
+      400,
+      575
+     ]
+    },
+    {
+     "id": "tie",
+     "text": {
+      "es": "la corbata",
+      "en": "tie",
+      "fr": "la cravate",
+      "de": "die Krawatte",
+      "nl": "de stropdas"
+     },
+     "example": {
+      "es": "Mi padre lleva corbata.",
+      "en": "My father wears a tie.",
+      "fr": "Mon père porte une cravate.",
+      "de": "Mein Vater trägt eine Krawatte.",
+      "nl": "Mijn vader draagt een stropdas."
+     },
+     "tag": [
+      560,
+      575
+     ]
+    },
+    {
+     "id": "swimsuit",
+     "text": {
+      "es": "el bañador",
+      "en": "swimsuit",
+      "fr": "le maillot de bain",
+      "de": "der Badeanzug",
+      "nl": "het badpak"
+     },
+     "example": {
+      "es": "Mete el bañador en la maleta.",
+      "en": "Put your swimsuit in the suitcase.",
+      "fr": "Mets ton maillot de bain dans la valise.",
+      "de": "Pack deinen Badeanzug in den Koffer.",
+      "nl": "Doe je badpak in de koffer."
+     },
+     "tag": [
+      720,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

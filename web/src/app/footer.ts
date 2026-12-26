@@ -61,6 +61,7 @@ export class Footer {
       title: 'Aplicación',
       links: [
         { path: '/', name: 'Inicio' },
+        { path: '/fichas', name: 'Fichas' },
         { path: '/cuaderno', name: 'Mi cuaderno' },
         ...(this.session.grammar() ? [{ path: '/gramatica', name: 'Gramática' }] : []),
         { path: '/cuenta', name: 'Mi cuenta' },

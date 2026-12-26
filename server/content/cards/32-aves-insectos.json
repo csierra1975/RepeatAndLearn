@@ -1,0 +1,366 @@
+{
+ "id": "aves-insectos",
+ "group": "naturaleza",
+ "title": {
+  "es": "Aves e insectos",
+  "en": "Birds and insects",
+  "fr": "Les oiseaux et les insectes",
+  "de": "Vögel und Insekten",
+  "nl": "Vogels en insecten"
+ },
+ "thumb": [
+  0,
+  300,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "aves-insectos",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "eagle",
+     "text": {
+      "es": "el águila",
+      "en": "eagle",
+      "fr": "l'aigle",
+      "de": "der Adler",
+      "nl": "de adelaar"
+     },
+     "example": {
+      "es": "El águila tiene muy buena vista.",
+      "en": "The eagle has very good eyesight.",
+      "fr": "L'aigle a une très bonne vue.",
+      "de": "Der Adler hat sehr gute Augen.",
+      "nl": "De adelaar heeft heel goede ogen."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "owl",
+     "text": {
+      "es": "el búho",
+      "en": "owl",
+      "fr": "le hibou",
+      "de": "die Eule",
+      "nl": "de uil"
+     },
+     "example": {
+      "es": "El búho caza de noche.",
+      "en": "The owl hunts at night.",
+      "fr": "Le hibou chasse la nuit.",
+      "de": "Die Eule jagt nachts.",
+      "nl": "De uil jaagt 's nachts."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "pigeon",
+     "text": {
+      "es": "la paloma",
+      "en": "pigeon",
+      "fr": "le pigeon",
+      "de": "die Taube",
+      "nl": "de duif"
+     },
+     "example": {
+      "es": "Hay una paloma en la plaza.",
+      "en": "There is a pigeon in the square.",
+      "fr": "Il y a un pigeon sur la place.",
+      "de": "Auf dem Platz ist eine Taube.",
+      "nl": "Er zit een duif op het plein."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "sparrow",
+     "text": {
+      "es": "el gorrión",
+      "en": "sparrow",
+      "fr": "le moineau",
+      "de": "der Spatz",
+      "nl": "de mus"
+     },
+     "example": {
+      "es": "El gorrión come migas.",
+      "en": "The sparrow eats crumbs.",
+      "fr": "Le moineau mange des miettes.",
+      "de": "Der Spatz frisst Krümel.",
+      "nl": "De mus eet kruimels."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "gull",
+     "text": {
+      "es": "la gaviota",
+      "en": "seagull",
+      "fr": "la mouette",
+      "de": "die Möwe",
+      "nl": "de meeuw"
+     },
+     "example": {
+      "es": "La gaviota vuela sobre el mar.",
+      "en": "The seagull flies over the sea.",
+      "fr": "La mouette vole au-dessus de la mer.",
+      "de": "Die Möwe fliegt über das Meer.",
+      "nl": "De meeuw vliegt boven de zee."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "flamingo",
+     "text": {
+      "es": "el flamenco",
+      "en": "flamingo",
+      "fr": "le flamant rose",
+      "de": "der Flamingo",
+      "nl": "de flamingo"
+     },
+     "example": {
+      "es": "El flamenco duerme sobre una pata.",
+      "en": "The flamingo sleeps on one leg.",
+      "fr": "Le flamant rose dort sur une patte.",
+      "de": "Der Flamingo schläft auf einem Bein.",
+      "nl": "De flamingo slaapt op één poot."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "stork",
+     "text": {
+      "es": "la cigüeña",
+      "en": "stork",
+      "fr": "la cigogne",
+      "de": "der Storch",
+      "nl": "de ooievaar"
+     },
+     "example": {
+      "es": "La cigüeña hace su nido en la torre.",
+      "en": "The stork builds its nest on the tower.",
+      "fr": "La cigogne fait son nid sur la tour.",
+      "de": "Der Storch baut sein Nest auf dem Turm.",
+      "nl": "De ooievaar bouwt zijn nest op de toren."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "peacock",
+     "text": {
+      "es": "el pavo real",
+      "en": "peacock",
+      "fr": "le paon",
+      "de": "der Pfau",
+      "nl": "de pauw"
+     },
+     "example": {
+      "es": "El pavo real tiene la cola de colores.",
+      "en": "The peacock has a colourful tail.",
+      "fr": "Le paon a une queue colorée.",
+      "de": "Der Pfau hat einen bunten Schwanz.",
+      "nl": "De pauw heeft een kleurige staart."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "butterfly",
+     "text": {
+      "es": "la mariposa",
+      "en": "butterfly",
+      "fr": "le papillon",
+      "de": "der Schmetterling",
+      "nl": "de vlinder"
+     },
+     "example": {
+      "es": "La mariposa se posa en la flor.",
+      "en": "The butterfly lands on the flower.",
+      "fr": "Le papillon se pose sur la fleur.",
+      "de": "Der Schmetterling setzt sich auf die Blume.",
+      "nl": "De vlinder gaat op de bloem zitten."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "bee",
+     "text": {
+      "es": "la abeja",
+      "en": "bee",
+      "fr": "l'abeille",
+      "de": "die Biene",
+      "nl": "de bij"
+     },
+     "example": {
+      "es": "La abeja hace miel.",
+      "en": "The bee makes honey.",
+      "fr": "L'abeille fait du miel.",
+      "de": "Die Biene macht Honig.",
+      "nl": "De bij maakt honing."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "ladybird",
+     "text": {
+      "es": "la mariquita",
+      "en": "ladybird",
+      "fr": "la coccinelle",
+      "de": "der Marienkäfer",
+      "nl": "het lieveheersbeestje"
+     },
+     "example": {
+      "es": "La mariquita tiene puntos negros.",
+      "en": "The ladybird has black spots.",
+      "fr": "La coccinelle a des points noirs.",
+      "de": "Der Marienkäfer hat schwarze Punkte.",
+      "nl": "Het lieveheersbeestje heeft zwarte stippen."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "ant",
+     "text": {
+      "es": "la hormiga",
+      "en": "ant",
+      "fr": "la fourmi",
+      "de": "die Ameise",
+      "nl": "de mier"
+     },
+     "example": {
+      "es": "La hormiga trabaja mucho.",
+      "en": "The ant works hard.",
+      "fr": "La fourmi travaille beaucoup.",
+      "de": "Die Ameise arbeitet viel.",
+      "nl": "De mier werkt hard."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "fly",
+     "text": {
+      "es": "la mosca",
+      "en": "fly",
+      "fr": "la mouche",
+      "de": "die Fliege",
+      "nl": "de vlieg"
+     },
+     "example": {
+      "es": "Hay una mosca en la sopa.",
+      "en": "There is a fly in the soup.",
+      "fr": "Il y a une mouche dans la soupe.",
+      "de": "In der Suppe ist eine Fliege.",
+      "nl": "Er zit een vlieg in de soep."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "mosquito",
+     "text": {
+      "es": "el mosquito",
+      "en": "mosquito",
+      "fr": "le moustique",
+      "de": "die Mücke",
+      "nl": "de mug"
+     },
+     "example": {
+      "es": "Me ha picado un mosquito.",
+      "en": "A mosquito bit me.",
+      "fr": "Un moustique m'a piqué.",
+      "de": "Eine Mücke hat mich gestochen.",
+      "nl": "Een mug heeft me gestoken."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "cricket",
+     "text": {
+      "es": "el saltamontes",
+      "en": "grasshopper",
+      "fr": "la sauterelle",
+      "de": "die Heuschrecke",
+      "nl": "de sprinkhaan"
+     },
+     "example": {
+      "es": "El saltamontes salta muy lejos.",
+      "en": "The grasshopper jumps very far.",
+      "fr": "La sauterelle saute très loin.",
+      "de": "Die Heuschrecke springt sehr weit.",
+      "nl": "De sprinkhaan springt heel ver."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "dragonfly",
+     "text": {
+      "es": "la libélula",
+      "en": "dragonfly",
+      "fr": "la libellule",
+      "de": "die Libelle",
+      "nl": "de libel"
+     },
+     "example": {
+      "es": "La libélula vive cerca del agua.",
+      "en": "The dragonfly lives near water.",
+      "fr": "La libellule vit près de l'eau.",
+      "de": "Die Libelle lebt am Wasser.",
+      "nl": "De libel leeft bij het water."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

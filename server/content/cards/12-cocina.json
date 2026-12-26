@@ -1,0 +1,498 @@
+{
+ "id": "cocina",
+ "group": "casa",
+ "title": {
+  "es": "La cocina",
+  "en": "The kitchen",
+  "fr": "La cuisine",
+  "de": "Die Küche",
+  "nl": "De keuken"
+ },
+ "thumb": [
+  150,
+  40,
+  460,
+  299
+ ],
+ "drawings": [
+  {
+   "id": "cocina",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "fridge",
+     "text": {
+      "es": "la nevera",
+      "en": "fridge",
+      "fr": "le frigo",
+      "de": "der Kühlschrank",
+      "nl": "de koelkast"
+     },
+     "example": {
+      "es": "La leche está en la nevera.",
+      "en": "The milk is in the fridge.",
+      "fr": "Le lait est dans le frigo.",
+      "de": "Die Milch ist im Kühlschrank.",
+      "nl": "De melk staat in de koelkast."
+     },
+     "tag": [
+      87,
+      366
+     ]
+    },
+    {
+     "id": "cupboard",
+     "text": {
+      "es": "el armario",
+      "en": "cupboard",
+      "fr": "le placard",
+      "de": "der Schrank",
+      "nl": "de kast"
+     },
+     "example": {
+      "es": "Los vasos están en el armario.",
+      "en": "The glasses are in the cupboard.",
+      "fr": "Les verres sont dans le placard.",
+      "de": "Die Gläser sind im Schrank.",
+      "nl": "De glazen staan in de kast."
+     },
+     "tag": [
+      679,
+      120
+     ]
+    },
+    {
+     "id": "window",
+     "text": {
+      "es": "la ventana",
+      "en": "window",
+      "fr": "la fenêtre",
+      "de": "das Fenster",
+      "nl": "het raam"
+     },
+     "example": {
+      "es": "Abre la ventana, por favor.",
+      "en": "Open the window, please.",
+      "fr": "Ouvre la fenêtre, s'il te plaît.",
+      "de": "Mach bitte das Fenster auf.",
+      "nl": "Doe het raam open, alsjeblieft."
+     },
+     "tag": [
+      336,
+      206
+     ],
+     "at": [
+      350,
+      188
+     ]
+    },
+    {
+     "id": "kettle",
+     "text": {
+      "es": "el hervidor",
+      "en": "kettle",
+      "fr": "la bouilloire",
+      "de": "der Wasserkocher",
+      "nl": "de waterkoker"
+     },
+     "example": {
+      "es": "El hervidor está caliente.",
+      "en": "The kettle is hot.",
+      "fr": "La bouilloire est chaude.",
+      "de": "Der Wasserkocher ist heiß.",
+      "nl": "De waterkoker is heet."
+     },
+     "tag": [
+      160,
+      222
+     ],
+     "at": [
+      201,
+      258
+     ]
+    },
+    {
+     "id": "toaster",
+     "text": {
+      "es": "la tostadora",
+      "en": "toaster",
+      "fr": "le grille-pain",
+      "de": "der Toaster",
+      "nl": "de broodrooster"
+     },
+     "example": {
+      "es": "Pon el pan en la tostadora.",
+      "en": "Put the bread in the toaster.",
+      "fr": "Mets le pain dans le grille-pain.",
+      "de": "Steck das Brot in den Toaster.",
+      "nl": "Doe het brood in de broodrooster."
+     },
+     "tag": [
+      280,
+      250
+     ],
+     "at": [
+      265,
+      266
+     ]
+    },
+    {
+     "id": "tap",
+     "text": {
+      "es": "el grifo",
+      "en": "tap",
+      "fr": "le robinet",
+      "de": "der Wasserhahn",
+      "nl": "de kraan"
+     },
+     "example": {
+      "es": "Cierra el grifo.",
+      "en": "Turn off the tap.",
+      "fr": "Ferme le robinet.",
+      "de": "Dreh den Wasserhahn zu.",
+      "nl": "Draai de kraan dicht."
+     },
+     "tag": [
+      440,
+      238
+     ],
+     "at": [
+      380,
+      252
+     ]
+    },
+    {
+     "id": "sink",
+     "text": {
+      "es": "el fregadero",
+      "en": "sink",
+      "fr": "l'évier",
+      "de": "die Spüle",
+      "nl": "de gootsteen"
+     },
+     "example": {
+      "es": "Los platos están en el fregadero.",
+      "en": "The dishes are in the sink.",
+      "fr": "La vaisselle est dans l'évier.",
+      "de": "Das Geschirr ist in der Spüle.",
+      "nl": "De vaat staat in de gootsteen."
+     },
+     "tag": [
+      352,
+      336
+     ],
+     "at": [
+      352,
+      312
+     ]
+    },
+    {
+     "id": "pot",
+     "text": {
+      "es": "la olla",
+      "en": "pot",
+      "fr": "la casserole",
+      "de": "der Topf",
+      "nl": "de pan"
+     },
+     "example": {
+      "es": "La sopa está en la olla.",
+      "en": "The soup is in the pot.",
+      "fr": "La soupe est dans la casserole.",
+      "de": "Die Suppe ist im Topf.",
+      "nl": "De soep zit in de pan."
+     },
+     "tag": [
+      471,
+      280
+     ]
+    },
+    {
+     "id": "pan",
+     "text": {
+      "es": "la sartén",
+      "en": "frying pan",
+      "fr": "la poêle",
+      "de": "die Pfanne",
+      "nl": "de koekenpan"
+     },
+     "example": {
+      "es": "Hago un huevo en la sartén.",
+      "en": "I'm cooking an egg in the frying pan.",
+      "fr": "Je fais un œuf à la poêle.",
+      "de": "Ich brate ein Ei in der Pfanne.",
+      "nl": "Ik bak een ei in de koekenpan."
+     },
+     "tag": [
+      560,
+      264
+     ],
+     "at": [
+      545,
+      292
+     ]
+    },
+    {
+     "id": "microwave",
+     "text": {
+      "es": "el microondas",
+      "en": "microwave",
+      "fr": "le micro-ondes",
+      "de": "die Mikrowelle",
+      "nl": "de magnetron"
+     },
+     "example": {
+      "es": "Calienta la leche en el microondas.",
+      "en": "Heat the milk in the microwave.",
+      "fr": "Chauffe le lait au micro-ondes.",
+      "de": "Wärm die Milch in der Mikrowelle auf.",
+      "nl": "Warm de melk op in de magnetron."
+     },
+     "tag": [
+      665,
+      232
+     ],
+     "at": [
+      665,
+      262
+     ]
+    },
+    {
+     "id": "drawer",
+     "text": {
+      "es": "el cajón",
+      "en": "drawer",
+      "fr": "le tiroir",
+      "de": "die Schublade",
+      "nl": "de la"
+     },
+     "example": {
+      "es": "Las cucharas están en el cajón.",
+      "en": "The spoons are in the drawer.",
+      "fr": "Les cuillères sont dans le tiroir.",
+      "de": "Die Löffel sind in der Schublade.",
+      "nl": "De lepels liggen in de la."
+     },
+     "tag": [
+      212,
+      385
+     ]
+    },
+    {
+     "id": "oven",
+     "text": {
+      "es": "el horno",
+      "en": "oven",
+      "fr": "le four",
+      "de": "der Backofen",
+      "nl": "de oven"
+     },
+     "example": {
+      "es": "El pan está en el horno.",
+      "en": "The bread is in the oven.",
+      "fr": "Le pain est dans le four.",
+      "de": "Das Brot ist im Backofen.",
+      "nl": "Het brood staat in de oven."
+     },
+     "tag": [
+      499,
+      424
+     ]
+    },
+    {
+     "id": "fork",
+     "text": {
+      "es": "el tenedor",
+      "en": "fork",
+      "fr": "la fourchette",
+      "de": "die Gabel",
+      "nl": "de vork"
+     },
+     "example": {
+      "es": "Me falta un tenedor.",
+      "en": "I need a fork.",
+      "fr": "Il me manque une fourchette.",
+      "de": "Mir fehlt eine Gabel.",
+      "nl": "Ik heb nog een vork nodig."
+     },
+     "tag": [
+      282,
+      464
+     ],
+     "at": [
+      288,
+      492
+     ]
+    },
+    {
+     "id": "plate",
+     "text": {
+      "es": "el plato",
+      "en": "plate",
+      "fr": "l'assiette",
+      "de": "der Teller",
+      "nl": "het bord"
+     },
+     "example": {
+      "es": "El plato está lleno.",
+      "en": "The plate is full.",
+      "fr": "L'assiette est pleine.",
+      "de": "Der Teller ist voll.",
+      "nl": "Het bord is vol."
+     },
+     "tag": [
+      384,
+      464
+     ],
+     "at": [
+      372,
+      494
+     ]
+    },
+    {
+     "id": "glass",
+     "text": {
+      "es": "el vaso",
+      "en": "glass",
+      "fr": "le verre",
+      "de": "das Glas",
+      "nl": "het glas"
+     },
+     "example": {
+      "es": "Un vaso de agua, por favor.",
+      "en": "A glass of water, please.",
+      "fr": "Un verre d'eau, s'il vous plaît.",
+      "de": "Ein Glas Wasser, bitte.",
+      "nl": "Een glas water, alstublieft."
+     },
+     "tag": [
+      584,
+      436
+     ],
+     "at": [
+      536,
+      462
+     ]
+    },
+    {
+     "id": "table",
+     "text": {
+      "es": "la mesa",
+      "en": "table",
+      "fr": "la table",
+      "de": "der Tisch",
+      "nl": "de tafel"
+     },
+     "example": {
+      "es": "Pon la mesa.",
+      "en": "Set the table.",
+      "fr": "Mets la table.",
+      "de": "Deck den Tisch.",
+      "nl": "Dek de tafel."
+     },
+     "tag": [
+      300,
+      530
+     ]
+    },
+    {
+     "id": "knife",
+     "text": {
+      "es": "el cuchillo",
+      "en": "knife",
+      "fr": "le couteau",
+      "de": "das Messer",
+      "nl": "het mes"
+     },
+     "example": {
+      "es": "Cuidado con el cuchillo.",
+      "en": "Be careful with the knife.",
+      "fr": "Attention au couteau.",
+      "de": "Vorsicht mit dem Messer.",
+      "nl": "Pas op met het mes."
+     },
+     "tag": [
+      424,
+      530
+     ],
+     "at": [
+      449,
+      494
+     ]
+    },
+    {
+     "id": "spoon",
+     "text": {
+      "es": "la cuchara",
+      "en": "spoon",
+      "fr": "la cuillère",
+      "de": "der Löffel",
+      "nl": "de lepel"
+     },
+     "example": {
+      "es": "Como la sopa con una cuchara.",
+      "en": "I eat soup with a spoon.",
+      "fr": "Je mange la soupe avec une cuillère.",
+      "de": "Ich esse die Suppe mit einem Löffel.",
+      "nl": "Ik eet soep met een lepel."
+     },
+     "tag": [
+      510,
+      530
+     ],
+     "at": [
+      478,
+      492
+     ]
+    },
+    {
+     "id": "chair",
+     "text": {
+      "es": "la silla",
+      "en": "chair",
+      "fr": "la chaise",
+      "de": "der Stuhl",
+      "nl": "de stoel"
+     },
+     "example": {
+      "es": "Siéntate en la silla.",
+      "en": "Sit on the chair.",
+      "fr": "Assieds-toi sur la chaise.",
+      "de": "Setz dich auf den Stuhl.",
+      "nl": "Ga op de stoel zitten."
+     },
+     "tag": [
+      702,
+      502
+     ]
+    },
+    {
+     "id": "bin",
+     "text": {
+      "es": "el cubo de basura",
+      "en": "bin",
+      "fr": "la poubelle",
+      "de": "der Mülleimer",
+      "nl": "de vuilnisbak"
+     },
+     "example": {
+      "es": "Tíralo al cubo de basura.",
+      "en": "Throw it in the bin.",
+      "fr": "Jette-le à la poubelle.",
+      "de": "Wirf es in den Mülleimer.",
+      "nl": "Gooi het in de vuilnisbak."
+     },
+     "tag": [
+      86,
+      552
+     ]
+    }
+   ]
+  }
+ ]
+}

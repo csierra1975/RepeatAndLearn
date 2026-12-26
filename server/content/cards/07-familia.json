@@ -1,0 +1,324 @@
+{
+ "id": "familia",
+ "group": "yo",
+ "title": {
+  "es": "La familia",
+  "en": "The family",
+  "fr": "La famille",
+  "de": "Die Familie",
+  "nl": "De familie"
+ },
+ "thumb": [
+  270,
+  30,
+  260,
+  169
+ ],
+ "drawings": [
+  {
+   "id": "familia",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "grandfather",
+     "text": {
+      "es": "el abuelo",
+      "en": "grandfather",
+      "fr": "le grand-père",
+      "de": "der Großvater",
+      "nl": "de opa"
+     },
+     "example": {
+      "es": "Mi abuelo cuenta historias.",
+      "en": "My grandfather tells stories.",
+      "fr": "Mon grand-père raconte des histoires.",
+      "de": "Mein Großvater erzählt Geschichten.",
+      "nl": "Mijn opa vertelt verhalen."
+     },
+     "tag": [
+      320,
+      144
+     ]
+    },
+    {
+     "id": "grandmother",
+     "text": {
+      "es": "la abuela",
+      "en": "grandmother",
+      "fr": "la grand-mère",
+      "de": "die Großmutter",
+      "nl": "de oma"
+     },
+     "example": {
+      "es": "Mi abuela hace galletas.",
+      "en": "My grandmother makes biscuits.",
+      "fr": "Ma grand-mère fait des biscuits.",
+      "de": "Meine Großmutter backt Kekse.",
+      "nl": "Mijn oma bakt koekjes."
+     },
+     "tag": [
+      480,
+      144
+     ]
+    },
+    {
+     "id": "uncle",
+     "text": {
+      "es": "el tío",
+      "en": "uncle",
+      "fr": "l'oncle",
+      "de": "der Onkel",
+      "nl": "de oom"
+     },
+     "example": {
+      "es": "Mi tío vive en París.",
+      "en": "My uncle lives in Paris.",
+      "fr": "Mon oncle habite à Paris.",
+      "de": "Mein Onkel wohnt in Paris.",
+      "nl": "Mijn oom woont in Parijs."
+     },
+     "tag": [
+      100,
+      288
+     ]
+    },
+    {
+     "id": "aunt",
+     "text": {
+      "es": "la tía",
+      "en": "aunt",
+      "fr": "la tante",
+      "de": "die Tante",
+      "nl": "de tante"
+     },
+     "example": {
+      "es": "Mi tía es muy simpática.",
+      "en": "My aunt is very nice.",
+      "fr": "Ma tante est très gentille.",
+      "de": "Meine Tante ist sehr nett.",
+      "nl": "Mijn tante is heel aardig."
+     },
+     "tag": [
+      210,
+      288
+     ]
+    },
+    {
+     "id": "father",
+     "text": {
+      "es": "el padre",
+      "en": "father",
+      "fr": "le père",
+      "de": "der Vater",
+      "nl": "de vader"
+     },
+     "example": {
+      "es": "Mi padre cocina muy bien.",
+      "en": "My father cooks very well.",
+      "fr": "Mon père cuisine très bien.",
+      "de": "Mein Vater kocht sehr gut.",
+      "nl": "Mijn vader kan heel goed koken."
+     },
+     "tag": [
+      504,
+      288
+     ]
+    },
+    {
+     "id": "mother",
+     "text": {
+      "es": "la madre",
+      "en": "mother",
+      "fr": "la mère",
+      "de": "die Mutter",
+      "nl": "de moeder"
+     },
+     "example": {
+      "es": "Mi madre trabaja en un hospital.",
+      "en": "My mother works in a hospital.",
+      "fr": "Ma mère travaille dans un hôpital.",
+      "de": "Meine Mutter arbeitet in einem Krankenhaus.",
+      "nl": "Mijn moeder werkt in een ziekenhuis."
+     },
+     "tag": [
+      614,
+      288
+     ]
+    },
+    {
+     "id": "cousinm",
+     "text": {
+      "es": "el primo",
+      "en": "cousin (boy)",
+      "fr": "le cousin",
+      "de": "der Cousin",
+      "nl": "de neef"
+     },
+     "example": {
+      "es": "Mi primo juega conmigo.",
+      "en": "My cousin plays with me.",
+      "fr": "Mon cousin joue avec moi.",
+      "de": "Mein Cousin spielt mit mir.",
+      "nl": "Mijn neef speelt met mij."
+     },
+     "tag": [
+      80,
+      468
+     ]
+    },
+    {
+     "id": "cousinf",
+     "text": {
+      "es": "la prima",
+      "en": "cousin (girl)",
+      "fr": "la cousine",
+      "de": "die Cousine",
+      "nl": "de nicht"
+     },
+     "example": {
+      "es": "Mi prima tiene ocho años.",
+      "en": "My cousin is eight years old.",
+      "fr": "Ma cousine a huit ans.",
+      "de": "Meine Cousine ist acht Jahre alt.",
+      "nl": "Mijn nicht is acht jaar."
+     },
+     "tag": [
+      210,
+      468
+     ]
+    },
+    {
+     "id": "brother",
+     "text": {
+      "es": "el hermano",
+      "en": "brother",
+      "fr": "le frère",
+      "de": "der Bruder",
+      "nl": "de broer"
+     },
+     "example": {
+      "es": "Mi hermano es mayor que yo.",
+      "en": "My brother is older than me.",
+      "fr": "Mon frère est plus âgé que moi.",
+      "de": "Mein Bruder ist älter als ich.",
+      "nl": "Mijn broer is ouder dan ik."
+     },
+     "tag": [
+      340,
+      468
+     ]
+    },
+    {
+     "id": "me",
+     "text": {
+      "es": "yo",
+      "en": "me",
+      "fr": "moi",
+      "de": "ich",
+      "nl": "ik"
+     },
+     "example": {
+      "es": "Este de la foto soy yo.",
+      "en": "The one in the photo is me.",
+      "fr": "Sur la photo, c'est moi.",
+      "de": "Der auf dem Foto bin ich.",
+      "nl": "Die op de foto ben ik."
+     },
+     "tag": [
+      473,
+      468
+     ]
+    },
+    {
+     "id": "sister",
+     "text": {
+      "es": "la hermana",
+      "en": "sister",
+      "fr": "la sœur",
+      "de": "die Schwester",
+      "nl": "de zus"
+     },
+     "example": {
+      "es": "Mi hermana canta en un coro.",
+      "en": "My sister sings in a choir.",
+      "fr": "Ma sœur chante dans une chorale.",
+      "de": "Meine Schwester singt in einem Chor.",
+      "nl": "Mijn zus zingt in een koor."
+     },
+     "tag": [
+      607,
+      468
+     ]
+    },
+    {
+     "id": "baby",
+     "text": {
+      "es": "el bebé",
+      "en": "baby",
+      "fr": "le bébé",
+      "de": "das Baby",
+      "nl": "de baby"
+     },
+     "example": {
+      "es": "El bebé está dormido.",
+      "en": "The baby is asleep.",
+      "fr": "Le bébé dort.",
+      "de": "Das Baby schläft.",
+      "nl": "De baby slaapt."
+     },
+     "tag": [
+      735,
+      468
+     ]
+    },
+    {
+     "id": "dog",
+     "text": {
+      "es": "el perro",
+      "en": "dog",
+      "fr": "le chien",
+      "de": "der Hund",
+      "nl": "de hond"
+     },
+     "example": {
+      "es": "El perro es uno más de la familia.",
+      "en": "The dog is part of the family.",
+      "fr": "Le chien fait partie de la famille.",
+      "de": "Der Hund gehört zur Familie.",
+      "nl": "De hond hoort bij de familie."
+     },
+     "tag": [
+      226,
+      556
+     ]
+    },
+    {
+     "id": "cat",
+     "text": {
+      "es": "el gato",
+      "en": "cat",
+      "fr": "le chat",
+      "de": "die Katze",
+      "nl": "de kat"
+     },
+     "example": {
+      "es": "El gato duerme en el sofá.",
+      "en": "The cat sleeps on the sofa.",
+      "fr": "Le chat dort sur le canapé.",
+      "de": "Die Katze schläft auf dem Sofa.",
+      "nl": "De kat slaapt op de bank."
+     },
+     "tag": [
+      560,
+      556
+     ]
+    }
+   ]
+  }
+ ]
+}

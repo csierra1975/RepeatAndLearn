@@ -1,0 +1,366 @@
+{
+ "id": "tecnologia",
+ "group": "cole",
+ "title": {
+  "es": "La tecnología",
+  "en": "Technology",
+  "fr": "La technologie",
+  "de": "Die Technik",
+  "nl": "Technologie"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "tecnologia",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "computer",
+     "text": {
+      "es": "el ordenador",
+      "en": "computer",
+      "fr": "l'ordinateur",
+      "de": "der Computer",
+      "nl": "de computer"
+     },
+     "example": {
+      "es": "Enciende el ordenador.",
+      "en": "Turn on the computer.",
+      "fr": "Allume l'ordinateur.",
+      "de": "Mach den Computer an.",
+      "nl": "Zet de computer aan."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "laptop",
+     "text": {
+      "es": "el portátil",
+      "en": "laptop",
+      "fr": "l'ordinateur portable",
+      "de": "der Laptop",
+      "nl": "de laptop"
+     },
+     "example": {
+      "es": "Me llevo el portátil de viaje.",
+      "en": "I take my laptop when I travel.",
+      "fr": "J'emporte l'ordinateur portable en voyage.",
+      "de": "Ich nehme den Laptop mit auf die Reise.",
+      "nl": "Ik neem de laptop mee op reis."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "keyboard",
+     "text": {
+      "es": "el teclado",
+      "en": "keyboard",
+      "fr": "le clavier",
+      "de": "die Tastatur",
+      "nl": "het toetsenbord"
+     },
+     "example": {
+      "es": "Escribo rápido con este teclado.",
+      "en": "I type fast on this keyboard.",
+      "fr": "J'écris vite avec ce clavier.",
+      "de": "Auf dieser Tastatur schreibe ich schnell.",
+      "nl": "Op dit toetsenbord typ ik snel."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "mouse",
+     "text": {
+      "es": "el ratón",
+      "en": "mouse",
+      "fr": "la souris",
+      "de": "die Maus",
+      "nl": "de muis"
+     },
+     "example": {
+      "es": "El ratón no funciona.",
+      "en": "The mouse doesn't work.",
+      "fr": "La souris ne marche pas.",
+      "de": "Die Maus geht nicht.",
+      "nl": "De muis doet het niet."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "printer",
+     "text": {
+      "es": "la impresora",
+      "en": "printer",
+      "fr": "l'imprimante",
+      "de": "der Drucker",
+      "nl": "de printer"
+     },
+     "example": {
+      "es": "La impresora no tiene papel.",
+      "en": "The printer is out of paper.",
+      "fr": "L'imprimante n'a plus de papier.",
+      "de": "Der Drucker hat kein Papier mehr.",
+      "nl": "De printer heeft geen papier meer."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "phone",
+     "text": {
+      "es": "el móvil",
+      "en": "mobile phone",
+      "fr": "le téléphone portable",
+      "de": "das Handy",
+      "nl": "de mobiele telefoon"
+     },
+     "example": {
+      "es": "Apaga el móvil en clase.",
+      "en": "Turn off your mobile phone in class.",
+      "fr": "Éteins le téléphone portable en classe.",
+      "de": "Mach das Handy im Unterricht aus.",
+      "nl": "Zet de mobiele telefoon uit in de klas."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "tablet",
+     "text": {
+      "es": "la tableta",
+      "en": "tablet",
+      "fr": "la tablette",
+      "de": "das Tablet",
+      "nl": "de tablet"
+     },
+     "example": {
+      "es": "Leo cuentos en la tableta.",
+      "en": "I read stories on the tablet.",
+      "fr": "Je lis des histoires sur la tablette.",
+      "de": "Ich lese Geschichten auf dem Tablet.",
+      "nl": "Ik lees verhalen op de tablet."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "charger",
+     "text": {
+      "es": "el cargador",
+      "en": "charger",
+      "fr": "le chargeur",
+      "de": "das Ladegerät",
+      "nl": "de oplader"
+     },
+     "example": {
+      "es": "¿Me dejas el cargador?",
+      "en": "Can I borrow your charger?",
+      "fr": "Tu me prêtes le chargeur ?",
+      "de": "Leihst du mir das Ladegerät?",
+      "nl": "Mag ik de oplader lenen?"
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "headphones",
+     "text": {
+      "es": "los auriculares",
+      "en": "headphones",
+      "fr": "le casque",
+      "de": "die Kopfhörer",
+      "nl": "de koptelefoon"
+     },
+     "example": {
+      "es": "Escucho música con los auriculares.",
+      "en": "I listen to music on my headphones.",
+      "fr": "J'écoute de la musique au casque.",
+      "de": "Ich höre Musik über die Kopfhörer.",
+      "nl": "Ik luister muziek met de koptelefoon."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "speaker",
+     "text": {
+      "es": "el altavoz",
+      "en": "speaker",
+      "fr": "l'enceinte",
+      "de": "der Lautsprecher",
+      "nl": "de luidspreker"
+     },
+     "example": {
+      "es": "Baja el altavoz, por favor.",
+      "en": "Turn the speaker down, please.",
+      "fr": "Baisse l'enceinte, s'il te plaît.",
+      "de": "Mach bitte den Lautsprecher leiser.",
+      "nl": "Zet de luidspreker zachter, alsjeblieft."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "microphone",
+     "text": {
+      "es": "el micrófono",
+      "en": "microphone",
+      "fr": "le micro",
+      "de": "das Mikrofon",
+      "nl": "de microfoon"
+     },
+     "example": {
+      "es": "Habla más cerca del micrófono.",
+      "en": "Speak closer to the microphone.",
+      "fr": "Parle plus près du micro.",
+      "de": "Geh näher an das Mikrofon.",
+      "nl": "Praat dichter bij de microfoon."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "camera",
+     "text": {
+      "es": "la cámara de fotos",
+      "en": "camera",
+      "fr": "l'appareil photo",
+      "de": "die Kamera",
+      "nl": "de camera"
+     },
+     "example": {
+      "es": "La cámara de fotos está en la mochila.",
+      "en": "The camera is in the backpack.",
+      "fr": "L'appareil photo est dans le sac à dos.",
+      "de": "Die Kamera ist im Rucksack.",
+      "nl": "De camera zit in de rugzak."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "usb",
+     "text": {
+      "es": "la memoria USB",
+      "en": "USB stick",
+      "fr": "la clé USB",
+      "de": "der USB-Stick",
+      "nl": "de usb-stick"
+     },
+     "example": {
+      "es": "Guarda el trabajo en la memoria USB.",
+      "en": "Save your work on the USB stick.",
+      "fr": "Enregistre ton travail sur la clé USB.",
+      "de": "Speicher deine Arbeit auf dem USB-Stick.",
+      "nl": "Zet je werk op de usb-stick."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "battery",
+     "text": {
+      "es": "la batería",
+      "en": "battery",
+      "fr": "la batterie",
+      "de": "der Akku",
+      "nl": "de batterij"
+     },
+     "example": {
+      "es": "Queda poca batería.",
+      "en": "The battery is low.",
+      "fr": "La batterie est faible.",
+      "de": "Der Akku ist fast leer.",
+      "nl": "De batterij is bijna leeg."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "console",
+     "text": {
+      "es": "la videoconsola",
+      "en": "games console",
+      "fr": "la console de jeux",
+      "de": "die Spielkonsole",
+      "nl": "de spelcomputer"
+     },
+     "example": {
+      "es": "Jugamos con la videoconsola el domingo.",
+      "en": "We play on the games console on Sundays.",
+      "fr": "On joue à la console de jeux le dimanche.",
+      "de": "Sonntags spielen wir mit der Spielkonsole.",
+      "nl": "Op zondag spelen we op de spelcomputer."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "robot",
+     "text": {
+      "es": "el robot",
+      "en": "robot",
+      "fr": "le robot",
+      "de": "der Roboter",
+      "nl": "de robot"
+     },
+     "example": {
+      "es": "El robot sabe bailar.",
+      "en": "The robot can dance.",
+      "fr": "Le robot sait danser.",
+      "de": "Der Roboter kann tanzen.",
+      "nl": "De robot kan dansen."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

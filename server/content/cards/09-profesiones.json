@@ -1,0 +1,366 @@
+{
+ "id": "profesiones",
+ "group": "calle",
+ "title": {
+  "es": "Las profesiones",
+  "en": "Jobs",
+  "fr": "Les métiers",
+  "de": "Die Berufe",
+  "nl": "Beroepen"
+ },
+ "thumb": [
+  200,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "profesiones",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "doctor",
+     "text": {
+      "es": "la médica",
+      "en": "doctor",
+      "fr": "la médecin",
+      "de": "die Ärztin",
+      "nl": "de dokter"
+     },
+     "example": {
+      "es": "La médica me ha curado.",
+      "en": "The doctor made me better.",
+      "fr": "La médecin m'a soigné.",
+      "de": "Die Ärztin hat mich gesund gemacht.",
+      "nl": "De dokter heeft me beter gemaakt."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "nurse",
+     "text": {
+      "es": "el enfermero",
+      "en": "nurse",
+      "fr": "l'infirmier",
+      "de": "der Krankenpfleger",
+      "nl": "de verpleger"
+     },
+     "example": {
+      "es": "El enfermero me pone una venda.",
+      "en": "The nurse puts a bandage on me.",
+      "fr": "L'infirmier me met un bandage.",
+      "de": "Der Krankenpfleger legt mir einen Verband an.",
+      "nl": "De verpleger doet een verband om."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "firefighter",
+     "text": {
+      "es": "el bombero",
+      "en": "firefighter",
+      "fr": "le pompier",
+      "de": "der Feuerwehrmann",
+      "nl": "de brandweerman"
+     },
+     "example": {
+      "es": "El bombero apaga el fuego.",
+      "en": "The firefighter puts out the fire.",
+      "fr": "Le pompier éteint le feu.",
+      "de": "Der Feuerwehrmann löscht das Feuer.",
+      "nl": "De brandweerman blust het vuur."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "police",
+     "text": {
+      "es": "la policía",
+      "en": "police officer",
+      "fr": "la policière",
+      "de": "die Polizistin",
+      "nl": "de politieagente"
+     },
+     "example": {
+      "es": "La policía ayuda a cruzar la calle.",
+      "en": "The police officer helps people cross the street.",
+      "fr": "La policière aide à traverser la rue.",
+      "de": "Die Polizistin hilft beim Überqueren der Straße.",
+      "nl": "De politieagente helpt bij het oversteken."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "cook",
+     "text": {
+      "es": "el cocinero",
+      "en": "cook",
+      "fr": "le cuisinier",
+      "de": "der Koch",
+      "nl": "de kok"
+     },
+     "example": {
+      "es": "El cocinero prepara la cena.",
+      "en": "The cook is making dinner.",
+      "fr": "Le cuisinier prépare le dîner.",
+      "de": "Der Koch macht das Abendessen.",
+      "nl": "De kok maakt het avondeten."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "waiter",
+     "text": {
+      "es": "el camarero",
+      "en": "waiter",
+      "fr": "le serveur",
+      "de": "der Kellner",
+      "nl": "de ober"
+     },
+     "example": {
+      "es": "El camarero trae las bebidas.",
+      "en": "The waiter brings the drinks.",
+      "fr": "Le serveur apporte les boissons.",
+      "de": "Der Kellner bringt die Getränke.",
+      "nl": "De ober brengt de drankjes."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "builder",
+     "text": {
+      "es": "el albañil",
+      "en": "builder",
+      "fr": "le maçon",
+      "de": "der Bauarbeiter",
+      "nl": "de bouwvakker"
+     },
+     "example": {
+      "es": "El albañil construye una pared.",
+      "en": "The builder is building a wall.",
+      "fr": "Le maçon construit un mur.",
+      "de": "Der Bauarbeiter baut eine Mauer.",
+      "nl": "De bouwvakker bouwt een muur."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "farmer",
+     "text": {
+      "es": "el agricultor",
+      "en": "farmer",
+      "fr": "l'agriculteur",
+      "de": "der Landwirt",
+      "nl": "de boer"
+     },
+     "example": {
+      "es": "El agricultor trabaja en el campo.",
+      "en": "The farmer works in the fields.",
+      "fr": "L'agriculteur travaille dans les champs.",
+      "de": "Der Landwirt arbeitet auf dem Feld.",
+      "nl": "De boer werkt op het land."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "hairdresser",
+     "text": {
+      "es": "la peluquera",
+      "en": "hairdresser",
+      "fr": "la coiffeuse",
+      "de": "die Friseurin",
+      "nl": "de kapster"
+     },
+     "example": {
+      "es": "La peluquera me corta el pelo.",
+      "en": "The hairdresser cuts my hair.",
+      "fr": "La coiffeuse me coupe les cheveux.",
+      "de": "Die Friseurin schneidet mir die Haare.",
+      "nl": "De kapster knipt mijn haar."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "postman",
+     "text": {
+      "es": "el cartero",
+      "en": "postman",
+      "fr": "le facteur",
+      "de": "der Briefträger",
+      "nl": "de postbode"
+     },
+     "example": {
+      "es": "El cartero trae una carta.",
+      "en": "The postman brings a letter.",
+      "fr": "Le facteur apporte une lettre.",
+      "de": "Der Briefträger bringt einen Brief.",
+      "nl": "De postbode brengt een brief."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "mechanic",
+     "text": {
+      "es": "el mecánico",
+      "en": "mechanic",
+      "fr": "le mécanicien",
+      "de": "der Mechaniker",
+      "nl": "de monteur"
+     },
+     "example": {
+      "es": "El mecánico arregla el coche.",
+      "en": "The mechanic repairs the car.",
+      "fr": "Le mécanicien répare la voiture.",
+      "de": "Der Mechaniker repariert das Auto.",
+      "nl": "De monteur repareert de auto."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "pilot",
+     "text": {
+      "es": "el piloto",
+      "en": "pilot",
+      "fr": "le pilote",
+      "de": "der Pilot",
+      "nl": "de piloot"
+     },
+     "example": {
+      "es": "El piloto saluda a los pasajeros.",
+      "en": "The pilot greets the passengers.",
+      "fr": "Le pilote salue les passagers.",
+      "de": "Der Pilot begrüßt die Passagiere.",
+      "nl": "De piloot begroet de passagiers."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "scientist",
+     "text": {
+      "es": "la científica",
+      "en": "scientist",
+      "fr": "la scientifique",
+      "de": "die Wissenschaftlerin",
+      "nl": "de wetenschapster"
+     },
+     "example": {
+      "es": "La científica hace un experimento.",
+      "en": "The scientist is doing an experiment.",
+      "fr": "La scientifique fait une expérience.",
+      "de": "Die Wissenschaftlerin macht ein Experiment.",
+      "nl": "De wetenschapster doet een proef."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "vet",
+     "text": {
+      "es": "el veterinario",
+      "en": "vet",
+      "fr": "le vétérinaire",
+      "de": "der Tierarzt",
+      "nl": "de dierenarts"
+     },
+     "example": {
+      "es": "El veterinario cuida al gato.",
+      "en": "The vet looks after the cat.",
+      "fr": "Le vétérinaire soigne le chat.",
+      "de": "Der Tierarzt kümmert sich um die Katze.",
+      "nl": "De dierenarts zorgt voor de kat."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "painter",
+     "text": {
+      "es": "la pintora",
+      "en": "painter",
+      "fr": "la peintre",
+      "de": "die Malerin",
+      "nl": "de schilderes"
+     },
+     "example": {
+      "es": "La pintora mezcla los colores.",
+      "en": "The painter mixes the colours.",
+      "fr": "La peintre mélange les couleurs.",
+      "de": "Die Malerin mischt die Farben.",
+      "nl": "De schilderes mengt de kleuren."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "singer",
+     "text": {
+      "es": "la cantante",
+      "en": "singer",
+      "fr": "la chanteuse",
+      "de": "die Sängerin",
+      "nl": "de zangeres"
+     },
+     "example": {
+      "es": "La cantante tiene una voz preciosa.",
+      "en": "The singer has a beautiful voice.",
+      "fr": "La chanteuse a une très belle voix.",
+      "de": "Die Sängerin hat eine schöne Stimme.",
+      "nl": "De zangeres heeft een prachtige stem."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

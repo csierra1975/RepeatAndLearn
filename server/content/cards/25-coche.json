@@ -1,0 +1,418 @@
+{
+ "id": "coche",
+ "group": "calle",
+ "title": {
+  "es": "El coche",
+  "en": "The car",
+  "fr": "La voiture",
+  "de": "Das Auto",
+  "nl": "De auto"
+ },
+ "thumb": [
+  0,
+  20,
+  800,
+  520
+ ],
+ "drawings": [
+  {
+   "id": "coche",
+   "box": [
+    0,
+    84,
+    800,
+    376
+   ],
+   "words": [
+    {
+     "id": "windscreen",
+     "text": {
+      "es": "el parabrisas",
+      "en": "windscreen",
+      "fr": "le pare-brise",
+      "de": "die Windschutzscheibe",
+      "nl": "de voorruit"
+     },
+     "example": {
+      "es": "El parabrisas está sucio.",
+      "en": "The windscreen is dirty.",
+      "fr": "Le pare-brise est sale.",
+      "de": "Die Windschutzscheibe ist schmutzig.",
+      "nl": "De voorruit is vies."
+     },
+     "tag": [
+      186,
+      124
+     ],
+     "at": [
+      288,
+      226
+     ]
+    },
+    {
+     "id": "steering-wheel",
+     "text": {
+      "es": "el volante",
+      "en": "steering wheel",
+      "fr": "le volant",
+      "de": "das Lenkrad",
+      "nl": "het stuur"
+     },
+     "example": {
+      "es": "Pon las dos manos en el volante.",
+      "en": "Put both hands on the steering wheel.",
+      "fr": "Mets les deux mains sur le volant.",
+      "de": "Leg beide Hände ans Lenkrad.",
+      "nl": "Leg beide handen aan het stuur."
+     },
+     "tag": [
+      346,
+      108
+     ],
+     "at": [
+      350,
+      216
+     ]
+    },
+    {
+     "id": "roof",
+     "text": {
+      "es": "el techo",
+      "en": "roof",
+      "fr": "le toit",
+      "de": "das Dach",
+      "nl": "het dak"
+     },
+     "example": {
+      "es": "Hay una maleta en el techo.",
+      "en": "There is a suitcase on the roof.",
+      "fr": "Il y a une valise sur le toit.",
+      "de": "Auf dem Dach liegt ein Koffer.",
+      "nl": "Er ligt een koffer op het dak."
+     },
+     "tag": [
+      460,
+      132
+     ],
+     "at": [
+      460,
+      156
+     ]
+    },
+    {
+     "id": "aerial",
+     "text": {
+      "es": "la antena",
+      "en": "aerial",
+      "fr": "l'antenne",
+      "de": "die Antenne",
+      "nl": "de antenne"
+     },
+     "example": {
+      "es": "La radio necesita la antena.",
+      "en": "The radio needs the aerial.",
+      "fr": "La radio a besoin de l'antenne.",
+      "de": "Das Radio braucht die Antenne.",
+      "nl": "De radio heeft de antenne nodig."
+     },
+     "tag": [
+      640,
+      112
+     ],
+     "at": [
+      574,
+      122
+     ]
+    },
+    {
+     "id": "mirror",
+     "text": {
+      "es": "el retrovisor",
+      "en": "wing mirror",
+      "fr": "le rétroviseur",
+      "de": "der Außenspiegel",
+      "nl": "de buitenspiegel"
+     },
+     "example": {
+      "es": "Mira por el retrovisor.",
+      "en": "Look in the wing mirror.",
+      "fr": "Regarde dans le rétroviseur.",
+      "de": "Schau in den Außenspiegel.",
+      "nl": "Kijk in de buitenspiegel."
+     },
+     "tag": [
+      124,
+      168
+     ],
+     "at": [
+      242,
+      238
+     ]
+    },
+    {
+     "id": "bonnet",
+     "text": {
+      "es": "el capó",
+      "en": "bonnet",
+      "fr": "le capot",
+      "de": "die Motorhaube",
+      "nl": "de motorkap"
+     },
+     "example": {
+      "es": "El motor está debajo del capó.",
+      "en": "The engine is under the bonnet.",
+      "fr": "Le moteur est sous le capot.",
+      "de": "Der Motor ist unter der Motorhaube.",
+      "nl": "De motor zit onder de motorkap."
+     },
+     "tag": [
+      84,
+      212
+     ],
+     "at": [
+      160,
+      264
+     ]
+    },
+    {
+     "id": "headlight",
+     "text": {
+      "es": "el faro",
+      "en": "headlight",
+      "fr": "le phare",
+      "de": "der Scheinwerfer",
+      "nl": "de koplamp"
+     },
+     "example": {
+      "es": "Enciende los faros: es de noche.",
+      "en": "Turn on the headlights: it's dark.",
+      "fr": "Allume les phares : il fait nuit.",
+      "de": "Mach die Scheinwerfer an: Es ist dunkel.",
+      "nl": "Doe de koplampen aan: het is donker."
+     },
+     "tag": [
+      70,
+      254
+     ],
+     "at": [
+      80,
+      292
+     ]
+    },
+    {
+     "id": "window",
+     "text": {
+      "es": "la ventanilla",
+      "en": "window",
+      "fr": "la vitre",
+      "de": "das Fenster",
+      "nl": "het raampje"
+     },
+     "example": {
+      "es": "Baja la ventanilla.",
+      "en": "Open the window.",
+      "fr": "Baisse la vitre.",
+      "de": "Mach das Fenster runter.",
+      "nl": "Doe het raampje open."
+     },
+     "tag": [
+      440,
+      216
+     ]
+    },
+    {
+     "id": "boot",
+     "text": {
+      "es": "el maletero",
+      "en": "boot",
+      "fr": "le coffre",
+      "de": "der Kofferraum",
+      "nl": "de kofferbak"
+     },
+     "example": {
+      "es": "Las maletas van en el maletero.",
+      "en": "The suitcases go in the boot.",
+      "fr": "Les valises vont dans le coffre.",
+      "de": "Die Koffer kommen in den Kofferraum.",
+      "nl": "De koffers gaan in de kofferbak."
+     },
+     "tag": [
+      708,
+      208
+     ],
+     "at": [
+      690,
+      262
+     ]
+    },
+    {
+     "id": "rear-light",
+     "text": {
+      "es": "la luz trasera",
+      "en": "rear light",
+      "fr": "le feu arrière",
+      "de": "das Rücklicht",
+      "nl": "het achterlicht"
+     },
+     "example": {
+      "es": "La luz trasera no funciona.",
+      "en": "The rear light doesn't work.",
+      "fr": "Le feu arrière ne marche pas.",
+      "de": "Das Rücklicht geht nicht.",
+      "nl": "Het achterlicht doet het niet."
+     },
+     "tag": [
+      742,
+      250
+     ],
+     "at": [
+      738,
+      294
+     ]
+    },
+    {
+     "id": "door",
+     "text": {
+      "es": "la puerta",
+      "en": "door",
+      "fr": "la portière",
+      "de": "die Tür",
+      "nl": "het portier"
+     },
+     "example": {
+      "es": "Cierra bien la puerta.",
+      "en": "Close the door properly.",
+      "fr": "Ferme bien la portière.",
+      "de": "Mach die Tür richtig zu.",
+      "nl": "Doe het portier goed dicht."
+     },
+     "tag": [
+      312,
+      338
+     ]
+    },
+    {
+     "id": "handle",
+     "text": {
+      "es": "la manilla",
+      "en": "door handle",
+      "fr": "la poignée",
+      "de": "der Türgriff",
+      "nl": "de deurkruk"
+     },
+     "example": {
+      "es": "Tira de la manilla.",
+      "en": "Pull the door handle.",
+      "fr": "Tire la poignée.",
+      "de": "Zieh am Türgriff.",
+      "nl": "Trek aan de deurkruk."
+     },
+     "tag": [
+      486,
+      316
+     ],
+     "at": [
+      486,
+      288
+     ]
+    },
+    {
+     "id": "plate",
+     "text": {
+      "es": "la matrícula",
+      "en": "number plate",
+      "fr": "la plaque d'immatriculation",
+      "de": "das Nummernschild",
+      "nl": "het kenteken"
+     },
+     "example": {
+      "es": "Apunta la matrícula.",
+      "en": "Write down the number plate.",
+      "fr": "Note la plaque d'immatriculation.",
+      "de": "Schreib das Nummernschild auf.",
+      "nl": "Schrijf het kenteken op."
+     },
+     "tag": [
+      112,
+      430
+     ],
+     "at": [
+      68,
+      372
+     ]
+    },
+    {
+     "id": "tyre",
+     "text": {
+      "es": "el neumático",
+      "en": "tyre",
+      "fr": "le pneu",
+      "de": "der Reifen",
+      "nl": "de band"
+     },
+     "example": {
+      "es": "El neumático está pinchado.",
+      "en": "The tyre is flat.",
+      "fr": "Le pneu est crevé.",
+      "de": "Der Reifen ist platt.",
+      "nl": "De band is lek."
+     },
+     "tag": [
+      286,
+      430
+     ],
+     "at": [
+      218,
+      416
+     ]
+    },
+    {
+     "id": "wheel",
+     "text": {
+      "es": "la rueda",
+      "en": "wheel",
+      "fr": "la roue",
+      "de": "das Rad",
+      "nl": "het wiel"
+     },
+     "example": {
+      "es": "El coche tiene cuatro ruedas.",
+      "en": "The car has four wheels.",
+      "fr": "La voiture a quatre roues.",
+      "de": "Das Auto hat vier Räder.",
+      "nl": "De auto heeft vier wielen."
+     },
+     "tag": [
+      632,
+      384
+     ]
+    },
+    {
+     "id": "exhaust",
+     "text": {
+      "es": "el tubo de escape",
+      "en": "exhaust",
+      "fr": "le pot d'échappement",
+      "de": "der Auspuff",
+      "nl": "de uitlaat"
+     },
+     "example": {
+      "es": "Sale humo del tubo de escape.",
+      "en": "Smoke comes out of the exhaust.",
+      "fr": "De la fumée sort du pot d'échappement.",
+      "de": "Aus dem Auspuff kommt Rauch.",
+      "nl": "Er komt rook uit de uitlaat."
+     },
+     "tag": [
+      710,
+      430
+     ],
+     "at": [
+      768,
+      390
+     ]
+    }
+   ]
+  }
+ ]
+}

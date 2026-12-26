@@ -1,0 +1,366 @@
+{
+ "id": "animales-salvajes",
+ "group": "naturaleza",
+ "title": {
+  "es": "Animales salvajes",
+  "en": "Wild animals",
+  "fr": "Les animaux sauvages",
+  "de": "Wilde Tiere",
+  "nl": "Wilde dieren"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "animales-salvajes",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "lion",
+     "text": {
+      "es": "el león",
+      "en": "lion",
+      "fr": "le lion",
+      "de": "der Löwe",
+      "nl": "de leeuw"
+     },
+     "example": {
+      "es": "El león ruge muy fuerte.",
+      "en": "The lion roars very loudly.",
+      "fr": "Le lion rugit très fort.",
+      "de": "Der Löwe brüllt sehr laut.",
+      "nl": "De leeuw brult heel hard."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "tiger",
+     "text": {
+      "es": "el tigre",
+      "en": "tiger",
+      "fr": "le tigre",
+      "de": "der Tiger",
+      "nl": "de tijger"
+     },
+     "example": {
+      "es": "El tigre tiene rayas negras.",
+      "en": "The tiger has black stripes.",
+      "fr": "Le tigre a des rayures noires.",
+      "de": "Der Tiger hat schwarze Streifen.",
+      "nl": "De tijger heeft zwarte strepen."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "elephant",
+     "text": {
+      "es": "el elefante",
+      "en": "elephant",
+      "fr": "l'éléphant",
+      "de": "der Elefant",
+      "nl": "de olifant"
+     },
+     "example": {
+      "es": "El elefante bebe con la trompa.",
+      "en": "The elephant drinks with its trunk.",
+      "fr": "L'éléphant boit avec sa trompe.",
+      "de": "Der Elefant trinkt mit dem Rüssel.",
+      "nl": "De olifant drinkt met zijn slurf."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "giraffe",
+     "text": {
+      "es": "la jirafa",
+      "en": "giraffe",
+      "fr": "la girafe",
+      "de": "die Giraffe",
+      "nl": "de giraf"
+     },
+     "example": {
+      "es": "La jirafa come hojas de los árboles.",
+      "en": "The giraffe eats leaves from the trees.",
+      "fr": "La girafe mange les feuilles des arbres.",
+      "de": "Die Giraffe frisst Blätter von den Bäumen.",
+      "nl": "De giraf eet bladeren van de bomen."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "zebra",
+     "text": {
+      "es": "la cebra",
+      "en": "zebra",
+      "fr": "le zèbre",
+      "de": "das Zebra",
+      "nl": "de zebra"
+     },
+     "example": {
+      "es": "La cebra es blanca y negra.",
+      "en": "The zebra is black and white.",
+      "fr": "Le zèbre est noir et blanc.",
+      "de": "Das Zebra ist schwarz-weiß.",
+      "nl": "De zebra is zwart-wit."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "monkey",
+     "text": {
+      "es": "el mono",
+      "en": "monkey",
+      "fr": "le singe",
+      "de": "der Affe",
+      "nl": "de aap"
+     },
+     "example": {
+      "es": "El mono salta de rama en rama.",
+      "en": "The monkey jumps from branch to branch.",
+      "fr": "Le singe saute de branche en branche.",
+      "de": "Der Affe springt von Ast zu Ast.",
+      "nl": "De aap springt van tak naar tak."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "bear",
+     "text": {
+      "es": "el oso",
+      "en": "bear",
+      "fr": "l'ours",
+      "de": "der Bär",
+      "nl": "de beer"
+     },
+     "example": {
+      "es": "El oso duerme todo el invierno.",
+      "en": "The bear sleeps all winter.",
+      "fr": "L'ours dort tout l'hiver.",
+      "de": "Der Bär schläft den ganzen Winter.",
+      "nl": "De beer slaapt de hele winter."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "wolf",
+     "text": {
+      "es": "el lobo",
+      "en": "wolf",
+      "fr": "le loup",
+      "de": "der Wolf",
+      "nl": "de wolf"
+     },
+     "example": {
+      "es": "El lobo vive en manada.",
+      "en": "The wolf lives in a pack.",
+      "fr": "Le loup vit en meute.",
+      "de": "Der Wolf lebt im Rudel.",
+      "nl": "De wolf leeft in een roedel."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "fox",
+     "text": {
+      "es": "el zorro",
+      "en": "fox",
+      "fr": "le renard",
+      "de": "der Fuchs",
+      "nl": "de vos"
+     },
+     "example": {
+      "es": "El zorro es muy astuto.",
+      "en": "The fox is very clever.",
+      "fr": "Le renard est très rusé.",
+      "de": "Der Fuchs ist sehr schlau.",
+      "nl": "De vos is heel slim."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "crocodile",
+     "text": {
+      "es": "el cocodrilo",
+      "en": "crocodile",
+      "fr": "le crocodile",
+      "de": "das Krokodil",
+      "nl": "de krokodil"
+     },
+     "example": {
+      "es": "El cocodrilo tiene muchos dientes.",
+      "en": "The crocodile has a lot of teeth.",
+      "fr": "Le crocodile a beaucoup de dents.",
+      "de": "Das Krokodil hat viele Zähne.",
+      "nl": "De krokodil heeft veel tanden."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "hippo",
+     "text": {
+      "es": "el hipopótamo",
+      "en": "hippo",
+      "fr": "l'hippopotame",
+      "de": "das Nilpferd",
+      "nl": "het nijlpaard"
+     },
+     "example": {
+      "es": "El hipopótamo pasa el día en el agua.",
+      "en": "The hippo spends the day in the water.",
+      "fr": "L'hippopotame passe la journée dans l'eau.",
+      "de": "Das Nilpferd verbringt den Tag im Wasser.",
+      "nl": "Het nijlpaard ligt de hele dag in het water."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "snake",
+     "text": {
+      "es": "la serpiente",
+      "en": "snake",
+      "fr": "le serpent",
+      "de": "die Schlange",
+      "nl": "de slang"
+     },
+     "example": {
+      "es": "La serpiente no tiene patas.",
+      "en": "The snake has no legs.",
+      "fr": "Le serpent n'a pas de pattes.",
+      "de": "Die Schlange hat keine Beine.",
+      "nl": "De slang heeft geen poten."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "kangaroo",
+     "text": {
+      "es": "el canguro",
+      "en": "kangaroo",
+      "fr": "le kangourou",
+      "de": "das Känguru",
+      "nl": "de kangoeroe"
+     },
+     "example": {
+      "es": "El canguro lleva a su cría en la bolsa.",
+      "en": "The kangaroo carries its baby in its pouch.",
+      "fr": "Le kangourou porte son petit dans sa poche.",
+      "de": "Das Känguru trägt sein Junges im Beutel.",
+      "nl": "De kangoeroe draagt haar jong in de buidel."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "panda",
+     "text": {
+      "es": "el oso panda",
+      "en": "panda",
+      "fr": "le panda",
+      "de": "der Panda",
+      "nl": "de panda"
+     },
+     "example": {
+      "es": "El oso panda come bambú.",
+      "en": "The panda eats bamboo.",
+      "fr": "Le panda mange du bambou.",
+      "de": "Der Panda frisst Bambus.",
+      "nl": "De panda eet bamboe."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "gorilla",
+     "text": {
+      "es": "el gorila",
+      "en": "gorilla",
+      "fr": "le gorille",
+      "de": "der Gorilla",
+      "nl": "de gorilla"
+     },
+     "example": {
+      "es": "El gorila es muy fuerte.",
+      "en": "The gorilla is very strong.",
+      "fr": "Le gorille est très fort.",
+      "de": "Der Gorilla ist sehr stark.",
+      "nl": "De gorilla is heel sterk."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "deer",
+     "text": {
+      "es": "el ciervo",
+      "en": "deer",
+      "fr": "le cerf",
+      "de": "der Hirsch",
+      "nl": "het hert"
+     },
+     "example": {
+      "es": "El ciervo vive en el bosque.",
+      "en": "The deer lives in the forest.",
+      "fr": "Le cerf vit dans la forêt.",
+      "de": "Der Hirsch lebt im Wald.",
+      "nl": "Het hert leeft in het bos."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,706 @@
+{
+ "id": "hora-calendario",
+ "group": "cole",
+ "title": {
+  "es": "La hora y el calendario",
+  "en": "Time and the calendar",
+  "fr": "L'heure et le calendrier",
+  "de": "Uhrzeit und Kalender",
+  "nl": "De tijd en de kalender"
+ },
+ "thumb": [
+  0,
+  200,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "hora",
+   "title": "La hora",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "oclock",
+     "text": {
+      "es": "las tres en punto",
+      "en": "three o'clock",
+      "fr": "trois heures",
+      "de": "drei Uhr",
+      "nl": "drie uur"
+     },
+     "example": {
+      "es": "Son las tres en punto.",
+      "en": "It's three o'clock.",
+      "fr": "Il est trois heures.",
+      "de": "Es ist drei Uhr.",
+      "nl": "Het is drie uur."
+     },
+     "tag": [
+      133.3,
+      125
+     ]
+    },
+    {
+     "id": "quarterpast",
+     "text": {
+      "es": "las tres y cuarto",
+      "en": "quarter past three",
+      "fr": "trois heures et quart",
+      "de": "Viertel nach drei",
+      "nl": "kwart over drie"
+     },
+     "example": {
+      "es": "Salgo a las tres y cuarto.",
+      "en": "I leave at quarter past three.",
+      "fr": "Je pars à trois heures et quart.",
+      "de": "Ich gehe um Viertel nach drei.",
+      "nl": "Ik vertrek om kwart over drie."
+     },
+     "tag": [
+      400,
+      125
+     ]
+    },
+    {
+     "id": "halfpast",
+     "text": {
+      "es": "las tres y media",
+      "en": "half past three",
+      "fr": "trois heures et demie",
+      "de": "halb vier",
+      "nl": "half vier"
+     },
+     "example": {
+      "es": "La clase acaba a las tres y media.",
+      "en": "The class ends at half past three.",
+      "fr": "Le cours finit à trois heures et demie.",
+      "de": "Der Unterricht endet um halb vier.",
+      "nl": "De les is om half vier afgelopen."
+     },
+     "tag": [
+      666.7,
+      125
+     ]
+    },
+    {
+     "id": "quarterto",
+     "text": {
+      "es": "las tres menos cuarto",
+      "en": "quarter to three",
+      "fr": "trois heures moins le quart",
+      "de": "Viertel vor drei",
+      "nl": "kwart voor drie"
+     },
+     "example": {
+      "es": "Quedamos a las tres menos cuarto.",
+      "en": "Let's meet at quarter to three.",
+      "fr": "On se voit à trois heures moins le quart.",
+      "de": "Wir treffen uns um Viertel vor drei.",
+      "nl": "We spreken om kwart voor drie af."
+     },
+     "tag": [
+      133.3,
+      275
+     ]
+    },
+    {
+     "id": "clock",
+     "text": {
+      "es": "el reloj de pared",
+      "en": "clock",
+      "fr": "l'horloge",
+      "de": "die Uhr",
+      "nl": "de klok"
+     },
+     "example": {
+      "es": "El reloj de pared va adelantado.",
+      "en": "The clock is fast.",
+      "fr": "L'horloge avance.",
+      "de": "Die Uhr geht vor.",
+      "nl": "De klok loopt voor."
+     },
+     "tag": [
+      400,
+      275
+     ]
+    },
+    {
+     "id": "alarm",
+     "text": {
+      "es": "el despertador",
+      "en": "alarm clock",
+      "fr": "le réveil",
+      "de": "der Wecker",
+      "nl": "de wekker"
+     },
+     "example": {
+      "es": "El despertador suena a las siete.",
+      "en": "The alarm clock rings at seven.",
+      "fr": "Le réveil sonne à sept heures.",
+      "de": "Der Wecker klingelt um sieben.",
+      "nl": "De wekker gaat om zeven uur."
+     },
+     "tag": [
+      666.7,
+      275
+     ]
+    },
+    {
+     "id": "watch",
+     "text": {
+      "es": "el reloj de pulsera",
+      "en": "watch",
+      "fr": "la montre",
+      "de": "die Armbanduhr",
+      "nl": "het horloge"
+     },
+     "example": {
+      "es": "Llevo un reloj de pulsera nuevo.",
+      "en": "I'm wearing a new watch.",
+      "fr": "Je porte une nouvelle montre.",
+      "de": "Ich trage eine neue Armbanduhr.",
+      "nl": "Ik draag een nieuw horloge."
+     },
+     "tag": [
+      133.3,
+      425
+     ]
+    },
+    {
+     "id": "hourglass",
+     "text": {
+      "es": "el reloj de arena",
+      "en": "hourglass",
+      "fr": "le sablier",
+      "de": "die Sanduhr",
+      "nl": "de zandloper"
+     },
+     "example": {
+      "es": "Dale la vuelta al reloj de arena.",
+      "en": "Turn the hourglass over.",
+      "fr": "Retourne le sablier.",
+      "de": "Dreh die Sanduhr um.",
+      "nl": "Draai de zandloper om."
+     },
+     "tag": [
+      400,
+      425
+     ]
+    },
+    {
+     "id": "morning",
+     "text": {
+      "es": "la mañana",
+      "en": "morning",
+      "fr": "le matin",
+      "de": "der Morgen",
+      "nl": "de ochtend"
+     },
+     "example": {
+      "es": "Por la mañana desayuno leche.",
+      "en": "In the morning I have milk.",
+      "fr": "Le matin, je bois du lait.",
+      "de": "Am Morgen trinke ich Milch.",
+      "nl": "In de ochtend drink ik melk."
+     },
+     "tag": [
+      666.7,
+      425
+     ]
+    },
+    {
+     "id": "afternoon",
+     "text": {
+      "es": "la tarde",
+      "en": "afternoon",
+      "fr": "l'après-midi",
+      "de": "der Nachmittag",
+      "nl": "de middag"
+     },
+     "example": {
+      "es": "Por la tarde hago los deberes.",
+      "en": "In the afternoon I do my homework.",
+      "fr": "L'après-midi, je fais mes devoirs.",
+      "de": "Am Nachmittag mache ich Hausaufgaben.",
+      "nl": "In de middag maak ik mijn huiswerk."
+     },
+     "tag": [
+      133.3,
+      575
+     ]
+    },
+    {
+     "id": "night",
+     "text": {
+      "es": "la noche",
+      "en": "night",
+      "fr": "la nuit",
+      "de": "die Nacht",
+      "nl": "de nacht"
+     },
+     "example": {
+      "es": "De noche se ven las estrellas.",
+      "en": "At night you can see the stars.",
+      "fr": "La nuit, on voit les étoiles.",
+      "de": "In der Nacht sieht man die Sterne.",
+      "nl": "In de nacht zie je de sterren."
+     },
+     "tag": [
+      400,
+      575
+     ]
+    },
+    {
+     "id": "minute",
+     "text": {
+      "es": "el minuto",
+      "en": "minute",
+      "fr": "la minute",
+      "de": "die Minute",
+      "nl": "de minuut"
+     },
+     "example": {
+      "es": "Espera un minuto.",
+      "en": "Wait a minute.",
+      "fr": "Attends une minute.",
+      "de": "Warte eine Minute.",
+      "nl": "Wacht een minuut."
+     },
+     "tag": [
+      666.7,
+      575
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dias",
+   "title": "Los días",
+   "box": [
+    0,
+    0,
+    800,
+    440
+   ],
+   "words": [
+    {
+     "id": "monday",
+     "text": {
+      "es": "el lunes",
+      "en": "Monday",
+      "fr": "lundi",
+      "de": "der Montag",
+      "nl": "maandag"
+     },
+     "example": {
+      "es": "El lunes empieza la semana.",
+      "en": "The week starts on Monday.",
+      "fr": "La semaine commence lundi.",
+      "de": "Am Montag beginnt die Woche.",
+      "nl": "Op maandag begint de week."
+     },
+     "tag": [
+      100,
+      195
+     ]
+    },
+    {
+     "id": "tuesday",
+     "text": {
+      "es": "el martes",
+      "en": "Tuesday",
+      "fr": "mardi",
+      "de": "der Dienstag",
+      "nl": "dinsdag"
+     },
+     "example": {
+      "es": "El martes vamos a la biblioteca.",
+      "en": "On Tuesday we go to the library.",
+      "fr": "On va à la bibliothèque mardi.",
+      "de": "Am Dienstag gehen wir in die Bibliothek.",
+      "nl": "Op dinsdag gaan we naar de bibliotheek."
+     },
+     "tag": [
+      300,
+      195
+     ]
+    },
+    {
+     "id": "wednesday",
+     "text": {
+      "es": "el miércoles",
+      "en": "Wednesday",
+      "fr": "mercredi",
+      "de": "der Mittwoch",
+      "nl": "woensdag"
+     },
+     "example": {
+      "es": "El miércoles tengo fútbol.",
+      "en": "I have football on Wednesday.",
+      "fr": "J'ai foot mercredi.",
+      "de": "Am Mittwoch habe ich Fußball.",
+      "nl": "Op woensdag heb ik voetbal."
+     },
+     "tag": [
+      500,
+      195
+     ]
+    },
+    {
+     "id": "thursday",
+     "text": {
+      "es": "el jueves",
+      "en": "Thursday",
+      "fr": "jeudi",
+      "de": "der Donnerstag",
+      "nl": "donderdag"
+     },
+     "example": {
+      "es": "El jueves hay clase de música.",
+      "en": "There is a music class on Thursday.",
+      "fr": "Il y a musique jeudi.",
+      "de": "Am Donnerstag haben wir Musik.",
+      "nl": "Op donderdag hebben we muziek."
+     },
+     "tag": [
+      700,
+      195
+     ]
+    },
+    {
+     "id": "friday",
+     "text": {
+      "es": "el viernes",
+      "en": "Friday",
+      "fr": "vendredi",
+      "de": "der Freitag",
+      "nl": "vrijdag"
+     },
+     "example": {
+      "es": "El viernes vamos al cine.",
+      "en": "On Friday we're going to the cinema.",
+      "fr": "On va au cinéma vendredi.",
+      "de": "Am Freitag gehen wir ins Kino.",
+      "nl": "Op vrijdag gaan we naar de film."
+     },
+     "tag": [
+      200,
+      415
+     ]
+    },
+    {
+     "id": "saturday",
+     "text": {
+      "es": "el sábado",
+      "en": "Saturday",
+      "fr": "samedi",
+      "de": "der Samstag",
+      "nl": "zaterdag"
+     },
+     "example": {
+      "es": "El sábado salgo en bici.",
+      "en": "On Saturday I go out on my bike.",
+      "fr": "Je fais du vélo samedi.",
+      "de": "Am Samstag fahre ich Rad.",
+      "nl": "Op zaterdag ga ik fietsen."
+     },
+     "tag": [
+      400,
+      415
+     ]
+    },
+    {
+     "id": "sunday",
+     "text": {
+      "es": "el domingo",
+      "en": "Sunday",
+      "fr": "dimanche",
+      "de": "der Sonntag",
+      "nl": "zondag"
+     },
+     "example": {
+      "es": "El domingo me levanto tarde.",
+      "en": "On Sunday I get up late.",
+      "fr": "Je me lève tard dimanche.",
+      "de": "Am Sonntag stehe ich spät auf.",
+      "nl": "Op zondag sta ik laat op."
+     },
+     "tag": [
+      600,
+      415
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meses",
+   "title": "Los meses",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "january",
+     "text": {
+      "es": "enero",
+      "en": "January",
+      "fr": "janvier",
+      "de": "der Januar",
+      "nl": "januari"
+     },
+     "example": {
+      "es": "En enero hace frío.",
+      "en": "It's cold in January.",
+      "fr": "Il fait froid en janvier.",
+      "de": "Im Januar ist es kalt.",
+      "nl": "In januari is het koud."
+     },
+     "tag": [
+      100,
+      175
+     ]
+    },
+    {
+     "id": "february",
+     "text": {
+      "es": "febrero",
+      "en": "February",
+      "fr": "février",
+      "de": "der Februar",
+      "nl": "februari"
+     },
+     "example": {
+      "es": "El carnaval es en febrero.",
+      "en": "Carnival is in February.",
+      "fr": "Le carnaval est en février.",
+      "de": "Im Februar ist Karneval.",
+      "nl": "In februari is het carnaval."
+     },
+     "tag": [
+      300,
+      175
+     ]
+    },
+    {
+     "id": "march",
+     "text": {
+      "es": "marzo",
+      "en": "March",
+      "fr": "mars",
+      "de": "der März",
+      "nl": "maart"
+     },
+     "example": {
+      "es": "En marzo hace viento.",
+      "en": "It's windy in March.",
+      "fr": "Il y a du vent en mars.",
+      "de": "Im März ist es windig.",
+      "nl": "In maart waait het."
+     },
+     "tag": [
+      500,
+      175
+     ]
+    },
+    {
+     "id": "april",
+     "text": {
+      "es": "abril",
+      "en": "April",
+      "fr": "avril",
+      "de": "der April",
+      "nl": "april"
+     },
+     "example": {
+      "es": "En abril llueve mucho.",
+      "en": "It rains a lot in April.",
+      "fr": "Il pleut beaucoup en avril.",
+      "de": "Im April regnet es viel.",
+      "nl": "In april regent het veel."
+     },
+     "tag": [
+      700,
+      175
+     ]
+    },
+    {
+     "id": "may",
+     "text": {
+      "es": "mayo",
+      "en": "May",
+      "fr": "mai",
+      "de": "der Mai",
+      "nl": "mei"
+     },
+     "example": {
+      "es": "En mayo salen las flores.",
+      "en": "The flowers come out in May.",
+      "fr": "Les fleurs sortent en mai.",
+      "de": "Im Mai blühen die Blumen.",
+      "nl": "In mei bloeien de bloemen."
+     },
+     "tag": [
+      100,
+      375
+     ]
+    },
+    {
+     "id": "june",
+     "text": {
+      "es": "junio",
+      "en": "June",
+      "fr": "juin",
+      "de": "der Juni",
+      "nl": "juni"
+     },
+     "example": {
+      "es": "En junio hay cerezas.",
+      "en": "There are cherries in June.",
+      "fr": "Il y a des cerises en juin.",
+      "de": "Im Juni gibt es Kirschen.",
+      "nl": "In juni zijn er kersen."
+     },
+     "tag": [
+      300,
+      375
+     ]
+    },
+    {
+     "id": "july",
+     "text": {
+      "es": "julio",
+      "en": "July",
+      "fr": "juillet",
+      "de": "der Juli",
+      "nl": "juli"
+     },
+     "example": {
+      "es": "En julio no hay clase.",
+      "en": "There is no school in July.",
+      "fr": "Il n'y a pas école en juillet.",
+      "de": "Im Juli haben wir Ferien.",
+      "nl": "In juli hebben we vakantie."
+     },
+     "tag": [
+      500,
+      375
+     ]
+    },
+    {
+     "id": "august",
+     "text": {
+      "es": "agosto",
+      "en": "August",
+      "fr": "août",
+      "de": "der August",
+      "nl": "augustus"
+     },
+     "example": {
+      "es": "En agosto vamos a la playa.",
+      "en": "We go to the beach in August.",
+      "fr": "On va à la plage en août.",
+      "de": "Im August fahren wir an den Strand.",
+      "nl": "In augustus gaan we naar het strand."
+     },
+     "tag": [
+      700,
+      375
+     ]
+    },
+    {
+     "id": "september",
+     "text": {
+      "es": "septiembre",
+      "en": "September",
+      "fr": "septembre",
+      "de": "der September",
+      "nl": "september"
+     },
+     "example": {
+      "es": "El cole empieza en septiembre.",
+      "en": "School starts in September.",
+      "fr": "L'école reprend en septembre.",
+      "de": "Im September fängt die Schule an.",
+      "nl": "In september begint de school."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "october",
+     "text": {
+      "es": "octubre",
+      "en": "October",
+      "fr": "octobre",
+      "de": "der Oktober",
+      "nl": "oktober"
+     },
+     "example": {
+      "es": "En octubre hay calabazas.",
+      "en": "There are pumpkins in October.",
+      "fr": "Il y a des citrouilles en octobre.",
+      "de": "Im Oktober gibt es Kürbisse.",
+      "nl": "In oktober zijn er pompoenen."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "november",
+     "text": {
+      "es": "noviembre",
+      "en": "November",
+      "fr": "novembre",
+      "de": "der November",
+      "nl": "november"
+     },
+     "example": {
+      "es": "En noviembre caen las hojas.",
+      "en": "The leaves fall in November.",
+      "fr": "Les feuilles tombent en novembre.",
+      "de": "Im November fallen die Blätter.",
+      "nl": "In november vallen de bladeren."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "december",
+     "text": {
+      "es": "diciembre",
+      "en": "December",
+      "fr": "décembre",
+      "de": "der Dezember",
+      "nl": "december"
+     },
+     "example": {
+      "es": "La Navidad es en diciembre.",
+      "en": "Christmas is in December.",
+      "fr": "Noël est en décembre.",
+      "de": "Im Dezember ist Weihnachten.",
+      "nl": "In december is het Kerstmis."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

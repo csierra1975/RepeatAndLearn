@@ -1,0 +1,366 @@
+{
+ "id": "medico",
+ "group": "yo",
+ "title": {
+  "es": "En el médico",
+  "en": "At the doctor's",
+  "fr": "Chez le médecin",
+  "de": "Beim Arzt",
+  "nl": "Bij de dokter"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "medico",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "firstaid",
+     "text": {
+      "es": "el botiquín",
+      "en": "first-aid kit",
+      "fr": "la trousse de secours",
+      "de": "der Verbandskasten",
+      "nl": "de verbanddoos"
+     },
+     "example": {
+      "es": "El botiquín está en el baño.",
+      "en": "The first-aid kit is in the bathroom.",
+      "fr": "La trousse de secours est dans la salle de bains.",
+      "de": "Der Verbandskasten ist im Bad.",
+      "nl": "De verbanddoos ligt in de badkamer."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "plaster",
+     "text": {
+      "es": "la tirita",
+      "en": "plaster",
+      "fr": "le pansement",
+      "de": "das Pflaster",
+      "nl": "de pleister"
+     },
+     "example": {
+      "es": "Ponme una tirita.",
+      "en": "Put a plaster on me.",
+      "fr": "Mets-moi un pansement.",
+      "de": "Kleb mir ein Pflaster auf.",
+      "nl": "Doe er een pleister op."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "bandage",
+     "text": {
+      "es": "la venda",
+      "en": "bandage",
+      "fr": "le bandage",
+      "de": "der Verband",
+      "nl": "het verband"
+     },
+     "example": {
+      "es": "Lleva una venda en el brazo.",
+      "en": "She has a bandage on her arm.",
+      "fr": "Elle a un bandage au bras.",
+      "de": "Sie trägt einen Verband am Arm.",
+      "nl": "Ze heeft een verband om haar arm."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "thermometer",
+     "text": {
+      "es": "el termómetro",
+      "en": "thermometer",
+      "fr": "le thermomètre",
+      "de": "das Thermometer",
+      "nl": "de thermometer"
+     },
+     "example": {
+      "es": "El termómetro marca 38 grados.",
+      "en": "The thermometer says 38 degrees.",
+      "fr": "Le thermomètre indique 38 degrés.",
+      "de": "Das Thermometer zeigt 38 Grad.",
+      "nl": "De thermometer geeft 38 graden aan."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "stethoscope",
+     "text": {
+      "es": "el estetoscopio",
+      "en": "stethoscope",
+      "fr": "le stéthoscope",
+      "de": "das Stethoskop",
+      "nl": "de stethoscoop"
+     },
+     "example": {
+      "es": "El estetoscopio está frío.",
+      "en": "The stethoscope is cold.",
+      "fr": "Le stéthoscope est froid.",
+      "de": "Das Stethoskop ist kalt.",
+      "nl": "De stethoscoop is koud."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "syringe",
+     "text": {
+      "es": "la jeringuilla",
+      "en": "syringe",
+      "fr": "la seringue",
+      "de": "die Spritze",
+      "nl": "de spuit"
+     },
+     "example": {
+      "es": "La enfermera prepara la jeringuilla.",
+      "en": "The nurse prepares the syringe.",
+      "fr": "L'infirmière prépare la seringue.",
+      "de": "Die Krankenschwester bereitet die Spritze vor.",
+      "nl": "De verpleegster maakt de spuit klaar."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "pills",
+     "text": {
+      "es": "las pastillas",
+      "en": "pills",
+      "fr": "les comprimés",
+      "de": "die Tabletten",
+      "nl": "de pillen"
+     },
+     "example": {
+      "es": "Toma las pastillas con agua.",
+      "en": "Take the pills with water.",
+      "fr": "Prends les comprimés avec de l'eau.",
+      "de": "Nimm die Tabletten mit Wasser.",
+      "nl": "Neem de pillen in met water."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "syrup",
+     "text": {
+      "es": "el jarabe",
+      "en": "cough syrup",
+      "fr": "le sirop",
+      "de": "der Hustensaft",
+      "nl": "de hoestdrank"
+     },
+     "example": {
+      "es": "El jarabe sabe a fresa.",
+      "en": "The cough syrup tastes of strawberry.",
+      "fr": "Le sirop a un goût de fraise.",
+      "de": "Der Hustensaft schmeckt nach Erdbeere.",
+      "nl": "De hoestdrank smaakt naar aardbei."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "cream",
+     "text": {
+      "es": "la crema",
+      "en": "cream",
+      "fr": "la crème",
+      "de": "die Salbe",
+      "nl": "de zalf"
+     },
+     "example": {
+      "es": "Ponte crema en la herida.",
+      "en": "Put some cream on the wound.",
+      "fr": "Mets de la crème sur la blessure.",
+      "de": "Gib etwas Salbe auf die Wunde.",
+      "nl": "Smeer zalf op de wond."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "crutches",
+     "text": {
+      "es": "las muletas",
+      "en": "crutches",
+      "fr": "les béquilles",
+      "de": "die Krücken",
+      "nl": "de krukken"
+     },
+     "example": {
+      "es": "Camina con muletas.",
+      "en": "He walks on crutches.",
+      "fr": "Il marche avec des béquilles.",
+      "de": "Er geht an Krücken.",
+      "nl": "Hij loopt met krukken."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "wheelchair",
+     "text": {
+      "es": "la silla de ruedas",
+      "en": "wheelchair",
+      "fr": "le fauteuil roulant",
+      "de": "der Rollstuhl",
+      "nl": "de rolstoel"
+     },
+     "example": {
+      "es": "La silla de ruedas cabe en el ascensor.",
+      "en": "The wheelchair fits in the lift.",
+      "fr": "Le fauteuil roulant entre dans l'ascenseur.",
+      "de": "Der Rollstuhl passt in den Aufzug.",
+      "nl": "De rolstoel past in de lift."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "stretcher",
+     "text": {
+      "es": "la camilla",
+      "en": "stretcher",
+      "fr": "le brancard",
+      "de": "die Trage",
+      "nl": "de brancard"
+     },
+     "example": {
+      "es": "Túmbate en la camilla.",
+      "en": "Lie down on the stretcher.",
+      "fr": "Allonge-toi sur le brancard.",
+      "de": "Leg dich auf die Trage.",
+      "nl": "Ga op de brancard liggen."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "xray",
+     "text": {
+      "es": "la radiografía",
+      "en": "X-ray",
+      "fr": "la radio",
+      "de": "das Röntgenbild",
+      "nl": "de röntgenfoto"
+     },
+     "example": {
+      "es": "La radiografía está bien.",
+      "en": "The X-ray is fine.",
+      "fr": "La radio est bonne.",
+      "de": "Das Röntgenbild ist in Ordnung.",
+      "nl": "De röntgenfoto is goed."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "scales",
+     "text": {
+      "es": "la báscula",
+      "en": "scales",
+      "fr": "la balance",
+      "de": "die Waage",
+      "nl": "de weegschaal"
+     },
+     "example": {
+      "es": "Súbete a la báscula.",
+      "en": "Get on the scales.",
+      "fr": "Monte sur la balance.",
+      "de": "Stell dich auf die Waage.",
+      "nl": "Ga op de weegschaal staan."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "mask",
+     "text": {
+      "es": "la mascarilla",
+      "en": "face mask",
+      "fr": "le masque",
+      "de": "die Maske",
+      "nl": "het mondkapje"
+     },
+     "example": {
+      "es": "En el hospital llevo mascarilla.",
+      "en": "I wear a face mask in the hospital.",
+      "fr": "À l'hôpital, je porte un masque.",
+      "de": "Im Krankenhaus trage ich eine Maske.",
+      "nl": "In het ziekenhuis draag ik een mondkapje."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "drops",
+     "text": {
+      "es": "las gotas",
+      "en": "drops",
+      "fr": "les gouttes",
+      "de": "die Tropfen",
+      "nl": "de druppels"
+     },
+     "example": {
+      "es": "Estas gotas son para los ojos.",
+      "en": "These drops are for your eyes.",
+      "fr": "Ces gouttes sont pour les yeux.",
+      "de": "Diese Tropfen sind für die Augen.",
+      "nl": "Deze druppels zijn voor je ogen."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

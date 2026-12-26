@@ -1,0 +1,374 @@
+{
+ "id": "edificio",
+ "group": "casa",
+ "title": {
+  "es": "El edificio",
+  "en": "The building",
+  "fr": "L'immeuble",
+  "de": "Das Wohnhaus",
+  "nl": "Het flatgebouw"
+ },
+ "thumb": [
+  120,
+  20,
+  560,
+  364
+ ],
+ "drawings": [
+  {
+   "id": "edificio",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "roof",
+     "text": {
+      "es": "el tejado",
+      "en": "roof",
+      "fr": "le toit",
+      "de": "das Dach",
+      "nl": "het dak"
+     },
+     "example": {
+      "es": "El gato está en el tejado.",
+      "en": "The cat is on the roof.",
+      "fr": "Le chat est sur le toit.",
+      "de": "Die Katze ist auf dem Dach.",
+      "nl": "De kat zit op het dak."
+     },
+     "tag": [
+      400,
+      88
+     ]
+    },
+    {
+     "id": "chimney",
+     "text": {
+      "es": "la chimenea",
+      "en": "chimney",
+      "fr": "la cheminée",
+      "de": "der Schornstein",
+      "nl": "de schoorsteen"
+     },
+     "example": {
+      "es": "Sale humo de la chimenea.",
+      "en": "Smoke is coming out of the chimney.",
+      "fr": "De la fumée sort de la cheminée.",
+      "de": "Aus dem Schornstein kommt Rauch.",
+      "nl": "Er komt rook uit de schoorsteen."
+     },
+     "tag": [
+      576,
+      20
+     ]
+    },
+    {
+     "id": "aerial",
+     "text": {
+      "es": "la antena",
+      "en": "aerial",
+      "fr": "l'antenne",
+      "de": "die Antenne",
+      "nl": "de antenne"
+     },
+     "example": {
+      "es": "La antena está rota.",
+      "en": "The aerial is broken.",
+      "fr": "L'antenne est cassée.",
+      "de": "Die Antenne ist kaputt.",
+      "nl": "De antenne is kapot."
+     },
+     "tag": [
+      326,
+      30
+     ],
+     "at": [
+      274,
+      34
+     ]
+    },
+    {
+     "id": "bedroom",
+     "text": {
+      "es": "el dormitorio",
+      "en": "bedroom",
+      "fr": "la chambre",
+      "de": "das Schlafzimmer",
+      "nl": "de slaapkamer"
+     },
+     "example": {
+      "es": "El dormitorio está en el último piso.",
+      "en": "The bedroom is on the top floor.",
+      "fr": "La chambre est au dernier étage.",
+      "de": "Das Schlafzimmer ist im obersten Stock.",
+      "nl": "De slaapkamer is op de bovenste verdieping."
+     },
+     "tag": [
+      236,
+      144
+     ]
+    },
+    {
+     "id": "bathroom",
+     "text": {
+      "es": "el baño",
+      "en": "bathroom",
+      "fr": "la salle de bains",
+      "de": "das Badezimmer",
+      "nl": "de badkamer"
+     },
+     "example": {
+      "es": "El baño está ocupado.",
+      "en": "The bathroom is occupied.",
+      "fr": "La salle de bains est occupée.",
+      "de": "Das Badezimmer ist besetzt.",
+      "nl": "De badkamer is bezet."
+     },
+     "tag": [
+      536,
+      138
+     ]
+    },
+    {
+     "id": "window",
+     "text": {
+      "es": "la ventana",
+      "en": "window",
+      "fr": "la fenêtre",
+      "de": "das Fenster",
+      "nl": "het raam"
+     },
+     "example": {
+      "es": "Cierra la ventana.",
+      "en": "Close the window.",
+      "fr": "Ferme la fenêtre.",
+      "de": "Mach das Fenster zu.",
+      "nl": "Doe het raam dicht."
+     },
+     "tag": [
+      188,
+      262
+     ]
+    },
+    {
+     "id": "living",
+     "text": {
+      "es": "el salón",
+      "en": "living room",
+      "fr": "le salon",
+      "de": "das Wohnzimmer",
+      "nl": "de woonkamer"
+     },
+     "example": {
+      "es": "Vemos la tele en el salón.",
+      "en": "We watch TV in the living room.",
+      "fr": "On regarde la télé dans le salon.",
+      "de": "Der Fernseher steht im Wohnzimmer.",
+      "nl": "We kijken tv in de woonkamer."
+     },
+     "tag": [
+      258,
+      322
+     ]
+    },
+    {
+     "id": "balcony",
+     "text": {
+      "es": "el balcón",
+      "en": "balcony",
+      "fr": "le balcon",
+      "de": "der Balkon",
+      "nl": "het balkon"
+     },
+     "example": {
+      "es": "Hay flores en el balcón.",
+      "en": "There are flowers on the balcony.",
+      "fr": "Il y a des fleurs sur le balcon.",
+      "de": "Auf dem Balkon sind Blumen.",
+      "nl": "Er staan bloemen op het balkon."
+     },
+     "tag": [
+      706,
+      372
+     ]
+    },
+    {
+     "id": "stairs",
+     "text": {
+      "es": "las escaleras",
+      "en": "stairs",
+      "fr": "les escaliers",
+      "de": "die Treppe",
+      "nl": "de trap"
+     },
+     "example": {
+      "es": "Sube por las escaleras.",
+      "en": "Go up the stairs.",
+      "fr": "Prends les escaliers.",
+      "de": "Nimm die Treppe.",
+      "nl": "Neem de trap."
+     },
+     "tag": [
+      392,
+      300
+     ]
+    },
+    {
+     "id": "lift",
+     "text": {
+      "es": "el ascensor",
+      "en": "lift",
+      "fr": "l'ascenseur",
+      "de": "der Aufzug",
+      "nl": "de lift"
+     },
+     "example": {
+      "es": "El ascensor no funciona.",
+      "en": "The lift isn't working.",
+      "fr": "L'ascenseur est en panne.",
+      "de": "Der Aufzug ist kaputt.",
+      "nl": "De lift is stuk."
+     },
+     "tag": [
+      478,
+      362
+     ]
+    },
+    {
+     "id": "door",
+     "text": {
+      "es": "la puerta",
+      "en": "front door",
+      "fr": "la porte d'entrée",
+      "de": "die Haustür",
+      "nl": "de voordeur"
+     },
+     "example": {
+      "es": "Abre la puerta con la llave.",
+      "en": "Open the front door with the key.",
+      "fr": "Ouvre la porte d'entrée avec la clé.",
+      "de": "Schließ die Haustür mit dem Schlüssel auf.",
+      "nl": "Open de voordeur met de sleutel."
+     },
+     "tag": [
+      112,
+      414
+     ],
+     "at": [
+      168,
+      424
+     ]
+    },
+    {
+     "id": "letterbox",
+     "text": {
+      "es": "el buzón",
+      "en": "letterbox",
+      "fr": "la boîte aux lettres",
+      "de": "der Briefkasten",
+      "nl": "de brievenbus"
+     },
+     "example": {
+      "es": "Hay una carta en el buzón.",
+      "en": "There is a letter in the letterbox.",
+      "fr": "Il y a une lettre dans la boîte aux lettres.",
+      "de": "Im Briefkasten ist ein Brief.",
+      "nl": "Er zit een brief in de brievenbus."
+     },
+     "tag": [
+      292,
+      444
+     ]
+    },
+    {
+     "id": "neighbour",
+     "text": {
+      "es": "la vecina",
+      "en": "neighbour",
+      "fr": "la voisine",
+      "de": "die Nachbarin",
+      "nl": "de buurvrouw"
+     },
+     "example": {
+      "es": "La vecina me saluda.",
+      "en": "The neighbour says hello to me.",
+      "fr": "La voisine me dit bonjour.",
+      "de": "Die Nachbarin grüßt mich.",
+      "nl": "De buurvrouw groet me."
+     },
+     "tag": [
+      228,
+      488
+     ]
+    },
+    {
+     "id": "ground",
+     "text": {
+      "es": "la planta baja",
+      "en": "ground floor",
+      "fr": "le rez-de-chaussée",
+      "de": "das Erdgeschoss",
+      "nl": "de begane grond"
+     },
+     "example": {
+      "es": "Vivo en la planta baja.",
+      "en": "I live on the ground floor.",
+      "fr": "J'habite au rez-de-chaussée.",
+      "de": "Ich wohne im Erdgeschoss.",
+      "nl": "Ik woon op de begane grond."
+     },
+     "tag": [
+      582,
+      456
+     ]
+    },
+    {
+     "id": "garage",
+     "text": {
+      "es": "el garaje",
+      "en": "garage",
+      "fr": "le garage",
+      "de": "die Garage",
+      "nl": "de garage"
+     },
+     "example": {
+      "es": "El coche está en el garaje.",
+      "en": "The car is in the garage.",
+      "fr": "La voiture est dans le garage.",
+      "de": "Das Auto steht in der Garage.",
+      "nl": "De auto staat in de garage."
+     },
+     "tag": [
+      210,
+      574
+     ]
+    },
+    {
+     "id": "basement",
+     "text": {
+      "es": "el sótano",
+      "en": "basement",
+      "fr": "la cave",
+      "de": "der Keller",
+      "nl": "de kelder"
+     },
+     "example": {
+      "es": "Las cajas están en el sótano.",
+      "en": "The boxes are in the basement.",
+      "fr": "Les cartons sont dans la cave.",
+      "de": "Die Kisten sind im Keller.",
+      "nl": "De dozen staan in de kelder."
+     },
+     "tag": [
+      588,
+      560
+     ]
+    }
+   ]
+  }
+ ]
+}

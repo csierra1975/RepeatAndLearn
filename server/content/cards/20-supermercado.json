@@ -1,0 +1,315 @@
+{
+ "id": "supermercado",
+ "group": "comida",
+ "title": {
+  "es": "El supermercado",
+  "en": "The supermarket",
+  "fr": "Le supermarché",
+  "de": "Der Supermarkt",
+  "nl": "De supermarkt"
+ },
+ "thumb": [
+  180,
+  330,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "supermercado",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "fridge",
+     "text": {
+      "es": "la nevera",
+      "en": "fridge",
+      "fr": "le frigo",
+      "de": "der Kühlschrank",
+      "nl": "de koelkast"
+     },
+     "example": {
+      "es": "Los yogures están en la nevera.",
+      "en": "The yoghurts are in the fridge.",
+      "fr": "Les yaourts sont dans le frigo.",
+      "de": "Die Joghurts stehen im Kühlschrank.",
+      "nl": "De yoghurt staat in de koelkast."
+     },
+     "tag": [
+      80,
+      250
+     ]
+    },
+    {
+     "id": "shelf",
+     "text": {
+      "es": "la estantería",
+      "en": "shelf",
+      "fr": "le rayon",
+      "de": "das Regal",
+      "nl": "het schap"
+     },
+     "example": {
+      "es": "El aceite está en esa estantería.",
+      "en": "The oil is on that shelf.",
+      "fr": "L'huile est dans ce rayon.",
+      "de": "Das Öl steht in diesem Regal.",
+      "nl": "De olie staat in dat schap."
+     },
+     "tag": [
+      330,
+      104
+     ]
+    },
+    {
+     "id": "tin",
+     "text": {
+      "es": "la lata",
+      "en": "tin",
+      "fr": "la boîte de conserve",
+      "de": "die Dose",
+      "nl": "het blik"
+     },
+     "example": {
+      "es": "Abre la lata de tomate.",
+      "en": "Open the tin of tomatoes.",
+      "fr": "Ouvre la boîte de conserve.",
+      "de": "Mach die Dose Tomaten auf.",
+      "nl": "Maak het blik tomaten open."
+     },
+     "tag": [
+      228,
+      236
+     ],
+     "at": [
+      228,
+      190
+     ]
+    },
+    {
+     "id": "box",
+     "text": {
+      "es": "la caja de cereales",
+      "en": "box of cereal",
+      "fr": "le paquet de céréales",
+      "de": "die Packung Müsli",
+      "nl": "het pak muesli"
+     },
+     "example": {
+      "es": "Compra una caja de cereales.",
+      "en": "Buy a box of cereal.",
+      "fr": "Achète un paquet de céréales.",
+      "de": "Kauf eine Packung Müsli.",
+      "nl": "Koop een pak muesli."
+     },
+     "tag": [
+      342,
+      150
+     ],
+     "at": [
+      322,
+      186
+     ]
+    },
+    {
+     "id": "bottle",
+     "text": {
+      "es": "la botella",
+      "en": "bottle",
+      "fr": "la bouteille",
+      "de": "die Flasche",
+      "nl": "de fles"
+     },
+     "example": {
+      "es": "La botella es de cristal.",
+      "en": "The bottle is made of glass.",
+      "fr": "La bouteille est en verre.",
+      "de": "Die Flasche ist aus Glas.",
+      "nl": "De fles is van glas."
+     },
+     "tag": [
+      420,
+      238
+     ],
+     "at": [
+      426,
+      190
+     ]
+    },
+    {
+     "id": "fruit",
+     "text": {
+      "es": "la fruta",
+      "en": "fruit",
+      "fr": "les fruits",
+      "de": "das Obst",
+      "nl": "het fruit"
+     },
+     "example": {
+      "es": "La fruta está muy madura.",
+      "en": "The fruit is very ripe.",
+      "fr": "Les fruits sont bien mûrs.",
+      "de": "Das Obst ist sehr reif.",
+      "nl": "Het fruit is heel rijp."
+     },
+     "tag": [
+      330,
+      356
+     ]
+    },
+    {
+     "id": "sale",
+     "text": {
+      "es": "la oferta",
+      "en": "special offer",
+      "fr": "la promotion",
+      "de": "das Sonderangebot",
+      "nl": "de aanbieding"
+     },
+     "example": {
+      "es": "Hoy hay una oferta.",
+      "en": "There is a special offer today.",
+      "fr": "Il y a une promotion aujourd'hui.",
+      "de": "Heute gibt es ein Sonderangebot.",
+      "nl": "Vandaag is er een aanbieding."
+     },
+     "tag": [
+      596,
+      208
+     ]
+    },
+    {
+     "id": "cashier",
+     "text": {
+      "es": "la cajera",
+      "en": "cashier",
+      "fr": "la caissière",
+      "de": "die Kassiererin",
+      "nl": "de caissière"
+     },
+     "example": {
+      "es": "La cajera nos da el cambio.",
+      "en": "The cashier gives us our change.",
+      "fr": "La caissière nous rend la monnaie.",
+      "de": "Die Kassiererin gibt uns das Wechselgeld.",
+      "nl": "De caissière geeft ons het wisselgeld."
+     },
+     "tag": [
+      716,
+      286
+     ]
+    },
+    {
+     "id": "till",
+     "text": {
+      "es": "la caja",
+      "en": "till",
+      "fr": "la caisse",
+      "de": "die Kasse",
+      "nl": "de kassa"
+     },
+     "example": {
+      "es": "Hay cola en la caja.",
+      "en": "There is a queue at the till.",
+      "fr": "Il y a la queue à la caisse.",
+      "de": "An der Kasse ist eine Schlange.",
+      "nl": "Er staat een rij bij de kassa."
+     },
+     "tag": [
+      664,
+      414
+     ]
+    },
+    {
+     "id": "customer",
+     "text": {
+      "es": "la clienta",
+      "en": "customer",
+      "fr": "la cliente",
+      "de": "die Kundin",
+      "nl": "de klant"
+     },
+     "example": {
+      "es": "La clienta busca el arroz.",
+      "en": "The customer is looking for the rice.",
+      "fr": "La cliente cherche le riz.",
+      "de": "Die Kundin sucht den Reis.",
+      "nl": "De klant zoekt de rijst."
+     },
+     "tag": [
+      150,
+      440
+     ]
+    },
+    {
+     "id": "trolley",
+     "text": {
+      "es": "el carro",
+      "en": "trolley",
+      "fr": "le chariot",
+      "de": "der Einkaufswagen",
+      "nl": "de winkelwagen"
+     },
+     "example": {
+      "es": "El carro va muy lleno.",
+      "en": "The trolley is very full.",
+      "fr": "Le chariot est bien rempli.",
+      "de": "Der Einkaufswagen ist sehr voll.",
+      "nl": "De winkelwagen is erg vol."
+     },
+     "tag": [
+      370,
+      506
+     ]
+    },
+    {
+     "id": "basket",
+     "text": {
+      "es": "la cesta",
+      "en": "basket",
+      "fr": "le panier",
+      "de": "der Korb",
+      "nl": "het mandje"
+     },
+     "example": {
+      "es": "Con una cesta es suficiente.",
+      "en": "One basket is enough.",
+      "fr": "Un panier suffit.",
+      "de": "Ein Korb reicht.",
+      "nl": "Eén mandje is genoeg."
+     },
+     "tag": [
+      536,
+      496
+     ]
+    },
+    {
+     "id": "bag",
+     "text": {
+      "es": "la bolsa",
+      "en": "bag",
+      "fr": "le sac",
+      "de": "die Tüte",
+      "nl": "de tas"
+     },
+     "example": {
+      "es": "Trae una bolsa de casa.",
+      "en": "Bring a bag from home.",
+      "fr": "Apporte un sac de la maison.",
+      "de": "Bring eine Tüte von zu Hause mit.",
+      "nl": "Neem een tas van thuis mee."
+     },
+     "tag": [
+      672,
+      550
+     ]
+    }
+   ]
+  }
+ ]
+}

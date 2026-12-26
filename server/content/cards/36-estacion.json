@@ -1,0 +1,328 @@
+{
+ "id": "estacion",
+ "group": "calle",
+ "title": {
+  "es": "La estación de tren",
+  "en": "The train station",
+  "fr": "La gare",
+  "de": "Der Bahnhof",
+  "nl": "Het station"
+ },
+ "thumb": [
+  20,
+  330,
+  415,
+  270
+ ],
+ "drawings": [
+  {
+   "id": "estacion",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "office",
+     "text": {
+      "es": "la taquilla",
+      "en": "ticket office",
+      "fr": "le guichet",
+      "de": "der Fahrkartenschalter",
+      "nl": "het loket"
+     },
+     "example": {
+      "es": "La taquilla abre a las ocho.",
+      "en": "The ticket office opens at eight.",
+      "fr": "Le guichet ouvre à huit heures.",
+      "de": "Der Fahrkartenschalter öffnet um acht.",
+      "nl": "Het loket gaat om acht uur open."
+     },
+     "tag": [
+      108,
+      112
+     ]
+    },
+    {
+     "id": "ticket",
+     "text": {
+      "es": "el billete",
+      "en": "ticket",
+      "fr": "le billet",
+      "de": "die Fahrkarte",
+      "nl": "het kaartje"
+     },
+     "example": {
+      "es": "Compra un billete de ida y vuelta.",
+      "en": "Buy a return ticket.",
+      "fr": "Achète un billet aller-retour.",
+      "de": "Kauf eine Fahrkarte hin und zurück.",
+      "nl": "Koop een kaartje heen en terug."
+     },
+     "tag": [
+      108,
+      300
+     ],
+     "at": [
+      108,
+      270
+     ]
+    },
+    {
+     "id": "machine",
+     "text": {
+      "es": "la máquina de billetes",
+      "en": "ticket machine",
+      "fr": "le distributeur",
+      "de": "der Automat",
+      "nl": "de kaartautomaat"
+     },
+     "example": {
+      "es": "La máquina de billetes acepta monedas.",
+      "en": "The ticket machine takes coins.",
+      "fr": "Le distributeur accepte les pièces.",
+      "de": "Der Automat nimmt Münzen.",
+      "nl": "De kaartautomaat neemt munten aan."
+     },
+     "tag": [
+      258,
+      136
+     ]
+    },
+    {
+     "id": "board",
+     "text": {
+      "es": "el panel de horarios",
+      "en": "departure board",
+      "fr": "le panneau des départs",
+      "de": "die Anzeigetafel",
+      "nl": "het vertrekbord"
+     },
+     "example": {
+      "es": "Mira el andén en el panel de horarios.",
+      "en": "Check the platform on the departure board.",
+      "fr": "Regarde le quai sur le panneau des départs.",
+      "de": "Schau auf die Anzeigetafel.",
+      "nl": "Kijk op het vertrekbord."
+     },
+     "tag": [
+      412,
+      216
+     ]
+    },
+    {
+     "id": "clock",
+     "text": {
+      "es": "el reloj",
+      "en": "clock",
+      "fr": "l'horloge",
+      "de": "die Uhr",
+      "nl": "de klok"
+     },
+     "example": {
+      "es": "El reloj de la estación es muy grande.",
+      "en": "The station clock is very big.",
+      "fr": "L'horloge de la gare est très grande.",
+      "de": "Die Uhr im Bahnhof ist sehr groß.",
+      "nl": "De klok op het station is heel groot."
+     },
+     "tag": [
+      566,
+      180
+     ]
+    },
+    {
+     "id": "cafe",
+     "text": {
+      "es": "la cafetería",
+      "en": "café",
+      "fr": "le café",
+      "de": "das Café",
+      "nl": "het café"
+     },
+     "example": {
+      "es": "Te espero en la cafetería.",
+      "en": "I'll wait for you in the café.",
+      "fr": "Je t'attends au café.",
+      "de": "Ich warte im Café auf dich.",
+      "nl": "Ik wacht op je in het café."
+     },
+     "tag": [
+      704,
+      260
+     ]
+    },
+    {
+     "id": "passenger",
+     "text": {
+      "es": "la viajera",
+      "en": "passenger",
+      "fr": "la voyageuse",
+      "de": "die Reisende",
+      "nl": "de reizigster"
+     },
+     "example": {
+      "es": "La viajera sube al tren.",
+      "en": "The passenger gets on the train.",
+      "fr": "La voyageuse monte dans le train.",
+      "de": "Die Reisende steigt in den Zug.",
+      "nl": "De reizigster stapt in de trein."
+     },
+     "tag": [
+      352,
+      320
+     ]
+    },
+    {
+     "id": "inspector",
+     "text": {
+      "es": "el revisor",
+      "en": "ticket inspector",
+      "fr": "le contrôleur",
+      "de": "der Schaffner",
+      "nl": "de conducteur"
+     },
+     "example": {
+      "es": "El revisor pide los billetes.",
+      "en": "The ticket inspector asks for the tickets.",
+      "fr": "Le contrôleur demande les billets.",
+      "de": "Der Schaffner kontrolliert die Fahrkarten.",
+      "nl": "De conducteur controleert de kaartjes."
+     },
+     "tag": [
+      560,
+      316
+     ]
+    },
+    {
+     "id": "bench",
+     "text": {
+      "es": "el banco",
+      "en": "bench",
+      "fr": "le banc",
+      "de": "die Bank",
+      "nl": "de bank"
+     },
+     "example": {
+      "es": "Siéntate en el banco.",
+      "en": "Sit on the bench.",
+      "fr": "Assieds-toi sur le banc.",
+      "de": "Setz dich auf die Bank.",
+      "nl": "Ga op de bank zitten."
+     },
+     "tag": [
+      100,
+      350
+     ]
+    },
+    {
+     "id": "luggage",
+     "text": {
+      "es": "el equipaje",
+      "en": "luggage",
+      "fr": "les bagages",
+      "de": "das Gepäck",
+      "nl": "de bagage"
+     },
+     "example": {
+      "es": "No dejes el equipaje solo.",
+      "en": "Don't leave your luggage alone.",
+      "fr": "Ne laisse pas tes bagages sans surveillance.",
+      "de": "Lass das Gepäck nicht allein.",
+      "nl": "Laat je bagage niet alleen."
+     },
+     "tag": [
+      440,
+      372
+     ]
+    },
+    {
+     "id": "platform",
+     "text": {
+      "es": "el andén",
+      "en": "platform",
+      "fr": "le quai",
+      "de": "der Bahnsteig",
+      "nl": "het perron"
+     },
+     "example": {
+      "es": "El tren sale del andén tres.",
+      "en": "The train leaves from platform three.",
+      "fr": "Le train part du quai trois.",
+      "de": "Der Zug steht am Bahnsteig drei.",
+      "nl": "De trein vertrekt van het derde perron."
+     },
+     "tag": [
+      698,
+      366
+     ]
+    },
+    {
+     "id": "train",
+     "text": {
+      "es": "el tren",
+      "en": "train",
+      "fr": "le train",
+      "de": "der Zug",
+      "nl": "de trein"
+     },
+     "example": {
+      "es": "El tren llega puntual.",
+      "en": "The train is on time.",
+      "fr": "Le train est à l'heure.",
+      "de": "Der Zug ist pünktlich.",
+      "nl": "De trein is op tijd."
+     },
+     "tag": [
+      210,
+      522
+     ]
+    },
+    {
+     "id": "door",
+     "text": {
+      "es": "la puerta del vagón",
+      "en": "train door",
+      "fr": "la porte du train",
+      "de": "die Zugtür",
+      "nl": "de treindeur"
+     },
+     "example": {
+      "es": "Se abre la puerta del vagón.",
+      "en": "The train door opens.",
+      "fr": "La porte du train s'ouvre.",
+      "de": "Die Zugtür geht auf.",
+      "nl": "De treindeur gaat open."
+     },
+     "tag": [
+      490,
+      522
+     ]
+    },
+    {
+     "id": "track",
+     "text": {
+      "es": "la vía",
+      "en": "track",
+      "fr": "la voie",
+      "de": "das Gleis",
+      "nl": "het spoor"
+     },
+     "example": {
+      "es": "No cruces la vía.",
+      "en": "Don't cross the track.",
+      "fr": "Ne traverse pas la voie.",
+      "de": "Geh nicht über das Gleis.",
+      "nl": "Steek het spoor niet over."
+     },
+     "tag": [
+      748,
+      584
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -7,5 +7,5 @@ export function sectionOf(url: string): string {
   if (path.startsWith('/market') || path.startsWith('/actividades')) return '/libros';
   if (path === '/denuncias' || path === '/admin') return '/cuenta';
   const first = `/${path.split('/')[1]}`;
-  return ['/libros', '/repaso', '/cuaderno', '/gramatica', '/cuenta'].includes(first) ? first : '';
+  return ['/libros', '/fichas', '/repaso', '/cuaderno', '/gramatica', '/cuenta'].includes(first) ? first : '';
 }

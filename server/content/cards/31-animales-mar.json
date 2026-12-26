@@ -1,0 +1,366 @@
+{
+ "id": "animales-mar",
+ "group": "naturaleza",
+ "title": {
+  "es": "Animales del mar",
+  "en": "Sea animals",
+  "fr": "Les animaux marins",
+  "de": "Meerestiere",
+  "nl": "Zeedieren"
+ },
+ "thumb": [
+  0,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "animales-mar",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "shark",
+     "text": {
+      "es": "el tiburón",
+      "en": "shark",
+      "fr": "le requin",
+      "de": "der Hai",
+      "nl": "de haai"
+     },
+     "example": {
+      "es": "El tiburón tiene los dientes afilados.",
+      "en": "The shark has sharp teeth.",
+      "fr": "Le requin a les dents pointues.",
+      "de": "Der Hai hat scharfe Zähne.",
+      "nl": "De haai heeft scherpe tanden."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "whale",
+     "text": {
+      "es": "la ballena",
+      "en": "whale",
+      "fr": "la baleine",
+      "de": "der Wal",
+      "nl": "de walvis"
+     },
+     "example": {
+      "es": "La ballena es enorme.",
+      "en": "The whale is enormous.",
+      "fr": "La baleine est énorme.",
+      "de": "Der Wal ist riesig.",
+      "nl": "De walvis is enorm."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "dolphin",
+     "text": {
+      "es": "el delfín",
+      "en": "dolphin",
+      "fr": "le dauphin",
+      "de": "der Delfin",
+      "nl": "de dolfijn"
+     },
+     "example": {
+      "es": "El delfín salta fuera del agua.",
+      "en": "The dolphin jumps out of the water.",
+      "fr": "Le dauphin saute hors de l'eau.",
+      "de": "Der Delfin springt aus dem Wasser.",
+      "nl": "De dolfijn springt uit het water."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "octopus",
+     "text": {
+      "es": "el pulpo",
+      "en": "octopus",
+      "fr": "la pieuvre",
+      "de": "der Krake",
+      "nl": "de octopus"
+     },
+     "example": {
+      "es": "El pulpo tiene ocho brazos.",
+      "en": "The octopus has eight arms.",
+      "fr": "La pieuvre a huit bras.",
+      "de": "Der Krake hat acht Arme.",
+      "nl": "De octopus heeft acht armen."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "jellyfish",
+     "text": {
+      "es": "la medusa",
+      "en": "jellyfish",
+      "fr": "la méduse",
+      "de": "die Qualle",
+      "nl": "de kwal"
+     },
+     "example": {
+      "es": "Me ha picado una medusa.",
+      "en": "A jellyfish stung me.",
+      "fr": "Une méduse m'a piqué.",
+      "de": "Eine Qualle hat mich gestochen.",
+      "nl": "Een kwal heeft me gestoken."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "crab",
+     "text": {
+      "es": "el cangrejo",
+      "en": "crab",
+      "fr": "le crabe",
+      "de": "die Krabbe",
+      "nl": "de krab"
+     },
+     "example": {
+      "es": "El cangrejo camina de lado.",
+      "en": "The crab walks sideways.",
+      "fr": "Le crabe marche de côté.",
+      "de": "Die Krabbe läuft seitwärts.",
+      "nl": "De krab loopt zijwaarts."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "lobster",
+     "text": {
+      "es": "el bogavante",
+      "en": "lobster",
+      "fr": "le homard",
+      "de": "der Hummer",
+      "nl": "de kreeft"
+     },
+     "example": {
+      "es": "El bogavante vive entre las rocas.",
+      "en": "The lobster lives among the rocks.",
+      "fr": "Le homard vit entre les rochers.",
+      "de": "Der Hummer lebt zwischen den Felsen.",
+      "nl": "De kreeft leeft tussen de rotsen."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "starfish",
+     "text": {
+      "es": "la estrella de mar",
+      "en": "starfish",
+      "fr": "l'étoile de mer",
+      "de": "der Seestern",
+      "nl": "de zeester"
+     },
+     "example": {
+      "es": "La estrella de mar tiene cinco brazos.",
+      "en": "The starfish has five arms.",
+      "fr": "L'étoile de mer a cinq bras.",
+      "de": "Der Seestern hat fünf Arme.",
+      "nl": "De zeester heeft vijf armen."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "seahorse",
+     "text": {
+      "es": "el caballito de mar",
+      "en": "seahorse",
+      "fr": "l'hippocampe",
+      "de": "das Seepferdchen",
+      "nl": "het zeepaardje"
+     },
+     "example": {
+      "es": "El caballito de mar es muy pequeño.",
+      "en": "The seahorse is very small.",
+      "fr": "L'hippocampe est tout petit.",
+      "de": "Das Seepferdchen ist sehr klein.",
+      "nl": "Het zeepaardje is heel klein."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "turtle",
+     "text": {
+      "es": "la tortuga marina",
+      "en": "sea turtle",
+      "fr": "la tortue de mer",
+      "de": "die Meeresschildkröte",
+      "nl": "de zeeschildpad"
+     },
+     "example": {
+      "es": "La tortuga marina pone huevos en la playa.",
+      "en": "The sea turtle lays eggs on the beach.",
+      "fr": "La tortue de mer pond sur la plage.",
+      "de": "Die Meeresschildkröte legt Eier am Strand.",
+      "nl": "De zeeschildpad legt eieren op het strand."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "seal",
+     "text": {
+      "es": "la foca",
+      "en": "seal",
+      "fr": "le phoque",
+      "de": "der Seehund",
+      "nl": "de zeehond"
+     },
+     "example": {
+      "es": "La foca toma el sol.",
+      "en": "The seal is sunbathing.",
+      "fr": "Le phoque prend le soleil.",
+      "de": "Der Seehund liegt in der Sonne.",
+      "nl": "De zeehond ligt in de zon."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "squid",
+     "text": {
+      "es": "el calamar",
+      "en": "squid",
+      "fr": "le calamar",
+      "de": "der Tintenfisch",
+      "nl": "de inktvis"
+     },
+     "example": {
+      "es": "El calamar suelta tinta.",
+      "en": "The squid squirts ink.",
+      "fr": "Le calamar crache de l'encre.",
+      "de": "Der Tintenfisch spritzt Tinte.",
+      "nl": "De inktvis spuit inkt."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "shell",
+     "text": {
+      "es": "la concha",
+      "en": "shell",
+      "fr": "le coquillage",
+      "de": "die Muschel",
+      "nl": "de schelp"
+     },
+     "example": {
+      "es": "Se oye el mar en la concha.",
+      "en": "You can hear the sea in the shell.",
+      "fr": "On entend la mer dans le coquillage.",
+      "de": "In der Muschel hört man das Meer.",
+      "nl": "In de schelp hoor je de zee."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "prawn",
+     "text": {
+      "es": "la gamba",
+      "en": "prawn",
+      "fr": "la crevette",
+      "de": "die Garnele",
+      "nl": "de garnaal"
+     },
+     "example": {
+      "es": "La gamba es muy pequeña.",
+      "en": "The prawn is very small.",
+      "fr": "La crevette est toute petite.",
+      "de": "Die Garnele ist sehr klein.",
+      "nl": "De garnaal is heel klein."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "penguin",
+     "text": {
+      "es": "el pingüino",
+      "en": "penguin",
+      "fr": "le manchot",
+      "de": "der Pinguin",
+      "nl": "de pinguïn"
+     },
+     "example": {
+      "es": "El pingüino no vuela, pero nada.",
+      "en": "The penguin can't fly, but it swims.",
+      "fr": "Le manchot nage très bien.",
+      "de": "Der Pinguin schwimmt sehr gut.",
+      "nl": "De pinguïn kan heel goed zwemmen."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "coral",
+     "text": {
+      "es": "el coral",
+      "en": "coral",
+      "fr": "le corail",
+      "de": "die Koralle",
+      "nl": "het koraal"
+     },
+     "example": {
+      "es": "El coral es un ser vivo.",
+      "en": "Coral is a living thing.",
+      "fr": "Le corail est un être vivant.",
+      "de": "Die Koralle ist ein Lebewesen.",
+      "nl": "Het koraal is een levend wezen."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

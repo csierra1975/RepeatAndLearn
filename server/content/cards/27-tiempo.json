@@ -1,0 +1,366 @@
+{
+ "id": "tiempo",
+ "group": "naturaleza",
+ "title": {
+  "es": "El tiempo y las estaciones",
+  "en": "Weather and seasons",
+  "fr": "Le temps et les saisons",
+  "de": "Wetter und Jahreszeiten",
+  "nl": "Het weer en de seizoenen"
+ },
+ "thumb": [
+  200,
+  0,
+  400,
+  260
+ ],
+ "drawings": [
+  {
+   "id": "tiempo",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "sun",
+     "text": {
+      "es": "el sol",
+      "en": "sun",
+      "fr": "le soleil",
+      "de": "die Sonne",
+      "nl": "de zon"
+     },
+     "example": {
+      "es": "Hoy brilla el sol.",
+      "en": "The sun is shining today.",
+      "fr": "Aujourd'hui, le soleil brille.",
+      "de": "Heute scheint die Sonne.",
+      "nl": "Vandaag schijnt de zon."
+     },
+     "tag": [
+      100,
+      125
+     ]
+    },
+    {
+     "id": "cloud",
+     "text": {
+      "es": "la nube",
+      "en": "cloud",
+      "fr": "le nuage",
+      "de": "die Wolke",
+      "nl": "de wolk"
+     },
+     "example": {
+      "es": "Hay una nube en el cielo.",
+      "en": "There is a cloud in the sky.",
+      "fr": "Il y a un nuage dans le ciel.",
+      "de": "Am Himmel ist eine Wolke.",
+      "nl": "Er is een wolk aan de lucht."
+     },
+     "tag": [
+      300,
+      125
+     ]
+    },
+    {
+     "id": "rain",
+     "text": {
+      "es": "la lluvia",
+      "en": "rain",
+      "fr": "la pluie",
+      "de": "der Regen",
+      "nl": "de regen"
+     },
+     "example": {
+      "es": "Me gusta el sonido de la lluvia.",
+      "en": "I like the sound of the rain.",
+      "fr": "J'aime le bruit de la pluie.",
+      "de": "Ich mag das Geräusch des Regens.",
+      "nl": "Ik hou van het geluid van de regen."
+     },
+     "tag": [
+      500,
+      125
+     ]
+    },
+    {
+     "id": "storm",
+     "text": {
+      "es": "la tormenta",
+      "en": "storm",
+      "fr": "l'orage",
+      "de": "das Gewitter",
+      "nl": "het onweer"
+     },
+     "example": {
+      "es": "La tormenta asusta al perro.",
+      "en": "The storm scares the dog.",
+      "fr": "L'orage fait peur au chien.",
+      "de": "Das Gewitter macht dem Hund Angst.",
+      "nl": "De hond is bang voor het onweer."
+     },
+     "tag": [
+      700,
+      125
+     ]
+    },
+    {
+     "id": "lightning",
+     "text": {
+      "es": "el rayo",
+      "en": "lightning",
+      "fr": "l'éclair",
+      "de": "der Blitz",
+      "nl": "de bliksem"
+     },
+     "example": {
+      "es": "He visto un rayo.",
+      "en": "I saw a flash of lightning.",
+      "fr": "J'ai vu un éclair.",
+      "de": "Ich habe einen Blitz gesehen.",
+      "nl": "Ik heb de bliksem gezien."
+     },
+     "tag": [
+      100,
+      275
+     ]
+    },
+    {
+     "id": "snow",
+     "text": {
+      "es": "la nieve",
+      "en": "snow",
+      "fr": "la neige",
+      "de": "der Schnee",
+      "nl": "de sneeuw"
+     },
+     "example": {
+      "es": "La nieve es blanca.",
+      "en": "Snow is white.",
+      "fr": "La neige est blanche.",
+      "de": "Der Schnee ist weiß.",
+      "nl": "De sneeuw is wit."
+     },
+     "tag": [
+      300,
+      275
+     ]
+    },
+    {
+     "id": "wind",
+     "text": {
+      "es": "el viento",
+      "en": "wind",
+      "fr": "le vent",
+      "de": "der Wind",
+      "nl": "de wind"
+     },
+     "example": {
+      "es": "El viento sopla fuerte.",
+      "en": "The wind is blowing hard.",
+      "fr": "Le vent souffle fort.",
+      "de": "Der Wind weht stark.",
+      "nl": "De wind waait hard."
+     },
+     "tag": [
+      500,
+      275
+     ]
+    },
+    {
+     "id": "fog",
+     "text": {
+      "es": "la niebla",
+      "en": "fog",
+      "fr": "le brouillard",
+      "de": "der Nebel",
+      "nl": "de mist"
+     },
+     "example": {
+      "es": "Con la niebla no se ve nada.",
+      "en": "You can't see anything in the fog.",
+      "fr": "On ne voit rien dans le brouillard.",
+      "de": "Im Nebel sieht man nichts.",
+      "nl": "In de mist zie je niets."
+     },
+     "tag": [
+      700,
+      275
+     ]
+    },
+    {
+     "id": "rainbow",
+     "text": {
+      "es": "el arcoíris",
+      "en": "rainbow",
+      "fr": "l'arc-en-ciel",
+      "de": "der Regenbogen",
+      "nl": "de regenboog"
+     },
+     "example": {
+      "es": "Después de llover sale el arcoíris.",
+      "en": "After the rain there is a rainbow.",
+      "fr": "Après la pluie, il y a un arc-en-ciel.",
+      "de": "Nach dem Regen kommt der Regenbogen.",
+      "nl": "Na de regen komt de regenboog."
+     },
+     "tag": [
+      100,
+      425
+     ]
+    },
+    {
+     "id": "hot",
+     "text": {
+      "es": "el calor",
+      "en": "heat",
+      "fr": "la chaleur",
+      "de": "die Hitze",
+      "nl": "de hitte"
+     },
+     "example": {
+      "es": "No soporto el calor.",
+      "en": "I can't stand the heat.",
+      "fr": "Je ne supporte pas la chaleur.",
+      "de": "Ich halte die Hitze nicht aus.",
+      "nl": "Ik kan niet tegen de hitte."
+     },
+     "tag": [
+      300,
+      425
+     ]
+    },
+    {
+     "id": "cold",
+     "text": {
+      "es": "el frío",
+      "en": "cold",
+      "fr": "le froid",
+      "de": "die Kälte",
+      "nl": "de kou"
+     },
+     "example": {
+      "es": "Abrígate contra el frío.",
+      "en": "Wrap up against the cold.",
+      "fr": "Couvre-toi contre le froid.",
+      "de": "Zieh dich warm an gegen die Kälte.",
+      "nl": "Kleed je warm aan tegen de kou."
+     },
+     "tag": [
+      500,
+      425
+     ]
+    },
+    {
+     "id": "moon",
+     "text": {
+      "es": "la luna",
+      "en": "moon",
+      "fr": "la lune",
+      "de": "der Mond",
+      "nl": "de maan"
+     },
+     "example": {
+      "es": "La luna sale de noche.",
+      "en": "The moon comes out at night.",
+      "fr": "La lune sort la nuit.",
+      "de": "Der Mond kommt nachts heraus.",
+      "nl": "De maan komt 's nachts op."
+     },
+     "tag": [
+      700,
+      425
+     ]
+    },
+    {
+     "id": "spring",
+     "text": {
+      "es": "la primavera",
+      "en": "spring",
+      "fr": "le printemps",
+      "de": "der Frühling",
+      "nl": "de lente"
+     },
+     "example": {
+      "es": "En primavera hay flores.",
+      "en": "There are flowers in spring.",
+      "fr": "Au printemps, il y a des fleurs.",
+      "de": "Im Frühling gibt es Blumen.",
+      "nl": "In de lente zijn er bloemen."
+     },
+     "tag": [
+      100,
+      575
+     ]
+    },
+    {
+     "id": "summer",
+     "text": {
+      "es": "el verano",
+      "en": "summer",
+      "fr": "l'été",
+      "de": "der Sommer",
+      "nl": "de zomer"
+     },
+     "example": {
+      "es": "En verano vamos a la playa.",
+      "en": "In summer we go to the beach.",
+      "fr": "En été, on va à la plage.",
+      "de": "Im Sommer fahren wir an den Strand.",
+      "nl": "In de zomer gaan we naar het strand."
+     },
+     "tag": [
+      300,
+      575
+     ]
+    },
+    {
+     "id": "autumn",
+     "text": {
+      "es": "el otoño",
+      "en": "autumn",
+      "fr": "l'automne",
+      "de": "der Herbst",
+      "nl": "de herfst"
+     },
+     "example": {
+      "es": "En otoño caen las hojas.",
+      "en": "In autumn the leaves fall.",
+      "fr": "En automne, les feuilles tombent.",
+      "de": "Im Herbst fallen die Blätter.",
+      "nl": "In de herfst vallen de bladeren."
+     },
+     "tag": [
+      500,
+      575
+     ]
+    },
+    {
+     "id": "winter",
+     "text": {
+      "es": "el invierno",
+      "en": "winter",
+      "fr": "l'hiver",
+      "de": "der Winter",
+      "nl": "de winter"
+     },
+     "example": {
+      "es": "En invierno hacemos muñecos de nieve.",
+      "en": "In winter we make snowmen.",
+      "fr": "En hiver, on fait des bonshommes de neige.",
+      "de": "Im Winter bauen wir Schneemänner.",
+      "nl": "In de winter maken we sneeuwpoppen."
+     },
+     "tag": [
+      700,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,450 @@
+{
+ "id": "fruta",
+ "group": "comida",
+ "title": {
+  "es": "Fruta y verdura",
+  "en": "Fruit and vegetables",
+  "fr": "Fruits et légumes",
+  "de": "Obst und Gemüse",
+  "nl": "Groente en fruit"
+ },
+ "thumb": [
+  0,
+  0,
+  320,
+  208
+ ],
+ "drawings": [
+  {
+   "id": "fruta",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "apple",
+     "text": {
+      "es": "la manzana",
+      "en": "apple",
+      "fr": "la pomme",
+      "de": "der Apfel",
+      "nl": "de appel"
+     },
+     "example": {
+      "es": "Me como una manzana al día.",
+      "en": "I eat an apple a day.",
+      "fr": "Je mange une pomme par jour.",
+      "de": "Ich esse einen Apfel am Tag.",
+      "nl": "Ik eet een appel per dag."
+     },
+     "tag": [
+      80,
+      125
+     ]
+    },
+    {
+     "id": "pear",
+     "text": {
+      "es": "la pera",
+      "en": "pear",
+      "fr": "la poire",
+      "de": "die Birne",
+      "nl": "de peer"
+     },
+     "example": {
+      "es": "La pera está madura.",
+      "en": "The pear is ripe.",
+      "fr": "La poire est mûre.",
+      "de": "Die Birne ist reif.",
+      "nl": "De peer is rijp."
+     },
+     "tag": [
+      240,
+      125
+     ]
+    },
+    {
+     "id": "banana",
+     "text": {
+      "es": "el plátano",
+      "en": "banana",
+      "fr": "la banane",
+      "de": "die Banane",
+      "nl": "de banaan"
+     },
+     "example": {
+      "es": "Al mono le gusta el plátano.",
+      "en": "The monkey likes the banana.",
+      "fr": "Le singe aime la banane.",
+      "de": "Der Affe mag die Banane.",
+      "nl": "De aap lust de banaan graag."
+     },
+     "tag": [
+      400,
+      125
+     ]
+    },
+    {
+     "id": "orange",
+     "text": {
+      "es": "la naranja",
+      "en": "orange",
+      "fr": "l'orange",
+      "de": "die Orange",
+      "nl": "de sinaasappel"
+     },
+     "example": {
+      "es": "Pelo una naranja.",
+      "en": "I'm peeling an orange.",
+      "fr": "J'épluche une orange.",
+      "de": "Ich schäle eine Orange.",
+      "nl": "Ik pel een sinaasappel."
+     },
+     "tag": [
+      560,
+      125
+     ]
+    },
+    {
+     "id": "strawberry",
+     "text": {
+      "es": "la fresa",
+      "en": "strawberry",
+      "fr": "la fraise",
+      "de": "die Erdbeere",
+      "nl": "de aardbei"
+     },
+     "example": {
+      "es": "La fresa es muy dulce.",
+      "en": "The strawberry is very sweet.",
+      "fr": "La fraise est très sucrée.",
+      "de": "Die Erdbeere ist sehr süß.",
+      "nl": "De aardbei is heel zoet."
+     },
+     "tag": [
+      720,
+      125
+     ]
+    },
+    {
+     "id": "grapes",
+     "text": {
+      "es": "las uvas",
+      "en": "grapes",
+      "fr": "le raisin",
+      "de": "die Trauben",
+      "nl": "de druiven"
+     },
+     "example": {
+      "es": "Lava las uvas.",
+      "en": "Wash the grapes.",
+      "fr": "Lave le raisin.",
+      "de": "Wasch die Trauben.",
+      "nl": "Was de druiven."
+     },
+     "tag": [
+      80,
+      275
+     ]
+    },
+    {
+     "id": "cherry",
+     "text": {
+      "es": "la cereza",
+      "en": "cherry",
+      "fr": "la cerise",
+      "de": "die Kirsche",
+      "nl": "de kers"
+     },
+     "example": {
+      "es": "Hay una cereza en la tarta.",
+      "en": "There is a cherry on the cake.",
+      "fr": "Il y a une cerise sur le gâteau.",
+      "de": "Auf der Torte ist eine Kirsche.",
+      "nl": "Er zit een kers op de taart."
+     },
+     "tag": [
+      240,
+      275
+     ]
+    },
+    {
+     "id": "watermelon",
+     "text": {
+      "es": "la sandía",
+      "en": "watermelon",
+      "fr": "la pastèque",
+      "de": "die Wassermelone",
+      "nl": "de watermeloen"
+     },
+     "example": {
+      "es": "En verano comemos sandía.",
+      "en": "In summer we eat watermelon.",
+      "fr": "En été, on mange de la pastèque.",
+      "de": "Im Sommer essen wir Wassermelone.",
+      "nl": "In de zomer eten we watermeloen."
+     },
+     "tag": [
+      400,
+      275
+     ]
+    },
+    {
+     "id": "pineapple",
+     "text": {
+      "es": "la piña",
+      "en": "pineapple",
+      "fr": "l'ananas",
+      "de": "die Ananas",
+      "nl": "de ananas"
+     },
+     "example": {
+      "es": "La piña pincha.",
+      "en": "The pineapple is prickly.",
+      "fr": "L'ananas pique.",
+      "de": "Die Ananas ist stachelig.",
+      "nl": "De ananas prikt."
+     },
+     "tag": [
+      560,
+      275
+     ]
+    },
+    {
+     "id": "lemon",
+     "text": {
+      "es": "el limón",
+      "en": "lemon",
+      "fr": "le citron",
+      "de": "die Zitrone",
+      "nl": "de citroen"
+     },
+     "example": {
+      "es": "El limón es ácido.",
+      "en": "The lemon is sour.",
+      "fr": "Le citron est acide.",
+      "de": "Die Zitrone ist sauer.",
+      "nl": "De citroen is zuur."
+     },
+     "tag": [
+      720,
+      275
+     ]
+    },
+    {
+     "id": "tomato",
+     "text": {
+      "es": "el tomate",
+      "en": "tomato",
+      "fr": "la tomate",
+      "de": "die Tomate",
+      "nl": "de tomaat"
+     },
+     "example": {
+      "es": "Corta el tomate.",
+      "en": "Cut the tomato.",
+      "fr": "Coupe la tomate.",
+      "de": "Schneid die Tomate.",
+      "nl": "Snijd de tomaat."
+     },
+     "tag": [
+      80,
+      425
+     ]
+    },
+    {
+     "id": "carrot",
+     "text": {
+      "es": "la zanahoria",
+      "en": "carrot",
+      "fr": "la carotte",
+      "de": "die Karotte",
+      "nl": "de wortel"
+     },
+     "example": {
+      "es": "El conejo come una zanahoria.",
+      "en": "The rabbit is eating a carrot.",
+      "fr": "Le lapin mange une carotte.",
+      "de": "Das Kaninchen frisst eine Karotte.",
+      "nl": "Het konijn eet een wortel."
+     },
+     "tag": [
+      240,
+      425
+     ]
+    },
+    {
+     "id": "potato",
+     "text": {
+      "es": "la patata",
+      "en": "potato",
+      "fr": "la pomme de terre",
+      "de": "die Kartoffel",
+      "nl": "de aardappel"
+     },
+     "example": {
+      "es": "Pela la patata.",
+      "en": "Peel the potato.",
+      "fr": "Épluche la pomme de terre.",
+      "de": "Schäl die Kartoffel.",
+      "nl": "Schil de aardappel."
+     },
+     "tag": [
+      400,
+      425
+     ]
+    },
+    {
+     "id": "onion",
+     "text": {
+      "es": "la cebolla",
+      "en": "onion",
+      "fr": "l'oignon",
+      "de": "die Zwiebel",
+      "nl": "de ui"
+     },
+     "example": {
+      "es": "La cebolla me hace llorar.",
+      "en": "The onion makes me cry.",
+      "fr": "L'oignon me fait pleurer.",
+      "de": "Die Zwiebel bringt mich zum Weinen.",
+      "nl": "Van de ui moet ik huilen."
+     },
+     "tag": [
+      560,
+      425
+     ]
+    },
+    {
+     "id": "pepper",
+     "text": {
+      "es": "el pimiento",
+      "en": "pepper",
+      "fr": "le poivron",
+      "de": "die Paprika",
+      "nl": "de paprika"
+     },
+     "example": {
+      "es": "El pimiento es amarillo.",
+      "en": "The pepper is yellow.",
+      "fr": "Le poivron est jaune.",
+      "de": "Die Paprika ist gelb.",
+      "nl": "De paprika is geel."
+     },
+     "tag": [
+      720,
+      425
+     ]
+    },
+    {
+     "id": "lettuce",
+     "text": {
+      "es": "la lechuga",
+      "en": "lettuce",
+      "fr": "la laitue",
+      "de": "der Kopfsalat",
+      "nl": "de sla"
+     },
+     "example": {
+      "es": "La lechuga está fresca.",
+      "en": "The lettuce is fresh.",
+      "fr": "La laitue est fraîche.",
+      "de": "Der Kopfsalat ist frisch.",
+      "nl": "De sla is vers."
+     },
+     "tag": [
+      80,
+      575
+     ]
+    },
+    {
+     "id": "cucumber",
+     "text": {
+      "es": "el pepino",
+      "en": "cucumber",
+      "fr": "le concombre",
+      "de": "die Gurke",
+      "nl": "de komkommer"
+     },
+     "example": {
+      "es": "Pon pepino en la ensalada.",
+      "en": "Put cucumber in the salad.",
+      "fr": "Mets du concombre dans la salade.",
+      "de": "Gib Gurke in den Salat.",
+      "nl": "Doe komkommer in de salade."
+     },
+     "tag": [
+      240,
+      575
+     ]
+    },
+    {
+     "id": "corn",
+     "text": {
+      "es": "el maíz",
+      "en": "sweetcorn",
+      "fr": "le maïs",
+      "de": "der Mais",
+      "nl": "de mais"
+     },
+     "example": {
+      "es": "El maíz es amarillo.",
+      "en": "The sweetcorn is yellow.",
+      "fr": "Le maïs est jaune.",
+      "de": "Der Mais ist gelb.",
+      "nl": "De mais is geel."
+     },
+     "tag": [
+      400,
+      575
+     ]
+    },
+    {
+     "id": "peas",
+     "text": {
+      "es": "los guisantes",
+      "en": "peas",
+      "fr": "les petits pois",
+      "de": "die Erbsen",
+      "nl": "de erwten"
+     },
+     "example": {
+      "es": "Los guisantes son verdes.",
+      "en": "Peas are green.",
+      "fr": "Les petits pois sont verts.",
+      "de": "Erbsen sind grün.",
+      "nl": "Erwten zijn groen."
+     },
+     "tag": [
+      560,
+      575
+     ]
+    },
+    {
+     "id": "garlic",
+     "text": {
+      "es": "el ajo",
+      "en": "garlic",
+      "fr": "l'ail",
+      "de": "der Knoblauch",
+      "nl": "de knoflook"
+     },
+     "example": {
+      "es": "La salsa lleva ajo.",
+      "en": "The sauce has garlic in it.",
+      "fr": "Il y a de l'ail dans la sauce.",
+      "de": "In der Soße ist Knoblauch.",
+      "nl": "Er zit knoflook in de saus."
+     },
+     "tag": [
+      720,
+      575
+     ]
+    }
+   ]
+  }
+ ]
+}

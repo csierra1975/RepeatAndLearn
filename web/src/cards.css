@@ -1,0 +1,85 @@
+/* The fichas: words on a drawing. The drawings keep their colours, on their own background, by day and by night. */
+.card-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+.cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.cards a { display: flex; flex-direction: column; height: 100%; border-radius: 22px; overflow: hidden; background: var(--card); color: inherit; text-decoration: none; }
+.cards img { display: block; width: 100%; height: auto; aspect-ratio: 340 / 221; background: #f3f8f6; }
+.cards a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.card-text { flex: 1; display: flex; flex-direction: column; padding: 12px 18px 16px; }
+.card-text strong { font-size: 1.1875rem; line-height: 1.2; }
+.card-text .card-bar { margin-top: auto; }
+.card-text small { color: var(--muted); font-size: 0.875rem; }
+.card-bar { display: block; flex: none; height: 8px; border-radius: 4px; overflow: hidden; background: var(--off); }
+.card-text .card-bar { margin-block: auto 5px; }
+.card-text .hint { margin-bottom: 10px; }
+.card-bar span { display: block; height: 100%; background: var(--accent); }
+
+.card-view { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.card-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+@media (min-width: 701px) { .card-view app-card-picture { position: sticky; top: 16px; } }
+.picture { position: relative; container-type: inline-size; border-radius: 22px; overflow: hidden; cursor: pointer; }
+.picture img, .picture svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.picture svg path { fill: none; stroke: #10231f; stroke-width: 1.8; }
+.picture svg .halo { stroke: rgb(255 255 255 / 0.8); stroke-width: 5; }
+.picture svg circle { fill: #10231f; stroke: #fff; stroke-width: 1.6; }
+.picture svg circle.on { fill: #ffc94d; stroke: #10231f; stroke-width: 2.4; }
+/* Always the colours of the day, like the drawing. */
+:root[data-theme] .picture button.mark {
+  position: absolute; left: var(--x); top: var(--y); translate: -50% -50%; min-height: 0; padding: 0.3em 0.62em; border: 1.5px solid #0f4a3f; border-radius: 2em;
+  background: #fff; color: #10231f; box-shadow: none; font-size: clamp(11px, 2.05cqw, 17px); line-height: 1.15; font-weight: 700; white-space: nowrap;
+}
+:root[data-theme] .picture.sides button.mark { font-size: clamp(11px, 2.35cqw, 18px); }
+:root[data-theme] .picture button.mark.left { translate: -100% -50%; }
+:root[data-theme] .picture button.mark.right { translate: 0 -50%; }
+:root[data-theme] .picture button.mark.on { z-index: 1; background: #ffc94d; }
+.picture button.mark:hover { z-index: 2; }
+:root[data-theme] .picture.numbers button.mark { width: 2em; height: 2em; padding: 0; font-size: clamp(10px, 2.4cqw, 15px); }
+:root[data-theme] .picture.points button.mark { translate: -50% -50%; width: 14px; height: 14px; padding: 0; border: 2px solid #10231f; background: rgb(255 255 255 / 0.85); }
+:root[data-theme] .picture.points button.mark:is(.good, .bad) { z-index: 1; width: auto; height: auto; padding: 0.3em 0.62em; border-width: 2.5px; font-size: clamp(14px, 2.4cqw, 18px); }
+/* Moved as much of their own size as they are across the drawing, so that they never stick out of it. */
+:root[data-theme] .picture.numbers:not(.sides) button.mark,
+:root[data-theme] .picture.points button.mark:is(.good, .bad) { translate: calc(var(--x) * -1) calc(var(--y) * -1); }
+:root[data-theme] .picture button.mark.good { z-index: 2; border-color: #0b6b45; background: #d8f0e2; }
+:root[data-theme] .picture button.mark.bad { border-color: #a1211b; background: #fde3e0; }
+.picture button.mark:focus-visible { outline: 3px solid #1f6fc4; outline-offset: 2px; }
+
+.card-chosen { display: flex; align-items: flex-start; gap: 14px; padding: 16px 18px; border-radius: 20px; background: var(--now); box-shadow: inset 0 0 0 2px var(--accent); }
+.card-chosen > div { flex: 1; min-width: 0; }
+.card-chosen strong { font-size: 1.5rem; line-height: 1.2; }
+.card-chosen .ipa { margin-left: 6px; color: var(--link); white-space: nowrap; }
+.card-chosen .round:not([aria-pressed='true']) { background: var(--card); }
+.card-chosen .hint { display: block; }
+:root[data-theme] button.card-example { min-height: 36px; padding: 0; border: 0; border-radius: 4px; background: none; box-shadow: none; font-weight: 500; text-align: left; justify-content: flex-start; }
+.card-words { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr)); gap: 8px; }
+.card-words li { border-radius: 16px; background: var(--card); }
+.summary .card-words li { background: var(--bg); }
+.card-words li.now { background: var(--now); }
+:root[data-theme] .card-words li > button { width: 100%; height: 100%; min-height: 58px; padding: 7px 10px; gap: 10px; justify-content: flex-start; border: 0; border-radius: inherit; background: none; box-shadow: none; font-weight: 400; line-height: 1.25; text-align: left; }
+.card-words li > button > span:not(.round, .number, .learned) { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow-wrap: break-word; }
+.card-words span.round { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--soft); color: var(--link); font-size: 0.875rem; }
+.card-words .number { display: none; flex: none; min-width: 22px; text-align: center; font-weight: 800; color: var(--link); }
+.card-view:has(.numbers) .number { display: block; }
+.card-words .learned { color: var(--good); font-weight: 800; }
+
+.card-test { display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 860px; margin: 0 auto; }
+.card-test:has(.sides) { max-width: 700px; }
+.card-ask { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border-radius: 22px; background: var(--panel); color: var(--on-panel); }
+.card-ask .card-bar { background: var(--panel-chip); }
+.card-wanted { display: flex; align-items: center; gap: 12px; }
+.card-wanted strong { font: 700 2rem/1.1 var(--display); }
+.card-ask :focus-visible { outline-color: var(--on-panel); }
+.card-result { padding: 14px 16px; border-radius: 16px; background: var(--warn-bg); color: var(--warn); }
+.card-result.good { background: var(--good-bg); color: var(--good); }
+:root[data-theme='pista'] :is(.cards a, .card-chosen, .card-words li, .card-ask, .card-result) { border-radius: 4px; }
+@media (max-width: 700px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card-text { padding: 9px 12px 12px; }
+  .card-text strong { font-size: 1rem; }
+  .card-text :is(.hint, small) { font-size: 0.8125rem; }
+  .card-groups { flex-wrap: nowrap; overflow-x: auto; margin: 0 -14px; padding: 2px 14px; scrollbar-width: none; }
+  .card-groups .chip { flex: 1 0 auto; padding: 0 14px; font-size: 0.9375rem; }
+  .card-view { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .card-actions { width: 100%; gap: 8px; }
+  .card-actions button { flex: 1; padding: 0 8px; }
+  .card-words { grid-template-columns: minmax(0, 1fr); }
+  .tabbar a { min-width: 0; font-size: clamp(0.625rem, 3vw, 0.75rem); }
+}

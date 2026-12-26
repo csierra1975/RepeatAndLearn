@@ -1,0 +1,397 @@
+{
+ "id": "cara",
+ "group": "yo",
+ "title": {
+  "es": "La cara",
+  "en": "The face",
+  "fr": "Le visage",
+  "de": "Das Gesicht",
+  "nl": "Het gezicht"
+ },
+ "thumb": [
+  52,
+  190,
+  340,
+  221
+ ],
+ "drawings": [
+  {
+   "id": "cara",
+   "box": [
+    0,
+    0,
+    800,
+    600
+   ],
+   "words": [
+    {
+     "id": "hair",
+     "text": {
+      "es": "el pelo",
+      "en": "hair",
+      "fr": "les cheveux",
+      "de": "die Haare",
+      "nl": "het haar"
+     },
+     "example": {
+      "es": "Me lavo el pelo.",
+      "en": "I wash my hair.",
+      "fr": "Je me lave les cheveux.",
+      "de": "Ich wasche mir die Haare.",
+      "nl": "Ik was mijn haar."
+     },
+     "tag": [
+      80,
+      120
+     ],
+     "at": [
+      128,
+      168
+     ]
+    },
+    {
+     "id": "forehead",
+     "text": {
+      "es": "la frente",
+      "en": "forehead",
+      "fr": "le front",
+      "de": "die Stirn",
+      "nl": "het voorhoofd"
+     },
+     "example": {
+      "es": "Tiene la frente caliente.",
+      "en": "His forehead is hot.",
+      "fr": "Il a le front chaud.",
+      "de": "Seine Stirn ist heiß.",
+      "nl": "Zijn voorhoofd is warm."
+     },
+     "tag": [
+      222,
+      232
+     ]
+    },
+    {
+     "id": "eyebrow",
+     "text": {
+      "es": "la ceja",
+      "en": "eyebrow",
+      "fr": "le sourcil",
+      "de": "die Augenbraue",
+      "nl": "de wenkbrauw"
+     },
+     "example": {
+      "es": "Levanta una ceja.",
+      "en": "Raise an eyebrow.",
+      "fr": "Lève un sourcil.",
+      "de": "Zieh eine Augenbraue hoch.",
+      "nl": "Trek een wenkbrauw op."
+     },
+     "tag": [
+      330,
+      150
+     ],
+     "at": [
+      270,
+      256
+     ]
+    },
+    {
+     "id": "eyelashes",
+     "text": {
+      "es": "las pestañas",
+      "en": "eyelashes",
+      "fr": "les cils",
+      "de": "die Wimpern",
+      "nl": "de wimpers"
+     },
+     "example": {
+      "es": "Tienes las pestañas largas.",
+      "en": "You have long eyelashes.",
+      "fr": "Tu as de longs cils.",
+      "de": "Du hast lange Wimpern.",
+      "nl": "Je hebt lange wimpers."
+     },
+     "tag": [
+      86,
+      240
+     ],
+     "at": [
+      158,
+      286
+     ]
+    },
+    {
+     "id": "nose",
+     "text": {
+      "es": "la nariz",
+      "en": "nose",
+      "fr": "le nez",
+      "de": "die Nase",
+      "nl": "de neus"
+     },
+     "example": {
+      "es": "Se suena la nariz.",
+      "en": "He blows his nose.",
+      "fr": "Il se mouche le nez.",
+      "de": "Er putzt sich die Nase.",
+      "nl": "Hij snuit zijn neus."
+     },
+     "tag": [
+      222,
+      330
+     ]
+    },
+    {
+     "id": "cheek",
+     "text": {
+      "es": "la mejilla",
+      "en": "cheek",
+      "fr": "la joue",
+      "de": "die Wange",
+      "nl": "de wang"
+     },
+     "example": {
+      "es": "Dame un beso en la mejilla.",
+      "en": "Give me a kiss on the cheek.",
+      "fr": "Fais-moi un bisou sur la joue.",
+      "de": "Gib mir einen Kuss auf die Wange.",
+      "nl": "Geef me een kus op mijn wang."
+     },
+     "tag": [
+      330,
+      408
+     ],
+     "at": [
+      302,
+      342
+     ]
+    },
+    {
+     "id": "freckles",
+     "text": {
+      "es": "las pecas",
+      "en": "freckles",
+      "fr": "les taches de rousseur",
+      "de": "die Sommersprossen",
+      "nl": "de sproeten"
+     },
+     "example": {
+      "es": "Mi hermana tiene pecas.",
+      "en": "My sister has freckles.",
+      "fr": "Ma sœur a des taches de rousseur.",
+      "de": "Meine Schwester hat Sommersprossen.",
+      "nl": "Mijn zus heeft sproeten."
+     },
+     "tag": [
+      122,
+      418
+     ],
+     "at": [
+      154,
+      342
+     ]
+    },
+    {
+     "id": "teeth",
+     "text": {
+      "es": "los dientes",
+      "en": "teeth",
+      "fr": "les dents",
+      "de": "die Zähne",
+      "nl": "de tanden"
+     },
+     "example": {
+      "es": "Lávate los dientes.",
+      "en": "Brush your teeth.",
+      "fr": "Brosse-toi les dents.",
+      "de": "Putz dir die Zähne.",
+      "nl": "Poets je tanden."
+     },
+     "tag": [
+      222,
+      450
+     ],
+     "at": [
+      222,
+      376
+     ]
+    },
+    {
+     "id": "earring",
+     "text": {
+      "es": "el pendiente",
+      "en": "earring",
+      "fr": "la boucle d'oreille",
+      "de": "der Ohrring",
+      "nl": "de oorbel"
+     },
+     "example": {
+      "es": "He perdido un pendiente.",
+      "en": "I have lost an earring.",
+      "fr": "J'ai perdu une boucle d'oreille.",
+      "de": "Ich habe einen Ohrring verloren.",
+      "nl": "Ik ben een oorbel kwijt."
+     },
+     "tag": [
+      332,
+      470
+     ],
+     "at": [
+      326,
+      338
+     ]
+    },
+    {
+     "id": "wrinkles",
+     "text": {
+      "es": "las arrugas",
+      "en": "wrinkles",
+      "fr": "les rides",
+      "de": "die Falten",
+      "nl": "de rimpels"
+     },
+     "example": {
+      "es": "El abuelo tiene arrugas.",
+      "en": "Grandpa has wrinkles.",
+      "fr": "Papi a des rides.",
+      "de": "Opa hat Falten.",
+      "nl": "Opa heeft rimpels."
+     },
+     "tag": [
+      578,
+      150
+     ],
+     "at": [
+      578,
+      232
+     ]
+    },
+    {
+     "id": "glasses",
+     "text": {
+      "es": "las gafas",
+      "en": "glasses",
+      "fr": "les lunettes",
+      "de": "die Brille",
+      "nl": "de bril"
+     },
+     "example": {
+      "es": "Llevo gafas para leer.",
+      "en": "I wear glasses for reading.",
+      "fr": "Je porte des lunettes pour lire.",
+      "de": "Ich trage eine Brille zum Lesen.",
+      "nl": "Ik draag een bril om te lezen."
+     },
+     "tag": [
+      690,
+      240
+     ],
+     "at": [
+      640,
+      298
+     ]
+    },
+    {
+     "id": "ear",
+     "text": {
+      "es": "la oreja",
+      "en": "ear",
+      "fr": "l'oreille",
+      "de": "das Ohr",
+      "nl": "het oor"
+     },
+     "example": {
+      "es": "Me duele la oreja.",
+      "en": "My ear hurts.",
+      "fr": "J'ai mal à l'oreille.",
+      "de": "Mein Ohr tut weh.",
+      "nl": "Mijn oor doet pijn."
+     },
+     "tag": [
+      470,
+      240
+     ],
+     "at": [
+      476,
+      306
+     ]
+    },
+    {
+     "id": "moustache",
+     "text": {
+      "es": "el bigote",
+      "en": "moustache",
+      "fr": "la moustache",
+      "de": "der Schnurrbart",
+      "nl": "de snor"
+     },
+     "example": {
+      "es": "Papá se ha afeitado el bigote.",
+      "en": "Dad has shaved off his moustache.",
+      "fr": "Papa a rasé sa moustache.",
+      "de": "Papa hat sich den Schnurrbart abrasiert.",
+      "nl": "Papa heeft zijn snor afgeschoren."
+     },
+     "tag": [
+      684,
+      346
+     ],
+     "at": [
+      612,
+      354
+     ]
+    },
+    {
+     "id": "tongue",
+     "text": {
+      "es": "la lengua",
+      "en": "tongue",
+      "fr": "la langue",
+      "de": "die Zunge",
+      "nl": "de tong"
+     },
+     "example": {
+      "es": "Saca la lengua.",
+      "en": "Stick out your tongue.",
+      "fr": "Tire la langue.",
+      "de": "Streck die Zunge heraus.",
+      "nl": "Steek je tong uit."
+     },
+     "tag": [
+      470,
+      410
+     ],
+     "at": [
+      574,
+      400
+     ]
+    },
+    {
+     "id": "beard",
+     "text": {
+      "es": "la barba",
+      "en": "beard",
+      "fr": "la barbe",
+      "de": "der Bart",
+      "nl": "de baard"
+     },
+     "example": {
+      "es": "Tiene la barba negra.",
+      "en": "He has a black beard.",
+      "fr": "Il a une barbe noire.",
+      "de": "Er hat einen schwarzen Bart.",
+      "nl": "Hij heeft een zwarte baard."
+     },
+     "tag": [
+      684,
+      440
+     ],
+     "at": [
+      620,
+      412
+     ]
+    }
+   ]
+  }
+ ]
+}
