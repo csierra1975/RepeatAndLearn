@@ -3,33 +3,32 @@ import { RouterLink } from '@angular/router';
 import { ActivityList } from '../activity-list';
 import { Book, Books, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
+import { LibraryTabs } from '../library-tabs';
 import { MarketList } from '../market-list';
 
-const TABS = [
-  { id: 'mios', name: 'Mis libros' },
-  { id: 'actividades', name: 'Actividades' },
-  { id: 'situaciones', name: 'Situaciones' },
-  { id: 'market', name: 'Market' },
-];
+/** `ver` of the address for each part shown here; the fichas have their own page. */
+const TABS = ['mios', 'market', 'situaciones', 'actividades'];
 
-/** Every book: the person's own and those taken from the market, those of situations and the market. Also the activities. */
+/** The library: the person's lists of phrases and those of the market, the situations and the activities. */
 @Component({
-  imports: [ActivityList, MarketList, RouterLink],
+  imports: [ActivityList, LibraryTabs, MarketList, RouterLink],
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/">Volver al inicio</a>
       <section class="panel stack">
       <div class="row between">
-        <h1>Libros</h1>
+        <h1>Biblioteca</h1>
         @if (current() === 'actividades') { <a class="button primary" routerLink="/actividades/nueva">Crear una actividad</a> }
-        @else { <a class="button primary" routerLink="/libros/nuevo">Crear un libro</a> }
+        @else if (current() !== 'situaciones') { <a class="button primary" routerLink="/libros/nuevo">Crear una lista de frases</a> }
       </div>
-      <nav class="tabs" aria-label="Clases de libros y actividades">
-        @for (option of tabs; track option.id) {
-          <a class="button chip" [class.on]="current() === option.id" [attr.aria-current]="current() === option.id ? 'page' : null"
-            routerLink="/libros" [queryParams]="{ ver: option.id === 'mios' ? null : option.id }">{{ option.name }}</a>
-        }
-      </nav>
+      <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" />
+      @if (current() === 'mios' || current() === 'market') {
+        <nav class="tabs" aria-label="De quién son las frases">
+          <a class="button chip" [class.on]="current() === 'mios'" [attr.aria-current]="current() === 'mios' ? 'page' : null" routerLink="/libros">Mías</a>
+          <a class="button chip" [class.on]="current() === 'market'" [attr.aria-current]="current() === 'market' ? 'page' : null"
+            routerLink="/libros" [queryParams]="{ ver: 'market' }">Market</a>
+        </nav>
+      }
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
         <app-market-list />
@@ -49,11 +48,11 @@ const TABS = [
         </ul>
       } @else if (books(); as mine) {
         @if (!mine.length) {
-          <p class="hint">Crea tu primer libro con las frases que quieras aprender, una a una o desde un fichero, o añade uno del market.</p>
+          <p class="hint">Crea tu primera lista con las frases que quieras aprender, una a una o desde un fichero, o añade una del market.</p>
         }
         @if (own().length) {
           <section class="stack" aria-labelledby="own-title">
-            <h2 id="own-title">Creados por mí</h2>
+            <h2 id="own-title">Creadas por mí</h2>
             @for (group of collections(); track group.name) {
               @if (collections().length > 1) { <h3>{{ group.name }}</h3> }
               <ul class="books">
@@ -61,8 +60,9 @@ const TABS = [
                   <li>
                     <a class="progress-card" [class.draft]="!book.closed" [routerLink]="['/libros', book.id, book.closed ? 'elegir' : 'editar']">
                       <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'borrador' }}</span>
-                        @if (book.published) { <span class="badge good">Publicado</span> }</span>
+                        @if (book.published) { <span class="badge good">Publicada</span> }</span>
                       <strong class="book-title">{{ name(book) }}</strong>
+                      @if (book.description) { <span class="hint">{{ book.description }}</span> }
                       <span>{{ summary(book) }}</span>
                     </a>
                   </li>
@@ -73,7 +73,7 @@ const TABS = [
         }
         @if (copies().length) {
           <section class="stack" aria-labelledby="copies-title">
-            <h2 id="copies-title">Añadidos del market</h2>
+            <h2 id="copies-title">Añadidas del market</h2>
             <ul class="books">
               @for (book of copies(); track book.id) {
                 <li>
@@ -97,8 +97,7 @@ export class BooksPage {
   protected readonly session = inject(Session);
   /** Which tab, from the address. */
   readonly ver = input<string>();
-  protected readonly tabs = TABS;
-  protected readonly current = computed(() => (TABS.some((tab) => tab.id === this.ver()) ? this.ver()! : 'mios'));
+  protected readonly current = computed(() => (TABS.includes(this.ver() ?? '') ? this.ver()! : 'mios'));
   protected readonly books = signal<Book[] | null>(null);
   protected readonly situations = signal<Book[]>([]);
   protected readonly error = signal('');

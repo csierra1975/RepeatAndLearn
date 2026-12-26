@@ -22,11 +22,11 @@ const ASKED = ['client_id', 'redirect_uri', 'response_type', 'code_challenge', '
           <h2>Podrá</h2>
           <label class="tick">
             <input type="checkbox" checked disabled />
-            <span>Leer tus libros, actividades, aprendizajes, progreso y cuaderno</span>
+            <span>Leer tus listas de frases, actividades, aprendizajes, progreso y cuaderno</span>
           </label>
           <label class="tick" [hidden]="!asked.create">
             <input #create type="checkbox" [checked]="asked.create" />
-            <span>Crear libros en borrador, actividades, aprendizajes, palabras y notas</span>
+            <span>Crear listas de frases en borrador, actividades, aprendizajes, palabras y notas</span>
           </label>
           <h2>No podrá</h2>
           <p>Cambiar ni borrar lo que ya tienes, publicar o valorar en el market, ni ver tu correo o tu contraseña.</p>

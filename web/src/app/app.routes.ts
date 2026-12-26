@@ -73,7 +73,7 @@ export const routes: Routes = [
     children: [
       { path: '', title: 'Inicio · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
       { path: 'repaso', title: 'Repaso de hoy · RepeatAndLearn', loadComponent: () => import('./pages/review').then((m) => m.ReviewPage) },
-      { path: 'libros', title: 'Libros · RepeatAndLearn', loadComponent: () => import('./pages/books').then((m) => m.BooksPage) },
+      { path: 'libros', title: 'Biblioteca · RepeatAndLearn', loadComponent: () => import('./pages/books').then((m) => m.BooksPage) },
       { path: 'libros/:id/elegir', title: 'Elegir modo · RepeatAndLearn', loadComponent: () => import('./pages/choose').then((m) => m.ChoosePage) },
       { path: 'libros/:id/oido', data: { footer: false }, title: 'Oído · RepeatAndLearn', loadComponent: () => import('./pages/ear').then((m) => m.EarPage) },
       { path: 'libros/:id/variaciones', data: { footer: false }, title: 'Variaciones · RepeatAndLearn', loadComponent: () => import('./pages/variations').then((m) => m.VariationsPage) },
@@ -84,6 +84,8 @@ export const routes: Routes = [
       { path: 'aprendizajes/nuevo', title: 'Nuevo aprendizaje · RepeatAndLearn', loadComponent: courseForm },
       { path: 'aprendizajes/:id/editar', title: 'Cambiar el aprendizaje · RepeatAndLearn', loadComponent: courseForm },
       { path: 'aprendizajes/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/course-stats').then((m) => m.CourseStatsPage) },
+      { path: 'aprendizajes/:id/anadir/:tipo', title: 'Añadir al aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course-add').then((m) => m.CourseAddPage) },
+      { path: 'aprendizajes/:id/tarjetas', data: { footer: false }, title: 'Tarjetas · RepeatAndLearn', loadComponent: () => import('./pages/course-study').then((m) => m.CourseStudyPage) },
       { path: 'aprendizajes/:id', title: 'Aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course').then((m) => m.CoursePage) },
       { path: 'fichas', title: 'Fichas · RepeatAndLearn', loadComponent: () => import('./pages/cards').then((m) => m.CardsPage) },
       { path: 'fichas/:id', title: 'Ficha · RepeatAndLearn', loadComponent: () => import('./pages/card').then((m) => m.CardPage) },
@@ -93,8 +95,8 @@ export const routes: Routes = [
       { path: 'admin', canActivate: [admin], title: 'Administración · RepeatAndLearn', loadComponent: () => import('./pages/admin').then((m) => m.AdminPage) },
       // The address in the emails sent before there was an administration.
       { path: 'denuncias', redirectTo: () => inject(Router).parseUrl('/admin?ver=denuncias') },
-      { path: 'libros/nuevo', title: 'Crear un libro · RepeatAndLearn', loadComponent: () => import('./pages/new-book').then((m) => m.NewBookPage) },
-      { path: 'libros/:id/editar', title: 'Libro · RepeatAndLearn', loadComponent: () => import('./pages/book').then((m) => m.BookPage),
+      { path: 'libros/nuevo', title: 'Nueva lista de frases · RepeatAndLearn', loadComponent: () => import('./pages/new-book').then((m) => m.NewBookPage) },
+      { path: 'libros/:id/editar', title: 'Lista de frases · RepeatAndLearn', loadComponent: () => import('./pages/book').then((m) => m.BookPage),
         canDeactivate: [(page: { canLeave(): boolean | Promise<boolean> }) => page.canLeave()] },
       { path: 'libros/:id/anadir', redirectTo: 'libros/:id/editar' },
       { path: 'libros/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/stats').then((m) => m.StatsPage) },

@@ -17,9 +17,9 @@ import { Wait } from './wait';
         <a class="button" [routerLink]="['/market', listing()!.id]" aria-label="Publicado: ver en el market"><app-icon [path]="icons.market" />Publicado</a>
       } @else {
         <button type="button" [disabled]="!loaded() || !book().closed || blocked() || !!listing()?.removed" (click)="open()"><app-icon [path]="icons.market" />Publicar</button>
-        @if (listing()?.removed) { <p class="hint whole">Este libro está oculto en el market mientras se revisa.</p> }
+        @if (listing()?.removed) { <p class="hint whole">Esta lista está oculta en el market mientras se revisa.</p> }
         @else if (blocked()) { <p class="hint whole">Tu cuenta está bloqueada para publicar mientras revisamos la situación.</p> }
-        @else if (!book().closed) { <p class="hint whole">Márcalo como listo antes de publicarlo.</p> }
+        @else if (!book().closed) { <p class="hint whole">Márcala como lista para practicar antes de publicarla.</p> }
       }
       @if (!dialog().open && error()) { <p role="alert" class="error whole">{{ error() }}</p> }
     } @else {
@@ -42,7 +42,7 @@ import { Wait } from './wait';
         <p class="callout">Tu cuenta está bloqueada para publicar mientras revisamos la situación.</p>
       }
       @if (listing()?.removed) {
-        <p class="callout">Este libro está oculto en el market mientras se revisa.</p>
+        <p class="callout">Esta lista está oculta en el market mientras se revisa.</p>
       } @else if (listing()?.published) {
         @if (pending()) { <p class="callout">{{ pendingText() }} En el market sigue la versión anterior.</p> }
         <div class="row">
@@ -53,9 +53,9 @@ import { Wait } from './wait';
           <button type="button" class="link" [disabled]="busy()" (click)="unpublish()">Despublicar</button>
         </div>
       } @else {
-        <p>{{ listing() ? 'Lo quitaste del market: ahora solo lo ves tú.' : 'Solo tú ves este libro.' }}</p>
+        <p>{{ listing() ? 'La quitaste del market: ahora solo la ves tú.' : 'Solo tú ves esta lista.' }}</p>
         <button type="button" class="primary start" [disabled]="!loaded() || !book().closed || blocked()" (click)="open()">Publicar en el market</button>
-        @if (!book().closed) { <span class="hint">Márcalo como listo antes de publicarlo.</span> }
+        @if (!book().closed) { <span class="hint">Márcala como lista para practicar antes de publicarla.</span> }
       }
     </section>
     }
@@ -65,11 +65,11 @@ import { Wait } from './wait';
         <h2 id="publish-title">{{ listing()?.published ? 'Cómo sale en el market' : 'Publicar en el market' }}</h2>
         <label class="field">
           <span>Nombre</span>
-          <input name="title" maxlength="80" required data-ask="Escribe el nombre del libro." [value]="listing()?.title ?? book().title" />
+          <input name="title" maxlength="80" required data-ask="Escribe el nombre de la lista." [value]="listing()?.title ?? book().title" />
         </label>
         <label class="field">
           <span>Descripción: de qué va</span>
-          <textarea name="description" rows="3" maxlength="500" required data-ask="Cuenta de qué va el libro." [value]="listing()?.description ?? ''"></textarea>
+          <textarea name="description" rows="3" maxlength="500" required data-ask="Cuenta de qué van las frases." [value]="listing()?.description ?? ''"></textarea>
         </label>
         <fieldset>
           <legend>Tipo</legend>
@@ -185,7 +185,7 @@ export class BookMarket implements OnInit {
         description: String(data.get('description')),
         kind: data.get('kind') as Kind,
       }),
-      this.listing()?.published ? 'Guardando los cambios…' : 'Publicando el libro…',
+      this.listing()?.published ? 'Guardando los cambios…' : 'Publicando la lista…',
     );
     if (!done) return;
     this.session.profile.update((profile) => profile && { ...profile, publicNameLocked: true });
@@ -209,7 +209,7 @@ export class BookMarket implements OnInit {
     <p role="alert" class="error">{{ error() }}</p>
     @if (update(); as found) {
       <section class="update" aria-labelledby="update-title">
-        <h2 id="update-title">{{ found.author }} ha cambiado este libro</h2>
+        <h2 id="update-title">{{ found.author }} ha cambiado estas frases</h2>
         <p>{{ summary() }}</p>
         <ul class="changes">
           @for (text of found.added; track $index) {
@@ -228,7 +228,7 @@ export class BookMarket implements OnInit {
         @if (more()) { <p class="hint">Y {{ more() }} cambios más.</p> }
         <p class="hint">Conservas tu progreso en las frases que siguen.</p>
         <div class="row">
-          <button type="button" class="primary" [disabled]="busy()" (click)="answer(true)">Actualizar mi libro</button>
+          <button type="button" class="primary" [disabled]="busy()" (click)="answer(true)">Actualizar mis frases</button>
           @if (book().hasUpdate) { <button type="button" [disabled]="busy()" (click)="answer(false)">Dejarlo como está</button> }
         </div>
       </section>
@@ -293,6 +293,6 @@ export class BookUpdateNotice implements OnInit {
       }
       if (accept) this.update.set(null);
       this.answered.emit();
-    }, accept ? 'Actualizando tu libro…' : '');
+    }, accept ? 'Actualizando tus frases…' : '');
   }
 }

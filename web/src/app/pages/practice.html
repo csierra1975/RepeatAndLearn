@@ -33,7 +33,7 @@
       <p class="notice">
         Solo se practican las frases traducidas al {{ session.languageName(otherLanguage()).toLowerCase() }}:
         {{ current.languages[otherLanguage()] ?? 0 }} de {{ current.phraseCount }}.
-        @if (!current.standard && !current.copied) { <a [routerLink]="['/libros', current.id, 'editar']">Traducir las demás en el libro</a> }
+        @if (!current.standard && !current.copied) { <a [routerLink]="['/libros', current.id, 'editar']">Traducir las demás</a> }
       </p>
     }
   }
@@ -265,7 +265,7 @@
       @switch (current.kind) {
         @case ('edit') {
           <h2 id="dialog-title">Corregir la frase</h2>
-          <p class="hint">El cambio se verá en todos tus aprendizajes que usen este libro.</p>
+          <p class="hint">El cambio se verá en todos tus aprendizajes que usen estas frases.</p>
           @for (lang of [speak(), learn()]; track lang) {
             <label class="field">
               <span>{{ session.languageName(lang) }}</span>

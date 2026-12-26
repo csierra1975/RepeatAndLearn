@@ -4,8 +4,8 @@ export function sectionOf(url: string): string {
   // What is opened from an aprendizaje hangs from Inicio, where the aprendizajes are.
   if (path === '/' || path.startsWith('/aprendizajes') || (path.startsWith('/libros/') && new URLSearchParams(query).has('aprendizaje'))) return '/';
   if (path === '/cuaderno/practicar/repaso') return '/repaso';
-  if (path.startsWith('/market') || path.startsWith('/actividades')) return '/libros';
+  if (path.startsWith('/market') || path.startsWith('/actividades') || path.startsWith('/fichas')) return '/libros';
   if (path === '/denuncias' || path === '/admin') return '/cuenta';
   const first = `/${path.split('/')[1]}`;
-  return ['/libros', '/fichas', '/repaso', '/cuaderno', '/gramatica', '/cuenta'].includes(first) ? first : '';
+  return ['/libros', '/repaso', '/cuaderno', '/gramatica', '/cuenta'].includes(first) ? first : '';
 }

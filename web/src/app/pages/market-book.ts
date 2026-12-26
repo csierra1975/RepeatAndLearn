@@ -25,23 +25,23 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
             <p class="hint">De {{ current.author }} · {{ current.phraseCount === 1 ? '1 frase' : current.phraseCount + ' frases' }} · {{ languages(current) }} · actualizado el {{ day(current.updatedAt) }}</p>
             @if (current.automatic) { <p class="hint">{{ current.automatic === 1 ? '1 frase tiene' : current.automatic + ' frases tienen' }} traducciones automáticas sin revisar.</p> }
             @if (!current.visible) {
-              <p class="callout">{{ current.removed ? 'Este libro está oculto en el market mientras se revisa.' : 'No está publicado: ahora solo lo ves tú.' }}</p>
+              <p class="callout">{{ current.removed ? 'Esta lista está oculta en el market mientras se revisa.' : 'No está publicada: ahora solo la ves tú.' }}</p>
             }
             <div class="row">
               @if (current.own) {
-                <span class="badge">Es tu libro</span>
+                <span class="badge">Es tu lista</span>
               } @else if (current.copyId) {
                 <a class="button primary" [routerLink]="['/libros', current.copyId, 'elegir']">Practicar</a>
                 <button type="button" (click)="open({ kind: 'review' })" [disabled]="current.review?.removed">
                   {{ current.review ? 'Cambiar mi valoración' : 'Valorar' }}
                 </button>
               } @else {
-                <button type="button" class="primary" [disabled]="busy()" (click)="add()">Añadir a mis libros</button>
+                <button type="button" class="primary" [disabled]="busy()" (click)="add()">Añadir a mis frases</button>
                 @if (current.review && !current.review.removed) { <button type="button" (click)="open({ kind: 'review' })">Cambiar mi valoración</button> }
               }
               @if (!current.own) { <button type="button" class="link" (click)="open({ kind: 'report' })">Denunciar</button> }
             </div>
-            @if (current.review?.removed) { <p class="hint">Tu reseña de este libro está oculta.</p> }
+            @if (current.review?.removed) { <p class="hint">Tu reseña de estas frases está oculta.</p> }
             <div class="panel">
               <h2>Algunas frases</h2>
               <ul class="preview">
@@ -85,7 +85,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
             <article class="review">
               <span class="rating"><app-stars [value]="review.stars" /><strong>{{ review.author }}</strong>
                 <span class="hint">{{ review.updatedAt | date: 'd/M/yyyy' }}</span></span>
-              @if (review.outdated) { <span class="hint">Sobre una versión anterior del libro</span> }
+              @if (review.outdated) { <span class="hint">Sobre una versión anterior de las frases</span> }
               @if (review.comment) { <p>{{ review.comment }}</p> }
               @if (review.own) {
                 <button type="button" class="link start danger" (click)="removeReview()">Borrar mi reseña</button>
@@ -134,7 +134,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
                 <a routerLink="/cuenta" fragment="nick" [queryParams]="{ volver: router.url }">Poner mi nick</a></span></p>
             }
           } @else {
-            <h2 id="dialog-title">{{ current.review ? 'Denunciar la reseña de ' + current.review.author : 'Denunciar este libro' }}</h2>
+            <h2 id="dialog-title">{{ current.review ? 'Denunciar la reseña de ' + current.review.author : 'Denunciar esta lista' }}</h2>
             <label class="field">
               <span>¿Qué pasa? Lo revisará quien cuida del market.</span>
               <textarea name="reason" rows="3" maxlength="500" required data-ask="Cuéntanos qué pasa."></textarea>
@@ -214,7 +214,7 @@ export class MarketBookPage implements OnInit {
   protected add() {
     void this.run(async () => {
       await this.market.copy(this.id());
-      this.notice.set('Ya está en «Mis libros». Lo conservas aunque su autor lo quite del market.');
+      this.notice.set('Ya está en tus frases. Las conservas aunque su autor las quite del market.');
       await this.load();
     });
   }

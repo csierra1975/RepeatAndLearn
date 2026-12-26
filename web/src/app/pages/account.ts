@@ -18,7 +18,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
         <app-account-tabs current="cuenta" />
       </div>
       @if (session.profile()?.blocked) {
-        <p class="callout"><span>Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus libros. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</span></p>
+        <p class="callout"><span>Tu cuenta está bloqueada para publicar mientras revisamos la situación. Puedes seguir usando tus frases. Si tienes dudas, <a routerLink="/contacto">escríbenos</a>.</span></p>
       }
 
       <section class="panel stack" aria-labelledby="profile-title">
@@ -55,7 +55,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
 
       <section #nickSection class="panel stack" aria-labelledby="nick-title">
         <h2 id="nick-title">Tu nick en el market</h2>
-        <p>Es como te ven los demás junto a tus libros publicados y tus reseñas. Tu correo no se enseña nunca.</p>
+        <p>Es como te ven los demás junto a tus listas publicadas y tus reseñas. Tu correo no se enseña nunca.</p>
         @if (session.profile()?.publicName; as name) {
           @if (!editing()) {
             <div class="row between">
@@ -82,7 +82,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
           </form>
           @if (proposed()) {
             <div class="callout" role="status"><div class="stack">
-              <p><strong>{{ proposed() }}</strong> está libre. Podrás cambiarlo mientras no hayas publicado nada. Después de publicar un libro o una reseña ya no se puede, aunque lo despubliques o lo borres.</p>
+              <p><strong>{{ proposed() }}</strong> está libre. Podrás cambiarlo mientras no hayas publicado nada. Después de publicar una lista o una reseña ya no se puede, aunque la despubliques o la borres.</p>
               <div class="row">
                 <button type="button" class="primary" [disabled]="!!busy()" (click)="keep()">Guardar este nick</button>
                 <button type="button" class="link" (click)="proposed.set('')">Elegir otro</button>
@@ -117,7 +117,7 @@ type Part = 'look' | 'name' | 'goal' | 'password' | 'delete';
 
       <form class="panel stack" (submit)="remove($event)" aria-labelledby="delete-title">
         <h2 id="delete-title">Borrar la cuenta</h2>
-        <p>Se borran tu cuenta, todos tus libros, también del market, y tus reseñas. Quien haya añadido un libro tuyo conserva su copia. No se puede deshacer.</p>
+        <p>Se borran tu cuenta, todas tus listas de frases, también del market, y tus reseñas. Quien haya añadido una lista tuya conserva su copia. No se puede deshacer.</p>
         <label class="field">
           <span>Escribe tu contraseña para confirmarlo</span>
           <input name="password" type="password" autocomplete="current-password" required />

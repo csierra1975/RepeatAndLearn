@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { LibraryTabs } from '../library-tabs';
 import { Session, errorMessage } from '../api';
 import { CardSummary, Cards } from '../cards-api';
 import { plain } from '../grammar-api';
@@ -16,11 +17,12 @@ const GROUPS = [
 
 /** Every ficha, as a small card with its drawing. */
 @Component({
-  imports: [RouterLink],
+  imports: [LibraryTabs, RouterLink],
   template: `
     <div class="page">
+      <h1>Biblioteca</h1>
+      <app-library-tabs current="fichas" />
       <header>
-        <h1>Fichas</h1>
         <p class="hint">Aprende palabras viendo dibujos, en {{ session.languageName(cards.to()).toLowerCase() }}. Elige una familia.</p>
       </header>
       <label class="field">

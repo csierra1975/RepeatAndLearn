@@ -15,7 +15,7 @@ import { Market, Report, Session, errorMessage } from './api';
             <li>
               <div class="stack grow">
                 <span class="badges">
-                  <span class="badge">{{ report.reviewId ? 'Reseña' : 'Libro' }}</span>
+                  <span class="badge">{{ report.reviewId ? 'Reseña' : 'Lista' }}</span>
                   @if (report.removed) { <span class="badge warn">Oculto</span> }
                 </span>
                 <strong>{{ report.title }} · {{ report.author }}</strong>
@@ -24,7 +24,7 @@ import { Market, Report, Session, errorMessage } from './api';
                 @for (reason of report.reasons; track $index) { <p class="hint">Denuncia: {{ reason }}</p> }
                 @if (report.own && !session.profile()?.superadmin) { <p class="hint">Es tuyo: lo tiene que decidir otra persona.</p> }
                 <div class="row">
-                  @if (!report.reviewId) { <a class="link" [routerLink]="['/market', report.marketId]">Ver el libro</a> }
+                  @if (!report.reviewId) { <a class="link" [routerLink]="['/market', report.marketId]">Ver la lista</a> }
                   @if (report.own && !session.profile()?.superadmin) {
                   } @else if (report.removed) {
                     <button type="button" (click)="settle(report, false)">Volver a mostrar</button>

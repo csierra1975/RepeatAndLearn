@@ -107,7 +107,7 @@ import { Dialogue, EarMark, Progress } from '../progress';
             }
           </ul>
         } @else if (loaded()) {
-          <p>Este libro no tiene diálogos en estos idiomas.</p>
+          <p>Esta situación no tiene diálogos en estos idiomas.</p>
         }
       }
     </div>

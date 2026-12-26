@@ -1,13 +1,14 @@
 import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild, viewChildren } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  Book, Books, Courses, ImportFile, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
+  Book, Books, Courses, Entry, ImportFile, LEVELS, Level, PAGE_SIZES, Phrase, PhrasePage, Review, Session, ShownError, TranslationStatus, errorMessage,
 } from '../api';
 import { BookDelete } from '../book-delete';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { BookTranslate } from '../book-translate';
 import { Pagination } from '../pagination';
+import { PhraseAdder } from '../phrase-adder';
 import { Draft, TranslationField } from '../translation-fields';
 import { Wait } from '../wait';
 
@@ -24,18 +25,18 @@ const SAMPLES: Record<string, [string, string]> = {
 
 type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'; phrase: Phrase };
 
-/** A book: writing it, importing into it, checking its translations and closing it. */
+/** A list of phrases (a «book» in the code): writing it, importing into it, checking its translations and closing it. */
 @Component({
-  imports: [BookDelete, BookMarket, BookTranslate, BookUpdateNotice, Pagination, RouterLink, TranslationField, Wait],
+  imports: [BookDelete, BookMarket, BookTranslate, BookUpdateNotice, Pagination, PhraseAdder, RouterLink, TranslationField, Wait],
   template: `
     <div class="page">
       <nav class="row between">
-        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">{{ book()?.standard ? 'Volver a los libros' : 'Volver a mis libros' }}</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">Volver a la biblioteca</a>
         @if (book(); as current) {
           <div class="row">
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
             @if (!current.standard) {
-              <button type="button" class="link" (click)="open({ kind: 'settings' })">Ajustes del libro</button>
+              <button type="button" class="link" (click)="open({ kind: 'settings' })">Nombre y ajustes</button>
               <!-- A draft has no other screen to delete it from. -->
               @if (!current.closed) { <app-book-delete [book]="current" (removed)="removed = true" /> }
             }
@@ -49,11 +50,12 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
         <div class="row between">
           <div>
             <span class="hint">
-              @if (current.standard) { Libro de situaciones, no se puede cambiar }
+              @if (current.standard) { Situación, no se puede cambiar }
               @else if (current.copied) { Del market@if (current.author) { · de {{ current.author }} } · {{ levelName(current.level) }} · no se puede cambiar }
-              @else { {{ current.collection }} · {{ current.closed ? levelName(current.level) : 'borrador' }} }
+              @else { Lista de frases · {{ current.closed ? levelName(current.level) : 'borrador' }} }
             </span>
-            <h1>{{ current.standard ? current.title : name(current) }}</h1>
+            <h1>{{ name(current) }}</h1>
+            @if (current.description) { <p>{{ current.description }}</p> }
           </div>
           @if (!current.closed) {
             <button type="button" class="primary" [disabled]="!current.phraseCount" (click)="open({ kind: 'close' })">Listo para practicar</button>
@@ -85,7 +87,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                 [attr.aria-label]="'Traducido al ' + session.languageName(lang).toLowerCase()"></progress>
             }
             <label class="inline">
-              <span>Traducir todo el libro a otro idioma</span>
+              <span>Traducir todas las frases a otro idioma</span>
               <select (change)="translate.ask($any($event.target).value)">
                 <option value="" disabled [selected]="!translate.lang()">Elige idioma</option>
                 @for (other of others([]); track other.code) {
@@ -101,28 +103,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
         <div class="columns">
           @if (!current.standard && !current.copied) {
             <div class="stack wide">
-              <form class="stack panel" (submit)="add($event)" aria-labelledby="add-title">
-                <h2 id="add-title">Añadir una frase</h2>
-                <label class="field">
-                  <span>{{ session.languageName(current.baseLanguage) }}</span>
-                  <textarea rows="2" maxlength="500" required data-ask="Escribe la frase." [value]="source()" (input)="source.set($any($event.target).value)"></textarea>
-                </label>
-                @for (lang of addLanguages(); track lang) {
-                  <app-translation-field [from]="current.baseLanguage" [lang]="lang" [source]="source()"
-                    [draft]="draft(lang)" (draftChange)="setDraft(lang, $event)" />
-                }
-                @if (others(addLanguages()).length) {
-                  <label class="inline">
-                    <span>Añadir traducción en otro idioma</span>
-                    <select (change)="addLanguage($any($event.target))">
-                      <option value="">Elige idioma</option>
-                      @for (other of others(addLanguages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
-                    </select>
-                  </label>
-                }
-                @if (errorIn() === 'add') { <p role="alert" class="error">{{ error() }}</p> }
-                <button class="primary start" [disabled]="busy() || translatingPhrase()">Añadir la frase</button>
-              </form>
+              <app-phrase-adder [from]="current.baseLanguage" [languages]="languages()" [busy]="busy()"
+                [error]="errorIn() === 'add' ? error() : ''" (added)="add($event)" />
             </div>
             <section class="stack side" aria-labelledby="import-title">
               <h2 id="import-title">O importa un fichero</h2>
@@ -134,7 +116,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
               @if (review(); as found) {
                 <div class="notice stack" role="status">
                   <span>Frases del fichero: {{ found.phrases }}. Con traducción: {{ found.translated }}.
-                    @if (current.phraseCount) { Se añaden a continuación de las que ya hay en el libro ({{ current.phraseCount }}). }</span>
+                    @if (current.phraseCount) { Se añaden a continuación de las que ya hay en la lista ({{ current.phraseCount }}). }</span>
                   <button type="button" class="primary" [disabled]="busy() || !found.phrases" (click)="confirm(found)">Importar</button>
                 </div>
               }
@@ -158,7 +140,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                 </div>
                 <p><b>JSON:</b> una lista de frases, cada una con tu idioma y al menos una traducción. Entran validadas.</p>
                 <pre>{{ example().json }}</pre>
-                <p>¿Solo tienes frases en tu idioma? Usa un TXT con una frase por línea, sin cabecera. Se traducen cuando marques el libro como listo.</p>
+                <p>¿Solo tienes frases en tu idioma? Usa un TXT con una frase por línea, sin cabecera. Se traducen cuando la marques como lista para practicar.</p>
               </div>
             </section>
           }
@@ -177,12 +159,12 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                     </label>
                     @for (lang of editLanguages(); track lang) {
                       <app-translation-field [from]="current.baseLanguage" [lang]="lang"
-                        [source]="phrase.text[current.baseLanguage] ?? ''" [draft]="draft(lang, true)" (draftChange)="setDraft(lang, $event, true)" />
+                        [source]="phrase.text[current.baseLanguage] ?? ''" [draft]="draft(lang)" (draftChange)="setDraft(lang, $event)" />
                     }
                     @if (others(editLanguages()).length) {
                       <label class="inline">
                         <span>Añadir traducción en otro idioma</span>
-                        <select (change)="addLanguage($any($event.target), true)">
+                        <select (change)="addLanguage($any($event.target))">
                           <option value="">Elige idioma</option>
                           @for (other of others(editLanguages()); track other.code) { <option [value]="other.code">{{ other.name }}</option> }
                         </select>
@@ -234,12 +216,12 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
               <label class="inline">
                 <span>Nivel</span>
                 <select name="level">
-                  @for (level of levels; track level) { <option [value]="level">{{ levelName(level) }}</option> }
+                  @for (level of levels; track level) { <option [value]="level" [selected]="level === book()!.level">{{ levelName(level) }}</option> }
                 </select>
               </label>
             }
             @case ('settings') {
-              <h2 id="dialog-title">Ajustes del libro</h2>
+              <h2 id="dialog-title">Nombre y ajustes</h2>
               @if (book()!.copied) {
                 <label class="inline">
                   <span>Frases por página</span>
@@ -248,7 +230,8 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                   </select>
                 </label>
               } @else {
-              <label class="field"><span>Nombre (opcional)</span><input name="title" maxlength="200" [value]="book()!.title" /></label>
+              <label class="field"><span>Nombre</span><input name="title" maxlength="200" required data-ask="Ponle un nombre." [value]="name(book()!)" /></label>
+              <label class="field"><span>Descripción (opcional)</span><textarea name="description" rows="2" maxlength="500" [value]="book()!.description"></textarea></label>
               <label class="field"><span>Colección</span><input name="collection" maxlength="200" [value]="book()!.collection" /></label>
               <label class="inline">
                 <span>Nivel</span>
@@ -280,14 +263,14 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
 
     <dialog #leaveElement closedby="any" aria-labelledby="leave-title" (close)="answerLeave(false)">
       <div class="stack">
-        <h2 id="leave-title">El libro sigue en borrador</h2>
-        <p>Las frases añadidas quedan guardadas, pero no podrás usar el libro en un aprendizaje hasta que lo marques como listo.</p>
+        <h2 id="leave-title">La lista sigue en borrador</h2>
+        <p>Las frases añadidas quedan guardadas, pero no podrás usarla en un aprendizaje hasta que la marques como lista para practicar.</p>
         <div class="row end">
           <button type="button" (click)="answerLeave(true)">Salir y dejarlo en borrador</button>
           @if (book()?.phraseCount) {
             <button type="button" class="primary" (click)="answerLeave(false, true)">Listo para practicar</button>
           } @else {
-            <button type="button" class="primary" (click)="answerLeave(false)">Seguir en el libro</button>
+            <button type="button" class="primary" (click)="answerLeave(false)">Seguir en la lista</button>
           }
         </div>
       </div>
@@ -295,7 +278,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
 
     <dialog #waitElement aria-labelledby="wait-title" closedby="none">
       <div class="stack">
-        <h2 id="wait-title">Espera, estamos creando el libro</h2>
+        <h2 id="wait-title">Espera, estamos preparando las frases</h2>
         @for (job of jobs(); track job.lang) {
           <label class="field">
             <span>{{ session.languageName(job.lang) }}: {{ job.status.done }} de {{ job.status.total }}
@@ -328,8 +311,6 @@ export class BookPage implements OnInit {
   protected readonly levelName = levelName;
   protected readonly book = signal<Book | null>(null);
   protected readonly data = signal<PhrasePage | null>(null);
-  protected readonly source = signal('');
-  private readonly added = signal<Record<string, Draft>>({});
   private readonly edited = signal<Record<string, Draft>>({});
   protected readonly editing = signal('');
   protected readonly review = signal<Review | null>(null);
@@ -339,6 +320,7 @@ export class BookPage implements OnInit {
   /** What the page is blocked for, if it is. */
   protected readonly waiting = signal('');
   private readonly fields = viewChildren(TranslationField);
+  private readonly adder = viewChild(PhraseAdder);
   protected readonly translatingPhrase = computed(() => this.fields().some((field) => field.busy()));
   protected readonly error = signal('');
   /** The form whose saving failed, which shows the error itself: the top of the page can be far away. */
@@ -353,9 +335,7 @@ export class BookPage implements OnInit {
     return [...new Set([...book.targets, ...Object.keys(book.languages)])].filter((lang) => lang !== book.baseLanguage);
   });
   /** Languages the person asked for in a form, on top of the ones the book has. */
-  private readonly addExtra = signal<string[]>([]);
   private readonly editExtra = signal<string[]>([]);
-  protected readonly addLanguages = computed(() => [...new Set([...this.languages(), ...this.addExtra()])]);
   protected readonly editLanguages = computed(() => [...new Set([...this.languages(), ...this.editExtra()])]);
   /** The examples of the import note, starting with the language of the book. */
   protected readonly example = computed(() => {
@@ -437,12 +417,12 @@ export class BookPage implements OnInit {
     }
   }
 
-  protected draft(lang: string, editing = false): Draft {
-    return (editing ? this.edited : this.added)()[lang] ?? EMPTY;
+  protected draft(lang: string): Draft {
+    return this.edited()[lang] ?? EMPTY;
   }
 
-  protected setDraft(lang: string, draft: Draft, editing = false) {
-    (editing ? this.edited : this.added).update((drafts) => ({ ...drafts, [lang]: draft }));
+  protected setDraft(lang: string, draft: Draft) {
+    this.edited.update((drafts) => ({ ...drafts, [lang]: draft }));
   }
 
   /** Rounded down, so it only says 100 when nothing is missing. */
@@ -456,28 +436,18 @@ export class BookPage implements OnInit {
     return this.session.languages().filter((language) => language.code !== base && !shown.includes(language.code));
   }
 
-  protected addLanguage(select: HTMLSelectElement, editing = false) {
+  protected addLanguage(select: HTMLSelectElement) {
     const lang = select.value;
     select.value = '';
-    if (lang) (editing ? this.editExtra : this.addExtra).update((langs) => [...langs, lang]);
+    if (lang) this.editExtra.update((langs) => [...langs, lang]);
   }
 
-  protected add(event: Event) {
-    event.preventDefault();
+  protected add(entry: Entry) {
     const book = this.book()!;
-    const written = this.addLanguages().filter((lang) => this.draft(lang).text.trim());
-    const entry = {
-      text: Object.fromEntries([[book.baseLanguage, this.source()], ...written.map((lang) => [lang, this.draft(lang).text])]),
-      automatic: written.filter((lang) => this.draft(lang).automatic),
-    };
-    const form = event.target as HTMLFormElement;
     void this.run(async () => {
       await this.books.addEntries(book.id, [entry]);
-      // Otherwise the field just emptied would show as one the person left empty.
-      form.reset();
+      this.adder()?.reset();
       this.notice.set('');
-      this.source.set('');
-      this.added.set({});
       // The new phrase is at the end.
       await this.load(1);
       if (this.data()!.pages > 1) await this.load(this.data()!.pages);
@@ -510,7 +480,7 @@ export class BookPage implements OnInit {
       const rewritten = source !== phrase.text[book.baseLanguage];
       if (rewritten) await this.books.setText(book.id, phrase.id, book.baseLanguage, source);
       for (const lang of this.editLanguages()) {
-        const { text, automatic } = this.draft(lang, true);
+        const { text, automatic } = this.draft(lang);
         const changed = text.trim() && text.trim() !== phrase.text[lang];
         // What the translator proposed and nobody touched stays without validating.
         if (changed) await this.books.setText(book.id, phrase.id, lang, text, automatic);
@@ -605,6 +575,7 @@ export class BookPage implements OnInit {
         case 'settings':
           await this.books.update(book.id, book.copied ? { phrasesPerPage: Number(data.get('perPage')) } : {
             title: String(data.get('title')),
+            description: String(data.get('description')),
             collection: String(data.get('collection')),
             level: data.get('level') as Level,
           });

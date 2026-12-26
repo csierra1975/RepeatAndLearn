@@ -16,7 +16,7 @@ import { Progress } from '../progress';
       @if (session.course(); as course) {
         <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
       } @else {
-        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">Volver a los libros</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null }">Volver a la biblioteca</a>
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (book(); as current) {
@@ -48,7 +48,7 @@ import { Progress } from '../progress';
               }
             </ul>
           </section>
-          <footer class="book-actions" role="group" aria-label="Este libro">
+          <footer class="book-actions" role="group" aria-label="Estas frases">
             <a class="button" [routerLink]="['/libros', current.id, 'estadisticas']" [queryParams]="query()"><app-icon [path]="icons.stats" />Estadísticas</a>
             @if (!current.standard && !current.copied) { <app-book-market [book]="current" [compact]="true" /> }
             <a class="button" [routerLink]="['/libros', current.id, 'editar']">

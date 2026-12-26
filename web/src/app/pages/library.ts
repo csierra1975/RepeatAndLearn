@@ -67,9 +67,11 @@ import { TodayReview } from '../today-review';
               <li class="course-card">
                 <a class="progress-card" [class]="far.state.id" [routerLink]="['/aprendizajes', course.id]">
                   <span class="row between"><strong class="book-title">{{ course.title }}</strong><span class="badge">{{ far.state.name }}</span></span>
-                  <span>{{ session.languageName(course.language) }} · {{ course.bookIds.length === 1 ? '1 libro' : course.bookIds.length + ' libros' }}</span>
-                  <progress [value]="far.percent" max="100" [attr.aria-label]="far.percent + ' % hecho'"></progress>
-                  <span>{{ far.percent }} % hecho@if (far.booksMastered) { · {{ far.booksMastered }} de {{ course.bookIds.length }} libros superados }</span>
+                  <span>{{ session.languageName(course.language) }} · {{ contents(course) }}</span>
+                  @if (course.bookIds.length) {
+                    <progress [value]="far.percent" max="100" [attr.aria-label]="far.percent + ' % de las frases hecho'"></progress>
+                    <span>{{ far.percent }} % de las frases@if (far.booksMastered) { · {{ far.booksMastered }} de {{ course.bookIds.length }} superadas }</span>
+                  }
                 </a>
                 <a class="button option edit-course" [routerLink]="['/aprendizajes', course.id, 'editar']" tip="Editar"
                   [attr.aria-label]="'Editar ' + course.title"><app-icon [path]="icons.edit" /></a>
@@ -77,25 +79,25 @@ import { TodayReview } from '../today-review';
             }
           </ul>
           @if (!courses().length) {
-            <p class="callout">Todavía no tienes ninguno. Puedes empezar uno con tus libros o con los de situaciones.</p>
+            <p class="callout">Todavía no tienes ninguno. Crea uno y añádele frases, situaciones, actividades o fichas.</p>
           }
         </section>
 
         <section class="row between panel">
           <div>
-            <h2>Libros</h2>
-            <p class="hint">{{ mine.length === 1 ? '1 libro tuyo' : mine.length + ' libros tuyos' }} y {{ situations().length }} de situaciones</p>
-            @if (changed(mine); as total) { <p><span class="badge warn">{{ total === 1 ? '1 libro del market tiene cambios' : total + ' libros del market tienen cambios' }}</span></p> }
+            <h2>Biblioteca</h2>
+            <p class="hint">{{ mine.length === 1 ? '1 lista de frases tuya' : mine.length + ' listas de frases tuyas' }} y {{ situations().length }} situaciones</p>
+            @if (changed(mine); as total) { <p><span class="badge warn">{{ total === 1 ? '1 lista del market tiene cambios' : total + ' listas del market tienen cambios' }}</span></p> }
           </div>
-          <a class="button" routerLink="/libros">Ver todos</a>
+          <a class="button" routerLink="/libros">Ver la biblioteca</a>
         </section>
       }
     </div>
 
     <dialog #first aria-labelledby="first-title" closedby="any">
       <div class="stack">
-        <h2 id="first-title">Ya tienes tu primer libro</h2>
-        <p>Ya puedes crear tu primer aprendizaje con él.</p>
+        <h2 id="first-title">Ya tienes tu primera lista de frases</h2>
+        <p>Ya puedes crear tu primer aprendizaje con ella.</p>
         <div class="row end">
           <button type="button" (click)="first.close()">Ahora no</button>
           <a class="button primary" routerLink="/aprendizajes/nuevo">Crear aprendizaje</a>
@@ -154,6 +156,11 @@ export class LibraryPage {
       return null;
     }
     return { ...last, title: bookName(books.find((book) => book.id === last.bookId)!) };
+  }
+
+  protected contents(course: Course) {
+    const count = course.bookIds.length + course.activityIds.length + course.cardIds.length + (course.items.length ? 1 : 0);
+    return count === 0 ? 'vacío' : count === 1 ? '1 cosa dentro' : `${count} cosas dentro`;
   }
 
   protected changed(books: Book[]) {

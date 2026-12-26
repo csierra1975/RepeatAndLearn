@@ -118,7 +118,7 @@ export class PracticePage implements OnInit {
       return due === 1 ? '1 frase para repasar hoy' : due ? `${due} frases para repasar hoy` : 'Hoy no te toca repasar ninguna frase';
     }
     if (!data?.phrases.length) {
-      return this.book()?.phraseCount ? 'Todavía no hay frases traducidas a este idioma' : 'Este libro no tiene frases';
+      return this.book()?.phraseCount ? 'Todavía no hay frases traducidas a este idioma' : 'Aquí no hay frases';
     }
     if (this.order() === 'random') return `${data.phrases.length} de ${data.total} frases, mezcladas`;
     const first = (data.page - 1) * this.book()!.phrasesPerPage + 1;
@@ -204,8 +204,8 @@ export class PracticePage implements OnInit {
           title: 'Qué frases',
           amount: order === 'random' ? { count: this.count(), total: this.data()?.total ?? 0, set: (event) => this.setCount(event), again: () => this.goTo(1) } : undefined,
           options: [
-            { icon: ICONS.ordered, name: 'En orden', hint: 'Las frases del libro, página a página. La página entera cuenta como un intento en las estadísticas', on: order === 'ordered', press: () => this.setOrder('ordered') },
-            { icon: ICONS.random, name: 'Al azar', hint: 'Frases de todo el libro, mezcladas. Puedes elegir cuántas. Cuentan para tu repaso, pero no como intento de una página', on: order === 'random', more: true, press: () => this.setOrder('random') },
+            { icon: ICONS.ordered, name: 'En orden', hint: 'Las frases, página a página. La página entera cuenta como un intento en las estadísticas', on: order === 'ordered', press: () => this.setOrder('ordered') },
+            { icon: ICONS.random, name: 'Al azar', hint: 'Frases de toda la lista, mezcladas. Puedes elegir cuántas. Cuentan para tu repaso, pero no como intento de una página', on: order === 'random', more: true, press: () => this.setOrder('random') },
             { icon: ICONS.review, name: 'Repaso de hoy' + (due ? ` (${due})` : ''), hint: 'Solo las que hoy te toca volver a decir. Las que salen mal vuelven mañana y las que salen bien, cada vez más tarde', on: order === 'review', press: () => this.setOrder('review') },
           ],
         }),
