@@ -1,6 +1,6 @@
 import { Component, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Activities, ActivitySummary, ReadyActivity } from '../activities';
+import { Activities, ActivitySummary } from '../activities';
 import { Book, Books, CourseDetail, Courses, Session, errorMessage } from '../api';
 import { BookTranslate } from '../book-translate';
 import { bookName, levelName } from '../book-name';
@@ -18,8 +18,6 @@ interface Row {
   /** None for the fichas, which have no level. */
   level: string | null;
   chosen: boolean;
-  /** Adds it first to the person's own, and says with which id. */
-  make?: () => Promise<string>;
   /** A list still in draft, to be opened and finished. */
   draft?: boolean;
   /** A list with nothing in the language of the aprendizaje. */
@@ -29,7 +27,7 @@ interface Row {
 const PARTS: Record<string, { name: string; key: Part; empty: string }> = {
   frases: { name: 'Frases', key: 'bookIds', empty: 'Todavía no tienes ninguna lista de frases. Créala en la biblioteca o añade una del market.' },
   situaciones: { name: 'Situaciones', key: 'bookIds', empty: 'No hay situaciones.' },
-  actividades: { name: 'Actividades', key: 'activityIds', empty: 'No tienes actividades de este idioma. Créala en la biblioteca.' },
+  actividades: { name: 'Actividades', key: 'activityIds', empty: 'No tienes actividades de este idioma en tu Biblioteca. Crea una allí o coge una de las preparadas.' },
   fichas: { name: 'Fichas', key: 'cardIds', empty: 'No hay fichas.' },
   palabras: { name: 'Palabras y expresiones', key: 'items', empty: 'No hay expresiones de este idioma.' },
 };
@@ -146,7 +144,6 @@ export class CourseAddPage implements OnInit {
 
   private readonly lists = signal<Book[]>([]);
   private readonly own = signal<ActivitySummary[]>([]);
-  private readonly ready = signal<ReadyActivity[]>([]);
   private readonly fichas = signal<CardSummary[]>([]);
   private readonly expressions = signal<Expression[]>([]);
   protected readonly level = signal('');
@@ -177,21 +174,12 @@ export class CourseAddPage implements OnInit {
     switch (this.tipo()) {
       case 'actividades': {
         const chosen = new Set(course.activityIds);
-        return [
-          ...this.own()
-            .filter((activity) => activity.language === course.language)
-            .map((activity) => ({
-              id: activity.id, title: activity.title, level: activity.level, chosen: chosen.has(activity.id),
-              detail: `${activity.level} · ${activity.ready} ejercicios`,
-            })),
-          ...this.ready()
-            .filter((activity) => activity.language === course.language)
-            .map((activity) => ({
-              id: activity.name, title: activity.title, level: activity.level, chosen: false,
-              detail: `${activity.level} · ${activity.exercises.length} ejercicios · de RepeatAndLearn`,
-              make: async () => (await this.activities.addReady(activity.name)).id,
-            })),
-        ];
+        return this.own()
+          .filter((activity) => activity.language === course.language)
+          .map((activity) => ({
+            id: activity.id, title: activity.title, level: activity.level, chosen: chosen.has(activity.id),
+            detail: `${activity.level} · ${activity.ready} ejercicios`,
+          }));
       }
       case 'fichas': {
         const chosen = new Set(course.cardIds);
@@ -225,12 +213,9 @@ export class CourseAddPage implements OnInit {
       this.session.course.set(course);
       this.course.set(course);
       switch (this.tipo()) {
-        case 'actividades': {
-          const [own, ready] = await Promise.all([this.activities.list(), this.activities.ready()]);
-          this.own.set(own);
-          this.ready.set(ready);
+        case 'actividades':
+          this.own.set(await this.activities.list());
           break;
-        }
         case 'fichas':
           this.fichas.set(await this.cards.all());
           break;
@@ -263,11 +248,8 @@ export class CourseAddPage implements OnInit {
     const key = this.part().key;
     const save = () =>
       void this.run(async () => {
-        const id = !row.chosen && row.make ? await row.make() : row.id;
         const before = this.course()![key];
-        await this.put(key, row.chosen ? before.filter((one) => one !== id) : [...before, id]);
-        if (row.make) this.ready.update((ready) => ready.filter((activity) => activity.name !== row.id));
-        if (row.make) this.own.set(await this.activities.list());
+        await this.put(key, row.chosen ? before.filter((one) => one !== row.id) : [...before, row.id]);
       });
     if (row.chosen) save();
     else this.warn(row.level, `«${row.title}» es`, save);

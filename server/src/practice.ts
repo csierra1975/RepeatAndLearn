@@ -91,12 +91,11 @@ interface Run {
   signature: string | null;
 }
 
-/** What has been practised of a book, in one aprendizaje or, without one, in all of them. */
+/** What has been practised of a book, wherever it was: it counts in every aprendizaje of the language. */
 export async function statsOf(
   db: Db,
   userId: string,
   book: { id: string; perPage: number },
-  course: string | null,
   today: string,
   dayOf: (date: Date) => string,
 ) {
@@ -112,23 +111,21 @@ export async function statsOf(
   for (let start = 0; start < phrases.length; start += book.perPage) {
     signatures.push(signature(phrases.slice(start, start + book.perPage).map((row) => row.id)));
   }
-  // Each aprendizaje has its own statistics, and within it each direction. Runs from before that have no
-  // aprendizaje count in all of them.
+  // Each direction of each pair of languages has its own.
   const pair = `JOIN users u ON u.id = r.user_id AND u.speak_language = r.speak AND u.learn_language = r.learn
-                WHERE r.user_id = $1 AND r.book_id = $2
-                  AND ($3::uuid IS NULL OR r.course_id IS NULL OR r.course_id = $3)`;
+                WHERE r.user_id = $1 AND r.book_id = $2`;
   const { rows: attempts } = await db.query(
     `SELECT r.id AS "runId", r.page, r.signature, r.finished_at AS date, r.started_at AS started,
        r.score, r.good, r.total, r.pauses, r.mastered
      FROM practice_runs r ${pair} AND r.completed ORDER BY r.started_at`,
-    [userId, book.id, course],
+    [userId, book.id],
   );
   const { rows: marks } = await db.query(
     `SELECT r.id AS "runId", x.phrase_id::int AS "phraseId", r.started_at AS date, x.score, x.missing, x.paused, x.peeked
      FROM practice_runs r JOIN phrase_results x ON x.run_id = r.id ${pair} ORDER BY r.started_at`,
-    [userId, book.id, course],
+    [userId, book.id],
   );
-  const { rows: listens } = await db.query(`SELECT r.page, r.signature FROM page_listens r ${pair}`, [userId, book.id, course]);
+  const { rows: listens } = await db.query(`SELECT r.page, r.signature FROM page_listens r ${pair}`, [userId, book.id]);
   return bookStats({
     phrases,
     perPage: book.perPage,
@@ -409,10 +406,10 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
     },
     async (request) => {
       const book = await ownedBook(request.userId, request.params.id);
-      const course = request.query.course === undefined ? null : await ownCourse(request.userId, request.query.course);
+      if (request.query.course !== undefined) await ownCourse(request.userId, request.query.course);
       const today = localDay(request.query.day);
       const dayOf = dayFormat(request.query.zone ?? 'UTC');
-      return statsOf(db, request.userId, book, course, today, dayOf);
+      return statsOf(db, request.userId, book, today, dayOf);
     },
   );
 }
