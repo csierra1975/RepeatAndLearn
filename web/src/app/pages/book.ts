@@ -31,7 +31,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
   template: `
     <div class="page">
       <nav class="row between">
-        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard ? 'situaciones' : null, idioma: session.libraryQuery(session.libraryLanguage(idioma())) }">Volver a la biblioteca</a>
+        <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard || book()?.asSituation ? 'situaciones' : null, idioma: session.libraryQuery(session.libraryLanguage(idioma())) }">Volver a la biblioteca</a>
         @if (book(); as current) {
           <div class="row">
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }

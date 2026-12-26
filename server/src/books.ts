@@ -44,10 +44,12 @@ interface Book {
   standard: boolean;
   /** Taken from the market: the person has it, but cannot change its phrases. */
   copied: boolean;
+  /** One's own that is a situation and not just a list. */
+  asSituation: boolean;
 }
 
 const BOOK_COLUMNS = `b.id, b.collection, b.title, b.description, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
-  b.closed, b.targets, b.owner_id IS NULL AS standard, b.copied`;
+  b.closed, b.targets, b.owner_id IS NULL AS standard, b.copied, b.as_situation AS "asSituation"`;
 export const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 
 const nameSchema = { type: 'string', maxLength: MAX_NAME_LENGTH } as const;
@@ -116,7 +118,7 @@ export async function needRoom(tx: Tx, userId: string) {
   }
 }
 
-type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied' | 'description'> & { closed?: boolean; targets?: string[]; description?: string };
+type NewBook = Omit<Book, 'id' | 'closed' | 'targets' | 'standard' | 'copied' | 'asSituation' | 'description'> & { asSituation?: boolean; closed?: boolean; targets?: string[]; description?: string };
 
 async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> {
   const targets = [...new Set(book.targets ?? [])].filter((lang) => lang !== book.baseLanguage);
@@ -125,10 +127,10 @@ async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> 
   }
   await needRoom(tx, userId);
   const { rows } = await tx.query(
-    `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets, description)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING ${BOOK_COLUMNS}`,
+    `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets, description, as_situation)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING ${BOOK_COLUMNS}`,
     [userId, await collectionName(tx, userId, book.collection), book.title, book.level, book.baseLanguage,
-      book.phrasesPerPage, book.closed ?? true, targets, book.description ?? ''],
+      book.phrasesPerPage, book.closed ?? true, targets, book.description ?? '', book.asSituation ?? false],
   );
   return rows[0];
 }
@@ -348,6 +350,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       entries?: Entry[];
       languages?: string[];
       draft?: boolean;
+    situation?: boolean;
     };
   }>(
     '/api/books',
@@ -369,12 +372,13 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
             entries: entriesSchema,
             languages: targetsSchema,
             draft: { type: 'boolean' },
+            situation: { type: 'boolean' },
           },
         },
       },
     },
     async (request, reply) => {
-      const { level = 'principiante', baseLanguage, phrasesPerPage = 25, draft = false } = request.body;
+      const { level = 'principiante', baseLanguage, phrasesPerPage = 25, draft = false, situation: asSituation = false } = request.body;
       const title = cleanText(request.body.title ?? '');
       const collection = request.body.collection ?? '';
       const phrases = typed(baseLanguage, request.body.phrases, request.body.entries);
@@ -387,7 +391,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       if (description) await filter.checkText([baseLanguage, 'es'], `${title}\n${description}`);
       const result = await transaction(db, async (tx) => {
         const book = await insertBook(tx, request.userId, {
-          collection, title, description, level, baseLanguage, phrasesPerPage, closed: !draft, targets: request.body.languages,
+          collection, title, description, level, baseLanguage, phrasesPerPage, closed: !draft, targets: request.body.languages, asSituation,
         });
         return { bookId: book.id, ...(await addPhrases(tx, book, phrases)) };
       });

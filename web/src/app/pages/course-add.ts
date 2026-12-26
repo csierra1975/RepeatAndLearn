@@ -228,10 +228,13 @@ export class CourseAddPage implements OnInit {
           break;
         }
         case 'situaciones':
-          this.lists.set((await this.books.situations()).filter((book) => book.added));
+          {
+          const [standard, own] = await Promise.all([this.books.situations(), this.books.list()]);
+          this.lists.set([...own.filter((book) => book.asSituation), ...standard.filter((book) => book.added)]);
+        }
           break;
         default:
-          this.lists.set(await this.books.list());
+          this.lists.set((await this.books.list()).filter((book) => !book.asSituation));
       }
     });
   }

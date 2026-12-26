@@ -12,7 +12,7 @@ import { ICONS, Icon } from './icon';
 
     <dialog #dialogElement closedby="any" aria-labelledby="delete-title">
       <div class="stack">
-        <h2 id="delete-title">{{ book().copied ? '¿Quitar esta lista?' : '¿Borrar esta lista?' }}</h2>
+        <h2 id="delete-title">{{ book().copied ? '¿Quitar' : '¿Borrar' }} esta {{ book().asSituation ? 'situación' : 'lista' }}?</h2>
         <p>Se borran sus {{ book().phraseCount }} frases y tu progreso en ellas, también de tus aprendizajes. No se puede deshacer.</p>
         @if (book().copied) { <p class="hint">Mientras siga en el market, puedes volver a añadirla.</p> }
         @else if (book().published) { <p class="hint">Está en el market: desaparecerá de allí con sus reseñas. Quien la haya añadido la conserva. Si solo quieres que no se vea, despublícala.</p> }

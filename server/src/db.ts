@@ -541,6 +541,8 @@ CREATE TABLE IF NOT EXISTS activity_reports (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, market_id)
 );
+-- A list its owner made as a situation: it works like any list, and goes with the situations.
+ALTER TABLE books ADD COLUMN IF NOT EXISTS as_situation boolean NOT NULL DEFAULT false;
 `;
 
 export type Db = pg.Pool;

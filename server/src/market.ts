@@ -387,8 +387,8 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     },
     async (request) => {
       const { title, description } = checkDetails(request.body);
-      const { kind } = request.body;
       const own = await ownBook(db, request.userId, request.params.id);
+      const kind = own.asSituation ? 'situacion' : request.body.kind;
       await needCanPublish(db, request.userId);
       await checkTexts(request.userId, own.baseLanguage, title, description);
       await transaction(db, async (tx) => {
@@ -462,10 +462,10 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
       if (market.author_id === request.userId) throw new AppError(400, 'Estas frases son tuyas: ya las tienes en tu biblioteca.');
       await needRoom(tx, request.userId);
       const { rows: made } = await tx.query(
-        `INSERT INTO books (owner_id, collection, title, level, base_language, phrases_per_page, targets, copied, market_id, market_version)
-         VALUES ($1, $2, $3, $4, $5, 25, $6, true, $7, $8) ON CONFLICT (market_id, owner_id) DO NOTHING RETURNING id`,
+        `INSERT INTO books (owner_id, collection, title, level, base_language, phrases_per_page, targets, copied, market_id, market_version, as_situation)
+         VALUES ($1, $2, $3, $4, $5, 25, $6, true, $7, $8, $9) ON CONFLICT (market_id, owner_id) DO NOTHING RETURNING id`,
         [request.userId, COPIES, market.title, market.level, market.base_language,
-          complete(market.languages, market.phrase_count, market.base_language), market.id, market.version],
+          complete(market.languages, market.phrase_count, market.base_language), market.id, market.version, market.kind === 'situacion'],
       );
       if (!made[0]) throw new AppError(409, 'Ya tienes estas frases.');
       await writeCopy(tx, made[0].id, market.base_language, market.content);

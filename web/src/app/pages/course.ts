@@ -207,8 +207,8 @@ export class CoursePage implements OnInit {
   protected readonly course = signal<CourseDetail | null>(null);
   protected readonly today = signal<{ review: StudyCard[]; fresh: StudyCard[] } | null>(null);
   protected readonly bookParts = computed(() => [
-    { id: 'frases', name: 'Frases', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => !book.standard) },
-    { id: 'situaciones', name: 'Situaciones', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => book.standard) },
+    { id: 'frases', name: 'Frases', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => !book.standard && !book.asSituation) },
+    { id: 'situaciones', name: 'Situaciones', empty: 'Todavía no hay ninguna.', books: this.books().filter((book) => book.standard || book.asSituation) },
   ]);
   /** The expressions, gathered by kind and level. */
   protected readonly packs = computed(() => {

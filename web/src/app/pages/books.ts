@@ -21,18 +21,34 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
       @if (!market()) {
         @if (current() === 'actividades') { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
         @else if (current() === 'mios') { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
+        @else if (current() === 'situaciones') { <a class="button primary start" routerLink="/libros/nuevo" [queryParams]="{ tipo: 'situacion' }" queryParamsHandling="merge">Crear una situación</a> }
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
-        <app-market-list [language]="language()" />
+        <app-market-list kind="personalizado" [language]="language()" />
       } @else if (current() === 'actividades') {
         <app-activity-list [market]="market()" [language]="language()" />
       } @else if (current() === 'situaciones') {
         @if (situations(); as all) {
-          @if (!market() && !shownSituations().length) {
-            <p class="hint">Todavía no tienes situaciones. Añade las que quieras desde <a routerLink="/libros" [queryParams]="{ ver: 'situaciones', de: 'market' }" queryParamsHandling="merge">Market</a>.</p>
+          @if (!market() && !shownSituations().length && !ownSituations().length) {
+            <p class="hint">Todavía no tienes situaciones. Crea la tuya o añade las que quieras desde <a routerLink="/libros" [queryParams]="{ ver: 'situaciones', de: 'market' }" queryParamsHandling="merge">Market</a>.</p>
           }
           <ul class="books">
+            @if (!market()) {
+              @for (book of ownSituations(); track book.id) {
+                <li>
+                  <a class="progress-card" [class.draft]="!book.closed" [routerLink]="['/libros', book.id, book.closed && !book.hasUpdate ? 'elegir' : 'editar']" [queryParams]="{ idioma: language() }">
+                    <span class="badges"><span class="badge">{{ book.closed ? levelName(book.level) : 'borrador' }}</span>
+                      @if (book.copied) { <span class="badge">del market</span> }
+                      @if (book.published && !book.copied) { <span class="badge good">Publicada</span> }
+                      @if (book.hasUpdate) { <span class="badge warn">Hay cambios</span> }</span>
+                    <strong class="book-title">{{ book.title }}</strong>
+                    @if (book.description) { <span class="hint">{{ book.description }}</span> }
+                    <span>{{ summary(book) }}</span>
+                  </a>
+                </li>
+              }
+            }
             @for (book of shownSituations(); track book.id) {
               <li [class.takeable]="!market()">
                 @if (market()) {
@@ -54,9 +70,15 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
               </li>
             }
           </ul>
+          @if (market()) {
+            <section class="stack" aria-labelledby="people-title">
+              <h2 id="people-title">De otras personas</h2>
+              <app-market-list kind="situacion" [language]="language()" />
+            </section>
+          }
         }
       } @else if (books(); as mine) {
-        @if (!mine.length) {
+        @if (!own().length && !copies().length) {
           <p class="hint">Crea tu primera lista con las frases que quieras aprender, una a una o desde un fichero, o añade una del market.</p>
         }
         @if (own().length) {
@@ -123,8 +145,9 @@ export class BooksPage {
   protected readonly error = signal('');
   protected readonly name = bookName;
   protected readonly levelName = levelName;
-  protected readonly own = computed(() => (this.books() ?? []).filter((book) => !book.copied));
-  protected readonly copies = computed(() => (this.books() ?? []).filter((book) => book.copied));
+  protected readonly own = computed(() => (this.books() ?? []).filter((book) => !book.copied && !book.asSituation));
+  protected readonly copies = computed(() => (this.books() ?? []).filter((book) => book.copied && !book.asSituation));
+  protected readonly ownSituations = computed(() => (this.books() ?? []).filter((book) => book.asSituation));
   /** The server sends books ordered by collection and number, so grouping keeps that order. */
   protected readonly collections = computed(() => {
     const groups = new Map<string, Book[]>();
