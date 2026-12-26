@@ -154,6 +154,22 @@ npm run restore -- backups/repeat-FECHA.dump.gpg    # la sustituye por una copia
 
 La copia incluye cuentas, libros y progreso. Se cifra con `BACKUP_PASSPHRASE` (en `.env`), que hay que guardar también en otro sitio. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
 
+## Empezar de cero
+
+Deja todas las cuentas como recién creadas. Con la aplicación parada y la base de datos en marcha:
+
+```sh
+npm run backup    # por si quieres volver atrás
+npm run reset     # enseña lo que va a borrar y no borra nada hasta que escribas BORRAR
+```
+
+- **Borra**, de todas las personas: aprendizajes, listas de frases, situaciones, actividades y fichas de su Biblioteca, lo que hayan publicado en el market con sus reseñas y denuncias, y todo el progreso, los repasos y «Mi cuaderno».
+- **Conserva** las cuentas (contraseña, nick, idiomas, ajustes, permisos y asistentes conectados), las situaciones, actividades y fichas que trae la aplicación, y el registro de la administración.
+
+No es una migración: solo se ejecuta cuando lo lanzas tú. Las tablas se ponen al día solas al arrancar la aplicación, y también al lanzar este comando.
+
+Quien añada una tabla con datos de las personas tiene que decir en `server/src/reset.ts` si se borra o se queda; si no, falla una prueba.
+
 ## Pruebas
 
 Las voces son es_ES-davefx, en_GB-cori, de_DE-thorsten y fr_FR-siwis. Sus licencias (CC0 o CC BY 4.0) permiten usarlas citándolas, y están en la página de créditos; si cambias de voz, cambia también esa página.
