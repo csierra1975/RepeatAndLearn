@@ -224,7 +224,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
         body: {
           type: 'object',
           additionalProperties: false,
-          properties: { title: titleSchema, level: levelSchema, bookIds: bookIdsSchema, activityIds: cardIdsSchema, cardIds: cardIdsSchema, items: itemsSchema },
+          properties: { title: titleSchema, level: levelSchema, bookIds: bookIdsSchema, activityIds: bookIdsSchema, cardIds: cardIdsSchema, items: itemsSchema },
         },
       },
     },

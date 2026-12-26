@@ -141,8 +141,11 @@ export class PhraseAdder {
     }
   }
 
+  private form?: HTMLFormElement;
+
   protected save(event: Event) {
     event.preventDefault();
+    this.form = event.target as HTMLFormElement;
     const done = this.done();
     this.added.emit({
       text: Object.fromEntries([[this.from(), this.source()], ...done.map((one) => [one.lang, one.text])]),
@@ -151,8 +154,9 @@ export class PhraseAdder {
   }
 
   /** Empty again, once the phrase has been saved. */
-  reset(form?: HTMLFormElement) {
-    form?.reset();
+  reset() {
+    // Otherwise the field just emptied would show as one the person left empty.
+    this.form?.reset();
     this.source.set('');
     this.done.set([]);
     this.open.set(null);
