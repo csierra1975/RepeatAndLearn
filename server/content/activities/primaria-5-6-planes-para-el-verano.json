@@ -1,0 +1,323 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Planes para el verano",
+  "subtitle": "Primaria, 5.º y 6.º: piscina, campamento, viajes…",
+  "description": "Siete ejercicios para contar en inglés lo que vas a hacer en vacaciones.",
+  "level": "A2",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Cosas de verano",
+      "about": "Practicas planes de vacaciones.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "build",
+          "a sandcastle"
+        ],
+        [
+          "go",
+          "camping"
+        ],
+        [
+          "ride",
+          "my bike"
+        ],
+        [
+          "eat",
+          "ice cream"
+        ],
+        [
+          "send",
+          "a postcard"
+        ],
+        [
+          "visit",
+          "my grandparents"
+        ]
+      ],
+      "why": "«Sandcastle» es un castillo de arena."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Qué meto en la maleta?",
+      "about": "Practicas palabras de viaje.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "For the beach": [
+          "a towel",
+          "sun cream",
+          "a bucket"
+        ],
+        "For the mountains": [
+          "a tent",
+          "walking boots",
+          "a map"
+        ]
+      },
+      "speak": true,
+      "why": "«Bucket» es un cubo y «tent», una tienda de campaña."
+    },
+    {
+      "type": "elegir",
+      "title": "Voy a…",
+      "about": "Practicas «going to».",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I'm going ___ swim every day.",
+          "options": [
+            "for",
+            "at",
+            "to"
+          ],
+          "answer": "to",
+          "why": "Siempre «going to»."
+        },
+        {
+          "text": "My cousins ___ going to visit us.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "why": "Son varios: «are»."
+        },
+        {
+          "text": "We're not going to ___ at home.",
+          "options": [
+            "stay",
+            "staying",
+            "stays"
+          ],
+          "answer": "stay",
+          "why": "Detrás de «going to», el verbo no cambia."
+        },
+        {
+          "text": "___ you going to learn to surf?",
+          "options": [
+            "Is",
+            "Are",
+            "Do"
+          ],
+          "answer": "Are",
+          "why": "Con «you»: «are»."
+        },
+        {
+          "text": "She's going to travel ___ plane.",
+          "options": [
+            "in",
+            "on",
+            "by"
+          ],
+          "answer": "by",
+          "why": "«By plane» es «en avión»."
+        }
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "type": "huecos",
+      "title": "El campamento",
+      "about": "Practicas a completar un texto sobre planes.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "In July I'm going to a summer ___ in the mountains. We're going to ___ in tents and cook our own ___. We're not going to ___ our phones! On the last night we're going to have a big ___ with music.",
+          "answers": [
+            "camp",
+            "sleep",
+            "food",
+            "use",
+            "party"
+          ],
+          "why": "«Summer camp» es un campamento de verano."
+        }
+      ],
+      "bank": [
+        "camp",
+        "sleep",
+        "food",
+        "use",
+        "party"
+      ],
+      "extra": [
+        "eating",
+        "snow"
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Voy a aprender a bucear.",
+          "answer": [
+            "I'm",
+            "going to",
+            "learn",
+            "to dive"
+          ],
+          "end": ".",
+          "extra": [
+            "learning"
+          ],
+          "why": "Detrás de «going to», el verbo no cambia."
+        },
+        {
+          "hint": "¿Qué vas a hacer mañana?",
+          "answer": [
+            "What",
+            "are",
+            "you",
+            "going to",
+            "do tomorrow"
+          ],
+          "end": "?",
+          "extra": [
+            "is"
+          ],
+          "why": "Con «you»: «are»."
+        },
+        {
+          "hint": "No vamos a ir en coche.",
+          "answer": [
+            "We",
+            "aren't",
+            "going to",
+            "go",
+            "by car"
+          ],
+          "end": ".",
+          "extra": [
+            "isn't"
+          ],
+          "why": "Con «we»: «aren't»."
+        },
+        {
+          "hint": "Él va a escribir un diario.",
+          "answer": [
+            "He",
+            "is",
+            "going to",
+            "write",
+            "a diary"
+          ],
+          "end": ".",
+          "extra": [
+            "writes"
+          ],
+          "why": "Un diario es «a diary»."
+        }
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "type": "comprender",
+      "title": "El plan de Hugo",
+      "about": "Practicas a buscar información en un texto.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Hi Emma! Only five days until the holidays! First, I'm going to stay with my grandma for a week. She lives next to a lake and she's going to teach me to fish. Then my family is going to travel to Portugal by train. We're going to sleep on the train! My little sister is very excited because she's going to see the sea for the first time. What are you going to do? Write soon! Hugo",
+      "items": [
+        {
+          "question": "Where is Hugo going to go first?",
+          "options": [
+            "To Portugal",
+            "To the sea",
+            "To his grandma's house"
+          ],
+          "answer": "To his grandma's house",
+          "why": "«First, I'm going to stay with my grandma»."
+        },
+        {
+          "question": "What is he going to learn?",
+          "options": [
+            "To drive a train",
+            "To fish",
+            "To swim"
+          ],
+          "answer": "To fish",
+          "why": "«She's going to teach me to fish»."
+        },
+        {
+          "question": "How are they going to travel to Portugal?",
+          "options": [
+            "By train",
+            "By plane",
+            "By car"
+          ],
+          "answer": "By train",
+          "why": "«By train», y van a dormir en él."
+        },
+        {
+          "question": "Why is his sister excited?",
+          "options": [
+            "She has never seen the sea.",
+            "She loves trains.",
+            "It is her birthday."
+          ],
+          "answer": "She has never seen the sea.",
+          "why": "«For the first time»: por primera vez."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Qué vas a hacer?",
+      "about": "Practicas a contar tus planes.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hooray, holidays! Where are you going to go?"
+        },
+        {
+          "you": "I'm going to go to the beach.",
+          "ask": "Di que vas a ir a la playa.",
+          "must": [
+            "going to go",
+            "beach"
+          ]
+        },
+        {
+          "app": "Who are you going to go with?"
+        },
+        {
+          "you": "I'm going to go with my family.",
+          "ask": "Di que vas a ir con tu familia.",
+          "must": [
+            "with my family"
+          ]
+        },
+        {
+          "app": "What are you going to do there?"
+        },
+        {
+          "you": "I'm going to swim and play.",
+          "ask": "Di que vas a nadar y a jugar.",
+          "must": [
+            "swim",
+            "play"
+          ]
+        },
+        {
+          "app": "Have fun! Are you going to send me a postcard?"
+        },
+        {
+          "you": "Yes, of course!",
+          "ask": "Di que sí, por supuesto.",
+          "must": [
+            "of course"
+          ]
+        }
+      ],
+      "grammar": "going-to"
+    }
+  ]
+}

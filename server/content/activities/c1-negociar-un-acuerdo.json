@@ -1,0 +1,546 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Negociar un acuerdo",
+  "subtitle": "Ceder sin perder y pedir sin imponer",
+  "description": "Doce ejercicios para plantear condiciones, suavizar una negativa y cerrar un trato.",
+  "level": "C1",
+  "language": "en",
+  "color": "grafito",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "El idioma del trato",
+      "about": "Practicas combinaciones propias de una negociación.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "reach",
+          "a compromise"
+        ],
+        [
+          "break",
+          "the deadlock"
+        ],
+        [
+          "drive",
+          "a hard bargain"
+        ],
+        [
+          "call",
+          "their bluff"
+        ],
+        [
+          "lower",
+          "your expectations"
+        ],
+        [
+          "sign",
+          "on the dotted line"
+        ]
+      ],
+      "why": "«Compromise» es un acuerdo en el que ambos ceden; un compromiso, «commitment»."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Firme o flexible?",
+      "about": "Practicas a reconocer la intención de cada frase.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Cierra la puerta": [
+          "That's out of the question",
+          "This is our final offer",
+          "We're not prepared to accept"
+        ],
+        "Deja margen": [
+          "We might be willing to",
+          "There's some room for manoeuvre",
+          "I'd be open to"
+        ],
+        "Gana tiempo": [
+          "Let me get back to you",
+          "I'll have to run it by my boss",
+          "I'd need to sleep on it"
+        ]
+      },
+      "speak": true,
+      "why": "«Run it by someone» es consultarlo con alguien."
+    },
+    {
+      "type": "elegir",
+      "title": "Como si…",
+      "about": "Practicas los usos del pasado para hablar de algo irreal.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "It's time we ___ about money.",
+          "options": [
+            "talked",
+            "have talked",
+            "talk"
+          ],
+          "answer": "talked",
+          "why": "«It's time we» lleva pasado."
+        },
+        {
+          "text": "I'd rather you ___ anyone yet.",
+          "options": [
+            "don't tell",
+            "didn't tell",
+            "not tell"
+          ],
+          "answer": "didn't tell",
+          "why": "«I'd rather you» lleva pasado, aunque hable de ahora."
+        },
+        {
+          "text": "Suppose they ___ no. What then?",
+          "options": [
+            "had say",
+            "said",
+            "saying"
+          ],
+          "answer": "said",
+          "why": "«Suppose» y pasado: una hipótesis."
+        },
+        {
+          "text": "He talks as though he ___ the company.",
+          "options": [
+            "owned",
+            "is owning",
+            "own"
+          ],
+          "answer": "owned",
+          "why": "No es suya: pasado."
+        },
+        {
+          "text": "If only we ___ about the clause before we signed!",
+          "options": [
+            "knew",
+            "had known",
+            "would know"
+          ],
+          "answer": "had known",
+          "why": "Lamento sobre el pasado: past perfect."
+        }
+      ],
+      "grammar": "unreal-past"
+    },
+    {
+      "type": "huecos",
+      "title": "Antes de sentarse a la mesa",
+      "about": "Practicas a completar un texto de consejos.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Before you negotiate, decide what you are prepared to give ___. Never accept the first offer, ___ tempting it may be. If talks reach a standstill, suggest a break rather ___ raising your voice. And always leave the other side some ___ to save face: you may have to ___ with them again.",
+          "answers": [
+            "up",
+            "however",
+            "than",
+            "room",
+            "deal"
+          ],
+          "why": "«However tempting» es «por tentador que sea»."
+        }
+      ],
+      "bank": [
+        "up",
+        "however",
+        "than",
+        "room",
+        "deal"
+      ],
+      "extra": [
+        "whatever",
+        "treat"
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Una sola palabra",
+      "about": "Practicas las palabras pequeñas del lenguaje formal.",
+      "instruction": "Escribe una sola palabra en cada hueco. Si hay un verbo entre paréntesis, ponlo en la forma correcta.",
+      "items": [
+        {
+          "text": "I'd sooner we ___ (settle) this today.",
+          "answers": [
+            [
+              "settled"
+            ]
+          ],
+          "why": "«I'd sooner we» funciona como «I'd rather we»."
+        },
+        {
+          "text": "We will lower the price, provided ___ you order before June.",
+          "answers": [
+            [
+              "that"
+            ]
+          ],
+          "why": "«Provided that» es «siempre que»."
+        },
+        {
+          "text": "Were we ___ agree, when could you deliver?",
+          "answers": [
+            [
+              "to"
+            ]
+          ],
+          "why": "«Were we to» es una hipótesis muy cortés."
+        },
+        {
+          "text": "___ it not been for your patience, we would have failed.",
+          "answers": [
+            [
+              "Had"
+            ]
+          ],
+          "why": "«Had it not been for» es «de no haber sido por»."
+        },
+        {
+          "text": "It's high time they ___ (make) up their minds.",
+          "answers": [
+            [
+              "made"
+            ]
+          ],
+          "why": "«It's high time» y pasado."
+        }
+      ],
+      "grammar": "unreal-past"
+    },
+    {
+      "type": "comprender",
+      "title": "El precio de una alfombra",
+      "about": "Practicas a interpretar lo que hace cada parte.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "My grandfather sold carpets for fifty years and claimed never to have told a lie. He merely, as he put it, let people finish their own sentences.\n\nA customer would ask the price. He would name it, and then he would say nothing at all. The silence was not hostile; he might straighten a pile of rugs or pour tea. But almost everyone, faced with that silence, began to negotiate against themselves. 'I suppose it is handmade,' they would say. 'I suppose we could skip the lamp.'\n\nThe only person who ever beat him was a small woman in a green hat. He named his price; she nodded, sat down, and took out her knitting. Forty minutes later he had sold her the carpet for half of it and thrown in a cushion. He married her the following spring, and for the rest of his life he maintained that he had got the better deal.",
+      "items": [
+        {
+          "question": "What was the grandfather's technique?",
+          "options": [
+            "Lying about the quality",
+            "Offering discounts",
+            "Staying silent"
+          ],
+          "answer": "Staying silent",
+          "why": "«He would say nothing at all»."
+        },
+        {
+          "question": "What did customers usually do?",
+          "options": [
+            "They got angry.",
+            "They talked themselves into buying.",
+            "They walked away."
+          ],
+          "answer": "They talked themselves into buying.",
+          "why": "«Negotiate against themselves»."
+        },
+        {
+          "question": "How did the woman win?",
+          "options": [
+            "She found a fault in the carpet.",
+            "She offered cash.",
+            "She used his own method."
+          ],
+          "answer": "She used his own method.",
+          "why": "Se sentó a hacer punto, en silencio."
+        },
+        {
+          "question": "What is the final joke?",
+          "options": [
+            "The carpet was worthless.",
+            "She never paid.",
+            "He gained a wife from the deal."
+          ],
+          "answer": "He gained a wife from the deal.",
+          "why": "Salió ganando: se casó con ella."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Una llamada de última hora",
+      "about": "Practicas a captar condiciones y concesiones.",
+      "instruction": "Escucha el texto y contesta. Al terminar podrás leerlo.",
+      "text": "Look, I'll be frank. If it were up to me, we'd have signed on Monday. But the board won't go above eighty thousand, and there's nothing I can do about that. What I can do is pay you in thirty days instead of ninety, and I could probably stretch to a two-year contract. I'd appreciate it if you kept that last part to yourself until I've cleared it. Have a think, and let's speak before the weekend.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What can the speaker not change?",
+          "options": [
+            "The length of the contract",
+            "The maximum price",
+            "The payment date"
+          ],
+          "answer": "The maximum price",
+          "why": "«The board won't go above eighty thousand»."
+        },
+        {
+          "question": "What does the speaker offer instead of more money?",
+          "options": [
+            "Faster payment",
+            "A bigger order",
+            "A free trial"
+          ],
+          "answer": "Faster payment",
+          "why": "Pago a 30 días en vez de a 90."
+        },
+        {
+          "question": "What should the listener keep secret?",
+          "options": [
+            "The possible two-year contract",
+            "The payment terms",
+            "The price"
+          ],
+          "answer": "The possible two-year contract",
+          "why": "«That last part»: aún no está autorizado."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Tira y afloja",
+      "about": "Practicas el oído con frases de negociación.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I'm sure we can meet halfway.",
+          "why": "«Meet halfway» es ceder cada uno un poco."
+        },
+        {
+          "text": "We'd rather you didn't mention the price.",
+          "why": "«We'd rather you» y pasado."
+        },
+        {
+          "text": "Let us not lose sight of the bigger picture.",
+          "why": "«The bigger picture» es la visión de conjunto."
+        },
+        {
+          "text": "That's as far as I'm prepared to go.",
+          "why": "Es una forma firme de decir que no se cede más."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Cláusulas defectuosas",
+      "about": "Practicas errores de nivel alto.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "I'd rather you don't tell them.",
+          "wrong": "don't",
+          "answers": [
+            "didn't"
+          ],
+          "why": "Detrás de «I'd rather you», pasado."
+        },
+        {
+          "text": "We insist in getting a written guarantee.",
+          "wrong": "in",
+          "answers": [
+            "on",
+            "upon"
+          ],
+          "why": "«Insist on»."
+        },
+        {
+          "text": "They offered to lower the price, what surprised us.",
+          "wrong": "what",
+          "answers": [
+            "which"
+          ],
+          "why": "«Which» recoge toda la frase anterior."
+        },
+        {
+          "text": "However it is expensive, we will buy it.",
+          "wrong": "However",
+          "answers": [
+            "Although",
+            "Though",
+            "Even though",
+            "While"
+          ],
+          "why": "«However» no une así dos frases; «although», sí."
+        }
+      ],
+      "grammar": "unreal-past"
+    },
+    {
+      "type": "transformar",
+      "title": "Hipótesis con tacto",
+      "about": "Practicas el pasado irreal.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "You should make a decision now.",
+          "key": "TIME",
+          "words": [
+            3,
+            4
+          ],
+          "text": "It's ___ a decision.",
+          "answers": [
+            "time you made",
+            "high time you made",
+            "about time you made"
+          ]
+        },
+        {
+          "from": "Please don't smoke in here.",
+          "key": "RATHER",
+          "words": [
+            4,
+            5
+          ],
+          "text": "I'd ___ in here.",
+          "answers": [
+            "rather you didn't smoke",
+            "rather you did not smoke"
+          ]
+        },
+        {
+          "from": "If you accepted, we could start in May.",
+          "key": "WERE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "___ accept, we could start in May.",
+          "answers": [
+            "Were you to"
+          ],
+          "why": "Forma culta de «if you accepted»."
+        },
+        {
+          "from": "We didn't read the contract, and now we regret it.",
+          "key": "WISH",
+          "words": [
+            3,
+            4
+          ],
+          "text": "We ___ the contract.",
+          "answers": [
+            "wish we had read",
+            "wish we'd read"
+          ]
+        }
+      ],
+      "grammar": "unreal-past"
+    },
+    {
+      "type": "transformar",
+      "title": "Pon tus condiciones",
+      "about": "Practicas estructuras para negociar.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "We'll sign, but only if you guarantee the delivery date.",
+          "key": "CONDITION",
+          "words": [
+            3,
+            4
+          ],
+          "text": "We'll sign ___ you guarantee the delivery date.",
+          "answers": [
+            "on condition that",
+            "on the condition that"
+          ]
+        },
+        {
+          "from": "The price is not negotiable.",
+          "key": "ROOM",
+          "words": [
+            3,
+            3
+          ],
+          "text": "There is ___ negotiation on the price.",
+          "answers": [
+            "no room for",
+            "little room for"
+          ],
+          "why": "«No room for» es «sin margen para»."
+        },
+        {
+          "from": "Finally, both sides gave way a little.",
+          "key": "COMPROMISE",
+          "words": [
+            2,
+            2
+          ],
+          "text": "In the end, a ___ reached.",
+          "answers": [
+            "compromise was"
+          ]
+        },
+        {
+          "from": "Whatever they offer, don't sign today.",
+          "key": "MATTER",
+          "words": [
+            3,
+            4
+          ],
+          "text": "Don't sign today, ___ they offer.",
+          "answers": [
+            "no matter what",
+            "no matter how much"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Cierra el trato",
+      "about": "Practicas una negociación en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "We'd like a twenty per cent discount."
+        },
+        {
+          "you": "I'm afraid that's out of the question, but we could offer ten.",
+          "ask": "Di que, sintiéndolo mucho, eso es imposible, pero que podríais ofrecer un diez. Usa «out of the question».",
+          "must": [
+            "out of the question",
+            "offer"
+          ]
+        },
+        {
+          "app": "Ten is rather low, to be honest."
+        },
+        {
+          "you": "We might be willing to go further if you ordered more.",
+          "ask": "Di que quizá estaríais dispuestos a ir más allá si pidieran más. Usa «willing».",
+          "must": [
+            "willing",
+            "if you ordered more"
+          ]
+        },
+        {
+          "app": "How many units are we talking about?"
+        },
+        {
+          "you": "Let's say five hundred, provided that you pay in advance.",
+          "ask": "Propón quinientas, siempre que paguen por adelantado. Usa «provided».",
+          "must": [
+            "provided",
+            "in advance"
+          ]
+        },
+        {
+          "app": "I'd need to speak to my boss."
+        },
+        {
+          "you": "Of course. I'd rather you told me before Friday.",
+          "ask": "Di que por supuesto, pero que preferirías que te lo dijera antes del viernes. Usa «I'd rather».",
+          "must": [
+            "rather",
+            "before Friday"
+          ]
+        }
+      ],
+      "grammar": "unreal-past"
+    }
+  ]
+}

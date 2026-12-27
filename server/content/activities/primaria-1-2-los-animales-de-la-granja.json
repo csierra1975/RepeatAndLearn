@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Los animales de la granja",
+  "subtitle": "Primaria, 1.º y 2.º: vaca, cerdo, pato…",
+  "description": "Cinco ejercicios muy cortos para conocer a los animales de la granja. Mejor con una persona mayor al lado.",
+  "level": "A1",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Quién es quién?",
+      "about": "Aprendes nombres de animales.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "cow",
+          "vaca"
+        ],
+        [
+          "pig",
+          "cerdo"
+        ],
+        [
+          "duck",
+          "pato"
+        ],
+        [
+          "horse",
+          "caballo"
+        ],
+        [
+          "sheep",
+          "oveja"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Dos patas o cuatro?",
+      "about": "Practicas los animales y los números.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Two legs": [
+          "a hen",
+          "a duck",
+          "a goose"
+        ],
+        "Four legs": [
+          "a cow",
+          "a pig",
+          "a goat"
+        ]
+      },
+      "speak": true,
+      "why": "«Legs» son las patas. «Hen» es gallina, «goose» es ganso y «goat» es cabra."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Qué dice?",
+      "about": "Practicas los sonidos de los animales en inglés.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "'Moo!' It's a ___.",
+          "options": [
+            "cat",
+            "duck",
+            "cow"
+          ],
+          "answer": "cow",
+          "why": "La vaca dice «moo»."
+        },
+        {
+          "text": "'Quack!' It's a ___.",
+          "options": [
+            "horse",
+            "pig",
+            "duck"
+          ],
+          "answer": "duck",
+          "why": "El pato dice «quack»."
+        },
+        {
+          "text": "'Oink!' It's a ___.",
+          "options": [
+            "sheep",
+            "hen",
+            "pig"
+          ],
+          "answer": "pig",
+          "why": "El cerdo dice «oink»."
+        },
+        {
+          "text": "'Baa!' It's a ___.",
+          "options": [
+            "sheep",
+            "dog",
+            "cow"
+          ],
+          "answer": "sheep",
+          "why": "La oveja dice «baa»."
+        }
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "La granja de Tim",
+      "about": "Practicas a completar un texto pequeño.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "Tim has a farm. He has one ___. It says moo! He has two ___. They can swim. He has a big brown ___. He can ride it!",
+          "answers": [
+            "cow",
+            "ducks",
+            "horse"
+          ],
+          "why": "«One» es uno y «two» es dos: por eso «ducks» lleva -s."
+        }
+      ],
+      "bank": [
+        "cow",
+        "ducks",
+        "horse"
+      ],
+      "extra": [
+        "cat"
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Adivina el animal",
+      "about": "Practicas a decir los animales en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "It's pink and it says oink! What is it?"
+        },
+        {
+          "you": "It's a pig.",
+          "ask": "Di «es un cerdo».",
+          "must": [
+            "pig"
+          ]
+        },
+        {
+          "app": "Yes! It's big and it gives milk. What is it?"
+        },
+        {
+          "you": "It's a cow.",
+          "ask": "Di «es una vaca».",
+          "must": [
+            "cow"
+          ]
+        },
+        {
+          "app": "Very good! It says quack!"
+        },
+        {
+          "you": "It's a duck.",
+          "ask": "Di «es un pato».",
+          "must": [
+            "duck"
+          ]
+        },
+        {
+          "app": "You are a star!"
+        }
+      ]
+    }
+  ]
+}

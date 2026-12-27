@@ -1,0 +1,181 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "En clase",
+  "subtitle": "Primaria, 1.º y 2.º: lápiz, mochila, siéntate…",
+  "description": "Cinco ejercicios muy cortos con las cosas de clase y lo que dice la profe. Mejor con una persona mayor al lado.",
+  "level": "A1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Mis cosas",
+      "about": "Aprendes las cosas de clase.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "pencil",
+          "lápiz"
+        ],
+        [
+          "book",
+          "libro"
+        ],
+        [
+          "bag",
+          "mochila"
+        ],
+        [
+          "chair",
+          "silla"
+        ],
+        [
+          "rubber",
+          "goma"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Dónde está?",
+      "about": "Practicas a distinguir lo que cabe en la mochila.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "In my bag": [
+          "a pen",
+          "a ruler",
+          "a book"
+        ],
+        "Part of the classroom": [
+          "a door",
+          "a window",
+          "a wall"
+        ]
+      },
+      "speak": true,
+      "why": "«Ruler» es la regla y «wall» es la pared."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Qué dice la profe?",
+      "about": "Practicas las instrucciones de clase.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ down, please.",
+          "options": [
+            "Sit",
+            "Open",
+            "Read"
+          ],
+          "answer": "Sit",
+          "why": "«Sit down» es «siéntate»."
+        },
+        {
+          "text": "Open your ___.",
+          "options": [
+            "pencil",
+            "book",
+            "chair"
+          ],
+          "answer": "book",
+          "why": "«Open your book»: abre el libro."
+        },
+        {
+          "text": "___ to the song.",
+          "options": [
+            "Listen",
+            "Look",
+            "Sit"
+          ],
+          "answer": "Listen",
+          "why": "«Listen» es «escucha»."
+        },
+        {
+          "text": "Close the ___, please.",
+          "options": [
+            "ruler",
+            "door",
+            "pen"
+          ],
+          "answer": "door",
+          "why": "«Close the door»: cierra la puerta."
+        }
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Mi clase",
+      "about": "Practicas a completar un texto pequeño.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "This is my classroom. My ___ is Miss Green. I sit on a red ___. I write with a ___. I like my school!",
+          "answers": [
+            "teacher",
+            "chair",
+            "pencil"
+          ],
+          "why": "«Teacher» es profe, para maestro y para maestra."
+        }
+      ],
+      "bank": [
+        "teacher",
+        "chair",
+        "pencil"
+      ],
+      "extra": [
+        "window"
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¡Hola, profe!",
+      "about": "Practicas a hablar en clase.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Good morning!"
+        },
+        {
+          "you": "Good morning!",
+          "ask": "Di «¡buenos días!».",
+          "must": [
+            "good morning"
+          ]
+        },
+        {
+          "app": "What is this? You read it."
+        },
+        {
+          "you": "It's a book.",
+          "ask": "Di «es un libro».",
+          "must": [
+            "book"
+          ]
+        },
+        {
+          "app": "Yes! And you write with it. What is it?"
+        },
+        {
+          "you": "It's a pencil.",
+          "ask": "Di «es un lápiz».",
+          "must": [
+            "pencil"
+          ]
+        },
+        {
+          "app": "Goodbye!"
+        },
+        {
+          "you": "Goodbye!",
+          "ask": "Di «¡adiós!».",
+          "must": [
+            "goodbye"
+          ]
+        }
+      ]
+    }
+  ]
+}

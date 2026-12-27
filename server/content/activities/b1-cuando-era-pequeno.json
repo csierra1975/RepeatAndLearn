@@ -1,0 +1,476 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Cuando era pequeño",
+  "subtitle": "Recordar costumbres y anécdotas de la infancia",
+  "description": "Diez ejercicios para hablar de lo que hacías antes y ya no, y de lo que había pasado hasta entonces.",
+  "level": "B1",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Recuerdos de infancia",
+      "about": "Practicas verbos con partícula para hablar de la niñez.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "I grew up",
+          "in a small village."
+        ],
+        [
+          "I looked up to",
+          "my older sister."
+        ],
+        [
+          "I got on well with",
+          "all my cousins."
+        ],
+        [
+          "I was told off",
+          "for talking in class."
+        ],
+        [
+          "I gave up",
+          "the piano after a year."
+        ]
+      ],
+      "why": "«Tell off» es reñir, y «look up to», admirar."
+    },
+    {
+      "type": "elegir",
+      "title": "Used to o no",
+      "about": "Practicas a hablar de costumbres pasadas.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "We ___ to spend every summer by the lake.",
+          "options": [
+            "used",
+            "use",
+            "were used"
+          ],
+          "answer": "used",
+          "why": "Una costumbre que terminó: «used to»."
+        },
+        {
+          "text": "I didn't ___ to like vegetables.",
+          "options": [
+            "using",
+            "use",
+            "used"
+          ],
+          "answer": "use",
+          "why": "Con «didn't», «use» pierde la -d."
+        },
+        {
+          "text": "___ you use to have long hair?",
+          "options": [
+            "Were",
+            "Did",
+            "Do"
+          ],
+          "answer": "Did",
+          "why": "La pregunta es «did you use to»."
+        },
+        {
+          "text": "Now I live in the city and I'm used to ___ the traffic at night.",
+          "options": [
+            "heard",
+            "hear",
+            "hearing"
+          ],
+          "answer": "hearing",
+          "why": "«Be used to» es otra cosa: estar acostumbrado, con -ing."
+        },
+        {
+          "text": "I ___ my leg when I was six.",
+          "options": [
+            "used to break",
+            "broke",
+            "would break"
+          ],
+          "answer": "broke",
+          "why": "Pasó una sola vez: past simple."
+        }
+      ],
+      "grammar": "used-to"
+    },
+    {
+      "type": "huecos",
+      "title": "La casa de la abuela",
+      "about": "Practicas a completar un recuerdo.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "___ I was a child, we used to visit my grandmother ___ Sunday. She would bake bread and we ___ help her. The kitchen always ___ of cinnamon. She died ten years ago, but I ___ remember that smell.",
+          "answers": [
+            "When",
+            "every",
+            "would",
+            "smelt",
+            "still"
+          ],
+          "why": "«Would» también cuenta costumbres del pasado."
+        }
+      ],
+      "bank": [
+        "When",
+        "every",
+        "would",
+        "smelt",
+        "still"
+      ],
+      "extra": [
+        "Since then",
+        "yet"
+      ],
+      "grammar": "used-to"
+    },
+    {
+      "type": "huecos",
+      "title": "Antes de eso",
+      "about": "Practicas el past perfect.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "When we got to the cinema, the film ___ (already / start).",
+          "answers": [
+            [
+              "had already started"
+            ]
+          ],
+          "why": "Empezó antes de que llegáramos: past perfect."
+        },
+        {
+          "text": "I ___ (never / swim) in the sea before that summer.",
+          "answers": [
+            [
+              "had never swum"
+            ]
+          ],
+          "why": "Hasta ese verano, nunca."
+        },
+        {
+          "text": "She was sad because she ___ (lose) her doll.",
+          "answers": [
+            [
+              "had lost"
+            ]
+          ],
+          "why": "Primero la perdió y luego se puso triste."
+        },
+        {
+          "text": "He ___ (not / do) his homework, so the teacher ___ (call) his parents.",
+          "answers": [
+            "hadn't done",
+            "called"
+          ],
+          "why": "La causa, anterior; la consecuencia, en past simple."
+        }
+      ],
+      "grammar": "past-perfect"
+    },
+    {
+      "type": "ordenar",
+      "title": "Cómo era todo",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Aquí antes había una fábrica.",
+          "answer": [
+            "There",
+            "used to",
+            "be",
+            "a factory",
+            "here"
+          ],
+          "end": ".",
+          "extra": [
+            "was"
+          ],
+          "why": "«Used to be» es «antes había» o «antes era»."
+        },
+        {
+          "hint": "¿A qué jugabas de pequeño?",
+          "answer": [
+            "What",
+            "did",
+            "you",
+            "use to",
+            "play",
+            "as a child"
+          ],
+          "end": "?",
+          "extra": [
+            "used to"
+          ],
+          "why": "Con «did»: «use to», sin -d."
+        },
+        {
+          "hint": "Yo ya había visto esa película.",
+          "answer": [
+            "I'd",
+            "already",
+            "seen",
+            "that film"
+          ],
+          "end": ".",
+          "extra": [
+            "saw"
+          ],
+          "why": "«I'd» es «I had», y detrás va el participio."
+        },
+        {
+          "hint": "No teníamos ordenador.",
+          "answer": [
+            "We",
+            "didn't",
+            "use to",
+            "have",
+            "a computer"
+          ],
+          "end": ".",
+          "extra": [
+            "used to"
+          ],
+          "why": "Negado: «didn't use to»."
+        }
+      ],
+      "grammar": "used-to"
+    },
+    {
+      "type": "comprender",
+      "title": "El verano del árbol",
+      "about": "Practicas a seguir el orden de los hechos.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "The summer I turned nine, my cousin Joe and I built a tree house. Well, we built a floor. We had asked my father for help, but he was working two jobs and had no time. So we used some old doors that a neighbour had thrown away.\n\nEvery afternoon we used to climb up there with sandwiches and a radio. We were pirates, astronauts, spies. Then one night there was a storm, and in the morning the doors were lying in the grass. We had only had it for five weeks.\n\nI thought I would cry, but Joe just laughed. 'Good,' he said. 'Now we can build a better one.' We never did. But last month my daughter asked me if I knew how to make a tree house, and I went straight to the phone and called Joe.",
+      "items": [
+        {
+          "question": "Why did the father not help?",
+          "options": [
+            "He was ill.",
+            "He was too busy.",
+            "He was angry."
+          ],
+          "answer": "He was too busy.",
+          "why": "«Working two jobs»: no tenía tiempo."
+        },
+        {
+          "question": "Where did the doors come from?",
+          "options": [
+            "Joe took them from his house.",
+            "They bought them.",
+            "A neighbour did not want them."
+          ],
+          "answer": "A neighbour did not want them.",
+          "why": "«Had thrown away»: los había tirado."
+        },
+        {
+          "question": "What destroyed the tree house?",
+          "options": [
+            "Some boys",
+            "Bad weather",
+            "A fire"
+          ],
+          "answer": "Bad weather",
+          "why": "«One night there was a storm»."
+        },
+        {
+          "question": "What does the last sentence suggest?",
+          "options": [
+            "The daughter dislikes the idea.",
+            "The writer has lost touch with Joe.",
+            "They are going to build one together."
+          ],
+          "answer": "They are going to build one together.",
+          "why": "Llama a Joe porque por fin harán otra."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Hace mucho tiempo",
+      "about": "Practicas el oído con recuerdos.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "My brother used to hide under the bed.",
+          "why": "«Used to» suena «yusta»."
+        },
+        {
+          "text": "I'd never been on a plane before.",
+          "why": "«I'd» es «I had»."
+        },
+        {
+          "text": "We didn't use to lock the front door.",
+          "why": "«Lock» es cerrar con llave."
+        },
+        {
+          "text": "My grandfather would tell us stories.",
+          "why": "«Would» cuenta aquí una costumbre."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Recuerdos con fallos",
+      "about": "Practicas errores frecuentes al hablar del pasado.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "I use to play football when I was ten.",
+          "wrong": "use",
+          "answers": [
+            "used"
+          ],
+          "why": "En afirmativa: «used to»."
+        },
+        {
+          "text": "When I was child, I was very shy.",
+          "wrong": "was child",
+          "answers": [
+            "was a child"
+          ],
+          "why": "Hace falta «a»: «when I was a child»."
+        },
+        {
+          "text": "I couldn't go in because I had forgot my key.",
+          "wrong": "forgot",
+          "answers": [
+            "forgotten"
+          ],
+          "why": "Detrás de «had» va el participio: «forgotten»."
+        },
+        {
+          "text": "She remembered me my old teacher.",
+          "wrong": "remembered me",
+          "answers": [
+            "reminded me of"
+          ],
+          "why": "«Recordar a alguien algo» es «remind»: «she reminded me of my teacher»."
+        }
+      ],
+      "grammar": "used-to"
+    },
+    {
+      "type": "transformar",
+      "title": "Antes y ahora",
+      "about": "Practicas a expresar los cambios.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I played chess as a child, but I don't now.",
+          "key": "USED",
+          "words": [
+            3,
+            3
+          ],
+          "text": "I ___ chess as a child.",
+          "answers": [
+            "used to play"
+          ],
+          "why": "Costumbre que terminó."
+        },
+        {
+          "from": "There was a cinema on this corner years ago, but not now.",
+          "key": "BE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "There ___ a cinema on this corner.",
+          "answers": [
+            "used to be"
+          ]
+        },
+        {
+          "from": "The bus left before we arrived.",
+          "key": "HAD",
+          "words": [
+            2,
+            3
+          ],
+          "text": "When we arrived, the bus ___.",
+          "answers": [
+            "had left",
+            "had already left",
+            "had gone",
+            "had already gone"
+          ],
+          "why": "Lo que pasó antes va en past perfect."
+        },
+        {
+          "from": "It was my first time on a horse.",
+          "key": "NEVER",
+          "words": [
+            3,
+            4
+          ],
+          "text": "I ___ a horse before.",
+          "answers": [
+            "had never ridden",
+            "had never been on",
+            "had never got on",
+            "had never sat on"
+          ]
+        }
+      ],
+      "grammar": "past-perfect"
+    },
+    {
+      "type": "hablar",
+      "title": "¿Cómo eras de pequeño?",
+      "about": "Practicas a contar recuerdos.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "What were you like as a child?"
+        },
+        {
+          "you": "I was very shy, but I had a lot of friends.",
+          "ask": "Di que tenías mucha timidez, pero también muchos amigos.",
+          "must": [
+            "shy",
+            "friends"
+          ]
+        },
+        {
+          "app": "Where did you use to go on holiday?"
+        },
+        {
+          "you": "We used to go to the mountains.",
+          "ask": "Di que solíais ir a la montaña.",
+          "must": [
+            "used to go",
+            "mountains"
+          ]
+        },
+        {
+          "app": "Did you have any pets?"
+        },
+        {
+          "you": "Yes, we used to have a dog called Rocky.",
+          "ask": "Di que sí, que teníais un perro llamado Rocky. Usa «used to».",
+          "must": [
+            "used to have",
+            "dog"
+          ]
+        },
+        {
+          "app": "What do you miss most?"
+        },
+        {
+          "you": "I miss my grandmother's stories.",
+          "ask": "Di que echas de menos las historias de tu abuela.",
+          "must": [
+            "miss",
+            "stories"
+          ]
+        }
+      ],
+      "grammar": "used-to"
+    }
+  ]
+}

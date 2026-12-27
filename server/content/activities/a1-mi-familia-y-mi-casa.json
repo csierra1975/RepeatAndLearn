@@ -1,0 +1,346 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Mi familia y mi casa",
+  "subtitle": "Hablar de los tuyos y de cómo es tu casa",
+  "description": "Ocho ejercicios sobre la familia y las habitaciones, con «have got» y «there is».",
+  "level": "A1",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Quién es?",
+      "about": "Practicas los nombres de la familia.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "my mother's mother",
+          "my grandmother"
+        ],
+        [
+          "my father's brother",
+          "my uncle"
+        ],
+        [
+          "my sister's son",
+          "my nephew"
+        ],
+        [
+          "my aunt's daughter",
+          "my cousin"
+        ],
+        [
+          "my son's sister",
+          "my daughter"
+        ]
+      ],
+      "why": "La -'s dice de quién es: «my sister's son» es el hijo de mi hermana."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Dónde está?",
+      "about": "Practicas los nombres de muebles y objetos de la casa.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Kitchen": [
+          "fridge",
+          "oven",
+          "cooker"
+        ],
+        "Bedroom": [
+          "bed",
+          "wardrobe",
+          "pillow"
+        ],
+        "Bathroom": [
+          "shower",
+          "toilet",
+          "towel"
+        ]
+      },
+      "speak": true,
+      "why": "«Cooker» es la cocina donde se guisa; «cook», quien cocina."
+    },
+    {
+      "type": "elegir",
+      "title": "Hay o tiene",
+      "about": "Practicas la diferencia entre «there is» y «have got».",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ two bathrooms in my flat.",
+          "options": [
+            "There is",
+            "Have got",
+            "There are"
+          ],
+          "answer": "There are",
+          "why": "Son dos: «there are»."
+        },
+        {
+          "text": "My brother ___ a big garden.",
+          "options": [
+            "there is",
+            "have got",
+            "has got"
+          ],
+          "answer": "has got",
+          "why": "Con «he», «she» o «it»: «has got»."
+        },
+        {
+          "text": "___ a table in the kitchen.",
+          "options": [
+            "There is",
+            "There are",
+            "It has"
+          ],
+          "answer": "There is",
+          "why": "Una cosa: «there is»."
+        },
+        {
+          "text": "We ___ any children.",
+          "options": [
+            "haven't got",
+            "aren't",
+            "hasn't got"
+          ],
+          "answer": "haven't got",
+          "why": "Con «we»: «haven't got»."
+        },
+        {
+          "text": "___ you got a sister?",
+          "options": [
+            "Are",
+            "Have",
+            "Has"
+          ],
+          "answer": "Have",
+          "why": "En la pregunta, «have» va primero."
+        }
+      ],
+      "grammar": "have-got"
+    },
+    {
+      "type": "huecos",
+      "title": "El piso de Emma",
+      "about": "Practicas a leer la descripción de una casa.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Emma has got a small flat in the city ___. There are two ___, one for her and one for her son. There is a sofa in the living ___, but there ___ a television. The flat is small, ___ it is very sunny.",
+          "answers": [
+            "centre",
+            "bedrooms",
+            "room",
+            "isn't",
+            "but"
+          ],
+          "why": "«There isn't» es «no hay» cuando se habla de una sola cosa."
+        }
+      ],
+      "bank": [
+        "centre",
+        "bedrooms",
+        "room",
+        "isn't",
+        "but"
+      ],
+      "extra": [
+        "are",
+        "kitchen"
+      ],
+      "grammar": "there-is"
+    },
+    {
+      "type": "ordenar",
+      "title": "Construye la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Hay un parque cerca de tu casa?",
+          "answer": [
+            "Is",
+            "there",
+            "a park",
+            "near",
+            "your house"
+          ],
+          "end": "?",
+          "extra": [
+            "are"
+          ],
+          "why": "En la pregunta, «is» va delante de «there»."
+        },
+        {
+          "hint": "Mi hermana tiene los ojos azules.",
+          "answer": [
+            "My sister",
+            "has",
+            "got",
+            "blue eyes"
+          ],
+          "end": ".",
+          "extra": [
+            "have"
+          ],
+          "why": "El color va delante: «blue eyes»."
+        },
+        {
+          "hint": "No hay sillas en la cocina.",
+          "answer": [
+            "There",
+            "aren't",
+            "any chairs",
+            "in the kitchen"
+          ],
+          "end": ".",
+          "extra": [
+            "isn't"
+          ],
+          "why": "«Chairs» es plural: «aren't»."
+        },
+        {
+          "hint": "¿Cuántos primos tienes?",
+          "answer": [
+            "How many",
+            "cousins",
+            "have",
+            "you got"
+          ],
+          "end": "?",
+          "extra": [
+            "has"
+          ],
+          "why": "«How many» va seguido de lo que se cuenta."
+        }
+      ],
+      "grammar": "there-is"
+    },
+    {
+      "type": "comprender",
+      "title": "Se alquila habitación",
+      "about": "Practicas a entender un anuncio.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "ROOM TO RENT\nBig room in a quiet house near the university. The room has got a double bed, a desk and a wardrobe. There is one bathroom for three people. There is a garden, but there is no car park. £450 a month. No pets, please.\nCall Helen after 6 p.m.",
+      "items": [
+        {
+          "question": "What is in the room?",
+          "options": [
+            "A sofa",
+            "A desk",
+            "A television"
+          ],
+          "answer": "A desk",
+          "why": "«A double bed, a desk and a wardrobe»."
+        },
+        {
+          "question": "How many people use the bathroom?",
+          "options": [
+            "Three",
+            "One",
+            "Two"
+          ],
+          "answer": "Three",
+          "why": "«One bathroom for three people»."
+        },
+        {
+          "question": "What hasn't the house got?",
+          "options": [
+            "A garden",
+            "A car park",
+            "A bathroom"
+          ],
+          "answer": "A car park",
+          "why": "«There is no car park»: no hay aparcamiento."
+        },
+        {
+          "question": "When can you call Helen?",
+          "options": [
+            "At lunchtime",
+            "In the morning",
+            "In the evening"
+          ],
+          "answer": "In the evening",
+          "why": "«After 6 p.m.»: después de las seis de la tarde."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "En casa",
+      "about": "Practicas el oído con frases sobre la casa.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "There are four people in my family.",
+          "why": "«There are» suena como una sola palabra."
+        },
+        {
+          "text": "We haven't got a garden.",
+          "why": "La t final de «haven't» casi no se oye."
+        },
+        {
+          "text": "The keys are on the kitchen table.",
+          "why": "«Keys» son las llaves."
+        },
+        {
+          "text": "My grandparents live next door.",
+          "why": "«Next door» es «en la casa de al lado»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Cuéntame de tu familia",
+      "about": "Practicas a hablar de tu casa y tu familia.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Have you got any brothers or sisters?"
+        },
+        {
+          "you": "Yes, I've got one brother.",
+          "ask": "Di que sí, que tienes un hermano.",
+          "must": [
+            "one brother"
+          ]
+        },
+        {
+          "app": "What's his name?"
+        },
+        {
+          "you": "His name is Daniel.",
+          "ask": "Di que se llama Daniel.",
+          "must": [
+            "his name"
+          ]
+        },
+        {
+          "app": "Do you live in a house or a flat?"
+        },
+        {
+          "you": "I live in a flat.",
+          "ask": "Di que vives en un piso.",
+          "must": [
+            "live",
+            "flat"
+          ]
+        },
+        {
+          "app": "How many bedrooms are there?"
+        },
+        {
+          "you": "There are three bedrooms.",
+          "ask": "Di que hay tres dormitorios.",
+          "must": [
+            "there are",
+            "bedrooms"
+          ]
+        }
+      ],
+      "grammar": "have-got"
+    }
+  ]
+}

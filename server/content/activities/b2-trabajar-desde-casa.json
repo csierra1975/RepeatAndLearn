@@ -1,0 +1,475 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Trabajar desde casa",
+  "subtitle": "Hablar de cambios, costumbres y equilibrio",
+  "description": "Diez ejercicios sobre el teletrabajo, con las formas continuas del perfecto y vocabulario de oficina.",
+  "level": "B2",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Vocabulario del día a día",
+      "about": "Practicas combinaciones sobre el trabajo.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "work",
+          "flexible hours"
+        ],
+        [
+          "take",
+          "a short break"
+        ],
+        [
+          "strike",
+          "a balance"
+        ],
+        [
+          "attend",
+          "an online meeting"
+        ],
+        [
+          "switch off",
+          "after work"
+        ],
+        [
+          "miss out on",
+          "office gossip"
+        ]
+      ],
+      "why": "«Switch off» es apagar un aparato y también desconectar."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Acción o resultado?",
+      "about": "Practicas las dos formas del present perfect.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "My eyes hurt. ___ at a screen all day.",
+          "options": [
+            "I've looked",
+            "I looked",
+            "I've been looking"
+          ],
+          "answer": "I've been looking",
+          "why": "Lo que importa es la actividad y su efecto."
+        },
+        {
+          "text": "She ___ three reports this morning.",
+          "options": [
+            "has written",
+            "has been writing",
+            "writes"
+          ],
+          "answer": "has written",
+          "why": "Hay una cantidad terminada: forma simple."
+        },
+        {
+          "text": "How long ___ from home?",
+          "options": [
+            "are you working",
+            "have you been working",
+            "do you work"
+          ],
+          "answer": "have you been working",
+          "why": "«How long» hasta ahora."
+        },
+        {
+          "text": "We ___ each other for years.",
+          "options": [
+            "have known",
+            "know",
+            "have been knowing"
+          ],
+          "answer": "have known",
+          "why": "«Know» no se usa en -ing."
+        },
+        {
+          "text": "By the time I joined the call, they ___ for an hour.",
+          "options": [
+            "have been talking",
+            "talked",
+            "had been talking"
+          ],
+          "answer": "had been talking",
+          "why": "Antes de otro momento del pasado: «had been»."
+        }
+      ],
+      "grammar": "perfect-continuous"
+    },
+    {
+      "type": "huecos",
+      "title": "El correo de Recursos Humanos",
+      "about": "Practicas a completar un mensaje de empresa.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "From next month, staff will be ___ to work from home up to three days a week. You will need to ___ your manager know in advance. Please make ___ that your connection is reliable. ___ you have any concerns, do not hesitate to get in ___.",
+          "answers": [
+            "able",
+            "let",
+            "sure",
+            "If",
+            "touch"
+          ],
+          "why": "«Get in touch» es ponerse en contacto."
+        }
+      ],
+      "bank": [
+        "able",
+        "let",
+        "sure",
+        "If",
+        "touch"
+      ],
+      "extra": [
+        "can",
+        "Unless"
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Desde hace tiempo",
+      "about": "Practicas los tiempos continuos del perfecto.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "I ___ (try) to call you since nine!",
+          "answers": [
+            [
+              "have been trying",
+              "'ve been trying"
+            ]
+          ],
+          "why": "Una acción repetida hasta ahora."
+        },
+        {
+          "text": "He was tired because he ___ (work) all night.",
+          "answers": [
+            [
+              "had been working"
+            ]
+          ],
+          "why": "La causa, anterior a otro momento del pasado."
+        },
+        {
+          "text": "___ they ___ (wait) long when you arrived?",
+          "answers": [
+            "Had",
+            "been waiting"
+          ],
+          "why": "Antes de que llegaras: «had been waiting»."
+        },
+        {
+          "text": "By next June, she ___ (teach) for thirty years.",
+          "answers": [
+            [
+              "will have been teaching",
+              "will have taught",
+              "'ll have been teaching"
+            ]
+          ],
+          "why": "Hasta un punto del futuro."
+        }
+      ],
+      "grammar": "perfect-continuous"
+    },
+    {
+      "type": "comprender",
+      "title": "La oficina en la cocina",
+      "about": "Practicas a seguir los matices de una opinión.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "I have been working from my kitchen for four years, and people still ask whether I miss the office. The honest answer is that I miss about ten per cent of it: the walk by the river, the silly jokes, and Marion, who always knew when something was wrong.\n\nThe other ninety per cent was noise. I used to stay late simply because I had been interrupted all day. These days I finish at five, and I have not missed one of my son's football matches.\n\nAnd yet I would not recommend it to a twenty-two-year-old. Nearly everything I know about my job I learnt by listening to other people deal with problems at the next desk. Nobody sends you an invitation to that.",
+      "items": [
+        {
+          "question": "What does the writer miss?",
+          "options": [
+            "The long hours",
+            "Some of the people",
+            "The quiet"
+          ],
+          "answer": "Some of the people",
+          "why": "Los chistes y, sobre todo, a Marion."
+        },
+        {
+          "question": "Why did the writer use to stay late?",
+          "options": [
+            "Interruptions slowed the work down.",
+            "The pay was better.",
+            "The boss insisted."
+          ],
+          "answer": "Interruptions slowed the work down.",
+          "why": "«Because I had been interrupted all day»."
+        },
+        {
+          "question": "Why should young people go to the office?",
+          "options": [
+            "To make friends",
+            "To work harder",
+            "To learn from others"
+          ],
+          "answer": "To learn from others",
+          "why": "Se aprende escuchando a los demás."
+        },
+        {
+          "question": "What does the last sentence mean?",
+          "options": [
+            "Meetings are badly organised.",
+            "That kind of learning is not planned.",
+            "Young people are not invited."
+          ],
+          "answer": "That kind of learning is not planned.",
+          "why": "Ese aprendizaje no sale en ningún calendario."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "En la videollamada",
+      "about": "Practicas el oído con frases de reuniones en línea.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I'm afraid you're on mute.",
+          "why": "«On mute» es con el micrófono apagado."
+        },
+        {
+          "text": "We've been having problems with the sound.",
+          "why": "«We've been» se dice deprisa."
+        },
+        {
+          "text": "Could you share your screen, please?",
+          "why": "Es la petición más repetida en una videollamada."
+        },
+        {
+          "text": "Sorry, you're breaking up a bit.",
+          "why": "«Break up» aquí es que se corta la voz."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Correcciones de oficina",
+      "about": "Practicas errores frecuentes en el trabajo.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "I've been knowing him since school.",
+          "wrong": "been knowing",
+          "answers": [
+            "known"
+          ],
+          "why": "Los verbos de estado no van en -ing."
+        },
+        {
+          "text": "I look forward to meet you on Tuesday.",
+          "wrong": "meet",
+          "answers": [
+            "meeting",
+            "seeing"
+          ],
+          "why": "«Look forward to» lleva -ing."
+        },
+        {
+          "text": "We discussed about the new timetable.",
+          "wrong": "discussed about",
+          "answers": [
+            "discussed",
+            "talked about"
+          ],
+          "why": "«Discuss» no lleva «about»."
+        },
+        {
+          "text": "She's been writing ten emails today.",
+          "wrong": "been writing",
+          "answers": [
+            "written"
+          ],
+          "why": "Con una cantidad terminada, la forma simple."
+        }
+      ],
+      "grammar": "perfect-continuous"
+    },
+    {
+      "type": "transformar",
+      "title": "Desde cuándo y cuánto",
+      "about": "Practicas a expresar la duración.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I started learning German two years ago and I still am.",
+          "key": "LEARNING",
+          "words": [
+            3,
+            3
+          ],
+          "text": "I ___ German for two years.",
+          "answers": [
+            "have been learning",
+            "'ve been learning"
+          ]
+        },
+        {
+          "from": "It started raining at noon and it hasn't stopped.",
+          "key": "BEEN",
+          "words": [
+            4,
+            4
+          ],
+          "text": "It ___ noon.",
+          "answers": [
+            "has been raining since",
+            "'s been raining since"
+          ]
+        },
+        {
+          "from": "The last time we met was in May.",
+          "key": "SEEN",
+          "words": [
+            5,
+            6
+          ],
+          "text": "We ___ May.",
+          "answers": [
+            "haven't seen each other since",
+            "have not seen each other since"
+          ]
+        },
+        {
+          "from": "This is my first online course.",
+          "key": "DONE",
+          "words": [
+            2,
+            3
+          ],
+          "text": "I ___ an online course before.",
+          "answers": [
+            "have never done",
+            "haven't done",
+            "'ve never done"
+          ]
+        }
+      ],
+      "grammar": "perfect-continuous"
+    },
+    {
+      "type": "transformar",
+      "title": "Ventajas e inconvenientes",
+      "about": "Practicas a matizar una opinión.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "It is not necessary to go to the office every day.",
+          "key": "NEED",
+          "words": [
+            3,
+            5
+          ],
+          "text": "You ___ to the office every day.",
+          "answers": [
+            "don't need to go",
+            "do not need to go",
+            "need not go"
+          ]
+        },
+        {
+          "from": "Although the pay is low, I like my job.",
+          "key": "SPITE",
+          "words": [
+            4,
+            4
+          ],
+          "text": "I like my job ___ low pay.",
+          "answers": [
+            "in spite of the"
+          ],
+          "why": "«In spite of» va con un nombre."
+        },
+        {
+          "from": "I'd prefer to work alone.",
+          "key": "RATHER",
+          "words": [
+            3,
+            3
+          ],
+          "text": "I ___ alone.",
+          "answers": [
+            "would rather work",
+            "'d rather work"
+          ],
+          "why": "«Would rather» va sin «to»."
+        },
+        {
+          "from": "It takes me an hour to get to work.",
+          "key": "SPEND",
+          "words": [
+            3,
+            5
+          ],
+          "text": "I ___ getting to work.",
+          "answers": [
+            "spend an hour",
+            "have to spend an hour"
+          ],
+          "why": "«Spend» y tiempo, con el verbo en -ing."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Casa u oficina?",
+      "about": "Practicas a dar tu opinión sobre el teletrabajo.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "How long have you been working from home?"
+        },
+        {
+          "you": "I've been working from home for two years.",
+          "ask": "Di que llevas dos años trabajando desde casa.",
+          "must": [
+            "been working",
+            "years"
+          ]
+        },
+        {
+          "app": "Do you like it?"
+        },
+        {
+          "you": "On the whole, yes, although I miss my colleagues.",
+          "ask": "Di que en general sí, aunque echas de menos a tus compañeros. Usa «although».",
+          "must": [
+            "although",
+            "miss",
+            "colleagues"
+          ]
+        },
+        {
+          "app": "What's the biggest advantage?"
+        },
+        {
+          "you": "I don't waste time travelling.",
+          "ask": "Di que no pierdes tiempo en viajes.",
+          "must": [
+            "waste time"
+          ]
+        },
+        {
+          "app": "Would you go back to the office full time?"
+        },
+        {
+          "you": "I'd rather go twice a week.",
+          "ask": "Di que preferirías ir dos veces por semana. Usa «rather».",
+          "must": [
+            "rather",
+            "twice a week"
+          ]
+        }
+      ],
+      "grammar": "perfect-continuous"
+    }
+  ]
+}

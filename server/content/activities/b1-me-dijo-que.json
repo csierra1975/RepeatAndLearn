@@ -1,0 +1,473 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Me dijo que…",
+  "subtitle": "Contar lo que otra persona ha dicho",
+  "description": "Diez ejercicios para pasar mensajes, contar conversaciones y no meterse en líos.",
+  "level": "B1",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Lo dijo así",
+      "about": "Practicas a unir cada frase con lo que se cuenta después.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "'I'm tired.'",
+          "She said she was tired."
+        ],
+        [
+          "'I'll call you.'",
+          "She said she would call me."
+        ],
+        [
+          "'I've finished.'",
+          "She said she had finished."
+        ],
+        [
+          "'I can swim.'",
+          "She said she could swim."
+        ],
+        [
+          "'Close the door.'",
+          "She told me to close the door."
+        ]
+      ],
+      "why": "Al contarlo, el verbo suele dar un paso atrás en el tiempo.",
+      "grammar": "estilo-indirecto"
+    },
+    {
+      "type": "elegir",
+      "title": "Say o tell",
+      "about": "Practicas la diferencia entre dos verbos muy parecidos.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "He ___ me that he was leaving.",
+          "options": [
+            "spoke",
+            "said",
+            "told"
+          ],
+          "answer": "told",
+          "why": "«Tell» lleva a la persona detrás: «told me»."
+        },
+        {
+          "text": "She ___ that the food was cold.",
+          "options": [
+            "talked",
+            "said",
+            "told"
+          ],
+          "answer": "said",
+          "why": "Sin persona: «said»."
+        },
+        {
+          "text": "They asked me where I ___.",
+          "options": [
+            "lived",
+            "do live",
+            "did live"
+          ],
+          "answer": "lived",
+          "why": "La pregunta contada va en orden normal."
+        },
+        {
+          "text": "My mother told me ___ late.",
+          "options": [
+            "not to be",
+            "don't be",
+            "not being"
+          ],
+          "answer": "not to be",
+          "why": "La orden negativa: «not to be»."
+        },
+        {
+          "text": "He asked ___ I wanted a coffee.",
+          "options": [
+            "if",
+            "that",
+            "what"
+          ],
+          "answer": "if",
+          "why": "Pregunta de sí o no: «if»."
+        }
+      ],
+      "grammar": "estilo-indirecto"
+    },
+    {
+      "type": "huecos",
+      "title": "El teléfono roto",
+      "about": "Practicas a seguir una cadena de mensajes.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Ben told Lisa ___ he was moving house. Lisa ___ Tom that Ben was moving to Rome. Tom asked Ben ___ he was going to Rome. Ben ___ and said he was only moving to Rose ___!",
+          "answers": [
+            "that",
+            "told",
+            "if",
+            "laughed",
+            "Street"
+          ],
+          "why": "Cuando un mensaje pasa de boca en boca, cambia."
+        }
+      ],
+      "bank": [
+        "that",
+        "told",
+        "if",
+        "laughed",
+        "Street"
+      ],
+      "extra": [
+        "said",
+        "what"
+      ],
+      "grammar": "estilo-indirecto"
+    },
+    {
+      "type": "huecos",
+      "title": "¿-ing o to?",
+      "about": "Practicas la forma del verbo que va detrás de otro.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "She suggested ___ (go) by train.",
+          "answers": [
+            [
+              "going",
+              "that we go",
+              "we go"
+            ]
+          ],
+          "why": "«Suggest» no lleva «to»."
+        },
+        {
+          "text": "He promised ___ (help) us.",
+          "answers": [
+            [
+              "to help"
+            ]
+          ],
+          "why": "«Promise» lleva «to»."
+        },
+        {
+          "text": "I don't mind ___ (wait).",
+          "answers": [
+            [
+              "waiting"
+            ]
+          ],
+          "why": "«Mind» va con -ing."
+        },
+        {
+          "text": "They refused ___ (pay) the bill.",
+          "answers": [
+            [
+              "to pay"
+            ]
+          ],
+          "why": "«Refuse» lleva «to»."
+        },
+        {
+          "text": "He admitted ___ (break) the window.",
+          "answers": [
+            [
+              "breaking",
+              "having broken"
+            ]
+          ],
+          "why": "«Admit» va con -ing."
+        }
+      ],
+      "grammar": "gerundio-infinitivo"
+    },
+    {
+      "type": "ordenar",
+      "title": "Cuenta la conversación",
+      "about": "Practicas el orden en el estilo indirecto.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Me preguntó cuántos años tenía.",
+          "answer": [
+            "She asked me",
+            "how old",
+            "I",
+            "was"
+          ],
+          "end": ".",
+          "extra": [
+            "did"
+          ],
+          "why": "Contada, la pregunta pierde el orden de pregunta."
+        },
+        {
+          "hint": "Dijo que me llamaría al día siguiente.",
+          "answer": [
+            "He said",
+            "he",
+            "would call",
+            "me",
+            "the next day"
+          ],
+          "end": ".",
+          "extra": [
+            "tomorrow"
+          ],
+          "why": "«Tomorrow» pasa a ser «the next day»."
+        },
+        {
+          "hint": "Nos dijeron que no tocáramos nada.",
+          "answer": [
+            "They told us",
+            "not to",
+            "touch",
+            "anything"
+          ],
+          "end": ".",
+          "extra": [
+            "don't"
+          ],
+          "why": "Orden negativa: «not to»."
+        }
+      ],
+      "grammar": "estilo-indirecto"
+    },
+    {
+      "type": "comprender",
+      "title": "Un malentendido",
+      "about": "Practicas a entender quién dijo qué.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Last week my neighbour Olga asked me if I could water her plants while she was away. I said yes, of course. She told me the key was under the red pot and said she would be back on Sunday.\n\nOn Wednesday my flatmate said that someone had phoned about 'the plants'. I asked him what they wanted, but he said he hadn't understood the message. So I went round on Friday with a bottle of water, opened the door and found Olga having breakfast.\n\nShe wasn't angry. She explained that her trip had been cancelled and that she had rung to tell us. 'Didn't your flatmate say anything?' she asked. I told her that he had tried.",
+      "items": [
+        {
+          "question": "What did Olga ask the writer to do?",
+          "options": [
+            "Water her plants",
+            "Look after her cat",
+            "Buy some plants"
+          ],
+          "answer": "Water her plants",
+          "why": "«If I could water her plants»."
+        },
+        {
+          "question": "What did the flatmate do wrong?",
+          "options": [
+            "He did not understand the message.",
+            "He lost the key.",
+            "He watered the plants."
+          ],
+          "answer": "He did not understand the message.",
+          "why": "«He hadn't understood the message»."
+        },
+        {
+          "question": "Why was Olga at home?",
+          "options": [
+            "She was ill.",
+            "She had forgotten the key.",
+            "Her trip had been cancelled."
+          ],
+          "answer": "Her trip had been cancelled.",
+          "why": "«Her trip had been cancelled»."
+        },
+        {
+          "question": "How did Olga react?",
+          "options": [
+            "She stayed calm.",
+            "She shouted.",
+            "She called the police."
+          ],
+          "answer": "She stayed calm.",
+          "why": "«She wasn't angry»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Dice que…",
+      "about": "Practicas el oído con mensajes contados.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "He said he was on his way.",
+          "why": "«On his way» es «de camino»."
+        },
+        {
+          "text": "She asked me if I had eaten.",
+          "why": "«If I had» se dice de un tirón."
+        },
+        {
+          "text": "They told us to wait outside.",
+          "why": "«Told us to» suena casi junto."
+        },
+        {
+          "text": "I said I didn't know the answer.",
+          "why": "La k de «know» no suena."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Mensajes con errores",
+      "about": "Practicas fallos típicos al contar lo dicho.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "He said me that he was busy.",
+          "wrong": "said me",
+          "answers": [
+            "told me",
+            "said to me",
+            "said"
+          ],
+          "why": "«Say» no lleva la persona directamente detrás."
+        },
+        {
+          "text": "She asked me where did I work.",
+          "wrong": "did I work",
+          "answers": [
+            "I worked"
+          ],
+          "why": "En la pregunta contada no hay «did»."
+        },
+        {
+          "text": "I want that you come with us.",
+          "wrong": "that you come",
+          "answers": [
+            "you to come"
+          ],
+          "why": "«Querer que alguien haga» es «want someone to do»."
+        },
+        {
+          "text": "I enjoy to cook for my friends.",
+          "wrong": "to cook",
+          "answers": [
+            "cooking"
+          ],
+          "why": "«Enjoy» va con -ing."
+        }
+      ],
+      "grammar": "estilo-indirecto"
+    },
+    {
+      "type": "transformar",
+      "title": "Pásalo a indirecto",
+      "about": "Practicas a contar lo que alguien dijo.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "'I live near the station,' said Amy.",
+          "key": "SAID",
+          "words": [
+            3,
+            4
+          ],
+          "text": "Amy ___ near the station.",
+          "answers": [
+            "said she lived",
+            "said that she lived",
+            "said she lives",
+            "said that she lives"
+          ]
+        },
+        {
+          "from": "'Do you like jazz?' he asked me.",
+          "key": "IF",
+          "words": [
+            3,
+            3
+          ],
+          "text": "He asked me ___ jazz.",
+          "answers": [
+            "if I liked",
+            "if I like"
+          ]
+        },
+        {
+          "from": "'Don't open the box,' she told him.",
+          "key": "NOT",
+          "words": [
+            4,
+            4
+          ],
+          "text": "She told ___ the box.",
+          "answers": [
+            "him not to open"
+          ],
+          "why": "«Told him not to» y el verbo."
+        },
+        {
+          "from": "'I'm sorry I'm late,' said Paul.",
+          "key": "APOLOGISED",
+          "words": [
+            3,
+            4
+          ],
+          "text": "Paul ___ late.",
+          "answers": [
+            "apologised for being",
+            "apologised for having been"
+          ],
+          "why": "«Apologise for» lleva -ing."
+        }
+      ],
+      "grammar": "estilo-indirecto"
+    },
+    {
+      "type": "hablar",
+      "title": "¿Qué te ha dicho?",
+      "about": "Practicas a pasar un recado.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Did you speak to Laura?"
+        },
+        {
+          "you": "Yes. She told me she was ill.",
+          "ask": "Di que sí, que te dijo que estaba enferma. Usa «told».",
+          "must": [
+            "told me",
+            "ill"
+          ]
+        },
+        {
+          "app": "Poor thing! Is she coming tomorrow?"
+        },
+        {
+          "you": "She said she would try.",
+          "ask": "Di que dijo que lo intentaría.",
+          "must": [
+            "said",
+            "would try"
+          ]
+        },
+        {
+          "app": "Did she ask about the meeting?"
+        },
+        {
+          "you": "Yes, she asked me what time it started.",
+          "ask": "Di que sí, que te preguntó a qué hora empezaba.",
+          "must": [
+            "asked me",
+            "what time"
+          ]
+        },
+        {
+          "app": "And what did you say?"
+        },
+        {
+          "you": "I told her not to worry.",
+          "ask": "Di que le dijiste que no se preocupara.",
+          "must": [
+            "told her not to worry"
+          ]
+        }
+      ],
+      "grammar": "estilo-indirecto"
+    }
+  ]
+}

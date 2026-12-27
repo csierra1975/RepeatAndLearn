@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Mi cara y mi cuerpo",
+  "subtitle": "Primaria, 1.º y 2.º: ojos, nariz, manos…",
+  "description": "Cinco ejercicios muy cortos sobre las partes de la cara y del cuerpo. Mejor con una persona mayor al lado.",
+  "level": "A1",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Mi cara",
+      "about": "Aprendes las partes de la cara.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "eyes",
+          "ojos"
+        ],
+        [
+          "nose",
+          "nariz"
+        ],
+        [
+          "mouth",
+          "boca"
+        ],
+        [
+          "ears",
+          "orejas"
+        ],
+        [
+          "hair",
+          "pelo"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Uno o dos?",
+      "about": "Practicas las partes del cuerpo.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "I have one": [
+          "head",
+          "nose",
+          "mouth"
+        ],
+        "I have two": [
+          "hands",
+          "feet",
+          "arms"
+        ]
+      },
+      "speak": true,
+      "why": "«Feet» son los pies. Uno solo es «a foot»."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Para qué sirve?",
+      "about": "Practicas a leer frases cortas.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I see with my ___.",
+          "options": [
+            "ears",
+            "feet",
+            "eyes"
+          ],
+          "answer": "eyes",
+          "why": "Vemos con los ojos."
+        },
+        {
+          "text": "I hear with my ___.",
+          "options": [
+            "legs",
+            "nose",
+            "ears"
+          ],
+          "answer": "ears",
+          "why": "Oímos con las orejas."
+        },
+        {
+          "text": "I smell with my ___.",
+          "options": [
+            "hands",
+            "eyes",
+            "nose"
+          ],
+          "answer": "nose",
+          "why": "Olemos con la nariz."
+        },
+        {
+          "text": "I walk with my ___.",
+          "options": [
+            "ears",
+            "mouth",
+            "feet"
+          ],
+          "answer": "feet",
+          "why": "Andamos con los pies."
+        }
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Un monstruo simpático",
+      "about": "Practicas a completar un texto pequeño.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "Hello! I am a monster. I have got three ___ to see you. I have got one big ___ to eat cake. I have got green ___ on my head. I am very nice!",
+          "answers": [
+            "eyes",
+            "mouth",
+            "hair"
+          ],
+          "why": "«I have got» es «tengo»."
+        }
+      ],
+      "bank": [
+        "eyes",
+        "mouth",
+        "hair"
+      ],
+      "extra": [
+        "book"
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Tócate la nariz",
+      "about": "Practicas a hablar de tu cara.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hi! How many eyes have you got?"
+        },
+        {
+          "you": "Two.",
+          "ask": "Di «dos».",
+          "must": [
+            "two"
+          ]
+        },
+        {
+          "app": "And how many noses?"
+        },
+        {
+          "you": "One.",
+          "ask": "Di «una».",
+          "must": [
+            "one"
+          ]
+        },
+        {
+          "app": "What colour is your hair?"
+        },
+        {
+          "you": "My hair is brown.",
+          "ask": "Di «mi pelo es marrón».",
+          "must": [
+            "hair is brown"
+          ]
+        },
+        {
+          "app": "Beautiful! Bye-bye!"
+        }
+      ]
+    }
+  ]
+}

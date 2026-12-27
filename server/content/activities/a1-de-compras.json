@@ -1,0 +1,346 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "De compras",
+  "subtitle": "Mirar, probarse ropa y pagar",
+  "description": "Ocho ejercicios para comprar ropa: señalar lo que quieres, preguntar por tallas y decir qué estás buscando.",
+  "level": "A1",
+  "language": "en",
+  "color": "rosa",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "En la tienda",
+      "about": "Practicas lo que se dice en una tienda de ropa.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "Can I help you?",
+          "No, thanks. I'm just looking."
+        ],
+        [
+          "What size are you?",
+          "I'm a medium."
+        ],
+        [
+          "Where can I try this on?",
+          "The changing rooms are over there."
+        ],
+        [
+          "Does it fit?",
+          "No, it's too small."
+        ],
+        [
+          "How would you like to pay?",
+          "By card, please."
+        ]
+      ],
+      "why": "«I'm just looking» es la forma de decir que solo estás mirando."
+    },
+    {
+      "type": "clasificar",
+      "title": "This o these",
+      "about": "Practicas a señalar una cosa o varias.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "this": [
+          "shirt",
+          "hat",
+          "coat",
+          "dress"
+        ],
+        "these": [
+          "shoes",
+          "jeans",
+          "glasses",
+          "gloves"
+        ]
+      },
+      "speak": true,
+      "why": "«Jeans» y «glasses» son plurales en inglés, aunque sea una sola prenda.",
+      "grammar": "demostrativos"
+    },
+    {
+      "type": "elegir",
+      "title": "Señala lo que quieres",
+      "about": "Practicas «this», «that», «these» y «those».",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I like ___ boots here.",
+          "options": [
+            "these",
+            "this",
+            "those"
+          ],
+          "answer": "these",
+          "why": "Varias y cerca: «these»."
+        },
+        {
+          "text": "How much is ___ jacket over there?",
+          "options": [
+            "this",
+            "those",
+            "that"
+          ],
+          "answer": "that",
+          "why": "Una y lejos: «that»."
+        },
+        {
+          "text": "___ trousers in the window are nice.",
+          "options": [
+            "This",
+            "That",
+            "Those"
+          ],
+          "answer": "Those",
+          "why": "«Trousers» es plural, y están lejos: «those»."
+        },
+        {
+          "text": "Is ___ your bag here?",
+          "options": [
+            "this",
+            "these",
+            "those"
+          ],
+          "answer": "this",
+          "why": "Una y cerca: «this»."
+        },
+        {
+          "text": "I'll take the red ___, please.",
+          "options": [
+            "it",
+            "ones",
+            "one"
+          ],
+          "answer": "one",
+          "why": "«The red one» evita repetir el nombre."
+        }
+      ],
+      "grammar": "demostrativos"
+    },
+    {
+      "type": "huecos",
+      "title": "Ahora mismo",
+      "about": "Practicas lo que está pasando en este momento.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Anna and Leo ___ shopping. Anna is ___ on a dress. Leo is ___ for her by the door. He is looking ___ his phone. He is not ___ a good time!",
+          "answers": [
+            "are",
+            "trying",
+            "waiting",
+            "at",
+            "having"
+          ],
+          "why": "Para lo que pasa ahora: «to be» y el verbo en -ing."
+        }
+      ],
+      "bank": [
+        "are",
+        "trying",
+        "waiting",
+        "at",
+        "having"
+      ],
+      "extra": [
+        "is",
+        "buy"
+      ],
+      "grammar": "present-continuous"
+    },
+    {
+      "type": "ordenar",
+      "title": "Pregunta en la tienda",
+      "about": "Practicas preguntas útiles para comprar.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Tienen esto en negro?",
+          "answer": [
+            "Do",
+            "you",
+            "have",
+            "this",
+            "in black"
+          ],
+          "end": "?",
+          "extra": [
+            "are"
+          ],
+          "why": "El color va con «in»: «in black»."
+        },
+        {
+          "hint": "Estoy buscando un regalo.",
+          "answer": [
+            "I'm",
+            "looking",
+            "for",
+            "a present"
+          ],
+          "end": ".",
+          "extra": [
+            "look"
+          ],
+          "why": "«Buscar» es «look for»."
+        },
+        {
+          "hint": "¿Puedo probarme estos zapatos?",
+          "answer": [
+            "Can",
+            "I",
+            "try on",
+            "these shoes"
+          ],
+          "end": "?",
+          "extra": [
+            "this"
+          ],
+          "why": "«Shoes» es plural: «these»."
+        },
+        {
+          "hint": "¿Qué lleva puesto ella hoy?",
+          "answer": [
+            "What",
+            "is",
+            "she",
+            "wearing",
+            "today"
+          ],
+          "end": "?",
+          "extra": [
+            "wear"
+          ],
+          "why": "Lo que alguien lleva hoy va en present continuous."
+        }
+      ],
+      "grammar": "present-continuous"
+    },
+    {
+      "type": "comprender",
+      "title": "Rebajas",
+      "about": "Practicas a entender un cartel de una tienda.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "SUMMER SALE!\nAll T-shirts: £8 each, or two for £12\nJeans: £25 (were £40)\nHats and bags: half price\nOpen Monday to Saturday, 10 a.m. to 7 p.m. Closed on Sundays.\nYou can change your clothes in 14 days with your receipt. No changes on hats.",
+      "items": [
+        {
+          "question": "How much are two T-shirts?",
+          "options": [
+            "£16",
+            "£8",
+            "£12"
+          ],
+          "answer": "£12",
+          "why": "«Two for £12»: dos por 12."
+        },
+        {
+          "question": "What was the old price of the jeans?",
+          "options": [
+            "£25",
+            "£40",
+            "£20"
+          ],
+          "answer": "£40",
+          "why": "«Were £40»: antes costaban 40."
+        },
+        {
+          "question": "When is the shop closed?",
+          "options": [
+            "On Sundays",
+            "On Saturdays",
+            "On Mondays"
+          ],
+          "answer": "On Sundays",
+          "why": "«Closed on Sundays»."
+        },
+        {
+          "question": "What can't you change?",
+          "options": [
+            "Jeans",
+            "T-shirts",
+            "Hats"
+          ],
+          "answer": "Hats",
+          "why": "«No changes on hats»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "En el probador",
+      "about": "Practicas el oído con frases de compras.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I'm looking for a blue shirt.",
+          "why": "«Looking for» se une al hablar."
+        },
+        {
+          "text": "These shoes are too expensive.",
+          "why": "«These» tiene la i larga; «this», la i corta."
+        },
+        {
+          "text": "Do you have a bigger size?",
+          "why": "«Bigger» es «más grande»."
+        },
+        {
+          "text": "Can I pay by card?",
+          "why": "Se paga «by card», pero «in cash»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Busco una chaqueta",
+      "about": "Practicas una compra completa.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hello! Can I help you?"
+        },
+        {
+          "you": "Yes, I'm looking for a jacket.",
+          "ask": "Di que sí, que buscas una chaqueta.",
+          "must": [
+            "looking for",
+            "jacket"
+          ]
+        },
+        {
+          "app": "What colour would you like?"
+        },
+        {
+          "you": "Black or blue, please.",
+          "ask": "Di que negra o azul, por favor.",
+          "must": [
+            "black",
+            "blue"
+          ]
+        },
+        {
+          "app": "What about this one?"
+        },
+        {
+          "you": "I like it. How much is it?",
+          "ask": "Di que te gusta y pregunta cuánto cuesta.",
+          "must": [
+            "like it",
+            "how much"
+          ]
+        },
+        {
+          "app": "It's forty pounds."
+        },
+        {
+          "you": "OK, I'll take it.",
+          "ask": "Di que vale, que te la llevas.",
+          "must": [
+            "take it"
+          ]
+        }
+      ],
+      "grammar": "demostrativos"
+    }
+  ]
+}

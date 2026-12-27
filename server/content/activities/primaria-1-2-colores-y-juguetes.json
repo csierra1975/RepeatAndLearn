@@ -1,0 +1,174 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Colores y juguetes",
+  "subtitle": "Primaria, 1.º y 2.º: rojo, azul, pelota, muñeca…",
+  "description": "Cinco ejercicios muy cortos para aprender los colores y los juguetes. Mejor con una persona mayor al lado.",
+  "level": "A1",
+  "language": "en",
+  "color": "rosa",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Los colores",
+      "about": "Aprendes los colores.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "red",
+          "rojo"
+        ],
+        [
+          "blue",
+          "azul"
+        ],
+        [
+          "green",
+          "verde"
+        ],
+        [
+          "yellow",
+          "amarillo"
+        ],
+        [
+          "black",
+          "negro"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Color o juguete?",
+      "about": "Practicas a distinguir colores y juguetes.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Color": [
+          "pink",
+          "white",
+          "orange"
+        ],
+        "Juguete": [
+          "a ball",
+          "a doll",
+          "a kite"
+        ]
+      },
+      "speak": true,
+      "why": "«A kite» es una cometa."
+    },
+    {
+      "type": "elegir",
+      "title": "¿De qué color es?",
+      "about": "Practicas a leer frases cortas.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "The sun is ___.",
+          "options": [
+            "black",
+            "blue",
+            "yellow"
+          ],
+          "answer": "yellow",
+          "why": "El sol es amarillo."
+        },
+        {
+          "text": "A tomato is ___.",
+          "options": [
+            "blue",
+            "pink",
+            "red"
+          ],
+          "answer": "red",
+          "why": "El tomate es rojo."
+        },
+        {
+          "text": "The grass is ___.",
+          "options": [
+            "red",
+            "white",
+            "green"
+          ],
+          "answer": "green",
+          "why": "La hierba es verde."
+        },
+        {
+          "text": "Snow is ___.",
+          "options": [
+            "white",
+            "black",
+            "orange"
+          ],
+          "answer": "white",
+          "why": "La nieve es blanca."
+        }
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Mis juguetes",
+      "about": "Practicas a completar un texto pequeño.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "This is my ___. It is ___ and white. I play football. This is my ___. Her name is Lola.",
+          "answers": [
+            "ball",
+            "black",
+            "doll"
+          ],
+          "why": "«This is my…» es «este es mi…» o «esta es mi…»."
+        }
+      ],
+      "bank": [
+        "ball",
+        "black",
+        "doll"
+      ],
+      "extra": [
+        "sun"
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿De qué color?",
+      "about": "Practicas a contestar en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hello! What colour is the sun?"
+        },
+        {
+          "you": "Yellow.",
+          "ask": "Di «amarillo».",
+          "must": [
+            "yellow"
+          ]
+        },
+        {
+          "app": "Yes! And what colour is the sea?"
+        },
+        {
+          "you": "Blue.",
+          "ask": "Di «azul».",
+          "must": [
+            "blue"
+          ]
+        },
+        {
+          "app": "Great! Do you like red?"
+        },
+        {
+          "you": "Yes, I do.",
+          "ask": "Di que sí.",
+          "must": [
+            "yes"
+          ]
+        },
+        {
+          "app": "Well done!"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,548 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Presentar un proyecto",
+  "subtitle": "Captar la atención, ordenar las ideas y convencer",
+  "description": "Doce ejercicios para preparar una presentación: abrir con fuerza, destacar lo importante y responder preguntas incómodas.",
+  "level": "C1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Combinaciones de presentación",
+      "about": "Practicas palabras que suenan bien juntas.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "launch",
+          "a new product"
+        ],
+        [
+          "address",
+          "a concern"
+        ],
+        [
+          "meet",
+          "the requirements"
+        ],
+        [
+          "secure",
+          "funding"
+        ],
+        [
+          "pave",
+          "the way for change"
+        ],
+        [
+          "keep",
+          "the audience engaged"
+        ]
+      ],
+      "why": "«Address a concern» es dar respuesta a una preocupación."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿En qué momento?",
+      "about": "Practicas las frases que guían a quien escucha.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Empezar": [
+          "I'd like to kick off with",
+          "Let me begin by"
+        ],
+        "Cambiar de tema": [
+          "Moving on to",
+          "This brings me to"
+        ],
+        "Dar un ejemplo": [
+          "A case in point is",
+          "Take, for instance,"
+        ],
+        "Cerrar": [
+          "I'd like to leave you with",
+          "To wrap up"
+        ]
+      },
+      "speak": true,
+      "why": "Estas frases le dicen al público en qué punto está."
+    },
+    {
+      "type": "elegir",
+      "title": "Con más fuerza",
+      "about": "Practicas la inversión y otras formas de énfasis.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "Rarely ___ such an enthusiastic response.",
+          "options": [
+            "we have seen",
+            "we saw",
+            "have we seen"
+          ],
+          "answer": "have we seen",
+          "why": "«Rarely» al principio: verbo auxiliar delante del sujeto."
+        },
+        {
+          "text": "___ we need is time, not money.",
+          "options": [
+            "Which",
+            "That",
+            "What"
+          ],
+          "answer": "What",
+          "why": "«What we need is…» pone el foco en lo que sigue."
+        },
+        {
+          "text": "Under no circumstances ___ this data.",
+          "options": [
+            "we share",
+            "we will share",
+            "will we share"
+          ],
+          "answer": "will we share",
+          "why": "También se invierte tras «under no circumstances»."
+        },
+        {
+          "text": "It was only last year ___ we realised the scale of the problem.",
+          "options": [
+            "that",
+            "which",
+            "what"
+          ],
+          "answer": "that",
+          "why": "«It was… that…» destaca un dato."
+        },
+        {
+          "text": "Not until the end ___ the price.",
+          "options": [
+            "they did mention",
+            "did they mention",
+            "they mentioned"
+          ],
+          "answer": "did they mention",
+          "why": "Con «not until», el orden se invierte en la segunda parte."
+        }
+      ],
+      "grammar": "inversion"
+    },
+    {
+      "type": "huecos",
+      "title": "El guion",
+      "about": "Practicas a enlazar las partes de una presentación.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Good morning, and thank you for ___ the time to be here. I'll start by ___ the problem, and then I'll walk you ___ our solution. Feel free to ___ in with questions at any point. By the end, I hope to have ___ you that this is worth your support.",
+          "answers": [
+            "taking",
+            "outlining",
+            "through",
+            "jump",
+            "convinced"
+          ],
+          "why": "«Walk someone through» es explicar algo paso a paso."
+        }
+      ],
+      "bank": [
+        "taking",
+        "outlining",
+        "through",
+        "jump",
+        "convinced"
+      ],
+      "extra": [
+        "making",
+        "explaining to"
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Una sola palabra",
+      "about": "Practicas las palabras que sostienen el discurso.",
+      "instruction": "Escribe una sola palabra en cada hueco.",
+      "items": [
+        {
+          "text": "Not only is it cheaper, ___ it is also easier to use.",
+          "answers": [
+            [
+              "but"
+            ]
+          ],
+          "why": "«Not only… but also»."
+        },
+        {
+          "text": "___ matters most is trust.",
+          "answers": [
+            [
+              "What"
+            ]
+          ],
+          "why": "«Lo que más importa»."
+        },
+        {
+          "text": "No sooner had we launched it ___ orders started coming in.",
+          "answers": [
+            [
+              "than"
+            ]
+          ],
+          "why": "«No sooner… than»."
+        },
+        {
+          "text": "It is the users, not the experts, ___ will decide.",
+          "answers": [
+            [
+              "who",
+              "that"
+            ]
+          ],
+          "why": "«It is… who» destaca a las personas."
+        },
+        {
+          "text": "So successful ___ the trial that we extended it.",
+          "answers": [
+            [
+              "was",
+              "is"
+            ]
+          ],
+          "why": "«So» y adjetivo al principio: inversión."
+        }
+      ],
+      "grammar": "enfasis"
+    },
+    {
+      "type": "comprender",
+      "title": "Consejos de una mala oradora",
+      "about": "Practicas a captar el tono y las ideas de un texto.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "I am, by temperament, a dreadful public speaker. I blush, I race, and I once thanked the wrong city. So when I say that nerves are overrated as an obstacle, please understand that I have consulted them at length.\n\nWhat ruins most presentations is not fear but generosity. We know a great deal, we have been given twenty minutes, and it seems mean not to share everything. So the slides fill up, the voice speeds up, and the audience quietly gives up. The kindest thing you can do is leave things out.\n\nI now prepare by writing down the one sentence I would like a tired person to repeat to their partner that evening. Everything that does not serve that sentence goes, including, last month, a joke I was extremely fond of. Nobody missed it. Nobody ever does.",
+      "items": [
+        {
+          "question": "What does the writer claim about nerves?",
+          "options": [
+            "They should be hidden.",
+            "They disappear with practice.",
+            "They matter less than people think."
+          ],
+          "answer": "They matter less than people think.",
+          "why": "«Overrated as an obstacle»: se les da demasiada importancia."
+        },
+        {
+          "question": "What does she mean by \"generosity\"?",
+          "options": [
+            "Giving away free samples",
+            "Trying to say too much",
+            "Speaking for free"
+          ],
+          "answer": "Trying to say too much",
+          "why": "Querer compartirlo todo."
+        },
+        {
+          "question": "What is the test for each idea?",
+          "options": [
+            "Whether it is original",
+            "Whether it supports the main sentence",
+            "Whether it is funny"
+          ],
+          "answer": "Whether it supports the main sentence",
+          "why": "«Everything that does not serve that sentence goes»."
+        },
+        {
+          "question": "What does the ending suggest?",
+          "options": [
+            "The audience has no sense of humour.",
+            "Jokes should come first.",
+            "We overvalue our own material."
+          ],
+          "answer": "We overvalue our own material.",
+          "why": "Nadie echa de menos lo que quitas."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Una pregunta incómoda",
+      "about": "Practicas a entender cómo se esquiva una respuesta.",
+      "instruction": "Escucha el texto y contesta. Al terminar podrás leerlo.",
+      "text": "That's an excellent question, and I'm glad you raised it. You're right that the first trial fell short of what we had hoped. I could give you a list of reasons, but I'd rather tell you what we changed. We halved the number of features, we brought in two nurses to advise us, and we stopped assuming that people read instructions. The second trial isn't over, so I won't pretend to have the final figures. What I can say is that nobody has dropped out so far.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What does the speaker admit?",
+          "options": [
+            "They ran out of money.",
+            "The first trial disappointed them.",
+            "The nurses left."
+          ],
+          "answer": "The first trial disappointed them.",
+          "why": "«Fell short of what we had hoped»."
+        },
+        {
+          "question": "What did they do after the first trial?",
+          "options": [
+            "They wrote longer instructions.",
+            "They made the product simpler.",
+            "They added features."
+          ],
+          "answer": "They made the product simpler.",
+          "why": "Redujeron las funciones a la mitad."
+        },
+        {
+          "question": "What is the speaker careful about?",
+          "options": [
+            "Giving results too early",
+            "Naming the nurses",
+            "Blaming the users"
+          ],
+          "answer": "Giving results too early",
+          "why": "«I won't pretend to have the final figures»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Desde el escenario",
+      "about": "Practicas el oído con frases largas de una presentación.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Let me put this into perspective.",
+          "why": "«Put into perspective» es dar la medida de algo."
+        },
+        {
+          "text": "I will be happy to take questions at the end.",
+          "why": "Las preguntas se «toman»: «take questions»."
+        },
+        {
+          "text": "What sets us apart is our attention to detail.",
+          "why": "«Set apart» es distinguir de los demás."
+        },
+        {
+          "text": "Seldom does an opportunity like this come along.",
+          "why": "«Seldom» al principio invierte el orden."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Diapositivas con erratas",
+      "about": "Practicas errores que sobreviven en niveles altos.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "This chart shows how have sales grown.",
+          "wrong": "have sales",
+          "answers": [
+            "sales have"
+          ],
+          "why": "Pregunta indirecta: orden normal."
+        },
+        {
+          "text": "We are looking forward to hear your ideas.",
+          "wrong": "hear",
+          "answers": [
+            "hearing"
+          ],
+          "why": "«Look forward to» lleva -ing."
+        },
+        {
+          "text": "The results were enough good to continue.",
+          "wrong": "enough good",
+          "answers": [
+            "good enough"
+          ],
+          "why": "«Enough» va detrás del adjetivo."
+        },
+        {
+          "text": "Our team is consisted of six engineers.",
+          "wrong": "is consisted of",
+          "answers": [
+            "consists of",
+            "is made up of",
+            "is composed of"
+          ],
+          "why": "«Consist of» no va en pasiva."
+        }
+      ],
+      "grammar": "enfasis"
+    },
+    {
+      "type": "transformar",
+      "title": "Pon el foco",
+      "about": "Practicas a destacar una parte de la frase.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "We need your support above all.",
+          "key": "WHAT",
+          "words": [
+            3,
+            5
+          ],
+          "text": "___ is your support.",
+          "answers": [
+            "What we need above all",
+            "What we need most",
+            "What we really need",
+            "What we need"
+          ]
+        },
+        {
+          "from": "I have never been so proud of a team.",
+          "key": "NEVER",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___ so proud of a team.",
+          "answers": [
+            "Never have I been"
+          ],
+          "why": "«Never» al principio invierte el orden."
+        },
+        {
+          "from": "They told us only after the launch.",
+          "key": "ONLY",
+          "words": [
+            6,
+            6
+          ],
+          "text": "___ tell us.",
+          "answers": [
+            "Only after the launch did they"
+          ],
+          "why": "Con «only after…», la inversión va en la segunda parte."
+        },
+        {
+          "from": "Marta had the original idea.",
+          "key": "IT",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___ had the original idea.",
+          "answers": [
+            "It was Marta who",
+            "It was Marta that"
+          ]
+        }
+      ],
+      "grammar": "enfasis"
+    },
+    {
+      "type": "transformar",
+      "title": "Suena más profesional",
+      "about": "Practicas expresiones de presentaciones.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I want to mention one risk.",
+          "key": "ATTENTION",
+          "words": [
+            4,
+            4
+          ],
+          "text": "I'd like to ___ one risk.",
+          "answers": [
+            "draw your attention to",
+            "call your attention to"
+          ],
+          "why": "La atención se «dibuja»: «draw attention to»."
+        },
+        {
+          "from": "We made this app thinking of older people.",
+          "key": "MIND",
+          "words": [
+            5,
+            5
+          ],
+          "text": "This app was designed ___.",
+          "answers": [
+            "with older people in mind"
+          ]
+        },
+        {
+          "from": "The plan has good and bad points.",
+          "key": "PROS",
+          "words": [
+            3,
+            3
+          ],
+          "text": "There are ___ to the plan.",
+          "answers": [
+            "pros and cons"
+          ]
+        },
+        {
+          "from": "We can't say yet if it will work.",
+          "key": "EARLY",
+          "words": [
+            3,
+            4
+          ],
+          "text": "It's ___ say if it will work.",
+          "answers": [
+            "too early to",
+            "still too early to"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Tu turno de preguntas",
+      "about": "Practicas a defender un proyecto.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Thank you. Could you sum up the project in one sentence?"
+        },
+        {
+          "you": "What we offer is a simpler way to learn languages.",
+          "ask": "Di que lo que ofrecéis es una manera más sencilla de aprender idiomas. Empieza con «What we offer».",
+          "must": [
+            "what we offer",
+            "simpler way"
+          ]
+        },
+        {
+          "app": "There are dozens of apps like that already."
+        },
+        {
+          "you": "That's true. What sets us apart is our price.",
+          "ask": "Reconoce que es verdad y di que lo que os distingue es el precio. Usa «sets us apart».",
+          "must": [
+            "true",
+            "sets us apart",
+            "price"
+          ]
+        },
+        {
+          "app": "And if it fails?"
+        },
+        {
+          "you": "I'm glad you raised that. We have a backup plan.",
+          "ask": "Di que te alegra que lo pregunte y que tenéis un plan alternativo. Usa «raised».",
+          "must": [
+            "raised",
+            "plan"
+          ]
+        },
+        {
+          "app": "When could you start?"
+        },
+        {
+          "you": "As soon as we secure the funding.",
+          "ask": "Di que en cuanto consigáis la financiación.",
+          "must": [
+            "as soon as",
+            "funding"
+          ]
+        }
+      ],
+      "grammar": "enfasis"
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Qué harías tú?",
+  "subtitle": "Hablar de posibilidades, consejos y situaciones imaginarias",
+  "description": "Diez ejercicios sobre dilemas y consejos con el primer y el segundo condicional.",
+  "level": "B1",
+  "language": "en",
+  "color": "rosa",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Si pasa esto…",
+      "about": "Practicas a unir una condición con su resultado.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "If you heat ice,",
+          "it melts."
+        ],
+        [
+          "If you don't hurry,",
+          "you'll miss your train."
+        ],
+        [
+          "If I had wings,",
+          "I would fly to work."
+        ],
+        [
+          "If he calls,",
+          "tell him I am busy."
+        ],
+        [
+          "If they won the lottery,",
+          "they would buy a farm."
+        ]
+      ],
+      "why": "Lo que siempre es así va en presente; lo posible, con «will»; lo imaginario, con pasado y «would»."
+    },
+    {
+      "type": "elegir",
+      "title": "Real o imaginario",
+      "about": "Practicas a elegir el condicional adecuado.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "If it rains tomorrow, ___ at home.",
+          "options": [
+            "we stayed",
+            "we would stay",
+            "we'll stay"
+          ],
+          "answer": "we'll stay",
+          "why": "Es posible: primer condicional."
+        },
+        {
+          "text": "If I ___ you, I would talk to her.",
+          "options": [
+            "will be",
+            "were",
+            "am"
+          ],
+          "answer": "were",
+          "why": "«If I were you» sirve para dar consejos."
+        },
+        {
+          "text": "I won't go ___ you come with me.",
+          "options": [
+            "if",
+            "when",
+            "unless"
+          ],
+          "answer": "unless",
+          "why": "«Unless» es «a menos que»."
+        },
+        {
+          "text": "What would you do if you ___ a wallet?",
+          "options": [
+            "found",
+            "find",
+            "would find"
+          ],
+          "answer": "found",
+          "why": "Situación imaginaria: pasado detrás de «if»."
+        },
+        {
+          "text": "If she ___ more, she would pass.",
+          "options": [
+            "would study",
+            "studied",
+            "studies"
+          ],
+          "answer": "studied",
+          "why": "Detrás de «if» no va «would»."
+        }
+      ],
+      "grammar": "cond-segundo"
+    },
+    {
+      "type": "huecos",
+      "title": "Consultorio",
+      "about": "Practicas a completar una carta de consejo.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Dear Worried, if I were in your ___, I would tell your friend the truth. She ___ be angry at first, but she will understand. ___ you say nothing, the problem will get ___. You could also ask a relative for ___.",
+          "answers": [
+            "shoes",
+            "might",
+            "If",
+            "worse",
+            "advice"
+          ],
+          "why": "«In your shoes» es «en tu lugar», y «advice» no tiene plural."
+        }
+      ],
+      "bank": [
+        "shoes",
+        "might",
+        "If",
+        "worse",
+        "advice"
+      ],
+      "extra": [
+        "Unless",
+        "advices"
+      ],
+      "grammar": "cond-segundo"
+    },
+    {
+      "type": "huecos",
+      "title": "Completa la condición",
+      "about": "Practicas a escribir los dos condicionales.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "If you ___ (eat) all that, you ___ (feel) sick.",
+          "answers": [
+            "eat",
+            [
+              "will feel",
+              "'ll feel",
+              "might feel"
+            ]
+          ],
+          "why": "Es un aviso real: presente y «will»."
+        },
+        {
+          "text": "If I ___ (have) more time, I ___ (learn) to cook.",
+          "answers": [
+            "had",
+            [
+              "would learn",
+              "'d learn",
+              "could learn"
+            ]
+          ],
+          "why": "Pero no lo tengo: pasado y «would»."
+        },
+        {
+          "text": "We ___ (not / get) lost if we ___ (use) the map.",
+          "answers": [
+            "won't get",
+            "use"
+          ],
+          "why": "Una posibilidad real: «won't» y presente."
+        },
+        {
+          "text": "If he ___ (not / be) so lazy, he ___ (find) a job.",
+          "answers": [
+            [
+              "weren't",
+              "wasn't",
+              "were not"
+            ],
+            [
+              "would find",
+              "'d find",
+              "could find"
+            ]
+          ],
+          "why": "«Weren't» y «wasn't» son correctas."
+        }
+      ],
+      "grammar": "cond-segundo"
+    },
+    {
+      "type": "ordenar",
+      "title": "Pregunta y aconseja",
+      "about": "Practicas el orden de las frases con «if».",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Qué harías si perdieras el móvil?",
+          "answer": [
+            "What",
+            "would",
+            "you",
+            "do",
+            "if",
+            "you lost",
+            "your phone"
+          ],
+          "end": "?",
+          "extra": [
+            "you lose"
+          ],
+          "why": "Detrás de «if», pasado."
+        },
+        {
+          "hint": "Yo en tu lugar no lo compraría.",
+          "answer": [
+            "If",
+            "I",
+            "were you,",
+            "I",
+            "wouldn't",
+            "buy it"
+          ],
+          "end": ".",
+          "extra": [
+            "won't"
+          ],
+          "why": "Consejo: «If I were you, I wouldn't…»."
+        },
+        {
+          "hint": "Si lo ves, dale esto.",
+          "answer": [
+            "If",
+            "you",
+            "see",
+            "him,",
+            "give",
+            "him this"
+          ],
+          "end": ".",
+          "extra": [
+            "will see"
+          ],
+          "why": "Detrás de «if» no va «will»."
+        }
+      ],
+      "grammar": "cond-primero"
+    },
+    {
+      "type": "comprender",
+      "title": "Tres respuestas a un dilema",
+      "about": "Practicas a comparar opiniones.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "The question: You find £200 in the pocket of a second-hand coat. What would you do?\n\nNadia: I'd go back to the shop. If the coat belonged to an old person who had died, the family might need the money.\n\nOwen: I'd keep it, and I wouldn't feel bad. The shop sells what people give away. If they don't check the pockets, that's their problem.\n\nFay: I'd give half to charity and spend the other half on dinner with friends. If nobody can find the owner, at least some people will have a good day.",
+      "items": [
+        {
+          "question": "Who would return to the shop?",
+          "options": [
+            "Owen",
+            "Nadia",
+            "Fay"
+          ],
+          "answer": "Nadia",
+          "why": "«I'd go back to the shop»."
+        },
+        {
+          "question": "Who thinks the shop should be more careful?",
+          "options": [
+            "Owen",
+            "Nadia",
+            "Fay"
+          ],
+          "answer": "Owen",
+          "why": "«If they don't check the pockets, that's their problem»."
+        },
+        {
+          "question": "What would Fay do with the money?",
+          "options": [
+            "Give all of it away",
+            "Keep all of it",
+            "Share it"
+          ],
+          "answer": "Share it",
+          "why": "Mitad para una causa y mitad para una cena."
+        },
+        {
+          "question": "Whose family is Nadia thinking of?",
+          "options": [
+            "Her own",
+            "The previous owner's",
+            "The shop owner's"
+          ],
+          "answer": "The previous owner's",
+          "why": "La familia de quien tuvo antes el abrigo."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Si yo fuera tú",
+      "about": "Practicas el oído con condicionales.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "If I were you, I'd say sorry.",
+          "why": "«I'd» es «I would»."
+        },
+        {
+          "text": "What would happen if we said no?",
+          "why": "«Would» suena muy débil."
+        },
+        {
+          "text": "We'll be late unless we leave now.",
+          "why": "«Unless» es «si no»."
+        },
+        {
+          "text": "I wouldn't do that if I were you.",
+          "why": "También se puede empezar por la consecuencia."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Condiciones mal puestas",
+      "about": "Practicas errores frecuentes con «if».",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "If I would have a car, I would drive you home.",
+          "wrong": "would have",
+          "answers": [
+            "had"
+          ],
+          "why": "Detrás de «if» no va «would»."
+        },
+        {
+          "text": "If you will need help, call me.",
+          "wrong": "will need",
+          "answers": [
+            "need"
+          ],
+          "why": "Detrás de «if», presente aunque hable del futuro."
+        },
+        {
+          "text": "She gave me a good advice.",
+          "wrong": "a good advice",
+          "answers": [
+            "good advice",
+            "some good advice",
+            "a good piece of advice",
+            "a piece of good advice"
+          ],
+          "why": "«Advice» no se cuenta."
+        },
+        {
+          "text": "Unless you don't study, you will fail.",
+          "wrong": "Unless",
+          "answers": [
+            "If"
+          ],
+          "why": "«Unless» ya es «si no»: con «don't» sobra."
+        }
+      ],
+      "grammar": "cond-segundo"
+    },
+    {
+      "type": "transformar",
+      "title": "La misma condición",
+      "about": "Practicas a decirlo con otra estructura.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I don't have a garden, so I can't have a dog.",
+          "key": "HAD",
+          "words": [
+            2,
+            2
+          ],
+          "text": "If ___ a garden, I could have a dog.",
+          "answers": [
+            "I had"
+          ],
+          "why": "Lo contrario de la realidad, en pasado."
+        },
+        {
+          "from": "If you don't book now, there won't be any tickets.",
+          "key": "UNLESS",
+          "words": [
+            3,
+            3
+          ],
+          "text": "There won't be any tickets ___ now.",
+          "answers": [
+            "unless you book",
+            "unless we book"
+          ]
+        },
+        {
+          "from": "You should see a dentist.",
+          "key": "WERE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "If ___, I would see a dentist.",
+          "answers": [
+            "I were you"
+          ],
+          "why": "La fórmula para dar consejos."
+        },
+        {
+          "from": "Hurry, or we'll miss the start.",
+          "key": "IF",
+          "words": [
+            4,
+            5
+          ],
+          "text": "We'll miss the start ___.",
+          "answers": [
+            "if we don't hurry",
+            "if you don't hurry",
+            "if we do not hurry"
+          ]
+        }
+      ],
+      "grammar": "cond-segundo"
+    },
+    {
+      "type": "hablar",
+      "title": "¿Y tú qué harías?",
+      "about": "Practicas a dar consejos y contestar a un dilema.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "My best friend forgot my birthday. What would you do?"
+        },
+        {
+          "you": "If I were you, I'd talk to her.",
+          "ask": "Dile que, en su lugar, hablarías con ella.",
+          "must": [
+            "if I were you",
+            "talk to her"
+          ]
+        },
+        {
+          "app": "But what if she gets angry?"
+        },
+        {
+          "you": "If she gets angry, tell her how you feel.",
+          "ask": "Dile que, si se enfada, le cuente cómo se siente.",
+          "must": [
+            "angry",
+            "how you feel"
+          ]
+        },
+        {
+          "app": "You're right. What would you do with a free day tomorrow?"
+        },
+        {
+          "you": "I would go to the beach.",
+          "ask": "Di que irías a la playa.",
+          "must": [
+            "would go",
+            "beach"
+          ]
+        },
+        {
+          "app": "And if it rained?"
+        },
+        {
+          "you": "I'd stay in bed and read.",
+          "ask": "Di que te quedarías en la cama leyendo.",
+          "must": [
+            "stay in bed",
+            "read"
+          ]
+        }
+      ],
+      "grammar": "cond-segundo"
+    }
+  ]
+}

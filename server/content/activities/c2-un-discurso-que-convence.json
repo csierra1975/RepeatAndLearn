@@ -1,0 +1,569 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un discurso que convence",
+  "subtitle": "Ritmo, imagen y orden: los recursos de la oratoria",
+  "description": "Doce ejercicios para reconocer y usar los recursos que hacen memorable un discurso.",
+  "level": "C2",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Pon nombre al recurso",
+      "about": "Practicas a reconocer figuras retóricas.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "We will not tire, we will not falter, we will not fail.",
+          "repetition"
+        ],
+        [
+          "Is this really the best we can do?",
+          "rhetorical question"
+        ],
+        [
+          "It was a small step, but a long road.",
+          "contrast"
+        ],
+        [
+          "Hope is a candle in a draughty house.",
+          "metaphor"
+        ],
+        [
+          "He is not exactly a stranger to applause.",
+          "understatement"
+        ],
+        [
+          "I've told you a million times.",
+          "exaggeration"
+        ]
+      ],
+      "why": "El «understatement», decir menos de lo que se piensa, es muy apreciado en el inglés británico."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Qué efecto busca?",
+      "about": "Practicas a distinguir la intención de cada frase.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Unir al público": [
+          "We are all in this together",
+          "Friends, neighbours, colleagues"
+        ],
+        "Llamar a la acción": [
+          "The time for waiting is over",
+          "Let us begin tonight"
+        ],
+        "Mostrar modestia": [
+          "I claim no special wisdom",
+          "I stand here with more questions than answers"
+        ]
+      },
+      "speak": true,
+      "why": "Los buenos discursos suelen pasar por los tres momentos."
+    },
+    {
+      "type": "elegir",
+      "title": "Primero lo importante",
+      "about": "Practicas a adelantar una parte de la frase.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ I may be, but I am not naive.",
+          "options": [
+            "Old",
+            "Being old",
+            "I am old"
+          ],
+          "answer": "Old",
+          "why": "«Old I may be» adelanta el adjetivo para destacarlo."
+        },
+        {
+          "text": "Gone ___ when a handshake was enough.",
+          "options": [
+            "the days are",
+            "are the days",
+            "have the days"
+          ],
+          "answer": "are the days",
+          "why": "«Gone are the days»: inversión fija."
+        },
+        {
+          "text": "Such ___ his charm that nobody noticed the mistake.",
+          "options": [
+            "it was",
+            "had",
+            "was"
+          ],
+          "answer": "was",
+          "why": "«Such was… that» es una inversión enfática."
+        },
+        {
+          "text": "Try ___ they might, they could not silence her.",
+          "options": [
+            "however",
+            "though",
+            "as"
+          ],
+          "answer": "as",
+          "why": "«Try as they might» es «por más que lo intentaron»."
+        },
+        {
+          "text": "This I ___: we will be back.",
+          "options": [
+            "promise you",
+            "am promising you that",
+            "do promise that"
+          ],
+          "answer": "promise you",
+          "why": "«This I promise you» adelanta el complemento."
+        }
+      ],
+      "grammar": "anteposicion"
+    },
+    {
+      "type": "huecos",
+      "title": "Una sola palabra",
+      "about": "Practicas las palabras clave de un registro elevado.",
+      "instruction": "Escribe una sola palabra en cada hueco.",
+      "items": [
+        {
+          "text": "Little ___ they know what lay ahead.",
+          "answers": [
+            [
+              "did"
+            ]
+          ],
+          "why": "«Little» al principio invierte el orden."
+        },
+        {
+          "text": "Be that ___ it may, we must press on.",
+          "answers": [
+            [
+              "as"
+            ]
+          ],
+          "why": "«Be that as it may» es «sea como sea»."
+        },
+        {
+          "text": "Far be it ___ me to criticise, but the roof is on fire.",
+          "answers": [
+            [
+              "from"
+            ]
+          ],
+          "why": "«Far be it from me» es «líbreme Dios de»."
+        },
+        {
+          "text": "On no account ___ we forget those who came before us.",
+          "answers": [
+            [
+              "must",
+              "should",
+              "can",
+              "may",
+              "shall",
+              "will"
+            ]
+          ],
+          "why": "«On no account» obliga a invertir."
+        },
+        {
+          "text": "___ it not for you, none of us would be here.",
+          "answers": [
+            [
+              "Were"
+            ]
+          ],
+          "why": "«Were it not for» es «si no fuera por»."
+        }
+      ],
+      "grammar": "anteposicion"
+    },
+    {
+      "type": "huecos",
+      "title": "Transforma la palabra",
+      "about": "Practicas a formar palabras a partir de otra.",
+      "instruction": "Escribe en cada hueco la palabra que se forma con la que va entre paréntesis.",
+      "items": [
+        {
+          "text": "She spoke with great ___ (eloquent).",
+          "answers": [
+            [
+              "eloquence"
+            ]
+          ],
+          "why": "De adjetivo a nombre: -ence."
+        },
+        {
+          "text": "His argument was utterly ___ (convince).",
+          "answers": [
+            [
+              "unconvincing",
+              "convincing"
+            ]
+          ],
+          "why": "Con «utterly» se espera lo negativo, aunque también cabe lo positivo."
+        },
+        {
+          "text": "The ___ (resolve) to act was passed unanimously.",
+          "answers": [
+            [
+              "resolution"
+            ]
+          ],
+          "why": "Lo que se aprueba es una «resolution»."
+        },
+        {
+          "text": "It was a ___ (memory) evening.",
+          "answers": [
+            [
+              "memorable"
+            ]
+          ],
+          "why": "«Memorable» es digno de recuerdo."
+        },
+        {
+          "text": "Their courage was an ___ (inspire) to us all.",
+          "answers": [
+            [
+              "inspiration"
+            ]
+          ],
+          "why": "De verbo a nombre: -ation."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "El brindis",
+      "about": "Practicas a apreciar el tono de un discurso.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "I was asked to say a few words about Harold, and Harold was asked to approve them, which is why this will be short.\n\nWe opened the bookshop together in the worst winter for thirty years. We had four hundred books, one heater and, by my count, two customers, one of whom had come in to ask for directions. Any sensible person would have closed by Easter. I suggested as much. Harold looked at me as if I had proposed burning the stock, and ordered another two hundred volumes of poetry.\n\nPoetry! I said it would never sell. I am delighted to report that I was right. It never has. But people came in to laugh at the sheer quantity of it, and stayed to buy a novel, and came back with their children, and now, God help us, with their grandchildren.\n\nSo please raise your glasses to the most stubborn, least businesslike man I know. Thank heaven one of us never listened.",
+      "items": [
+        {
+          "question": "What does the speaker suggest about Harold's approval?",
+          "options": [
+            "Harold removed parts of it.",
+            "Harold refused to read it.",
+            "Harold wrote the speech."
+          ],
+          "answer": "Harold removed parts of it.",
+          "why": "Por eso el discurso «will be short»."
+        },
+        {
+          "question": "What was the result of buying the poetry?",
+          "options": [
+            "It ruined the shop.",
+            "It sold very well.",
+            "It attracted people who bought other books."
+          ],
+          "answer": "It attracted people who bought other books.",
+          "why": "No se vendió nunca, pero hizo entrar a la gente."
+        },
+        {
+          "question": "How does the speaker feel about having been right?",
+          "options": [
+            "Surprised",
+            "Bitter",
+            "Amused"
+          ],
+          "answer": "Amused",
+          "why": "«I am delighted to report that I was right»: se ríe de sí mismo."
+        },
+        {
+          "question": "What does \"one of us never listened\" imply?",
+          "options": [
+            "Harold's stubbornness saved the shop.",
+            "The speaker regrets the partnership.",
+            "Harold is hard of hearing."
+          ],
+          "answer": "Harold's stubbornness saved the shop.",
+          "why": "Menos mal que Harold no le hizo caso."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "El arranque",
+      "about": "Practicas a captar la estrategia de quien habla.",
+      "instruction": "Escucha el texto y contesta. Al terminar podrás leerlo.",
+      "text": "They told me to open with a joke. I have looked at the figures, and I'm afraid I haven't got one. One child in five in this city goes to school hungry. Not in some other century, not in some other country. Here, this morning, while you and I were deciding between toast and cereal. I am not going to ask you to feel guilty. Guilt is a comfortable emotion; you can have it sitting down. I am going to ask you to stand up.",
+      "listen": true,
+      "items": [
+        {
+          "question": "Why does the speaker mention a joke?",
+          "options": [
+            "To criticise another speaker",
+            "To make people relax",
+            "To stress how serious the subject is"
+          ],
+          "answer": "To stress how serious the subject is",
+          "why": "El contraste prepara el golpe de la cifra."
+        },
+        {
+          "question": "What is the effect of the toast and cereal?",
+          "options": [
+            "It connects the problem with the listeners' own morning.",
+            "It advertises a breakfast scheme.",
+            "It shows what children should eat."
+          ],
+          "answer": "It connects the problem with the listeners' own morning.",
+          "why": "Lo acerca a la vida del público."
+        },
+        {
+          "question": "What does the speaker think of guilt?",
+          "options": [
+            "It is necessary.",
+            "It changes nothing by itself.",
+            "It is cruel."
+          ],
+          "answer": "It changes nothing by itself.",
+          "why": "«You can have it sitting down»: no obliga a actuar."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Frases para recordar",
+      "about": "Practicas el oído con frases de discurso.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Never have so many asked for so little.",
+          "why": "«Never» al principio invierte el orden."
+        },
+        {
+          "text": "Ours is not a story of easy victories.",
+          "why": "«Ours» es «la nuestra», y va delante para destacar."
+        },
+        {
+          "text": "What we lack in numbers, we make up for in nerve.",
+          "why": "«Make up for» es compensar."
+        },
+        {
+          "text": "Come what may, we shall not be moved.",
+          "why": "«Come what may» es «pase lo que pase»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Erratas en el atril",
+      "about": "Practicas errores difíciles de ver.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "Only then I understood what she meant.",
+          "wrong": "I understood",
+          "answers": [
+            "did I understand"
+          ],
+          "why": "«Only then» invierte el orden."
+        },
+        {
+          "text": "No sooner had he spoken when the crowd stood up.",
+          "wrong": "when",
+          "answers": [
+            "than"
+          ],
+          "why": "La pareja es «no sooner… than»."
+        },
+        {
+          "text": "Hard as did she try, she lost.",
+          "wrong": "did she try",
+          "answers": [
+            "she tried",
+            "she might try"
+          ],
+          "why": "«Hard as she tried»: sin inversión."
+        },
+        {
+          "text": "Their success is second to nothing.",
+          "wrong": "nothing",
+          "answers": [
+            "none"
+          ],
+          "why": "La expresión fija es «second to none»."
+        }
+      ],
+      "grammar": "inversion"
+    },
+    {
+      "type": "transformar",
+      "title": "Dale solemnidad",
+      "about": "Practicas inversiones y anteposiciones.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "Although she was tired, she went on speaking.",
+          "key": "AS",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___, she went on speaking.",
+          "answers": [
+            "Tired as she was"
+          ],
+          "why": "«Tired as she was» es «cansada como estaba»."
+        },
+        {
+          "from": "The noise was so great that we had to stop.",
+          "key": "SUCH",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___ that we had to stop.",
+          "answers": [
+            "Such was the noise"
+          ]
+        },
+        {
+          "from": "I won't apologise under any circumstances.",
+          "key": "NO",
+          "words": [
+            5,
+            5
+          ],
+          "text": "___ apologise.",
+          "answers": [
+            "Under no circumstances will I",
+            "Under no circumstances shall I",
+            "Under no circumstances would I"
+          ]
+        },
+        {
+          "from": "A letter lay on the table.",
+          "key": "LAY",
+          "words": [
+            3,
+            4
+          ],
+          "text": "On the table ___.",
+          "answers": [
+            "lay a letter",
+            "there lay a letter"
+          ],
+          "why": "Tras un lugar al principio, el verbo puede ir delante."
+        }
+      ],
+      "grammar": "anteposicion"
+    },
+    {
+      "type": "transformar",
+      "title": "Dilo con ingenio",
+      "about": "Practicas expresiones idiomáticas.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "He said something very obvious.",
+          "key": "STATED",
+          "words": [
+            3,
+            3
+          ],
+          "text": "He ___.",
+          "answers": [
+            "stated the obvious"
+          ]
+        },
+        {
+          "from": "Her speech made everyone cry.",
+          "key": "TEARS",
+          "words": [
+            4,
+            4
+          ],
+          "text": "Her speech ___.",
+          "answers": [
+            "moved everyone to tears",
+            "reduced everyone to tears",
+            "brought everyone to tears"
+          ],
+          "why": "«Move to tears» es emocionar hasta las lágrimas."
+        },
+        {
+          "from": "Let's say honestly what we think.",
+          "key": "SPADE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "Let's ___ a spade.",
+          "answers": [
+            "call a spade"
+          ],
+          "why": "«Call a spade a spade» es llamar a las cosas por su nombre."
+        },
+        {
+          "from": "In the end, actions matter more than words.",
+          "key": "LOUDER",
+          "words": [
+            3,
+            3
+          ],
+          "text": "In the end, actions ___ words.",
+          "answers": [
+            "speak louder than"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Unas palabras",
+      "about": "Practicas a improvisar un pequeño discurso.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "The guests are waiting. Would you say a few words?"
+        },
+        {
+          "you": "Unaccustomed as I am to public speaking, I'll do my best.",
+          "ask": "Di, con humor, que aunque no tienes costumbre de hablar en público, lo harás lo mejor que puedas. Empieza con «Unaccustomed as…».",
+          "must": [
+            "unaccustomed as I am",
+            "my best"
+          ]
+        },
+        {
+          "app": "Wonderful. How would you describe the bride?"
+        },
+        {
+          "you": "Never have I met a more generous person.",
+          "ask": "Di que nunca has conocido a una persona más generosa. Empieza con «Never…».",
+          "must": [
+            "never have I",
+            "generous"
+          ]
+        },
+        {
+          "app": "And the groom?"
+        },
+        {
+          "you": "Patient he may not be, but he is loyal.",
+          "ask": "Di que quizá no tenga paciencia, pero que es leal. Empieza con «Patient…».",
+          "must": [
+            "patient he may not be",
+            "loyal"
+          ]
+        },
+        {
+          "app": "Lovely. And how will you finish?"
+        },
+        {
+          "you": "Come what may, may they always have each other.",
+          "ask": "Desea que, pase lo que pase, siempre se tengan el uno al otro. Empieza con «Come what may…».",
+          "must": [
+            "come what may",
+            "each other"
+          ]
+        }
+      ],
+      "grammar": "anteposicion"
+    }
+  ]
+}

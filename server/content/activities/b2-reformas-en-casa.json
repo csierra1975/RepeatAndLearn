@@ -1,0 +1,468 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Reformas en casa",
+  "subtitle": "Encargar trabajos, quejarse y contar cómo va la obra",
+  "description": "Diez ejercicios para hablar de lo que haces tú y de lo que te hacen otros, con «have something done».",
+  "level": "B2",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿A quién llamo?",
+      "about": "Practicas los oficios relacionados con una casa.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "A pipe is leaking.",
+          "a plumber"
+        ],
+        [
+          "The lights keep going out.",
+          "an electrician"
+        ],
+        [
+          "The walls need painting.",
+          "a decorator"
+        ],
+        [
+          "I want new wooden shelves.",
+          "a carpenter"
+        ],
+        [
+          "I've locked myself out.",
+          "a locksmith"
+        ]
+      ],
+      "why": "La b de «plumber» no suena."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Lo haces tú o te lo hacen?",
+      "about": "Practicas «have something done».",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I ___ my hair cut every month.",
+          "options": [
+            "make",
+            "do",
+            "have"
+          ],
+          "answer": "have",
+          "why": "Te lo corta otra persona: «have my hair cut»."
+        },
+        {
+          "text": "We had the roof ___ after the storm.",
+          "options": [
+            "repair",
+            "repaired",
+            "to repair"
+          ],
+          "answer": "repaired",
+          "why": "«Have», la cosa y el participio."
+        },
+        {
+          "text": "She got her brother ___ the wall.",
+          "options": [
+            "to paint",
+            "paint",
+            "painted"
+          ],
+          "answer": "to paint",
+          "why": "«Get someone to do»: con «to»."
+        },
+        {
+          "text": "He had the builder ___ the door.",
+          "options": [
+            "to move",
+            "move",
+            "moved to"
+          ],
+          "answer": "move",
+          "why": "«Have someone do»: sin «to»."
+        },
+        {
+          "text": "These windows need ___.",
+          "options": [
+            "cleaning",
+            "to clean",
+            "clean"
+          ],
+          "answer": "cleaning",
+          "why": "«Need» más -ing tiene sentido pasivo."
+        }
+      ],
+      "grammar": "causativo"
+    },
+    {
+      "type": "huecos",
+      "title": "Un presupuesto",
+      "about": "Practicas a completar un correo a un albañil.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Hi Mick, Thanks for ___ round yesterday. We're happy with the ___, but could you tell us how long the work is ___ to take? We'd like to have the kitchen finished ___ Christmas, as we've got family ___ to stay.",
+          "answers": [
+            "coming",
+            "quote",
+            "likely",
+            "by",
+            "coming"
+          ],
+          "why": "«Quote» es el presupuesto que da un profesional."
+        }
+      ],
+      "bank": [
+        "coming",
+        "quote",
+        "likely",
+        "by",
+        "coming"
+      ],
+      "extra": [
+        "until",
+        "probably"
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Encargos",
+      "about": "Practicas a escribir la forma causativa y la pasiva.",
+      "instruction": "Escribe las palabras entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "We're ___ (have / the house / paint) next week.",
+          "answers": [
+            [
+              "having the house painted"
+            ]
+          ],
+          "why": "El orden es: «have», la cosa y el participio."
+        },
+        {
+          "text": "The bathroom ___ (must / finish) before Friday.",
+          "answers": [
+            [
+              "must be finished"
+            ]
+          ],
+          "why": "Pasiva con un modal: «be» y participio."
+        },
+        {
+          "text": "I ___ (have / my car / steal) last summer.",
+          "answers": [
+            [
+              "had my car stolen"
+            ]
+          ],
+          "why": "También se usa para lo malo que te pasa."
+        },
+        {
+          "text": "The old pipes ___ (replace) at the moment.",
+          "answers": [
+            [
+              "are being replaced"
+            ]
+          ],
+          "why": "En marcha ahora: «are being»."
+        }
+      ],
+      "grammar": "causativo"
+    },
+    {
+      "type": "comprender",
+      "title": "Dos semanas, dijeron",
+      "about": "Practicas a entender el humor de un relato.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "The builders said it would take two weeks. That was in March. By May we had got used to washing the dishes in the bath, and my husband could cook a whole meal on a camping stove.\n\nIt wasn't their fault, or not entirely. When they took up the kitchen floor, they found another floor, and under that one, a well. A real one, nine metres deep, with water at the bottom. Everything stopped while we had it examined by an engineer, then by a historian, and finally by a man from the council, who seemed disappointed that it was safe.\n\nWe could have had it filled in. Instead, we had a thick piece of glass put over it. Guests refuse to walk on it, the cat sleeps on it, and nobody has ever asked us how much the kitchen cost.",
+      "items": [
+        {
+          "question": "Why did the family wash dishes in the bath?",
+          "options": [
+            "The kitchen was not finished.",
+            "The well was full.",
+            "They liked it."
+          ],
+          "answer": "The kitchen was not finished.",
+          "why": "La obra de la cocina se alargó."
+        },
+        {
+          "question": "What delayed the work?",
+          "options": [
+            "A strike",
+            "A lack of money",
+            "An unexpected discovery"
+          ],
+          "answer": "An unexpected discovery",
+          "why": "Encontraron un pozo bajo el suelo."
+        },
+        {
+          "question": "How did the man from the council seem?",
+          "options": [
+            "Sorry there was no problem",
+            "Angry about the noise",
+            "Frightened"
+          ],
+          "answer": "Sorry there was no problem",
+          "why": "«Disappointed that it was safe»."
+        },
+        {
+          "question": "What did the family do with the well?",
+          "options": [
+            "They used the water.",
+            "They covered it with glass.",
+            "They filled it in."
+          ],
+          "answer": "They covered it with glass.",
+          "why": "«A thick piece of glass put over it»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Ruido de obras",
+      "about": "Practicas el oído con frases sobre arreglos.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "We are having a new kitchen put in.",
+          "why": "«Put in» es «instalar»."
+        },
+        {
+          "text": "The boiler needs replacing.",
+          "why": "«Needs replacing» es «hay que cambiarla»."
+        },
+        {
+          "text": "Where did you get it fixed?",
+          "why": "«Get it fixed» es más coloquial que «have it fixed»."
+        },
+        {
+          "text": "It should have been done weeks ago.",
+          "why": "«Should have been» se dice muy seguido."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Chapuzas por arreglar",
+      "about": "Practicas errores frecuentes con el causativo.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "I cut my hair at the hairdresser yesterday.",
+          "wrong": "cut my hair",
+          "answers": [
+            "had my hair cut",
+            "got my hair cut"
+          ],
+          "why": "Si te lo corta otra persona: «had my hair cut»."
+        },
+        {
+          "text": "We must to call the plumber.",
+          "wrong": "must to",
+          "answers": [
+            "must",
+            "have to",
+            "need to"
+          ],
+          "why": "«Must» no lleva «to»."
+        },
+        {
+          "text": "She made me to clean the garage.",
+          "wrong": "to clean",
+          "answers": [
+            "clean"
+          ],
+          "why": "«Make someone do»: sin «to»."
+        },
+        {
+          "text": "The house is been painted.",
+          "wrong": "been",
+          "answers": [
+            "being"
+          ],
+          "why": "En marcha ahora: «is being painted»."
+        }
+      ],
+      "grammar": "causativo"
+    },
+    {
+      "type": "transformar",
+      "title": "Que lo haga otro",
+      "about": "Practicas el causativo.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "A mechanic checks my brakes every year.",
+          "key": "CHECKED",
+          "words": [
+            4,
+            4
+          ],
+          "text": "I ___ every year.",
+          "answers": [
+            "have my brakes checked",
+            "get my brakes checked"
+          ]
+        },
+        {
+          "from": "Someone broke her nose in the match.",
+          "key": "HAD",
+          "words": [
+            4,
+            4
+          ],
+          "text": "She ___ in the match.",
+          "answers": [
+            "had her nose broken"
+          ],
+          "why": "Para algo malo que te ocurre."
+        },
+        {
+          "from": "You should ask someone to test your eyes.",
+          "key": "TESTED",
+          "words": [
+            4,
+            4
+          ],
+          "text": "You should ___.",
+          "answers": [
+            "have your eyes tested",
+            "get your eyes tested"
+          ]
+        },
+        {
+          "from": "I persuaded him to lower the price.",
+          "key": "GOT",
+          "words": [
+            4,
+            4
+          ],
+          "text": "I ___ the price.",
+          "answers": [
+            "got him to lower",
+            "got him to reduce",
+            "got him to drop"
+          ]
+        }
+      ],
+      "grammar": "causativo"
+    },
+    {
+      "type": "transformar",
+      "title": "En pasiva",
+      "about": "Practicas pasivas avanzadas.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "They are building a wall in the garden.",
+          "key": "BEING",
+          "words": [
+            3,
+            4
+          ],
+          "text": "A wall ___ in the garden.",
+          "answers": [
+            "is being built",
+            "is being put up"
+          ]
+        },
+        {
+          "from": "You have to sign the contract today.",
+          "key": "SIGNED",
+          "words": [
+            3,
+            4
+          ],
+          "text": "The contract ___ today.",
+          "answers": [
+            "has to be signed",
+            "must be signed",
+            "needs to be signed"
+          ]
+        },
+        {
+          "from": "People say the house is haunted.",
+          "key": "SAID",
+          "words": [
+            4,
+            4
+          ],
+          "text": "The house ___ haunted.",
+          "answers": [
+            "is said to be"
+          ],
+          "why": "«Is said to be» es «dicen que es»."
+        },
+        {
+          "from": "Nobody told us about the delay.",
+          "key": "WERE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "We ___ about the delay.",
+          "answers": [
+            "were not told",
+            "were never told",
+            "were told nothing"
+          ]
+        }
+      ],
+      "grammar": "pasiva-avanzada"
+    },
+    {
+      "type": "hablar",
+      "title": "Hablar con el albañil",
+      "about": "Practicas a pedir explicaciones por una obra.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Morning! We've got a small problem with the bathroom."
+        },
+        {
+          "you": "What's happened? It should have been finished yesterday.",
+          "ask": "Pregunta qué ha pasado y di que debería haber estado terminado ayer.",
+          "must": [
+            "should have been finished"
+          ]
+        },
+        {
+          "app": "The new tiles haven't arrived."
+        },
+        {
+          "you": "When are they likely to arrive?",
+          "ask": "Pregunta cuándo es probable que lleguen. Usa «likely».",
+          "must": [
+            "when",
+            "likely to arrive"
+          ]
+        },
+        {
+          "app": "On Thursday, I'm told."
+        },
+        {
+          "you": "In that case, could you have the kitchen painted first?",
+          "ask": "Pregunta si, en ese caso, podría encargarse de que pinten primero la cocina. Usa «have… painted».",
+          "must": [
+            "kitchen painted"
+          ]
+        },
+        {
+          "app": "No problem. Anything else?"
+        },
+        {
+          "you": "Yes, the front door needs fixing.",
+          "ask": "Di que sí, que hay que arreglar la puerta de entrada.",
+          "must": [
+            "door",
+            "needs fixing"
+          ]
+        }
+      ],
+      "grammar": "causativo"
+    }
+  ]
+}

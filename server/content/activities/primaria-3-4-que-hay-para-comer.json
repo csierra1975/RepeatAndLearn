@@ -1,0 +1,243 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Qué hay para comer?",
+  "subtitle": "Primaria, 3.º y 4.º: fruta, pan, me gusta, no me gusta…",
+  "description": "Seis ejercicios cortos para hablar de comida y decir lo que te gusta.",
+  "level": "A1",
+  "language": "en",
+  "color": "rosa",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¡A la mesa!",
+      "about": "Aprendes palabras de comida.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "bread",
+          "pan"
+        ],
+        [
+          "cheese",
+          "queso"
+        ],
+        [
+          "egg",
+          "huevo"
+        ],
+        [
+          "chicken",
+          "pollo"
+        ],
+        [
+          "rice",
+          "arroz"
+        ],
+        [
+          "juice",
+          "zumo"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Fruta o verdura?",
+      "about": "Practicas nombres de frutas y verduras.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Fruit": [
+          "an apple",
+          "a pear",
+          "grapes",
+          "a lemon"
+        ],
+        "Vegetables": [
+          "a carrot",
+          "an onion",
+          "peas",
+          "a potato"
+        ]
+      },
+      "speak": true,
+      "why": "«Grapes» son uvas y «peas», guisantes."
+    },
+    {
+      "type": "elegir",
+      "title": "Me gusta, no me gusta",
+      "about": "Practicas «like» y «some».",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I ___ bananas. Yummy!",
+          "options": [
+            "don't like",
+            "like",
+            "likes"
+          ],
+          "answer": "like",
+          "why": "«Yummy» es «qué rico»: le gustan."
+        },
+        {
+          "text": "I ___ like onions. Yuck!",
+          "options": [
+            "don't",
+            "not",
+            "doesn't"
+          ],
+          "answer": "don't",
+          "why": "«Yuck» es «qué asco»: «I don't like»."
+        },
+        {
+          "text": "She ___ pizza.",
+          "options": [
+            "like",
+            "likes",
+            "liking"
+          ],
+          "answer": "likes",
+          "why": "Con «she», el verbo lleva -s."
+        },
+        {
+          "text": "Can I have ___ water, please?",
+          "options": [
+            "a",
+            "some",
+            "an"
+          ],
+          "answer": "some",
+          "why": "El agua no se cuenta: «some water»."
+        }
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "El bocadillo de Max",
+      "about": "Practicas a leer un texto corto.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "I'm Max and I'm very ___! I want a big sandwich. I need some bread, some ___ and a tomato. I don't like ___ in my sandwich because it's sweet! My mum ___ me a glass of milk. ___ you!",
+          "answers": [
+            "hungry",
+            "cheese",
+            "banana",
+            "gives",
+            "Thank"
+          ],
+          "why": "«I'm hungry» es «tengo hambre»."
+        }
+      ],
+      "bank": [
+        "hungry",
+        "cheese",
+        "banana",
+        "gives",
+        "Thank"
+      ],
+      "extra": [
+        "blue"
+      ]
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase.",
+      "items": [
+        {
+          "hint": "Me gustan las fresas.",
+          "answer": [
+            "I",
+            "like",
+            "strawberries"
+          ],
+          "end": "."
+        },
+        {
+          "hint": "¿Te gusta el pescado?",
+          "answer": [
+            "Do",
+            "you",
+            "like",
+            "fish"
+          ],
+          "end": "?",
+          "why": "La pregunta empieza por «do»."
+        },
+        {
+          "hint": "Hay pan en la mesa.",
+          "answer": [
+            "There",
+            "is",
+            "some bread",
+            "on the table"
+          ],
+          "end": ".",
+          "why": "«Some bread»: el pan no se cuenta."
+        },
+        {
+          "hint": "A mi hermano no le gusta la leche.",
+          "answer": [
+            "My brother",
+            "doesn't",
+            "like",
+            "milk"
+          ],
+          "end": "."
+        }
+      ],
+      "grammar": "yes-no"
+    },
+    {
+      "type": "hablar",
+      "title": "En el comedor",
+      "about": "Practicas a pedir la comida.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hello! Are you hungry?"
+        },
+        {
+          "you": "Yes, I am.",
+          "ask": "Di que sí.",
+          "must": [
+            "yes"
+          ]
+        },
+        {
+          "app": "What would you like?"
+        },
+        {
+          "you": "Chicken and rice, please.",
+          "ask": "Pide pollo con arroz, por favor.",
+          "must": [
+            "chicken",
+            "rice"
+          ]
+        },
+        {
+          "app": "Here you are. Do you like carrots?"
+        },
+        {
+          "you": "No, I don't.",
+          "ask": "Di que no.",
+          "must": [
+            "no"
+          ]
+        },
+        {
+          "app": "OK! And to drink?"
+        },
+        {
+          "you": "Water, please.",
+          "ask": "Pide agua, por favor.",
+          "must": [
+            "water",
+            "please"
+          ]
+        }
+      ]
+    }
+  ]
+}

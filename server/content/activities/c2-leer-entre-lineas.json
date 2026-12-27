@@ -1,0 +1,568 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Leer entre líneas",
+  "subtitle": "Entender lo que se insinúa y medir lo que se dice",
+  "description": "Doce ejercicios sobre indirectas, cortesía e ironía, con los modales en sus usos más finos.",
+  "level": "C2",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Lo que se dice y lo que se piensa",
+      "about": "Practicas a traducir la cortesía británica.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "That's an interesting idea.",
+          "I don't like it."
+        ],
+        [
+          "I'm sure it's my fault.",
+          "It's your fault."
+        ],
+        [
+          "You must come for dinner.",
+          "I'm being polite; don't come."
+        ],
+        [
+          "I only have a few minor comments.",
+          "Rewrite it completely."
+        ],
+        [
+          "I might join you later.",
+          "I'm going home."
+        ]
+      ],
+      "why": "Son lecturas habituales, no seguras: el tono y la confianza lo cambian todo."
+    },
+    {
+      "type": "clasificar",
+      "title": "El doble filo",
+      "about": "Practicas a distinguir un elogio de una crítica velada.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Elogio sincero": [
+          "She has a gift for this",
+          "I couldn't have done it better"
+        ],
+        "Crítica velada": [
+          "How brave of you to wear that",
+          "He's very good, considering",
+          "It's certainly different"
+        ],
+        "Desinterés cortés": [
+          "How nice for you",
+          "Is that so"
+        ]
+      },
+      "speak": true,
+      "why": "«Considering» al final deja en el aire lo que se está perdonando."
+    },
+    {
+      "type": "elegir",
+      "title": "Modales con matiz",
+      "about": "Practicas usos poco evidentes de los modales.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "He ___ be rich, but he has no manners.",
+          "options": [
+            "may",
+            "shall",
+            "ought"
+          ],
+          "answer": "may",
+          "why": "«May… but» concede algo antes de rebatirlo."
+        },
+        {
+          "text": "You ___ as well ask a stone.",
+          "options": [
+            "can",
+            "should",
+            "might"
+          ],
+          "answer": "might",
+          "why": "«You might as well» indica que da igual o que es inútil."
+        },
+        {
+          "text": "As a child, she ___ sit for hours, saying nothing.",
+          "options": [
+            "should",
+            "would",
+            "must"
+          ],
+          "answer": "would",
+          "why": "«Would» describe un hábito característico."
+        },
+        {
+          "text": "___ you be happy together!",
+          "options": [
+            "Can",
+            "Might to",
+            "May"
+          ],
+          "answer": "May",
+          "why": "«May» al principio expresa un deseo."
+        },
+        {
+          "text": "That ___ be the postman; he always comes at this time.",
+          "options": [
+            "will",
+            "can",
+            "may to"
+          ],
+          "answer": "will",
+          "why": "«Will» también sirve para deducir algo previsible."
+        }
+      ],
+      "grammar": "modales-finos"
+    },
+    {
+      "type": "huecos",
+      "title": "Una sola palabra",
+      "about": "Practicas matices que dependen de una palabra pequeña.",
+      "instruction": "Escribe una sola palabra en cada hueco.",
+      "items": [
+        {
+          "text": "You ___ well be right, though I have my doubts.",
+          "answers": [
+            [
+              "may",
+              "might",
+              "could"
+            ]
+          ],
+          "why": "«May well» es «es muy posible que»."
+        },
+        {
+          "text": "I ___ not have come, for all the notice they took of me.",
+          "answers": [
+            [
+              "need",
+              "might",
+              "should"
+            ]
+          ],
+          "why": "«I need not have come» es que venir no sirvió de nada."
+        },
+        {
+          "text": "He is nothing ___ not persistent.",
+          "answers": [
+            [
+              "if"
+            ]
+          ],
+          "why": "«Nothing if not» es «ante todo»."
+        },
+        {
+          "text": "She is anything ___ shy.",
+          "answers": [
+            [
+              "but"
+            ]
+          ],
+          "why": "«Anything but» es «todo menos»."
+        },
+        {
+          "text": "It is not so much a house ___ a museum.",
+          "answers": [
+            [
+              "as"
+            ]
+          ],
+          "why": "«Not so much… as» es «más que… es»."
+        }
+      ],
+      "grammar": "modales-finos"
+    },
+    {
+      "type": "huecos",
+      "title": "Transforma la palabra",
+      "about": "Practicas a formar palabras a partir de otra.",
+      "instruction": "Escribe en cada hueco la palabra que se forma con la que va entre paréntesis.",
+      "items": [
+        {
+          "text": "There was a hint of ___ (approve) in his raised eyebrow.",
+          "answers": [
+            [
+              "disapproval"
+            ]
+          ],
+          "why": "Una ceja levantada suele indicar rechazo."
+        },
+        {
+          "text": "Her silence spoke ___ (volume).",
+          "answers": [
+            [
+              "volumes"
+            ]
+          ],
+          "why": "«Speak volumes» es decirlo todo sin palabras."
+        },
+        {
+          "text": "He is ___ (notorious) hard to please.",
+          "answers": [
+            [
+              "notoriously"
+            ]
+          ],
+          "why": "Ante un adjetivo, el adverbio en -ly."
+        },
+        {
+          "text": "The insult was thinly ___ (disguise).",
+          "answers": [
+            [
+              "disguised"
+            ]
+          ],
+          "why": "«Thinly disguised» es «apenas disimulado»."
+        },
+        {
+          "text": "I detected a certain ___ (reluctant) in her voice.",
+          "answers": [
+            [
+              "reluctance"
+            ]
+          ],
+          "why": "De adjetivo a nombre: -ance."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Reseña de un hotel",
+      "about": "Practicas a detectar la ironía.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Those who seek adventure need look no further than the Bellevue. It begins at reception, where one is invited to guess whether anyone is coming. On my first evening I enjoyed forty uninterrupted minutes with a potted fern, and came to think of it as a friend.\n\nThe 'sea view' promised in the brochure does exist, and can be admired by any guest prepared to stand on the bath. The bath itself is generous, being shared with the room next door. Of the breakfast I will say only that the toast was consistent: the piece I left on Tuesday was, I am almost certain, the piece I was offered on Thursday.\n\nAnd yet I find I cannot be harsh. When I checked out, the owner pressed a jar of home-made jam into my hands and hoped, with real tears, that I had been happy. I have been to flawless hotels that I could not pick out of a photograph. I shall remember the Bellevue until I die, which, on the staircase, I very nearly did.",
+      "items": [
+        {
+          "question": "What really happened at reception?",
+          "options": [
+            "He was given a plant.",
+            "He had to wait a long time alone.",
+            "He was welcomed warmly."
+          ],
+          "answer": "He had to wait a long time alone.",
+          "why": "Cuarenta minutos en compañía de un helecho."
+        },
+        {
+          "question": "What is true of the sea view?",
+          "options": [
+            "There is none.",
+            "It can hardly be seen.",
+            "It is spectacular."
+          ],
+          "answer": "It can hardly be seen.",
+          "why": "Hay que subirse a la bañera."
+        },
+        {
+          "question": "What does he imply about the toast?",
+          "options": [
+            "It was always fresh.",
+            "The same piece was served again.",
+            "There was plenty of it."
+          ],
+          "answer": "The same piece was served again.",
+          "why": "La del martes volvió el jueves."
+        },
+        {
+          "question": "What is his final attitude?",
+          "options": [
+            "Pure anger",
+            "Affection mixed with mockery",
+            "Indifference"
+          ],
+          "answer": "Affection mixed with mockery",
+          "why": "«I find I cannot be harsh», y termina con otra broma."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "La llamada de la tía",
+      "about": "Practicas a oír los reproches escondidos.",
+      "instruction": "Escucha el texto y contesta. Al terminar podrás leerlo.",
+      "text": "No, no, don't apologise, dear. I know how busy you are. I said to your uncle, she'll ring when she has a moment, and that was only in March. We're perfectly all right. The boiler has gone, but we have blankets. Your cousin drove up from Cornwall to look at it. Six hours, with three children. He's thoughtful like that. Anyway, I mustn't keep you. I expect you have something important to do.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What is the aunt's main purpose?",
+          "options": [
+            "To praise the cousin",
+            "To make her niece feel guilty",
+            "To ask for money"
+          ],
+          "answer": "To make her niece feel guilty",
+          "why": "Todo son reproches envueltos en comprensión."
+        },
+        {
+          "question": "Why does she mention March?",
+          "options": [
+            "To show how long the niece has not called",
+            "It is her birthday.",
+            "It was a cold month."
+          ],
+          "answer": "To show how long the niece has not called",
+          "why": "«That was only in March»: ha pasado mucho."
+        },
+        {
+          "question": "Why does she talk about the cousin?",
+          "options": [
+            "To arrange a visit",
+            "To explain the repair",
+            "To draw a comparison"
+          ],
+          "answer": "To draw a comparison",
+          "why": "Él hizo seis horas; ella ni llama."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Sin decirlo del todo",
+      "about": "Practicas el oído con frases llenas de intención.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I wouldn't go so far as to say that.",
+          "why": "Una forma suave de no estar de acuerdo."
+        },
+        {
+          "text": "It could have been worse, I suppose.",
+          "why": "«I suppose» le quita todo entusiasmo."
+        },
+        {
+          "text": "Far be it from me to interfere.",
+          "why": "Suele anunciar justo lo contrario."
+        },
+        {
+          "text": "You might have mentioned it earlier.",
+          "why": "«Might have» aquí es un reproche."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Matices perdidos",
+      "about": "Practicas errores en expresiones avanzadas.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "He is anything than stupid.",
+          "wrong": "than",
+          "answers": [
+            "but"
+          ],
+          "why": "«Anything but» es «todo menos»."
+        },
+        {
+          "text": "I could not help to notice your accent.",
+          "wrong": "to notice",
+          "answers": [
+            "noticing",
+            "but notice"
+          ],
+          "why": "«Can't help» va con -ing."
+        },
+        {
+          "text": "She takes for granted that we will pay.",
+          "wrong": "takes for granted",
+          "answers": [
+            "takes it for granted"
+          ],
+          "why": "Hace falta «it» antes de la frase con «that»."
+        },
+        {
+          "text": "You would better leave now.",
+          "wrong": "would better",
+          "answers": [
+            "had better",
+            "'d better"
+          ],
+          "why": "«Más vale que» es «had better»."
+        }
+      ],
+      "grammar": "modales-finos"
+    },
+    {
+      "type": "transformar",
+      "title": "Lee la intención",
+      "about": "Practicas a decir lo mismo con un modal.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "It's annoying that you didn't warn me.",
+          "key": "MIGHT",
+          "words": [
+            3,
+            3
+          ],
+          "text": "You ___ me.",
+          "answers": [
+            "might have warned"
+          ],
+          "why": "Un reproche con «might have»."
+        },
+        {
+          "from": "There's no point in waiting, so let's go.",
+          "key": "WELL",
+          "words": [
+            3,
+            3
+          ],
+          "text": "We ___ go.",
+          "answers": [
+            "may as well",
+            "might as well"
+          ]
+        },
+        {
+          "from": "It was unnecessary to bring food, but you did.",
+          "key": "NEED",
+          "words": [
+            4,
+            4
+          ],
+          "text": "You ___ food.",
+          "answers": [
+            "need not have brought"
+          ],
+          "why": "«Needn't have»: lo hiciste sin hacer falta."
+        },
+        {
+          "from": "It's very possible that she knows.",
+          "key": "WELL",
+          "words": [
+            3,
+            3
+          ],
+          "text": "She ___.",
+          "answers": [
+            "may well know",
+            "might well know",
+            "could well know"
+          ]
+        }
+      ],
+      "grammar": "modales-finos"
+    },
+    {
+      "type": "transformar",
+      "title": "Dilo con una expresión",
+      "about": "Practicas modismos sobre lo que no se dice.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "He understood what she really meant.",
+          "key": "LINES",
+          "words": [
+            4,
+            7
+          ],
+          "text": "He ___.",
+          "answers": [
+            "read between the lines",
+            "could read between the lines",
+            "was able to read between the lines"
+          ]
+        },
+        {
+          "from": "Say what you mean, please; don't avoid the subject.",
+          "key": "BEATING",
+          "words": [
+            2,
+            2
+          ],
+          "text": "Please stop ___ the bush.",
+          "answers": [
+            "beating about",
+            "beating around"
+          ],
+          "why": "«Beat about the bush» es andarse con rodeos."
+        },
+        {
+          "from": "She was only joking when she said it.",
+          "key": "TONGUE",
+          "words": [
+            3,
+            6
+          ],
+          "text": "She said it ___.",
+          "answers": [
+            "tongue in cheek",
+            "with her tongue in her cheek",
+            "with tongue in cheek"
+          ],
+          "why": "«Tongue in cheek» es «en broma, con ironía»."
+        },
+        {
+          "from": "Nobody mentioned the obvious problem.",
+          "key": "ELEPHANT",
+          "words": [
+            2,
+            2
+          ],
+          "text": "Nobody mentioned the ___ the room.",
+          "answers": [
+            "elephant in"
+          ],
+          "why": "El «elefante en la habitación»: lo que todos ven y nadie nombra."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "El arte de la indirecta",
+      "about": "Practicas a decir las cosas sin decirlas.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "So, what did you think of my poem?"
+        },
+        {
+          "you": "It's certainly unlike anything I've read before.",
+          "ask": "Evita decir que no te gustó: di que desde luego no se parece a nada que hayas leído. Usa «unlike».",
+          "must": [
+            "certainly",
+            "unlike"
+          ]
+        },
+        {
+          "app": "You're too kind! Shall I read you the other forty?"
+        },
+        {
+          "you": "I'd love to hear them, but I really must be going.",
+          "ask": "Di que te encantaría oírlos, pero que de verdad tienes que irte.",
+          "must": [
+            "love to",
+            "must be going"
+          ]
+        },
+        {
+          "app": "Just one, then. It only takes twenty minutes."
+        },
+        {
+          "you": "You might like to save it for your publisher.",
+          "ask": "Sugiérele que quizá prefiera guardarlo para su editor. Usa «might like to».",
+          "must": [
+            "might like to",
+            "publisher"
+          ]
+        },
+        {
+          "app": "What a good idea! You always know what to say."
+        },
+        {
+          "you": "I do my best.",
+          "ask": "Di con modestia que haces lo que puedes.",
+          "must": [
+            "do my best"
+          ]
+        }
+      ],
+      "grammar": "modales-finos"
+    }
+  ]
+}
