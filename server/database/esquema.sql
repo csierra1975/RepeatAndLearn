@@ -570,3 +570,13 @@ ALTER TABLE users ADD COLUMN max_lists int CHECK (max_lists >= 0);
 ALTER TABLE users ADD COLUMN max_situations int CHECK (max_situations >= 0);
 ALTER TABLE users ADD COLUMN max_activities int CHECK (max_activities >= 0);
 ALTER TABLE users ADD COLUMN max_courses int CHECK (max_courses >= 0);
+
+-- Notices people send to whoever develops the app. Only while it is in development: see server/src/dev-notices.ts.
+CREATE TABLE dev_notices (
+  id bigserial PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  kind text NOT NULL CHECK (kind IN ('bug', 'improvement', 'addition')),
+  description text NOT NULL,
+  page text NOT NULL DEFAULT '',
+  created_at timestamptz NOT NULL DEFAULT now()
+);

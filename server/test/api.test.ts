@@ -2087,3 +2087,36 @@ describe('what each person can create', () => {
     assert.deepEqual((await call('GET', '/api/quotas', cookie)).body.activities, { used: 2, max: 2 });
   });
 });
+
+// Only while the app is in development: see src/dev-notices.ts.
+describe('notices to development', () => {
+  const send = (cookie: string | undefined, body: object) => call('POST', '/api/dev-notices', cookie, body);
+  const notice = { kind: 'bug', description: 'El botón no hace nada' };
+
+  it('keeps what a signed-in person sends and shows it only to administrators', async () => {
+    assert.equal((await send(undefined, notice)).status, 401);
+    const cookie = await register('avisos@example.com');
+    assert.equal((await send(cookie, { ...notice, kind: 'otra' })).status, 400);
+    assert.equal((await send(cookie, { kind: 'bug' })).status, 400);
+    assert.equal((await send(cookie, { ...notice, description: '   a    ' })).status, 400);
+    assert.equal((await send(cookie, { ...notice, description: 'a'.repeat(2001) })).status, 400);
+    assert.equal((await send(cookie, { kind: 'addition', description: '  Más   temas\nde viajes ', page: '/libros?ver=algo' })).status, 201);
+    assert.equal((await call('GET', '/api/admin/dev-notices', cookie)).status, 404);
+
+    await db.query('UPDATE users SET admin = true WHERE email = $1', ['avisos@example.com']);
+    const { notices, more } = (await call('GET', '/api/admin/dev-notices', cookie)).body;
+    assert.equal(more, false);
+    assert.deepEqual(
+      notices.map(({ kind, description, page, email }: Record<string, string>) => ({ kind, description, page, email })),
+      [{ kind: 'addition', description: 'Más temas\nde viajes', page: '/libros', email: 'avisos@example.com' }],
+    );
+    // Later tests count the administrators.
+    await db.query('DELETE FROM users WHERE email = $1', ['avisos@example.com']);
+  });
+
+  it('does not let one person send them without end', async () => {
+    const cookie = await register('avisos-muchos@example.com');
+    for (let i = 0; i < 10; i++) assert.equal((await send(cookie, notice)).status, 201);
+    assert.equal((await send(cookie, notice)).status, 429);
+  });
+});

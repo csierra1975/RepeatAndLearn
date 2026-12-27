@@ -3,6 +3,7 @@ import { Component, computed, effect, inject, input, signal, untracked } from '@
 import { RouterLink } from '@angular/router';
 import { AccountTabs } from '../account-tabs';
 import { AdminAction, AdminBook, AdminUser, Administration, Market, OwnQuotas, PhraseFilter, Session, Settings, errorMessage } from '../api';
+import { DevNoticeList } from '../dev-notices';
 import { HIGHEST_QUOTA, QUOTA_KINDS, QuotaKind } from '../quotas';
 import { Reports } from '../reports';
 
@@ -10,6 +11,7 @@ const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
   { id: 'libros', name: 'Frases' },
   { id: 'denuncias', name: 'Denuncias' },
+  { id: 'avisos', name: 'Avisos' },
   { id: 'configuracion', name: 'Ajustes' },
   { id: 'historial', name: 'Historial' },
 ];
@@ -42,7 +44,7 @@ const ACTIONS: Record<string, string> = {
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
 @Component({
-  imports: [AccountTabs, DatePipe, Reports, RouterLink],
+  imports: [AccountTabs, DatePipe, DevNoticeList, Reports, RouterLink],
   template: `
     <div class="page">
       <a class="button go-back phone-only" routerLink="/">Volver al inicio</a>
@@ -58,6 +60,8 @@ const ACTIONS: Record<string, string> = {
       </nav>
       @if (current() === 'denuncias') {
         <app-reports />
+      } @else if (current() === 'avisos') {
+        <app-dev-notice-list />
       } @else if (current() === 'historial') {
         <p role="alert" class="error">{{ error() }}</p>
         <ul class="entries">
@@ -293,7 +297,7 @@ export class AdminPage {
 
   protected async load(next = false) {
     const tab = this.current();
-    if (tab === 'denuncias') return;
+    if (tab === 'denuncias' || tab === 'avisos') return;
     if (tab === 'configuracion') {
       // An answer on its way for another tab no longer counts.
       this.asked++;
