@@ -304,7 +304,8 @@ CREATE TABLE words (
   due date,
   graded date,
   lapsed boolean NOT NULL DEFAULT false,
-  created_at timestamptz NOT NULL DEFAULT now()
+  created_at timestamptz NOT NULL DEFAULT now(),
+  favorite boolean NOT NULL DEFAULT false
 );
 CREATE UNIQUE INDEX words_once ON words (learning_id, lang, lower(word));
 

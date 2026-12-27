@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Document } from '../document';
 import { CONTACT_EMAIL, OWNER } from '../owner';
 
-const UPDATED = '25 de diciembre de 2026';
+const UPDATED = '27 de diciembre de 2026';
 
 @Component({
   imports: [Document, RouterLink],
@@ -113,6 +113,7 @@ export class PrivacyPage {
             <tr><td>look</td><td>Recordar el tema y los colores de tu cuenta</td><td>Hasta que lo borras</td></tr>
             <tr><td>self-grade, cards</td><td>Recordar si te pones nota al practicar y qué lado de las tarjetas ves primero</td><td>Hasta que lo borras</td></tr>
             <tr><td>grammar-lang</td><td>Recordar en qué idioma lees la gramática</td><td>Hasta que lo borras</td></tr>
+            <tr><td>dictionary-recent</td><td>Las últimas palabras que has buscado en el diccionario</td><td>Hasta que lo borras</td></tr>
             <tr><td>help-…</td><td>Recordar qué explicaciones has cerrado</td><td>Hasta que lo borras</td></tr>
             <tr><td>last-practice:…</td><td>Recordar, con el identificador de tu cuenta en el nombre, las frases y la página que practicabas, para continuar desde ahí</td><td>Hasta que lo borras</td></tr>
           </tbody>

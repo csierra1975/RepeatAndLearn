@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Session } from './api';
 import { Footer } from './footer';
 import { AppNav } from './nav';
+import { WordSearchWindow } from './word-search';
 
 /**
  * Puts the focus on the title of the page just opened, so a screen reader says where one is. The title
@@ -27,11 +28,14 @@ function focusTitle() {
 }
 
 @Component({
-  imports: [AppNav, Footer, RouterOutlet],
+  imports: [AppNav, Footer, RouterOutlet, WordSearchWindow],
   selector: 'app-root',
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
-    @if (session.profile() && nav()) { <app-nav /> }
+    @if (session.profile() && nav()) {
+      <app-nav />
+      <app-word-search />
+    }
     <main id="contenido" tabindex="-1"><router-outlet /></main>
     @if (footer()) { <app-footer /> }
   `,
