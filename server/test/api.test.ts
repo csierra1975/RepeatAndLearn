@@ -483,6 +483,13 @@ describe('books', () => {
     assert.equal((await call('PATCH', '/api/me', cookie, { mode: 'tarde' })).status, 400);
   });
 
+  it('saves the look of the PDF documents of each person', async () => {
+    const cookie = await register('pdf@example.com');
+    assert.equal((await call('GET', '/api/me', cookie)).body.pdfStyle, 'clasico');
+    assert.equal((await call('PATCH', '/api/me', cookie, { pdfStyle: 'calle' })).body.pdfStyle, 'calle');
+    assert.equal((await call('PATCH', '/api/me', cookie, { pdfStyle: 'rosa' })).status, 400);
+  });
+
   it('saves the rhythm of each person', async () => {
     const cookie = await register('rhythm@example.com');
     assert.equal((await call('GET', '/api/me', cookie)).body.rhythm, 'normal');

@@ -51,6 +51,7 @@ interface Test {
             } @else {
               <button type="button" [attr.aria-pressed]="hidden()" (click)="hidden.set(!hidden())"><app-icon [path]="eye" />{{ narrow() ? (hidden() ? 'Ver' : 'Ocultar') : hidden() ? 'Ver nombres' : 'Ocultar nombres' }}</button>
               <button type="button" class="primary" (click)="start(drawing.words)">Ponte a prueba</button>
+              <a class="button" [routerLink]="['/pdf/ficha', id()]" [queryParams]="{ idioma: idioma(), aprendizaje: aprendizaje() }"><app-icon [path]="icons.download" />Exportar PDF</a>
             }
           </div>
         </header>
@@ -167,6 +168,7 @@ export class CardPage {
   protected readonly voice = speaker();
   private readonly notebook = inject(Notebook);
   protected readonly eye = ICONS.translations;
+  protected readonly icons = ICONS;
   protected readonly card = signal<CardContent | null>(null);
   protected readonly error = signal('');
   private readonly part = signal('');

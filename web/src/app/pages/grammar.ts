@@ -146,7 +146,10 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
         <div class="blocks">
           @for (block of found(); track block.id) {
             <section class="block">
-              <h2>{{ block.name }}</h2>
+              <div class="row between">
+                <h2>{{ block.name }}</h2>
+                <a class="link" style="padding: 0 14px" [routerLink]="['/pdf/gramatica', block.id]" [attr.aria-label]="'Exportar a PDF: ' + block.name">Exportar a PDF</a>
+              </div>
               <ul>
                 @for (topic of block.topics; track topic.id) {
                   <li>

@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
 import type { Target } from './grammar-api';
 import { Look, applyLook } from './look';
+import type { PdfStyle } from './pdf/styles';
 
 export type Level = 'principiante' | 'medio' | 'avanzado';
 export const LEVELS: Level[] = ['principiante', 'medio', 'avanzado'];
@@ -24,6 +25,8 @@ export interface Profile extends RhythmSettings, Look {
   email: string;
   /** The name others see in the market; null until the person gives one. */
   publicName: string | null;
+  /** The look of the PDF documents they export. */
+  pdfStyle: PdfStyle;
   /** The person has published with that nick, so it stays. */
   publicNameLocked: boolean;
   /** Can enter the administration. */
@@ -439,6 +442,11 @@ export class Session {
   async setDailyGoal(dailyGoal: number) {
     this.profile.update((profile) => profile && { ...profile, dailyGoal });
     await firstValueFrom(this.http.patch('/api/me', { dailyGoal }));
+  }
+
+  async setPdfStyle(pdfStyle: PdfStyle) {
+    await firstValueFrom(this.http.patch('/api/me', { pdfStyle }));
+    this.profile.update((profile) => profile && { ...profile, pdfStyle });
   }
 
   async setRhythm(changes: Partial<RhythmSettings>) {

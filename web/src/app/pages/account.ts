@@ -4,12 +4,19 @@ import { AccountTabs } from '../account-tabs';
 import { Session, errorMessage } from '../api';
 import { ConnectedAssistants } from '../assistants';
 import { Look, MODES, THEMES } from '../look';
+import { PDF_STYLES, PdfStyle } from '../pdf/styles';
 
-type Part = 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete';
+type Part = 'pdf' | 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete';
 
 @Component({
   imports: [AccountTabs, ConnectedAssistants, RouterLink],
-  styles: `.nick { font-size: 1.2rem; overflow-wrap: anywhere; }`,
+  styles: `
+    .nick { font-size: 1.2rem; overflow-wrap: anywhere; }
+    .pdf-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
+    .pdf-choices button { display: flex; flex-direction: column; gap: 8px; height: auto; padding: 8px; }
+    .pdf-choices img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+    .pdf-choices [aria-pressed='true'] { box-shadow: 0 0 0 3px var(--brand); background: var(--soft); color: var(--ink); }
+  `,
   template: `
     <div class="page">
       <a class="button go-back phone-only" routerLink="/">Volver al inicio</a>
@@ -61,6 +68,20 @@ type Part = 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete';
           }
         </div>
         <p role="alert" class="error">{{ errorIn('look') }}</p>
+      </section>
+
+      <section id="estilo-pdf" class="panel stack" aria-labelledby="pdf-title">
+        <h2 id="pdf-title">Estilo de los PDF</h2>
+        <p class="hint">Se usa al exportar frases, gramática, fichas y actividades.</p>
+        <div class="pdf-choices" role="group" aria-label="Estilo de los PDF">
+          @for (style of pdfStyles; track style.id) {
+            <button type="button" [attr.aria-pressed]="session.profile()?.pdfStyle === style.id" (click)="setPdfStyle(style.id)">
+              <img [src]="'estilos-pdf/' + style.id + '.jpg'" alt="" width="240" height="339" loading="lazy" />
+              <strong>{{ style.name }}</strong>
+            </button>
+          }
+        </div>
+        <p role="alert" class="error">{{ errorIn('pdf') }}</p>
       </section>
 
       <section #nickSection class="panel stack" aria-labelledby="nick-title">
@@ -146,6 +167,7 @@ export class AccountPage {
   private readonly problem = signal({ at: '', text: '' });
   protected readonly themes = THEMES;
   protected readonly modes = MODES;
+  protected readonly pdfStyles = PDF_STYLES;
   protected readonly goals = [10, 20, 30, 50, 100];
   private readonly route = inject(ActivatedRoute).snapshot;
   /** Where the person was when asked for a nick, to go back once they have it. */
@@ -201,6 +223,15 @@ export class AccountPage {
       await this.session.setLook(changes);
     } catch (error) {
       this.fail('look', error);
+    }
+  }
+
+  protected async setPdfStyle(style: PdfStyle) {
+    this.clear();
+    try {
+      await this.session.setPdfStyle(style);
+    } catch (error) {
+      this.fail('pdf', error);
     }
   }
 

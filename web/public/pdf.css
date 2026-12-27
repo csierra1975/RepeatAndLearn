@@ -1,0 +1,176 @@
+/* The pages of the PDF documents. They look the same whatever theme the app has. */
+@page { size: A4; margin: 0; }
+
+.pdf-doc { --c: #0f4a3f; --soft-c: #e4efea; --rule: #c5d6cf; --sun: #ffc94d; --grey: #4c645d; display: flex; flex-direction: column; align-items: center; gap: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.pdf-doc.pdf-banda { --c: #6a2a57; --soft-c: #f5eaf1; --rule: #dcc6d4; }
+.pdf-doc.pdf-dibujo { --c: #a93f26; --soft-c: #fbece4; --rule: #ebcfc2; }
+.pdf-doc.pdf-calle { --c: #1f4fa3; --soft-c: #e4ecf9; --rule: #c3d1ea; }
+
+.pdf-page { box-sizing: border-box; position: relative; flex: none; width: 210mm; height: 296.8mm; display: flex; flex-direction: column; overflow: hidden; background: #fff; color: #10231f; text-align: left; font: 400 10.5pt/1.4 'Figtree Variable', system-ui, sans-serif; overflow-wrap: anywhere; box-shadow: 0 2px 12px rgb(0 0 0 / 0.18); }
+.pdf-page *, .pdf-page *::before, .pdf-page *::after { box-sizing: border-box; }
+.pdf-page :where(h1, h2, h3, p) { margin: 0; padding: 0; font-family: 'Figtree Variable', system-ui, sans-serif; letter-spacing: normal; text-transform: none; text-wrap: pretty; }
+.pdf-page img { display: block; max-width: 100%; }
+.pdf-page .ipa { font-family: 'Noto Sans Variable', sans-serif; color: var(--c); }
+/* A word of the phonetics is only broken when it does not fit on a line of its own. */
+.pdf-page .ipa .word { display: inline-block; max-width: 100%; }
+
+/* Heading, body and page number of the inside pages. */
+.pdf-head { flex: none; display: flex; align-items: center; gap: 5mm; padding: 15mm 18mm 5mm 20mm; }
+.pdf-head > div { flex: 1; min-width: 0; }
+.pdf-head h1 { font-size: 22pt; font-weight: 800; line-height: 1.12; color: var(--c); }
+.pdf-head p { margin-top: 1mm; font-size: 11pt; color: var(--grey); }
+.pdf-badge { flex: none; min-width: 14mm; padding: 2.5mm 3mm; border-radius: 3.5mm; background: var(--sun); color: #10231f; font-size: 15pt; font-weight: 800; text-align: center; }
+.pdf-calle .pdf-badge { background: var(--c); color: #fff; }
+:is(.pdf-banda, .pdf-dibujo) .pdf-head { flex-direction: row-reverse; justify-content: space-between; min-height: 40mm; padding: 14mm 18mm 8mm 20mm; margin-bottom: 7mm; background: var(--c); align-items: flex-end; }
+:is(.pdf-banda, .pdf-dibujo) .pdf-head h1 { color: #fff; font-size: 24pt; }
+:is(.pdf-banda, .pdf-dibujo) .pdf-head p { color: #fff; }
+/* A very long title takes less of every page. */
+.pdf-doc .pdf-head.long h1 { font-size: 13pt; line-height: 1.25; }
+.pdf-body { flex: 1; min-height: 0; overflow: hidden; margin: 0 18mm 0 20mm; }
+.pdf-body > * { display: flow-root; }
+.pdf-body > table { display: table; }
+.pdf-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding: 4mm 18mm 9mm 20mm; font-size: 8.5pt; color: var(--grey); }
+.pdf-foot span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.pdf-foot b { flex: none; min-width: 9mm; padding: 1mm 2mm; border-radius: 2mm; background: var(--c); color: #fff; font-size: 9.5pt; text-align: center; }
+
+/* Cover. */
+.pdf-cover { background: var(--c); color: #fff; }
+:is(.pdf-banda, .pdf-dibujo) .pdf-cover { background: #fff; color: #10231f; }
+.pdf-main { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; margin: 20mm 20mm 18mm; }
+.pdf-main > * { flex: none; }
+.pdf-brand { display: flex; align-items: center; gap: 3mm; font-size: 13pt; font-weight: 700; }
+.pdf-brand i { width: 10mm; height: 10mm; border-radius: 2.6mm; display: grid; place-items: center; background: var(--sun); color: #10231f; font-style: normal; font-size: 11pt; }
+.pdf-titles { margin-top: 20mm; }
+.pdf-titles h1 { font-size: 38pt; font-weight: 800; line-height: 1.05; }
+.pdf-titles p { margin-top: 5mm; font-size: 13pt; }
+.pdf-contents { margin-top: 12mm; }
+.pdf-contents.two { columns: 2; column-gap: 10mm; }
+.pdf-contents.two .pdf-entry { break-inside: avoid; }
+.pdf-entry { display: flex; align-items: baseline; gap: 4mm; padding: 2.2mm 0; border-bottom: 0.25mm solid var(--rule); color: #10231f; }
+.pdf-entry i { flex: none; width: 7mm; font-style: normal; font-weight: 700; color: var(--c); }
+.pdf-entry b { flex: 1; min-width: 0; font-weight: 600; }
+.pdf-entry span { flex: none; color: var(--grey); }
+:is(.pdf-clasico, .pdf-calle) .pdf-cover .pdf-entry { border-color: rgb(255 255 255 / 0.35); color: #fff; }
+:is(.pdf-clasico, .pdf-calle) .pdf-cover .pdf-entry :is(i, span) { color: var(--sun); }
+
+.pdf-clasico .pdf-sample { margin-top: auto; display: flex; flex-direction: column; gap: 10mm; font-size: 18pt; font-weight: 700; line-height: 1.25; }
+.pdf-clasico .pdf-sample p { max-width: 130mm; padding: 9mm 10mm; border-radius: 9mm; }
+.pdf-clasico .pdf-sample p:first-child { align-self: flex-start; background: var(--sun); color: #10231f; border-bottom-left-radius: 0; font-weight: 600; }
+.pdf-clasico .pdf-sample p:last-child { align-self: flex-end; background: #fff; color: var(--c); border-bottom-right-radius: 0; font-weight: 800; }
+
+.pdf-banda .pdf-cover .pdf-main { margin: 0 0 18mm; }
+.pdf-banda .pdf-cover .pdf-main > * { padding: 0 20mm; }
+.pdf-banda .pdf-cover .pdf-main > :is(.pdf-brand, .pdf-titles, .pdf-sample) { margin: 0; background: var(--c); color: #fff; }
+.pdf-banda .pdf-cover .pdf-brand { padding-top: 22mm; }
+.pdf-banda .pdf-cover .pdf-titles { padding-top: 20mm; padding-bottom: 14mm; }
+.pdf-banda .pdf-sample { padding-bottom: 14mm !important; }
+.pdf-banda .pdf-sample p:first-child { font-size: 17pt; font-weight: 700; color: var(--sun); }
+.pdf-banda .pdf-sample p:last-child { font-size: 12.5pt; }
+
+.pdf-dibujo .pdf-cover::after { content: ''; flex: none; height: 16mm; background: var(--c); }
+.pdf-dibujo .pdf-cover .pdf-brand, .pdf-dibujo .pdf-cover h1 { color: var(--c); }
+.pdf-dibujo .pdf-cover .pdf-titles p { color: var(--grey); }
+.pdf-dibujo .pdf-cover .pdf-art { width: 100%; height: auto; aspect-ratio: 4 / 3; margin-top: 16mm; border-radius: 5mm; }
+
+.pdf-calle .pdf-cover > .pdf-art { flex: none; width: 210mm; max-width: none; height: 108mm; object-fit: cover; object-position: center 70%; }
+.pdf-calle .pdf-main { margin-top: 12mm; }
+.pdf-calle .pdf-titles { margin-top: 0; }
+.pdf-calle .pdf-cover .pdf-brand { margin-top: auto; }
+
+/* Phrases. */
+.pdf-page table.pdf-phrases { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 11pt; }
+.pdf-page .pdf-phrases :is(th, td) { padding: 2.4mm 3mm; border: 0; border-bottom: 0.25mm solid var(--rule); vertical-align: top; text-align: left; white-space: normal; line-height: 1.32; }
+.pdf-page .pdf-phrases th { background: var(--c); color: #fff; font-size: 9.5pt; font-weight: 700; }
+.pdf-page .pdf-phrases td.n { color: var(--grey); font-size: 8.5pt; padding-inline: 2mm; overflow-wrap: normal; }
+.pdf-page .pdf-phrases td.to { background: var(--soft-c); font-weight: 700; }
+.pdf-page .pdf-phrases td.sound { font-size: 9.5pt; }
+
+/* Grammar. */
+.pdf-section { margin: 2mm 0 2.5mm; font-size: 14pt; font-weight: 800; color: var(--c); line-height: 1.2; }
+.pdf-keep { margin-bottom: 4mm; }
+.pdf-bullet { position: relative; margin-bottom: 1.5mm; padding-left: 5mm; font-size: 11pt; }
+.pdf-bullet::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; background: var(--sun); }
+.pdf-form { display: flex; gap: 4mm; padding: 2.4mm 4mm; background: var(--soft-c); border-bottom: 0.25mm solid var(--rule); font-size: 11pt; }
+.pdf-form > :first-child { flex: none; width: 38mm; color: var(--grey); }
+.pdf-form > :last-child { flex: 1; min-width: 0; }
+.pdf-page table.pdf-table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 10pt; }
+.pdf-page .pdf-table :is(th, td) { padding: 1.8mm 2.5mm; border: 0.25mm solid var(--rule); text-align: left; white-space: normal; }
+.pdf-page .pdf-table th { background: var(--soft-c); }
+.pdf-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm; margin-bottom: 3mm; }
+.pdf-example { border-top: 0.6mm solid var(--c); padding-top: 2mm; }
+.pdf-example b { display: block; font-size: 11.5pt; }
+.pdf-example span { color: var(--grey); }
+.pdf-mistake { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6mm; padding: 2.6mm 0; border-bottom: 0.25mm solid var(--rule); }
+.pdf-mistake s { color: #a1211b; }
+.pdf-mistake b { color: #0b6b45; }
+.pdf-mistake p { grid-column: 1 / -1; margin-top: 0.8mm; color: var(--grey); font-size: 9.8pt; }
+.pdf-em { font-weight: 700; color: var(--c); }
+.pdf-notes { padding-top: 6mm; }
+.pdf-notes h3 { font-size: 11pt; font-weight: 700; color: var(--c); }
+.pdf-lines i { display: block; height: 8.6mm; border-bottom: 0.25mm solid var(--rule); }
+
+/* Fichas. */
+.pdf-picture { position: relative; container-type: inline-size; margin: 0 auto 5mm; border-radius: 5mm; overflow: hidden; }
+.pdf-picture img, .pdf-picture svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.pdf-picture path { fill: none; stroke: #10231f; stroke-width: 1.8; }
+.pdf-picture path.halo { stroke: rgb(255 255 255 / 0.8); stroke-width: 5; }
+.pdf-picture circle { fill: #10231f; stroke: #fff; stroke-width: 1.6; }
+.pdf-mark { position: absolute; translate: -50% -50%; padding: 0.15em 0.55em; border: 0.3mm solid var(--c); border-radius: 99px; background: #fff; font-size: 1.9cqw; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.pdf-mark.left { translate: -100% -50%; }
+.pdf-mark.right { translate: 0 -50%; }
+.pdf-words { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8mm; }
+.pdf-word { display: flex; gap: 2mm; align-items: baseline; min-height: 8.8mm; padding: 1.6mm 0; border-bottom: 0.25mm solid var(--rule); font-size: 11pt; }
+.pdf-word i { flex: none; width: 6mm; font-style: normal; font-size: 9pt; font-weight: 700; color: var(--c); }
+.pdf-word > span { flex: 1; min-width: 0; }
+.pdf-word .ipa { font-size: 8.8pt; }
+.pdf-word em { flex: 0 1 auto; max-width: 45%; font-style: normal; color: var(--grey); text-align: right; }
+
+/* Activities. */
+.pdf-exercise { display: flex; align-items: center; gap: 4mm; margin: 3mm 0 2.5mm; }
+.pdf-exercise b { flex: none; min-width: 10mm; padding: 1.5mm; border-radius: 2.8mm; background: var(--c); color: #fff; font-size: 13pt; text-align: center; }
+.pdf-exercise h2 { min-width: 0; font-size: 15pt; font-weight: 800; line-height: 1.2; }
+.pdf-muted { margin-bottom: 2.5mm; color: var(--grey); }
+.pdf-item { display: flex; gap: 3mm; margin-bottom: 3mm; font-size: 11.5pt; line-height: 1.75; }
+.pdf-item > i { flex: none; min-width: 4mm; font-style: normal; font-weight: 700; color: var(--c); }
+.pdf-item > div { flex: 1; min-width: 0; }
+.pdf-gap { display: inline-block; width: 34mm; height: 4mm; border-bottom: 0.35mm solid #10231f; }
+.pdf-line { display: block; height: 8.5mm; border-bottom: 0.35mm solid var(--rule); }
+.pdf-bank { display: flex; flex-wrap: wrap; gap: 1.8mm; margin-bottom: 3mm; padding: 3mm 4mm; border-radius: 3mm; background: var(--soft-c); }
+.pdf-bank span { min-width: 0; padding: 0.5mm 2.6mm; border: 0.25mm solid var(--rule); border-radius: 1.8mm; background: #fff; font-size: 10.5pt; font-weight: 600; }
+.pdf-options { display: flex; flex-wrap: wrap; gap: 1.5mm 8mm; }
+.pdf-options span::before { content: ''; display: inline-block; width: 3.6mm; height: 3.6mm; margin-right: 2mm; border: 0.35mm solid var(--c); border-radius: 50%; vertical-align: -0.6mm; }
+.pdf-match { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 24mm; margin-bottom: 2.5mm; }
+.pdf-match span { position: relative; }
+.pdf-match span::after { content: ''; position: absolute; top: 1.6mm; width: 2.6mm; height: 2.6mm; border-radius: 50%; background: var(--c); }
+.pdf-match span:first-child { text-align: right; padding-right: 5mm; }
+.pdf-match span:first-child::after { right: 0; }
+.pdf-match span:last-child { padding-left: 5mm; }
+.pdf-match span:last-child::after { left: 0; }
+.pdf-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4mm; padding-bottom: 4mm; }
+.pdf-groups > div { padding: 0 4mm 3mm; border: 0.3mm solid var(--rule); border-radius: 3mm; }
+.pdf-groups h3 { margin: 0 -4mm; padding: 1.2mm 2mm; background: var(--soft-c); font-size: 12pt; font-weight: 700; text-align: center; }
+.pdf-reading { margin-bottom: 2.5mm; padding: 3mm 5mm; background: var(--soft-c); white-space: pre-line; font-size: 11.5pt; line-height: 1.55; }
+.pdf-reading:first-of-type { border-radius: 2mm; }
+.pdf-turn { max-width: 75%; margin-bottom: 2.5mm; padding: 2.5mm 4mm; border-radius: 3.5mm; background: var(--soft-c); font-size: 11.5pt; }
+.pdf-turn.me { width: 75%; margin-left: auto; border: 0.35mm solid var(--c); background: #fff; }
+.pdf-turn small { font-size: 9.5pt; color: var(--grey); }
+.pdf-key { padding: 0.3mm 2.5mm; border-radius: 1.5mm; background: var(--sun); font-weight: 800; }
+.pdf-answer { display: flex; gap: 3mm; padding: 1.6mm 0; border-bottom: 0.25mm solid var(--rule); font-size: 10pt; line-height: 1.35; }
+.pdf-answer > i { flex: none; width: 9mm; font-style: normal; font-weight: 800; color: var(--c); }
+.pdf-answer > div { flex: 1; min-width: 0; }
+.pdf-answer strong { display: block; font-weight: 700; white-space: pre-line; }
+.pdf-answer p { color: var(--grey); font-size: 9.3pt; }
+
+@media screen {
+  .pdf-doc { zoom: var(--fit, 1); }
+}
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; background: #fff !important; overflow: visible !important; scrollbar-gutter: auto !important; }
+  app-root { display: block !important; min-height: 0 !important; padding: 0 !important; }
+  .skip, .pdf-bar, app-footer, app-nav, app-word-search { display: none !important; }
+  main .wrap { padding: 0 !important; }
+  main, main:focus { display: block; margin: 0 !important; padding: 0 !important; }
+  .pdf-doc { display: block; }
+  .pdf-page { box-shadow: none; break-after: page; }
+  .pdf-page:last-child { break-after: auto; }
+}
