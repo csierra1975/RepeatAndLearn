@@ -4,7 +4,7 @@ import { transaction, type Db } from './db.js';
 import type { Dictionary } from './dictionary.js';
 import { AppError } from './errors.js';
 import { cleanText, LANGUAGE_PATTERN } from './format.js';
-import { checkedText, cleanNote } from './text.js';
+import { cleanNote } from './text.js';
 import { limiter } from './limits.js';
 import { daySchema, INTERVALS, localDay } from './practice.js';
 import type { Speech } from './speech.js';
@@ -456,8 +456,9 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       },
     },
     async (request, reply) => {
-      const word = checkedText(written(cleanText(request.body.word), 'Escribe la palabra.'));
-      const meaning = checkedText(written(cleanText(request.body.meaning), 'Escribe lo que significa.'));
+      // Private, as the notes, and often taken from the dictionary as it comes: any character is kept.
+      const word = written(cleanText(request.body.word), 'Escribe la palabra.');
+      const meaning = written(cleanText(request.body.meaning), 'Escribe lo que significa.');
       const { phraseId } = request.body;
       if (phraseId) await ownPhrase(request.userId, phraseId);
       await needWordRoom(db, request.userId, request.body.lang, word);

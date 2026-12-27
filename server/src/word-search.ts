@@ -5,7 +5,7 @@ import type { Db } from './db.js';
 import type { Dictionary, Sense } from './dictionary.js';
 import { AppError } from './errors.js';
 import { needWordRoom } from './notebook.js';
-import { checkedText } from './text.js';
+import { cleanNote } from './text.js';
 import { cleanText, LANGUAGE_PATTERN } from './format.js';
 import { limiter } from './limits.js';
 import type { Translator } from './translator.js';
@@ -177,8 +177,8 @@ export function wordSearchRoutes(app: FastifyInstance, db: Db, { dictionary, tra
     '/api/dictionary/words',
     { schema: { body: body({ word, lang, meaning: { type: 'string', maxLength: MAX_MEANING }, favorite: { type: 'boolean' } }) } },
     async (request) => {
-      const text = checkedText(cleanText(request.body.word));
-      const meaning = checkedText(cleanText(request.body.meaning));
+      const text = cleanNote(cleanText(request.body.word));
+      const meaning = cleanNote(cleanText(request.body.meaning));
       if (!text) throw new AppError(400, 'Escribe la palabra.');
       if (!meaning) throw new AppError(400, 'Escribe lo que significa.');
       const { learningId } = await learningOf(request.userId, request.body.lang);
