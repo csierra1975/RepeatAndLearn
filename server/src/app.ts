@@ -20,6 +20,7 @@ import { studyRoutes } from './study.js';
 import { marketRoutes } from './market.js';
 import { libraryRoutes } from './library.js';
 import { learningRoutes } from './learnings.js';
+import { quotaRoutes } from './quota.js';
 import { practiceRoutes } from './practice.js';
 import { progressRoutes } from './progress.js';
 import { cardRoutes } from './cards.js';
@@ -138,6 +139,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   );
   learningRoutes(app, db);
   courseRoutes(app, db);
+  quotaRoutes(app, db);
   libraryRoutes(app, db);
   studyRoutes(app, db);
   activityRoutes(app, db, { speech, recognizer, filter });

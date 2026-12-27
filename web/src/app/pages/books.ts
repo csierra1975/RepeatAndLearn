@@ -7,6 +7,7 @@ import { Icon, ICONS } from '../icon';
 import { LibraryAsk } from '../library-ask';
 import { LibraryTabs } from '../library-tabs';
 import { MarketList } from '../market-list';
+import { QuotaKind, injectQuotas } from '../quotas';
 
 /** `ver` of the address for each part shown here; the fichas have their own page. */
 const TABS = ['mios', 'market', 'situaciones', 'actividades'];
@@ -19,9 +20,10 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
       <section class="panel stack">
       <app-library-tabs [current]="current() === 'mios' || current() === 'market' ? 'frases' : current()" [market]="market()" [language]="language()" />
       @if (!market()) {
-        @if (current() === 'actividades') { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
-        @else if (current() === 'mios') { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
-        @else if (current() === 'situaciones') { <a class="button primary start" routerLink="/libros/nuevo" [queryParams]="{ tipo: 'situacion' }" queryParamsHandling="merge">Crear una situación</a> }
+        @if (current() === 'actividades' && quotas.room('activities')) { <a class="button primary start" routerLink="/actividades/nueva">Crear una actividad</a> }
+        @else if (current() === 'mios' && quotas.room('lists')) { <a class="button primary start" routerLink="/libros/nuevo">Crear una lista de frases</a> }
+        @else if (current() === 'situaciones' && quotas.room('situations')) { <a class="button primary start" routerLink="/libros/nuevo" [queryParams]="{ tipo: 'situacion' }" queryParamsHandling="merge">Crear una situación</a> }
+        @if (quotas.full(kind()); as full) { <p class="callout">{{ full }}</p> }
       }
       <p role="alert" class="error">{{ error() }}</p>
       @if (current() === 'market') {
@@ -127,9 +129,12 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
 })
 export class BooksPage {
   protected readonly session = inject(Session);
+  protected readonly quotas = injectQuotas();
   /** Which tab, from the address. */
   readonly ver = input<string>();
   protected readonly current = computed(() => (TABS.includes(this.ver() ?? '') ? this.ver()! : 'mios'));
+  /** What is created in the tab being shown. */
+  protected readonly kind = computed<QuotaKind>(() => (this.current() === 'actividades' ? 'activities' : this.current() === 'situaciones' ? 'situations' : 'lists'));
   /** The language chosen, when it is not the person's usual one. */
   readonly idioma = input<string>();
   protected readonly language = computed(() => this.session.libraryLanguage(this.idioma()));

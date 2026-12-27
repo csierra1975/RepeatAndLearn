@@ -2,6 +2,7 @@ import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Books, LEVELS, Level, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
+import { injectQuotas } from '../quotas';
 
 /** Starts a list of phrases: what it is called, what it is about and its level. */
 @Component({
@@ -10,6 +11,8 @@ import { levelName } from '../book-name';
     <div class="page narrow">
       <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: situation() ? 'situaciones' : null }">Volver a la biblioteca</a>
       <h1>{{ situation() ? 'Nueva situación' : 'Nueva lista de frases' }}</h1>
+      @if (quotas.full(situation() ? 'situations' : 'lists'); as full) { <p class="callout">{{ full }}</p> }
+      @else if (quotas.room(situation() ? 'situations' : 'lists')) {
       <form class="stack" novalidate (submit)="create($event)">
         <label class="field">
           <span>Nombre</span>
@@ -41,11 +44,13 @@ import { levelName } from '../book-name';
         <p role="alert" class="error">{{ error() }}</p>
         <button class="primary" [disabled]="busy()">Crear y añadir frases</button>
       </form>
+      }
     </div>
   `,
 })
 export class NewBookPage {
   protected readonly session = inject(Session);
+  protected readonly quotas = injectQuotas();
   private readonly books = inject(Books);
   private readonly router = inject(Router);
   /** «situacion» in the address to make a situation. */

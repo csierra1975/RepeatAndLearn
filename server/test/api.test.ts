@@ -39,6 +39,8 @@ before(async () => {
   const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
+  // The other tests make more things than a new account may: the numbers have their own tests below.
+  await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50')`);
   await db.query(await situationsSql(situationsDir));
   app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
@@ -1999,5 +2001,89 @@ describe('situations people make', () => {
     const copy = (await call('POST', `/api/market/${shown.id}/copy`, other)).body.bookId;
     assert.equal((await call('GET', `/api/books/${copy}`, other)).body.asSituation, true);
     assert.equal((await call('POST', '/api/courses', other, { title: 'Gimnasio', language: 'en', bookIds: [copy] })).status, 201);
+  });
+});
+
+describe('what each person can create', () => {
+  const general = { lists: 2, situations: 2, activities: 2, courses: 2 };
+  const own = { lists: null, situations: null, activities: null, courses: null };
+  let boss: string;
+  before(async () => {
+    await db.query(`DELETE FROM settings WHERE name LIKE 'limit-%'`);
+    await db.query("DELETE FROM users WHERE email = 'market-admin@example.com'");
+    boss = await register('market-admin@example.com');
+  });
+  after(async () => {
+    await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50')
+      ON CONFLICT (name) DO UPDATE SET value = excluded.value`);
+  });
+
+  const list = (cookie: string, situation = false) =>
+    call('POST', '/api/books', cookie, { title: 'Lista', baseLanguage: 'es', draft: true, situation });
+  const content = JSON.stringify({ title: 'A', level: 'a1', language: 'en', exercises: [
+    { type: 'huecos', title: 'Uno', instruction: 'Completa', sentences: [{ text: 'I ___ here.', answers: ['am'] }] },
+  ] });
+  const activity = (cookie: string) => call('POST', '/api/activities', cookie, { content });
+  const course = (cookie: string) => call('POST', '/api/courses', cookie, { title: 'Inglés', language: 'en' });
+  const makers = { lists: (c: string) => list(c), situations: (c: string) => list(c, true), activities: activity, courses: course };
+
+  it('is two of each until the superadministrator says otherwise, each counted apart', async () => {
+    const cookie = await register('cupo@example.com');
+    for (const [kind, make] of Object.entries(makers)) {
+      assert.equal((await make(cookie)).status, 201, kind);
+      assert.equal((await make(cookie)).status, 201, kind);
+      const full = await make(cookie);
+      assert.equal(full.status, 403, kind);
+      assert.match(full.body.message, /máximo de 2 .*borra antes/);
+    }
+    assert.deepEqual((await call('GET', '/api/quotas', cookie)).body, {
+      lists: { used: 2, max: 2 }, situations: { used: 2, max: 2 }, activities: { used: 2, max: 2 }, courses: { used: 2, max: 2 },
+    });
+    const [first] = (await call('GET', '/api/courses', cookie)).body;
+    await call('DELETE', `/api/courses/${first.id}`, cookie);
+    assert.equal((await course(cookie)).status, 201);
+  });
+
+  it('holds when many requests arrive at once', async () => {
+    const cookie = await register('cupo-a-la-vez@example.com');
+    for (const [kind, make] of Object.entries(makers)) {
+      const answers = await Promise.all(Array.from({ length: 8 }, () => make(cookie)));
+      assert.equal(answers.filter((one) => one.status === 201).length, 2, kind);
+    }
+  });
+
+  it('can be changed for everybody and for one account, only by the superadministrator', async () => {
+    const cookie = await register('cupo-propio@example.com');
+    const other = await register('cupo-general@example.com');
+    const { id } = (await call('GET', '/api/admin/users?q=cupo-propio@', boss)).body.users[0];
+    assert.equal((await call('PUT', `/api/admin/users/${id}/quotas`, cookie, { ...own, lists: 100 })).status, 404);
+    assert.equal((await call('PUT', `/api/admin/users/${id}/quotas`, boss, { ...own, lists: -1 })).status, 400);
+    assert.equal((await call('PUT', `/api/admin/users/${id}/quotas`, boss, { ...own, lists: 3, courses: 0 })).status, 204);
+    for (let i = 0; i < 3; i++) assert.equal((await list(cookie)).status, 201);
+    assert.equal((await list(cookie)).status, 403);
+    assert.match((await course(cookie)).body.message, /no puede crear aprendizajes/);
+    assert.equal((await list(other)).status, 201);
+    assert.equal((await list(other)).status, 201);
+    assert.equal((await list(other)).status, 403);
+
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50, quotas: { ...general, lists: 5 } })).status, 204);
+    assert.equal((await list(other)).status, 201);
+    // Who has a number of their own keeps it.
+    assert.equal((await list(cookie)).status, 403);
+    const found = (await call('GET', '/api/admin/users?q=cupo-propio@', boss)).body;
+    assert.deepEqual([found.users[0].quotas, found.general.lists], [{ ...own, lists: 3, courses: 0 }, 5]);
+    // Lowering it takes nothing away.
+    assert.equal((await call('PUT', `/api/admin/users/${id}/quotas`, boss, { ...own, lists: 1 })).status, 204);
+    assert.equal((await call('GET', '/api/books', cookie)).body.length, 3);
+    assert.deepEqual((await call('GET', '/api/quotas', cookie)).body.lists, { used: 3, max: 1 });
+    await call('PUT', '/api/admin/settings', boss, { maxBooks: 50, quotas: general });
+  });
+
+  it('does not count what is added from the market', async () => {
+    const cookie = await register('cupo-market@example.com');
+    for (let i = 0; i < 2; i++) assert.equal((await activity(cookie)).status, 201);
+    const [ready] = (await call('GET', '/api/activities/ready', cookie)).body;
+    if (ready) assert.equal((await call('POST', `/api/activities/ready/${ready.name}`, cookie)).status, 201);
+    assert.deepEqual((await call('GET', '/api/quotas', cookie)).body.activities, { used: 2, max: 2 });
   });
 });

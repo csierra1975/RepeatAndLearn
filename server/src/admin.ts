@@ -4,9 +4,27 @@ import type { Db, Tx } from './db.js';
 import { AppError } from './errors.js';
 import { cleanText } from './format.js';
 import { record } from './moderation-records.js';
+import { HIGHEST, KINDS, KIND_NAMES, generalQuotas, settingName, type Kind, type Quotas } from './quota.js';
 import { assistantsAllowed, maxBooks, newAccountDays, saveSetting } from './settings.js';
 
 const PAGE = 30;
+
+/** One number for each kind; with `orGeneral`, null stands for the general one. */
+const quotasSchema = (orGeneral = false) => ({
+  type: 'object',
+  required: KIND_NAMES,
+  additionalProperties: false,
+  properties: Object.fromEntries(
+    KIND_NAMES.map((kind) => [kind, { type: orGeneral ? ['integer', 'null'] : 'integer', minimum: 0, maximum: HIGHEST[kind] }]),
+  ),
+});
+
+/** The numbers as they are written in the history. */
+const quotasText = (quotas: Record<Kind, number | null>) =>
+  KIND_NAMES.map((kind) => `${KINDS[kind].many} ${quotas[kind] ?? 'general'}`).join(', ');
+
+/** The account's own numbers, null where it has the general one. */
+const OWN_QUOTAS = `json_build_object(${KIND_NAMES.map((kind) => `'${kind}', u.${KINDS[kind].column}`).join(', ')})`;
 
 /**
  * Who administers. An administrator, marked in the database, looks after what people publish. A
@@ -77,14 +95,36 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       `SELECT u.id, u.email, u.public_name AS "publicName", u.created_at AS "createdAt",
          u.admin OR u.superadmin OR u.email = ANY($1::text[]) AS admin,
          u.superadmin OR u.email = ANY($1::text[]) AS superadmin, u.id = $2 AS own,
-         u.blocked_at IS NOT NULL AS blocked,
+         u.blocked_at IS NOT NULL AS blocked, ${OWN_QUOTAS} AS quotas,
          (SELECT count(*)::int FROM market_books m WHERE m.author_id = u.id AND m.published AND NOT m.removed) AS published
        FROM users u WHERE u.email LIKE $3 OR lower(u.public_name) LIKE $3
        ORDER BY u.blocked_at DESC NULLS LAST, superadmin DESC, admin DESC, u.email LIMIT $4 OFFSET $5`,
       [configured, request.userId, pattern(request.query.q), PAGE + 1, (request.query.page - 1) * PAGE],
     );
-    return { users: rows.slice(0, PAGE), more: rows.length > PAGE };
+    return { users: rows.slice(0, PAGE), more: rows.length > PAGE, general: await generalQuotas(db) };
   });
+
+  // What one account can create, for any of them, their own too: only the superadministrator.
+  app.put<{ Params: { id: string }; Body: Record<Kind, number | null> }>(
+    '/api/admin/users/:id/quotas',
+    { schema: { params: { type: 'object', properties: { id: { type: 'string', format: 'uuid' } } }, body: quotasSchema(true) } },
+    async (request, reply) => {
+      await needSuperadmin(request.userId);
+      const { id } = request.params;
+      const { rows } = await db.query(`SELECT ${OWN_QUOTAS} AS quotas FROM users u WHERE u.id = $1`, [id]);
+      if (!rows[0]) throw new AppError(404, 'Esa cuenta ya no está.');
+      const before = rows[0].quotas as Record<Kind, number | null>;
+      const quotas = request.body;
+      if (KIND_NAMES.some((kind) => quotas[kind] !== before[kind])) {
+        await db.query(
+          `UPDATE users SET ${KIND_NAMES.map((kind, i) => `${KINDS[kind].column} = $${i + 2}`).join(', ')} WHERE id = $1`,
+          [id, ...KIND_NAMES.map((kind) => quotas[kind])],
+        );
+        await record(db, request.userId, 'user-quotas', { userId: id, detail: quotasText(quotas) });
+      }
+      reply.code(204);
+    },
+  );
 
   app.patch<{ Params: { id: string }; Body: { admin?: boolean; blocked?: boolean } }>(
     '/api/admin/users/:id',
@@ -131,10 +171,10 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
   // How the app is set up, besides the filter of the phrases.
   app.get('/api/admin/settings', async (request) => {
     await needSuperadmin(request.userId);
-    return { maxBooks: await maxBooks(db), newAccountDays: await newAccountDays(db), assistants: await assistantsAllowed(db) };
+    return { quotas: await generalQuotas(db), maxBooks: await maxBooks(db), newAccountDays: await newAccountDays(db), assistants: await assistantsAllowed(db) };
   });
 
-  app.put<{ Body: { maxBooks: number; newAccountDays?: number; assistants?: boolean } }>(
+  app.put<{ Body: { maxBooks: number; quotas?: Quotas; newAccountDays?: number; assistants?: boolean } }>(
     '/api/admin/settings',
     {
       schema: {
@@ -144,6 +184,7 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
           additionalProperties: false,
           properties: {
             maxBooks: { type: 'integer', minimum: 1, maximum: 1000 },
+            quotas: quotasSchema(),
             newAccountDays: { type: 'integer', minimum: 0, maximum: 90 },
             assistants: { type: 'boolean' },
           },
@@ -156,6 +197,12 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       if (value !== (await maxBooks(db))) {
         await saveSetting(db, 'max-books', value);
         await record(db, request.userId, 'max-books', { detail: String(value) });
+      }
+      const { quotas } = request.body;
+      const current = await generalQuotas(db);
+      if (quotas && KIND_NAMES.some((kind) => quotas[kind] !== current[kind])) {
+        for (const kind of KIND_NAMES) await saveSetting(db, settingName(kind), quotas[kind]);
+        await record(db, request.userId, 'quotas', { detail: quotasText(quotas) });
       }
       const days = request.body.newAccountDays;
       if (days !== undefined && days !== (await newAccountDays(db))) {
