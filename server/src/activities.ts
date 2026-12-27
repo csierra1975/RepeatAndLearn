@@ -13,6 +13,7 @@ import { AppError } from './errors.js';
 import { guides, type Target } from './grammar.js';
 import { limiter } from './limits.js';
 import type { PhraseFilter } from './phrase-filter.js';
+import { needQuota, oneAtATime } from './quota.js';
 import type { Recognizer } from './recognizer.js';
 import { compare } from './scoring.js';
 import type { Speech } from './speech.js';
@@ -114,16 +115,21 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   /** Keeps a new activity; `ready` is the ready-made one it is a copy of. */
   async function add(userId: string, details: ActivityDetails, exercises: Unkept[], ready: string | null = null): Promise<string> {
-    const { rows: [count] } = await db.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [userId]);
-    if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para crear otra.`);
     const { title, subtitle, description, level, language, color } = details;
-    const { rows } = await db.query(
-      `INSERT INTO activities (user_id, title, subtitle, description, level, language, color, exercises, ready)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (user_id, ready) DO NOTHING RETURNING id`,
-      [userId, title, subtitle, description, level, language, color, JSON.stringify(exercises.map(keep)), ready],
-    );
-    if (!rows[0]) throw new AppError(409, 'Ya tienes esta actividad.');
-    return rows[0].id;
+    return transaction(db, async (tx) => {
+      // One of the ready-made ones is added from the market, not created.
+      if (ready === null) await needQuota(tx, userId, 'activities');
+      else await oneAtATime(tx, userId);
+      const { rows: [count] } = await tx.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [userId]);
+      if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para crear otra.`);
+      const { rows } = await tx.query(
+        `INSERT INTO activities (user_id, title, subtitle, description, level, language, color, exercises, ready)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (user_id, ready) DO NOTHING RETURNING id`,
+        [userId, title, subtitle, description, level, language, color, JSON.stringify(exercises.map(keep)), ready],
+      );
+      if (!rows[0]) throw new AppError(409, 'Ya tienes esta actividad.');
+      return rows[0].id as string;
+    });
   }
 
   async function view(activity: Row) {

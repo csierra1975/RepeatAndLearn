@@ -24,6 +24,8 @@ before(async () => {
   url.pathname += '_assistants';
   db = await createDb(url.href);
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
+  // The other tests make more things than a new account may: the numbers are tested with the API.
+  await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50')`);
   await db.query(await situationsSql(situationsDir));
   app = await buildApp({
     db,

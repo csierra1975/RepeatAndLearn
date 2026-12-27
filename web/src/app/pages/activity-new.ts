@@ -4,6 +4,7 @@ import { Activities, ActivityReading, typeOf } from '../activities';
 import { Session, errorMessage } from '../api';
 import { Icon } from '../icon';
 import { JsonSource } from '../json-source';
+import { injectQuotas } from '../quotas';
 
 /** Creates an activity from a JSON file, showing first what is in it. */
 @Component({
@@ -15,6 +16,8 @@ import { JsonSource } from '../json-source';
         <h1>Crear una actividad</h1>
         <p class="hint">Una actividad es un conjunto de ejercicios. Se crea con un fichero JSON y después la puedes cambiar.</p>
       </div>
+      @if (quotas.full('activities'); as full) { <p class="callout">{{ full }}</p> }
+      @else if (quotas.room('activities')) {
       <div class="two">
         <section class="panel"><app-json-source [text]="text()" (changed)="read($event)" /></section>
         <section class="panel stack" aria-live="polite">
@@ -49,11 +52,13 @@ import { JsonSource } from '../json-source';
           }
         </section>
       </div>
+      }
     </div>
   `,
 })
 export class ActivityNewPage {
   protected readonly session = inject(Session);
+  protected readonly quotas = injectQuotas();
   private readonly activities = inject(Activities);
   private readonly router = inject(Router);
   protected readonly kind = typeOf;

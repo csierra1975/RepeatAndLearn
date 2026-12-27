@@ -2,7 +2,8 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AccountTabs } from '../account-tabs';
-import { AdminAction, AdminBook, AdminUser, Administration, Market, PhraseFilter, Session, Settings, errorMessage } from '../api';
+import { AdminAction, AdminBook, AdminUser, Administration, Market, OwnQuotas, PhraseFilter, Session, Settings, errorMessage } from '../api';
+import { HIGHEST_QUOTA, QUOTA_KINDS, QuotaKind } from '../quotas';
 import { Reports } from '../reports';
 
 const TABS = [
@@ -35,6 +36,8 @@ const ACTIONS: Record<string, string> = {
   'assistants-off': 'Dejó de permitir los asistentes de IA',
   'max-books': 'Cambió el máximo de listas por persona',
   'new-account-days': 'Cambió los días de espera de las cuentas nuevas',
+  quotas: 'Cambió lo que puede crear cada persona',
+  'user-quotas': 'Cambió lo que puede crear una cuenta',
 };
 
 /** For administrators: the accounts, the books of the market and what has been reported. */
@@ -77,6 +80,17 @@ const ACTIONS: Record<string, string> = {
           <h2 id="books-title">Límites</h2>
           @if (settings(); as current) {
             <form class="stack" (submit)="saveSettings($event)">
+              <fieldset class="stack">
+                <legend>Lo que puede crear cada persona</legend>
+                @for (kind of kinds; track kind.id) {
+                  <label class="field">
+                    <span>{{ kind.name }}</span>
+                    <input [name]="'quota-' + kind.id" type="number" inputmode="numeric" min="0" [max]="highest[kind.id]" required
+                      [value]="current.quotas[kind.id]" (input)="saved.set(false)" />
+                  </label>
+                }
+              </fieldset>
+              <p class="hint">No cuenta lo que se añade del market. A una cuenta concreta le puedes poner otros números en «Usuarios».</p>
               <label class="field">
                 <span>Máximo de listas de frases que puede tener una persona, contando las que añade del market</span>
                 <input name="max" type="number" inputmode="numeric" min="1" max="1000" required [value]="current.maxBooks" (input)="saved.set(false)" />
@@ -133,6 +147,7 @@ const ACTIONS: Record<string, string> = {
                     @if (user.superadmin) { <span class="badge good">Superadministrador</span> }
                     @else if (user.admin) { <span class="badge good">Administrador</span> }
                     @if (user.blocked) { <span class="badge warn">Bloqueado</span> }
+                    @if (session.profile()?.superadmin && ownQuotas(user)) { <span class="badge">Límites propios</span> }
                   </span>
                   <strong>{{ user.email }}</strong>
                   <span class="hint">{{ user.publicName ?? 'Sin nick' }} · {{ user.published === 1 ? '1 lista publicada' : user.published + ' listas publicadas' }}</span>
@@ -158,6 +173,28 @@ const ACTIONS: Record<string, string> = {
                         <a class="link" routerLink="/admin" [queryParams]="{ ver: 'libros', q: user.email }">Ver sus listas</a>
                       }
                     </div>
+                  }
+                  @if (session.profile()?.superadmin) {
+                    @if (limiting() === user.id) {
+                      <form class="stack" (submit)="saveQuotas($event, user)">
+                        @for (kind of kinds; track kind.id) {
+                          <label class="field">
+                            <span>{{ kind.name }} (general: {{ general()?.[kind.id] }})</span>
+                            <input [name]="kind.id" type="number" inputmode="numeric" min="0" [max]="highest[kind.id]"
+                              [value]="user.quotas[kind.id] ?? ''" />
+                          </label>
+                        }
+                        <p class="hint">Deja vacío lo que deba seguir el número general.</p>
+                        <div class="row">
+                          <button class="primary" [disabled]="busy()">Guardar límites</button>
+                          <button type="button" (click)="limiting.set('')">Cancelar</button>
+                        </div>
+                      </form>
+                    } @else {
+                      <div class="row">
+                        <button type="button" class="link" [attr.aria-label]="'Límites de ' + user.email" (click)="limiting.set(user.id)">Límites</button>
+                      </div>
+                    }
                   }
                 </div>
               </li>
@@ -220,6 +257,12 @@ export class AdminPage {
   protected readonly settings = signal<Settings | null>(null);
   protected readonly saved = signal(false);
   protected readonly actions = ACTIONS;
+  protected readonly kinds = QUOTA_KINDS;
+  protected readonly highest = HIGHEST_QUOTA;
+  /** The general numbers, to say them beside the ones of an account. */
+  protected readonly general = signal<Record<QuotaKind, number> | null>(null);
+  /** The account whose numbers are being changed. */
+  protected readonly limiting = signal('');
   protected readonly more = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -237,6 +280,7 @@ export class AdminPage {
       untracked(() => {
         this.text.set(q);
         this.asking.set('');
+        this.limiting.set('');
         void this.load();
       });
     });
@@ -279,6 +323,7 @@ export class AdminPage {
         const found = await this.admin.users(this.text(), page);
         if (asked !== this.asked) return;
         this.users.update((users) => (next ? [...users, ...found.users] : found.users));
+        this.general.set(found.general);
         this.more.set(found.more);
       } else {
         const found = await this.admin.books(this.text(), page);
@@ -334,7 +379,8 @@ export class AdminPage {
   protected async saveSettings(event: Event) {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
-    const settings = { maxBooks: Number(data.get('max')), newAccountDays: Number(data.get('days')), assistants: this.settings()!.assistants };
+    const quotas = Object.fromEntries(QUOTA_KINDS.map(({ id }) => [id, Number(data.get(`quota-${id}`))])) as Settings['quotas'];
+    const settings = { quotas, maxBooks: Number(data.get('max')), newAccountDays: Number(data.get('days')), assistants: this.settings()!.assistants };
     this.busy.set(true);
     this.error.set('');
     try {
@@ -346,6 +392,22 @@ export class AdminPage {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  protected ownQuotas(user: AdminUser) {
+    return Object.values(user.quotas).some((value) => value !== null);
+  }
+
+  protected saveQuotas(event: Event, user: AdminUser) {
+    event.preventDefault();
+    const data = new FormData(event.target as HTMLFormElement);
+    const quotas = Object.fromEntries(
+      QUOTA_KINDS.map(({ id }) => [id, data.get(id) === '' ? null : Number(data.get(id))]),
+    ) as OwnQuotas;
+    void this.act(async () => {
+      await this.admin.setQuotas(user.id, quotas);
+      this.limiting.set('');
+    });
   }
 
   protected change(user: AdminUser, changes: { admin?: boolean; blocked?: boolean }) {

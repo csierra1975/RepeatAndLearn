@@ -12,6 +12,7 @@ import { GrammarNoteBox, GrammarNoteButton } from '../grammar-note';
 import { SoundList } from '../sound-list';
 import { SoundPeek } from '../sound-peek';
 import { Tip } from '../tip';
+import { injectQuotas } from '../quotas';
 
 /** Seconds of silence between an expression, its translation, the example and the translation of the example. */
 const PAUSE = 0.5;
@@ -185,7 +186,8 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
           </button>
         } @empty {
           <p>No tienes ningún aprendizaje de este idioma.</p>
-          <a class="button primary" routerLink="/aprendizajes/nuevo">Crear uno</a>
+          @if (quotas.room('courses')) { <a class="button primary" routerLink="/aprendizajes/nuevo">Crear uno</a> }
+          @if (quotas.full('courses'); as full) { <p class="callout">{{ full }}</p> }
         }
         <button type="button" (click)="chooser.close()">Cancelar</button>
       </div>
@@ -193,6 +195,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
   `,
 })
 export class GrammarPage {
+  protected readonly quotas = injectQuotas();
   private readonly grammar = inject(Grammar);
   /** The kind of expressions to list, such as `phrasal`, instead of the guide. */
   readonly ver = input<string>();

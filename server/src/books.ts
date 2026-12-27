@@ -4,6 +4,7 @@ import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { inLibrary } from './library.js';
 import { limiter } from './limits.js';
+import { needQuota, oneAtATime } from './quota.js';
 import { maxBooks } from './settings.js';
 import { checkedText } from './text.js';
 import { readPhraseFile, type TableFormat } from './files.js';
@@ -114,6 +115,7 @@ async function collectionName(db: Db | Tx, userId: string, name: string): Promis
 
 /** Whether there is room for one more book. */
 export async function needRoom(tx: Tx, userId: string) {
+  await oneAtATime(tx, userId);
   const { rows } = await tx.query('SELECT count(*)::int AS total FROM books WHERE owner_id = $1', [userId]);
   const max = await maxBooks(tx);
   if (rows[0].total >= max) {
@@ -128,6 +130,7 @@ async function insertBook(tx: Tx, userId: string, book: NewBook): Promise<Book> 
   if (targets.some((lang) => !LANGUAGES.some((language) => language.code === lang))) {
     throw new AppError(400, 'Ese idioma todavía no está disponible.');
   }
+  await needQuota(tx, userId, book.asSituation ? 'situations' : 'lists');
   await needRoom(tx, userId);
   const { rows } = await tx.query(
     `INSERT INTO books AS b (owner_id, collection, title, level, base_language, phrases_per_page, closed, targets, description, as_situation)
