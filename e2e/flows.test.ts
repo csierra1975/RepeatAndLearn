@@ -146,6 +146,8 @@ describe('the main flows', { concurrency: 1 }, () => {
     await page.goto(`${url}/libros/${bookId}`);
     await page.waitForURL('**/entrar');
     await page.getByRole('link', { name: 'He olvidado la contraseña' }).click();
+    // Both screens have a box for the email: it has to be the one of the new screen.
+    await page.waitForURL('**/olvidada');
     await page.fill('[name=email]', email);
     app.mails.length = 0;
     await page.locator('button.primary').click();
@@ -154,6 +156,7 @@ describe('the main flows', { concurrency: 1 }, () => {
     await page.fill('[type=password]', password);
     await page.locator('button.primary').click();
     await page.getByRole('link', { name: 'Entrar', exact: true }).click();
+    await page.waitForURL('**/entrar');
     await signIn();
     await page.goto(`${url}/libros`);
     await page.getByText('Viajes').first().waitFor();
