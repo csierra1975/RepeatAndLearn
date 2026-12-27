@@ -1,0 +1,542 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Decirlo con menos palabras",
+  "subtitle": "Condensar sin perder el sentido",
+  "description": "Doce ejercicios para escribir y hablar con soltura: participios, elipsis y todo lo que se puede callar.",
+  "level": "C1",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Una palabra basta",
+      "about": "Practicas adverbios y verbos que sustituyen a una frase.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "in a way that nobody noticed",
+          "imperceptibly"
+        ],
+        [
+          "from time to time",
+          "occasionally"
+        ],
+        [
+          "make something shorter",
+          "abridge"
+        ],
+        [
+          "without wanting to",
+          "inadvertently"
+        ],
+        [
+          "say again in other words",
+          "rephrase"
+        ],
+        [
+          "at the same time",
+          "simultaneously"
+        ]
+      ],
+      "why": "La palabra exacta suele ahorrar cuatro."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Qué se ha callado?",
+      "about": "Practicas a reconocer lo que falta en cada frase.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Falta el sujeto": [
+          "Sounds good to me",
+          "Hope you're well",
+          "Can't complain"
+        ],
+        "Falta el verbo": [
+          "Some like tea, others coffee",
+          "She plays the cello and he the harp"
+        ],
+        "Falta lo que sigue a «to»": [
+          "I'd love to",
+          "He didn't want to",
+          "You don't have to"
+        ]
+      },
+      "speak": true,
+      "why": "El inglés omite lo que ya se sabe: «I'd love to» no repite el verbo.",
+      "grammar": "elipsis"
+    },
+    {
+      "type": "elegir",
+      "title": "Evita repetir",
+      "about": "Practicas «so», «do», «one» y compañía.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "'Is it going to rain?' 'I hope ___.'",
+          "options": [
+            "not",
+            "no",
+            "don't"
+          ],
+          "answer": "not",
+          "why": "«Espero que no» es «I hope not»."
+        },
+        {
+          "text": "She works harder than anyone else ___.",
+          "options": [
+            "is",
+            "does",
+            "works it"
+          ],
+          "answer": "does",
+          "why": "«Does» sustituye a «works»."
+        },
+        {
+          "text": "I've never been to Peru, ___ my wife.",
+          "options": [
+            "nor has",
+            "neither has",
+            "so has"
+          ],
+          "answer": "nor has",
+          "why": "Para enlazar dos negaciones en la misma frase: «nor has»."
+        },
+        {
+          "text": "They told him to leave, but he wouldn't ___.",
+          "options": [
+            "make it",
+            "so",
+            "do so"
+          ],
+          "answer": "do so",
+          "why": "«Do so» sustituye a toda la acción."
+        },
+        {
+          "text": "'Will she win?' 'I suspect ___.'",
+          "options": [
+            "yes",
+            "it",
+            "so"
+          ],
+          "answer": "so",
+          "why": "«I suspect so» es «sospecho que sí»."
+        }
+      ],
+      "grammar": "elipsis"
+    },
+    {
+      "type": "huecos",
+      "title": "El arte de cortar",
+      "about": "Practicas a completar un texto sobre la escritura.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "___ asked how he had carved such a lifelike horse, the sculptor is said to have replied that he simply removed everything that did not look ___ a horse. Writers would do ___ to follow his example. A sentence, ___ stripped of its decoration, either stands up or it doesn't. If ___ doubt, cut.",
+          "answers": [
+            "When",
+            "like",
+            "well",
+            "once",
+            "in"
+          ],
+          "why": "«Would do well to» es «haría bien en»."
+        }
+      ],
+      "bank": [
+        "When",
+        "like",
+        "well",
+        "once",
+        "in"
+      ],
+      "extra": [
+        "Despite",
+        "as"
+      ],
+      "grammar": "participios"
+    },
+    {
+      "type": "huecos",
+      "title": "Participios",
+      "about": "Practicas a condensar con participios.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "___ (walk) home, I noticed a strange light.",
+          "answers": [
+            [
+              "Walking"
+            ]
+          ],
+          "why": "«Mientras andaba»: el participio lo resume."
+        },
+        {
+          "text": "___ (build) in 1650, the bridge is still in use.",
+          "answers": [
+            [
+              "Built"
+            ]
+          ],
+          "why": "Sentido pasivo: «construido en»."
+        },
+        {
+          "text": "___ (not / know) what to say, he smiled.",
+          "answers": [
+            [
+              "Not knowing"
+            ]
+          ],
+          "why": "La negación va delante."
+        },
+        {
+          "text": "___ (finish) her speech, she sat down.",
+          "answers": [
+            [
+              "Having finished",
+              "Finishing"
+            ]
+          ],
+          "why": "«Having finished» marca lo que ocurrió antes."
+        },
+        {
+          "text": "Anyone ___ (wish) to leave may do so now.",
+          "answers": [
+            [
+              "wishing"
+            ]
+          ],
+          "why": "«Wishing» equivale a «who wishes»."
+        }
+      ],
+      "grammar": "participios"
+    },
+    {
+      "type": "comprender",
+      "title": "Veinte palabras",
+      "about": "Practicas a seguir la argumentación de un ensayo breve.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "In the days when telegrams were charged by the word, people became poets of necessity. My great-aunt kept one from 1938 that reads, in full: 'Arrived. Raining. Marrying him.' There is a whole novel in those four words, and I have never managed to improve on it.\n\nIt is tempting to conclude that limits make us better writers. I am not convinced. For every such gem there were thousands of telegrams about the price of coal. What the limit did was make people ask, before writing anything, what the other person actually needed to know.\n\nNowadays words cost nothing, and we spend them accordingly. I have just deleted a message of two hundred words to a colleague. It now says: 'Yes. Thank you. Go home.' She replied with a single letter, which I believe is a record, and which I choose to regard as affection.",
+      "items": [
+        {
+          "question": "Why were telegrams short?",
+          "options": [
+            "Every word had a price.",
+            "People were in a hurry.",
+            "They were written in code."
+          ],
+          "answer": "Every word had a price.",
+          "why": "«Charged by the word»: se pagaba por palabra."
+        },
+        {
+          "question": "What does the writer admire about the telegram?",
+          "options": [
+            "It was cheap.",
+            "It is about the weather.",
+            "It suggests a whole story."
+          ],
+          "answer": "It suggests a whole story.",
+          "why": "«There is a whole novel in those four words»."
+        },
+        {
+          "question": "What was the real benefit of the limit?",
+          "options": [
+            "It saved money.",
+            "It produced great literature.",
+            "It made people think about the reader."
+          ],
+          "answer": "It made people think about the reader.",
+          "why": "«What the other person actually needed to know»."
+        },
+        {
+          "question": "How does the writer take the colleague's reply?",
+          "options": [
+            "As a mistake",
+            "As an insult",
+            "In a good-humoured way"
+          ],
+          "answer": "In a good-humoured way",
+          "why": "«I choose to regard as affection»: prefiere verlo con cariño."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "Mensaje de voz",
+      "about": "Practicas a entender un habla llena de omisiones.",
+      "instruction": "Escucha el texto y contesta. Al terminar podrás leerlo.",
+      "text": "Hi, only me. Tried you earlier, no luck. Quick one about Saturday. Happy to drive if you'd rather not. Weather looking dreadful, so bring boots, or don't, but no complaining. Dan can't make it, sadly. Said he'd love to, but won't, if you know what I mean. Anyway, ring me if there's a problem. If not, see you at nine. Not ten. Nine.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What does the speaker offer to do?",
+          "options": [
+            "Drive on Saturday",
+            "Lend some boots",
+            "Ring Dan"
+          ],
+          "answer": "Drive on Saturday",
+          "why": "«Happy to drive if you'd rather not»."
+        },
+        {
+          "question": "What does the speaker imply about Dan?",
+          "options": [
+            "He is ill.",
+            "He has forgotten.",
+            "He does not really want to come."
+          ],
+          "answer": "He does not really want to come.",
+          "why": "«He'd love to, but won't»: en realidad no quiere."
+        },
+        {
+          "question": "Why does the speaker repeat the time?",
+          "options": [
+            "The line is bad.",
+            "The time has changed.",
+            "The listener tends to be late."
+          ],
+          "answer": "The listener tends to be late.",
+          "why": "«Not ten. Nine.»: se lo recalca por algo."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Con lo justo",
+      "about": "Practicas el oído con frases a las que les falta algo.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "If in doubt, leave it out.",
+          "why": "Se omite «you are»: «if you are in doubt»."
+        },
+        {
+          "text": "I would have helped, had I known.",
+          "why": "«Had I known» es «if I had known»."
+        },
+        {
+          "text": "Some agreed, others less so.",
+          "why": "Se calla el verbo en la segunda parte."
+        },
+        {
+          "text": "Seen from above, the city looks like a star.",
+          "why": "«Seen from above» es «vista desde arriba»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Recortes mal hechos",
+      "about": "Practicas errores al condensar.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "Having ate, we went for a walk.",
+          "wrong": "ate",
+          "answers": [
+            "eaten"
+          ],
+          "why": "Detrás de «having» va el participio."
+        },
+        {
+          "text": "'Are you coming?' 'I am afraid no.'",
+          "wrong": "no",
+          "answers": [
+            "not"
+          ],
+          "why": "«Me temo que no» es «I'm afraid not»."
+        },
+        {
+          "text": "Been a doctor, she knew what to do.",
+          "wrong": "Been",
+          "answers": [
+            "Being",
+            "As"
+          ],
+          "why": "«Al ser médica»: «being a doctor»."
+        },
+        {
+          "text": "The people living here they are very kind.",
+          "wrong": "they are",
+          "answers": [
+            "are"
+          ],
+          "why": "El sujeto ya está dicho: sobra «they»."
+        }
+      ],
+      "grammar": "participios"
+    },
+    {
+      "type": "transformar",
+      "title": "Más corto",
+      "about": "Practicas a condensar con participios y omisiones.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "Because she had lived abroad, she adapted quickly.",
+          "key": "HAVING",
+          "words": [
+            2,
+            2
+          ],
+          "text": "___ abroad, she adapted quickly.",
+          "answers": [
+            "Having lived"
+          ]
+        },
+        {
+          "from": "The man who was arrested yesterday has been released.",
+          "key": "ARRESTED",
+          "words": [
+            3,
+            3
+          ],
+          "text": "The ___ has been released.",
+          "answers": [
+            "man arrested yesterday"
+          ]
+        },
+        {
+          "from": "When you are crossing the road, look both ways.",
+          "key": "CROSSING",
+          "words": [
+            3,
+            4
+          ],
+          "text": "___, look both ways.",
+          "answers": [
+            "When crossing the road",
+            "When crossing a road",
+            "While crossing the road",
+            "Crossing the road"
+          ]
+        },
+        {
+          "from": "If it is necessary, we will call you.",
+          "key": "IF",
+          "words": [
+            2,
+            2
+          ],
+          "text": "___, we will call you.",
+          "answers": [
+            "If necessary"
+          ],
+          "why": "«If necessary» se queda sin «it is»."
+        }
+      ],
+      "grammar": "participios"
+    },
+    {
+      "type": "transformar",
+      "title": "Sin repetir",
+      "about": "Practicas a sustituir lo que ya se ha dicho.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I don't like opera and my husband doesn't like it either.",
+          "key": "NOR",
+          "words": [
+            3,
+            3
+          ],
+          "text": "I don't like opera, ___ husband.",
+          "answers": [
+            "nor does my"
+          ],
+          "why": "«Nor» invierte el orden: «nor does»."
+        },
+        {
+          "from": "She wanted to go, but she could not go.",
+          "key": "UNABLE",
+          "words": [
+            4,
+            4
+          ],
+          "text": "She wanted to go but ___ so.",
+          "answers": [
+            "was unable to do"
+          ]
+        },
+        {
+          "from": "This key is older than the key on the table.",
+          "key": "ONE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "This key is older than ___ the table.",
+          "answers": [
+            "the one on"
+          ]
+        },
+        {
+          "from": "They said it would be easy, and it was easy.",
+          "key": "SO",
+          "words": [
+            3,
+            3
+          ],
+          "text": "They said it would be easy, and ___.",
+          "answers": [
+            "so it was"
+          ],
+          "why": "«Y así fue»."
+        }
+      ],
+      "grammar": "elipsis"
+    },
+    {
+      "type": "hablar",
+      "title": "Al grano",
+      "about": "Practicas a contestar sin repetir la pregunta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Fancy going to the theatre tonight?"
+        },
+        {
+          "you": "I'd love to, but I can't.",
+          "ask": "Di que te encantaría, pero que no puedes. No repitas el verbo.",
+          "must": [
+            "love to",
+            "can't"
+          ]
+        },
+        {
+          "app": "Pity! Is your sister free, do you think?"
+        },
+        {
+          "you": "I'm afraid not. She's working.",
+          "ask": "Di que te temes que no, que está trabajando. Usa «afraid».",
+          "must": [
+            "afraid not",
+            "working"
+          ]
+        },
+        {
+          "app": "Everyone's working! Will you be free on Friday?"
+        },
+        {
+          "you": "I should think so.",
+          "ask": "Di que supones que sí. Usa «think so».",
+          "must": [
+            "think so"
+          ]
+        },
+        {
+          "app": "Great. I'll get two tickets, then. Good ones or cheap ones?"
+        },
+        {
+          "you": "Cheap ones, if possible.",
+          "ask": "Di que baratas, si es posible.",
+          "must": [
+            "cheap ones",
+            "if possible"
+          ]
+        }
+      ],
+      "grammar": "elipsis"
+    }
+  ]
+}

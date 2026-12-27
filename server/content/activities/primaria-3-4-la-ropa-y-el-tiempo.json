@@ -1,0 +1,239 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "La ropa y el tiempo",
+  "subtitle": "Primaria, 3.º y 4.º: botas, abrigo, lluvia, sol…",
+  "description": "Seis ejercicios cortos para decir qué tiempo hace y qué ropa llevas.",
+  "level": "A1",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Qué tiempo hace?",
+      "about": "Aprendes palabras del tiempo.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "It's sunny.",
+          "Hace sol."
+        ],
+        [
+          "It's raining.",
+          "Está lloviendo."
+        ],
+        [
+          "It's cold.",
+          "Hace frío."
+        ],
+        [
+          "It's windy.",
+          "Hace viento."
+        ],
+        [
+          "It's snowing.",
+          "Está nevando."
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Verano o invierno?",
+      "about": "Practicas palabras de ropa.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Summer": [
+          "sandals",
+          "shorts",
+          "a swimsuit"
+        ],
+        "Winter": [
+          "a scarf",
+          "boots",
+          "gloves"
+        ]
+      },
+      "speak": true,
+      "why": "«Scarf» es la bufanda y «gloves» son los guantes."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Qué me pongo?",
+      "about": "Practicas a elegir la ropa adecuada.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "It's raining. Take your ___.",
+          "options": [
+            "umbrella",
+            "shorts",
+            "sunglasses"
+          ],
+          "answer": "umbrella",
+          "why": "«Umbrella» es paraguas."
+        },
+        {
+          "text": "It's very cold. Put on your ___.",
+          "options": [
+            "coat",
+            "swimsuit",
+            "T-shirt"
+          ],
+          "answer": "coat",
+          "why": "«Coat» es abrigo."
+        },
+        {
+          "text": "She ___ wearing a red dress.",
+          "options": [
+            "is",
+            "are",
+            "am"
+          ],
+          "answer": "is",
+          "why": "Con «she»: «is»."
+        },
+        {
+          "text": "I'm ___ my new shoes.",
+          "options": [
+            "wears",
+            "wearing",
+            "wear"
+          ],
+          "answer": "wearing",
+          "why": "Lo que llevas ahora: «wearing»."
+        }
+      ],
+      "grammar": "present-continuous"
+    },
+    {
+      "type": "huecos",
+      "title": "Un día de nieve",
+      "about": "Practicas a leer un texto corto.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "Look! It is ___! Everything is ___. I am wearing my coat, my boots and a ___ around my neck. My sister is ___ a snowman. The snowman is wearing my dad's ___ on its head!",
+          "answers": [
+            "snowing",
+            "white",
+            "scarf",
+            "making",
+            "hat"
+          ],
+          "why": "«Snowman» es un muñeco de nieve."
+        }
+      ],
+      "bank": [
+        "snowing",
+        "white",
+        "scarf",
+        "making",
+        "hat"
+      ],
+      "extra": [
+        "hot"
+      ],
+      "grammar": "present-continuous"
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase.",
+      "items": [
+        {
+          "hint": "Hoy hace calor.",
+          "answer": [
+            "It",
+            "is",
+            "hot",
+            "today"
+          ],
+          "end": ".",
+          "why": "En inglés el tiempo siempre empieza por «it»."
+        },
+        {
+          "hint": "Llevo unos pantalones azules.",
+          "answer": [
+            "I'm",
+            "wearing",
+            "blue",
+            "trousers"
+          ],
+          "end": ".",
+          "why": "El color va delante: «blue trousers»."
+        },
+        {
+          "hint": "¿Está lloviendo?",
+          "answer": [
+            "Is",
+            "it",
+            "raining"
+          ],
+          "end": "?"
+        },
+        {
+          "hint": "Él no lleva zapatos.",
+          "answer": [
+            "He",
+            "isn't",
+            "wearing",
+            "shoes"
+          ],
+          "end": "."
+        }
+      ],
+      "grammar": "present-continuous"
+    },
+    {
+      "type": "hablar",
+      "title": "¿Qué llevas puesto?",
+      "about": "Practicas a contestar en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hi! What's the weather like?"
+        },
+        {
+          "you": "It's sunny.",
+          "ask": "Di que hace sol.",
+          "must": [
+            "sunny"
+          ]
+        },
+        {
+          "app": "Lovely! What are you wearing?"
+        },
+        {
+          "you": "I'm wearing shorts.",
+          "ask": "Di que llevas pantalones cortos.",
+          "must": [
+            "wearing",
+            "shorts"
+          ]
+        },
+        {
+          "app": "What colour are they?"
+        },
+        {
+          "you": "They're green.",
+          "ask": "Di que son verdes.",
+          "must": [
+            "green"
+          ]
+        },
+        {
+          "app": "Do you like the snow?"
+        },
+        {
+          "you": "Yes, I do.",
+          "ask": "Di que sí.",
+          "must": [
+            "yes"
+          ]
+        }
+      ],
+      "grammar": "present-continuous"
+    }
+  ]
+}

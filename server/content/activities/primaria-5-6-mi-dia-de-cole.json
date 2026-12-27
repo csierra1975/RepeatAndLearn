@@ -1,0 +1,317 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Mi día de cole",
+  "subtitle": "Primaria, 5.º y 6.º: horarios, asignaturas y rutinas",
+  "description": "Siete ejercicios para contar en inglés cómo es un día de colegio, con las horas y las asignaturas.",
+  "level": "A1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Qué hora es?",
+      "about": "Practicas las horas.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "seven o'clock",
+          "7:00"
+        ],
+        [
+          "half past seven",
+          "7:30"
+        ],
+        [
+          "quarter past seven",
+          "7:15"
+        ],
+        [
+          "quarter to seven",
+          "6:45"
+        ],
+        [
+          "ten past seven",
+          "7:10"
+        ]
+      ],
+      "why": "«Half past seven» son las siete y media. «Quarter to seven» son las siete menos cuarto."
+    },
+    {
+      "type": "clasificar",
+      "title": "Antes, durante o después",
+      "about": "Practicas lo que haces cada día.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Before school": [
+          "wake up",
+          "get dressed"
+        ],
+        "At school": [
+          "do a maths test",
+          "play in the playground"
+        ],
+        "In the evening": [
+          "have dinner",
+          "go to bed"
+        ]
+      },
+      "speak": true,
+      "why": "«Get dressed» es vestirse."
+    },
+    {
+      "type": "elegir",
+      "title": "He, she… ¡la -s!",
+      "about": "Practicas los verbos en presente.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "My school ___ at nine.",
+          "options": [
+            "starting",
+            "start",
+            "starts"
+          ],
+          "answer": "starts",
+          "why": "«My school» es «it»: lleva -s."
+        },
+        {
+          "text": "We ___ English on Mondays.",
+          "options": [
+            "has",
+            "have",
+            "having"
+          ],
+          "answer": "have",
+          "why": "Con «we»: «have»."
+        },
+        {
+          "text": "Leo ___ like maths.",
+          "options": [
+            "isn't",
+            "don't",
+            "doesn't"
+          ],
+          "answer": "doesn't",
+          "why": "Con «he»: «doesn't»."
+        },
+        {
+          "text": "What time ___ you have lunch?",
+          "options": [
+            "do",
+            "are",
+            "does"
+          ],
+          "answer": "do",
+          "why": "Con «you»: «do»."
+        },
+        {
+          "text": "I ___ late. I like to be early!",
+          "options": [
+            "always am",
+            "never",
+            "am never"
+          ],
+          "answer": "am never",
+          "why": "«Never» va detrás de «am»."
+        }
+      ],
+      "grammar": "present-simple"
+    },
+    {
+      "type": "huecos",
+      "title": "El día de Ada",
+      "about": "Practicas a completar un texto.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "I'm Ada and I'm eleven. I ___ up at half past seven and I walk to school with my ___. My favourite ___ is science because we do experiments. At one o'clock I have ___ in the canteen. ___ school I play basketball.",
+          "answers": [
+            "get",
+            "friends",
+            "subject",
+            "lunch",
+            "After"
+          ],
+          "why": "«Subject» es asignatura."
+        }
+      ],
+      "bank": [
+        "get",
+        "friends",
+        "subject",
+        "lunch",
+        "After"
+      ],
+      "extra": [
+        "Behind",
+        "homework"
+      ],
+      "grammar": "present-simple"
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Siempre hago los deberes.",
+          "answer": [
+            "I",
+            "always",
+            "do",
+            "my homework"
+          ],
+          "end": ".",
+          "extra": [
+            "make"
+          ],
+          "why": "«Hacer los deberes» es «do my homework»."
+        },
+        {
+          "hint": "¿Cuándo es la clase de música?",
+          "answer": [
+            "When",
+            "is",
+            "the music lesson"
+          ],
+          "end": "?",
+          "extra": [
+            "does"
+          ],
+          "why": "Con «is» no hace falta «does»."
+        },
+        {
+          "hint": "Ella va al cole en autobús.",
+          "answer": [
+            "She",
+            "goes",
+            "to school",
+            "by bus"
+          ],
+          "end": ".",
+          "extra": [
+            "go"
+          ],
+          "why": "Con «she»: «goes»."
+        },
+        {
+          "hint": "No tenemos clase los sábados.",
+          "answer": [
+            "We",
+            "don't",
+            "have",
+            "lessons on Saturdays"
+          ],
+          "end": ".",
+          "extra": [
+            "doesn't"
+          ],
+          "why": "Con «we»: «don't»."
+        }
+      ],
+      "grammar": "frecuencia"
+    },
+    {
+      "type": "comprender",
+      "title": "Una escuela en un barco",
+      "about": "Practicas a buscar información en un texto.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Tuli lives in Bangladesh, near a big river. Her school is a boat! Every morning at eight, the boat comes to her village and the children get on. There are thirty children in the class. They have books, a computer and lights that use the sun. Lessons finish at eleven. Then the boat goes to another village. Tuli's favourite subject is art. She wants to be a boat captain.",
+      "items": [
+        {
+          "question": "Where is Tuli's school?",
+          "options": [
+            "On a boat",
+            "In a big city",
+            "In a tent"
+          ],
+          "answer": "On a boat",
+          "why": "«Her school is a boat!»."
+        },
+        {
+          "question": "What time does the boat come?",
+          "options": [
+            "At eight o'clock",
+            "At three o'clock",
+            "At eleven o'clock"
+          ],
+          "answer": "At eight o'clock",
+          "why": "«Every morning at eight»."
+        },
+        {
+          "question": "How many children are there?",
+          "options": [
+            "Thirteen",
+            "Eleven",
+            "Thirty"
+          ],
+          "answer": "Thirty",
+          "why": "«Thirty» es 30. «Thirteen» es 13."
+        },
+        {
+          "question": "What does Tuli want to be?",
+          "options": [
+            "A boat captain",
+            "A teacher",
+            "An artist"
+          ],
+          "answer": "A boat captain",
+          "why": "«She wants to be a boat captain»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Cómo es tu día?",
+      "about": "Practicas a contar tu rutina.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hi! What time do you get up?"
+        },
+        {
+          "you": "I get up at eight.",
+          "ask": "Di que te levantas a las ocho.",
+          "must": [
+            "get up"
+          ]
+        },
+        {
+          "app": "How do you go to school?"
+        },
+        {
+          "you": "I walk to school.",
+          "ask": "Di que vas andando al cole.",
+          "must": [
+            "walk"
+          ]
+        },
+        {
+          "app": "What's your favourite subject?"
+        },
+        {
+          "you": "My favourite subject is science.",
+          "ask": "Di que tu asignatura favorita son las ciencias.",
+          "must": [
+            "favourite",
+            "science"
+          ]
+        },
+        {
+          "app": "And what do you do after school?"
+        },
+        {
+          "you": "I play with my friends.",
+          "ask": "Di que juegas con tus amigos.",
+          "must": [
+            "play",
+            "friends"
+          ]
+        }
+      ],
+      "grammar": "present-simple"
+    }
+  ]
+}

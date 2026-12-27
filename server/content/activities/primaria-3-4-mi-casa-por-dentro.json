@@ -1,0 +1,243 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Mi casa por dentro",
+  "subtitle": "Primaria, 3.º y 4.º: cocina, sofá, debajo, encima…",
+  "description": "Seis ejercicios cortos para decir qué hay en casa y dónde está cada cosa.",
+  "level": "A1",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Las habitaciones",
+      "about": "Aprendes las partes de la casa.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "kitchen",
+          "cocina"
+        ],
+        [
+          "bedroom",
+          "dormitorio"
+        ],
+        [
+          "bathroom",
+          "baño"
+        ],
+        [
+          "living room",
+          "salón"
+        ],
+        [
+          "garden",
+          "jardín"
+        ],
+        [
+          "stairs",
+          "escaleras"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Qué hay en cada sitio?",
+      "about": "Practicas palabras de la casa.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Bedroom": [
+          "a bed",
+          "a pillow"
+        ],
+        "Kitchen": [
+          "a fridge",
+          "a spoon"
+        ],
+        "Bathroom": [
+          "a bath",
+          "a toothbrush"
+        ]
+      },
+      "speak": true,
+      "why": "«Toothbrush» es el cepillo de dientes: tooth es diente, y brush, cepillo."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Dónde está?",
+      "about": "Practicas in, on, under y behind.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "The fish is ___ the water.",
+          "options": [
+            "in",
+            "behind",
+            "on"
+          ],
+          "answer": "in",
+          "why": "Dentro: «in»."
+        },
+        {
+          "text": "The book is ___ the table. I can see it!",
+          "options": [
+            "under",
+            "in",
+            "on"
+          ],
+          "answer": "on",
+          "why": "Encima: «on»."
+        },
+        {
+          "text": "The shoes are ___ the bed, on the floor.",
+          "options": [
+            "under",
+            "in",
+            "on"
+          ],
+          "answer": "under",
+          "why": "Debajo: «under»."
+        },
+        {
+          "text": "There ___ two chairs.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": "are",
+          "why": "Son dos: «are»."
+        }
+      ],
+      "grammar": "prep-lugar"
+    },
+    {
+      "type": "huecos",
+      "title": "La casa de Zoe",
+      "about": "Practicas a leer un texto corto.",
+      "instruction": "Pon cada una en su hueco. Sobra una.",
+      "items": [
+        {
+          "text": "This is my house. There is a big ___ in the living room. My dog sleeps ___ it! There are three ___, one for my parents, one for me and one for my brother. We ___ dinner in the kitchen. In the garden there is a ___ with apples.",
+          "answers": [
+            "sofa",
+            "under",
+            "bedrooms",
+            "have",
+            "tree"
+          ],
+          "why": "«There is» es para una cosa y «there are», para varias."
+        }
+      ],
+      "bank": [
+        "sofa",
+        "under",
+        "bedrooms",
+        "have",
+        "tree"
+      ],
+      "extra": [
+        "spoon"
+      ],
+      "grammar": "there-is"
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden de las palabras.",
+      "instruction": "Toca las palabras en orden para formar la frase.",
+      "items": [
+        {
+          "hint": "Hay una araña en el baño.",
+          "answer": [
+            "There",
+            "is",
+            "a spider",
+            "in the bathroom"
+          ],
+          "end": ".",
+          "why": "¡Cuidado! «Spider» es araña."
+        },
+        {
+          "hint": "El gato está detrás de la puerta.",
+          "answer": [
+            "The cat",
+            "is",
+            "behind",
+            "the door"
+          ],
+          "end": "."
+        },
+        {
+          "hint": "¿Hay un jardín?",
+          "answer": [
+            "Is",
+            "there",
+            "a garden"
+          ],
+          "end": "?",
+          "why": "En la pregunta, «is» va delante."
+        },
+        {
+          "hint": "Mi cama es azul.",
+          "answer": [
+            "My bed",
+            "is",
+            "blue"
+          ],
+          "end": "."
+        }
+      ],
+      "grammar": "there-is"
+    },
+    {
+      "type": "hablar",
+      "title": "¡Ven a mi casa!",
+      "about": "Practicas a hablar de tu casa.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hello! Is there a garden in your house?"
+        },
+        {
+          "you": "No, there isn't.",
+          "ask": "Di que no hay.",
+          "must": [
+            "there isn't"
+          ]
+        },
+        {
+          "app": "And is there a kitchen?"
+        },
+        {
+          "you": "Yes, there is.",
+          "ask": "Di que sí hay.",
+          "must": [
+            "there is"
+          ]
+        },
+        {
+          "app": "Where is your bed?"
+        },
+        {
+          "you": "It's in my bedroom.",
+          "ask": "Di que está en tu dormitorio.",
+          "must": [
+            "in my bedroom"
+          ]
+        },
+        {
+          "app": "Of course! What colour is it?"
+        },
+        {
+          "you": "It's white.",
+          "ask": "Di que es blanca.",
+          "must": [
+            "white"
+          ]
+        }
+      ],
+      "grammar": "there-is"
+    }
+  ]
+}

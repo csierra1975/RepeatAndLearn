@@ -1,0 +1,342 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Así soy yo",
+  "subtitle": "Presentarte y preguntar a los demás",
+  "description": "Ocho ejercicios para decir quién eres, de dónde vienes y a qué te dedicas, y para conocer a otra persona.",
+  "level": "A1",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Preguntas para conocerse",
+      "about": "Practicas las preguntas de una primera conversación.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "What's your name?",
+          "I'm Marta."
+        ],
+        [
+          "Where are you from?",
+          "I'm from Seville."
+        ],
+        [
+          "How old are you?",
+          "I'm twenty-six."
+        ],
+        [
+          "What do you do?",
+          "I'm a nurse."
+        ],
+        [
+          "Are you married?",
+          "No, I'm single."
+        ]
+      ],
+      "why": "«What do you do?» no pregunta qué haces ahora, sino en qué trabajas."
+    },
+    {
+      "type": "clasificar",
+      "title": "Am, is o are",
+      "about": "Practicas la forma de «to be» que va con cada persona.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "am": [
+          "I"
+        ],
+        "is": [
+          "he",
+          "she",
+          "it",
+          "my brother"
+        ],
+        "are": [
+          "we",
+          "they",
+          "you",
+          "my parents"
+        ]
+      },
+      "speak": true,
+      "why": "«My brother» es «he»: «is». «My parents» son «they»: «are».",
+      "grammar": "to-be"
+    },
+    {
+      "type": "elegir",
+      "title": "¿De quién es?",
+      "about": "Practicas los posesivos.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "This is Tom. ___ surname is Hill.",
+          "options": [
+            "Her",
+            "His",
+            "He"
+          ],
+          "answer": "His",
+          "why": "De un hombre: «his»."
+        },
+        {
+          "text": "My sister is a doctor. ___ name is Eva.",
+          "options": [
+            "His",
+            "She",
+            "Her"
+          ],
+          "answer": "Her",
+          "why": "De una mujer: «her», aunque en español sea «su» para los dos."
+        },
+        {
+          "text": "We have a dog. ___ dog is very old.",
+          "options": [
+            "Us",
+            "We",
+            "Our"
+          ],
+          "answer": "Our",
+          "why": "«Our» es «nuestro»."
+        },
+        {
+          "text": "Hello! What is ___ name?",
+          "options": [
+            "your",
+            "yours",
+            "you"
+          ],
+          "answer": "your",
+          "why": "Delante de un nombre va «your»."
+        },
+        {
+          "text": "They live here. That is ___ car.",
+          "options": [
+            "there",
+            "they",
+            "their"
+          ],
+          "answer": "their",
+          "why": "«Their» es «de ellos»; «there» es «allí»."
+        }
+      ],
+      "grammar": "posesivos"
+    },
+    {
+      "type": "huecos",
+      "title": "Mi perfil",
+      "about": "Practicas a completar una presentación.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Hi! My ___ is Lucas and I'm ___ Brazil. I'm thirty ___ old and I'm a ___. I ___ English and Portuguese.",
+          "answers": [
+            "name",
+            "from",
+            "years",
+            "teacher",
+            "speak"
+          ],
+          "why": "La edad se dice con «to be»: «I'm thirty years old»."
+        }
+      ],
+      "bank": [
+        "name",
+        "from",
+        "years",
+        "teacher",
+        "speak"
+      ],
+      "extra": [
+        "have",
+        "age"
+      ],
+      "grammar": "errores-tener"
+    },
+    {
+      "type": "ordenar",
+      "title": "Preguntas en orden",
+      "about": "Practicas el orden de las preguntas con «to be».",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿De dónde es ella?",
+          "answer": [
+            "Where",
+            "is",
+            "she",
+            "from"
+          ],
+          "end": "?",
+          "extra": [
+            "does"
+          ],
+          "why": "«From» va al final de la pregunta."
+        },
+        {
+          "hint": "¿Sois hermanos?",
+          "answer": [
+            "Are",
+            "you",
+            "brothers"
+          ],
+          "end": "?",
+          "extra": [
+            "is"
+          ],
+          "why": "En la pregunta, «are» va delante de «you»."
+        },
+        {
+          "hint": "Mi padre no es inglés.",
+          "answer": [
+            "My father",
+            "isn't",
+            "English"
+          ],
+          "end": ".",
+          "extra": [
+            "not"
+          ],
+          "why": "«Isn't» ya es «is not»."
+        },
+        {
+          "hint": "¿Cuántos años tiene tu hijo?",
+          "answer": [
+            "How old",
+            "is",
+            "your son"
+          ],
+          "end": "?",
+          "extra": [
+            "has"
+          ],
+          "why": "La edad va con «to be», no con «have»."
+        }
+      ],
+      "grammar": "to-be"
+    },
+    {
+      "type": "comprender",
+      "title": "Una compañera nueva",
+      "about": "Practicas a buscar datos en un texto corto.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Hello! I'm Priya, your new colleague. I'm from India, but I live in Leeds with my husband and our two cats. I'm an engineer. My office is on the second floor, next to the lift. I'm very happy to be here. Come and say hello!",
+      "items": [
+        {
+          "question": "Where is Priya from?",
+          "options": [
+            "India",
+            "Leeds",
+            "England"
+          ],
+          "answer": "India",
+          "why": "Es de India y vive en Leeds."
+        },
+        {
+          "question": "What is her job?",
+          "options": [
+            "Doctor",
+            "Teacher",
+            "Engineer"
+          ],
+          "answer": "Engineer",
+          "why": "«I'm an engineer»."
+        },
+        {
+          "question": "Who does she live with?",
+          "options": [
+            "Her husband",
+            "Two friends",
+            "Her parents"
+          ],
+          "answer": "Her husband",
+          "why": "«With my husband and our two cats»."
+        },
+        {
+          "question": "Where is her office?",
+          "options": [
+            "On the first floor",
+            "In India",
+            "On the second floor"
+          ],
+          "answer": "On the second floor",
+          "why": "«On the second floor, next to the lift»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Encantado",
+      "about": "Practicas el oído con frases de presentación.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Nice to meet you.",
+          "why": "Es «encantado» o «encantada»."
+        },
+        {
+          "text": "I'm from a small town near London.",
+          "why": "«Near» es «cerca de» y no lleva «of»."
+        },
+        {
+          "text": "My phone number is on the card.",
+          "why": "«Is on» se dice todo seguido."
+        },
+        {
+          "text": "She isn't my sister, she's my friend.",
+          "why": "«She's» aquí es «she is»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "En una fiesta",
+      "about": "Practicas a presentarte en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hi! I'm Kate. What's your name?"
+        },
+        {
+          "you": "My name is Alex.",
+          "ask": "Di que te llamas Alex.",
+          "must": [
+            "name is"
+          ]
+        },
+        {
+          "app": "Nice to meet you! Where are you from?"
+        },
+        {
+          "you": "I'm from Spain.",
+          "ask": "Di que eres de España.",
+          "must": [
+            "from Spain"
+          ]
+        },
+        {
+          "app": "Lovely! What do you do?"
+        },
+        {
+          "you": "I'm a student. And you?",
+          "ask": "Di que eres estudiante y pregúntale: «¿y tú?».",
+          "must": [
+            "student",
+            "and you"
+          ]
+        },
+        {
+          "app": "I'm a cook. Are you here with a friend?"
+        },
+        {
+          "you": "Yes, she's my friend Ana.",
+          "ask": "Di que sí, que es tu amiga Ana.",
+          "must": [
+            "my friend"
+          ]
+        }
+      ],
+      "grammar": "to-be"
+    }
+  ]
+}

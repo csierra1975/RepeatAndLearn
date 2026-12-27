@@ -1,0 +1,476 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Una reunión difícil",
+  "subtitle": "Contar quién dijo qué, y llegar a un acuerdo",
+  "description": "Diez ejercicios para resumir una discusión de trabajo con verbos precisos y proponer una salida.",
+  "level": "B2",
+  "language": "en",
+  "color": "rosa",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "El verbo exacto",
+      "about": "Practicas verbos que resumen lo que alguien dijo.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "'It was my fault.'",
+          "She admitted it."
+        ],
+        [
+          "'It wasn't me!'",
+          "She denied it."
+        ],
+        [
+          "'Why don't we vote?'",
+          "She suggested voting."
+        ],
+        [
+          "'You never listen!'",
+          "She accused him of not listening."
+        ],
+        [
+          "'I'll do it, I promise.'",
+          "She promised to do it."
+        ]
+      ],
+      "why": "Con un buen verbo no hace falta repetir la frase entera.",
+      "grammar": "verbos-estilo-indirecto"
+    },
+    {
+      "type": "elegir",
+      "title": "¿Qué va detrás?",
+      "about": "Practicas la estructura de cada verbo.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "He apologised ___ late.",
+          "options": [
+            "for being",
+            "to be",
+            "of being"
+          ],
+          "answer": "for being",
+          "why": "«Apologise for» y -ing."
+        },
+        {
+          "text": "They accused me ___ the figures.",
+          "options": [
+            "to change",
+            "of changing",
+            "for changing"
+          ],
+          "answer": "of changing",
+          "why": "«Accuse someone of» y -ing."
+        },
+        {
+          "text": "She reminded us ___ the form.",
+          "options": [
+            "to sign",
+            "that sign",
+            "signing"
+          ],
+          "answer": "to sign",
+          "why": "«Remind someone to do»."
+        },
+        {
+          "text": "I insisted ___ for lunch.",
+          "options": [
+            "for paying",
+            "to pay",
+            "on paying"
+          ],
+          "answer": "on paying",
+          "why": "«Insist on» y -ing."
+        },
+        {
+          "text": "The boss warned them ___ late again.",
+          "options": [
+            "not to be",
+            "to not being",
+            "don't be"
+          ],
+          "answer": "not to be",
+          "why": "«Warn someone not to do»."
+        }
+      ],
+      "grammar": "verbos-estilo-indirecto"
+    },
+    {
+      "type": "huecos",
+      "title": "El acta",
+      "about": "Practicas a completar el resumen de una reunión.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "The meeting got ___ to a bad start. Mr Shaw complained ___ the delays, while Ms Diaz pointed ___ that nobody had been told about them. After a long discussion, everyone agreed ___ postpone the launch. The next meeting will ___ place on Friday.",
+          "answers": [
+            "off",
+            "about",
+            "out",
+            "to",
+            "take"
+          ],
+          "why": "«Point out» es señalar algo, y «take place», celebrarse."
+        }
+      ],
+      "bank": [
+        "off",
+        "about",
+        "out",
+        "to",
+        "take"
+      ],
+      "extra": [
+        "with",
+        "have"
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Si hubiera sido distinto",
+      "about": "Practicas los condicionales mixtos.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "If we had planned better, we ___ (not / have) this problem now.",
+          "answers": [
+            [
+              "wouldn't have"
+            ]
+          ],
+          "why": "Condición pasada, resultado presente."
+        },
+        {
+          "text": "If he ___ (be) more patient, he would have waited.",
+          "answers": [
+            [
+              "were",
+              "was",
+              "had been"
+            ]
+          ],
+          "why": "Su carácter es permanente: «were»."
+        },
+        {
+          "text": "We ___ (be) rich now if we had bought that land.",
+          "answers": [
+            [
+              "would be",
+              "'d be",
+              "could be",
+              "might be"
+            ]
+          ],
+          "why": "El resultado es de ahora."
+        },
+        {
+          "text": "If I ___ (speak) Chinese, I would have got that job.",
+          "answers": [
+            [
+              "spoke",
+              "had spoken"
+            ]
+          ],
+          "why": "No lo hablo, ni entonces ni ahora."
+        }
+      ],
+      "grammar": "cond-mixtos"
+    },
+    {
+      "type": "comprender",
+      "title": "Lo que no consta en el acta",
+      "about": "Practicas a leer entre líneas un correo de trabajo.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Hi Nuria,\n\nYou asked how the meeting went. Officially, very well. Unofficially, Robert arrived twenty minutes late, blamed the traffic, and then proposed exactly the plan you had sent him last week, without mentioning your name.\n\nI was about to say something when Aisha asked him, very politely, to explain the figures on page four. He couldn't. She suggested inviting 'whoever did the calculations' to the next meeting. There was a long silence, and Robert admitted that he had had 'a little help'.\n\nSo you'll be getting an invitation this afternoon. I'd accept it, if I were you. And I'd bring Aisha a coffee.\n\nBest,\nTim",
+      "items": [
+        {
+          "question": "What did Robert do wrong?",
+          "options": [
+            "He forgot the meeting.",
+            "He presented Nuria's work as his own.",
+            "He lost the figures."
+          ],
+          "answer": "He presented Nuria's work as his own.",
+          "why": "Propuso el plan de Nuria sin nombrarla."
+        },
+        {
+          "question": "Why did Aisha ask about page four?",
+          "options": [
+            "She wanted to help Robert.",
+            "She suspected the plan was not his.",
+            "She did not understand it."
+          ],
+          "answer": "She suspected the plan was not his.",
+          "why": "Sabía que él no podría explicarlo."
+        },
+        {
+          "question": "What did Robert finally do?",
+          "options": [
+            "He apologised to Nuria.",
+            "He left the room.",
+            "He recognised that he had been helped."
+          ],
+          "answer": "He recognised that he had been helped.",
+          "why": "«Admitted that he had had a little help»."
+        },
+        {
+          "question": "Why should Nuria bring Aisha a coffee?",
+          "options": [
+            "To thank her",
+            "Aisha asked for one.",
+            "Aisha is tired."
+          ],
+          "answer": "To thank her",
+          "why": "Gracias a ella se supo la verdad."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Tensión en la sala",
+      "about": "Practicas el oído con frases de una discusión.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "With respect, that is not what I said.",
+          "why": "«With respect» anuncia que no se está de acuerdo."
+        },
+        {
+          "text": "Let me finish, if you don't mind.",
+          "why": "Una forma firme y educada de pedir la palabra."
+        },
+        {
+          "text": "I see your point, but I'm not convinced.",
+          "why": "«Point» aquí es «argumento»."
+        },
+        {
+          "text": "Let's agree to disagree.",
+          "why": "«Dejémoslo en que no estamos de acuerdo»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "El acta tiene errores",
+      "about": "Practicas fallos típicos con estos verbos.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "She suggested me to talk to him.",
+          "wrong": "me to talk",
+          "answers": [
+            "talking",
+            "that I talk",
+            "I talk",
+            "that I should talk",
+            "I should talk"
+          ],
+          "why": "«Suggest» no lleva a la persona detrás."
+        },
+        {
+          "text": "He denied to have seen the email.",
+          "wrong": "to have seen",
+          "answers": [
+            "having seen",
+            "seeing",
+            "that he had seen"
+          ],
+          "why": "«Deny» va con -ing."
+        },
+        {
+          "text": "They congratulated her for her work.",
+          "wrong": "for",
+          "answers": [
+            "on"
+          ],
+          "why": "«Congratulate someone on»."
+        },
+        {
+          "text": "I would like to do a question.",
+          "wrong": "do",
+          "answers": [
+            "ask"
+          ],
+          "why": "Las preguntas se hacen con «ask»."
+        }
+      ],
+      "grammar": "verbos-estilo-indirecto"
+    },
+    {
+      "type": "transformar",
+      "title": "Resume lo dicho",
+      "about": "Practicas a contar una frase con un solo verbo.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "'I'm sorry I shouted,' he said.",
+          "key": "APOLOGISED",
+          "words": [
+            3,
+            4
+          ],
+          "text": "He ___.",
+          "answers": [
+            "apologised for shouting",
+            "apologised for having shouted"
+          ]
+        },
+        {
+          "from": "'You broke the printer, Sam,' said Jo.",
+          "key": "ACCUSED",
+          "words": [
+            4,
+            5
+          ],
+          "text": "Jo ___ the printer.",
+          "answers": [
+            "accused Sam of breaking",
+            "accused Sam of having broken"
+          ]
+        },
+        {
+          "from": "'Don't forget to lock up,' she told me.",
+          "key": "REMINDED",
+          "words": [
+            3,
+            3
+          ],
+          "text": "She ___ lock up.",
+          "answers": [
+            "reminded me to"
+          ]
+        },
+        {
+          "from": "'I won't sign it,' said the manager.",
+          "key": "REFUSED",
+          "words": [
+            3,
+            3
+          ],
+          "text": "The manager ___ it.",
+          "answers": [
+            "refused to sign"
+          ]
+        }
+      ],
+      "grammar": "verbos-estilo-indirecto"
+    },
+    {
+      "type": "transformar",
+      "title": "Busca un acuerdo",
+      "about": "Practicas expresiones para negociar una salida.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "Let's meet again next week.",
+          "key": "HOW",
+          "words": [
+            3,
+            4
+          ],
+          "text": "___ again next week?",
+          "answers": [
+            "How about meeting",
+            "How about we meet"
+          ],
+          "why": "«How about» lleva -ing."
+        },
+        {
+          "from": "I don't agree with you.",
+          "key": "EYE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "We don't see ___.",
+          "answers": [
+            "eye to eye"
+          ],
+          "why": "«See eye to eye» es estar de acuerdo."
+        },
+        {
+          "from": "I will accept if you pay the costs.",
+          "key": "LONG",
+          "words": [
+            3,
+            3
+          ],
+          "text": "I will accept ___ you pay the costs.",
+          "answers": [
+            "as long as",
+            "so long as"
+          ],
+          "why": "«As long as» es «siempre que»."
+        },
+        {
+          "from": "We should consider everyone's opinion.",
+          "key": "ACCOUNT",
+          "words": [
+            2,
+            2
+          ],
+          "text": "We should take everyone's opinion ___.",
+          "answers": [
+            "into account"
+          ],
+          "why": "«Take into account» es «tener en cuenta»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Poner paz",
+      "about": "Practicas a mediar en una discusión.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "He accused me of losing the client! In front of everybody!"
+        },
+        {
+          "you": "I'm sure he didn't mean to offend you.",
+          "ask": "Dile que seguro que no quería ofenderle. Usa «mean to».",
+          "must": [
+            "mean to",
+            "offend"
+          ]
+        },
+        {
+          "app": "Well, he should apologise for what he said."
+        },
+        {
+          "you": "I agree. Why don't you talk to him in private?",
+          "ask": "Di que estás de acuerdo y proponle que hable con él en privado.",
+          "must": [
+            "agree",
+            "private"
+          ]
+        },
+        {
+          "app": "And if he refuses to listen?"
+        },
+        {
+          "you": "If he refuses, I'll speak to him myself.",
+          "ask": "Di que, si se niega, hablarás tú con él.",
+          "must": [
+            "refuses",
+            "speak to him"
+          ]
+        },
+        {
+          "app": "Thank you. If you hadn't been there, I'd still be shouting!"
+        },
+        {
+          "you": "Don't mention it. Let's have a coffee.",
+          "ask": "Dile que no hay de qué y propón tomar un café.",
+          "must": [
+            "mention it",
+            "coffee"
+          ]
+        }
+      ],
+      "grammar": "verbos-estilo-indirecto"
+    }
+  ]
+}

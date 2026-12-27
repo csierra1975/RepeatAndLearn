@@ -1,0 +1,472 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Qué pudo pasar?",
+  "subtitle": "Hacer suposiciones sobre un misterio",
+  "description": "Diez ejercicios para deducir qué pasó, con más o menos seguridad, a partir de unas cuantas pistas.",
+  "level": "B2",
+  "language": "en",
+  "color": "grafito",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Pistas y deducciones",
+      "about": "Practicas a sacar una conclusión de cada pista.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "The ground is wet.",
+          "It must have rained in the night."
+        ],
+        [
+          "His coat is still here.",
+          "He can't have gone far."
+        ],
+        [
+          "She looks exhausted.",
+          "She can't have slept well."
+        ],
+        [
+          "They're not answering.",
+          "They might have switched off their phones."
+        ],
+        [
+          "The window is broken.",
+          "Someone may have thrown a stone."
+        ]
+      ],
+      "why": "«Must have» es casi seguro; «can't have», casi imposible; «might have» y «may have», posible.",
+      "grammar": "modales-pasado"
+    },
+    {
+      "type": "elegir",
+      "title": "¿Cómo de seguro estás?",
+      "about": "Practicas a elegir el modal según la certeza.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "It ___ have been Lucy. She was in Berlin that day.",
+          "options": [
+            "shouldn't",
+            "mustn't",
+            "can't"
+          ],
+          "answer": "can't",
+          "why": "Lo contrario de «must have» es «can't have»."
+        },
+        {
+          "text": "I'm not sure, but he ___ have left it on the bus.",
+          "options": [
+            "might",
+            "must",
+            "can"
+          ],
+          "answer": "might",
+          "why": "«I'm not sure»: es solo una posibilidad."
+        },
+        {
+          "text": "You ___ have been very proud when she won!",
+          "options": [
+            "can",
+            "must",
+            "might to"
+          ],
+          "answer": "must",
+          "why": "Deducción casi segura."
+        },
+        {
+          "text": "The thief must ___ the code. Nothing was broken.",
+          "options": [
+            "know",
+            "had known",
+            "have known"
+          ],
+          "answer": "have known",
+          "why": "Detrás de «must», «have» y participio."
+        },
+        {
+          "text": "You ___ have told me! I waited for an hour.",
+          "options": [
+            "could",
+            "may",
+            "must"
+          ],
+          "answer": "could",
+          "why": "«Could have» también sirve para reprochar."
+        }
+      ],
+      "grammar": "modales-pasado"
+    },
+    {
+      "type": "huecos",
+      "title": "El cuadro desaparecido",
+      "about": "Practicas a seguir una investigación.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "The painting vanished ___ midnight and six. There was no ___ of a break-in, which suggests that the thief had a key. The guard claims he heard nothing, ___ is odd, because the alarm went ___ at three. He must have been asleep, or else he is ___ something.",
+          "answers": [
+            "between",
+            "sign",
+            "which",
+            "off",
+            "hiding"
+          ],
+          "why": "«Go off» es «sonar» cuando se trata de una alarma."
+        }
+      ],
+      "bank": [
+        "between",
+        "sign",
+        "which",
+        "off",
+        "hiding"
+      ],
+      "extra": [
+        "what",
+        "on"
+      ],
+      "grammar": "relativos"
+    },
+    {
+      "type": "huecos",
+      "title": "Reconstruye los hechos",
+      "about": "Practicas a escribir modales en pasado.",
+      "instruction": "Escribe las palabras entre paréntesis en la forma correcta para hablar del pasado.",
+      "items": [
+        {
+          "text": "I can't find my keys. I ___ (must / leave) them at work.",
+          "answers": [
+            [
+              "must have left"
+            ]
+          ],
+          "why": "Deducción casi segura."
+        },
+        {
+          "text": "She ___ (can't / see) us. She would have waved.",
+          "answers": [
+            [
+              "can't have seen",
+              "cannot have seen",
+              "couldn't have seen"
+            ]
+          ],
+          "why": "Casi imposible."
+        },
+        {
+          "text": "They ___ (might / take) the wrong road.",
+          "answers": [
+            [
+              "might have taken"
+            ]
+          ],
+          "why": "Una posibilidad entre varias."
+        },
+        {
+          "text": "You ___ (should / lock) the door. Anyone could walk in!",
+          "answers": [
+            [
+              "should have locked"
+            ]
+          ],
+          "why": "Era lo correcto y no se hizo."
+        }
+      ],
+      "grammar": "modales-pasado"
+    },
+    {
+      "type": "comprender",
+      "title": "El faro vacío",
+      "about": "Practicas a distinguir hechos de suposiciones.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "In December 1900, a boat brought supplies to a lighthouse on the remote Flannan Isles, off Scotland. Nobody came to meet it. The three keepers had disappeared. The lamp had been cleaned and was ready to light, and one of the three waterproof coats was still hanging on its hook.\n\nThe official report concluded that a huge wave must have swept the men away while they were securing equipment. That may well be true, but it does not explain why one of them went out without his coat, or why all three left the building at once, which the rules did not allow.\n\nOver the years people have added a half-eaten meal, a stopped clock and mysterious diary entries. Historians have found no evidence for any of them. The story hardly needs them.",
+      "items": [
+        {
+          "question": "What was found at the lighthouse?",
+          "options": [
+            "One coat",
+            "A broken lamp",
+            "A diary"
+          ],
+          "answer": "One coat",
+          "why": "«One of the three waterproof coats was still hanging»."
+        },
+        {
+          "question": "What did the report decide?",
+          "options": [
+            "The men escaped by boat.",
+            "The sea took the men.",
+            "The men had a fight."
+          ],
+          "answer": "The sea took the men.",
+          "why": "«A huge wave must have swept the men away»."
+        },
+        {
+          "question": "What does the writer find strange?",
+          "options": [
+            "The boat was late.",
+            "The lamp was clean.",
+            "All three men left the building."
+          ],
+          "answer": "All three men left the building.",
+          "why": "Las normas no permitían salir a los tres."
+        },
+        {
+          "question": "What does the writer say about the half-eaten meal?",
+          "options": [
+            "It was probably invented.",
+            "It proves the men left quickly.",
+            "It was in the report."
+          ],
+          "answer": "It was probably invented.",
+          "why": "«Historians have found no evidence»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Sospechas",
+      "about": "Practicas a oír «have» cuando casi desaparece.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "He must have forgotten about it.",
+          "why": "«Must have» suena «mustav»."
+        },
+        {
+          "text": "They can't have finished already.",
+          "why": "La t de «can't» apenas se oye, pero la a es larga."
+        },
+        {
+          "text": "It might have been a mistake.",
+          "why": "«Might have been» se dice muy seguido."
+        },
+        {
+          "text": "Who could have done such a thing?",
+          "why": "«Could have» suena «cudav»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Deducciones con fallos",
+      "about": "Practicas errores frecuentes con los modales.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "He must to have missed the train.",
+          "wrong": "must to have",
+          "answers": [
+            "must have"
+          ],
+          "why": "«Must» nunca lleva «to» detrás."
+        },
+        {
+          "text": "She must of taken the wrong bag.",
+          "wrong": "of",
+          "answers": [
+            "have"
+          ],
+          "why": "«Must have» suena parecido a «must of», pero solo se escribe con «have»."
+        },
+        {
+          "text": "You should have went home earlier.",
+          "wrong": "went",
+          "answers": [
+            "gone"
+          ],
+          "why": "Detrás de «have» va el participio."
+        },
+        {
+          "text": "It can have been the neighbours; I am not sure.",
+          "wrong": "can",
+          "answers": [
+            "could",
+            "may",
+            "might"
+          ],
+          "why": "En afirmativa, para una posibilidad: «could», «may» o «might have»."
+        }
+      ],
+      "grammar": "modales-pasado"
+    },
+    {
+      "type": "transformar",
+      "title": "¿Seguro o quizá?",
+      "about": "Practicas a expresar certeza con un modal.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I'm sure he missed the bus.",
+          "key": "MUST",
+          "words": [
+            3,
+            3
+          ],
+          "text": "He ___ the bus.",
+          "answers": [
+            "must have missed"
+          ]
+        },
+        {
+          "from": "It's possible that they got lost.",
+          "key": "MAY",
+          "words": [
+            3,
+            3
+          ],
+          "text": "They ___ lost.",
+          "answers": [
+            "may have got",
+            "may have gotten",
+            "may have been"
+          ]
+        },
+        {
+          "from": "I'm certain she didn't write this.",
+          "key": "HAVE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "She ___ this.",
+          "answers": [
+            "can't have written",
+            "cannot have written",
+            "couldn't have written"
+          ]
+        },
+        {
+          "from": "It was wrong of you not to call me.",
+          "key": "CALLED",
+          "words": [
+            3,
+            4
+          ],
+          "text": "You ___ me.",
+          "answers": [
+            "should have called",
+            "ought to have called"
+          ],
+          "why": "«Ought to have» significa lo mismo."
+        }
+      ],
+      "grammar": "modales-pasado"
+    },
+    {
+      "type": "transformar",
+      "title": "Otras maneras de suponer",
+      "about": "Practicas expresiones para especular.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "Perhaps she changed her mind.",
+          "key": "LIKELY",
+          "words": [
+            1,
+            2
+          ],
+          "text": "It's ___ she changed her mind.",
+          "answers": [
+            "likely that",
+            "likely"
+          ],
+          "why": "«It's likely that» es «es probable que»."
+        },
+        {
+          "from": "Nobody knows why he left.",
+          "key": "MYSTERY",
+          "words": [
+            3,
+            4
+          ],
+          "text": "Why he left ___.",
+          "answers": [
+            "is a mystery",
+            "remains a mystery",
+            "is still a mystery"
+          ]
+        },
+        {
+          "from": "It seems that someone has been here.",
+          "key": "APPEARS",
+          "words": [
+            3,
+            3
+          ],
+          "text": "Someone ___ been here.",
+          "answers": [
+            "appears to have"
+          ],
+          "why": "«Appear to have» y participio."
+        },
+        {
+          "from": "I'm sure it was him; there's no doubt.",
+          "key": "DOUBT",
+          "words": [
+            2,
+            3
+          ],
+          "text": "There is ___ it was him.",
+          "answers": [
+            "no doubt that",
+            "no doubt"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "El misterio de la tarta",
+      "about": "Practicas a especular en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "The cake has disappeared! What do you think happened?"
+        },
+        {
+          "you": "Someone must have eaten it.",
+          "ask": "Di que alguien se la debe de haber comido. Usa «must have».",
+          "must": [
+            "must have eaten"
+          ]
+        },
+        {
+          "app": "Could it have been Tom?"
+        },
+        {
+          "you": "It can't have been Tom. He was with me.",
+          "ask": "Di que no puede haber sido Tom, que estaba contigo.",
+          "must": [
+            "can't have been",
+            "with me"
+          ]
+        },
+        {
+          "app": "Then who? The door was closed."
+        },
+        {
+          "you": "The dog might have opened the door.",
+          "ask": "Di que puede que el perro abriera la puerta. Usa «might have».",
+          "must": [
+            "dog",
+            "might have opened"
+          ]
+        },
+        {
+          "app": "Oh dear. Look at his face!"
+        },
+        {
+          "you": "We should have put it in the fridge.",
+          "ask": "Di que deberíais haberla metido en la nevera.",
+          "must": [
+            "should have put",
+            "fridge"
+          ]
+        }
+      ],
+      "grammar": "modales-pasado"
+    }
+  ]
+}

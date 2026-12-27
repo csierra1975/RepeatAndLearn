@@ -1,0 +1,472 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "El planeta en veinte años",
+  "subtitle": "Hacer predicciones y hablar de lo que ya estará hecho",
+  "description": "Diez ejercicios sobre clima, energía y ciudades, con el futuro continuo y el futuro perfecto.",
+  "level": "B2",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Palabras del clima",
+      "about": "Practicas vocabulario sobre el medio ambiente.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "renewable",
+          "energy"
+        ],
+        [
+          "rising",
+          "sea levels"
+        ],
+        [
+          "endangered",
+          "species"
+        ],
+        [
+          "single-use",
+          "plastic"
+        ],
+        [
+          "carbon",
+          "footprint"
+        ],
+        [
+          "heavy",
+          "rainfall"
+        ]
+      ],
+      "why": "«Carbon footprint» es la huella de carbono."
+    },
+    {
+      "type": "elegir",
+      "title": "Estará, habrá, hará",
+      "about": "Practicas las formas del futuro.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "By 2045, scientists ___ a cure.",
+          "options": [
+            "have found",
+            "will have found",
+            "will be finding"
+          ],
+          "answer": "will have found",
+          "why": "«By» y una fecha: algo ya terminado para entonces."
+        },
+        {
+          "text": "This time tomorrow, we ___ over the Alps.",
+          "options": [
+            "will be flying",
+            "will have flown",
+            "fly"
+          ],
+          "answer": "will be flying",
+          "why": "Una acción en marcha en un momento futuro."
+        },
+        {
+          "text": "Prices are ___ to rise next year.",
+          "options": [
+            "maybe",
+            "likely",
+            "probable"
+          ],
+          "answer": "likely",
+          "why": "«Be likely to» es «es probable que»."
+        },
+        {
+          "text": "When the ice ___, the level of the sea will rise.",
+          "options": [
+            "melting",
+            "will melt",
+            "melts"
+          ],
+          "answer": "melts",
+          "why": "Detrás de «when», presente aunque hable del futuro."
+        },
+        {
+          "text": "The factory is ___ to close: they have just announced it.",
+          "options": [
+            "almost",
+            "about",
+            "near"
+          ],
+          "answer": "about",
+          "why": "«Be about to» es «estar a punto de»."
+        }
+      ],
+      "grammar": "futuro-avanzado"
+    },
+    {
+      "type": "huecos",
+      "title": "La ciudad del mañana",
+      "about": "Practicas a completar un texto de predicciones.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "___ 2050, most cities will have banned private cars. People will be ___ about on foot or by tram, and roofs will be ___ with gardens. Food will be grown closer to ___. Of course, none of this will happen ___ we start planning now.",
+          "answers": [
+            "By",
+            "getting",
+            "covered",
+            "home",
+            "unless"
+          ],
+          "why": "«By 2050» es «para 2050», como muy tarde."
+        }
+      ],
+      "bank": [
+        "By",
+        "getting",
+        "covered",
+        "home",
+        "unless"
+      ],
+      "extra": [
+        "Until",
+        "if"
+      ],
+      "grammar": "futuro-avanzado"
+    },
+    {
+      "type": "huecos",
+      "title": "Escribe el futuro",
+      "about": "Practicas el futuro continuo y el perfecto.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "Don't ring at eight. We ___ (have) dinner.",
+          "answers": [
+            [
+              "will be having",
+              "'ll be having"
+            ]
+          ],
+          "why": "En marcha a esa hora: futuro continuo."
+        },
+        {
+          "text": "By the end of the century, many islands ___ (disappear).",
+          "answers": [
+            [
+              "will have disappeared"
+            ]
+          ],
+          "why": "Terminado antes de una fecha: futuro perfecto."
+        },
+        {
+          "text": "___ you ___ (use) the car tomorrow, or can I take it?",
+          "answers": [
+            "Will",
+            "be using"
+          ],
+          "why": "Forma educada de preguntar por los planes de alguien."
+        },
+        {
+          "text": "I ___ (not / finish) by six. Start without me.",
+          "answers": [
+            [
+              "won't have finished"
+            ]
+          ],
+          "why": "No estará terminado para entonces."
+        }
+      ],
+      "grammar": "futuro-avanzado"
+    },
+    {
+      "type": "comprender",
+      "title": "Cartas al futuro",
+      "about": "Practicas a entender un texto con predicciones y dudas.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "In 1999, our science teacher asked us to write to ourselves in 2024. We put the letters in a metal box and buried it behind the gym. Last autumn, nineteen of the thirty of us met to dig it up.\n\nWe had been wrong about nearly everything. We had expected flying cars, robots in the kitchen and holidays on the Moon. Nobody had mentioned phones, although by then two pupils already owned one. Only quiet Ingrid had written about the weather. 'I think the winters will be shorter,' she wrote, 'and people will argue about why.'\n\nBefore we left, we filled the box again. This time our predictions were less colourful and, I suspect, just as wrong. My own letter contains a single question: 'Did you do anything about it?'",
+      "items": [
+        {
+          "question": "How many people came to open the box?",
+          "options": [
+            "Two",
+            "Nineteen",
+            "Thirty"
+          ],
+          "answer": "Nineteen",
+          "why": "«Nineteen of the thirty of us»."
+        },
+        {
+          "question": "What was surprising about the predictions?",
+          "options": [
+            "Nobody wrote about phones.",
+            "Most of them came true.",
+            "They were all about the weather."
+          ],
+          "answer": "Nobody wrote about phones.",
+          "why": "Ya había dos alumnos con móvil y nadie lo mencionó."
+        },
+        {
+          "question": "Whose prediction was accurate?",
+          "options": [
+            "Ingrid's",
+            "The writer's",
+            "The teacher's"
+          ],
+          "answer": "Ingrid's",
+          "why": "Escribió sobre el tiempo y las discusiones."
+        },
+        {
+          "question": "What does the writer's question refer to?",
+          "options": [
+            "Finding the box again",
+            "Flying cars",
+            "The problems they already know about"
+          ],
+          "answer": "The problems they already know about",
+          "why": "«Anything about it»: sobre lo que ya se veía venir."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Pronósticos",
+      "about": "Practicas el oído con frases sobre el futuro.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "We will have run out of oil by then.",
+          "why": "«Will have» suena «wilav»."
+        },
+        {
+          "text": "She'll be working when you land.",
+          "why": "«She'll be» se dice de un tirón."
+        },
+        {
+          "text": "The weather is getting more extreme.",
+          "why": "«Is getting» indica un cambio en marcha."
+        },
+        {
+          "text": "It's bound to rain at the weekend.",
+          "why": "«Bound to» es «seguro que»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Futuros con fallos",
+      "about": "Practicas errores frecuentes al hablar del futuro.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "When I will arrive, I will call you.",
+          "wrong": "will arrive",
+          "answers": [
+            "arrive",
+            "get there"
+          ],
+          "why": "Detrás de «when», presente."
+        },
+        {
+          "text": "By next year they will finish the bridge already.",
+          "wrong": "will finish",
+          "answers": [
+            "will have finished"
+          ],
+          "why": "«By» pide futuro perfecto."
+        },
+        {
+          "text": "It depends of the government.",
+          "wrong": "of",
+          "answers": [
+            "on",
+            "upon"
+          ],
+          "why": "«Depend» va con «on»."
+        },
+        {
+          "text": "The most people recycle glass.",
+          "wrong": "The most people",
+          "answers": [
+            "Most people"
+          ],
+          "why": "«La mayoría de la gente» es «most people», sin «the»."
+        }
+      ],
+      "grammar": "futuro-avanzado"
+    },
+    {
+      "type": "transformar",
+      "title": "Mira hacia delante",
+      "about": "Practicas estructuras para hablar del futuro.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "They will finish the road before July.",
+          "key": "HAVE",
+          "words": [
+            3,
+            3
+          ],
+          "text": "By July, they ___ the road.",
+          "answers": [
+            "will have finished",
+            "'ll have finished"
+          ]
+        },
+        {
+          "from": "The volcano is going to erupt very soon.",
+          "key": "ABOUT",
+          "words": [
+            3,
+            4
+          ],
+          "text": "The volcano ___ erupt.",
+          "answers": [
+            "is about to",
+            "is just about to"
+          ]
+        },
+        {
+          "from": "Our flight is tomorrow at ten. At eleven we'll be in the air.",
+          "key": "FLYING",
+          "words": [
+            3,
+            3
+          ],
+          "text": "At eleven tomorrow, we ___.",
+          "answers": [
+            "will be flying",
+            "'ll be flying"
+          ]
+        },
+        {
+          "from": "The project will probably fail.",
+          "key": "LIKELY",
+          "words": [
+            3,
+            4
+          ],
+          "text": "The project ___ fail.",
+          "answers": [
+            "is likely to",
+            "is very likely to",
+            "is most likely to"
+          ]
+        }
+      ],
+      "grammar": "futuro-avanzado"
+    },
+    {
+      "type": "transformar",
+      "title": "Causa y efecto",
+      "about": "Practicas a explicar por qué pasan las cosas.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "The river flooded because of the heavy rain.",
+          "key": "CAUSED",
+          "words": [
+            4,
+            4
+          ],
+          "text": "The heavy rain ___ flood.",
+          "answers": [
+            "caused the river to"
+          ],
+          "why": "«Cause something to do»: con «to»."
+        },
+        {
+          "from": "Fewer trees means more heat.",
+          "key": "THE",
+          "words": [
+            2,
+            2
+          ],
+          "text": "The fewer trees there are, ___ it gets.",
+          "answers": [
+            "the hotter"
+          ],
+          "why": "«The… the…» es «cuanto… más…»."
+        },
+        {
+          "from": "Pollution has made many people ill.",
+          "key": "RESULT",
+          "words": [
+            4,
+            4
+          ],
+          "text": "Many people are ill ___ pollution.",
+          "answers": [
+            "as a result of"
+          ]
+        },
+        {
+          "from": "We must stop wasting water.",
+          "key": "TIME",
+          "words": [
+            3,
+            4
+          ],
+          "text": "It's ___ wasting water.",
+          "answers": [
+            "time we stopped",
+            "time to stop",
+            "high time we stopped"
+          ],
+          "why": "«It's time we» lleva el verbo en pasado."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Optimista o pesimista?",
+      "about": "Practicas a hacer predicciones en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "What will cities be like in twenty years?"
+        },
+        {
+          "you": "Most people will be using public transport.",
+          "ask": "Di que la mayoría de la gente estará usando el transporte público.",
+          "must": [
+            "most people",
+            "will be using",
+            "public transport"
+          ]
+        },
+        {
+          "app": "Will we have solved the climate problem?"
+        },
+        {
+          "you": "I doubt it, but we will have made progress.",
+          "ask": "Di que lo dudas, pero que habremos avanzado. Usa «made progress».",
+          "must": [
+            "doubt",
+            "will have made progress"
+          ]
+        },
+        {
+          "app": "What worries you most?"
+        },
+        {
+          "you": "What worries me most is the lack of water.",
+          "ask": "Di que lo que más te preocupa es la falta de agua.",
+          "must": [
+            "worries me",
+            "lack of water"
+          ]
+        },
+        {
+          "app": "And what can one person do?"
+        },
+        {
+          "you": "We can all waste less food.",
+          "ask": "Di que todos podemos desperdiciar menos comida.",
+          "must": [
+            "waste less food"
+          ]
+        }
+      ],
+      "grammar": "futuro-avanzado"
+    }
+  ]
+}

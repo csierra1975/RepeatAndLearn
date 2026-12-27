@@ -1,0 +1,347 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un día cualquiera",
+  "subtitle": "Contar tu rutina y con qué frecuencia haces las cosas",
+  "description": "Ocho ejercicios para hablar de horarios, costumbres y rutinas con el present simple.",
+  "level": "A1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Palabras que van juntas",
+      "about": "Practicas acciones de todos los días.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "have",
+          "breakfast"
+        ],
+        [
+          "brush",
+          "your teeth"
+        ],
+        [
+          "catch",
+          "the bus"
+        ],
+        [
+          "go",
+          "to bed"
+        ],
+        [
+          "do",
+          "the washing-up"
+        ],
+        [
+          "listen",
+          "to music"
+        ]
+      ],
+      "why": "En inglés el desayuno «se tiene»: «have breakfast»."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Lleva -s o -es?",
+      "about": "Practicas cómo acaba el verbo con «he» y «she».",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "-s": [
+          "work",
+          "play",
+          "eat"
+        ],
+        "-es": [
+          "watch",
+          "go",
+          "wash",
+          "finish"
+        ]
+      },
+      "speak": true,
+      "why": "Llevan -es los verbos que acaban en -ch, -sh, -ss, -x u -o: «she watches», «he goes».",
+      "grammar": "present-simple"
+    },
+    {
+      "type": "elegir",
+      "title": "Do o does",
+      "about": "Practicas las preguntas y las negaciones de cada día.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ your father work on Saturdays?",
+          "options": [
+            "Is",
+            "Does",
+            "Do"
+          ],
+          "answer": "Does",
+          "why": "«Your father» es «he»: «does»."
+        },
+        {
+          "text": "She ___ coffee in the morning.",
+          "options": [
+            "drinking",
+            "drink",
+            "drinks"
+          ],
+          "answer": "drinks",
+          "why": "Con «she», el verbo lleva -s."
+        },
+        {
+          "text": "I ___ like cold water.",
+          "options": [
+            "don't",
+            "doesn't",
+            "am not"
+          ],
+          "answer": "don't",
+          "why": "Con «I»: «don't»."
+        },
+        {
+          "text": "What time do they ___ up?",
+          "options": [
+            "get",
+            "gets",
+            "getting"
+          ],
+          "answer": "get",
+          "why": "Con «do», el verbo no cambia."
+        },
+        {
+          "text": "He doesn't ___ television.",
+          "options": [
+            "watches",
+            "watching",
+            "watch"
+          ],
+          "answer": "watch",
+          "why": "La -s ya está en «doesn't»: el verbo va sin ella."
+        }
+      ],
+      "grammar": "present-simple"
+    },
+    {
+      "type": "huecos",
+      "title": "El día de Omar",
+      "about": "Practicas a seguir la rutina de alguien.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Omar ___ up at six because he starts work ___. He ___ a shower and has toast ___ breakfast. He goes to work ___ bike.",
+          "answers": [
+            "gets",
+            "early",
+            "has",
+            "for",
+            "by"
+          ],
+          "why": "«By bike» es «en bici», y «for breakfast», «para desayunar»."
+        }
+      ],
+      "bank": [
+        "gets",
+        "early",
+        "has",
+        "for",
+        "by"
+      ],
+      "extra": [
+        "on",
+        "does"
+      ],
+      "grammar": "present-simple"
+    },
+    {
+      "type": "ordenar",
+      "title": "¿Cada cuánto?",
+      "about": "Practicas dónde van «always», «never» y las demás.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Siempre desayuno en casa.",
+          "answer": [
+            "I",
+            "always",
+            "have",
+            "breakfast at home"
+          ],
+          "end": ".",
+          "extra": [
+            "am"
+          ],
+          "why": "«Always» va delante del verbo."
+        },
+        {
+          "hint": "Ella nunca llega tarde.",
+          "answer": [
+            "She",
+            "is",
+            "never",
+            "late"
+          ],
+          "end": ".",
+          "extra": [
+            "does"
+          ],
+          "why": "Con «to be», «never» va detrás: «is never»."
+        },
+        {
+          "hint": "¿Vas a menudo al gimnasio?",
+          "answer": [
+            "Do",
+            "you",
+            "often",
+            "go",
+            "to the gym"
+          ],
+          "end": "?",
+          "extra": [
+            "are"
+          ],
+          "why": "«Often» va entre «you» y el verbo."
+        },
+        {
+          "hint": "No solemos cenar fuera.",
+          "answer": [
+            "We",
+            "don't",
+            "usually",
+            "eat out"
+          ],
+          "end": ".",
+          "extra": [
+            "doesn't"
+          ],
+          "why": "«Usually» va detrás de «don't»."
+        }
+      ],
+      "grammar": "frecuencia"
+    },
+    {
+      "type": "comprender",
+      "title": "Un trabajo distinto",
+      "about": "Practicas a buscar información sobre horarios.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Rosa is a baker. She goes to bed at eight in the evening and gets up at two in the morning! She starts work at three and makes bread, rolls and cakes. The shop opens at seven. She finishes at eleven and has lunch with her sister. In the afternoon she walks her dog. She never works on Mondays.",
+      "items": [
+        {
+          "question": "What time does Rosa get up?",
+          "options": [
+            "At two",
+            "At three",
+            "At seven"
+          ],
+          "answer": "At two",
+          "why": "«Gets up at two in the morning»."
+        },
+        {
+          "question": "What does she do at three?",
+          "options": [
+            "She opens the shop.",
+            "She has lunch.",
+            "She starts work."
+          ],
+          "answer": "She starts work.",
+          "why": "La tienda abre a las siete; ella empieza a las tres."
+        },
+        {
+          "question": "Who does she have lunch with?",
+          "options": [
+            "A friend",
+            "Her dog",
+            "Her sister"
+          ],
+          "answer": "Her sister",
+          "why": "«Has lunch with her sister»."
+        },
+        {
+          "question": "When is her day off?",
+          "options": [
+            "Monday",
+            "Sunday",
+            "Friday"
+          ],
+          "answer": "Monday",
+          "why": "«She never works on Mondays»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "A diario",
+      "about": "Practicas el oído con frases de rutina.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I get up at half past seven.",
+          "why": "«Half past seven» son las siete y media."
+        },
+        {
+          "text": "She works from Monday to Friday.",
+          "why": "La -s de «works» se tiene que oír."
+        },
+        {
+          "text": "My children don't eat meat.",
+          "why": "«Children» es el plural de «child»."
+        },
+        {
+          "text": "What time does the film start?",
+          "why": "«Does» casi no suena: «daz»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Tu rutina",
+      "about": "Practicas a contar tu día.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "What time do you get up?"
+        },
+        {
+          "you": "I get up at seven.",
+          "ask": "Di que te levantas a las siete.",
+          "must": [
+            "get up"
+          ]
+        },
+        {
+          "app": "Do you have breakfast at home?"
+        },
+        {
+          "you": "Yes, I always have breakfast at home.",
+          "ask": "Di que sí, que siempre desayunas en casa.",
+          "must": [
+            "always",
+            "breakfast"
+          ]
+        },
+        {
+          "app": "How do you go to work?"
+        },
+        {
+          "you": "I go to work by train.",
+          "ask": "Di que vas a trabajar en tren.",
+          "must": [
+            "by train"
+          ]
+        },
+        {
+          "app": "And what do you do in the evening?"
+        },
+        {
+          "you": "I cook dinner and watch TV.",
+          "ask": "Di que haces la cena y ves la tele.",
+          "must": [
+            "cook",
+            "watch"
+          ]
+        }
+      ],
+      "grammar": "present-simple"
+    }
+  ]
+}

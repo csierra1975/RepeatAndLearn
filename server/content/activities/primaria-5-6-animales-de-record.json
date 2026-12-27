@@ -1,0 +1,326 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Animales de récord",
+  "subtitle": "Primaria, 5.º y 6.º: el más rápido, el más alto…",
+  "description": "Siete ejercicios para comparar animales y descubrir quién gana en cada cosa.",
+  "level": "A2",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Al revés",
+      "about": "Practicas adjetivos y sus contrarios.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "fast",
+          "slow"
+        ],
+        [
+          "tall",
+          "short"
+        ],
+        [
+          "heavy",
+          "light"
+        ],
+        [
+          "strong",
+          "weak"
+        ],
+        [
+          "dangerous",
+          "safe"
+        ],
+        [
+          "big",
+          "small"
+        ]
+      ]
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Dónde vive?",
+      "about": "Practicas nombres de animales.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "In the sea": [
+          "a whale",
+          "an octopus",
+          "a jellyfish"
+        ],
+        "In the jungle": [
+          "a monkey",
+          "a parrot",
+          "a tiger"
+        ],
+        "On the ice": [
+          "a penguin",
+          "a polar bear"
+        ]
+      },
+      "speak": true,
+      "why": "«Jellyfish» es la medusa y «octopus», el pulpo."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Quién gana?",
+      "about": "Practicas a comparar animales.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "A horse is ___ than a tortoise.",
+          "options": [
+            "fast",
+            "faster",
+            "fastest"
+          ],
+          "answer": "faster",
+          "why": "Entre dos: -er y «than»."
+        },
+        {
+          "text": "The giraffe is the ___ animal in the world.",
+          "options": [
+            "most tall",
+            "tallest",
+            "taller"
+          ],
+          "answer": "tallest",
+          "why": "El que más de todos: «the» y -est."
+        },
+        {
+          "text": "An elephant is ___ than a lion.",
+          "options": [
+            "heavier",
+            "heavyer",
+            "heaviest"
+          ],
+          "answer": "heavier",
+          "why": "La -y cambia a -i."
+        },
+        {
+          "text": "Snakes are ___ dangerous than cats.",
+          "options": [
+            "more",
+            "most",
+            "the"
+          ],
+          "answer": "more",
+          "why": "Con un adjetivo largo: «more»."
+        },
+        {
+          "text": "A mouse isn't as big ___ a rat.",
+          "options": [
+            "that",
+            "than",
+            "as"
+          ],
+          "answer": "as",
+          "why": "«Not as big as» es «no tan grande como»."
+        }
+      ],
+      "grammar": "superlativos"
+    },
+    {
+      "type": "huecos",
+      "title": "El campeón",
+      "about": "Practicas a leer un texto sobre récords.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "The cheetah is the ___ land animal. It can run at 100 kilometres an ___! But it gets ___ quickly and it has to stop. The blue whale is ___ than any dinosaur. A baby blue whale is as ___ as a small bus!",
+          "answers": [
+            "fastest",
+            "hour",
+            "tired",
+            "heavier",
+            "long"
+          ],
+          "why": "El guepardo, «cheetah», es muy rápido, pero solo un ratito."
+        }
+      ],
+      "bank": [
+        "fastest",
+        "hour",
+        "tired",
+        "heavier",
+        "long"
+      ],
+      "extra": [
+        "slowest",
+        "minute"
+      ],
+      "grammar": "superlativos"
+    },
+    {
+      "type": "ordenar",
+      "title": "Ordena la frase",
+      "about": "Practicas el orden al comparar.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "El perezoso es más lento que el gato.",
+          "answer": [
+            "The sloth",
+            "is",
+            "slower",
+            "than",
+            "the cat"
+          ],
+          "end": ".",
+          "extra": [
+            "slow"
+          ],
+          "why": "«Sloth» es el perezoso."
+        },
+        {
+          "hint": "¿Cuál es el animal más grande?",
+          "answer": [
+            "What",
+            "is",
+            "the biggest",
+            "animal"
+          ],
+          "end": "?",
+          "extra": [
+            "bigger"
+          ],
+          "why": "El más grande de todos: «the biggest»."
+        },
+        {
+          "hint": "Los delfines son más listos que los tiburones.",
+          "answer": [
+            "Dolphins",
+            "are",
+            "cleverer",
+            "than sharks"
+          ],
+          "end": ".",
+          "extra": [
+            "is"
+          ],
+          "why": "«Dolphins» son varios: «are»."
+        },
+        {
+          "hint": "Es el pájaro más bonito del mundo.",
+          "answer": [
+            "It's",
+            "the",
+            "most beautiful",
+            "bird",
+            "in the world"
+          ],
+          "end": ".",
+          "extra": [
+            "more"
+          ],
+          "why": "Adjetivo largo: «the most beautiful»."
+        }
+      ],
+      "grammar": "comparativos"
+    },
+    {
+      "type": "comprender",
+      "title": "El animal más duro del mundo",
+      "about": "Practicas a buscar información en un texto.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "What is the toughest animal in the world? A lion? A shark? No! It's the water bear. It has eight legs and it is about as small as a grain of sand, so you need a microscope to see it. Water bears live everywhere: in the sea, on mountains and maybe in your garden! They can live without water for many years. In 2007, scientists sent some water bears into space. Many of them came back alive!",
+      "items": [
+        {
+          "question": "How big is a water bear?",
+          "options": [
+            "As big as a shark",
+            "As small as a grain of sand",
+            "Bigger than a lion"
+          ],
+          "answer": "As small as a grain of sand",
+          "why": "«About as small as a grain of sand»: como un grano de arena."
+        },
+        {
+          "question": "How many legs does it have?",
+          "options": [
+            "Four",
+            "Eight",
+            "Six"
+          ],
+          "answer": "Eight",
+          "why": "«It has eight legs»."
+        },
+        {
+          "question": "What do you need to see it?",
+          "options": [
+            "Sunglasses",
+            "A microscope",
+            "A boat"
+          ],
+          "answer": "A microscope",
+          "why": "«You need a microscope»."
+        },
+        {
+          "question": "What happened in 2007?",
+          "options": [
+            "They all died.",
+            "They found the first one.",
+            "Some of them went into space."
+          ],
+          "answer": "Some of them went into space.",
+          "why": "«Scientists sent some water bears into space»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Concurso de animales",
+      "about": "Practicas a comparar en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Welcome to the quiz! Which is bigger, a cat or a horse?"
+        },
+        {
+          "you": "A horse is bigger than a cat.",
+          "ask": "Di que un caballo es más grande que un gato.",
+          "must": [
+            "horse",
+            "bigger than"
+          ]
+        },
+        {
+          "app": "Correct! What is the tallest animal?"
+        },
+        {
+          "you": "The tallest animal is the giraffe.",
+          "ask": "Di que el animal más alto es la jirafa.",
+          "must": [
+            "tallest",
+            "giraffe"
+          ]
+        },
+        {
+          "app": "Yes! Are lions slower than tortoises?"
+        },
+        {
+          "you": "No, they're faster.",
+          "ask": "Di que no, que son más rápidos.",
+          "must": [
+            "faster"
+          ]
+        },
+        {
+          "app": "You're the winner! What's your favourite animal?"
+        },
+        {
+          "you": "My favourite animal is the dolphin.",
+          "ask": "Di que tu animal favorito es el delfín.",
+          "must": [
+            "favourite animal",
+            "dolphin"
+          ]
+        }
+      ],
+      "grammar": "superlativos"
+    }
+  ]
+}

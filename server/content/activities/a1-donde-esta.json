@@ -1,0 +1,345 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Dónde está?",
+  "subtitle": "Situar las cosas y seguir indicaciones",
+  "description": "Ocho ejercicios para preguntar por un sitio, entender el camino y decir dónde está algo.",
+  "level": "A1",
+  "language": "en",
+  "color": "grafito",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Adónde vas?",
+      "about": "Practicas los nombres de los sitios de una ciudad.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "You want to buy medicine.",
+          "the chemist"
+        ],
+        [
+          "You want to catch a train.",
+          "the station"
+        ],
+        [
+          "You want to post a letter.",
+          "the post office"
+        ],
+        [
+          "You want to borrow a book.",
+          "the library"
+        ],
+        [
+          "You want to buy bread.",
+          "the bakery"
+        ]
+      ],
+      "why": "«Library» es la biblioteca; la librería es «bookshop»."
+    },
+    {
+      "type": "clasificar",
+      "title": "In, on o at",
+      "about": "Practicas la preposición de cada lugar.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "in": [
+          "the box",
+          "the kitchen",
+          "London"
+        ],
+        "on": [
+          "the wall",
+          "the floor",
+          "the second shelf"
+        ],
+        "at": [
+          "the bus stop",
+          "work",
+          "home"
+        ]
+      },
+      "speak": true,
+      "why": "«In» es dentro, «on» es encima o pegado, y «at» es un punto concreto.",
+      "grammar": "prep-lugar"
+    },
+    {
+      "type": "elegir",
+      "title": "Dónde exactamente",
+      "about": "Practicas las preposiciones de lugar.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "The bank is ___ the café and the cinema.",
+          "options": [
+            "next",
+            "between",
+            "behind"
+          ],
+          "answer": "between",
+          "why": "Entre dos cosas: «between»."
+        },
+        {
+          "text": "The supermarket is next ___ the school.",
+          "options": [
+            "of",
+            "from",
+            "to"
+          ],
+          "answer": "to",
+          "why": "«Al lado de» es siempre «next to»."
+        },
+        {
+          "text": "I can't see the dog. It's ___ the sofa!",
+          "options": [
+            "in front of",
+            "under",
+            "at"
+          ],
+          "answer": "under",
+          "why": "Si no se ve, está debajo."
+        },
+        {
+          "text": "There is a picture ___ the wall.",
+          "options": [
+            "in",
+            "on",
+            "at"
+          ],
+          "answer": "on",
+          "why": "Lo que está pegado a una pared va con «on»."
+        },
+        {
+          "text": "The bus stop is in front ___ the museum.",
+          "options": [
+            "of",
+            "from",
+            "to"
+          ],
+          "answer": "of",
+          "why": "«In front of» es «delante de»."
+        }
+      ],
+      "grammar": "prep-lugar"
+    },
+    {
+      "type": "huecos",
+      "title": "Cómo llegar",
+      "about": "Practicas las instrucciones para ir a un sitio.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Go straight ___ and turn left ___ the traffic lights. Then ___ the first street on the right. Walk ___ the bank, and the hotel is on ___ left.",
+          "answers": [
+            "on",
+            "at",
+            "take",
+            "past",
+            "your"
+          ],
+          "why": "«Go straight on» es «sigue todo recto», y «walk past», «pasa por delante»."
+        }
+      ],
+      "bank": [
+        "on",
+        "at",
+        "take",
+        "past",
+        "your"
+      ],
+      "extra": [
+        "go",
+        "in"
+      ],
+      "grammar": "imperativo"
+    },
+    {
+      "type": "ordenar",
+      "title": "Indica el camino",
+      "about": "Practicas las instrucciones en orden.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Gira a la derecha en la iglesia.",
+          "answer": [
+            "Turn",
+            "right",
+            "at the church"
+          ],
+          "end": ".",
+          "extra": [
+            "to"
+          ],
+          "why": "«Girar a la derecha» es «turn right», sin «to the»."
+        },
+        {
+          "hint": "No cruces el puente.",
+          "answer": [
+            "Don't",
+            "cross",
+            "the bridge"
+          ],
+          "end": ".",
+          "extra": [
+            "not"
+          ],
+          "why": "La orden negativa empieza por «don't»."
+        },
+        {
+          "hint": "¿Hay un banco por aquí?",
+          "answer": [
+            "Is",
+            "there",
+            "a bank",
+            "near here"
+          ],
+          "end": "?",
+          "extra": [
+            "it"
+          ],
+          "why": "Para preguntar si hay algo: «is there»."
+        },
+        {
+          "hint": "La parada está enfrente del hospital.",
+          "answer": [
+            "The bus stop",
+            "is",
+            "opposite",
+            "the hospital"
+          ],
+          "end": ".",
+          "extra": [
+            "of"
+          ],
+          "why": "«Opposite» no lleva «of»."
+        }
+      ],
+      "grammar": "imperativo"
+    },
+    {
+      "type": "comprender",
+      "title": "Cómo encontrar mi casa",
+      "about": "Practicas a seguir unas indicaciones.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Hi Sam! My flat is easy to find. Leave the station and turn left. Walk for five minutes and you'll see a big park on your right. My street is opposite the park, between a school and a flower shop. I live at number 12. The door is blue. I'm on the third floor and there is no lift, sorry! Ben",
+      "items": [
+        {
+          "question": "What do you do when you leave the station?",
+          "options": [
+            "Turn right",
+            "Turn left",
+            "Cross the park"
+          ],
+          "answer": "Turn left",
+          "why": "«Leave the station and turn left»."
+        },
+        {
+          "question": "What is opposite Ben's street?",
+          "options": [
+            "A park",
+            "A flower shop",
+            "A school"
+          ],
+          "answer": "A park",
+          "why": "«My street is opposite the park»."
+        },
+        {
+          "question": "What colour is the door?",
+          "options": [
+            "Green",
+            "Blue",
+            "White"
+          ],
+          "answer": "Blue",
+          "why": "«The door is blue»."
+        },
+        {
+          "question": "How does Sam get to the flat?",
+          "options": [
+            "By the back door",
+            "On foot, up the stairs",
+            "In the lift"
+          ],
+          "answer": "On foot, up the stairs",
+          "why": "«There is no lift»: no hay ascensor."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "En la calle",
+      "about": "Practicas el oído con indicaciones.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Excuse me, where is the library?",
+          "why": "Para llamar la atención de alguien se dice «excuse me», no «sorry»."
+        },
+        {
+          "text": "Take the second street on the left.",
+          "why": "«Second» acaba en -nd."
+        },
+        {
+          "text": "It's behind the train station.",
+          "why": "«Behind» es «detrás de», sin «of»."
+        },
+        {
+          "text": "Don't turn right at the bank.",
+          "why": "La t de «don't» casi desaparece."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Perdone, ¿para ir a…?",
+      "about": "Practicas a ayudar a alguien por la calle.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Excuse me, is there a chemist near here?"
+        },
+        {
+          "you": "Yes, there's one next to the bank.",
+          "ask": "Di que sí, que hay una al lado del banco.",
+          "must": [
+            "next to",
+            "bank"
+          ]
+        },
+        {
+          "app": "Great. How do I get there?"
+        },
+        {
+          "you": "Go straight on and turn left.",
+          "ask": "Di que siga recto y gire a la izquierda.",
+          "must": [
+            "straight on",
+            "turn left"
+          ]
+        },
+        {
+          "app": "Is it far?"
+        },
+        {
+          "you": "No, it's five minutes on foot.",
+          "ask": "Di que no, que son cinco minutos a pie.",
+          "must": [
+            "minutes",
+            "on foot"
+          ]
+        },
+        {
+          "app": "Thank you very much!"
+        },
+        {
+          "you": "You're welcome.",
+          "ask": "Di «de nada».",
+          "must": [
+            "welcome"
+          ]
+        }
+      ],
+      "grammar": "imperativo"
+    }
+  ]
+}

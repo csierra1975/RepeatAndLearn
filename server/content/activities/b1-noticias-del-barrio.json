@@ -1,0 +1,467 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Noticias del barrio",
+  "subtitle": "Entender y contar lo que ha pasado cerca de casa",
+  "description": "Diez ejercicios sobre noticias locales, con la pasiva y las frases de relativo.",
+  "level": "B1",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Titulares",
+      "about": "Practicas a unir cada titular con su explicación.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "BRIDGE CLOSED",
+          "Drivers must take another road."
+        ],
+        [
+          "LOCAL HERO",
+          "A teenager saved a swimmer."
+        ],
+        [
+          "SCHOOL TO REOPEN",
+          "Lessons start again on Monday."
+        ],
+        [
+          "THIEF CAUGHT",
+          "The police arrested a man."
+        ],
+        [
+          "POWER CUT",
+          "Many homes had no electricity."
+        ]
+      ],
+      "why": "Los titulares se comen los verbos auxiliares: «thief caught» es «a thief has been caught»."
+    },
+    {
+      "type": "elegir",
+      "title": "Hecho por alguien",
+      "about": "Practicas la voz pasiva.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "The new library ___ last week.",
+          "options": [
+            "was opened",
+            "opened by",
+            "is opened"
+          ],
+          "answer": "was opened",
+          "why": "Pasiva en pasado: «was opened»."
+        },
+        {
+          "text": "Two shops ___ damaged by the storm.",
+          "options": [
+            "have",
+            "were",
+            "was"
+          ],
+          "answer": "were",
+          "why": "«Two shops» es plural."
+        },
+        {
+          "text": "The street ___ cleaned every morning.",
+          "options": [
+            "has",
+            "does",
+            "is"
+          ],
+          "answer": "is",
+          "why": "Una costumbre: pasiva en presente."
+        },
+        {
+          "text": "The mural was painted ___ local students.",
+          "options": [
+            "from",
+            "with",
+            "by"
+          ],
+          "answer": "by",
+          "why": "Quien hace la acción va con «by»."
+        },
+        {
+          "text": "A new park ___ next year.",
+          "options": [
+            "is build",
+            "will build",
+            "will be built"
+          ],
+          "answer": "will be built",
+          "why": "Futuro en pasiva: «will be» y participio."
+        }
+      ],
+      "grammar": "pasiva"
+    },
+    {
+      "type": "huecos",
+      "title": "El perro del autobús",
+      "about": "Practicas a completar una noticia.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "A dog ___ takes the bus alone every day has become famous in our town. Max, ___ owner works near the park, gets on at the stop ___ the bakery is. He is known ___ all the drivers. Last week he ___ given his own bus pass!",
+          "answers": [
+            "that",
+            "whose",
+            "where",
+            "by",
+            "was"
+          ],
+          "why": "«Whose» indica posesión: «cuyo»."
+        }
+      ],
+      "bank": [
+        "that",
+        "whose",
+        "where",
+        "by",
+        "was"
+      ],
+      "extra": [
+        "who",
+        "from"
+      ],
+      "grammar": "relativos"
+    },
+    {
+      "type": "huecos",
+      "title": "Escribe la noticia",
+      "about": "Practicas a formar la pasiva.",
+      "instruction": "Escribe el verbo entre paréntesis en voz pasiva.",
+      "items": [
+        {
+          "text": "The robbery ___ (report) yesterday morning.",
+          "answers": [
+            [
+              "was reported"
+            ]
+          ],
+          "why": "No importa quién lo denunció: pasiva."
+        },
+        {
+          "text": "The streets ___ (decorate) every December.",
+          "answers": [
+            [
+              "are decorated"
+            ]
+          ],
+          "why": "Costumbre: presente."
+        },
+        {
+          "text": "Nobody ___ (hurt) in the fire last night.",
+          "answers": [
+            [
+              "was hurt"
+            ]
+          ],
+          "why": "«Hurt» no cambia en participio."
+        },
+        {
+          "text": "The museum ___ (visit) by a million people since 2020.",
+          "answers": [
+            [
+              "has been visited"
+            ]
+          ],
+          "why": "Desde entonces hasta ahora: present perfect en pasiva."
+        }
+      ],
+      "grammar": "pasiva"
+    },
+    {
+      "type": "ordenar",
+      "title": "Une las dos ideas",
+      "about": "Practicas las frases de relativo.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "La mujer que vive arriba es periodista.",
+          "answer": [
+            "The woman",
+            "who",
+            "lives upstairs",
+            "is",
+            "a journalist"
+          ],
+          "end": ".",
+          "extra": [
+            "which"
+          ],
+          "why": "Para personas: «who»."
+        },
+        {
+          "hint": "Este es el café donde nos conocimos.",
+          "answer": [
+            "This is",
+            "the café",
+            "where",
+            "we",
+            "met"
+          ],
+          "end": ".",
+          "extra": [
+            "which"
+          ],
+          "why": "«Where» para lugares."
+        },
+        {
+          "hint": "Los ladrones no han sido encontrados.",
+          "answer": [
+            "The thieves",
+            "haven't",
+            "been",
+            "found"
+          ],
+          "end": ".",
+          "extra": [
+            "be"
+          ],
+          "why": "Pasiva en present perfect: «been» y participio."
+        },
+        {
+          "hint": "¿Cuándo se construyó este puente?",
+          "answer": [
+            "When",
+            "was",
+            "this bridge",
+            "built"
+          ],
+          "end": "?",
+          "extra": [
+            "did"
+          ],
+          "why": "Pasiva: «was built»."
+        }
+      ],
+      "grammar": "relativos"
+    },
+    {
+      "type": "comprender",
+      "title": "El vecino misterioso",
+      "about": "Practicas a entender una noticia local.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "For three years, somebody has been leaving books on the benches of Hill Park. Each one is wrapped in brown paper with the same message: 'Read me and pass me on.' More than four hundred have been found so far.\n\nThis week the mystery was solved. The books were left by George Tan, 81, a retired postman who lives opposite the park. He was discovered by a girl who had got up early to walk her dog.\n\nMr Tan says he was given a book by a stranger when he was a lonely boy of ten, and that it changed his life. 'I never knew who to thank,' he said, 'so I thank everybody.'",
+      "items": [
+        {
+          "question": "What does the message ask people to do?",
+          "options": [
+            "Pay for the book",
+            "Give the book to someone else",
+            "Keep the book"
+          ],
+          "answer": "Give the book to someone else",
+          "why": "«Pass me on»: pásame a otra persona."
+        },
+        {
+          "question": "Who found out the secret?",
+          "options": [
+            "The police",
+            "A postman",
+            "A girl with a dog"
+          ],
+          "answer": "A girl with a dog",
+          "why": "«A girl who had got up early to walk her dog»."
+        },
+        {
+          "question": "What was Mr Tan's job?",
+          "options": [
+            "He was a postman.",
+            "He was a teacher.",
+            "He was a writer."
+          ],
+          "answer": "He was a postman.",
+          "why": "«A retired postman»: cartero jubilado."
+        },
+        {
+          "question": "Why does he do it?",
+          "options": [
+            "He has too many books.",
+            "Someone once did it for him.",
+            "He wants to be famous."
+          ],
+          "answer": "Someone once did it for him.",
+          "why": "De niño, un desconocido le regaló un libro."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Última hora",
+      "about": "Practicas el oído con titulares y noticias.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Three people were taken to hospital.",
+          "why": "«Were taken» es pasiva: «fueron llevadas»."
+        },
+        {
+          "text": "The road is being repaired.",
+          "why": "«Is being» indica que lo están haciendo ahora."
+        },
+        {
+          "text": "The man who called us was very calm.",
+          "why": "La l de «calm» no suena."
+        },
+        {
+          "text": "Nothing was stolen from the shop.",
+          "why": "«Stolen» viene de «steal»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Corrige la noticia",
+      "about": "Practicas errores con la pasiva y los relativos.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "The house was build in 1920.",
+          "wrong": "build",
+          "answers": [
+            "built"
+          ],
+          "why": "Hace falta el participio: «built»."
+        },
+        {
+          "text": "The police is looking for a tall man.",
+          "wrong": "is",
+          "answers": [
+            "are"
+          ],
+          "why": "«Police» es plural en inglés."
+        },
+        {
+          "text": "The man which found the bag was honest.",
+          "wrong": "which",
+          "answers": [
+            "who",
+            "that"
+          ],
+          "why": "Para personas: «who» o «that»."
+        },
+        {
+          "text": "The accident was happened at noon.",
+          "wrong": "was happened",
+          "answers": [
+            "happened"
+          ],
+          "why": "«Happen» no tiene pasiva."
+        }
+      ],
+      "grammar": "pasiva"
+    },
+    {
+      "type": "transformar",
+      "title": "De activa a pasiva",
+      "about": "Practicas a cambiar el foco de la frase.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "Someone stole my bike last night.",
+          "key": "STOLEN",
+          "words": [
+            2,
+            2
+          ],
+          "text": "My bike ___ last night.",
+          "answers": [
+            "was stolen"
+          ],
+          "why": "Lo importante es la bici, no quién."
+        },
+        {
+          "from": "They are going to close the school.",
+          "key": "CLOSED",
+          "words": [
+            4,
+            4
+          ],
+          "text": "The school is ___.",
+          "answers": [
+            "going to be closed"
+          ]
+        },
+        {
+          "from": "An unknown artist painted this picture.",
+          "key": "BY",
+          "words": [
+            3,
+            3
+          ],
+          "text": "This picture ___ an unknown artist.",
+          "answers": [
+            "was painted by"
+          ]
+        },
+        {
+          "from": "That's the boy. His father is the mayor.",
+          "key": "WHOSE",
+          "words": [
+            2,
+            2
+          ],
+          "text": "That's the boy ___ is the mayor.",
+          "answers": [
+            "whose father"
+          ],
+          "why": "«Whose» une las dos frases."
+        }
+      ],
+      "grammar": "pasiva"
+    },
+    {
+      "type": "hablar",
+      "title": "¿Te has enterado?",
+      "about": "Practicas a contar una noticia.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Hi! You look worried. What's happened?"
+        },
+        {
+          "you": "My car was stolen last night.",
+          "ask": "Di que anoche te robaron el coche. Usa la pasiva.",
+          "must": [
+            "car was stolen"
+          ]
+        },
+        {
+          "app": "Oh no! Have you called the police?"
+        },
+        {
+          "you": "Yes, but it hasn't been found yet.",
+          "ask": "Di que sí, pero que todavía no lo han encontrado.",
+          "must": [
+            "found yet"
+          ]
+        },
+        {
+          "app": "Did anybody see anything?"
+        },
+        {
+          "you": "The woman who lives opposite saw two men.",
+          "ask": "Di que la mujer que vive enfrente vio a dos hombres.",
+          "must": [
+            "woman who lives",
+            "two men"
+          ]
+        },
+        {
+          "app": "I'm so sorry. Can I help?"
+        },
+        {
+          "you": "Could you drive me to work?",
+          "ask": "Pregúntale si podría llevarte al trabajo.",
+          "must": [
+            "drive me to work"
+          ]
+        }
+      ],
+      "grammar": "pasiva"
+    }
+  ]
+}

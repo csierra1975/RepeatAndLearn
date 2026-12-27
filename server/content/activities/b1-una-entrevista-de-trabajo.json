@@ -1,0 +1,489 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Una entrevista de trabajo",
+  "subtitle": "Hablar de tu experiencia y causar buena impresión",
+  "description": "Diez ejercicios para contar lo que has hecho, desde cuándo y por qué eres la persona adecuada.",
+  "level": "B1",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Palabras de trabajo",
+      "about": "Practicas combinaciones que salen en cualquier entrevista.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "apply for",
+          "a job"
+        ],
+        [
+          "meet",
+          "a deadline"
+        ],
+        [
+          "work",
+          "in a team"
+        ],
+        [
+          "gain",
+          "experience"
+        ],
+        [
+          "run",
+          "your own business"
+        ],
+        [
+          "earn",
+          "a good salary"
+        ]
+      ],
+      "why": "«Meet a deadline» es cumplir un plazo."
+    },
+    {
+      "type": "elegir",
+      "title": "Desde cuándo",
+      "about": "Practicas el present perfect y el past simple.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ for this company since 2020.",
+          "options": [
+            "I work",
+            "I worked",
+            "I've worked"
+          ],
+          "answer": "I've worked",
+          "why": "Empezó en 2020 y sigue: present perfect."
+        },
+        {
+          "text": "I ___ my last job because the office moved.",
+          "options": [
+            "left",
+            "have left",
+            "leave"
+          ],
+          "answer": "left",
+          "why": "Un hecho terminado del pasado."
+        },
+        {
+          "text": "She's been a manager ___ three years.",
+          "options": [
+            "during",
+            "for",
+            "since"
+          ],
+          "answer": "for",
+          "why": "Con la duración, «for»."
+        },
+        {
+          "text": "How long ___ how to drive a lorry?",
+          "options": [
+            "did you knew",
+            "do you know",
+            "have you known"
+          ],
+          "answer": "have you known",
+          "why": "«How long» hasta ahora pide present perfect."
+        },
+        {
+          "text": "When ___ your degree?",
+          "options": [
+            "you finished",
+            "have you finished",
+            "did you finish"
+          ],
+          "answer": "did you finish",
+          "why": "«When» pregunta por un momento: past simple."
+        }
+      ],
+      "grammar": "present-perfect-pasado"
+    },
+    {
+      "type": "huecos",
+      "title": "Carta de presentación",
+      "about": "Practicas a completar una carta formal.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "I am writing to ___ for the position of receptionist. I have three years' ___ in hotels, and I am ___ to working under pressure. In my last job I was ___ for training new staff. I speak French fluently and I am ___ to start immediately.",
+          "answers": [
+            "apply",
+            "experience",
+            "used",
+            "responsible",
+            "available"
+          ],
+          "why": "«Be used to» es «estar acostumbrado a» y lleva el verbo en -ing."
+        }
+      ],
+      "bank": [
+        "apply",
+        "experience",
+        "used",
+        "responsible",
+        "available"
+      ],
+      "extra": [
+        "able of",
+        "charge"
+      ]
+    },
+    {
+      "type": "huecos",
+      "title": "Tu trayectoria",
+      "about": "Practicas a escribir los tiempos que cuentan una carrera.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "I ___ (study) law, but I never ___ (work) as a lawyer.",
+          "answers": [
+            "studied",
+            "worked"
+          ],
+          "why": "Una etapa cerrada: past simple."
+        },
+        {
+          "text": "Since then, I ___ (manage) two shops.",
+          "answers": [
+            [
+              "have managed",
+              "'ve managed",
+              "have been managing",
+              "'ve been managing"
+            ]
+          ],
+          "why": "«Since then» llega hasta ahora."
+        },
+        {
+          "text": "So far this year, we ___ (open) four new branches.",
+          "answers": [
+            [
+              "have opened",
+              "'ve opened"
+            ]
+          ],
+          "why": "«So far» une el pasado con el presente."
+        },
+        {
+          "text": "I ___ (not / have) a day off since March!",
+          "answers": [
+            [
+              "haven't had"
+            ]
+          ],
+          "why": "«Since March»: present perfect."
+        }
+      ],
+      "grammar": "present-perfect-pasado"
+    },
+    {
+      "type": "ordenar",
+      "title": "Preguntas de entrevista",
+      "about": "Practicas el orden de preguntas que te harán.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Cuánto tiempo llevas trabajando aquí?",
+          "answer": [
+            "How long",
+            "have",
+            "you",
+            "been",
+            "working here"
+          ],
+          "end": "?",
+          "extra": [
+            "are"
+          ],
+          "why": "«Llevar haciendo algo» es «have been doing»."
+        },
+        {
+          "hint": "¿Por qué dejaste tu último trabajo?",
+          "answer": [
+            "Why",
+            "did",
+            "you",
+            "leave",
+            "your last job"
+          ],
+          "end": "?",
+          "extra": [
+            "left"
+          ],
+          "why": "Con «did», el verbo no cambia."
+        },
+        {
+          "hint": "¿Qué se te da bien?",
+          "answer": [
+            "What",
+            "are",
+            "you",
+            "good",
+            "at"
+          ],
+          "end": "?",
+          "extra": [
+            "in"
+          ],
+          "why": "«Good at»: la preposición va al final."
+        },
+        {
+          "hint": "¿Has trabajado alguna vez en el extranjero?",
+          "answer": [
+            "Have",
+            "you",
+            "ever",
+            "worked",
+            "abroad"
+          ],
+          "end": "?",
+          "extra": [
+            "in"
+          ],
+          "why": "«Abroad» no lleva preposición."
+        }
+      ],
+      "grammar": "present-perfect-pasado"
+    },
+    {
+      "type": "comprender",
+      "title": "Lo que buscan",
+      "about": "Practicas a entender consejos de una persona que contrata.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "I've interviewed hundreds of people, and I can tell you that the best candidate is not always the one with the best CV. I look for people who have read about the company and who ask questions. If someone has made mistakes, I don't mind; I want to know what they have learnt from them.\n\nWhat do I dislike? People who speak badly of their last boss, and people who look at their phone while they are waiting. Yes, we notice! And please don't say that your worst fault is working too hard. I've heard it at least a thousand times.",
+      "items": [
+        {
+          "question": "What does the writer say about CVs?",
+          "options": [
+            "They are never read.",
+            "They should be short.",
+            "The best one does not always win."
+          ],
+          "answer": "The best one does not always win.",
+          "why": "«Not always the one with the best CV»."
+        },
+        {
+          "question": "How does the writer feel about past mistakes?",
+          "options": [
+            "You should hide them.",
+            "They are fine if you have learnt something.",
+            "They show you are lazy."
+          ],
+          "answer": "They are fine if you have learnt something.",
+          "why": "«I want to know what they have learnt from them»."
+        },
+        {
+          "question": "What do they notice in the waiting room?",
+          "options": [
+            "People using their phones",
+            "Who arrives first",
+            "What people wear"
+          ],
+          "answer": "People using their phones",
+          "why": "«People who look at their phone while they are waiting»."
+        },
+        {
+          "question": "Why is «I work too hard» a bad answer?",
+          "options": [
+            "It sounds lazy.",
+            "Everybody says it.",
+            "It is a lie."
+          ],
+          "answer": "Everybody says it.",
+          "why": "«I've heard it at least a thousand times»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "En la sala",
+      "about": "Practicas el oído con frases de entrevista.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Tell me a little about yourself.",
+          "why": "La primera petición de casi todas las entrevistas."
+        },
+        {
+          "text": "I've been in charge of the team since June.",
+          "why": "«In charge of» es «al frente de»."
+        },
+        {
+          "text": "What are your strengths and weaknesses?",
+          "why": "«Strengths» tiene una sola sílaba."
+        },
+        {
+          "text": "We'll let you know by Friday.",
+          "why": "«By Friday» es «el viernes como muy tarde»."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Errores que cuestan un puesto",
+      "about": "Practicas fallos típicos al hablar de trabajo.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "I work here since two years.",
+          "wrong": "work here since",
+          "answers": [
+            "have worked here for",
+            "have been working here for"
+          ],
+          "why": "Lo que empezó antes y sigue va en present perfect, y la duración, con «for»."
+        },
+        {
+          "text": "I have a great experience in sales.",
+          "wrong": "a great experience",
+          "answers": [
+            "great experience",
+            "a lot of experience",
+            "lots of experience"
+          ],
+          "why": "«Experience» como conocimiento no se cuenta: sin «a»."
+        },
+        {
+          "text": "I am used to work at night.",
+          "wrong": "to work",
+          "answers": [
+            "to working"
+          ],
+          "why": "Detrás de «be used to» va el verbo en -ing."
+        },
+        {
+          "text": "She has finished university last year.",
+          "wrong": "has finished",
+          "answers": [
+            "finished"
+          ],
+          "why": "«Last year» pide past simple."
+        }
+      ],
+      "grammar": "present-perfect-pasado"
+    },
+    {
+      "type": "transformar",
+      "title": "Dilo en la entrevista",
+      "about": "Practicas a contar lo mismo con otras palabras.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "I started working here in May.",
+          "key": "SINCE",
+          "words": [
+            4,
+            5
+          ],
+          "text": "I ___ May.",
+          "answers": [
+            "have worked here since",
+            "have been working here since",
+            "'ve worked here since",
+            "'ve been working here since"
+          ],
+          "why": "De un punto de partida a algo que sigue: present perfect con «since»."
+        },
+        {
+          "from": "It's my first time in an interview.",
+          "key": "NEVER",
+          "words": [
+            3,
+            4
+          ],
+          "text": "I ___ an interview before.",
+          "answers": [
+            "have never had",
+            "have never been in",
+            "have never done",
+            "'ve never had",
+            "'ve never been in",
+            "'ve never done"
+          ]
+        },
+        {
+          "from": "I find learning languages easy.",
+          "key": "GOOD",
+          "words": [
+            2,
+            3
+          ],
+          "text": "I'm ___ languages.",
+          "answers": [
+            "good at learning",
+            "good at"
+          ],
+          "why": "«Good» va con «at»."
+        },
+        {
+          "from": "My job was to train new staff.",
+          "key": "RESPONSIBLE",
+          "words": [
+            4,
+            4
+          ],
+          "text": "I ___ new staff.",
+          "answers": [
+            "was responsible for training"
+          ],
+          "why": "Detrás de «for» va el verbo en -ing."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Tu entrevista",
+      "about": "Practicas a contestar en una entrevista.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Thanks for coming. Could you tell me about your experience?"
+        },
+        {
+          "you": "I've worked in a restaurant for three years.",
+          "ask": "Di que llevas tres años trabajando en un restaurante.",
+          "must": [
+            "worked",
+            "restaurant",
+            "years"
+          ]
+        },
+        {
+          "app": "Why do you want to change jobs?"
+        },
+        {
+          "you": "I'd like to learn new things.",
+          "ask": "Di que te gustaría aprender cosas nuevas.",
+          "must": [
+            "learn",
+            "new things"
+          ]
+        },
+        {
+          "app": "Are you used to working in a team?"
+        },
+        {
+          "you": "Yes, I'm used to working with other people.",
+          "ask": "Di que sí, que estás acostumbrado a trabajar con otras personas. Usa «used to».",
+          "must": [
+            "used to working",
+            "people"
+          ]
+        },
+        {
+          "app": "Do you have any questions for us?"
+        },
+        {
+          "you": "Yes. When would I start?",
+          "ask": "Di que sí, y pregunta cuándo empezarías.",
+          "must": [
+            "when would I start"
+          ]
+        }
+      ],
+      "grammar": "present-perfect-pasado"
+    }
+  ]
+}

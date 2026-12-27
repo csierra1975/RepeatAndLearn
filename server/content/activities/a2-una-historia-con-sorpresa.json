@@ -1,0 +1,363 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Una historia con sorpresa",
+  "subtitle": "Contar qué estabas haciendo cuando pasó algo",
+  "description": "Ocho ejercicios para contar historias: lo que estaba pasando, lo que ocurrió de repente y cómo acabó.",
+  "level": "A2",
+  "language": "en",
+  "color": "grafito",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "¿Cómo sigue?",
+      "about": "Practicas a unir lo que pasaba con lo que ocurrió.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "I was having a shower when",
+          "the water went cold."
+        ],
+        [
+          "She was cooking when",
+          "she burnt her hand."
+        ],
+        [
+          "We were driving home when",
+          "the car stopped."
+        ],
+        [
+          "The baby was sleeping when",
+          "a loud noise woke her up."
+        ],
+        [
+          "He was running in the park when",
+          "a dog bit him."
+        ]
+      ],
+      "why": "Lo que estaba en marcha va con «was» o «were» e -ing; lo que ocurre de golpe, en pasado simple."
+    },
+    {
+      "type": "elegir",
+      "title": "¿Estaba pasando o pasó?",
+      "about": "Practicas a elegir entre los dos pasados.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "I ___ TV when you called.",
+          "options": [
+            "am watching",
+            "was watching",
+            "watched"
+          ],
+          "answer": "was watching",
+          "why": "Estaba en marcha: past continuous."
+        },
+        {
+          "text": "While we were walking, it ___ to snow.",
+          "options": [
+            "started",
+            "was starting",
+            "starts"
+          ],
+          "answer": "started",
+          "why": "Ocurre de golpe: past simple."
+        },
+        {
+          "text": "What ___ you doing at ten o'clock?",
+          "options": [
+            "were",
+            "did",
+            "was"
+          ],
+          "answer": "were",
+          "why": "Con «you»: «were»."
+        },
+        {
+          "text": "She ___ her keys while she was running.",
+          "options": [
+            "was losing",
+            "lost",
+            "loses"
+          ],
+          "answer": "lost",
+          "why": "Un hecho corto y terminado."
+        },
+        {
+          "text": "They ___ listening, so they didn't understand.",
+          "options": [
+            "didn't",
+            "weren't",
+            "wasn't"
+          ],
+          "answer": "weren't",
+          "why": "«They weren't listening»: no estaban escuchando."
+        }
+      ],
+      "grammar": "past-continuous"
+    },
+    {
+      "type": "huecos",
+      "title": "Un ruido en la cocina",
+      "about": "Practicas a leer una historia con suspense.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "It was midnight and I was ___ in bed. Suddenly, I ___ a noise in the kitchen. I ___ up and went downstairs very ___. The fridge door was open and somebody was ___ my cake. It was my grandfather!",
+          "answers": [
+            "reading",
+            "heard",
+            "got",
+            "slowly",
+            "eating"
+          ],
+          "why": "«Slowly» dice cómo se hace algo; «slow» describe una cosa."
+        }
+      ],
+      "bank": [
+        "reading",
+        "heard",
+        "got",
+        "slowly",
+        "eating"
+      ],
+      "extra": [
+        "hearing",
+        "slow"
+      ],
+      "grammar": "past-continuous"
+    },
+    {
+      "type": "huecos",
+      "title": "El verbo de la historia",
+      "about": "Practicas a escribir los dos pasados.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "We ___ (have) dinner when the lights ___ (go) out.",
+          "answers": [
+            "were having",
+            "went"
+          ],
+          "why": "Una acción en marcha y otra que la corta."
+        },
+        {
+          "text": "I ___ (see) Paul while he ___ (wait) for a taxi.",
+          "answers": [
+            "saw",
+            "was waiting"
+          ],
+          "why": "«While» suele ir con la acción larga."
+        },
+        {
+          "text": "She ___ (not / look) when she crossed the road.",
+          "answers": [
+            [
+              "wasn't looking"
+            ]
+          ],
+          "why": "No estaba mirando en ese momento."
+        },
+        {
+          "text": "What ___ you ___ (do) when I rang?",
+          "answers": [
+            "were",
+            "doing"
+          ],
+          "why": "«Were you doing» pregunta por lo que estaba en marcha."
+        }
+      ],
+      "grammar": "past-continuous"
+    },
+    {
+      "type": "ordenar",
+      "title": "Cuenta la escena",
+      "about": "Practicas el orden de las palabras en una historia.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Los niños estaban jugando en el jardín.",
+          "answer": [
+            "The children",
+            "were",
+            "playing",
+            "in the garden"
+          ],
+          "end": ".",
+          "extra": [
+            "was"
+          ],
+          "why": "«Children» es plural: «were»."
+        },
+        {
+          "hint": "¿Estaba lloviendo cuando saliste?",
+          "answer": [
+            "Was",
+            "it",
+            "raining",
+            "when",
+            "you left"
+          ],
+          "end": "?",
+          "extra": [
+            "did"
+          ],
+          "why": "«Was» va delante de «it»."
+        },
+        {
+          "hint": "De repente, alguien llamó a la puerta.",
+          "answer": [
+            "Suddenly,",
+            "someone",
+            "knocked",
+            "on the door"
+          ],
+          "end": ".",
+          "extra": [
+            "knocking"
+          ],
+          "why": "Pasó de golpe: «knocked»."
+        },
+        {
+          "hint": "Él no estaba prestando atención.",
+          "answer": [
+            "He",
+            "wasn't",
+            "paying",
+            "attention"
+          ],
+          "end": ".",
+          "extra": [
+            "didn't"
+          ],
+          "why": "Con el verbo en -ing se usa «wasn't»."
+        }
+      ],
+      "grammar": "past-continuous"
+    },
+    {
+      "type": "comprender",
+      "title": "El pasajero",
+      "about": "Practicas a seguir una historia hasta el final.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Last Friday I was going home by train. I was very tired and I was carrying a box with a chocolate cake for my mother's birthday. I put the box on the seat next to me and fell asleep. When I woke up, a little boy was sitting there and the box was on the floor. I was angry! I opened it quickly, but the cake was perfect. 'You were sleeping and the box was falling,' the boy said. 'I caught it.' I felt terrible. So we opened the box again, and the three of us, the boy, his father and I, ate a piece. My mother understood.",
+      "items": [
+        {
+          "question": "Why did the writer have a cake?",
+          "options": [
+            "For Friday dinner",
+            "For her mother's birthday",
+            "For the boy"
+          ],
+          "answer": "For her mother's birthday",
+          "why": "«For my mother's birthday»."
+        },
+        {
+          "question": "What was the writer doing when the box started to fall?",
+          "options": [
+            "Reading",
+            "Eating",
+            "Sleeping"
+          ],
+          "answer": "Sleeping",
+          "why": "«You were sleeping», dice el niño."
+        },
+        {
+          "question": "What did the boy do?",
+          "options": [
+            "He caught the box.",
+            "He hid the box.",
+            "He broke the box."
+          ],
+          "answer": "He caught the box.",
+          "why": "«I caught it»: la cogió al vuelo."
+        },
+        {
+          "question": "How did the story end?",
+          "options": [
+            "The boy ran away.",
+            "They shared the cake.",
+            "The mother was angry."
+          ],
+          "answer": "They shared the cake.",
+          "why": "Se comieron un trozo entre los tres."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Pasó de repente",
+      "about": "Practicas el oído con frases de una historia.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I was waiting for the bus.",
+          "why": "«Was» suena muy corto: «wuz»."
+        },
+        {
+          "text": "What were you doing at midnight?",
+          "why": "«Were» casi no se oye en la pregunta."
+        },
+        {
+          "text": "Suddenly, the lights went out.",
+          "why": "«Went out» aquí es «se apagaron»."
+        },
+        {
+          "text": "She fell while she was skiing.",
+          "why": "«Fell» es el pasado de «fall»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Y entonces qué pasó?",
+      "about": "Practicas a contar una anécdota.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "You look tired! What happened?"
+        },
+        {
+          "you": "I was sleeping when the phone rang.",
+          "ask": "Di que estabas durmiendo cuando sonó el teléfono.",
+          "must": [
+            "sleeping",
+            "phone rang"
+          ]
+        },
+        {
+          "app": "Oh no! What time was it?"
+        },
+        {
+          "you": "It was four o'clock in the morning.",
+          "ask": "Di que eran las cuatro de la mañana.",
+          "must": [
+            "in the morning"
+          ]
+        },
+        {
+          "app": "Who was it?"
+        },
+        {
+          "you": "It was my brother. He was looking for his keys.",
+          "ask": "Di que era tu hermano, que estaba buscando sus llaves.",
+          "must": [
+            "my brother",
+            "looking for"
+          ]
+        },
+        {
+          "app": "Did he find them?"
+        },
+        {
+          "you": "Yes, they were in his pocket!",
+          "ask": "Di que sí, que estaban en su bolsillo.",
+          "must": [
+            "in his pocket"
+          ]
+        }
+      ],
+      "grammar": "past-continuous"
+    }
+  ]
+}

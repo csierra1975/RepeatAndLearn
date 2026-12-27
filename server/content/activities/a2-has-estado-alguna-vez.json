@@ -1,0 +1,377 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Has estado alguna vez?",
+  "subtitle": "Hablar de experiencias y de lo que acabas de hacer",
+  "description": "Ocho ejercicios para preguntar por experiencias con el present perfect y seguir la conversación en pasado.",
+  "level": "A2",
+  "language": "en",
+  "color": "azul",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Tres formas",
+      "about": "Practicas el participio de verbos irregulares.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "be",
+          "been"
+        ],
+        [
+          "eat",
+          "eaten"
+        ],
+        [
+          "see",
+          "seen"
+        ],
+        [
+          "write",
+          "written"
+        ],
+        [
+          "break",
+          "broken"
+        ],
+        [
+          "fly",
+          "flown"
+        ]
+      ],
+      "why": "El participio es la forma que va detrás de «have»."
+    },
+    {
+      "type": "elegir",
+      "title": "Ever, never, just…",
+      "about": "Practicas las palabras que acompañan al present perfect.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "Have you ___ ridden a horse?",
+          "options": [
+            "ever",
+            "never",
+            "yet"
+          ],
+          "answer": "ever",
+          "why": "En preguntas, «alguna vez» es «ever»."
+        },
+        {
+          "text": "I've ___ eaten snails, and I don't want to!",
+          "options": [
+            "yet",
+            "ever",
+            "never"
+          ],
+          "answer": "never",
+          "why": "«Never» ya es negativo: «I've never»."
+        },
+        {
+          "text": "Don't go in! I've ___ cleaned the floor.",
+          "options": [
+            "ever",
+            "yet",
+            "just"
+          ],
+          "answer": "just",
+          "why": "«Just» es «acabar de»."
+        },
+        {
+          "text": "She hasn't finished ___.",
+          "options": [
+            "already",
+            "just",
+            "yet"
+          ],
+          "answer": "yet",
+          "why": "«Todavía no» lleva «yet» al final."
+        },
+        {
+          "text": "We've lived here ___ ten years.",
+          "options": [
+            "from",
+            "since",
+            "for"
+          ],
+          "answer": "for",
+          "why": "Con la duración, «for»."
+        }
+      ],
+      "grammar": "present-perfect"
+    },
+    {
+      "type": "huecos",
+      "title": "La viajera",
+      "about": "Practicas a leer sobre las experiencias de alguien.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "My aunt has ___ to more than forty countries. She has slept in the desert and she has ___ with sharks. She has ___ had an accident, but she has ___ her passport three times. Last year she ___ a book about it all.",
+          "answers": [
+            "been",
+            "swum",
+            "never",
+            "lost",
+            "wrote"
+          ],
+          "why": "La última frase dice «last year»: pasado simple."
+        }
+      ],
+      "bank": [
+        "been",
+        "swum",
+        "never",
+        "lost",
+        "wrote"
+      ],
+      "extra": [
+        "ever",
+        "written"
+      ],
+      "grammar": "present-perfect"
+    },
+    {
+      "type": "huecos",
+      "title": "Pasado o perfecto",
+      "about": "Practicas a elegir y escribir el tiempo correcto.",
+      "instruction": "Escribe el verbo entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "I ___ (never / see) snow.",
+          "answers": [
+            [
+              "have never seen",
+              "'ve never seen"
+            ]
+          ],
+          "why": "En toda tu vida: present perfect."
+        },
+        {
+          "text": "We ___ (go) to Rome in 2019.",
+          "answers": [
+            [
+              "went"
+            ]
+          ],
+          "why": "Un año concreto: past simple."
+        },
+        {
+          "text": "___ you ever ___ (try) sushi?",
+          "answers": [
+            "Have",
+            "tried"
+          ],
+          "why": "«¿Alguna vez?»: «have you ever»."
+        },
+        {
+          "text": "He ___ (break) his leg last winter.",
+          "answers": [
+            [
+              "broke"
+            ]
+          ],
+          "why": "«Last winter» ya terminó."
+        },
+        {
+          "text": "They ___ (not / arrive) yet.",
+          "answers": [
+            [
+              "haven't arrived"
+            ]
+          ],
+          "why": "«Yet» va con present perfect."
+        }
+      ],
+      "grammar": "present-perfect"
+    },
+    {
+      "type": "ordenar",
+      "title": "Pregunta por experiencias",
+      "about": "Practicas el orden en present perfect.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Has estado alguna vez en Escocia?",
+          "answer": [
+            "Have",
+            "you",
+            "ever",
+            "been",
+            "to Scotland"
+          ],
+          "end": "?",
+          "extra": [
+            "gone"
+          ],
+          "why": "«Been to» es haber estado y vuelto."
+        },
+        {
+          "hint": "Nunca he conducido un camión.",
+          "answer": [
+            "I've",
+            "never",
+            "driven",
+            "a lorry"
+          ],
+          "end": ".",
+          "extra": [
+            "haven't"
+          ],
+          "why": "Con «never» no se añade otra negación."
+        },
+        {
+          "hint": "Acabamos de llegar.",
+          "answer": [
+            "We've",
+            "just",
+            "arrived"
+          ],
+          "end": ".",
+          "extra": [
+            "yet"
+          ],
+          "why": "«Just» va entre «have» y el participio."
+        },
+        {
+          "hint": "¿Ya has comido?",
+          "answer": [
+            "Have",
+            "you",
+            "eaten",
+            "yet"
+          ],
+          "end": "?",
+          "extra": [
+            "did"
+          ],
+          "why": "En la pregunta, «ya» es «yet» y va al final."
+        }
+      ],
+      "grammar": "present-perfect"
+    },
+    {
+      "type": "comprender",
+      "title": "Una vida poco común",
+      "about": "Practicas a entender una entrevista.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Interviewer: Dave, you've worked on ships for thirty years. Have you ever been afraid?\nDave: Only once, in 1998. The waves were as tall as a house, and we lost the radio.\nInterviewer: Have you seen many animals?\nDave: Oh, yes. Whales, dolphins, even a polar bear on the ice! But I've never seen a shark.\nInterviewer: And have you ever missed home?\nDave: Every day. I've missed eleven of my daughter's birthdays. That's why I've just decided to stop. Next year I'll be on land!",
+      "items": [
+        {
+          "question": "When was Dave afraid?",
+          "options": [
+            "One time, in 1998",
+            "Never",
+            "Every day"
+          ],
+          "answer": "One time, in 1998",
+          "why": "«Only once, in 1998»."
+        },
+        {
+          "question": "Which animal hasn't Dave seen?",
+          "options": [
+            "A shark",
+            "A whale",
+            "A polar bear"
+          ],
+          "answer": "A shark",
+          "why": "«I've never seen a shark»."
+        },
+        {
+          "question": "What has he missed because of work?",
+          "options": [
+            "His wedding",
+            "Some of his daughter's birthdays",
+            "A ship"
+          ],
+          "answer": "Some of his daughter's birthdays",
+          "why": "«Eleven of my daughter's birthdays»."
+        },
+        {
+          "question": "What is he going to do next year?",
+          "options": [
+            "Work with animals",
+            "Stop working at sea",
+            "Buy a ship"
+          ],
+          "answer": "Stop working at sea",
+          "why": "«I've just decided to stop»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Experiencias",
+      "about": "Practicas el oído con el present perfect.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I've never been to Africa.",
+          "why": "El «'ve» casi no se oye, pero hace falta."
+        },
+        {
+          "text": "Have you ever lost your keys?",
+          "why": "«Have you» suena casi «haviu»."
+        },
+        {
+          "text": "She has just left the office.",
+          "why": "La t de «just» se pierde delante de la l."
+        },
+        {
+          "text": "We haven't seen the new film yet.",
+          "why": "«Yet» siempre al final."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Lo has probado?",
+      "about": "Practicas a hablar de tus experiencias.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Have you ever been to London?"
+        },
+        {
+          "you": "Yes, I have. I went there last year.",
+          "ask": "Di que sí, que fuiste el año pasado.",
+          "must": [
+            "yes",
+            "last year"
+          ]
+        },
+        {
+          "app": "Did you like it?"
+        },
+        {
+          "you": "Yes, but it was very expensive.",
+          "ask": "Di que sí, pero que era muy caro.",
+          "must": [
+            "expensive"
+          ]
+        },
+        {
+          "app": "Have you ever eaten Indian food?"
+        },
+        {
+          "you": "No, I haven't, but I'd like to try it.",
+          "ask": "Di que no, pero que te gustaría probarla.",
+          "must": [
+            "like to try"
+          ]
+        },
+        {
+          "app": "There's a great restaurant near here!"
+        },
+        {
+          "you": "Have you been there?",
+          "ask": "Pregúntale si ha estado allí.",
+          "must": [
+            "have you been"
+          ]
+        }
+      ],
+      "grammar": "present-perfect"
+    }
+  ]
+}

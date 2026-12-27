@@ -1,0 +1,383 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "¿Qué ciudad es mejor?",
+  "subtitle": "Comparar sitios, precios y maneras de vivir",
+  "description": "Ocho ejercicios para decir qué es más grande, más barato o lo mejor de todo.",
+  "level": "A2",
+  "language": "en",
+  "color": "morado",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Lo contrario",
+      "about": "Practicas adjetivos para describir una ciudad.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "noisy",
+          "quiet"
+        ],
+        [
+          "cheap",
+          "expensive"
+        ],
+        [
+          "safe",
+          "dangerous"
+        ],
+        [
+          "clean",
+          "dirty"
+        ],
+        [
+          "modern",
+          "old-fashioned"
+        ],
+        [
+          "crowded",
+          "empty"
+        ]
+      ],
+      "why": "«Old» es lo contrario de «new» y también de «young»."
+    },
+    {
+      "type": "elegir",
+      "title": "Más y menos",
+      "about": "Practicas la forma de cada comparación.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "London is ___ than Bristol.",
+          "options": [
+            "more big",
+            "big",
+            "bigger"
+          ],
+          "answer": "bigger",
+          "why": "Adjetivo corto: -er, y la g se dobla."
+        },
+        {
+          "text": "This hotel is ___ than the other one.",
+          "options": [
+            "most expensive",
+            "more expensive",
+            "expensiver"
+          ],
+          "answer": "more expensive",
+          "why": "Adjetivo largo: «more»."
+        },
+        {
+          "text": "The food here is ___ than at home!",
+          "options": [
+            "worse",
+            "badder",
+            "worst"
+          ],
+          "answer": "worse",
+          "why": "«Bad» es irregular: «worse»."
+        },
+        {
+          "text": "It's the ___ city in the country.",
+          "options": [
+            "most old",
+            "older",
+            "oldest"
+          ],
+          "answer": "oldest",
+          "why": "El más antiguo de todos: «the oldest»."
+        },
+        {
+          "text": "The bus isn't as fast ___ the train.",
+          "options": [
+            "that",
+            "than",
+            "as"
+          ],
+          "answer": "as",
+          "why": "«As… as» compara cosas iguales, o que no lo son con «not»."
+        }
+      ],
+      "grammar": "comparativos"
+    },
+    {
+      "type": "huecos",
+      "title": "Dos hermanas, dos ciudades",
+      "about": "Practicas a leer una comparación.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Mia lives in Madrid and Zoe lives in a village. Madrid is much ___ exciting, but the village is ___ than the city. Mia's flat is not as big ___ Zoe's house. Mia says Madrid has the ___ museums in Spain. Zoe says there is ___ noise in her village.",
+          "answers": [
+            "more",
+            "quieter",
+            "as",
+            "best",
+            "less"
+          ],
+          "why": "«Less» es «menos», y vale para adjetivos cortos y largos."
+        }
+      ],
+      "bank": [
+        "more",
+        "quieter",
+        "as",
+        "best",
+        "less"
+      ],
+      "extra": [
+        "most",
+        "than"
+      ],
+      "grammar": "comparativos"
+    },
+    {
+      "type": "huecos",
+      "title": "Escríbelo bien",
+      "about": "Practicas a formar comparativos y superlativos.",
+      "instruction": "Escribe la palabra entre paréntesis en la forma correcta para comparar.",
+      "items": [
+        {
+          "text": "Today is ___ (hot) than yesterday.",
+          "answers": [
+            [
+              "hotter"
+            ]
+          ],
+          "why": "Una vocal y una consonante: se dobla la t."
+        },
+        {
+          "text": "It's ___ (easy) to park here than in the centre.",
+          "answers": [
+            [
+              "easier"
+            ]
+          ],
+          "why": "La -y cambia a -i: «easier»."
+        },
+        {
+          "text": "This is the ___ (interesting) street in the city.",
+          "answers": [
+            [
+              "most interesting"
+            ]
+          ],
+          "why": "Con «the» y adjetivo largo: «most»."
+        },
+        {
+          "text": "That was the ___ (good) holiday of my life.",
+          "answers": [
+            [
+              "best"
+            ]
+          ],
+          "why": "«Good, better, best»."
+        },
+        {
+          "text": "My street is ___ (far) from the beach than yours.",
+          "answers": [
+            [
+              "farther",
+              "further"
+            ]
+          ],
+          "why": "Las dos formas son correctas."
+        }
+      ],
+      "grammar": "superlativos"
+    },
+    {
+      "type": "ordenar",
+      "title": "Compara",
+      "about": "Practicas el orden al comparar.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Mi ciudad es más pequeña que la tuya.",
+          "answer": [
+            "My city",
+            "is",
+            "smaller",
+            "than",
+            "yours"
+          ],
+          "end": ".",
+          "extra": [
+            "more"
+          ],
+          "why": "«Smaller» ya es «más pequeño»: sobra «more»."
+        },
+        {
+          "hint": "Es el restaurante más caro de la ciudad.",
+          "answer": [
+            "It's",
+            "the",
+            "most expensive",
+            "restaurant",
+            "in the city"
+          ],
+          "end": ".",
+          "extra": [
+            "of"
+          ],
+          "why": "Detrás de un superlativo, los lugares van con «in»."
+        },
+        {
+          "hint": "El metro no es tan lento como el autobús.",
+          "answer": [
+            "The underground",
+            "isn't",
+            "as slow as",
+            "the bus"
+          ],
+          "end": ".",
+          "extra": [
+            "than"
+          ],
+          "why": "«Not as… as» es «no tan… como»."
+        },
+        {
+          "hint": "¿Cuál es más barato, el tren o el avión?",
+          "answer": [
+            "Which",
+            "is",
+            "cheaper,",
+            "the train",
+            "or the plane"
+          ],
+          "end": "?",
+          "extra": [
+            "cheapest"
+          ],
+          "why": "Entre dos cosas se usa el comparativo."
+        }
+      ],
+      "grammar": "superlativos"
+    },
+    {
+      "type": "comprender",
+      "title": "¿Dónde me quedo?",
+      "about": "Practicas a comparar opciones en un texto.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "I'm spending a month in Scotland and I can't decide between Edinburgh and Glasgow. Edinburgh is prettier, and it has the castle and the hills. But Glasgow is bigger and cheaper: a room costs £150 less a month. People say Glasgow has the best live music and the friendliest people. Edinburgh is closer to the sea, but the water is freezing in both places! I think I'll choose Glasgow. I can visit Edinburgh by train in fifty minutes.",
+      "items": [
+        {
+          "question": "Which city is prettier, for the writer?",
+          "options": [
+            "Glasgow",
+            "Edinburgh",
+            "They are the same"
+          ],
+          "answer": "Edinburgh",
+          "why": "«Edinburgh is prettier»."
+        },
+        {
+          "question": "Why is Glasgow cheaper?",
+          "options": [
+            "The food costs less.",
+            "The rooms cost less.",
+            "The trains cost less."
+          ],
+          "answer": "The rooms cost less.",
+          "why": "«A room costs £150 less a month»."
+        },
+        {
+          "question": "What do people say about Glasgow?",
+          "options": [
+            "It is quieter.",
+            "It has the best live music.",
+            "It has a better castle."
+          ],
+          "answer": "It has the best live music.",
+          "why": "«The best live music and the friendliest people»."
+        },
+        {
+          "question": "What does the writer decide?",
+          "options": [
+            "To live by the sea",
+            "To stay in Edinburgh",
+            "To stay in Glasgow"
+          ],
+          "answer": "To stay in Glasgow",
+          "why": "«I think I'll choose Glasgow»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "¿Más o menos?",
+      "about": "Practicas el oído con comparaciones.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "This street is safer at night.",
+          "why": "La -er final suena muy floja."
+        },
+        {
+          "text": "It's the most beautiful beach in Spain.",
+          "why": "La t de «most» se pierde delante de la b."
+        },
+        {
+          "text": "My flat is not as big as yours.",
+          "why": "Los dos «as» casi no se oyen."
+        },
+        {
+          "text": "Living in a village is much cheaper.",
+          "why": "«Much» delante de un comparativo es «mucho»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Campo o ciudad?",
+      "about": "Practicas a dar tu opinión comparando.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Do you prefer the city or the country?"
+        },
+        {
+          "you": "I prefer the country because it is quieter.",
+          "ask": "Di que prefieres el campo porque es más tranquilo.",
+          "must": [
+            "prefer",
+            "quieter"
+          ]
+        },
+        {
+          "app": "But isn't it boring?"
+        },
+        {
+          "you": "No, it's more relaxing than the city.",
+          "ask": "Di que no, que es más relajante que la ciudad.",
+          "must": [
+            "more relaxing",
+            "than"
+          ]
+        },
+        {
+          "app": "What's the best thing about it?"
+        },
+        {
+          "you": "The best thing is the food.",
+          "ask": "Di que lo mejor es la comida.",
+          "must": [
+            "best",
+            "food"
+          ]
+        },
+        {
+          "app": "And the worst thing?"
+        },
+        {
+          "you": "The bus is not as good as in the city.",
+          "ask": "Di que el autobús no es tan bueno como en la ciudad.",
+          "must": [
+            "not as good as"
+          ]
+        }
+      ],
+      "grammar": "comparativos"
+    }
+  ]
+}

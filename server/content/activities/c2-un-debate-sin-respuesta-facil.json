@@ -1,0 +1,571 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Un debate sin respuesta fácil",
+  "subtitle": "Defender, conceder y dudar con elegancia",
+  "description": "Doce ejercicios sobre un dilema ético, con condicionales cultos y un vocabulario preciso.",
+  "level": "C2",
+  "language": "en",
+  "color": "grafito",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Precisión moral",
+      "about": "Practicas vocabulario para hablar de ética.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "acting against your own words",
+          "hypocrisy"
+        ],
+        [
+          "choosing the less harmful of two bad options",
+          "the lesser evil"
+        ],
+        [
+          "a rule that sets an example for later cases",
+          "precedent"
+        ],
+        [
+          "treating people differently without good reason",
+          "discrimination"
+        ],
+        [
+          "giving help without expecting anything",
+          "altruism"
+        ],
+        [
+          "the duty to answer for what you do",
+          "accountability"
+        ]
+      ],
+      "why": "«Accountability» no tiene una traducción única: es responder de los propios actos."
+    },
+    {
+      "type": "clasificar",
+      "title": "¿Cómo argumenta?",
+      "about": "Practicas a reconocer el tipo de argumento.",
+      "instruction": "Escucha cada una y ponla en su grupo.",
+      "groups": {
+        "Por las consecuencias": [
+          "More lives would be saved",
+          "It would do more harm than good"
+        ],
+        "Por los principios": [
+          "It is wrong, whatever the outcome",
+          "A promise is a promise"
+        ],
+        "Por la autoridad": [
+          "Every expert agrees",
+          "The law is clear on this"
+        ]
+      },
+      "speak": true,
+      "why": "Dos personas pueden coincidir en la conclusión y no en la razón."
+    },
+    {
+      "type": "elegir",
+      "title": "Condicionales sin «if»",
+      "about": "Practicas otras formas de plantear una hipótesis.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "___ the vaccine been available, thousands would have lived.",
+          "options": [
+            "Were",
+            "Had",
+            "If"
+          ],
+          "answer": "Had",
+          "why": "«Had the vaccine been» es «if the vaccine had been»."
+        },
+        {
+          "text": "___ you change your mind, let me know.",
+          "options": [
+            "Had",
+            "Would",
+            "Should"
+          ],
+          "answer": "Should",
+          "why": "«Should you change» es «por si cambias»."
+        },
+        {
+          "text": "But ___ her warning, we would have drowned.",
+          "options": [
+            "of",
+            "for",
+            "to"
+          ],
+          "answer": "for",
+          "why": "«But for» es «de no ser por»."
+        },
+        {
+          "text": "Lie once, ___ nobody will trust you again.",
+          "options": [
+            "or",
+            "and",
+            "unless"
+          ],
+          "answer": "and",
+          "why": "Una orden y «and» equivalen a un condicional."
+        },
+        {
+          "text": "I will support it, ___ reluctantly.",
+          "options": [
+            "albeit",
+            "notwithstanding",
+            "despite"
+          ],
+          "answer": "albeit",
+          "why": "«Albeit» es «aunque», y va delante de un adverbio."
+        }
+      ],
+      "grammar": "condicional-invertido"
+    },
+    {
+      "type": "huecos",
+      "title": "Una sola palabra",
+      "about": "Practicas las palabras que sostienen un argumento.",
+      "instruction": "Escribe una sola palabra en cada hueco.",
+      "items": [
+        {
+          "text": "Were it ___ be proved false, I would withdraw my claim.",
+          "answers": [
+            [
+              "to"
+            ]
+          ],
+          "why": "«Were it to be» es una hipótesis remota."
+        },
+        {
+          "text": "There is no question ___ to who is responsible.",
+          "answers": [
+            [
+              "as"
+            ]
+          ],
+          "why": "«As to» es «en cuanto a»."
+        },
+        {
+          "text": "It is one thing to forgive, and quite ___ to forget.",
+          "answers": [
+            [
+              "another"
+            ]
+          ],
+          "why": "«One thing… another»: no es lo mismo."
+        },
+        {
+          "text": "The end does not justify the ___.",
+          "answers": [
+            [
+              "means"
+            ]
+          ],
+          "why": "«El fin no justifica los medios»."
+        },
+        {
+          "text": "For all ___ faults, the system works.",
+          "answers": [
+            [
+              "its",
+              "the"
+            ]
+          ],
+          "why": "«For all its faults» es «a pesar de sus defectos»."
+        }
+      ],
+      "grammar": "condicional-invertido"
+    },
+    {
+      "type": "huecos",
+      "title": "Transforma la palabra",
+      "about": "Practicas a formar palabras a partir de otra.",
+      "instruction": "Escribe en cada hueco la palabra que se forma con la que va entre paréntesis.",
+      "items": [
+        {
+          "text": "The distinction is morally ___ (defend).",
+          "answers": [
+            [
+              "indefensible",
+              "defensible"
+            ]
+          ],
+          "why": "Las dos caben; cambian por completo la postura."
+        },
+        {
+          "text": "He acted out of pure ___ (selfish).",
+          "answers": [
+            [
+              "selfishness"
+            ]
+          ],
+          "why": "De adjetivo a nombre: -ness."
+        },
+        {
+          "text": "Her position is entirely ___ (consist): she says one thing and does another.",
+          "answers": [
+            [
+              "inconsistent"
+            ]
+          ],
+          "why": "Los dos puntos aclaran que se contradice."
+        },
+        {
+          "text": "It raises an ___ (comfort) question.",
+          "answers": [
+            [
+              "uncomfortable"
+            ]
+          ],
+          "why": "«Incómoda»: con un-."
+        },
+        {
+          "text": "The two aims are not mutually ___ (exclude).",
+          "answers": [
+            [
+              "exclusive"
+            ]
+          ],
+          "why": "«Mutually exclusive» es «incompatibles»."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "El bote",
+      "about": "Practicas a seguir un razonamiento sutil.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Philosophers are fond of lifeboats. There are ten of you and food for eight; what do you do? Students debate the matter hotly, and most arrive at an answer before lunch.\n\nI once put the question to a man who had actually spent nine days in a lifeboat. He considered it with great courtesy. 'The trouble,' he said, 'is that nobody tells you it's food for eight.' You do not know how long you will be there. You do not know who will turn out to be useful, or whether it will rain. What you do know, he said, is everybody's name.\n\nI do not offer this as a refutation. Clean examples have their uses, as clean laboratories do. But I have grown wary of dilemmas from which all the uncertainty has been removed, for it seems to me that the uncertainty is where the ethics happens. They shared the food equally, incidentally. It was, by any calculation, the wrong decision. All ten of them lived.",
+      "items": [
+        {
+          "question": "What is the writer's attitude to the students?",
+          "options": [
+            "Gently ironic",
+            "Admiring",
+            "Hostile"
+          ],
+          "answer": "Gently ironic",
+          "why": "Resuelven un drama así «before lunch»."
+        },
+        {
+          "question": "What is the survivor's main objection?",
+          "options": [
+            "Food was never a problem.",
+            "Real situations lack that certainty.",
+            "The question is offensive."
+          ],
+          "answer": "Real situations lack that certainty.",
+          "why": "«Nobody tells you it's food for eight»."
+        },
+        {
+          "question": "What does the detail about names suggest?",
+          "options": [
+            "He had a good memory.",
+            "The others were real people to him.",
+            "They were old friends."
+          ],
+          "answer": "The others were real people to him.",
+          "why": "No eran números, sino personas concretas."
+        },
+        {
+          "question": "Why does the writer mention that all ten lived?",
+          "options": [
+            "To show that the man lied",
+            "To prove that sharing always works",
+            "To question the value of calculation"
+          ],
+          "answer": "To question the value of calculation",
+          "why": "El cálculo la daba por mala decisión, y salió bien."
+        }
+      ]
+    },
+    {
+      "type": "comprender",
+      "title": "En la tertulia",
+      "about": "Practicas a seguir una postura llena de matices.",
+      "instruction": "Escucha el texto y contesta. Al terminar podrás leerlo.",
+      "text": "I find myself in the awkward position of agreeing with both of you. Yes, a doctor should tell the truth. And yes, there are truths that can wait until the morning. What I can't accept is the idea that kindness and honesty are opposites, as if one had to be paid for with the other. My own mother asked her doctor a direct question and got a direct answer. He was holding her hand at the time. Had he done only one of those things, I doubt we would still be talking about him.",
+      "listen": true,
+      "items": [
+        {
+          "question": "What is the speaker's position?",
+          "options": [
+            "Doctors should always wait.",
+            "Patients should not ask.",
+            "Honesty and kindness can go together."
+          ],
+          "answer": "Honesty and kindness can go together.",
+          "why": "Rechaza que sean «opposites»."
+        },
+        {
+          "question": "Why does the speaker mention the doctor's hand?",
+          "options": [
+            "To show he was honest and kind at once",
+            "To show he was nervous",
+            "To criticise his manners"
+          ],
+          "answer": "To show he was honest and kind at once",
+          "why": "Dijo la verdad y le daba la mano."
+        },
+        {
+          "question": "What does the last sentence imply?",
+          "options": [
+            "He is remembered for doing both.",
+            "He talked too much.",
+            "The family complained about him."
+          ],
+          "answer": "He is remembered for doing both.",
+          "why": "Si solo hubiera hecho una, ya no hablarían de él."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Dudas razonables",
+      "about": "Practicas el oído con frases de un debate.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "Were that the case, I would be the first to object.",
+          "why": "«Were that the case» es «if that were the case»."
+        },
+        {
+          "text": "It hinges on what we mean by fair.",
+          "why": "«Hinge on» es «depender de»."
+        },
+        {
+          "text": "I am torn between the two arguments.",
+          "why": "«Torn» es «dividido», sin saber qué elegir."
+        },
+        {
+          "text": "That is a slippery slope if ever there was one.",
+          "why": "«Slippery slope» es un argumento que lleva, paso a paso, a algo peor."
+        }
+      ]
+    },
+    {
+      "type": "corregir",
+      "title": "Fallos de razonamiento",
+      "about": "Practicas errores sutiles en frases formales.",
+      "instruction": "Toca lo que está mal en cada frase y escríbelo bien.",
+      "items": [
+        {
+          "text": "Had I would known, I would have spoken.",
+          "wrong": "I would known",
+          "answers": [
+            "I known"
+          ],
+          "why": "«Had I known» ya es la condición completa."
+        },
+        {
+          "text": "The data does not proof anything.",
+          "wrong": "proof",
+          "answers": [
+            "prove"
+          ],
+          "why": "«Proof» es el nombre; el verbo es «prove»."
+        },
+        {
+          "text": "His argument is based in a false idea.",
+          "wrong": "in",
+          "answers": [
+            "on",
+            "upon"
+          ],
+          "why": "«Based on»."
+        },
+        {
+          "text": "No one of the solutions is perfect.",
+          "wrong": "No one",
+          "answers": [
+            "None"
+          ],
+          "why": "Delante de «of» se usa «none»."
+        }
+      ],
+      "grammar": "condicional-invertido"
+    },
+    {
+      "type": "transformar",
+      "title": "Hipótesis cultas",
+      "about": "Practicas condicionales sin «if».",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "If the judge had known, she would have stopped the trial.",
+          "key": "HAD",
+          "words": [
+            3,
+            4
+          ],
+          "text": "___, she would have stopped the trial.",
+          "answers": [
+            "Had the judge known",
+            "Had she known"
+          ]
+        },
+        {
+          "from": "Without your advice, I would have accepted.",
+          "key": "FOR",
+          "words": [
+            3,
+            7
+          ],
+          "text": "___ advice, I would have accepted.",
+          "answers": [
+            "But for your",
+            "Had it not been for your",
+            "If it hadn't been for your",
+            "If it had not been for your"
+          ]
+        },
+        {
+          "from": "If anyone objects, we'll vote again.",
+          "key": "SHOULD",
+          "words": [
+            2,
+            2
+          ],
+          "text": "___ object, we'll vote again.",
+          "answers": [
+            "Should anyone"
+          ]
+        },
+        {
+          "from": "If I told you the truth, would you believe me?",
+          "key": "WERE",
+          "words": [
+            4,
+            4
+          ],
+          "text": "___ you the truth, would you believe me?",
+          "answers": [
+            "Were I to tell"
+          ],
+          "why": "«Were I to tell» lo presenta como algo remoto."
+        }
+      ],
+      "grammar": "condicional-invertido"
+    },
+    {
+      "type": "transformar",
+      "title": "Sopesar",
+      "about": "Practicas expresiones para valorar un argumento.",
+      "instruction": "Completa la segunda frase con la palabra dada, sin cambiarla.",
+      "items": [
+        {
+          "from": "We must consider the benefits and the risks.",
+          "key": "WEIGH",
+          "words": [
+            4,
+            5
+          ],
+          "text": "We must ___ the risks.",
+          "answers": [
+            "weigh the benefits against",
+            "weigh up the benefits and",
+            "weigh the benefits and",
+            "weigh up the benefits against"
+          ],
+          "why": "«Weigh» es sopesar."
+        },
+        {
+          "from": "I'm playing the opposite role just to test the argument.",
+          "key": "ADVOCATE",
+          "words": [
+            2,
+            3
+          ],
+          "text": "I'm just playing ___.",
+          "answers": [
+            "devil's advocate",
+            "the devil's advocate"
+          ],
+          "why": "El abogado del diablo."
+        },
+        {
+          "from": "Some of what he says is true.",
+          "key": "ELEMENT",
+          "words": [
+            4,
+            4
+          ],
+          "text": "There is ___ in what he says.",
+          "answers": [
+            "an element of truth",
+            "some element of truth"
+          ]
+        },
+        {
+          "from": "I can't decide what I think about it.",
+          "key": "MINDS",
+          "words": [
+            3,
+            3
+          ],
+          "text": "I'm ___ about it.",
+          "answers": [
+            "in two minds",
+            "of two minds"
+          ],
+          "why": "«Be in two minds» es estar indeciso."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Sin respuesta fácil",
+      "about": "Practicas a matizar tu postura en voz alta.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Would you ever lie to protect a friend?"
+        },
+        {
+          "you": "Were it a matter of life and death, I would.",
+          "ask": "Di que lo harías si fuera cuestión de vida o muerte. Empieza con «Were it…».",
+          "must": [
+            "were it",
+            "life and death"
+          ]
+        },
+        {
+          "app": "But a lie is a lie, surely?"
+        },
+        {
+          "you": "Granted, but not all lies are equally harmful.",
+          "ask": "Concédelo y añade que no todas las mentiras hacen el mismo daño. Empieza con «Granted».",
+          "must": [
+            "granted",
+            "equally harmful"
+          ]
+        },
+        {
+          "app": "And who decides which ones are harmless?"
+        },
+        {
+          "you": "That is precisely where I'm in two minds.",
+          "ask": "Di que es precisamente ahí donde dudas. Usa «in two minds».",
+          "must": [
+            "precisely",
+            "in two minds"
+          ]
+        },
+        {
+          "app": "So you have no answer."
+        },
+        {
+          "you": "I'd rather have an honest doubt than an easy answer.",
+          "ask": "Di que prefieres una duda sincera a una respuesta fácil. Usa «rather».",
+          "must": [
+            "rather",
+            "honest doubt",
+            "easy answer"
+          ]
+        }
+      ],
+      "grammar": "condicional-invertido"
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "Planes para las vacaciones",
+  "subtitle": "Contar lo que vas a hacer y decidir sobre la marcha",
+  "description": "Ocho ejercicios para hablar de planes, predicciones y decisiones con «going to» y «will».",
+  "level": "A2",
+  "language": "en",
+  "color": "naranja",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Prepararse para el viaje",
+      "about": "Practicas lo que se hace antes de viajar.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "book",
+          "a room"
+        ],
+        [
+          "pack",
+          "your suitcase"
+        ],
+        [
+          "change",
+          "some money"
+        ],
+        [
+          "renew",
+          "your passport"
+        ],
+        [
+          "check in",
+          "for the flight"
+        ]
+      ],
+      "why": "«Pack» es hacer la maleta, y «unpack», deshacerla."
+    },
+    {
+      "type": "elegir",
+      "title": "Will o going to",
+      "about": "Practicas a elegir entre un plan y una decisión del momento.",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "The phone's ringing. ___ it!",
+          "options": [
+            "I'll get",
+            "I'm going to get",
+            "I get"
+          ],
+          "answer": "I'll get",
+          "why": "Lo decides en ese momento: «will»."
+        },
+        {
+          "text": "___ Greece in July. The tickets are on the fridge.",
+          "options": [
+            "We will visit",
+            "We're going to visit",
+            "We visit"
+          ],
+          "answer": "We're going to visit",
+          "why": "Los billetes ya están comprados: es un plan."
+        },
+        {
+          "text": "Look at those clouds! ___.",
+          "options": [
+            "It rains",
+            "It will be rain",
+            "It's going to rain"
+          ],
+          "answer": "It's going to rain",
+          "why": "Se ve venir: «going to»."
+        },
+        {
+          "text": "I think you ___ the food there.",
+          "options": [
+            "'re loving",
+            "'ll love",
+            "love going"
+          ],
+          "answer": "'ll love",
+          "why": "Lo que crees que pasará, con «I think»: «will»."
+        },
+        {
+          "text": "Don't worry, I ___ anyone.",
+          "options": [
+            "not tell",
+            "don't going to tell",
+            "won't tell"
+          ],
+          "answer": "won't tell",
+          "why": "Una promesa: «won't»."
+        }
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "type": "huecos",
+      "title": "Un correo desde la agencia",
+      "about": "Practicas a completar un mensaje sobre un viaje.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "We're ___ to spend a week in Wales. On the first ___ we'll stay in a small hotel ___ the sea. If the weather is good, we'll ___ up Mount Snowdon. I'm really ___ forward to it!",
+          "answers": [
+            "going",
+            "night",
+            "by",
+            "walk",
+            "looking"
+          ],
+          "why": "«Look forward to» es tener muchas ganas de algo."
+        }
+      ],
+      "bank": [
+        "going",
+        "night",
+        "by",
+        "walk",
+        "looking"
+      ],
+      "extra": [
+        "will",
+        "swimming"
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "type": "huecos",
+      "title": "El verbo de los planes",
+      "about": "Practicas a escribir el futuro.",
+      "instruction": "Escribe las palabras entre paréntesis en la forma correcta para hablar del futuro.",
+      "items": [
+        {
+          "text": "They ___ (going to / stay) with friends in Paris.",
+          "answers": [
+            [
+              "are going to stay",
+              "'re going to stay",
+              "are staying",
+              "'re staying"
+            ]
+          ],
+          "why": "Un plan se dice con «going to» o con el present continuous."
+        },
+        {
+          "text": "I'm sure it ___ (be) sunny tomorrow.",
+          "answers": [
+            [
+              "will be",
+              "'s going to be",
+              "is going to be"
+            ]
+          ],
+          "why": "Una predicción admite las dos formas."
+        },
+        {
+          "text": "___ you ___ (going to / rent) a car?",
+          "answers": [
+            "Are",
+            "going to rent"
+          ],
+          "why": "En la pregunta, «are» va delante de «you»."
+        },
+        {
+          "text": "She ___ (not / going to / fly) because she's afraid of planes.",
+          "answers": [
+            [
+              "isn't going to fly",
+              "'s not going to fly",
+              "isn't flying"
+            ]
+          ],
+          "why": "«Not» va detrás de «is»."
+        }
+      ],
+      "grammar": "going-to"
+    },
+    {
+      "type": "ordenar",
+      "title": "Habla de tus planes",
+      "about": "Practicas el orden de las palabras en futuro.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "¿Qué vas a hacer este verano?",
+          "answer": [
+            "What",
+            "are",
+            "you",
+            "going to do",
+            "this summer"
+          ],
+          "end": "?",
+          "extra": [
+            "will"
+          ],
+          "why": "Un plan: «are you going to»."
+        },
+        {
+          "hint": "Probablemente nos quedaremos en casa.",
+          "answer": [
+            "We'll",
+            "probably",
+            "stay",
+            "at home"
+          ],
+          "end": ".",
+          "extra": [
+            "going"
+          ],
+          "why": "«Probably» va detrás de «will»."
+        },
+        {
+          "hint": "Creo que no hará frío.",
+          "answer": [
+            "I",
+            "don't think",
+            "it",
+            "will be",
+            "cold"
+          ],
+          "end": ".",
+          "extra": [
+            "won't"
+          ],
+          "why": "En inglés se niega «think»: «I don't think it will»."
+        },
+        {
+          "hint": "¿Me ayudarás con las maletas?",
+          "answer": [
+            "Will",
+            "you",
+            "help",
+            "me",
+            "with the bags"
+          ],
+          "end": "?",
+          "extra": [
+            "going"
+          ],
+          "why": "«Will you…?» sirve para pedir ayuda."
+        }
+      ],
+      "grammar": "will"
+    },
+    {
+      "type": "comprender",
+      "title": "El viaje de Marco y Julia",
+      "about": "Practicas a entender planes escritos.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Hi everyone! We've got news. In September we're going to cycle across Ireland! We're going to start in Dublin and finish in Galway. It's about 300 kilometres, so we'll need six days. We're not going to camp because it rains a lot, so we're going to sleep in small guest houses. My brother is going to look after the cat. We'll post photos every night. Wish us luck! Julia",
+      "items": [
+        {
+          "question": "They are going to travel by car.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "«We're going to cycle»: van en bici."
+        },
+        {
+          "question": "The trip will take six days.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "True",
+          "why": "«We'll need six days»."
+        },
+        {
+          "question": "They are going to sleep in a tent.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "«We're not going to camp»."
+        },
+        {
+          "question": "Julia's brother is going with them.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "Se queda cuidando al gato."
+        },
+        {
+          "question": "Marco has a new bike.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "Not mentioned",
+          "why": "No dice nada de cómo son las bicis."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "Antes de salir",
+      "about": "Practicas el oído con frases de futuro.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "We're going to leave at six.",
+          "why": "Al hablar deprisa, «going to» suena «gonna»."
+        },
+        {
+          "text": "I'll send you a postcard.",
+          "why": "La -'ll de «I'll» casi no se oye."
+        },
+        {
+          "text": "It won't take long.",
+          "why": "«Won't» es «will not»; no lo confundas con «want»."
+        },
+        {
+          "text": "Are you going to take a coat?",
+          "why": "La voz sube al final de la pregunta."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "¿Qué haces este verano?",
+      "about": "Practicas a contar tus planes.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Have you got any plans for the summer?"
+        },
+        {
+          "you": "Yes, I'm going to visit my aunt in Italy.",
+          "ask": "Di que sí, que vas a visitar a tu tía en Italia.",
+          "must": [
+            "going to visit",
+            "Italy"
+          ]
+        },
+        {
+          "app": "How lovely! How long are you going to stay?"
+        },
+        {
+          "you": "I'm going to stay for two weeks.",
+          "ask": "Di que te vas a quedar dos semanas.",
+          "must": [
+            "stay",
+            "weeks"
+          ]
+        },
+        {
+          "app": "Will it be very hot?"
+        },
+        {
+          "you": "I think it will be hot.",
+          "ask": "Di que crees que hará calor.",
+          "must": [
+            "think",
+            "will be hot"
+          ]
+        },
+        {
+          "app": "I haven't got any plans yet."
+        },
+        {
+          "you": "Come with me! I'll help you with the tickets.",
+          "ask": "Dile que vaya contigo y que le ayudarás con los billetes.",
+          "must": [
+            "come with me",
+            "help you"
+          ]
+        }
+      ],
+      "grammar": "going-to"
+    }
+  ]
+}

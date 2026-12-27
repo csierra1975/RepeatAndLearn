@@ -1,0 +1,377 @@
+{
+  "formatVersion": 1,
+  "kind": "actividad",
+  "title": "En el médico",
+  "subtitle": "Decir qué te duele y entender los consejos",
+  "description": "Ocho ejercicios para explicar un síntoma, entender al médico y dar consejos con «should» y «must».",
+  "level": "A2",
+  "language": "en",
+  "color": "verde",
+  "exercises": [
+    {
+      "type": "unir",
+      "title": "Síntoma y consejo",
+      "about": "Practicas qué se aconseja en cada caso.",
+      "instruction": "Toca un elemento de la izquierda y después su pareja de la derecha.",
+      "pairs": [
+        [
+          "I've got a sore throat.",
+          "Drink something hot with honey."
+        ],
+        [
+          "I've cut my finger.",
+          "Wash it and put a plaster on it."
+        ],
+        [
+          "I've got a temperature.",
+          "Stay in bed and take this medicine."
+        ],
+        [
+          "I can't sleep at night.",
+          "Don't drink coffee in the evening."
+        ],
+        [
+          "My back hurts.",
+          "Don't lift heavy things."
+        ]
+      ],
+      "why": "«I've got a temperature» es «tengo fiebre»."
+    },
+    {
+      "type": "elegir",
+      "title": "Consejo u obligación",
+      "about": "Practicas la diferencia entre «should», «must» y «have to».",
+      "instruction": "Elige la opción que completa cada frase.",
+      "items": [
+        {
+          "text": "You look tired. You ___ go to bed earlier.",
+          "options": [
+            "must to",
+            "should",
+            "have"
+          ],
+          "answer": "should",
+          "why": "Un consejo: «should»."
+        },
+        {
+          "text": "You ___ drive after taking these pills. It's dangerous!",
+          "options": [
+            "shouldn't to",
+            "don't have to",
+            "mustn't"
+          ],
+          "answer": "mustn't",
+          "why": "Está prohibido: «mustn't»."
+        },
+        {
+          "text": "You ___ come back next week. You're fine now.",
+          "options": [
+            "mustn't",
+            "don't have to",
+            "shouldn't to"
+          ],
+          "answer": "don't have to",
+          "why": "No hace falta: «don't have to»."
+        },
+        {
+          "text": "My sister ___ take a tablet every day.",
+          "options": [
+            "have to",
+            "has to",
+            "must to"
+          ],
+          "answer": "has to",
+          "why": "Con «she»: «has to»."
+        },
+        {
+          "text": "___ I stay at home, doctor?",
+          "options": [
+            "Should",
+            "Do",
+            "Have"
+          ],
+          "answer": "Should",
+          "why": "Para pedir consejo, «should» va primero."
+        }
+      ],
+      "grammar": "must-have-to"
+    },
+    {
+      "type": "huecos",
+      "title": "Una nota del médico",
+      "about": "Practicas a entender instrucciones médicas.",
+      "instruction": "Pon cada una en su hueco. Sobran dos.",
+      "items": [
+        {
+          "text": "Take one tablet ___ a day, after meals. You should ___ a lot of water. You mustn't drink ___. If you don't ___ better on Friday, ___ the surgery again.",
+          "answers": [
+            "twice",
+            "drink",
+            "alcohol",
+            "feel",
+            "call"
+          ],
+          "why": "«Twice a day» es «dos veces al día»."
+        }
+      ],
+      "bank": [
+        "twice",
+        "drink",
+        "alcohol",
+        "feel",
+        "call"
+      ],
+      "extra": [
+        "two",
+        "hurt"
+      ],
+      "grammar": "should"
+    },
+    {
+      "type": "huecos",
+      "title": "Completa el consejo",
+      "about": "Practicas las formas de «should», «must» y «have to».",
+      "instruction": "Escribe las palabras entre paréntesis en la forma correcta.",
+      "items": [
+        {
+          "text": "You ___ (should / not / eat) so much salt.",
+          "answers": [
+            [
+              "shouldn't eat"
+            ]
+          ],
+          "why": "Detrás de «shouldn't», el verbo va sin «to»."
+        },
+        {
+          "text": "He ___ (have to / wear) glasses to read.",
+          "answers": [
+            [
+              "has to wear"
+            ]
+          ],
+          "why": "Con «he»: «has to»."
+        },
+        {
+          "text": "___ I ___ (have to / pay) for the visit?",
+          "answers": [
+            "Do",
+            "have to pay"
+          ],
+          "why": "La pregunta con «have to» lleva «do»."
+        },
+        {
+          "text": "You ___ (must / not / touch) your eyes.",
+          "answers": [
+            [
+              "mustn't touch"
+            ]
+          ],
+          "why": "«Mustn't» es una prohibición."
+        }
+      ],
+      "grammar": "must-have-to"
+    },
+    {
+      "type": "ordenar",
+      "title": "En la consulta",
+      "about": "Practicas frases útiles en el médico.",
+      "instruction": "Toca las palabras en orden para formar la frase. Sobra una en cada una.",
+      "items": [
+        {
+          "hint": "Me duele la cabeza desde ayer.",
+          "answer": [
+            "My head",
+            "has hurt",
+            "since",
+            "yesterday"
+          ],
+          "end": ".",
+          "extra": [
+            "for"
+          ],
+          "why": "«Since» va con el momento en que empezó."
+        },
+        {
+          "hint": "¿Cuántas veces al día debería tomarlo?",
+          "answer": [
+            "How many times",
+            "a day",
+            "should",
+            "I",
+            "take it"
+          ],
+          "end": "?",
+          "extra": [
+            "do"
+          ],
+          "why": "Con «should» no hace falta «do»."
+        },
+        {
+          "hint": "No tienes que quedarte en la cama.",
+          "answer": [
+            "You",
+            "don't",
+            "have to",
+            "stay",
+            "in bed"
+          ],
+          "end": ".",
+          "extra": [
+            "mustn't"
+          ],
+          "why": "«Don't have to» es «no hace falta»."
+        },
+        {
+          "hint": "Deberías hacer más ejercicio.",
+          "answer": [
+            "You",
+            "should",
+            "do",
+            "more exercise"
+          ],
+          "end": ".",
+          "extra": [
+            "make"
+          ],
+          "why": "El ejercicio se «hace» con «do»."
+        }
+      ],
+      "grammar": "should"
+    },
+    {
+      "type": "comprender",
+      "title": "Consejos para dormir",
+      "about": "Practicas a entender un texto con recomendaciones.",
+      "instruction": "Lee el texto y contesta.",
+      "text": "Can't sleep? You are not alone. First, go to bed at the same time every night, even at weekends. You shouldn't look at your phone in bed, because the light wakes up your brain. Your bedroom should be dark and not too warm. Have a light dinner, and don't do sport late in the evening. If you are awake for more than twenty minutes, get up, read a book in another room and go back when you feel tired. And if the problem continues for a month, you should see a doctor.",
+      "items": [
+        {
+          "question": "You should go to bed later at weekends.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "«At the same time every night, even at weekends»."
+        },
+        {
+          "question": "Phones are bad in bed because of the light.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "True",
+          "why": "«The light wakes up your brain»."
+        },
+        {
+          "question": "A warm bath helps you sleep.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "Not mentioned",
+          "why": "El texto no habla de baños."
+        },
+        {
+          "question": "If you can't sleep, you should stay in bed.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "False",
+          "why": "Hay que levantarse tras veinte minutos."
+        },
+        {
+          "question": "You should see a doctor after a month of problems.",
+          "options": [
+            "True",
+            "False",
+            "Not mentioned"
+          ],
+          "answer": "True",
+          "why": "«If the problem continues for a month»."
+        }
+      ]
+    },
+    {
+      "type": "dictado",
+      "title": "¿Qué te pasa?",
+      "about": "Practicas el oído con frases del médico.",
+      "instruction": "Escucha la frase y escríbela. Puedes oírla las veces que quieras.",
+      "items": [
+        {
+          "text": "I've got a terrible headache.",
+          "why": "«Headache» acaba en k: «hedeik»."
+        },
+        {
+          "text": "How long have you felt like this?",
+          "why": "Es la pregunta típica del médico."
+        },
+        {
+          "text": "You should rest for a few days.",
+          "why": "La l de «should» no suena."
+        },
+        {
+          "text": "Take this medicine before breakfast.",
+          "why": "«Medicine» se dice casi en dos sílabas: «medsin»."
+        }
+      ]
+    },
+    {
+      "type": "hablar",
+      "title": "Doctor, me duele…",
+      "about": "Practicas a hablar con el médico.",
+      "instruction": "Escucha lo que te dicen y contesta en inglés, en voz alta.",
+      "turns": [
+        {
+          "app": "Good morning. What's the matter?"
+        },
+        {
+          "you": "I've got a stomach ache.",
+          "ask": "Di que te duele el estómago.",
+          "must": [
+            "stomach"
+          ]
+        },
+        {
+          "app": "When did it start?"
+        },
+        {
+          "you": "It started last night after dinner.",
+          "ask": "Di que empezó anoche, después de cenar.",
+          "must": [
+            "last night",
+            "dinner"
+          ]
+        },
+        {
+          "app": "I see. You should only eat rice today, and drink a lot of water."
+        },
+        {
+          "you": "Do I have to take any medicine?",
+          "ask": "Pregunta si tienes que tomar alguna medicina.",
+          "must": [
+            "have to",
+            "medicine"
+          ]
+        },
+        {
+          "app": "No, you don't. Just rest."
+        },
+        {
+          "you": "Should I come back tomorrow?",
+          "ask": "Pregunta si deberías volver mañana.",
+          "must": [
+            "should I",
+            "tomorrow"
+          ]
+        }
+      ],
+      "grammar": "should"
+    }
+  ]
+}
