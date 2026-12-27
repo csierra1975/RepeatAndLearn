@@ -5,8 +5,8 @@ import { catchError, firstValueFrom, throwError } from 'rxjs';
 import type { Target } from './grammar-api';
 import { Look, applyLook } from './look';
 import type { PdfStyle } from './pdf/styles';
-
 import type { QuotaKind } from './quotas';
+
 export type Level = 'principiante' | 'medio' | 'avanzado';
 export const LEVELS: Level[] = ['principiante', 'medio', 'avanzado'];
 export const PAGE_SIZES = [10, 25, 50];
