@@ -201,6 +201,6 @@ textarea.code { font: 0.875rem/1.5 ui-monospace, 'DejaVu Sans Mono', Menlo, Cons
   .exlist.results { grid-template-columns: minmax(0, 1fr); }
   .exlist.editing li { flex-wrap: wrap; }
   .exlist.editing div { flex-basis: 60%; }
-  .tools { flex: 1 0 100%; justify-content: flex-end; }
+  .exlist.editing .tools { flex: 1 0 100%; justify-content: flex-end; }
   .total-head .percent { font-size: 2.75rem; }
 }
