@@ -54,7 +54,7 @@ export function studyTimeRoutes(app: FastifyInstance, db: Db) {
           `INSERT INTO study_time AS s (user_id, day, lang, kind, item, seconds)
            SELECT u.id, $2::date, coalesce(a.language, l.target_language, u.learn_language), $3::text, $4::text, $5::int
            FROM users u LEFT JOIN learnings l ON l.id = u.learning_id
-           LEFT JOIN activities a ON $3::text = 'actividades' AND a.user_id = u.id AND a.id::text = $4::text
+           LEFT JOIN activities a ON $3::text = 'actividades' AND (a.user_id = u.id OR shared_activity(u.id, a.id)) AND a.id::text = $4::text
            WHERE u.id = $1
            ON CONFLICT (user_id, day, lang, kind, item) DO UPDATE SET seconds = least(86400, s.seconds + excluded.seconds)`,
           [request.userId, day, kind, item, seconds],
@@ -107,7 +107,13 @@ export function studyTimeRoutes(app: FastifyInstance, db: Db) {
              ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
            FROM books WHERE owner_id = $1
            UNION ALL SELECT id, title, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
-           UNION ALL SELECT id, title, NULL::int FROM books WHERE owner_id <> $1 AND shared_book($1, id)
+           -- Those of a group keep the number their owner sees.
+           UNION ALL SELECT id, title, number FROM (
+             SELECT id, title, (row_number() OVER (
+               PARTITION BY owner_id, copied, collection
+               ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
+             FROM books WHERE owner_id <> $1
+           ) g WHERE shared_book($1, id)
          ) b ON s.kind <> 'actividades' AND b.id::text = s.item
          LEFT JOIN activities a ON s.kind = 'actividades' AND a.id::text = s.item AND (a.user_id = s.user_id OR shared_activity(s.user_id, a.id))
          WHERE s.user_id = $1 AND ($2::text IS NULL OR s.lang = $2) AND s.day BETWEEN $3 AND $4

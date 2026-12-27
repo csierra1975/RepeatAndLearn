@@ -64,7 +64,8 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
   app.get('/api/groups', async (request) => {
     const { rows: groups } = await db.query(
       `SELECT g.id, g.name, g.kind, g.language, g.owner_id = $1 AS mine, ${PEOPLE} AS people,
-         (SELECT count(*)::int FROM group_items i WHERE i.group_id = g.id) AS items
+         (SELECT count(*)::int FROM group_items i JOIN users a ON a.id = i.added_by
+           WHERE i.group_id = g.id AND (a.blocked_at IS NULL OR a.id = $1)) AS items
        FROM groups g JOIN group_members m ON m.group_id = g.id AND m.user_id = $1
        ORDER BY m.joined_at DESC, g.id`,
       [request.userId],
@@ -136,7 +137,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
                < (NOT b.closed, array_position(ARRAY['principiante', 'medio', 'avanzado'], b.level), b.created_at, b.id)) END AS number
        FROM group_items i JOIN users u ON u.id = i.added_by
        LEFT JOIN books b ON b.id = i.book_id LEFT JOIN activities a ON a.id = i.activity_id
-       WHERE i.group_id = $1 ORDER BY i.added_at DESC, i.id DESC`,
+       WHERE i.group_id = $1 AND (u.blocked_at IS NULL OR u.id = $2) ORDER BY i.added_at DESC, i.id DESC`,
       [group.id, request.userId],
     );
     return { ...group, people, invited, items: items.map((item) => ({ ...item, removable: item.mine || group.mine })) };

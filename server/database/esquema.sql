@@ -644,9 +644,11 @@ CREATE INDEX group_items_activity ON group_items (activity_id);
 -- Whether somebody can use something because it is in one of their groups.
 CREATE FUNCTION shared_book(reader uuid, book uuid) RETURNS boolean LANGUAGE sql STABLE AS $$
   SELECT EXISTS (SELECT 1 FROM group_items i JOIN group_members m ON m.group_id = i.group_id
+    JOIN users a ON a.id = i.added_by AND a.blocked_at IS NULL
     WHERE i.book_id = book AND m.user_id = reader)
 $$;
 CREATE FUNCTION shared_activity(reader uuid, activity uuid) RETURNS boolean LANGUAGE sql STABLE AS $$
   SELECT EXISTS (SELECT 1 FROM group_items i JOIN group_members m ON m.group_id = i.group_id
+    JOIN users a ON a.id = i.added_by AND a.blocked_at IS NULL
     WHERE i.activity_id = activity AND m.user_id = reader)
 $$;

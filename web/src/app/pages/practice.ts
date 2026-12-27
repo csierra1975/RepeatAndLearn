@@ -316,7 +316,7 @@ export class PracticePage implements OnInit {
       for (const lang of langs) {
         const book = this.book()!;
         // In a book of one's own, only the languages meant for all of it are completed by themselves.
-        if (lang === book.baseLanguage || (!book.standard && !book.targets.includes(lang))) continue;
+        if (lang === book.baseLanguage || (!book.standard && !book.shared && !book.targets.includes(lang))) continue;
         let status = await this.books.translation(id, lang);
         if (status.status === 'done') continue;
         status = await this.books.translate(id, lang);

@@ -2241,6 +2241,16 @@ describe('groups', () => {
     assert.equal((await call('GET', `/api/activities/${activity}/export`, ana)).status, 404);
     assert.equal((await call('GET', `/api/activities/${activity}`, eva)).status, 404);
 
+    // What a blocked account shared stops being usable by the others.
+    const block = (blocked: boolean) => db.query(`UPDATE users SET blocked_at = ${blocked ? 'now()' : 'NULL'} WHERE email = 'grupo-ana@example.com'`);
+    await block(true);
+    assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 404);
+    assert.equal((await call('GET', at, bea)).body.items.length, 1);
+    assert.equal((await call('GET', '/api/groups', bea)).body.groups[0].items, 1);
+    assert.equal((await call('GET', `/api/books/${bookId}`, ana)).status, 200);
+    await block(false);
+    assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 200);
+
     // Whoever made the group can take anything out; another person only their own.
     const items = (await call('GET', at, bea)).body.items;
     const list = items.find((item: { bookId: string | null }) => item.bookId === bookId);
