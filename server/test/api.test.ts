@@ -2145,6 +2145,15 @@ describe('study time', () => {
     );
     assert.deepEqual(mine.languages, ['en']);
     assert.deepEqual((await read(cookie, '&lang=fr')).entries, []);
+    // Removing an aprendizaje removes its time too.
+    const { rows } = await db.query(
+      `INSERT INTO learnings (user_id, base_language, target_language) SELECT id, 'es', 'fr' FROM users WHERE email = 'tiempo@example.com' RETURNING id, user_id`,
+    );
+    await db.query(`INSERT INTO study_time (user_id, day, lang, kind, seconds) VALUES ($1, $2, 'fr', 'gramatica', 9)`, [rows[0].user_id, day]);
+    assert.equal((await read(cookie, '&lang=fr')).entries.length, 1);
+    assert.equal((await call('DELETE', `/api/learnings/${rows[0].id}`, cookie)).status, 204);
+    assert.deepEqual((await read(cookie, '&lang=fr')).entries, []);
+    assert.equal((await read(cookie)).entries.length, 2);
     // Nobody else's time or titles.
     await send([{ kind: 'escuchar', item: bookId, seconds: 5 }], other);
     assert.equal((await read(other)).entries[0].title, null);

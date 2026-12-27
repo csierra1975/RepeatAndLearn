@@ -65,6 +65,8 @@ export function learningRoutes(app: FastifyInstance, db: Db) {
             found.target,
           ]);
         }
+        // Time studied is kept by the language learnt.
+        await tx.query('DELETE FROM study_time WHERE user_id = $1 AND lang = $2', [request.userId, found.target]);
         await tx.query('DELETE FROM learnings WHERE id = $1', [request.params.id]);
       });
       reply.code(204);
