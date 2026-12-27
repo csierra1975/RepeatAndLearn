@@ -74,6 +74,8 @@ export const routes: Routes = [
       { path: '', title: 'Inicio · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
       { path: 'pdf/:tipo/:id', data: { footer: false, nav: false }, title: 'Exportar a PDF · RepeatAndLearn', loadComponent: () => import('./pages/pdf').then((m) => m.PdfPage) },
       { path: 'progreso', title: 'Mi progreso · RepeatAndLearn', loadComponent: () => import('./pages/my-progress').then((m) => m.MyProgressPage) },
+      { path: 'grupos', title: 'Grupos · RepeatAndLearn', loadComponent: () => import('./pages/groups').then((m) => m.GroupsPage) },
+      { path: 'grupos/:id', title: 'Grupo · RepeatAndLearn', loadComponent: () => import('./pages/group').then((m) => m.GroupPage) },
       { path: 'repaso', title: 'Repaso de hoy · RepeatAndLearn', loadComponent: () => import('./pages/review').then((m) => m.ReviewPage) },
       { path: 'libros', title: 'Biblioteca · RepeatAndLearn', loadComponent: () => import('./pages/books').then((m) => m.BooksPage) },
       { path: 'libros/:id/elegir', title: 'Elegir modo · RepeatAndLearn', loadComponent: () => import('./pages/choose').then((m) => m.ChoosePage) },

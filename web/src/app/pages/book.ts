@@ -33,11 +33,13 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
   template: `
     <div class="page">
       <nav class="row between">
+        @if (book()?.shared) { <a class="button go-back" routerLink="/grupos">Volver a grupos</a> } @else {
         <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard || book()?.asSituation ? 'situaciones' : null, idioma: session.libraryQuery(session.libraryLanguage(idioma())) }">Volver a la biblioteca</a>
+        }
         @if (book(); as current) {
           <div class="row">
             @if (!current.copied) { <a class="link" [href]="'/api/books/' + current.id + '/export'">Exportar para compartir</a> }
-            @if (!current.standard) {
+            @if (!current.standard && !current.shared) {
               <button type="button" class="link" (click)="open({ kind: 'settings' })">Nombre y ajustes</button>
               <!-- A draft has no other screen to delete it from. -->
               @if (!current.closed) { <app-book-delete [book]="current" (removed)="removed = true" /> }
@@ -53,6 +55,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
           <div>
             <span class="hint">
               @if (current.standard) { Situación, no se puede cambiar }
+              @else if (current.shared) { De {{ current.author }}, en un grupo · {{ levelName(current.level) }} · no se puede cambiar }
               @else if (current.copied) { Del market@if (current.author) { · de {{ current.author }} } · {{ levelName(current.level) }} · no se puede cambiar }
               @else { Lista de frases · {{ current.closed ? levelName(current.level) : 'borrador' }} }
             </span>
@@ -65,7 +68,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
         </div>
 
         @if (current.copied) {
-          <app-book-update [book]="current" (answered)="reloadAll()" />
+          @if (!current.shared) { <app-book-update [book]="current" (answered)="reloadAll()" /> }
           <div class="row">
             <a class="button primary" [routerLink]="['/libros', current.id, 'elegir']" [queryParams]="{ idioma: idioma() }">Practicar</a>
             @if (current.published) { <a class="button" [routerLink]="['/market', current.marketId]">Valorar o ver reseñas</a> }
@@ -74,7 +77,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
           <app-book-market [book]="current" />
         }
 
-        @if (!current.standard && current.phraseCount) {
+        @if (!current.standard && !current.shared && current.phraseCount) {
           <section class="panel stack" aria-labelledby="coverage-title">
             <h2 id="coverage-title">Frases traducidas</h2>
             @for (lang of languages(); track lang) {

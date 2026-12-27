@@ -16,7 +16,7 @@ export const VERDICT: Record<Grade, number> = { bien: 100, casi: 70, repetir: 0 
 export function ownership(db: Db) {
   async function ownBook(userId: string, bookId: string) {
     if (UUID.test(bookId)) {
-      const { rows } = await db.query('SELECT 1 FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL)', [bookId, userId]);
+      const { rows } = await db.query('SELECT 1 FROM books WHERE id = $1 AND (owner_id = $2 OR owner_id IS NULL OR shared_book($2, id))', [bookId, userId]);
       if (rows.length) return bookId;
     }
     throw new AppError(404, 'No encontramos esa lista de frases.');

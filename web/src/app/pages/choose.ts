@@ -15,6 +15,8 @@ import { Progress } from '../progress';
     <div class="page book-page">
       @if (session.course(); as course) {
         <a class="button go-back" [routerLink]="['/aprendizajes', course.id]">Volver a {{ course.title }}</a>
+      } @else if (book()?.shared) {
+        <a class="button go-back" routerLink="/grupos">Volver a grupos</a>
       } @else {
         <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: book()?.standard || book()?.asSituation ? 'situaciones' : null, idioma: session.libraryQuery(session.studiedCode()) }">Volver a la biblioteca</a>
       }
@@ -57,7 +59,7 @@ import { Progress } from '../progress';
             </a>
             @if (!current.copied) { <a class="button" [routerLink]="['/pdf/frases', current.id]" [queryParams]="query()"><app-icon [path]="icons.download" />Exportar PDF</a> }
             @if (current.copied && current.published) { <a class="button" [routerLink]="['/market', current.marketId]"><app-icon [path]="icons.market" />Reseñas</a> }
-            @if (!current.standard) { <app-book-delete [book]="current" /> }
+            @if (!current.standard && !current.shared) { <app-book-delete [book]="current" /> }
           </footer>
         </article>
       }

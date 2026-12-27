@@ -43,6 +43,7 @@ export class LegalNoticePage {
       <ul>
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
         <li><strong>Lo que escribes:</strong> tus listas de frases, actividades, aprendizajes, notas, vocabulario y favoritas.</li>
+        <li><strong>Grupos:</strong> los que creas o en los que estás, lo que compartes en ellos y los correos a los que invitas.</li>
         <li><strong>Lo del market:</strong> tu nick, las listas que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
         <li><strong>Tu progreso:</strong> los días que practicas y cuánto tiempo dedicas a cada cosa, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
         <li><strong>Tus avisos a desarrollo:</strong> mientras la aplicación está en desarrollo, lo que envíes con «Enviar aviso», con la página desde la que lo envías. Lo ven quienes administran, con tu correo.</li>
@@ -61,7 +62,7 @@ export class LegalNoticePage {
       <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
-      <p>Solo lo que tú publiques: las listas de frases que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. Tus notas, tu progreso y las listas sin publicar no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
+      <p>Solo lo que tú publiques: las listas de frases que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. En un grupo, quienes están en él ven tu nick y lo que compartes, mientras siga compartido; quien crea un grupo escribe el correo de las personas a las que invita, y solo esa persona lo ve. Tus notas, tu progreso y lo que ni publicas ni compartes no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>

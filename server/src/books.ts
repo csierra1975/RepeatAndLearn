@@ -50,6 +50,8 @@ interface Book {
   copied: boolean;
   /** One's own that is a situation and not just a list. */
   asSituation: boolean;
+  /** Somebody else's, used through a group: like a copy, it cannot be changed. */
+  shared?: boolean;
 }
 
 const BOOK_COLUMNS = `b.id, b.collection, b.title, b.description, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
@@ -76,10 +78,11 @@ const targetsSchema = {
 export async function readableBook(db: Db | Tx, userId: string, bookId: string): Promise<Book> {
   if (UUID.test(bookId)) {
     const { rows } = await db.query(
-      `SELECT ${BOOK_COLUMNS} FROM books b WHERE b.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL)`,
+      `SELECT ${BOOK_COLUMNS}, coalesce(b.owner_id <> $2, false) AS shared FROM books b
+       WHERE b.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL OR shared_book($2, b.id))`,
       [bookId, userId],
     );
-    if (rows[0]) return rows[0];
+    if (rows[0]) return rows[0].shared ? { ...rows[0], copied: true } : rows[0];
   }
   throw new AppError(404, 'No encontramos esa lista de frases.');
 }
@@ -215,10 +218,15 @@ export async function listBooks(
   { bookId = null as string | null, day = localDay(undefined), standard = false } = {},
 ) {
   const { rows } = await db.query(
-    `SELECT ${BOOK_COLUMNS}, b.number,
-       m.id AS "marketId", CASE WHEN b.copied THEN a.public_name END AS author,
-       coalesce(m.published AND NOT m.removed, false) AS published,
-       coalesce(b.copied AND m.published AND NOT m.removed AND m.version > greatest(b.market_version, b.market_skipped), false) AS "hasUpdate",
+    `SELECT b.id, b.collection, b.title, b.description, b.level, b.base_language AS "baseLanguage", b.phrases_per_page AS "phrasesPerPage",
+       b.closed, b.targets, b.owner_id IS NULL AS standard, b.as_situation AS "asSituation", b.number,
+       -- Somebody else's, through a group: it is used like a copy and says whose it is.
+       coalesce(b.owner_id <> $1, false) AS shared, b.copied OR coalesce(b.owner_id <> $1, false) AS copied,
+       CASE WHEN b.owner_id = $1 OR b.owner_id IS NULL THEN m.id END AS "marketId",
+       CASE WHEN b.owner_id <> $1 THEN (SELECT coalesce(o.public_name, 'Sin nick') FROM users o WHERE o.id = b.owner_id)
+         WHEN b.copied THEN a.public_name END AS author,
+       coalesce(b.owner_id = $1 AND m.published AND NOT m.removed, false) AS published,
+       coalesce(b.owner_id = $1 AND b.copied AND m.published AND NOT m.removed AND m.version > greatest(b.market_version, b.market_skipped), false) AS "hasUpdate",
        (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS "phraseCount",
        (SELECT coalesce(jsonb_object_agg(x.lang, x.total), '{}') FROM (
           SELECT t.lang, count(*)::int AS total FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
@@ -234,6 +242,14 @@ export async function listBooks(
        FROM books WHERE owner_id = $1
        UNION ALL
        SELECT *, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
+       UNION ALL
+       -- The one asked for when it is somebody else's in a group, numbered as its owner sees it.
+       SELECT * FROM (
+         SELECT *, (row_number() OVER (
+           PARTITION BY owner_id, copied, collection
+           ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int
+         FROM books WHERE owner_id = (SELECT owner_id FROM books WHERE id = $2)
+       ) s WHERE s.id = $2 AND s.owner_id <> $1 AND shared_book($1, s.id)
      ) b
      LEFT JOIN market_books m ON m.id = b.market_id OR (m.book_id = b.id AND NOT b.copied)
      LEFT JOIN users a ON a.id = m.author_id
@@ -689,7 +705,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       if (lang !== book.baseLanguage && !translations.supports(book.baseLanguage, lang)) {
         throw new AppError(400, 'Todavía no podemos traducir a ese idioma.');
       }
-      if (!book.standard && lang !== book.baseLanguage) {
+      if (!book.standard && !book.shared && lang !== book.baseLanguage) {
         await db.query('UPDATE books SET targets = targets || $2::text WHERE id = $1 AND NOT $2 = ANY(targets)', [book.id, lang]);
       }
       translations.add(book.id, book.baseLanguage, lang);
@@ -735,6 +751,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
 
   app.get<{ Params: { id: string } }>('/api/books/:id/export', async (request, reply) => {
     const book = await readableBook(db, request.userId, request.params.id);
+    if (book.shared) throw new AppError(403, 'Lo que otras personas comparten contigo no se puede exportar.');
     if (book.copied) throw new AppError(403, 'Las frases del market no se pueden exportar: son de quien las publicó.');
     const phrases = await readPhrases(db, book, null);
     const file: BookFile = {
