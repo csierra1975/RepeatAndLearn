@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { Books, Entry, Session, errorMessage } from './api';
+import { LengthLimit, MAX_PHRASE, MAX_TRANSLATION, tooLong } from './length-limit';
 
 /**
  * Adds a phrase step by step: it is written in one's own language and then each other language, one at a
@@ -7,12 +8,13 @@ import { Books, Entry, Session, errorMessage } from './api';
  */
 @Component({
   selector: 'app-phrase-adder',
+  imports: [LengthLimit],
   template: `
     <form class="stack panel" (submit)="save($event)" aria-labelledby="add-title">
       <h2 id="add-title">Añadir una frase</h2>
       <label class="field">
         <span>Frase en {{ name(from()) }}</span>
-        <textarea name="source" rows="2" maxlength="500" required data-ask="Escribe la frase." [value]="source()"
+        <textarea name="source" rows="2" [appLimit]="max.phrase" required data-ask="Escribe la frase." [value]="source()"
           (input)="source.set($any($event.target).value)"></textarea>
       </label>
 
@@ -39,10 +41,10 @@ import { Books, Entry, Session, errorMessage } from './api';
         @if (now.lang) {
           <label class="field">
             <span>Frase en {{ name(now.lang) }}</span>
-            <textarea rows="2" maxlength="500" [lang]="now.lang" [value]="now.text" (input)="write($any($event.target).value)"></textarea>
+            <textarea rows="2" [appLimit]="max.translation" [lang]="now.lang" [value]="now.text" (input)="write($any($event.target).value)"></textarea>
           </label>
           <div class="row">
-            <button type="button" class="primary" [disabled]="!now.text.trim() || translating()" (click)="validate()">Validar</button>
+            <button type="button" class="primary" [disabled]="!now.text.trim() || translating() || !!over(now.text)" (click)="validate()">Validar</button>
             <button type="button" [disabled]="translating() || !source().trim()" (click)="translate()">
               {{ translating() ? 'Traduciendo…' : 'Traducir' }}
             </button>
@@ -76,6 +78,8 @@ import { Books, Entry, Session, errorMessage } from './api';
   `,
 })
 export class PhraseAdder {
+  protected readonly max = { phrase: MAX_PHRASE, translation: MAX_TRANSLATION };
+  protected readonly over = (text: string) => tooLong(text, MAX_TRANSLATION);
   protected readonly session = inject(Session);
   private readonly books = inject(Books);
   /** The language the phrases are written in. */

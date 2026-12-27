@@ -24,6 +24,8 @@ export function fieldProblem({ validity, type, min, max, minLength, ask }: {
 }
 
 const problemOf = (control: Control) => {
+  // A field that is too long already says by how much.
+  if (control.dataset['over']) return control.dataset['over'];
   const { min, max, minLength } = control as HTMLInputElement;
   return fieldProblem({ validity: control.validity, type: control.type, min, max, minLength, ask: control.dataset['ask'] });
 };
@@ -31,7 +33,8 @@ const problemOf = (control: Control) => {
 /** Spaces alone do not fill in a field. */
 function refuseBlank(control: Control) {
   if (!control.required || !['text', 'textarea'].includes(control.type)) return;
-  control.setCustomValidity(control.value && !control.value.trim() ? 'blank' : '');
+  // What a field says of its own length stays.
+  control.setCustomValidity(control.value && !control.value.trim() ? 'blank' : (control.dataset['over'] ?? ''));
 }
 
 /**
@@ -79,6 +82,7 @@ export function markMissingFields() {
       marks.delete(control);
     }
   };
-  document.addEventListener('input', review, true);
+  // Not in capture: the field works out first what is wrong with it, and then its mark follows.
+  document.addEventListener('input', review);
   document.addEventListener('change', review, true);
 }

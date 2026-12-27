@@ -4,6 +4,7 @@ import { transaction, type Db } from './db.js';
 import type { Dictionary } from './dictionary.js';
 import { AppError } from './errors.js';
 import { cleanText, LANGUAGE_PATTERN } from './format.js';
+import { cleanNote } from './text.js';
 import { limiter } from './limits.js';
 import { daySchema, INTERVALS, localDay } from './practice.js';
 import type { Speech } from './speech.js';
@@ -14,6 +15,9 @@ const MAX_NOTE = 2000;
 const MAX_SECTION = 80;
 const MAX_WORD = 60;
 const MAX_MEANING = 300;
+const MAX_WORDS = 5000;
+const MAX_SECTIONS = 50;
+const MAX_NOTES = 2000;
 /** How many of each kind go into today's review. */
 const REVIEW = { failed: 12, favorites: 4, words: 8 };
 
@@ -97,6 +101,18 @@ export interface NotebookOptions {
   describeItem?: DescribeItem;
 }
 
+/** A word already kept can always be saved again. */
+export async function needWordRoom(db: Db, userId: string, lang: string, word: string) {
+  const { rows } = await db.query(
+    `SELECT (SELECT count(*)::int FROM words WHERE user_id = $1) AS total,
+       EXISTS (SELECT 1 FROM words w JOIN users u ON u.learning_id = w.learning_id WHERE u.id = $1 AND w.lang = $2 AND lower(w.word) = lower($3)) AS kept`,
+    [userId, lang, word],
+  );
+  if (rows[0].total >= MAX_WORDS && !rows[0].kept) {
+    throw new AppError(400, `Puedes guardar ${MAX_WORDS} palabras como mucho. Borra alguna para guardar otra.`);
+  }
+}
+
 export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translator, dictionary, describeItem }: NotebookOptions) {
   // Any text can be looked up or listened to, and both take work.
   const lookups = limiter(60, 1);
@@ -124,7 +140,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   };
 
   const written = (value: string, message = 'Escribe algo.') => {
-    const clean = value.normalize('NFC').trim();
+    const clean = cleanNote(value);
     if (!clean) throw new AppError(400, message);
     return clean;
   };
@@ -247,7 +263,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     { schema: { params: idParams, body: contentBody } },
     async (request, reply) => {
       await ownPhrase(request.userId, request.params.id);
-      const content = request.body.content.normalize('NFC').trim();
+      const content = cleanNote(request.body.content);
       if (content) {
         await db.query(
           `INSERT INTO phrase_notes (user_id, learning_id, phrase_id, content)
@@ -288,7 +304,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     async (request, reply) => {
       const { item } = request.params;
       if (!describeItem?.(item)) throw new AppError(404, 'No encontramos lo que buscas.');
-      const content = request.body.content.normalize('NFC').trim();
+      const content = cleanNote(request.body.content);
       if (content) {
         await db.query(
           `INSERT INTO grammar_notes (user_id, learning_id, item, content)
@@ -306,9 +322,11 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   const nameBody = body({ name: { type: 'string', maxLength: MAX_SECTION } });
 
   app.post<{ Body: { name: string } }>('/api/note-sections', { schema: { body: nameBody } }, async (request, reply) => {
+    const { rows: had } = await db.query('SELECT count(*)::int AS total FROM note_sections WHERE user_id = $1', [request.userId]);
+    if (had[0].total >= MAX_SECTIONS) throw new AppError(400, `Puedes tener ${MAX_SECTIONS} secciones como mucho. Borra alguna para crear otra.`);
     const { rows } = await db.query('INSERT INTO note_sections (user_id, learning_id, name) SELECT id, learning_id, $2 FROM users WHERE id = $1 RETURNING id::int AS id', [
       request.userId,
-      written(cleanText(request.body.name), 'Escribe el nombre de la sección.'),
+      written(request.body.name.replace(/\s+/g, ' '), 'Escribe el nombre de la sección.'),
     ]);
     reply.code(201);
     return rows[0];
@@ -318,7 +336,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     '/api/note-sections/:id',
     { schema: { params: idParams, body: nameBody } },
     async (request, reply) => {
-      const name = written(cleanText(request.body.name), 'Escribe el nombre de la sección.');
+      const name = written(request.body.name.replace(/\s+/g, ' '), 'Escribe el nombre de la sección.');
       const result = await db.query('UPDATE note_sections SET name = $3 WHERE id = $1 AND user_id = $2', [
         request.params.id,
         request.userId,
@@ -339,6 +357,11 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     '/api/note-sections/:id/notes',
     { schema: { params: idParams, body: contentBody } },
     async (request, reply) => {
+      const { rows: had } = await db.query(
+        'SELECT count(*)::int AS total FROM notes n JOIN note_sections s ON s.id = n.section_id WHERE s.user_id = $1',
+        [request.userId],
+      );
+      if (had[0].total >= MAX_NOTES) throw new AppError(400, `Puedes tener ${MAX_NOTES} notas como mucho. Borra alguna para añadir otra.`);
       const result = await db.query(
         `INSERT INTO notes (section_id, content) SELECT id, $3 FROM note_sections WHERE id = $1 AND user_id = $2
          RETURNING id::int AS id`,
@@ -433,10 +456,12 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
       },
     },
     async (request, reply) => {
+      // Private, as the notes, and often taken from the dictionary as it comes: any character is kept.
       const word = written(cleanText(request.body.word), 'Escribe la palabra.');
       const meaning = written(cleanText(request.body.meaning), 'Escribe lo que significa.');
       const { phraseId } = request.body;
       if (phraseId) await ownPhrase(request.userId, phraseId);
+      await needWordRoom(db, request.userId, request.body.lang, word);
       // Saving a word again only refreshes its meaning; what is already learned stays.
       await db.query(
         `INSERT INTO words (user_id, learning_id, word, lang, meaning, phrase_id)

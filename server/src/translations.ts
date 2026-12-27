@@ -1,7 +1,7 @@
 // Translates books in the background, one phrase at a time, taking turns between books.
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
-import { MAX_PHRASE_LENGTH, cleanText } from './format.js';
+import { MAX_TRANSLATION_LENGTH, cleanText } from './format.js';
 import type { Translator } from './translator.js';
 
 export interface TranslationStatus {
@@ -36,7 +36,7 @@ export function translationQueue(db: Db, translator: Translator) {
       [bookId, from, lang],
     );
     if (!rows[0]) return false;
-    const text = cleanText(await translator.translate(from, lang, rows[0].content)).slice(0, MAX_PHRASE_LENGTH);
+    const text = cleanText(await translator.translate(from, lang, rows[0].content)).slice(0, MAX_TRANSLATION_LENGTH);
     if (!text) throw new Error(`Empty translation of phrase ${rows[0].id} to ${lang}`);
     // Never overwrites what a person wrote meanwhile; the phrase may also have been deleted or changed.
     await db.query(

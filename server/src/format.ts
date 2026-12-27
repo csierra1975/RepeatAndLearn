@@ -1,5 +1,6 @@
 // The single JSON format used to import and export books.
 import { AppError } from './errors.js';
+import { stripInvisible, textProblem } from './text.js';
 
 export const LEVELS = ['principiante', 'medio', 'avanzado'] as const;
 export type Level = (typeof LEVELS)[number];
@@ -16,7 +17,11 @@ export const DEFAULT_COLLECTION = 'General';
 export const MAX_NAME_LENGTH = 200;
 export const MAX_PHRASES = 5000;
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
-export const MAX_PHRASE_LENGTH = 500;
+export const MAX_PHRASE_LENGTH = 300;
+/** The same sentence is often longer in another language. */
+export const MAX_TRANSLATION_LENGTH = 400;
+/** How much of a text is read before saying it is too long. */
+export const MAX_SENT_LENGTH = 2000;
 export const LANGUAGE_PATTERN = /^[a-z]{2,3}(-[A-Z]{2})?$/;
 const CODE_PATTERN = /^[A-Za-z0-9_.-]{1,64}$/;
 
@@ -37,7 +42,13 @@ export interface BookFile {
 }
 
 export function cleanText(value: string): string {
-  return value.normalize('NFC').replace(/\s+/g, ' ').trim();
+  return stripInvisible(value).replace(/\s+/g, ' ').trim();
+}
+
+/** What is wrong with a phrase or one of its translations, already cleaned, or null. */
+export function phraseProblem(value: string, translation = false): string | null {
+  const max = translation ? MAX_TRANSLATION_LENGTH : MAX_PHRASE_LENGTH;
+  return value.length > max ? `Supera los ${max} caracteres.` : textProblem(value, { letter: true });
 }
 
 /** Two phrases are the same phrase when their original text only differs in case or spacing. */
@@ -82,7 +93,10 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
     if (typeof value !== 'string' || cleanText(value).length > MAX_NAME_LENGTH) {
       invalid(`${label} no puede pasar de ${MAX_NAME_LENGTH} caracteres.`);
     }
-    return cleanText(value);
+    const clean = cleanText(value);
+    const problem = textProblem(clean, { letter: true });
+    if (problem) invalid(`${label}: ${problem}`);
+    return clean;
   };
   const collection = name('collection', 'El nombre de la colección') || DEFAULT_COLLECTION;
   const title = name('title', 'El título');
@@ -113,7 +127,8 @@ export function parseBookFile(source: string, { baseLanguage: assumed = 'es', tr
       if (!LANGUAGE_PATTERN.test(lang)) invalid(`${where}: no conocemos el idioma «${lang}».`);
       if (typeof value !== 'string') invalid(`${where}: el texto en «${lang}» no está bien escrito.`);
       const clean = cleanText(value);
-      if (clean.length > MAX_PHRASE_LENGTH) invalid(`${where}: supera los ${MAX_PHRASE_LENGTH} caracteres.`);
+      const problem = phraseProblem(clean, lang !== baseLanguage);
+      if (problem) invalid(`${where}: ${problem}`);
       if (clean) text[lang] = clean;
     }
     if (!text[baseLanguage]) invalid(`${where}: falta el texto en el idioma original (${baseLanguage}).`);

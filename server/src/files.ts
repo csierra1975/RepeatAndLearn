@@ -1,7 +1,7 @@
 // Reads text, CSV and Excel files into the single book format.
 import { AppError } from './errors.js';
 import { readExcel } from './excel.js';
-import { LANGUAGES, MAX_FILE_BYTES, MAX_PHRASES, MAX_PHRASE_LENGTH, cleanText, type Phrase } from './format.js';
+import { LANGUAGES, MAX_FILE_BYTES, MAX_PHRASES, cleanText, phraseProblem, type Phrase } from './format.js';
 
 export type TableFormat = 'txt' | 'csv' | 'xlsx';
 
@@ -95,9 +95,8 @@ function phrasesFromRows(rows: string[][], baseLanguage: string): Phrase[] {
     columns.forEach((lang, column) => {
       const value = cleanText(row[column] ?? '');
       if (!lang || !value) return;
-      if (value.length > MAX_PHRASE_LENGTH) {
-        throw new AppError(400, `Fila ${number}: supera los ${MAX_PHRASE_LENGTH} caracteres.`);
-      }
+      const problem = phraseProblem(value, lang !== baseLanguage);
+      if (problem) throw new AppError(400, `Fila ${number}: ${problem}`);
       text[lang] = value;
     });
     if (text[baseLanguage]) phrases.push({ text });

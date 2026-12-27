@@ -266,6 +266,8 @@ p { text-wrap: pretty; }
 .lead { max-width: 560px; font-size: 1.25rem; }
 .hint { font-size: 0.9375rem; color: var(--muted); }
 .error { color: var(--bad); font-weight: 600; }
+.counter { display: block; font-size: 0.8125rem; font-weight: 400; color: var(--muted); text-align: right; }
+.counter.over { color: var(--bad); font-weight: 600; }
 .error:empty, .notice-line:empty, [role='status']:empty { display: none; }
 .notice, .notice-line { padding: 14px 16px; border-radius: 10px; background: var(--warn-bg); color: var(--warn); }
 

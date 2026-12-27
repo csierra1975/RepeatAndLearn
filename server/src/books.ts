@@ -5,6 +5,7 @@ import { AppError } from './errors.js';
 import { inLibrary } from './library.js';
 import { limiter } from './limits.js';
 import { maxBooks } from './settings.js';
+import { checkedText } from './text.js';
 import { readPhraseFile, type TableFormat } from './files.js';
 import { daySchema, localDay } from './practice.js';
 import { markPhrases } from './notebook.js';
@@ -19,8 +20,10 @@ import {
   MAX_FILE_BYTES,
   MAX_NAME_LENGTH,
   MAX_PHRASES,
-  MAX_PHRASE_LENGTH,
   cleanText,
+  phraseProblem,
+  MAX_SENT_LENGTH,
+  MAX_TRANSLATION_LENGTH,
   parseBookFile,
   type BookFile,
   type Level,
@@ -59,7 +62,7 @@ const perPageSchema = { type: 'integer', minimum: 1, maximum: 1000 } as const;
 const phrasesSchema = {
   type: 'array',
   maxItems: MAX_PHRASES,
-  items: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
+  items: { type: 'string', maxLength: MAX_SENT_LENGTH },
 } as const;
 
 const targetsSchema = {
@@ -101,7 +104,7 @@ export async function ownBook(db: Db | Tx, userId: string, bookId: string, lock 
 
 /** Reuses the spelling of a collection the person already has, whatever case it is typed in. */
 async function collectionName(db: Db | Tx, userId: string, name: string): Promise<string> {
-  const clean = cleanText(name) || DEFAULT_COLLECTION;
+  const clean = checkedText(cleanText(name), { letter: true }) || DEFAULT_COLLECTION;
   const { rows } = await db.query(
     'SELECT collection FROM books WHERE owner_id = $1 AND NOT copied AND lower(collection) = lower($2) LIMIT 1',
     [userId, clean],
@@ -319,7 +322,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       required: ['text'],
       additionalProperties: false,
       properties: {
-        text: { type: 'object', additionalProperties: { type: 'string', maxLength: MAX_PHRASE_LENGTH } },
+        text: { type: 'object', additionalProperties: { type: 'string', maxLength: MAX_SENT_LENGTH } },
         automatic: targetsSchema,
       },
     },
@@ -333,9 +336,18 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       );
       if (Object.keys(clean).some((lang) => !LANGUAGE_PATTERN.test(lang))) throw new AppError(400, 'No conocemos ese idioma.');
       if (!clean[baseLanguage]) throw new AppError(400, `Frase ${index + 1}: escribe la frase original.`);
+      for (const [lang, value] of Object.entries(clean)) {
+        const problem = phraseProblem(value, lang !== baseLanguage);
+        if (problem) throw new AppError(400, `Frase ${index + 1}: ${problem}`);
+      }
       return { text: clean, automatic: automatic.filter((lang) => lang !== baseLanguage && clean[lang]) };
     });
-    return [...asPhrases(lines, baseLanguage), ...written];
+    const plain = asPhrases(lines, baseLanguage);
+    plain.forEach((phrase, index) => {
+      const problem = phraseProblem(phrase.text[baseLanguage]!);
+      if (problem) throw new AppError(400, `Frase ${index + 1}: ${problem}`);
+    });
+    return [...plain, ...written];
   }
 
   app.post<{
@@ -379,12 +391,12 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
     },
     async (request, reply) => {
       const { level = 'principiante', baseLanguage, phrasesPerPage = 25, draft = false, situation: asSituation = false } = request.body;
-      const title = cleanText(request.body.title ?? '');
+      const title = checkedText(cleanText(request.body.title ?? ''), { letter: true });
       const collection = request.body.collection ?? '';
       const phrases = typed(baseLanguage, request.body.phrases, request.body.entries);
       // A list written in the application is named from the start.
       if (draft && !title) throw new AppError(400, 'Ponle un nombre a la lista de frases.');
-      const description = cleanText(request.body.description ?? '');
+      const description = checkedText(cleanText(request.body.description ?? ''));
       // A draft can start empty and be filled phrase by phrase.
       if (!phrases.length && !draft) throw new AppError(400, 'Escribe al menos una frase.');
       await filter.check(phrases);
@@ -433,7 +445,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           properties: {
             from: { type: 'string', pattern: LANGUAGE_PATTERN.source },
             to: { type: 'string', pattern: LANGUAGE_PATTERN.source },
-            text: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
+            text: { type: 'string', maxLength: MAX_SENT_LENGTH },
           },
         },
       },
@@ -443,8 +455,10 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const { from, to } = request.body;
       const text = cleanText(request.body.text);
       if (!text) throw new AppError(400, 'Escribe primero la frase.');
+      const problem = phraseProblem(text);
+      if (problem) throw new AppError(400, problem);
       if (!translations.supports(from, to)) throw new AppError(400, 'Todavía no podemos traducir a ese idioma.');
-      return { text: cleanText(await translator.translate(from, to, text)).slice(0, MAX_PHRASE_LENGTH) };
+      return { text: cleanText(await translator.translate(from, to, text)).slice(0, MAX_TRANSLATION_LENGTH) };
     },
   );
 
@@ -489,7 +503,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       const { title: newTitle, collection: newCollection, level: newLevel } = request.body;
       const pagesOnly = newTitle === undefined && newCollection === undefined && newLevel === undefined && request.body.description === undefined;
       await ownBook(db, request.userId, request.params.id, false, pagesOnly);
-      const title = request.body.title === undefined ? null : cleanText(request.body.title);
+      const title = request.body.title === undefined ? null : checkedText(cleanText(request.body.title), { letter: true });
+      const description = request.body.description === undefined ? null : checkedText(cleanText(request.body.description));
       const collection =
         request.body.collection === undefined
           ? null
@@ -499,7 +514,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
                           phrases_per_page = coalesce($4, phrases_per_page),
                           collection = coalesce($5, collection), description = coalesce($6, description) WHERE id = $1`,
         [request.params.id, title, request.body.level ?? null, request.body.phrasesPerPage ?? null, collection,
-          request.body.description === undefined ? null : cleanText(request.body.description)],
+          description],
       );
       return (await listBooks(db, request.userId, { bookId: request.params.id }))[0];
     },
@@ -598,7 +613,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           additionalProperties: false,
           properties: {
             lang: { type: 'string', pattern: LANGUAGE_PATTERN.source },
-            text: { type: 'string', maxLength: MAX_PHRASE_LENGTH },
+            text: { type: 'string', maxLength: MAX_SENT_LENGTH },
             // A translator's suggestion saved as it came, not validated.
             automatic: { type: 'boolean' },
           },
@@ -618,6 +633,8 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
           request.params.code,
         ]);
         if (!rows[0]) throw new AppError(404, 'No encontramos esa frase.');
+        const problem = phraseProblem(text, lang !== book.baseLanguage);
+        if (problem) throw new AppError(400, problem);
         if (lang === book.baseLanguage) {
           // Machine translations of the old text are made again.
           await tx.query(
@@ -850,7 +867,7 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
         const details = { ...file, ...request.body };
         const book = bookId
           ? await ownBook(tx, request.userId, bookId, true)
-          : await insertBook(tx, request.userId, { ...details, title: cleanText(details.title ?? '') });
+          : await insertBook(tx, request.userId, { ...details, title: checkedText(cleanText(details.title ?? ''), { letter: true }) });
         // A shared book brought into a new, empty one keeps its name.
         if (bookId && file.title) {
           await tx.query(

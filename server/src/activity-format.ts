@@ -3,6 +3,7 @@
 import { AppError } from './errors.js';
 import { LANGUAGES } from './format.js';
 import { guides, type Target } from './grammar.js';
+import { stripInvisible, textProblem } from './text.js';
 
 export const ACTIVITY_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'] as const;
 export type ActivityLevel = (typeof ACTIVITY_LEVELS)[number];
@@ -81,7 +82,7 @@ const wrong = (message: string): never => {
 
 export const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 /** Line breaks stay in long texts; everywhere else, one space. */
-const clean = (value: string) => value.normalize('NFC').replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
+const clean = (value: string) => stripInvisible(value).replace(/[^\S\n]+/g, ' ').replace(/ ?\n ?/g, '\n').trim();
 const cleanLine = (value: string) => clean(value).replace(/\n+/g, ' ');
 
 function text(value: unknown, name: string, { max = MAX_TEXT, lines = false } = {}): string {
@@ -89,6 +90,8 @@ function text(value: unknown, name: string, { max = MAX_TEXT, lines = false } = 
   if (typeof said !== 'string' || !said.trim()) return wrong(`falta «${name}».`);
   const written = lines ? clean(said) : cleanLine(said);
   if (written.length > max) wrong(`«${name}» no puede pasar de ${max} caracteres.`);
+  const problem = textProblem(written);
+  if (problem) wrong(`en «${name}»: ${problem}`);
   return written;
 }
 const maybe = (value: unknown, name: string, options?: { max?: number; lines?: boolean }) =>
@@ -302,7 +305,10 @@ export function readDetails(data: Record<string, unknown>): Omit<ActivityDetails
   const name = (key: string, label: string, max: number) => {
     const value = data[key] ?? '';
     if (typeof value !== 'string' || clean(value).length > max) return invalid(`${label} no puede pasar de ${max} caracteres.`);
-    return key === 'description' ? clean(value) : cleanLine(value);
+    const written = key === 'description' ? clean(value) : cleanLine(value);
+    const problem = textProblem(written, { letter: key === 'title' });
+    if (problem) return invalid(`${label}: ${problem}`);
+    return written;
   };
   const title = name('title', 'El título', MAX_TITLE) || invalid('La actividad no tiene título. Ponlo en «title».');
   const level = String(data['level'] ?? '').toUpperCase() as ActivityLevel;
