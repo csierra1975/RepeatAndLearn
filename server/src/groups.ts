@@ -11,8 +11,6 @@ import type { PhraseFilter } from './phrase-filter.js';
 import { oneAtATime } from './quota.js';
 import { checkedText } from './text.js';
 
-/** The drawings a normal group can have: the files of web/public/grupos, made by scripts/groups. */
-export const PICTURES = ['charla', 'viajes', 'cocina', 'animales', 'ciudad', 'deporte'] as const;
 export const MAX_OWN_GROUPS = 20;
 export const MAX_PEOPLE = 100;
 export const MAX_ITEMS = 200;
@@ -48,11 +46,11 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
   async function joined(userId: string, id: string, tx: Db | Tx = db, lock = '') {
     if (UUID.test(id)) {
       const { rows } = await tx.query(
-        `SELECT g.id, g.name, g.kind, g.language, g.picture, g.owner_id = $2 AS mine FROM groups g
+        `SELECT g.id, g.name, g.kind, g.language, g.owner_id = $2 AS mine FROM groups g
          WHERE g.id = $1 AND EXISTS (SELECT 1 FROM group_members m WHERE m.group_id = g.id AND m.user_id = $2) ${lock}`,
         [id, userId],
       );
-      if (rows[0]) return rows[0] as { id: string; name: string; kind: string; language: string; picture: string; mine: boolean };
+      if (rows[0]) return rows[0] as { id: string; name: string; kind: string; language: string; mine: boolean };
     }
     throw new AppError(404, 'No encontramos ese grupo.');
   }
@@ -65,7 +63,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
 
   app.get('/api/groups', async (request) => {
     const { rows: groups } = await db.query(
-      `SELECT g.id, g.name, g.kind, g.language, g.picture, g.owner_id = $1 AS mine, ${PEOPLE} AS people,
+      `SELECT g.id, g.name, g.kind, g.language, g.owner_id = $1 AS mine, ${PEOPLE} AS people,
          (SELECT count(*)::int FROM group_items i WHERE i.group_id = g.id) AS items
        FROM groups g JOIN group_members m ON m.group_id = g.id AND m.user_id = $1
        ORDER BY m.joined_at DESC, g.id`,
@@ -81,16 +79,16 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     return { groups, invites };
   });
 
-  app.post<{ Body: { name: string; language: string; picture?: string; kind?: string } }>(
+  app.post<{ Body: { name: string; language: string; kind?: string } }>(
     '/api/groups',
     {
       schema: body(
-        { name: { type: 'string', maxLength: 80 }, language: { type: 'string' }, picture: { type: 'string', enum: [...PICTURES] }, kind: { type: 'string' } },
+        { name: { type: 'string', maxLength: 80 }, language: { type: 'string' }, kind: { type: 'string' } },
         ['name', 'language'],
       ),
     },
     async (request, reply) => {
-      const { language, picture = 'charla', kind = 'normal' } = request.body;
+      const { language, kind = 'normal' } = request.body;
       if (kind !== 'normal') throw new AppError(400, 'Ese tipo de grupo todavía no se puede crear.');
       if (!LANGUAGES.some(({ code }) => code === language)) throw new AppError(400, 'No conocemos ese idioma.');
       const name = checkedText(cleanText(request.body.name), { letter: true });
@@ -102,8 +100,8 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
         const { rows: [count] } = await tx.query('SELECT count(*)::int AS total FROM groups WHERE owner_id = $1', [request.userId]);
         if (count.total >= MAX_OWN_GROUPS) throw new AppError(400, `Puedes crear ${MAX_OWN_GROUPS} grupos como mucho. Borra alguno para crear otro.`);
         const { rows } = await tx.query(
-          'INSERT INTO groups (owner_id, name, kind, language, picture) VALUES ($1, $2, $3, $4, $5) RETURNING id',
-          [request.userId, name, kind, language, picture],
+          'INSERT INTO groups (owner_id, name, kind, language) VALUES ($1, $2, $3, $4) RETURNING id',
+          [request.userId, name, kind, language],
         );
         await tx.query('INSERT INTO group_members (group_id, user_id) VALUES ($1, $2)', [rows[0].id, request.userId]);
         return rows[0].id as string;

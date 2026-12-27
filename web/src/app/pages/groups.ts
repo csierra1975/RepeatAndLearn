@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
-import { GROUP_KINDS, GROUP_PICTURES, GroupSummary, Groups, Invitation, kindOf, peopleCount, pictureOf } from '../groups';
+import { GROUP_KINDS, GroupSummary, Groups, Invitation, kindOf, peopleCount, pictureOf } from '../groups';
 import { Icon, ICONS } from '../icon';
 import { NickNeeded } from '../nick-needed';
 
@@ -52,7 +52,7 @@ import { NickNeeded } from '../nick-needed';
             @for (group of all; track group.id) {
               <li>
                 <a [routerLink]="['/grupos', group.id]">
-                  <img [src]="picture(group.picture)" alt="" width="340" height="221" />
+                  <img [src]="picture(group.kind)" alt="" width="340" height="221" />
                   <span class="card-text">
                     <span class="kind" [class]="group.kind"><app-icon [path]="kind(group.kind).icon" />{{ kind(group.kind).name }}</span>
                     <strong>{{ group.name }}</strong>
@@ -102,7 +102,7 @@ import { NickNeeded } from '../nick-needed';
           <div class="plans">
             @for (plan of kinds; track plan.id) {
               <section class="plan">
-                <img [src]="picture(plan.picture)" alt="" width="340" height="221" />
+                <img [src]="picture(plan.id)" alt="" width="340" height="221" />
                 <div class="plan-name">
                   <h3><app-icon [path]="plan.icon" />{{ plan.name }}</h3>
                   <p class="hint">{{ plan.what }}</p>
@@ -129,16 +129,6 @@ import { NickNeeded } from '../nick-needed';
                 }
               </select>
             </label>
-            <fieldset class="pictures">
-              <legend>Dibujo</legend>
-              @for (one of pictures; track one.id) {
-                <label>
-                  <input type="radio" name="picture" [value]="one.id" [checked]="$first" />
-                  <img [src]="picture(one.id)" alt="" width="170" height="110" />
-                  <span>{{ one.name }}</span>
-                </label>
-              }
-            </fieldset>
             @if (!nick()) { <app-nick-needed /> }
             <p role="alert" class="error">{{ error() }}</p>
             <div class="row end">
@@ -159,7 +149,6 @@ export class GroupsPage {
   private readonly invitesDialog = viewChild.required<ElementRef<HTMLDialogElement>>('invitesDialog');
   protected readonly icons = ICONS;
   protected readonly kinds = GROUP_KINDS;
-  protected readonly pictures = GROUP_PICTURES;
   protected readonly kind = kindOf;
   protected readonly people = peopleCount;
   protected readonly picture = pictureOf;
@@ -208,9 +197,7 @@ export class GroupsPage {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
     await this.run(async () => {
-      const { id } = await this.api.create({
-        name: String(data.get('name')), language: String(data.get('language')), picture: String(data.get('picture')),
-      });
+      const { id } = await this.api.create({ name: String(data.get('name')), language: String(data.get('language')) });
       await this.router.navigate(['/grupos', id]);
     });
   }

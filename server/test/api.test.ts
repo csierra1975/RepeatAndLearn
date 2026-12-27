@@ -2174,7 +2174,7 @@ describe('groups', () => {
     const idOf = async (cookie: string) => (await call('GET', '/api/me', cookie)).body.id as string;
 
     assert.equal((await call('POST', '/api/groups', ana, { name: 'Clase', language: 'en', kind: 'teaching' })).status, 400);
-    const made = await call('POST', '/api/groups', ana, { name: 'Viajar', language: 'en', picture: 'viajes' });
+    const made = await call('POST', '/api/groups', ana, { name: 'Viajar', language: 'en' });
     assert.equal(made.status, 201);
     const at = `/api/groups/${made.body.id}`;
     // Who is not in it is not told it exists.

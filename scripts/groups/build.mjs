@@ -1,9 +1,8 @@
-// Makes the drawings of the groups (web/public/grupos): those a group can have and those of the three kinds.
+// Makes the drawings of the groups (web/public/grupos), one for each kind.
 // Run it with «node scripts/groups/build.mjs» after changing them. They use the figures of the fichas.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import * as D from '../cards/draw.mjs';
 import * as T from '../cards/things.mjs';
-import * as V from '../cards/vehicles.mjs';
 
 const {C,P,R,E,L,at,bust,person,uni,flip}=D;
 const txt=(x,y,t,z,f=C.white,w=800)=>`<text x="${x}" y="${y}" font-family="Figtree Variable, Figtree, system-ui, sans-serif" font-size="${z}" font-weight="${w}" fill="${f}" text-anchor="middle">${t}</text>`;
@@ -29,20 +28,12 @@ const ranking=(bg,seed,[p1,p2,p3],top)=>svg(R(0,0,680,442,0,bg)+P('M340,-20L60,4
  +at(176,338,person({arms:'down',...p2}),1.02)+at(504,356,person({arms:'down',...p3}),1.02)+at(340,300,person({arms:'up',mouth:'smile',...p1}),1.02)
  +R(98,336,158,120,4,C.steel,C.steelD,2.6)+R(424,354,158,100,4,'#e3a878','#8a4526',2.6)+R(252,298,176,150,4,C.sun,C.sunD,2.6)
  +txt(340,392,'1',84,'#7a4a00')+txt(177,412,'2',62,C.ink)+txt(503,424,'3',58,'#5b2a12')+(top??''));
-const s2=(a,b,y=0)=>txt(0,y-18,a,54)+txt(0,y+54,b,44,'#ffe08a',700);
 const chart=()=>[[-150,50,C.greenL],[-90,84,C.sun],[-30,66,C.redL],[30,112,C.greenL],[90,140,C.sun]].map(([x,h,c])=>R(x,84-h,40,h,4,c)).join('')+L('M-172,86H158',C.white,4)+L('M-130,4L-70,-30L-10,-14L50,-62L112,-88',C.white,5);
-const tag=(t,c,cd,w)=>R(340-w/2,8,w,62,16,c,cd,2.6)+txt(340,51,t,36,C.white);
 const book=(t,f,fd)=>P('M0,-34C-20,-46 -48,-46 -68,-38V34C-48,26 -20,26 0,38C20,26 48,26 68,34V-38C48,-46 20,-46 0,-34Z',C.white,C.ink,2.6)+L('M0,-34V38M-54,-20q22,-6 40,4M-54,0q22,-6 40,4M14,-16q18,-10 40,-4M14,4q18,-10 40,-4',C.ink,2.6);
-const cross=()=>R(-62,-62,124,124,24,C.white)+P('M-16,-44H16V-16H44V16H16V44H-16V16H-44V-16H-16Z',C.red,C.redD,2);
 const A=[{hair:'brown',cut:'short'},C.green,C.greenD],B=[{hair:'black',cut:'curly',skin:2},C.sun,C.sunD],G=[{hair:'red',cut:'long'},C.blue,C.blueD],F=[{hair:'fair',cut:'bun',mouth:'smile'},C.red,C.redD],H=[{hair:'black',cut:'short',skin:1,glasses:1},C.violet,C.violetD],J=[{hair:'grey',cut:'short',beard:1},C.orange,C.orangeD];
-// The same as PICTURES in server/src/groups.ts, plus the two kinds that cannot be created yet.
+// One for each kind of group, whatever it is about. Teaching and ranking cannot be created yet.
 const drawings = {
-  charla: normal('#dff0ea', '#bfe0d3', trio(A, B, G), at(0, 0, book()), txt(0, 18, 'Hello!', 46, C.greenD)),
-  viajes: normal('#d6ebf7', '#9fd0c0', trio(G, A, B), at(0, 36, V.plane(), 0.85), at(0, 46, T.suitcase(), 1.22)),
-  cocina: normal('#fff3d6', '#f3cf94', trio(H, F, J), at(0, 8, T.apple(), 1.45), at(-4, 34, T.cup(), 2)),
-  animales: normal('#e7f3da', '#bcdc9c', trio(B, G, H), at(0, 30, T.dog(), 1), at(0, 30, T.cat(), 1)),
-  ciudad: normal('#e8e0f5', '#cdbfe8', trio(J, A, F), at(0, 30, V.bus(), 0.8), at(0, 30, V.bike(), 0.8)),
-  deporte: normal('#fdeee4', '#f3c3a3', trio(F, H, A), at(0, 14, T.ball(), 1.4), txt(0, 18, 'Go!', 52, C.greenD)),
+  normal: normal('#dff0ea', '#bfe0d3', trio(A, B, G), at(0, 0, book()), txt(0, 18, 'Hello!', 46, C.greenD)),
   teaching: teaching('#fdeee4', { hair: 'black', cut: 'bun', skin: 1, glasses: 1 }, C.green, C.greenD, at(0, -4, chart(), 1.15)),
   ranking: ranking('#e2ecf8', 0, [{ shirt: C.red, shirtD: C.redD, hair: 'black', cut: 'curly', skin: 2 }, { shirt: C.green, hair: 'fair', cut: 'tails' }, { shirt: C.violet, shirtD: C.violetD, hair: 'brown' }], at(596, 150, trophy(), 1.25)),
 };

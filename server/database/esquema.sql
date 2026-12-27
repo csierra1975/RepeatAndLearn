@@ -603,7 +603,6 @@ CREATE TABLE groups (
   -- Only the normal ones can be created for now.
   kind text NOT NULL CHECK (kind IN ('normal', 'teaching', 'ranking')),
   language text NOT NULL,
-  picture text NOT NULL,
   created_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX groups_owner ON groups (owner_id);

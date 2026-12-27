@@ -16,7 +16,7 @@ import { LibraryAsk } from '../library-ask';
       @if (group(); as current) {
         <section class="panel stack">
           <header class="group-head">
-            <img [src]="picture(current.picture)" alt="" width="340" height="221" />
+            <img [src]="picture(current.kind)" alt="" width="340" height="221" />
             <div>
               <span class="kind" [class]="current.kind"><app-icon [path]="kind(current.kind).icon" />{{ kind(current.kind).name }}</span>
               <h1>{{ current.name }}</h1>

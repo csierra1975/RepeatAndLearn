@@ -8,7 +8,7 @@ export type GroupKind = 'normal' | 'teaching' | 'ranking';
 /** The three kinds, as they are explained when one is created. Only the normal one can be for now. */
 export const GROUP_KINDS = [
   {
-    id: 'normal', name: 'Normal', picture: 'charla', ready: true, what: 'Para aprender en compañía',
+    id: 'normal', name: 'Normal', picture: 'normal', ready: true, what: 'Para aprender en compañía',
     does: ['Compartes frases, situaciones y actividades', 'Pueden ser tuyas o del market', 'Cada persona las practica a su ritmo'],
     icon: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c2.5.7 4 2.5 4 5.6',
     warning: '',
@@ -29,17 +29,8 @@ export const GROUP_KINDS = [
 
 export const kindOf = (id: GroupKind) => GROUP_KINDS.find((kind) => kind.id === id)!;
 
-/** The drawings a normal group can have, the files of public/grupos. */
-export const GROUP_PICTURES = [
-  { id: 'charla', name: 'Charlar' },
-  { id: 'viajes', name: 'Viajes' },
-  { id: 'cocina', name: 'Cocina' },
-  { id: 'animales', name: 'Animales' },
-  { id: 'ciudad', name: 'La ciudad' },
-  { id: 'deporte', name: 'Deporte' },
-] as const;
-
-export const pictureOf = (id: string) => `/grupos/${id}.svg`;
+/** One drawing for each kind, the files of public/grupos. */
+export const pictureOf = (kind: GroupKind) => `/grupos/${kindOf(kind).picture}.svg`;
 export const peopleCount = (total: number) => (total === 1 ? '1 persona' : `${total} personas`);
 
 export interface GroupSummary {
@@ -47,7 +38,6 @@ export interface GroupSummary {
   name: string;
   kind: GroupKind;
   language: string;
-  picture: string;
   mine: boolean;
   people: number;
   items: number;
@@ -88,7 +78,6 @@ export interface Group {
   name: string;
   kind: GroupKind;
   language: string;
-  picture: string;
   mine: boolean;
   people: { id: string; name: string; owner: boolean; me: boolean }[];
   invited: string[];
@@ -102,7 +91,7 @@ export class Groups {
 
   list = () => firstValueFrom(this.http.get<{ groups: GroupSummary[]; invites: Invitation[] }>('/api/groups'));
   get = (id: string) => firstValueFrom(this.http.get<Group>(this.of(id)));
-  create = (group: { name: string; language: string; picture: string }) => firstValueFrom(this.http.post<{ id: string }>('/api/groups', group));
+  create = (group: { name: string; language: string }) => firstValueFrom(this.http.post<{ id: string }>('/api/groups', group));
   remove = (id: string) => firstValueFrom(this.http.delete(this.of(id)));
   invite = (id: string, email: string) => firstValueFrom(this.http.post(this.of(id, 'invites'), { email }));
   uninvite = (id: string, email: string) => firstValueFrom(this.http.delete(this.of(id, 'invites'), { body: { email } }));

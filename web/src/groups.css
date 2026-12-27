@@ -27,14 +27,6 @@ dialog.new-group { width: min(980px, calc(100vw - 32px)); }
 .plan li { display: flex; gap: 8px; line-height: 1.3; }
 .plan li svg { color: var(--good); margin-top: 2px; }
 
-.pictures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; border: 0; }
-.pictures legend { margin-bottom: 8px; }
-.pictures label { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px; border-radius: 14px; border: 2px solid var(--line); cursor: pointer; font-size: 0.875rem; }
-.pictures label:has(:checked) { border-color: var(--brand); background: var(--soft); }
-.pictures label:has(:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
-.pictures input { position: absolute; opacity: 0; pointer-events: none; }
-.pictures img { display: block; width: 100%; height: auto; border-radius: 8px; }
-
 .group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
 .group-head img { width: min(220px, 100%); height: auto; border-radius: 16px; }
 .group-people { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
