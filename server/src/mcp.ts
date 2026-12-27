@@ -8,7 +8,7 @@ import * as z from 'zod';
 import { exampleExercises } from './activities.js';
 import { TICKET_HEADER, type ActingTickets } from './auth.js';
 import { AppError } from './errors.js';
-import { LANGUAGES, LEVELS, MAX_NAME_LENGTH, MAX_PHRASE_LENGTH, cleanText, phraseKey } from './format.js';
+import { LANGUAGES, LEVELS, MAX_NAME_LENGTH, MAX_PHRASE_LENGTH, MAX_TRANSLATION_LENGTH, cleanText, phraseKey } from './format.js';
 import { limiter } from './limits.js';
 
 const VERSION = '1.0.0';
@@ -437,7 +437,7 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
       .array(
         z.object({
           original: z.string().min(1).max(MAX_PHRASE_LENGTH).describe('La frase en el idioma original del libro'),
-          traducciones: z.partialRecord(language, z.string().min(1).max(MAX_PHRASE_LENGTH)).describe('La frase en otros idiomas, por ejemplo {"en": "Good morning"}'),
+          traducciones: z.partialRecord(language, z.string().min(1).max(MAX_TRANSLATION_LENGTH)).describe('La frase en otros idiomas, por ejemplo {"en": "Good morning"}'),
         }),
       )
       .min(1)

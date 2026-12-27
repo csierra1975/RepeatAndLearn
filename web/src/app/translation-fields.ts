@@ -1,5 +1,6 @@
 import { Component, inject, input, model, signal } from '@angular/core';
 import { Books, Session, errorMessage } from './api';
+import { LengthLimit, MAX_TRANSLATION } from './length-limit';
 
 export interface Draft {
   text: string;
@@ -13,11 +14,12 @@ export interface Draft {
  */
 @Component({
   selector: 'app-translation-field',
+  imports: [LengthLimit],
   template: `
     <label class="field">
       <span>{{ session.languageName(lang()) }}
         @if (draft().text && draft().automatic) { <span class="badge">sin validar</span> }</span>
-      <textarea rows="2" maxlength="500" [lang]="lang()" [value]="draft().text" (input)="write($any($event.target).value)"></textarea>
+      <textarea rows="2" [appLimit]="max" [lang]="lang()" [value]="draft().text" (input)="write($any($event.target).value)"></textarea>
     </label>
     <div class="row">
       <button type="button" (click)="translate()" [disabled]="busy() || !!draft().text || !source().trim()">
@@ -30,6 +32,7 @@ export interface Draft {
   host: { class: 'stack' },
 })
 export class TranslationField {
+  protected readonly max = MAX_TRANSLATION;
   protected readonly session = inject(Session);
   private readonly books = inject(Books);
   readonly from = input.required<string>();

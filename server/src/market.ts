@@ -7,6 +7,7 @@ import { UUID, listBooks, needRoom, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LANGUAGE_PATTERN, LEVELS, cleanText } from './format.js';
+import { checkedText, nickProblem } from './text.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
 import { needNoHiddenReview, needNotHidden, record, rememberHidden, rememberHiddenActivity, rememberHiddenReview, type Action } from './moderation-records.js';
@@ -35,6 +36,8 @@ export function cleanPublicName(name: string) {
   const clean = cleanText(name);
   if (clean.length < 2 || clean.length > 40) throw new AppError(400, 'El nick debe tener entre 2 y 40 caracteres.');
   if (clean.includes('@')) throw new AppError(400, 'No pongas un correo como nick: lo verá todo el mundo.');
+  const problem = nickProblem(clean);
+  if (problem) throw new AppError(400, problem);
   if (/^repeat\s*and\s*learn$/i.test(clean)) throw new AppError(400, 'Ese nick no se puede usar. Elige otro.');
   return clean;
 }
@@ -77,7 +80,7 @@ export async function lockPublicName(tx: Tx, userId: string) {
 }
 
 function checkDetails({ title, description }: { title: string; description: string }) {
-  const clean = { title: cleanText(title), description: cleanText(description) };
+  const clean = { title: checkedText(cleanText(title), { letter: true }), description: checkedText(cleanText(description)) };
   if (!clean.title) throw new AppError(400, 'Ponle un nombre a la lista.');
   // Everybody has a «Libro 1»: it says nothing to others.
   if (/^(mi\s+)?libro\s*(n[.º°]*\s*)?\d*$/i.test(clean.title)) {
@@ -575,7 +578,7 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
           `INSERT INTO market_reviews (market_id, user_id, stars, comment, version) VALUES ($1, $2, $3, $4, $5)
            ON CONFLICT (market_id, user_id) DO UPDATE SET stars = excluded.stars, comment = excluded.comment,
              version = excluded.version, updated_at = now()`,
-          [found.id, request.userId, request.body.stars, cleanText(request.body.comment ?? ''), rows[0].version],
+          [found.id, request.userId, request.body.stars, checkedText(cleanText(request.body.comment ?? '')), rows[0].version],
         );
       });
       reply.code(204);

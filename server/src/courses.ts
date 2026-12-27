@@ -7,6 +7,7 @@ import { inLibrary } from './library.js';
 import { cards } from './cards.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
+import { checkedText } from './text.js';
 import { expressionOf } from './grammar.js';
 import { LANGUAGES, LANGUAGE_PATTERN, LEVELS, MAX_NAME_LENGTH, cleanText, type Level } from './format.js';
 import { dayFormat, daySchema, localDay, statsOf } from './practice.js';
@@ -28,6 +29,8 @@ interface Contents {
 }
 const daySchemaQuery = { type: 'object', properties: { day: daySchema } } as const;
 
+const MAX_COURSES = 50;
+
 const COURSES = `
   SELECT c.id, c.title, c.level, u.base_language AS "baseLanguage",
     CASE WHEN l.base_language = u.base_language THEN l.target_language ELSE l.base_language END AS language,
@@ -41,7 +44,7 @@ const COURSES = `
 function written(title: string) {
   const clean = cleanText(title);
   if (!clean) throw new AppError(400, 'Ponle un título al aprendizaje.');
-  return clean;
+  return checkedText(clean, { letter: true });
 }
 
 /** Books that can be chosen: what is in the person's Biblioteca, their closed lists and their situations. */
@@ -200,6 +203,8 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
       const id = await transaction(db, async (tx) => {
         const { rows: me } = await tx.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
         const base: string = me[0].base;
+        const { rows: had } = await tx.query('SELECT count(*)::int AS total FROM courses WHERE user_id = $1', [request.userId]);
+        if (had[0].total >= MAX_COURSES) throw new AppError(400, `Puedes tener ${MAX_COURSES} aprendizajes como mucho. Borra alguno para crear otro.`);
         if (language === base) throw new AppError(400, 'Elige un idioma distinto del tuyo.');
         await tx.query(
           'INSERT INTO learnings (user_id, base_language, target_language) VALUES ($1, $2, $3) ON CONFLICT DO NOTHING',

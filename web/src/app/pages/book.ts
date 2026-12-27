@@ -26,8 +26,10 @@ const SAMPLES: Record<string, [string, string]> = {
 type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'; phrase: Phrase };
 
 /** A list of phrases (a «book» in the code): writing it, importing into it, checking its translations and closing it. */
+import { LengthLimit, MAX_PHRASE } from '../length-limit';
+
 @Component({
-  imports: [BookDelete, BookMarket, BookTranslate, BookUpdateNotice, Pagination, PhraseAdder, RouterLink, TranslationField, Wait],
+  imports: [LengthLimit, BookDelete, BookMarket, BookTranslate, BookUpdateNotice, Pagination, PhraseAdder, RouterLink, TranslationField, Wait],
   template: `
     <div class="page">
       <nav class="row between">
@@ -155,7 +157,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
                   <form class="stack grow" (submit)="correct($event, phrase)">
                     <label class="field">
                       <span>{{ session.languageName(current.baseLanguage) }}</span>
-                      <textarea name="source" rows="2" maxlength="500" required data-ask="Escribe la frase." [value]="phrase.text[current.baseLanguage] ?? ''"></textarea>
+                      <textarea name="source" rows="2" [appLimit]="maxPhrase" required data-ask="Escribe la frase." [value]="phrase.text[current.baseLanguage] ?? ''"></textarea>
                     </label>
                     @for (lang of editLanguages(); track lang) {
                       <app-translation-field [from]="current.baseLanguage" [lang]="lang"
@@ -292,6 +294,7 @@ type Dialog = { kind: 'close' } | { kind: 'settings' } | { kind: 'delete-phrase'
   `,
 })
 export class BookPage implements OnInit {
+  protected readonly maxPhrase = MAX_PHRASE;
   protected readonly session = inject(Session);
   private readonly books = inject(Books);
   private readonly courses = inject(Courses);

@@ -60,11 +60,14 @@ type Dialog =
   | { kind: 'words'; phrase: Phrase }
   | { kind: 'grammar'; text: string; match: Match };
 
+import { LengthLimit, MAX_PHRASE, MAX_TRANSLATION } from '../length-limit';
+
 @Component({
-  imports: [NgTemplateOutlet, Pagination, PracticeTop, RouterLink, Tip, Transcription, WordCard, Words],
+  imports: [LengthLimit, NgTemplateOutlet, Pagination, PracticeTop, RouterLink, Tip, Transcription, WordCard, Words],
   templateUrl: './practice.html',
 })
 export class PracticePage implements OnInit {
+  protected readonly limit = (lang: string) => (lang === this.book()?.baseLanguage ? MAX_PHRASE : MAX_TRANSLATION);
   protected readonly session = inject(Session);
   private readonly grammar = inject(Grammar);
   private readonly books = inject(Books);

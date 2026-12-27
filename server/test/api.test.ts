@@ -1745,6 +1745,18 @@ describe('configuration and moderation', () => {
     assert.equal((await call('GET', `/api/books/${bookId}/export`, author)).status, 200);
   });
 
+  it('refuses strange characters and too long phrases, and limits how much can be kept', async () => {
+    const cookie = await register('escritos@example.com');
+    const said = async (phrase: string) => (await call('POST', '/api/books', cookie, newBook([phrase]))).body.message;
+    assert.equal(await said('Hola 😀'), 'Frase 1: El carácter «😀» no se puede usar.');
+    assert.equal(await said('a '.repeat(151)), 'Frase 1: Supera los 300 caracteres.');
+    assert.equal((await call('POST', '/api/books', cookie, newBook(['Hola \uD800']))).status, 400);
+    await db.query(
+      `INSERT INTO note_sections (user_id, learning_id, name) SELECT id, learning_id, 'x' FROM users, generate_series(1, 50) WHERE email = 'escritos@example.com'`,
+    );
+    assert.equal((await call('POST', '/api/note-sections', cookie, { name: 'Una más' })).status, 400);
+  });
+
   it('says what is wrong with a null character', async () => {
     const cookie = await register('nulo@example.com');
     assert.equal((await call('POST', '/api/books', cookie, newBook(['a\u0000b']))).status, 400);

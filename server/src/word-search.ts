@@ -4,6 +4,8 @@ import type { FastifyInstance } from 'fastify';
 import type { Db } from './db.js';
 import type { Dictionary, Sense } from './dictionary.js';
 import { AppError } from './errors.js';
+import { needWordRoom } from './notebook.js';
+import { checkedText } from './text.js';
 import { cleanText, LANGUAGE_PATTERN } from './format.js';
 import { limiter } from './limits.js';
 import type { Translator } from './translator.js';
@@ -175,11 +177,12 @@ export function wordSearchRoutes(app: FastifyInstance, db: Db, { dictionary, tra
     '/api/dictionary/words',
     { schema: { body: body({ word, lang, meaning: { type: 'string', maxLength: MAX_MEANING }, favorite: { type: 'boolean' } }) } },
     async (request) => {
-      const text = cleanText(request.body.word).normalize('NFC').trim();
-      const meaning = cleanText(request.body.meaning).normalize('NFC').trim();
+      const text = checkedText(cleanText(request.body.word));
+      const meaning = checkedText(cleanText(request.body.meaning));
       if (!text) throw new AppError(400, 'Escribe la palabra.');
       if (!meaning) throw new AppError(400, 'Escribe lo que significa.');
       const { learningId } = await learningOf(request.userId, request.body.lang);
+      await needWordRoom(db, request.userId, request.body.lang, text);
       const { rows } = await db.query(
         `INSERT INTO words (user_id, learning_id, word, lang, meaning, favorite) VALUES ($1, $2, $3, $4, $5, $6)
          ON CONFLICT (learning_id, lang, lower(word)) DO UPDATE SET favorite = excluded.favorite
