@@ -860,6 +860,30 @@ describe('notebook', () => {
     assert.equal((await call('PATCH', '/api/me', cookie, { dailyGoal: 50 })).body.dailyGoal, 50);
   });
 
+  it('looks a word up in the dictionary, with examples, and stars it in the vocabulary of its language', async () => {
+    const cookie = await register('dictionary@example.com');
+    const before = (await call('GET', '/api/dictionary?word=zyzzyva&lang=en', cookie)).body;
+    assert.equal(before.entry.source, 'traductor');
+    assert.deepEqual(before.entry.senses[0].translations, ['es: zyzzyva']);
+    assert.equal(before.entry.saved, null);
+    assert.equal(before.reverse, null);
+
+    const star = (favorite: boolean) =>
+      call('PUT', '/api/dictionary/words', cookie, { word: 'zyzzyva', lang: 'en', meaning: 'gorgojo', favorite });
+    assert.equal((await star(true)).body.favorite, true);
+    const [word] = (await call('GET', '/api/words', cookie)).body;
+    assert.equal(word.favorite, true);
+    assert.equal((await call('GET', '/api/dictionary?word=Zyzzyva&lang=en', cookie)).body.saved.favorite, true);
+    // Without the star it stays in the vocabulary.
+    assert.equal((await star(false)).body.favorite, false);
+    assert.equal((await call('GET', '/api/words', cookie)).body.length, 1);
+
+    // Only the languages being learned.
+    assert.equal((await call('GET', '/api/dictionary?word=hund&lang=de', cookie)).status, 404);
+    assert.equal((await call('GET', '/api/dictionary?word=hola&lang=es', cookie)).status, 404);
+    assert.equal((await call('GET', '/api/dictionary?word=hello&lang=en')).status, 401);
+  });
+
   it('looks up a word the dictionary lacks with the translator', async () => {
     const cookie = await register('lookup@example.com');
     const { body } = await call('GET', '/api/lookup?word=book&lang=en', cookie);

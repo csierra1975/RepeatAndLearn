@@ -37,11 +37,41 @@ describe('dictionary', () => {
     assert.ok(!verbForms('attendre').includes('attennent'));
   });
 
+  it('gives the meanings one by one, the usual first, without the odd translations', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'dictionary-'));
+    const make = (pair: string, rows: [string, string | null, string, string, number, number, number][]) => {
+      const db = new DatabaseSync(join(dir, `${pair}.sqlite3`));
+      db.exec('CREATE TABLE translation (lexentry, sense, written_rep, trans_list, score, is_good, importance)');
+      const add = db.prepare('INSERT INTO translation VALUES (?, ?, ?, ?, ?, ?, ?)');
+      for (const row of rows) add.run(...row);
+      db.close();
+    };
+    make('en-es', [
+      ['eng/date__Noun__1', 'a day', 'date', 'fecha', 90, 1, 1],
+      ['eng/date__Noun__1', 'a meeting', 'date', 'cita | apoinmen', 150, 1, 1],
+    ]);
+    make('es-en', [
+      [null as unknown as string, null, 'cita', 'date', 1, 0, 0.3],
+      [null as unknown as string, null, 'apoinmen', 'date', 1, 0, 0.0001],
+    ]);
+    const dictionary = wikdictDictionary(dir, 'http://127.0.0.1:9');
+    assert.deepEqual(await dictionary.senses('en', 'es', 'Date'), {
+      word: 'date',
+      senses: [
+        { part: 'nombre', translations: ['cita'], explanation: 'a meeting' },
+        { part: 'nombre', translations: ['fecha'], explanation: 'a day' },
+      ],
+    });
+    assert.equal(await dictionary.senses('en', 'es', 'xyz'), null);
+    assert.deepEqual(await dictionary.meaning('en', 'es', 'Cita'), [{ word: 'date', part: 'nombre', explanation: 'a meeting' }]);
+    await rm(dir, { recursive: true });
+  });
+
   it('groups meanings by part of speech and prefers a good base form to a doubtful entry', async () => {
     const dir = await mkdtemp(join(tmpdir(), 'dictionary-'));
     const db = new DatabaseSync(join(dir, 'en-es.sqlite3'));
-    db.exec('CREATE TABLE translation (lexentry, written_rep, trans_list, score, is_good, importance)');
-    const add = db.prepare('INSERT INTO translation VALUES (?, ?, ?, ?, ?, ?)');
+    db.exec('CREATE TABLE translation (lexentry, sense, written_rep, trans_list, score, is_good, importance)');
+    const add = db.prepare('INSERT INTO translation (lexentry, written_rep, trans_list, score, is_good, importance) VALUES (?, ?, ?, ?, ?, ?)');
     add.run('eng/leave__Verb__1', 'leave', 'salir | dejar | partir', 100, 1, 2);
     add.run('eng/leave__Noun__1', 'leave', 'permiso', 50, 1, 1);
     add.run(null, 'leaves', 'hojas', 1, 0, 0);

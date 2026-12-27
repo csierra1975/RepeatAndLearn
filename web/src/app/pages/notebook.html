@@ -99,17 +99,28 @@
         @if (!all.length) {
           <p class="callout">Todavía no tienes palabras. Al practicar, haz Ctrl + clic en una palabra (en el móvil, mantenla pulsada) y añádela.</p>
         }
+        @if (all.length) {
+          <div class="tabs" role="group" aria-label="Qué palabras ver">
+            <button type="button" class="chip" [attr.aria-pressed]="!onlyFavorites()" (click)="onlyFavorites.set(false)">Todas · {{ all.length }}</button>
+            <button type="button" class="chip" [attr.aria-pressed]="onlyFavorites()" (click)="onlyFavorites.set(true)">★ Favoritas · {{ favoriteWords().length }}</button>
+          </div>
+          @if (onlyFavorites() && !favoriteWords().length) {
+            <p class="callout">Todavía no tienes palabras favoritas. Márcalas con la estrella.</p>
+          }
+        }
         <div class="notebook-columns">
           <ul class="entries">
-            @for (word of all; track word.id) {
-              <li [id]="'palabra-' + word.id" [class.current]="palabra() === '' + word.id">
+            @for (word of listed(); track word.id) {
+              <li class="vocab" [id]="'palabra-' + word.id" [class.current]="palabra() === '' + word.id">
                 <button type="button" class="round" (click)="say(word.lang, word.word)" [attr.aria-label]="'Escuchar: ' + word.word">▶</button>
                 <div class="phrase">
-                  <span class="source" [lang]="word.lang">{{ word.word }}</span>
+                  <button type="button" class="word-link source" [lang]="word.lang" (click)="openWord(word)">{{ word.word }}</button>
                   <span class="hint">{{ word.meaning }}</span>
                 </div>
                 <span class="state" [class]="state(word).css">{{ state(word).name }}</span>
-                <button type="button" class="round" (click)="removeWord(word)" [attr.aria-label]="'Borrar: ' + word.word" title="Borrar">✕</button>
+                <button type="button" class="round star" [attr.aria-pressed]="word.favorite" (click)="starWord(word)"
+                  [attr.aria-label]="(word.favorite ? 'Quitar de favoritas: ' : 'Guardar en favoritas: ') + word.word"
+                  [title]="word.favorite ? 'Quitar de favoritas' : 'Guardar en favoritas'">{{ word.favorite ? '★' : '☆' }}</button>
               </li>
             }
           </ul>

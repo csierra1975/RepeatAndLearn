@@ -1,0 +1,137 @@
+<dialog #dialog class="dic" closedby="any" aria-labelledby="dic-title" (close)="closed()">
+  <div class="dic-top">
+    <div class="dic-line">
+      <h2 id="dic-title">Diccionario</h2>
+      <button type="button" class="round" aria-label="Cerrar" (click)="close()">✕</button>
+    </div>
+    @if (languages().length > 1) {
+      <div class="dic-langs" role="group" aria-label="Idioma">
+        @for (code of languages(); track code) {
+          <button type="button" class="chip" [attr.aria-pressed]="lang() === code" (click)="choose(code)">{{ session.languageName(code) }}</button>
+        }
+      </div>
+    }
+    <form class="dic-search" role="search" (submit)="submit($event)">
+      <input #box type="search" name="word" maxlength="60" autocomplete="off" autocapitalize="none" spellcheck="false"
+        enterkeyhint="search" placeholder="Escribe una palabra" aria-label="Palabra" />
+      <button class="round" aria-label="Buscar"><app-icon [path]="icons.search" /></button>
+    </form>
+    @if (lang()) { <p class="hint">Escribe en {{ name(own()) }} o en {{ name(lang()) }}</p> }
+  </div>
+
+  <div class="dic-body" aria-live="polite">
+    <p role="alert" class="error">{{ error() }}</p>
+    @if (searching()) { <p role="status">Buscando…</p> }
+
+    @if (found(); as result) {
+      @if (result.saved; as kept) {
+        @if (!result.entry || result.entry.saved?.id !== kept.id) {
+          <p class="kept">✓ En tu vocabulario: <strong>{{ kept.word }}</strong>, {{ kept.meaning }}</p>
+          <button type="button" class="option small-option danger dic-remove" (click)="remove(kept)">{{ removing() ? '¿Seguro? Quitar' : 'Quitar del vocabulario' }}</button>
+        }
+      }
+
+      @if (result.entry; as entry) {
+        <section class="dic-part">
+          <div class="dic-line">
+            <h3 class="dic-word" [lang]="lang()">{{ entry.word }}</h3>
+            <button type="button" class="round star" [attr.aria-pressed]="!!entry.saved?.favorite" [disabled]="busy()"
+              (click)="star(entry.word, meaningOf(entry), entry.saved)"
+              [attr.aria-label]="entry.saved?.favorite ? 'Quitar de favoritas' : 'Guardar en favoritas'"
+              [title]="entry.saved?.favorite ? 'Quitar de favoritas' : 'Guardar en favoritas'">{{ entry.saved?.favorite ? '★' : '☆' }}</button>
+          </div>
+          @if (sound(entry.word) || entry.senses[0]?.part) {
+            <p class="hint">{{ sound(entry.word) }}@if (sound(entry.word) && entry.senses[0]?.part) { · }{{ entry.senses[0]?.part }}</p>
+          }
+          <div class="row">
+            <button type="button" (click)="say(entry.word)">▶ Escuchar</button>
+            <button type="button" (click)="say(entry.word, 0.65)">▶ Despacio</button>
+          </div>
+          @if (entry.saved; as kept) {
+            <div class="kept dic-line wrap">
+              <span>✓ Guardada en tu vocabulario@if (lang() !== active()) { de {{ name(lang()) }} }</span>
+              @if (lang() === active()) {
+                <a routerLink="/cuaderno" [queryParams]="{ tab: 'vocabulario', palabra: kept.id }" (click)="close()">Ver en Mi cuaderno</a>
+              }
+            </div>
+            <button type="button" class="option small-option danger dic-remove" (click)="remove(kept)">{{ removing() ? '¿Seguro? Quitar' : 'Quitar del vocabulario' }}</button>
+          }
+        </section>
+        <section>
+          <h4>Qué significa</h4>
+          <ol class="dic-senses">
+            @for (sense of entry.senses; track $index) {
+              <li>
+                <span class="n" aria-hidden="true">{{ $index + 1 }}</span>
+                <span>
+                  <strong [lang]="own()">{{ sense.translations.join(', ') }}</strong>
+                  @if (sense.part && sense.part !== entry.senses[0]?.part) { <span class="hint"> · {{ sense.part }}</span> }
+                  @if (sense.explanation) { <span class="hint">{{ sense.explanation }}</span> }
+                </span>
+              </li>
+            }
+          </ol>
+          @if (entry.source === 'traductor') { <p class="hint">No está en el diccionario: es una traducción automática, revísala.</p> }
+        </section>
+      }
+
+      @if (result.reverse; as reverse) {
+        <section>
+          <h4>«{{ word() }}» en {{ name(lang()) }} se dice…</h4>
+          <ul class="dic-others">
+            @for (item of reverse.items; track item.word) {
+              <li>
+                <span class="grow">
+                  <button type="button" class="word-link dic-other" [lang]="lang()" (click)="again(item.word)">{{ item.word }}</button>
+                  <span class="hint"> {{ sound(item.word) }}</span>
+                  @if (item.hint) { <span class="hint dic-under">{{ item.hint }}</span> }
+                </span>
+                <button type="button" class="round" (click)="say(item.word)" [attr.aria-label]="'Escuchar: ' + item.word">▶</button>
+                <button type="button" class="round star" [attr.aria-pressed]="!!item.saved?.favorite" [disabled]="busy()"
+                  (click)="star(item.word, word(), item.saved)"
+                  [attr.aria-label]="(item.saved?.favorite ? 'Quitar de favoritas: ' : 'Guardar en favoritas: ') + item.word">{{ item.saved?.favorite ? '★' : '☆' }}</button>
+              </li>
+            }
+          </ul>
+          @if (reverse.source === 'traductor') { <p class="hint">No está en el diccionario: es una traducción automática, revísala.</p> }
+        </section>
+      }
+
+      @if (result.entry?.examples?.length) {
+        <ng-container [ngTemplateOutlet]="examples" [ngTemplateOutletContext]="{ list: result.entry!.examples, mark: result.entry!.word, from: lang() }" />
+      }
+      @if (result.reverse?.examples?.length) {
+        <ng-container [ngTemplateOutlet]="examples" [ngTemplateOutletContext]="{ list: result.reverse!.examples, mark: word(), from: own() }" />
+      }
+      @if (!result.entry && !result.reverse) { <p>No hemos encontrado «{{ word() }}».</p> }
+    } @else if (!searching() && !error() && lastAsked().length) {
+      <section>
+        <h4>Lo último que has buscado</h4>
+        <div class="row">
+          @for (last of lastAsked(); track last) {
+            <button type="button" class="chip" (click)="again(last)">{{ last }}</button>
+          }
+        </div>
+      </section>
+    }
+  </div>
+  <p class="dic-foot">Significados de Wiktionary, a través de <a href="https://www.wikdict.com" rel="noopener" target="_blank">WikDict</a> (CC BY-SA)</p>
+</dialog>
+
+<ng-template #examples let-list="list" let-mark="mark" let-from="from">
+  <section>
+    <h4>Ejemplos de tus libros</h4>
+    <ul class="dic-examples">
+      @for (example of list; track $index) {
+        <li>
+          <button type="button" class="round" (click)="hear(example, from)" [attr.aria-label]="'Escuchar: ' + example.text">▶</button>
+          <span class="grow">
+            <span [lang]="from">@for (piece of parts(example.text, mark); track $index) {@if (piece.marked) {<mark>{{ piece.part }}</mark>} @else {<span>{{ piece.part }}</span>}}</span>
+            <span class="hint dic-under">{{ example.translation }}</span>
+          </span>
+          <span class="hint from">{{ example.book }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+</ng-template>

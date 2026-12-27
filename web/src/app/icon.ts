@@ -35,6 +35,8 @@ export const ICONS = {
   copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
   plus: 'M12 5v14M5 12h14',
   play: 'M7 4l13 8-13 8z',
+  dictionary: 'M19 17V3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12v-4H7a2 2 0 0 0-2 2M9.5 13l2.7-7 2.7 7M10.4 10.8h3.6',
+  search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
 };
 

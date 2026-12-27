@@ -407,7 +407,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
   app.get<{ Querystring: { day?: string } }>('/api/words', { schema: { querystring: dayQuery } }, async (request) => {
     const day = localDay(request.query.day);
     const { rows } = await db.query(
-      `SELECT w.id::int AS id, w.word, w.lang, w.meaning, w.step, w.graded IS NULL AS fresh, w.lapsed,
+      `SELECT w.id::int AS id, w.word, w.lang, w.meaning, w.favorite, w.step, w.graded IS NULL AS fresh, w.lapsed,
          (w.due IS NULL OR w.due <= $2::date) AS due,
          (SELECT t.content FROM phrase_texts t WHERE t.phrase_id = w.phrase_id AND t.lang = w.lang) AS phrase
        FROM words w

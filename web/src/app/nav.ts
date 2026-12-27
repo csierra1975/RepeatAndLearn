@@ -3,13 +3,19 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Session } from './api';
+import { ICONS, Icon } from './icon';
 import { sectionOf } from './section';
+import { WordSearch } from './word-search';
 
 /** The ways into the parts of the application: at the bottom on phones, at the top elsewhere. */
 @Component({
   selector: 'app-nav',
-  imports: [RouterLink],
+  imports: [Icon, RouterLink],
   template: `
+    <div class="topbar">
+      <span class="brand">RepeatAndLearn</span>
+      <button type="button" class="dic-open" (click)="words.open()"><app-icon [path]="icons.dictionary" />Diccionario</button>
+    </div>
     <nav class="tabbar" aria-label="Principal">
       @for (item of items; track item.path) {
         @if (item.path !== '/gramatica' || session.grammar()) {
@@ -22,11 +28,14 @@ import { sectionOf } from './section';
           </a>
         }
       }
+      <button type="button" class="dic-open wide-only" (click)="words.open()"><app-icon [path]="icons.dictionary" />Diccionario</button>
     </nav>
   `,
 })
 export class AppNav {
   protected readonly session = inject(Session);
+  protected readonly words = inject(WordSearch);
+  protected readonly icons = ICONS;
   private readonly router = inject(Router);
   protected readonly url = toSignal(
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd), map((event) => event.urlAfterRedirects)),

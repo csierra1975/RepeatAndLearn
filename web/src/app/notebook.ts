@@ -47,6 +47,7 @@ export interface Word {
   step: number;
   fresh: boolean;
   lapsed: boolean;
+  favorite: boolean;
   due: boolean;
   phrase: string | null;
 }
@@ -96,6 +97,8 @@ export class Notebook {
   editNote = (id: number, content: string) => firstValueFrom(this.http.patch(`/api/notes/${id}`, { content }));
   removeNote = (id: number) => firstValueFrom(this.http.delete(`/api/notes/${id}`));
   lookup = (word: string, lang: string) => firstValueFrom(this.http.get<Lookup>('/api/lookup', { params: { word, lang } }));
+  /** Counts what is saved or removed from the dictionary, so the vocabulary on screen is read again. */
+  readonly changed = signal(0);
   /** The words of the vocabulary as they are written in a phrase, to tell them apart in any text. */
   readonly saved = signal<ReadonlyMap<string, Word>>(new Map());
   words = async () => {
@@ -109,6 +112,9 @@ export class Notebook {
     );
     // The word is saved even if the marks cannot be read again.
     await this.words().catch(() => {});
+  };
+  setWordFavorite = async (word: Pick<Word, 'word' | 'lang' | 'meaning'>, favorite: boolean) => {
+    await firstValueFrom(this.http.put('/api/dictionary/words', { word: word.word, lang: word.lang, meaning: word.meaning, favorite }));
   };
   removeWord = async (id: number) => {
     await firstValueFrom(this.http.delete(`/api/words/${id}`));

@@ -4,6 +4,7 @@ import { Session, errorMessage } from '../api';
 import { GrammarNote, Notebook, Notes, SavedItem, SavedPhrase, Word, sayUrl } from '../notebook';
 import { bookName } from '../book-name';
 import { WordCard } from '../word-card';
+import { WordSearch } from '../word-search';
 import { Words } from '../words';
 
 type Tab = 'favoritas' | 'vocabulario' | 'notas';
@@ -67,6 +68,10 @@ export class NotebookPage {
     }
   }
   private answering = false;
+  protected readonly dictionary = inject(WordSearch);
+  protected readonly onlyFavorites = signal(false);
+  protected readonly favoriteWords = computed(() => (this.words() ?? []).filter((word) => word.favorite));
+  protected readonly listed = computed(() => (this.onlyFavorites() ? this.favoriteWords() : (this.words() ?? [])));
   protected readonly due = computed(() => (this.words() ?? []).filter((word) => word.due));
   protected readonly tabs: { id: Tab; name: string }[] = [
     { id: 'favoritas', name: 'Favoritas' },
@@ -79,6 +84,10 @@ export class NotebookPage {
     effect(() => {
       this.session.pairSaved();
       untracked(() => void this.load());
+    });
+    // Words saved or removed in the dictionary, which opens over this page.
+    effect(() => {
+      if (this.notebook.changed()) untracked(() => void this.attempt(async () => this.words.set(await this.notebook.words())));
     });
     effect(() => {
       const id = this.palabra();
@@ -211,8 +220,16 @@ export class NotebookPage {
     this.dialogElement().nativeElement.close();
   }
 
-  protected removeWord(word: Word) {
-    this.open({ kind: 'delete', title: '¿Borrar esta palabra?', detail: word.word, work: () => this.notebook.removeWord(word.id) });
+  protected async starWord(word: Word) {
+    await this.attempt(async () => {
+      await this.notebook.setWordFavorite(word, !word.favorite);
+      this.words.update((all) => all!.map((other) => (other.id === word.id ? { ...other, favorite: !word.favorite } : other)));
+    });
+  }
+
+  /** Its meanings and examples, and where it can be taken out of the vocabulary. */
+  protected openWord(word: Word) {
+    this.dictionary.open(word.word.replace(/^to /i, ''), word.lang);
   }
 
   protected removeSection(section: Notes['sections'][number]) {
