@@ -34,8 +34,8 @@ function focusTitle() {
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
     @if (session.profile() && nav()) {
-      <app-dev-bar />
       <app-nav />
+      <app-dev-bar />
       <app-word-search />
     }
     <main id="contenido" tabindex="-1"><router-outlet /></main>
