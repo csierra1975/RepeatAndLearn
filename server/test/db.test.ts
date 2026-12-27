@@ -17,6 +17,9 @@ test('makes the database from scratch, and the app opens only one with its schem
     await server.query('CREATE DATABASE repeat_schema_test');
     await assert.rejects(connect(url.href), DatabaseOutdated);
 
+    // Closing a pool does not wait for the server to let go of its connections, and `createDb` would cut them,
+    // failing the test. Dropping without FORCE waits for them to leave.
+    await server.query('DROP DATABASE repeat_schema_test');
     await (await createDb(url.href)).end();
     let db = await connect(url.href);
     // The data that comes with the app, as crear.sh loads it.
@@ -30,10 +33,14 @@ test('makes the database from scratch, and the app opens only one with its schem
     await db.end();
     await assert.rejects(connect(url.href), DatabaseOutdated);
 
+    // Closing a pool does not wait for the server to let go of its connections, and `createDb` would cut them,
+    // failing the test. Dropping without FORCE waits for them to leave.
+    await server.query('DROP DATABASE repeat_schema_test');
     await (await createDb(url.href)).end();
     db = await connect(url.href);
     assert.equal(await count(db, 'books'), 0);
     await db.end();
+    await server.query('DROP DATABASE repeat_schema_test');
   } finally {
     await server.query('DROP DATABASE IF EXISTS repeat_schema_test WITH (FORCE)');
     await server.end();
