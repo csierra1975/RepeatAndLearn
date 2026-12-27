@@ -3,6 +3,7 @@ import { Router, RouterLink } from '@angular/router';
 import { Courses, LEVELS, Level, Session, errorMessage } from '../api';
 import { CourseHelp } from '../course-help';
 import { levelName } from '../book-name';
+import { injectQuotas } from '../quotas';
 
 type Missing = 'language' | 'title';
 
@@ -20,6 +21,8 @@ const MISSING: Record<Missing, { text: string; control: string }> = {
       <a class="button go-back" [routerLink]="id() ? ['/aprendizajes', id()] : ['/']">Volver</a>
       <h1>{{ id() ? 'Cambiar el aprendizaje' : 'Nuevo aprendizaje' }}</h1>
       <app-course-help />
+      @if (!id() && quotas.full('courses'); as full) { <p class="callout">{{ full }}</p> }
+      @else if (id() || quotas.room('courses')) {
       <form class="stack" novalidate (submit)="save($event)">
         @if (!id()) {
           <fieldset class="stack" [class.unfilled]="lacks('language')" [attr.aria-describedby]="lacks('language') ? 'language-missing' : null">
@@ -48,11 +51,13 @@ const MISSING: Record<Missing, { text: string; control: string }> = {
         <p role="alert" class="error">{{ missingText() || error() }}</p>
         <button class="primary start" [disabled]="busy()">{{ id() ? 'Guardar' : 'Crear el aprendizaje' }}</button>
       </form>
+      }
     </div>
   `,
 })
 export class CourseFormPage implements OnInit {
   protected readonly session = inject(Session);
+  protected readonly quotas = injectQuotas();
   private readonly courses = inject(Courses);
   private readonly router = inject(Router);
   readonly id = input<string>();

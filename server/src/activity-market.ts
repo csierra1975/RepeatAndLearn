@@ -9,6 +9,7 @@ import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { cleanText } from './format.js';
 import { limiter } from './limits.js';
+import { oneAtATime } from './quota.js';
 import { lockPublicName, type MarketOptions } from './market.js';
 import { hiddenShape, needNotHidden } from './moderation-records.js';
 
@@ -117,6 +118,7 @@ export function activityMarketRoutes(app: FastifyInstance, db: Db, { admins, mai
       const { rows } = await tx.query(`SELECT author_id FROM market_activities m WHERE m.id = $1 AND ${VISIBLE} FOR SHARE`, [id]);
       if (!rows[0]) throw gone();
       if (rows[0].author_id === request.userId) throw new AppError(400, 'Esta actividad es tuya: ya la tienes.');
+      await oneAtATime(tx, request.userId);
       const { rows: [count] } = await tx.query('SELECT count(*)::int AS total FROM activities WHERE user_id = $1', [request.userId]);
       if (count.total >= MAX_ACTIVITIES) throw new AppError(400, `Puedes tener ${MAX_ACTIVITIES} actividades como mucho. Borra alguna para añadir otra.`);
       const { rows: made } = await tx.query(

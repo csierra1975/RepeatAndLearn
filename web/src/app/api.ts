@@ -5,6 +5,7 @@ import { catchError, firstValueFrom, throwError } from 'rxjs';
 import type { Target } from './grammar-api';
 import { Look, applyLook } from './look';
 import type { PdfStyle } from './pdf/styles';
+import type { QuotaKind } from './quotas';
 
 export type Level = 'principiante' | 'medio' | 'avanzado';
 export const LEVELS: Level[] = ['principiante', 'medio', 'avanzado'];
@@ -670,7 +671,10 @@ export class Market {
     firstValueFrom(this.http.post('/api/market-reports', { marketId, remove, ...(reviewId && { reviewId }) }));
 }
 
+/** An account's own numbers of what it can create; null where it has the general one. */
+export type OwnQuotas = Record<QuotaKind, number | null>;
 export interface AdminUser {
+  quotas: OwnQuotas;
   id: string;
   email: string;
   publicName: string | null;
@@ -694,6 +698,8 @@ export interface AdminBook {
 }
 
 export interface Settings {
+  /** What each person can create of each kind. */
+  quotas: Record<QuotaKind, number>;
   maxBooks: number;
   /** Days an account must have before it publishes or reviews. */
   newAccountDays: number;
@@ -723,9 +729,10 @@ export class Administration {
   private readonly http = inject(HttpClient);
 
   users = (q: string, page: number) =>
-    firstValueFrom(this.http.get<{ users: AdminUser[]; more: boolean }>('/api/admin/users', { params: { q, page } }));
+    firstValueFrom(this.http.get<{ users: AdminUser[]; more: boolean; general: Record<QuotaKind, number> }>('/api/admin/users', { params: { q, page } }));
   change = (id: string, changes: { admin?: boolean; blocked?: boolean }) =>
     firstValueFrom(this.http.patch(`/api/admin/users/${id}`, changes));
+  setQuotas = (id: string, quotas: OwnQuotas) => firstValueFrom(this.http.put(`/api/admin/users/${id}/quotas`, quotas));
   phraseFilter = () => firstValueFrom(this.http.get<PhraseFilter>('/api/admin/phrase-filter'));
   turnPhraseFilter = (enabled: boolean) => firstValueFrom(this.http.put('/api/admin/phrase-filter', { enabled }));
   settings = () => firstValueFrom(this.http.get<Settings>('/api/admin/settings'));

@@ -8,6 +8,7 @@ import { ICONS, Icon } from '../icon';
 import { LastPractice, forgetPractice, lastPractice, stillThere } from '../last-practice';
 import { Notebook, Summary } from '../notebook';
 import { CourseProgress, Progress, stateOf, sum } from '../progress';
+import { injectQuotas } from '../quotas';
 import { Tip } from '../tip';
 import { TodayReview } from '../today-review';
 
@@ -61,8 +62,9 @@ import { TodayReview } from '../today-review';
         <section class="panel stack" aria-labelledby="courses-title">
           <div class="row between">
             <h2 id="courses-title" class="main-title">Mis aprendizajes</h2>
-            <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a>
+            @if (quotas.room('courses')) { <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a> }
           </div>
+          @if (quotas.full('courses'); as full) { <p class="callout">{{ full }}</p> }
           @if (!courses().length) { <app-course-help /> }
           <ul class="books">
             @for (course of courses(); track course.id) {
@@ -96,10 +98,11 @@ import { TodayReview } from '../today-review';
     <dialog #first aria-labelledby="first-title" closedby="any">
       <div class="stack">
         <h2 id="first-title">Ya tienes tu primera lista de frases</h2>
-        <p>Ya puedes crear tu primer aprendizaje con ella.</p>
+        @if (quotas.full('courses'); as full) { <p>{{ full }}</p> }
+        @else { <p>Ya puedes crear tu primer aprendizaje con ella.</p> }
         <div class="row end">
           <button type="button" (click)="first.close()">Ahora no</button>
-          <a class="button primary" routerLink="/aprendizajes/nuevo">Crear aprendizaje</a>
+          @if (quotas.room('courses')) { <a class="button primary" routerLink="/aprendizajes/nuevo">Crear aprendizaje</a> }
         </div>
       </div>
     </dialog>
@@ -107,6 +110,7 @@ import { TodayReview } from '../today-review';
 })
 export class LibraryPage {
   protected readonly session = inject(Session);
+  protected readonly quotas = injectQuotas();
   protected readonly icons = ICONS;
   private readonly router = inject(Router);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('first');

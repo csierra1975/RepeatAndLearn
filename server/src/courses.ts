@@ -7,6 +7,7 @@ import { inLibrary } from './library.js';
 import { cards } from './cards.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
+import { needQuota } from './quota.js';
 import { checkedText } from './text.js';
 import { expressionOf } from './grammar.js';
 import { LANGUAGES, LANGUAGE_PATTERN, LEVELS, MAX_NAME_LENGTH, cleanText, type Level } from './format.js';
@@ -201,6 +202,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
       const { language, bookIds = [], level = 'principiante' } = request.body;
       if (!LANGUAGES.some((known) => known.code === language)) throw new AppError(400, 'Ese idioma todavía no está disponible.');
       const id = await transaction(db, async (tx) => {
+        await needQuota(tx, request.userId, 'courses');
         const { rows: me } = await tx.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
         const base: string = me[0].base;
         const { rows: had } = await tx.query('SELECT count(*)::int AS total FROM courses WHERE user_id = $1', [request.userId]);
