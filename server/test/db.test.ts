@@ -43,7 +43,7 @@ test('makes the database from scratch, and the app opens only one with its schem
 test('a database from before, with its migrations, ends up like a new one', async () => {
   const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
   const read = (path: string) => readFile(new URL(path, import.meta.url), 'utf8');
-  const contents = async (db: pg.Pool) => {
+  const contents = async (db: pg.Client) => {
     const all = async (text: string) => (await db.query({ text, rowMode: 'array' })).rows.map((row) => row.join(' | ')).sort();
     return {
       columns: await all(`SELECT table_name, column_name, udt_name, is_nullable, column_default FROM information_schema.columns WHERE table_schema = 'public'`),
@@ -61,13 +61,15 @@ test('a database from before, with its migrations, ends up like a new one', asyn
     await server.query(`DROP DATABASE IF EXISTS ${name} WITH (FORCE)`);
     await server.query(`CREATE DATABASE ${name}`);
     url.pathname = `/${name}`;
-    const db = new pg.Pool({ connectionString: url.href });
+    // One connection, closed before the database is dropped: cutting a pool's that are still closing fails the test.
+    const db = new pg.Client({ connectionString: url.href });
+    await db.connect();
     try {
       for (const file of files) await db.query(await read(file));
       return await contents(db);
     } finally {
       await db.end();
-      await server.query(`DROP DATABASE ${name} WITH (FORCE)`);
+      await server.query(`DROP DATABASE ${name}`);
       await server.end();
     }
   };

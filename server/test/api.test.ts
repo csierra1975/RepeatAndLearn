@@ -9,6 +9,9 @@ import { buildApp } from '../src/app.js';
 import { createDb, type Db } from '../src/db.js';
 import { situationsSql } from '../src/situations.js';
 
+// The fake translator and recogniser can be made to fail, to answer something else or to take their time.
+const translating = { down: false, say: null as string | null, hold: null as { text: string; asked: () => void; go: Promise<void> } | null };
+const recognizing = { waiting: 0, go: null as Promise<void> | null };
 let db: Db;
 const mails: { to: string; text: string }[] = [];
 let app: FastifyInstance;
@@ -33,10 +36,25 @@ before(async () => {
   // A fake translator too, only between Spanish, English and German.
   const translator = {
     supports: (from: string, to: string) => [from, to].every((lang) => ['es', 'en', 'de', 'fr'].includes(lang)),
-    translate: async (_from: string, to: string, text: string) => `${to}: ${text}`,
+    translate: async (_from: string, to: string, text: string) => {
+      if (translating.down) throw new Error('down');
+      if (translating.hold?.text === text) {
+        translating.hold.asked();
+        await translating.hold.go;
+      }
+      return translating.say ?? `${to}: ${text}`;
+    },
   };
   // The fake recogniser "hears" the bytes that are sent as the recording.
-  const recognizer = { transcribe: async (_lang: string, wav: Buffer) => wav.toString() };
+  const recognizer = {
+    transcribe: async (_lang: string, wav: Buffer) => {
+      if (recognizing.go) {
+        recognizing.waiting++;
+        await recognizing.go;
+      }
+      return wav.toString();
+    },
+  };
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
   // The other tests make more things than a new account may: the numbers have their own tests below.
@@ -86,6 +104,12 @@ async function register(email: string) {
   const { status, response } = await confirmed({ email });
   assert.equal(status, 201);
   return `session=${response.cookies.find((c) => c.name === 'session')!.value}`;
+}
+
+/** Emails are sent after answering: waits for them, and a little more in case there are too many. */
+async function mailsArrive(all: () => boolean) {
+  for (let i = 0; i < 1000 && !all(); i++) await new Promise((resolve) => setTimeout(resolve, 10));
+  await new Promise((resolve) => setTimeout(resolve, 100));
 }
 
 async function translated(cookie: string, bookId: string, lang: string) {
@@ -1488,7 +1512,7 @@ describe('the market', () => {
       assert.equal((await call('POST', `/api/market/${marketId}/report`, cora, { reason: 'Falso', reviewId })).status, 204);
     }
     // Who looks after the market gets one email for each, not one for each time it is sent.
-    await new Promise((resolve) => setTimeout(resolve, 200));
+    await mailsArrive(() => mails.filter((mail) => mail.to === 'market-admin@example.com').length >= 2);
     const sent = mails.filter((mail) => mail.to === 'market-admin@example.com');
     assert.equal(sent.length, 2);
     assert.match(sent[0]!.text, /Libro «En la peluquería», de Ana \(market-ana@example\.com\)[\s\S]*Motivo: Ofende[\s\S]*Lo denuncia: market-cora@example\.com[\s\S]*https:\/\/app\.example\/admin\?ver=denuncias/);
@@ -1565,7 +1589,7 @@ describe('the market', () => {
     assert.equal((await change(anaId, { blocked: false }, ben)).status, 204);
     mails.length = 0;
     await call('POST', `/api/market/${despedida.id}/report`, ana, { reason: 'Prueba' });
-    for (let i = 0; i < 100 && mails.length < 2; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+    await mailsArrive(() => mails.length >= 2);
     assert.deepEqual(mails.map((mail) => mail.to).sort(), ['market-admin@example.com', 'market-ben@example.com']);
     assert.equal((await change(benId, { admin: false })).status, 204);
     assert.equal((await call('GET', '/api/admin/users', ben)).status, 404);
@@ -2272,5 +2296,240 @@ describe('groups', () => {
     assert.equal((await call('DELETE', at, ana)).status, 204);
     assert.deepEqual((await call('GET', '/api/groups', ana)).body, { groups: [], invites: [] });
     assert.equal((await call('GET', '/api/groups')).status, 401);
+  });
+});
+
+/** A date some days from today, as the app is told it. */
+const dayFrom = (days: number) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+
+/** A list with two phrases whose English is known, and what is needed to practise it aloud. */
+async function practiceSetup(email: string) {
+  const cookie = await register(email);
+  const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Uno', 'Dos']))).body;
+  await translated(cookie, bookId, 'en');
+  await call('PATCH', `/api/books/${bookId}/phrases/p0001`, cookie, { lang: 'en', text: 'What time is it?' });
+  await call('PATCH', `/api/books/${bookId}/phrases/p0002`, cookie, { lang: 'en', text: 'I am hungry.' });
+  const phrases = (await call('GET', `/api/books/${bookId}/phrases`, cookie)).body.phrases as { phraseId: string }[];
+  const userId = (await call('GET', '/api/me', cookie)).body.id as string;
+  const start = async () => (await call('POST', '/api/runs', cookie, { bookId, page: 1 })).body.runId as string;
+  const say = async (runId: string, code: string, heard: string) => {
+    const response = await app.inject({
+      method: 'POST', url: `/api/runs/${runId}/voice/${code}`, headers: { cookie, 'content-type': 'audio/wav' }, payload: Buffer.from(heard),
+    });
+    return { status: response.statusCode, ...response.json() };
+  };
+  const finish = async (runId: string, pauses = 0) => (await call('POST', `/api/runs/${runId}/finish`, cookie, { pauses })).body;
+  return { cookie, userId, bookId: bookId as string, ids: phrases.map((phrase) => phrase.phraseId), start, say, finish };
+}
+
+describe('when things come back to be reviewed', () => {
+  /** Lets days go by for what is kept in a table. */
+  const goBy = (table: string, where: string, value: string, days: number) =>
+    db.query(`UPDATE ${table} SET due = due - $2::int, graded = graded - $2::int WHERE ${where} = $1`, [value, days]);
+  const kept = async (table: string, where: string, value: string) =>
+    Object.values((await db.query(`SELECT step, due::text FROM ${table} WHERE ${where} = $1`, [value])).rows[0]);
+
+  it('takes longer each time a phrase is right, only when it is due, and starts over when it fails', async () => {
+    const { cookie, userId, ids } = await practiceSetup('repaso-frases@example.com');
+    const grade = (value: string) => call('POST', '/api/self-grade', cookie, { phraseId: ids[0], grade: value, day: dayFrom(0) });
+    const now = () => kept('phrase_reviews', 'user_id', userId);
+    const later = (days: number) => goBy('phrase_reviews', 'user_id', userId, days);
+
+    await grade('bien');
+    assert.deepEqual(await now(), [0, dayFrom(1)]);
+    await later(1);
+    await grade('bien');
+    assert.deepEqual(await now(), [1, dayFrom(3)]);
+    await grade('repetir'); // only the first answer of the day counts
+    assert.deepEqual(await now(), [1, dayFrom(3)]);
+    await later(1);
+    await grade('bien'); // before it is due
+    assert.deepEqual(await now(), [1, dayFrom(2)]);
+    await later(2);
+    await grade('bien');
+    assert.deepEqual(await now(), [2, dayFrom(7)]);
+    await later(7);
+    await grade('casi');
+    assert.deepEqual(await now(), [2, dayFrom(1)]);
+    await later(1);
+    await grade('repetir');
+    assert.deepEqual(await now(), [0, dayFrom(1)]);
+  });
+
+  it('does the same with the words of the vocabulary, each person with their own', async () => {
+    const cookie = await register('repaso-palabras@example.com');
+    await call('POST', '/api/words', cookie, { word: 'thanks', lang: 'en', meaning: 'gracias' });
+    const id = String((await call('GET', '/api/words', cookie)).body[0].id);
+    const review = (knew: boolean, who = cookie) => call('POST', `/api/words/${id}/review`, who, { knew, day: dayFrom(0) });
+    const now = () => kept('words', 'id', id);
+    const later = (days: number) => goBy('words', 'id', id, days);
+
+    assert.equal((await review(true, await register('repaso-ajeno@example.com'))).status, 404);
+    await review(true);
+    assert.deepEqual(await now(), [0, dayFrom(1)]);
+    await later(1);
+    await review(true);
+    assert.deepEqual(await now(), [1, dayFrom(3)]);
+    await review(false); // only the first answer of the day counts
+    assert.deepEqual(await now(), [1, dayFrom(3)]);
+    await later(1);
+    await review(true);
+    assert.deepEqual(await now(), [1, dayFrom(2)]);
+    await later(2);
+    await review(true);
+    assert.deepEqual(await now(), [2, dayFrom(7)]);
+    await later(7);
+    await review(false);
+    assert.deepEqual(await now(), [0, dayFrom(1)]);
+  });
+
+  it('does the same with the expressions of an aprendizaje', async () => {
+    const cookie = await register('repaso-expresiones@example.com');
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Expresiones', language: 'en' })).body.id as string;
+    const [{ key }] = (await call('GET', '/api/grammar/expressions?lang=en', cookie)).body;
+    await call('PATCH', `/api/courses/${course}`, cookie, { items: [key] });
+    const answer = () => call('POST', `/api/courses/${course}/study`, cookie, { item: key, knew: true, day: dayFrom(0) });
+    const learning = (await db.query('SELECT learning_id FROM courses WHERE id = $1', [course])).rows[0].learning_id as string;
+    await answer();
+    assert.deepEqual(await kept('item_reviews', 'learning_id', learning), [0, dayFrom(1)]);
+    await goBy('item_reviews', 'learning_id', learning, 1);
+    await answer();
+    assert.deepEqual(await kept('item_reviews', 'learning_id', learning), [1, dayFrom(3)]);
+  });
+
+  it('gives only the failed ones or only the favourites when asked', async () => {
+    const { cookie, ids } = await practiceSetup('repaso-filtro@example.com');
+    await call('POST', '/api/self-grade', cookie, { phraseId: ids[0], grade: 'repetir', day: dayFrom(-1) });
+    await call('PUT', `/api/favorites/phrases/${ids[1]}`, cookie);
+    const review = async (only: string) =>
+      (await call('GET', `/api/review?day=${dayFrom(0)}${only}`, cookie)).body.map((p: { phraseId: string }) => p.phraseId);
+    assert.deepEqual(await review(''), ids);
+    assert.deepEqual(await review('&only=failed'), [ids[0]]);
+    assert.deepEqual(await review('&only=favorites'), [ids[1]]);
+  });
+});
+
+describe('rules of practising aloud', () => {
+  it('accepts another way of saying it, and goes on without the translator', async () => {
+    const { start, say } = await practiceSetup('otra-forma@example.com');
+    const run = await start();
+    translating.say = 'Dos';
+    const other = await say(run, 'p0002', 'starving');
+    translating.say = null;
+    assert.deepEqual([other.score, other.alternative, other.words.every((w: { ok: boolean }) => w.ok)], [100, true, true]);
+    translating.down = true;
+    const without = await say(run, 'p0002', 'starving');
+    translating.down = false;
+    assert.deepEqual([without.status, without.score, without.alternative], [200, 0, false]);
+  });
+
+  it('corrects no more than three recordings of a person at once', async () => {
+    const { start, say } = await practiceSetup('cola@example.com');
+    const run = await start();
+    let release = () => {};
+    recognizing.go = new Promise<void>((resolve) => (release = resolve));
+    recognizing.waiting = 0;
+    const first = [1, 2, 3].map(() => say(run, 'p0001', 'what time is it'));
+    for (let i = 0; i < 1000 && recognizing.waiting < 3; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+    const fourth = say(run, 'p0001', 'what time is it');
+    const refused = await Promise.race([fourth, new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000))]);
+    release();
+    recognizing.go = null;
+    assert.equal(refused?.status, 429);
+    assert.deepEqual((await Promise.all(first)).map((r) => r.status), [200, 200, 200]);
+  });
+
+  it('masters a page only without pauses, and counts it in the aprendizaje', async () => {
+    const { cookie, bookId, start, say, finish } = await practiceSetup('superada@example.com');
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Superar', language: 'en', bookIds: [bookId] })).body.id;
+    const mastered = async () => (await call('GET', '/api/progress', cookie)).body.find((c: { id: string }) => c.id === course).books[0].mastered;
+    const whole = async (pauses: number) => {
+      const run = await start();
+      await say(run, 'p0001', 'what time is it');
+      await say(run, 'p0002', 'I am hungry');
+      return finish(run, pauses);
+    };
+    const paused = await whole(1);
+    assert.deepEqual([paused.completed, paused.mastered, await mastered()], [true, false, 0]);
+    assert.equal((await whole(0)).mastered, true);
+    assert.equal(await mastered(), 1);
+  });
+
+  it('does not count a page that has changed', async () => {
+    const { cookie, bookId, start, say, finish } = await practiceSetup('pagina-cambia@example.com');
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Cambios', language: 'en', bookIds: [bookId] })).body.id;
+    const done = async () => (await call('GET', '/api/progress', cookie)).body.find((c: { id: string }) => c.id === course).books[0].done;
+    await call('POST', '/api/listens', cookie, { bookId, page: 1 });
+    assert.equal(await done(), 1);
+    const run = await start();
+    await say(run, 'p0001', 'what time is it');
+    await say(run, 'p0002', 'I am hungry');
+    assert.equal((await call('DELETE', `/api/books/${bookId}/phrases/p0002`, cookie)).status, 204);
+    assert.equal((await finish(run)).completed, false);
+    assert.equal(await done(), 0);
+    assert.equal((await call('DELETE', `/api/books/${bookId}/phrases/p0099`, cookie)).status, 404);
+  });
+});
+
+describe('what must not be overwritten or outlive its time', () => {
+  it('keeps what a person wrote while the machine was translating that phrase', async () => {
+    const cookie = await register('a-la-vez@example.com');
+    let asked = () => {};
+    let release = () => {};
+    const reached = new Promise<void>((resolve) => (asked = resolve));
+    translating.hold = { text: 'Espera', asked, go: new Promise<void>((resolve) => (release = resolve)) };
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Espera']))).body;
+    await reached;
+    await call('PATCH', `/api/books/${bookId}/phrases/p0001`, cookie, { lang: 'en', text: 'Hold on' });
+    release();
+    translating.hold = null;
+    await translated(cookie, bookId, 'en');
+    // One more book goes through the queue, so the first one has been written by now.
+    await translated(cookie, (await call('POST', '/api/books', cookie, newBook(['Luego']))).body.bookId, 'en');
+    assert.equal((await textsOf(cookie, bookId))[0].en, 'Hold on');
+  });
+
+  it('says so when the translator fails', async (t) => {
+    t.mock.method(console, 'error', () => {});
+    const cookie = await register('sin-traductor@example.com');
+    translating.down = true;
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Nada']))).body;
+    let status = '';
+    for (let i = 0; i < 1000 && status !== 'error'; i++) {
+      status = (await call('GET', `/api/books/${bookId}/languages/en`, cookie)).body.status;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    translating.down = false;
+    assert.equal(status, 'error');
+  });
+
+  it('confirms an import only for who asked for it, and only for an hour', async () => {
+    const cookie = await register('importa@example.com');
+    const review = async () =>
+      (await call('POST', '/api/imports', cookie, { content: '[{"es":"Hola","en":"Hi"}]' })).body.importId as string;
+    const confirm = (id: string, who = cookie) => call('POST', `/api/imports/${id}/confirm`, who);
+    const first = await review();
+    assert.equal((await confirm(first, await register('importa-ajeno@example.com'))).status, 404);
+    await db.query("UPDATE imports SET created_at = now() - interval '61 minutes' WHERE id = $1", [first]);
+    assert.equal((await confirm(first)).status, 404);
+  });
+
+  it('refuses a link to change the password, or a code to enter, once their time is over', async () => {
+    const email = 'caducado@example.com';
+    await register(email);
+    await call('POST', '/api/auth/password-reset', undefined, { email });
+    await mailsArrive(() => mails.some((mail) => mail.to === email));
+    const token = mails.findLast((mail) => mail.to === email)!.text.match(/restablecer#(\S+)/)![1];
+    await db.query("UPDATE password_resets SET expires_at = now() - interval '1 minute'");
+    assert.equal((await call('POST', '/api/auth/password-reset/confirm', undefined, { token, password })).status, 400);
+
+    await db.query('UPDATE users SET admin = true WHERE email = $1', [email]);
+    const before = mails.length;
+    const { body } = await call('POST', '/api/auth/login', undefined, { email, password });
+    await mailsArrive(() => mails.length > before);
+    const code = mails.at(-1)!.text.match(/\b\d{6}\b/)![0];
+    await db.query("UPDATE login_codes SET expires_at = now() - interval '1 minute'");
+    assert.equal((await call('POST', '/api/auth/login/code', undefined, { token: body.codeToken, code })).status, 401);
+    await db.query('DELETE FROM users WHERE email = $1', [email]);
   });
 });

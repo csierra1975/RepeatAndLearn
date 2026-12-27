@@ -1,0 +1,51 @@
+# Runs every test on each pull request, and again on what reaches main.
+name: Pruebas
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: repeat
+          POSTGRES_PASSWORD: repeat
+          POSTGRES_DB: repeat
+        ports:
+          - 5440:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U repeat"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      # The translator only uses the processor.
+      ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pruebas del servidor y de la web
+        run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Pruebas en el navegador
+        run: npm run test:e2e
+      - name: Capturas de lo que ha fallado
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: e2e/results
+          if-no-files-found: ignore
