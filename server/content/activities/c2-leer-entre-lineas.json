@@ -367,12 +367,12 @@
           "why": "«Can't help» va con -ing."
         },
         {
-          "text": "She takes for granted that we will pay.",
-          "wrong": "takes for granted",
+          "text": "She takes it as granted that we will pay.",
+          "wrong": "as granted",
           "answers": [
-            "takes it for granted"
+            "for granted"
           ],
-          "why": "Hace falta «it» antes de la frase con «that»."
+          "why": "La expresión fija es «take it for granted», «darlo por hecho»."
         },
         {
           "text": "You would better leave now.",

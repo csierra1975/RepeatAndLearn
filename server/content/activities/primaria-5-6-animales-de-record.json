@@ -226,17 +226,17 @@
       "title": "El animal más duro del mundo",
       "about": "Practicas a buscar información en un texto.",
       "instruction": "Lee el texto y contesta.",
-      "text": "What is the toughest animal in the world? A lion? A shark? No! It's the water bear. It has eight legs and it is smaller than a grain of sand, so you need a microscope to see it. Water bears live everywhere: in the sea, on mountains and maybe in your garden! They can live without water for many years. In 2007, scientists sent some water bears into space. Many of them came back alive!",
+      "text": "What is the toughest animal in the world? A lion? A shark? No! It's the water bear. It has eight legs and it is about as small as a grain of sand, so you need a microscope to see it. Water bears live everywhere: in the sea, on mountains and maybe in your garden! They can live without water for many years. In 2007, scientists sent some water bears into space. Many of them came back alive!",
       "items": [
         {
           "question": "How big is a water bear?",
           "options": [
             "As big as a shark",
-            "Smaller than a grain of sand",
+            "As small as a grain of sand",
             "Bigger than a lion"
           ],
-          "answer": "Smaller than a grain of sand",
-          "why": "«Smaller than a grain of sand»: más pequeño que un grano de arena."
+          "answer": "As small as a grain of sand",
+          "why": "«About as small as a grain of sand»: como un grano de arena."
         },
         {
           "question": "How many legs does it have?",
