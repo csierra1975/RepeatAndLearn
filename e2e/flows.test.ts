@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { mkdir } from 'node:fs/promises';
 import { after, afterEach, before, describe, it } from 'node:test';
-import { start, url } from './app.js';
+import { start } from './app.js';
 
 let app: Awaited<ReturnType<typeof start>>;
+let url = '';
 /** The API calls that change something, to see what the screens ask for. */
 const calls: string[] = [];
 const email = 'persona@example.com';
@@ -13,6 +14,7 @@ let bookId = '';
 
 before(async () => {
   app = await start();
+  url = app.url;
   app.page.on('request', (request) => {
     const asked = new URL(request.url());
     if (asked.pathname.startsWith('/api/') && request.method() !== 'GET') calls.push(`${request.method()} ${asked.pathname}`);

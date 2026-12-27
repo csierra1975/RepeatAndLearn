@@ -5,8 +5,7 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { buildApp } from '../server/src/app.js';
 import { createDb } from '../server/src/db.js';
 
-const PORT = Number(process.env['E2E_PORT'] ?? 3999);
-export const url = `http://127.0.0.1:${PORT}`;
+const FIRST_PORT = Number(process.env['E2E_PORT'] ?? 3999);
 
 /** Half a second of silence. */
 function silence() {
@@ -27,10 +26,13 @@ function silence() {
   return wav;
 }
 
-export async function start() {
+/** The files of tests run at the same time: each one asks with its own name and number, and shares nothing. */
+export async function start(name = 'e2e', number = 0) {
+  const port = FIRST_PORT + number;
+  const url = `http://127.0.0.1:${port}`;
   // Its own database, deleted and made again.
   const database = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
-  database.pathname += '_e2e';
+  database.pathname += `_${name}`;
   const db = await createDb(database.href);
   const mails: { to: string; text: string }[] = [];
   /** What the recogniser will hear in the next recordings, in order. */
@@ -42,33 +44,41 @@ export async function start() {
     recognizer: { transcribe: async () => heard.shift() ?? 'nothing at all' },
     mailer: { send: async (to, _subject, text) => void mails.push({ to, text }) },
     appUrl: url,
+    situationsDir: fileURLToPath(new URL('../server/content/situations', import.meta.url)),
     webRoot: fileURLToPath(new URL('../web/dist/web/browser', import.meta.url)),
   });
-  await app.listen({ port: PORT, host: '127.0.0.1' });
+  await app.listen({ port, host: '127.0.0.1' });
   // A made-up microphone that is allowed without asking.
   const browser: Browser = await chromium.launch({
     args: ['--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream', '--autoplay-policy=no-user-gesture-required'],
   });
-  const context = await browser.newContext({ locale: 'es-ES', viewport: { width: 1280, height: 900 } });
-  const page: Page = await context.newPage();
-  page.setDefaultTimeout(15_000);
   const errors: string[] = [];
-  page.on('pageerror', (error) => errors.push(error.message));
+  /** A browser of its own, as if it were another person's. */
+  const newPage = async () => {
+    const context = await browser.newContext({ locale: 'es-ES', viewport: { width: 1280, height: 900 } });
+    const page: Page = await context.newPage();
+    page.setDefaultTimeout(15_000);
+    page.on('pageerror', (error) => errors.push(error.message));
+    return page;
+  };
+  /** The link of the last email sent to someone, once it arrives. */
+  const linkFor = async (email: string) => {
+    for (let i = 0; i < 500; i++) {
+      const link = mails.findLast((mail) => mail.to === email)?.text.match(/https?:\/\/\S+/)?.[0];
+      if (link) return link;
+      await new Promise((resolve) => setTimeout(resolve, 10));
+    }
+    throw new Error(`No email for ${email}`);
+  };
   return {
+    url,
     db,
     mails,
     heard,
-    page,
+    page: await newPage(),
     errors,
-    /** The link of the last email sent to someone, once it arrives. */
-    async linkFor(email: string) {
-      for (let i = 0; i < 500; i++) {
-        const link = mails.findLast((mail) => mail.to === email)?.text.match(/https?:\/\/\S+/)?.[0];
-        if (link) return link;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-      throw new Error(`No email for ${email}`);
-    },
+    linkFor,
+    newPage,
     async stop() {
       await browser.close();
       await app.close();

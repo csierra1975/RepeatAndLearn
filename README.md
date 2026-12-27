@@ -190,7 +190,7 @@ Las pruebas **borran entera** la base de datos que usen, así que usan una apart
 npm test
 ```
 
-Las pruebas en el navegador recorren la aplicación como una persona: crear la cuenta, escribir una lista, practicarla con y sin corrección de voz, el cuaderno y cambiar la contraseña. Construyen la web y la abren en Chromium con un micrófono de mentira; la voz, el traductor, el reconocimiento y el correo también son de mentira. Usan la base de datos `repeat_test_e2e` y el puerto 3999 (`E2E_PORT`). La primera vez hay que bajar el navegador con `npx playwright install chromium`.
+Las pruebas en el navegador recorren la aplicación como una persona: crear la cuenta, escribir una lista, practicarla con y sin corrección de voz, el cuaderno y cambiar la contraseña, y además publicar y añadir del market, compartir en un grupo, crear y hacer una actividad y consultar la gramática. Construyen la web y la abren en Chromium con un micrófono de mentira; la voz, el traductor, el reconocimiento y el correo también son de mentira. Usan las bases de datos `repeat_test_e2e` y `repeat_test_e2e_features` y los puertos 3999 (`E2E_PORT`) y el siguiente. La primera vez hay que bajar el navegador con `npx playwright install chromium`.
 
 ```sh
 npm run test:e2e
