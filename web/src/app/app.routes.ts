@@ -72,6 +72,7 @@ export const routes: Routes = [
     canActivateChild: [signedIn],
     children: [
       { path: '', title: 'Inicio · RepeatAndLearn', loadComponent: () => import('./pages/library').then((m) => m.LibraryPage) },
+      { path: 'pdf/:tipo/:id', data: { footer: false, nav: false }, title: 'Exportar a PDF · RepeatAndLearn', loadComponent: () => import('./pages/pdf').then((m) => m.PdfPage) },
       { path: 'repaso', title: 'Repaso de hoy · RepeatAndLearn', loadComponent: () => import('./pages/review').then((m) => m.ReviewPage) },
       { path: 'libros', title: 'Biblioteca · RepeatAndLearn', loadComponent: () => import('./pages/books').then((m) => m.BooksPage) },
       { path: 'libros/:id/elegir', title: 'Elegir modo · RepeatAndLearn', loadComponent: () => import('./pages/choose').then((m) => m.ChoosePage) },

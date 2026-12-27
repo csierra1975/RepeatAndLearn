@@ -55,6 +55,7 @@ import { Progress } from '../progress';
               @if (current.standard || current.copied) { <app-icon [path]="icons.translations" />Ver frases }
               @else { <app-icon [path]="icons.edit" /><span>Editar<span class="long"> frases</span></span> }
             </a>
+            @if (!current.copied) { <a class="button" [routerLink]="['/pdf/frases', current.id]" [queryParams]="query()"><app-icon [path]="icons.download" />Exportar PDF</a> }
             @if (current.copied && current.published) { <a class="button" [routerLink]="['/market', current.marketId]"><app-icon [path]="icons.market" />Reseñas</a> }
             @if (!current.standard) { <app-book-delete [book]="current" /> }
           </footer>

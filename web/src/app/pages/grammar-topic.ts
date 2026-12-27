@@ -49,6 +49,7 @@ function storedLang(): GuideText {
                 {{ starred.has('topic:' + topic.id) ? words().saved : words().save }}
               </button>
             }
+            <a class="button chip" [routerLink]="['/pdf/tema', topic.id]">Exportar a PDF</a>
             <app-grammar-note-button [item]="'topic:' + topic.id" [name]="topic[lang()].title" [notes]="notes" />
           </div>
           <app-grammar-note [item]="'topic:' + topic.id" [notes]="notes" />

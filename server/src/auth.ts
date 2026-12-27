@@ -21,6 +21,7 @@ const CONFIRM_HOURS = 24;
 const CODE_MINUTES = 10;
 const THEMES = ['entrenador', 'cuaderno', 'pista'];
 const MODES = ['dia', 'noche', 'auto'];
+const PDF_STYLES = ['clasico', 'banda', 'dibujo', 'calle'];
 const RHYTHMS = ['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'];
 
 /** Carries a ticket. Of no use from outside: tickets are made and spent inside the server. */
@@ -145,7 +146,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
   async function profile(userId: string) {
     const { rows } = await db.query(
       `SELECT u.id, u.email, u.public_name AS "publicName", u.public_name_locked AS "publicNameLocked", u.base_language AS "baseLanguage", u.default_language AS "defaultLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
-              u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode,
+              u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode, u.pdf_style AS "pdfStyle",
               u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think, u.calm_seconds AS calm, u.rest_seconds AS rest
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
@@ -427,6 +428,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       correction?: boolean;
       theme?: string;
       mode?: string;
+      pdfStyle?: string;
       dailyGoal?: number;
       think?: number;
       calm?: number;
@@ -450,6 +452,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
             correction: { type: 'boolean' },
             theme: { type: 'string', enum: THEMES },
             mode: { type: 'string', enum: MODES },
+            pdfStyle: { type: 'string', enum: PDF_STYLES },
             dailyGoal: { type: 'integer', minimum: 5, maximum: 500 },
             think: { type: 'number', minimum: 0, maximum: 20 },
             calm: { type: 'number', minimum: 0.5, maximum: 20 },
@@ -463,7 +466,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     },
     async (request, reply) => {
       const {
-        speakLanguage, learnLanguage, defaultLanguage, rhythm, correction, theme, mode, dailyGoal, think, calm, rest, password, currentPassword, publicName,
+        speakLanguage, learnLanguage, defaultLanguage, rhythm, correction, theme, mode, pdfStyle, dailyGoal, think, calm, rest, password, currentPassword, publicName,
       } = request.body;
       if (defaultLanguage !== undefined) {
         const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
@@ -514,8 +517,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
                           correction = coalesce($6, correction),
                           theme = coalesce($7, theme),
                           mode = coalesce($8, mode),
-                          default_language = coalesce($9, default_language) WHERE id = $1`,
-        [request.userId, rhythm, think, calm, rest, correction, theme, mode, defaultLanguage].map((value) => value ?? null),
+                          default_language = coalesce($9, default_language),
+                          pdf_style = coalesce($10, pdf_style) WHERE id = $1`,
+        [request.userId, rhythm, think, calm, rest, correction, theme, mode, defaultLanguage, pdfStyle].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

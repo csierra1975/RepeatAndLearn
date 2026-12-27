@@ -563,3 +563,5 @@ CREATE TABLE activity_reports (
   created_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (user_id, market_id)
 );
+-- The look of the PDF documents each person exports.
+ALTER TABLE users ADD COLUMN pdf_style text NOT NULL DEFAULT 'clasico';
