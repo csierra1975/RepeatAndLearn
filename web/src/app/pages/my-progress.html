@@ -1,0 +1,122 @@
+<div class="page progress-page">
+  <a class="button go-back" routerLink="/">Volver al inicio</a>
+  <p role="alert" class="error">{{ error() }}</p>
+
+  <div class="row between">
+    <div>
+      <h1>Mi progreso</h1>
+      @if (data()?.languages; as languages) {
+        @if (languages.length > 1) {
+          <label class="inline">Idioma
+            <select (change)="setLang($event)">
+              <option value="" [selected]="!lang()">Todos</option>
+              @for (code of languages; track code) { <option [value]="code" [selected]="lang() === code">{{ session.languageName(code) }}</option> }
+            </select>
+          </label>
+        }
+      }
+    </div>
+    <div class="row periods" role="group" aria-label="Cuánto tiempo se ve">
+      @for (one of periods; track one.id) {
+        <button type="button" [class.primary]="period() === one.id" [attr.aria-pressed]="period() === one.id" (click)="setPeriod(one.id)">{{ one.name }}</button>
+      }
+    </div>
+  </div>
+
+  @if (data()) {
+    <ul class="tiles">
+      @for (tile of tiles(); track $index) {
+        <li><strong>{{ tile.value }}</strong><span class="hint">{{ tile.text }}</span></li>
+      }
+    </ul>
+
+    <div class="two">
+      <section class="summary" aria-label="Calendario">
+        <div class="row between moves">
+          <button type="button" class="round" aria-label="Antes" (click)="move(-1)">‹</button>
+          <h2 aria-live="polite">{{ title() }}</h2>
+          <button type="button" class="round" aria-label="Después" [disabled]="isLast()" (click)="move(1)">›</button>
+        </div>
+        @if (period() === 'ano') {
+          <ul class="months">
+            @for (month of months(); track month.first) {
+              <li>
+                <button type="button" [class]="'heat l' + month.level" [class.future]="month.future" [disabled]="month.future" (click)="openMonth(month.first)">
+                  <b>{{ month.name }}</b>
+                  <small>{{ month.total ? duration(month.total) : month.days ? month.days + ' días' : '—' }}</small>
+                </button>
+              </li>
+            }
+          </ul>
+        } @else {
+          <div class="heat-grid calendar">
+            @for (letter of ['L', 'M', 'X', 'J', 'V', 'S', 'D']; track letter) { <span class="letter" aria-hidden="true">{{ letter }}</span> }
+            @for (blank of calendar().blanks; track $index) { <span></span> }
+            @for (cell of calendar().cells; track cell.day) {
+              <button type="button" [class]="'heat l' + cell.level" [class.future]="cell.future" [class.chosen]="cell.day === day()"
+                [disabled]="cell.future" [attr.aria-label]="cell.label" [attr.aria-pressed]="cell.day === day()" (click)="choose(cell.day)">
+                <b>{{ cell.number }}</b><small>{{ cell.text }}</small>
+              </button>
+            }
+          </div>
+        }
+        <p class="scale hint">Tiempo al día:
+          @for (step of ['nada', 'menos de 15 min', '15 a 29', '30 a 44', '45 o más']; track $index) {
+            <span><i [class]="'heat l' + $index"></i>{{ step }}</span>
+          }
+        </p>
+      </section>
+
+      @if (period() !== 'ano') {
+        <section class="summary" aria-label="El día elegido">
+          @if (detail(); as one) {
+            <h2>{{ one.title }}</h2>
+            <p class="hint">{{ one.summary }}</p>
+            <ul class="stat-list">
+              @for (row of one.rows; track row.key) {
+                <li class="studied">
+                  <span><strong>{{ row.title }}</strong><span class="hint">{{ row.text }}</span></span>
+                  <b>{{ row.time }}</b>
+                </li>
+              }
+            </ul>
+          } @else {
+            <h2>Nada estudiado</h2>
+            <p class="hint">En estos días no hay nada. Cuando practiques, aquí verás qué hiciste cada día.</p>
+          }
+        </section>
+      }
+    </div>
+
+    @let graph = chart();
+    <section class="summary">
+      <h2>{{ graph.title }}</h2>
+      <svg class="columns-chart" [attr.viewBox]="graph.viewBox" role="img" [attr.aria-label]="graph.title">
+        @for (line of graph.lines; track $index) {
+          <line x1="34" [attr.x2]="graph.width" [attr.y1]="line.y" [attr.y2]="line.y" />
+          <text x="0" [attr.y]="line.y + 3">{{ line.value }}</text>
+        }
+        @for (bar of graph.bars; track bar.key) {
+          @if (bar.path) { <path [attr.d]="bar.path"><title>{{ bar.title }}</title></path> }
+          @if (bar.label) { <text [attr.x]="bar.middle" [attr.y]="graph.base + 16" text-anchor="middle">{{ bar.label }}</text> }
+        }
+      </svg>
+    </section>
+
+    <div class="two even">
+      @for (part of shareParts(); track part.title) {
+        @if (part.rows.length) {
+          <section class="summary">
+            <h2>{{ part.title }}</h2>
+            @for (row of part.rows; track row.name) {
+              <div class="share">
+                <p class="row between"><span>{{ row.name }}</span><b>{{ duration(row.seconds) }} · {{ row.percent }} %</b></p>
+                <div><span [style.width.%]="row.width"></span></div>
+              </div>
+            }
+          </section>
+        }
+      }
+    </div>
+  }
+</div>

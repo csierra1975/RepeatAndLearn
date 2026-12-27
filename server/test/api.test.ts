@@ -2120,3 +2120,35 @@ describe('notices to development', () => {
     assert.equal((await send(cookie, notice)).status, 429);
   });
 });
+
+describe('study time', () => {
+  it('is added up by day and told with what else is known of it', async () => {
+    const cookie = await register('tiempo@example.com');
+    const other = await register('tiempo-otra@example.com');
+    const { bookId } = (await call('POST', '/api/books', cookie, newBook(['Hola.']))).body;
+    const day = new Date().toISOString().slice(0, 10);
+    const send = (entries: object[], as = cookie) => call('POST', '/api/study-time', as, { day, entries });
+    const first = await send([{ kind: 'escuchar', item: bookId, seconds: 30 }]);
+    assert.equal(first.status, 204);
+    await send([{ kind: 'escuchar', item: bookId, seconds: 45 }, { kind: 'gramatica', item: '', seconds: 60 }]);
+    assert.equal((await send([{ kind: 'dormir', item: '', seconds: 5 }])).status, 400);
+    assert.equal((await send([{ kind: 'gramatica', item: '', seconds: 4000 }])).status, 400);
+    assert.equal((await call('POST', '/api/study-time', cookie, { day: '2001-01-01', entries: [] })).status, 400);
+
+    const read = async (as: string, query = '') =>
+      (await call('GET', `/api/study-time?from=${day}&to=${day}&zone=Europe/Madrid${query}`, as)).body;
+    const mine = await read(cookie);
+    assert.equal(mine.days.at(-1).seconds, 135);
+    assert.deepEqual(
+      mine.entries.map((entry: { kind: string; seconds: number; title: string | null }) => [entry.kind, entry.seconds, entry.title]),
+      [['escuchar', 75, 'El día a día'], ['gramatica', 60, null]],
+    );
+    assert.deepEqual(mine.languages, ['en']);
+    assert.deepEqual((await read(cookie, '&lang=fr')).entries, []);
+    // Nobody else's time or titles.
+    await send([{ kind: 'escuchar', item: bookId, seconds: 5 }], other);
+    assert.equal((await read(other)).entries[0].title, null);
+    assert.equal((await call('GET', `/api/study-time?from=${day}&to=${day}&zone=Nowhere/No`, cookie)).status, 400);
+    assert.equal((await call('GET', `/api/study-time?from=${day}&to=${day}`)).status, 401);
+  });
+});

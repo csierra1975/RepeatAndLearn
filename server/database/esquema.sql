@@ -425,6 +425,18 @@ CREATE TABLE practice_days (
   PRIMARY KEY (learning_id, day)
 );
 
+-- Time studied, by day, language and activity, for «Mi progreso».
+CREATE TABLE study_time (
+  user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
+  day date NOT NULL,
+  lang text NOT NULL,
+  kind text NOT NULL,
+  -- The list of phrases or the activity, when there is one.
+  item text NOT NULL DEFAULT '',
+  seconds int NOT NULL,
+  PRIMARY KEY (user_id, day, lang, kind, item)
+);
+
 -- Activities: a set of exercises, in the order they are done. «json» and not «jsonb», which would lose the
 -- order of the groups an exercise may have.
 CREATE TABLE activities (

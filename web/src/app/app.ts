@@ -5,6 +5,7 @@ import { Session } from './api';
 import { DevBar } from './dev-notices';
 import { Footer } from './footer';
 import { AppNav } from './nav';
+import { StudyTime } from './study-time';
 import { WordSearchWindow } from './word-search';
 
 /**
@@ -52,6 +53,8 @@ export class App {
   private path = '';
 
   constructor() {
+    const study = inject(StudyTime);
+    study.start();
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
       let route = this.router.routerState.snapshot.root;
@@ -63,6 +66,7 @@ export class App {
       const back = this.router.currentNavigation()?.trigger === 'popstate';
       if (this.path && path !== this.path && !back) scrollTo(0, 0);
       if (this.path && path !== this.path) focusTitle();
+      if (this.path && path !== this.path) void study.send();
       this.path = path;
     });
   }

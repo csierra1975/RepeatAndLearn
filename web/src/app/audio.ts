@@ -1,6 +1,7 @@
 // Sound and time of the browser, as the player expects them.
 import { ShownError } from './api';
 import type { Clip, Clock, Sound } from './player';
+import { studySign } from './study-signs';
 
 const MAX_CACHED = 60;
 
@@ -54,6 +55,7 @@ export function webAudioSound() {
           };
           signal.addEventListener('abort', abort, { once: true });
           node.start();
+          studySign();
         }),
     };
   }

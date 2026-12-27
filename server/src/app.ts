@@ -18,6 +18,7 @@ import { matchText } from './grammar-match.js';
 import { activityMarketRoutes } from './activity-market.js';
 import { courseRoutes } from './courses.js';
 import { studyRoutes } from './study.js';
+import { studyTimeRoutes } from './study-time.js';
 import { marketRoutes } from './market.js';
 import { libraryRoutes } from './library.js';
 import { learningRoutes } from './learnings.js';
@@ -144,6 +145,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   devNoticeRoutes(app, db, staff);
   libraryRoutes(app, db);
   studyRoutes(app, db);
+  studyTimeRoutes(app, db);
   activityRoutes(app, db, { speech, recognizer, filter });
   marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
   activityMarketRoutes(app, db, { admins: staff, mailer, appUrl, filter });

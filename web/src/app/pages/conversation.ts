@@ -6,6 +6,7 @@ import { Notebook } from '../notebook';
 import { CommonOptions, PracticeTop } from '../practice-top';
 import { Transcription } from '../transcriptions';
 import { Dialogue, EarMark, Progress } from '../progress';
+import { studySign } from '../study-signs';
 
 /**
  * «Conversación»: the person takes one of the two roles of a written dialogue. The other role is said
@@ -219,6 +220,7 @@ export class ConversationPage implements OnInit {
   }
 
   private say(line: number) {
+    studySign();
     this.audio.src = `/api/books/${this.id()}/conversations/${this.dialogue()!.id}/${line}/audio?lang=${this.learn()}`;
     this.audio.play().catch(() => this.error.set('No se ha podido reproducir. Pulsa ▶ junto a la frase.'));
   }
