@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { firstValueFrom } from 'rxjs';
 import { Activities } from '../activities';
-import { Books, Courses, Phrase, Session, errorMessage } from '../api';
+import { Books, Courses, Phrase, Session, ShownError, errorMessage } from '../api';
 import { Cards } from '../cards-api';
 import { Grammar } from '../grammar-api';
 import { activityPages } from '../pdf/activity';
@@ -111,6 +111,7 @@ export class PdfPage {
     switch (this.tipo()) {
       case 'frases': {
         const book = await this.books.get(id);
+        if (book.copied) throw new ShownError('Las frases del market no se pueden exportar: son de quien las publicó.');
         const phrases: Phrase[] = [];
         for (let page = 1, pages = 1; page <= pages; page++) {
           const got = await this.books.phrases(id, page);
@@ -132,6 +133,7 @@ export class PdfPage {
       }
       case 'actividad': {
         const activity = await this.activities.get(id);
+        if (!activity.downloadable) throw new ShownError('Las actividades que otros han publicado no se pueden exportar: son de quien las hizo.');
         return activityPages(root, activity, this.session.languageName(activity.language), style);
       }
       case 'tema': {

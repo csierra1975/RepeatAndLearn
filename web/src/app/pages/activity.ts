@@ -69,7 +69,7 @@ import { LibraryAsk } from '../library-ask';
           }
           <footer class="book-actions" role="group" aria-label="Esta actividad">
             @if (!one.fromMarket) { <a class="button" [routerLink]="['/actividades', one.id, 'editar']"><app-icon [path]="icons.edit" />Editar</a> }
-            @if (able().length) { <a class="button" [routerLink]="['/pdf/actividad', one.id]" [queryParams]="{ aprendizaje: aprendizaje() }"><app-icon [path]="icons.download" />Exportar PDF</a> }
+            @if (able().length && one.downloadable) { <a class="button" [routerLink]="['/pdf/actividad', one.id]" [queryParams]="{ aprendizaje: aprendizaje() }"><app-icon [path]="icons.download" />Exportar PDF</a> }
             @if (one.downloadable) { <a class="button" [href]="download()" download><app-icon [path]="icons.download" />Bajar JSON</a> }
             <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />{{ one.fromMarket ? 'Quitar' : 'Borrar' }}</button>
           </footer>

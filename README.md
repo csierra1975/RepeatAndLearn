@@ -43,7 +43,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Con «Solo escuchar» se puede activar «Ponerme nota»: tras cada frase se dice si ha salido, y eso decide cuándo vuelve cada una en el repaso, sin contar en las estadísticas.
 - Las tarjetas de vocabulario se pueden ver empezando por la palabra o por el significado.
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
-- Exportar a PDF las listas de frases (con su traducción y fonética), los temas de gramática, las fichas y las actividades, en cuatro estilos a elegir en «Mi cuenta». El PDF se guarda desde la ventana de imprimir del navegador.
+- Exportar a PDF las listas de frases (con su traducción y fonética), los temas de gramática, las fichas y las actividades, en cuatro estilos a elegir en «Mi cuenta». El PDF se guarda desde la ventana de imprimir del navegador. Lo que otras personas han publicado en el market no se exporta.
 - Pie de página con ayuda, contacto, créditos y páginas legales (aviso legal, privacidad, cookies y condiciones), que se leen también sin cuenta. No sale mientras se practica.
 - Sin publicidad, analítica ni conexiones del navegador con terceros, así que no hace falta aviso de cookies. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».
 - Al crear una cuenta hay que confirmar el correo: se abre el enlace que llega y se escribe otra vez la contraseña elegida. Hasta entonces la cuenta no existe.
