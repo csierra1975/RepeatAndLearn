@@ -88,6 +88,21 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     if (ready || copied) throw new AppError(403, 'Las actividades del market no se pueden cambiar.');
   }
 
+  /** One's own, or one somebody has put in a group of theirs: that one can be done but nothing else. */
+  async function usable(userId: string, id: string): Promise<Row & { sharedBy: string | null }> {
+    if (UUID.test(id)) {
+      const { rows } = await db.query(
+        `SELECT a.id, a.title, a.subtitle, a.description, a.level, a.language, a.color, a.exercises, a.ready, a.copied,
+           CASE WHEN a.user_id <> $2 THEN coalesce(u.public_name, 'Sin nick') END AS "sharedBy"
+         FROM activities a JOIN users u ON u.id = a.user_id
+         WHERE a.id = $1 AND (a.user_id = $2 OR shared_activity($2, a.id))`,
+        [id, userId],
+      );
+      if (rows[0]) return rows[0];
+    }
+    throw new AppError(404, 'No encontramos esa actividad.');
+  }
+
   function find(activity: Row, id: string) {
     const kept = activity.exercises.find((one) => one.id === id);
     if (!kept) throw new AppError(404, 'No encontramos ese ejercicio.');
@@ -95,7 +110,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
   }
   /** An exercise that can be done. */
   async function ready(userId: string, params: OfExercise['Params']) {
-    const activity = await own(userId, params.id);
+    const activity = await usable(userId, params.id);
     const kept = find(activity, params.exercise);
     if ('problem' in kept) throw new AppError(400, 'Antes hay que arreglar este ejercicio.');
     return { activity, exercise: kept.exercise };
@@ -132,16 +147,17 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     });
   }
 
-  async function view(activity: Row) {
-    const { rows } = await db.query('SELECT exercise, good, total FROM activity_marks WHERE activity_id = $1', [activity.id]);
+  async function view(activity: Row & { sharedBy?: string | null }, userId: string) {
+    const { rows } = await db.query('SELECT exercise, good, total FROM activity_marks WHERE activity_id = $1 AND user_id = $2', [activity.id, userId]);
     const marks = new Map(rows.map(({ exercise, good, total }) => [exercise as string, { good: good as number, total: total as number }]));
-    const { ready, copied, ...kept } = activity;
+    const { ready, copied, sharedBy = null, ...kept } = activity;
     return {
       ...kept,
-      fromMarket: !!ready || copied,
+      fromMarket: !!ready || copied || sharedBy !== null,
+      sharedBy,
       // What another person wrote is theirs: it is not downloaded.
-      downloadable: !copied,
-      listing: await activityListing(db, activity.id),
+      downloadable: !copied && sharedBy === null,
+      listing: sharedBy === null ? await activityListing(db, activity.id) : null,
       exercises: activity.exercises.map((kept, index) => ({
         id: kept.id,
         ...outline(kept, index),
@@ -157,7 +173,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     const { rows } = await db.query(
       `SELECT a.id, a.title, a.subtitle, a.level, a.language, a.color, a.exercises, (a.ready IS NOT NULL OR a.copied) AS "fromMarket", a.copied,
          EXISTS (SELECT 1 FROM market_activities m WHERE m.activity_id = a.id AND m.published AND NOT m.removed) AS published,
-         coalesce((SELECT jsonb_object_agg(m.exercise, jsonb_build_array(m.good, m.total)) FROM activity_marks m WHERE m.activity_id = a.id), '{}') AS marks
+         coalesce((SELECT jsonb_object_agg(m.exercise, jsonb_build_array(m.good, m.total)) FROM activity_marks m WHERE m.activity_id = a.id AND m.user_id = a.user_id), '{}') AS marks
        FROM activities a WHERE a.user_id = $1 ORDER BY a.created_at DESC, a.id`,
       [request.userId],
     );
@@ -209,7 +225,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
     return reply.code(201).send({ id: await add(request.userId, found.details, found.exercises, name) });
   });
 
-  app.get<{ Params: { id: string } }>('/api/activities/:id', async (request) => view(await own(request.userId, request.params.id)));
+  app.get<{ Params: { id: string } }>('/api/activities/:id', async (request) => view(await usable(request.userId, request.params.id), request.userId));
 
   app.get<{ Params: { id: string } }>('/api/activities/:id/export', async (request, reply) => {
     const { id: _, ready: __, copied, exercises, ...details } = await own(request.userId, request.params.id);
@@ -233,7 +249,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       await db.query('UPDATE activities SET title = $2, subtitle = $3, description = $4, level = $5, color = $6 WHERE id = $1', [
         request.params.id, details.title, details.subtitle, details.description, details.level, details.color,
       ]);
-      return view(await own(request.userId, request.params.id));
+      return view(await own(request.userId, request.params.id), request.userId);
     },
   );
 
@@ -245,8 +261,8 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
 
   // Starts it again.
   app.delete<{ Params: { id: string } }>('/api/activities/:id/marks', async (request, reply) => {
-    await own(request.userId, request.params.id);
-    await db.query('DELETE FROM activity_marks WHERE activity_id = $1', [request.params.id]);
+    await usable(request.userId, request.params.id);
+    await db.query('DELETE FROM activity_marks WHERE activity_id = $1 AND user_id = $2', [request.params.id, request.userId]);
     return reply.code(204).send();
   });
 
@@ -259,7 +275,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       if (exercises.length + added.length > MAX_EXERCISES) throw new AppError(400, `Una actividad puede tener ${MAX_EXERCISES} ejercicios como mucho.`);
       return [...exercises, ...added.map(keep)];
     });
-    return view(await own(request.userId, request.params.id));
+    return view(await own(request.userId, request.params.id), request.userId);
   });
 
   app.put<{ Params: { id: string }; Body: { ids: string[] } }>(
@@ -281,7 +297,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
         }
         return ordered as Kept[];
       });
-      return view(await own(request.userId, request.params.id));
+      return view(await own(request.userId, request.params.id), request.userId);
     },
   );
 
@@ -309,7 +325,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
         }
         return current.exercises.map((one) => (one.id === before.id ? { id: one.id, ...read } : one));
       });
-      return view(await own(request.userId, request.params.id));
+      return view(await own(request.userId, request.params.id), request.userId);
     },
   );
 
@@ -320,7 +336,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       await tx.query('DELETE FROM activity_marks WHERE activity_id = $1 AND exercise = $2', [activity.id, gone.id]);
       return activity.exercises.filter((one) => one !== gone);
     });
-    return view(await own(request.userId, request.params.id));
+    return view(await own(request.userId, request.params.id), request.userId);
   });
 
   app.post<OfExercise & { Body: { answers: string[] } }>(
@@ -338,9 +354,9 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       const marked = mark(exercise, request.body.answers, activity.language);
       const good = marked.filter(({ ok }) => ok).length;
       await db.query(
-        `INSERT INTO activity_marks (activity_id, exercise, good, total) VALUES ($1, $2, $3, $4)
-         ON CONFLICT (activity_id, exercise) DO UPDATE SET good = excluded.good, total = excluded.total`,
-        [activity.id, request.params.exercise, good, marked.length],
+        `INSERT INTO activity_marks (activity_id, exercise, good, total, user_id) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT (activity_id, user_id, exercise) DO UPDATE SET good = excluded.good, total = excluded.total`,
+        [activity.id, request.params.exercise, good, marked.length, request.userId],
       );
       return { good, total: marked.length, items: marked };
     },

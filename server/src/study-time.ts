@@ -107,8 +107,9 @@ export function studyTimeRoutes(app: FastifyInstance, db: Db) {
              ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
            FROM books WHERE owner_id = $1
            UNION ALL SELECT id, title, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
+           UNION ALL SELECT id, title, NULL::int FROM books WHERE owner_id <> $1 AND shared_book($1, id)
          ) b ON s.kind <> 'actividades' AND b.id::text = s.item
-         LEFT JOIN activities a ON s.kind = 'actividades' AND a.id::text = s.item AND a.user_id = s.user_id
+         LEFT JOIN activities a ON s.kind = 'actividades' AND a.id::text = s.item AND (a.user_id = s.user_id OR shared_activity(s.user_id, a.id))
          WHERE s.user_id = $1 AND ($2::text IS NULL OR s.lang = $2) AND s.day BETWEEN $3 AND $4
          GROUP BY s.day, s.kind, s.item ORDER BY s.day, seconds DESC`,
         [user, lang, from, to],

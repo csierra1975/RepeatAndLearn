@@ -2161,3 +2161,106 @@ describe('study time', () => {
     assert.equal((await call('GET', `/api/study-time?from=${day}&to=${day}`)).status, 401);
   });
 });
+
+describe('groups', () => {
+  it('are invited to by email, share without publishing and take away what leaves', async () => {
+    const ana = await register('grupo-ana@example.com');
+    const bea = await register('grupo-bea@example.com');
+    const eva = await register('grupo-eva@example.com');
+    assert.equal((await call('POST', '/api/groups', ana, { name: 'Viajar', language: 'en' })).status, 400, 'a nick first');
+    for (const [cookie, publicName] of [[ana, 'Ana grupo'], [eva, 'Eva grupo']] as const) {
+      assert.equal((await call('PATCH', '/api/me', cookie, { publicName })).status, 200);
+    }
+    const idOf = async (cookie: string) => (await call('GET', '/api/me', cookie)).body.id as string;
+
+    assert.equal((await call('POST', '/api/groups', ana, { name: 'Clase', language: 'en', kind: 'teaching' })).status, 400);
+    const made = await call('POST', '/api/groups', ana, { name: 'Viajar', language: 'en', picture: 'viajes' });
+    assert.equal(made.status, 201);
+    const at = `/api/groups/${made.body.id}`;
+    // Who is not in it is not told it exists.
+    assert.equal((await call('GET', at, bea)).status, 404);
+    assert.equal((await call('POST', `${at}/invites`, bea, { email: 'grupo-eva@example.com' })).status, 404);
+
+    const before = mails.length;
+    assert.equal((await call('POST', `${at}/invites`, ana, { email: ' Grupo-Bea@example.com ' })).status, 204);
+    assert.deepEqual(mails.slice(before).map((mail) => mail.to), ['grupo-bea@example.com']);
+    // An email without an account is answered the same, and gets nothing.
+    assert.equal((await call('POST', `${at}/invites`, ana, { email: 'nadie@example.com' })).status, 204);
+    assert.equal(mails.length, before + 1);
+    assert.equal((await call('POST', `${at}/invites`, ana, { email: 'nadie@example.com' })).status, 409);
+    assert.equal((await call('GET', '/api/groups', bea)).body.invites[0].from, 'Ana grupo');
+    // Not in until accepting, and nobody answers for another.
+    assert.equal((await call('GET', at, bea)).status, 404);
+    assert.equal((await call('POST', `${at}/accept`, eva)).status, 404);
+    assert.equal((await call('POST', `${at}/accept`, bea)).status, 400, 'a nick first');
+    await call('PATCH', '/api/me', bea, { publicName: 'Bea grupo' });
+    assert.equal((await call('POST', `${at}/accept`, bea)).status, 204);
+    assert.equal((await call('POST', `${at}/invites`, bea, { email: 'grupo-eva@example.com' })).status, 403);
+    assert.deepEqual((await call('GET', at, bea)).body.invited, []);
+
+    const { bookId } = (await call('POST', '/api/books', ana, newBook(['Una maleta.']))).body;
+    const draft = (await call('POST', '/api/books', ana, { ...newBook(['Borrador.']), draft: true })).body.bookId;
+    assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 404);
+    // Only one's own, and finished.
+    assert.equal((await call('POST', `${at}/items`, bea, { bookId })).status, 404);
+    assert.equal((await call('POST', `${at}/items`, ana, { bookId: draft })).status, 404);
+    assert.equal((await call('POST', `${at}/items`, ana, { bookId })).status, 204);
+    assert.equal((await call('POST', `${at}/items`, ana, { bookId })).status, 409);
+
+    // Bea can practise it, with marks and favourites of her own, and not change, export or share it on.
+    const seen = (await call('GET', `/api/books/${bookId}`, bea)).body;
+    assert.deepEqual([seen.shared, seen.copied, seen.author, seen.published], [true, true, 'Ana grupo', false]);
+    const phrases = (await call('GET', `/api/books/${bookId}/phrases`, bea)).body.phrases;
+    assert.equal(phrases.length, 1);
+    assert.equal((await call('PUT', `/api/favorites/phrases/${phrases[0].phraseId}`, bea)).status, 204);
+    assert.equal((await call('GET', '/api/notebook', bea)).body.favorites, 1);
+    assert.equal((await call('GET', '/api/favorites', bea)).body.phrases.length, 1);
+    assert.equal((await call('POST', '/api/runs', bea, { bookId, page: 1 })).status, 201);
+    assert.equal((await call('POST', '/api/listens', bea, { bookId, page: 1 })).status, 204);
+    assert.equal((await call('GET', `/api/books/${bookId}/export`, bea)).status, 403);
+    assert.equal((await call('DELETE', `/api/books/${bookId}`, bea)).status, 404);
+    assert.equal((await call('POST', `/api/books/${bookId}/phrases`, bea, { phrases: ['Otra.'] })).status, 404);
+    assert.equal((await call('GET', '/api/books', bea)).body.length, 0);
+    assert.equal((await call('GET', `/api/books/${bookId}`, eva)).status, 404);
+    assert.equal((await call('GET', `/api/books/${draft}`, bea)).status, 404);
+
+    const activity = (await call('POST', '/api/activities', bea, {
+      content: JSON.stringify({
+        formatVersion: 1, kind: 'actividad', title: 'Huecos', level: 'A1', language: 'en',
+        exercises: [{ type: 'huecos', title: 'Uno', items: [{ text: 'I ___ here.', answers: ['am'] }] }],
+      }),
+    })).body.id;
+    assert.equal((await call('POST', `${at}/items`, bea, { activityId: activity })).status, 204);
+    const shared = (await call('GET', `/api/activities/${activity}`, ana)).body;
+    assert.deepEqual([shared.sharedBy, shared.fromMarket, shared.downloadable], ['Bea grupo', true, false]);
+    const exercise = `/api/activities/${activity}/exercises/${shared.exercises[0].id}`;
+    assert.equal((await call('POST', `${exercise}/check`, ana, { answers: ['am'] })).body.good, 1);
+    // Each one sees their own marks.
+    assert.equal((await call('GET', `/api/activities/${activity}`, bea)).body.exercises[0].mark, null);
+    assert.equal((await call('DELETE', `/api/activities/${activity}`, ana)).status, 404);
+    assert.equal((await call('GET', `/api/activities/${activity}/export`, ana)).status, 404);
+    assert.equal((await call('GET', `/api/activities/${activity}`, eva)).status, 404);
+
+    // Whoever made the group can take anything out; another person only their own.
+    const items = (await call('GET', at, bea)).body.items;
+    const list = items.find((item: { bookId: string | null }) => item.bookId === bookId);
+    assert.equal(list.removable, false);
+    assert.equal((await call('DELETE', `${at}/items/${list.id}`, bea)).status, 404);
+
+    // Leaving takes away what one put in, and what one could use.
+    assert.equal((await call('DELETE', `${at}/members/${await idOf(ana)}`, ana)).status, 400);
+    assert.equal((await call('DELETE', `${at}/members/${await idOf(ana)}`, bea)).status, 403);
+    assert.equal((await call('DELETE', `${at}/members/${await idOf(bea)}`, bea)).status, 204);
+    assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 404);
+    assert.equal((await call('GET', `/api/books/${bookId}/phrases`, bea)).status, 404);
+    assert.equal((await call('GET', '/api/notebook', bea)).body.favorites, 0);
+    assert.deepEqual((await call('GET', '/api/favorites', bea)).body.phrases, []);
+    assert.equal((await call('GET', `/api/activities/${activity}`, ana)).status, 404);
+    assert.equal((await call('GET', `/api/activities/${activity}`, bea)).status, 200);
+    assert.deepEqual((await call('GET', at, ana)).body.items.map((item: { bookId: string }) => item.bookId), [bookId]);
+
+    assert.equal((await call('DELETE', at, ana)).status, 204);
+    assert.deepEqual((await call('GET', '/api/groups', ana)).body, { groups: [], invites: [] });
+    assert.equal((await call('GET', '/api/groups')).status, 401);
+  });
+});

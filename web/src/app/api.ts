@@ -106,6 +106,8 @@ export interface Book {
   closed: boolean;
   /** Languages it is translated into. */
   targets: string[];
+  /** Somebody else's, used through a group. */
+  shared?: boolean;
   /** A situation the person made, or added from another person. */
   asSituation?: boolean;
   /** For a situation: whether the person has it in their Biblioteca. */

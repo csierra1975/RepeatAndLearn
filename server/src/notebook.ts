@@ -38,7 +38,7 @@ const dayQuery = { type: 'object', properties: { day: daySchema } } as const;
 
 /** The phrases of a person with everything needed to show them and play them outside their book. */
 const PHRASES = `
-  SELECT p.id::text AS "phraseId", p.code, p.book_id AS "bookId", b.title AS "bookTitle", b.number AS "bookNumber", b.copied AS "bookCopied", b.owner_id IS NULL AS "bookStandard",
+  SELECT p.id::text AS "phraseId", p.code, p.book_id AS "bookId", b.title AS "bookTitle", b.number AS "bookNumber", b.copied OR coalesce(b.owner_id <> $1, false) AS "bookCopied", b.owner_id IS NULL AS "bookStandard",
     ((SELECT count(*) FROM phrases o WHERE o.book_id = p.book_id AND o.position < p.position)::int
       / b.phrases_per_page) + 1 AS page,
     (SELECT jsonb_object_agg(t.lang, t.content) FROM phrase_texts t WHERE t.phrase_id = p.id) AS text,
@@ -53,7 +53,19 @@ const PHRASES = `
     FROM books WHERE owner_id = $1
     UNION ALL
     SELECT *, (row_number() OVER (ORDER BY situation))::int FROM books WHERE owner_id IS NULL
-  ) b ON b.id = p.book_id`;
+    UNION ALL
+    -- Those of other people in this person's groups.
+    SELECT *, (row_number() OVER (
+      PARTITION BY owner_id, copied, collection
+      ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int
+    FROM books WHERE owner_id <> $1 AND owner_id IN (
+      SELECT o.owner_id FROM books o JOIN group_items i ON i.book_id = o.id
+      JOIN group_members gm ON gm.group_id = i.group_id WHERE gm.user_id = $1)
+  ) b ON b.id = p.book_id AND (b.owner_id = $1 OR b.owner_id IS NULL OR shared_book($1, b.id))`;
+
+/** Leaves out what was kept about phrases the person can no longer use, such as those of a group they left. */
+const STILL_THERE = `(phrase_id IS NULL OR EXISTS (SELECT 1 FROM phrases p JOIN books b ON b.id = p.book_id
+  WHERE p.id = phrase_id AND (b.owner_id = $1 OR b.owner_id IS NULL OR shared_book($1, b.id))))`;
 
 /** Adds to the phrases of a book whether they are favourites and the person's note on them. */
 export async function markPhrases<T extends { key: string }>(db: Db, userId: string, phrases: T[]) {
@@ -129,7 +141,7 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
 
   async function ownPhrase(userId: string, phraseId: number) {
     const { rows } = await db.query(
-      'SELECT 1 FROM phrases p JOIN books b ON b.id = p.book_id WHERE p.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL)',
+      'SELECT 1 FROM phrases p JOIN books b ON b.id = p.book_id WHERE p.id = $1 AND (b.owner_id = $2 OR b.owner_id IS NULL OR shared_book($2, b.id))',
       [phraseId, userId],
     );
     if (!rows.length) throw new AppError(404, 'No encontramos esa frase.');
@@ -175,12 +187,12 @@ export function notebookRoutes(app: FastifyInstance, db: Db, { speech, translato
     const { goal } = await user(request.userId);
     const { rows } = await db.query(
       `SELECT
-         (SELECT count(*)::int FROM favorites WHERE learning_id = ${ACTIVE}) AS favorites,
+         (SELECT count(*)::int FROM favorites WHERE learning_id = ${ACTIVE} AND ${STILL_THERE}) AS favorites,
          (SELECT count(*)::int FROM words WHERE learning_id = ${ACTIVE}) AS words,
          (SELECT count(*)::int FROM words WHERE learning_id = ${ACTIVE} AND (due IS NULL OR due <= $2::date)) AS "wordsDue",
          (SELECT count(*)::int FROM notes n JOIN note_sections s ON s.id = n.section_id WHERE s.learning_id = ${ACTIVE})
            + (SELECT count(*)::int FROM grammar_notes WHERE learning_id = ${ACTIVE})
-           + (SELECT count(*)::int FROM phrase_notes WHERE learning_id = ${ACTIVE}) AS notes`,
+           + (SELECT count(*)::int FROM phrase_notes WHERE learning_id = ${ACTIVE} AND ${STILL_THERE}) AS notes`,
       [request.userId, day],
     );
     const { rows: days } = await db.query(

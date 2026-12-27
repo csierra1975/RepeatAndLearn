@@ -116,7 +116,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
   async function restOf(userId: string, course: { language: string; activityIds: string[]; cardIds: string[]; items: string[] }) {
     const { rows: activities } = await db.query(
       `SELECT a.id, a.title, a.level, a.color, json_array_length(a.exercises)::int AS total,
-         (SELECT count(*)::int FROM activity_marks m WHERE m.activity_id = a.id) AS done
+         (SELECT count(*)::int FROM activity_marks m WHERE m.activity_id = a.id AND m.user_id = a.user_id) AS done
        FROM activities a WHERE a.id = ANY($1::uuid[]) AND a.user_id = $2 ORDER BY a.level, a.title, a.id`,
       [course.activityIds, userId],
     );

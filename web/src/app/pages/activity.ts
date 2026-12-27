@@ -11,6 +11,7 @@ import { LibraryAsk } from '../library-ask';
   template: `
     <div class="page act book-page" [attr.data-color]="activity()?.color">
       @if (aprendizaje()) { <a class="button go-back" [routerLink]="['/aprendizajes', aprendizaje()]">Volver al aprendizaje</a> }
+      @else if (activity()?.sharedBy) { <a class="button go-back" routerLink="/grupos">Volver a grupos</a> }
       @else { <a class="button go-back" routerLink="/libros" [queryParams]="{ ver: 'actividades', idioma: back() }">Volver a las actividades</a> }
       <p role="alert" class="error">{{ error() }}</p>
       @if (activity(); as one) {
@@ -24,6 +25,7 @@ import { LibraryAsk } from '../library-ask';
                 <li>Nivel {{ one.level }}</li>
                 <li>{{ able().length === 1 ? '1 ejercicio' : able().length + ' ejercicios' }}</li>
                 <li>{{ session.languageName(one.language) }}</li>
+                @if (one.sharedBy) { <li>De {{ one.sharedBy }}, en un grupo</li> }
               </ul>
             </div>
           </header>
@@ -71,7 +73,7 @@ import { LibraryAsk } from '../library-ask';
             @if (!one.fromMarket) { <a class="button" [routerLink]="['/actividades', one.id, 'editar']"><app-icon [path]="icons.edit" />Editar</a> }
             @if (able().length && one.downloadable) { <a class="button" [routerLink]="['/pdf/actividad', one.id]" [queryParams]="{ aprendizaje: aprendizaje() }"><app-icon [path]="icons.download" />Exportar PDF</a> }
             @if (one.downloadable) { <a class="button" [href]="download()" download><app-icon [path]="icons.download" />Bajar JSON</a> }
-            <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />{{ one.fromMarket ? 'Quitar' : 'Borrar' }}</button>
+            @if (!one.sharedBy) { <button type="button" class="danger" (click)="dialog.showModal()"><app-icon [path]="icons.trash" />{{ one.fromMarket ? 'Quitar' : 'Borrar' }}</button> }
           </footer>
         </article>
 

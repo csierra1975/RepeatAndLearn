@@ -61,7 +61,7 @@ export function wordSearchRoutes(app: FastifyInstance, db: Db, { dictionary, tra
       `SELECT b.id AS "bookId", p.code, coalesce(nullif(b.title, ''), b.collection) AS book, a.content AS text, o.content AS translation
        FROM phrase_texts a
        JOIN phrases p ON p.id = a.phrase_id
-       JOIN books b ON b.id = p.book_id AND (b.owner_id = $1 OR b.owner_id IS NULL)
+       JOIN books b ON b.id = p.book_id AND (b.owner_id = $1 OR b.owner_id IS NULL OR shared_book($1, b.id))
        JOIN phrase_texts o ON o.phrase_id = p.id AND o.lang = $3
        WHERE a.lang = $2 AND a.content ~* $4
        ORDER BY b.owner_id IS NULL, length(a.content), p.id LIMIT 30`,

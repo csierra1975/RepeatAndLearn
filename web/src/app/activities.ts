@@ -78,6 +78,8 @@ export interface Activity extends ActivityDetails {
   /** One's own in the market; null when it has never been published. */
   listing: ActivityListing | null;
   downloadable: boolean;
+  /** Who shares it in a group, when it is somebody else's. */
+  sharedBy: string | null;
   language: string;
   exercises: ActivityExercise[];
 }
