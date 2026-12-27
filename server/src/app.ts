@@ -7,6 +7,7 @@ import { activityRoutes } from './activities.js';
 import { adminRoutes, administrators } from './admin.js';
 import type { Moderator } from './moderation.js';
 import { phraseFilter, phraseFilterRoutes } from './phrase-filter.js';
+import { devNoticeRoutes } from './dev-notices.js';
 import { assistantRoutes } from './assistants.js';
 import { actingTickets, authRoutes } from './auth.js';
 import { bookRoutes } from './books.js';
@@ -140,6 +141,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   learningRoutes(app, db);
   courseRoutes(app, db);
   quotaRoutes(app, db);
+  devNoticeRoutes(app, db, staff);
   libraryRoutes(app, db);
   studyRoutes(app, db);
   activityRoutes(app, db, { speech, recognizer, filter });

@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Session } from './api';
+import { DevBar } from './dev-notices';
 import { Footer } from './footer';
 import { AppNav } from './nav';
 import { WordSearchWindow } from './word-search';
@@ -28,11 +29,12 @@ function focusTitle() {
 }
 
 @Component({
-  imports: [AppNav, Footer, RouterOutlet, WordSearchWindow],
+  imports: [AppNav, DevBar, Footer, RouterOutlet, WordSearchWindow],
   selector: 'app-root',
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
     @if (session.profile() && nav()) {
+      <app-dev-bar />
       <app-nav />
       <app-word-search />
     }
