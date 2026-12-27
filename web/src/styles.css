@@ -961,3 +961,17 @@ button.word-link { align-self: flex-start; min-height: 0; padding: 0; border: 0;
   .entries li.vocab { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; }
   .entries li.vocab > .state { grid-area: 2 / 2; justify-self: start; }
 }
+
+/* Days coloured by the time studied, on Inicio and in «Mi progreso». */
+.heat-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.heat-grid .letter { text-align: center; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+li.heat { display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 10px; font-size: 0.8125rem; line-height: 1.25; }
+button.heat { display: flex; flex-direction: column; justify-content: center; gap: 0; min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 10px; line-height: 1.15; }
+button.heat small { font-size: 0.6875rem; font-weight: 500; white-space: nowrap; }
+.heat.l0 { background: var(--off); color: var(--ink); }
+.heat.l1 { background: color-mix(in srgb, var(--data) 18%, var(--card)); color: var(--ink); }
+.heat.l2 { background: color-mix(in srgb, var(--data) 40%, var(--card)); color: var(--ink); }
+.heat.l3 { background: color-mix(in srgb, var(--data) 75%, var(--card)); color: var(--card); }
+.heat.l4 { background: var(--data); color: var(--card); }
+.heat.future, button.heat.future:disabled { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
+button.heat.chosen { outline: 3px solid var(--accent); outline-offset: 1px; }

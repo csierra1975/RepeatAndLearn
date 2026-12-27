@@ -11,10 +11,11 @@ import { CourseProgress, Progress, stateOf, sum } from '../progress';
 import { injectQuotas } from '../quotas';
 import { Tip } from '../tip';
 import { TodayReview } from '../today-review';
+import { WeekCard } from '../week-card';
 
 /** The first screen: go on where you were, today's review and the aprendizajes with how far they are. */
 @Component({
-  imports: [CourseHelp, Help, Icon, RouterLink, Tip, TodayReview],
+  imports: [CourseHelp, Help, Icon, RouterLink, Tip, TodayReview, WeekCard],
   // Where there is room the menu already has «Mi cuenta»; on phones this is the way to it.
   styles: `@media (min-width: 701px) { .to-account { display: none; } }`,
   template: `
@@ -58,6 +59,8 @@ import { TodayReview } from '../today-review';
         @if (notebook(); as summary) {
           @if (courses().length) { <app-today-review [summary]="summary" /> }
         }
+
+        <app-week-card />
 
         <section class="panel stack" aria-labelledby="courses-title">
           <div class="row between">

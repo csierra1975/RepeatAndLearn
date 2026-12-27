@@ -1,0 +1,33 @@
+.progress-page { max-width: 1152px; }
+.periods { gap: 8px; }
+.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.tiles li { display: flex; flex-direction: column; padding: 18px 20px; border-radius: 24px; background: var(--card); }
+.tiles strong { font-family: var(--display); font-size: 2rem; font-weight: 800; line-height: 1.2; }
+.two { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px; }
+.two.even { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); }
+.summary { min-width: 0; }
+.moves { flex-wrap: nowrap; margin-bottom: 12px; }
+.calendar button { height: 56px; }
+.months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.months button { width: 100%; height: 72px; }
+.scale { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 0.8125rem; }
+.scale i { display: inline-block; width: 14px; height: 14px; margin-right: 5px; vertical-align: -2px; border-radius: 4px; }
+.studied { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; }
+.studied > span { display: flex; flex-direction: column; min-width: 0; }
+.studied b { white-space: nowrap; }
+.columns-chart { display: block; width: 100%; margin-top: 10px; font-size: 11px; }
+.columns-chart text { fill: var(--muted); }
+.columns-chart line { stroke: var(--hairline); }
+.columns-chart path { fill: var(--data); }
+.share { margin-top: 14px; }
+.share p { flex-wrap: nowrap; font-size: 0.9375rem; }
+.share b { white-space: nowrap; }
+.share > div { height: 10px; margin-top: 5px; border-radius: 0 4px 4px 0; background: var(--off); }
+.share > div span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--data); }
+@media (max-width: 800px) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .tiles li { padding: 14px; }
+  .tiles strong { font-size: 1.5rem; white-space: nowrap; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .calendar button { height: 46px; }
+}

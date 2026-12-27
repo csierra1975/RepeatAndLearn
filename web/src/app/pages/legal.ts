@@ -44,7 +44,7 @@ export class LegalNoticePage {
         <li><strong>Tu cuenta:</strong> el correo, la contraseña cifrada de forma que nadie puede leerla, tus idiomas y tus preferencias.</li>
         <li><strong>Lo que escribes:</strong> tus listas de frases, actividades, aprendizajes, notas, vocabulario y favoritas.</li>
         <li><strong>Lo del market:</strong> tu nick, las listas que publicas, tus valoraciones y reseñas, y lo que denuncias.</li>
-        <li><strong>Tu progreso:</strong> los días que practicas, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
+        <li><strong>Tu progreso:</strong> los días que practicas y cuánto tiempo dedicas a cada cosa, las páginas que haces y las notas que sacas, también en «Oído», «Variaciones» y «Conversación» (no guardamos lo que escribes allí).</li>
         <li><strong>Tus avisos a desarrollo:</strong> mientras la aplicación está en desarrollo, lo que envíes con «Enviar aviso», con la página desde la que lo envías. Lo ven quienes administran, con tu correo.</li>
         <li><strong>Lo que se te oye decir, por escrito:</strong> solo si activas «Corregir mi voz».</li>
         <li><strong>Datos técnicos:</strong> el servidor anota las peticiones que recibe, con la dirección IP, para encontrar fallos y evitar abusos.</li>
