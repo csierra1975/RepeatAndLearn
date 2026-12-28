@@ -51,7 +51,7 @@ import { WeekCard } from '../week-card';
           </section>
         }
 
-        @if (courses().length) { <app-today-plan /> }
+        <app-today-plan />
 
         @if (notebook(); as summary) {
           @if (courses().length) { <app-today-review [summary]="summary" /> }

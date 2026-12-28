@@ -1,12 +1,13 @@
 import { Component, ElementRef, HostListener, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CourseDetail, Courses, Session, errorMessage, localDay } from '../api';
+import { Courses, Session, errorMessage, localDay } from '../api';
 import {
   FIRST_MINUTE, LAST_MINUTE, STEP, STATES, Plan, PlanTask, Progress, State, View,
   clock, daysOf, defaultEnd, keyOf, lanes, minuteOf, minutesOf, missing, moved, planned, reorganized, repetitions, snap, taskId, toDate,
 } from '../study-plan';
-import { StudyPlans } from '../study-plan-api';
-import { GROUPS, Group, Item, planItems } from '../study-items';
+import { Groups } from '../groups';
+import { PlanOf, StudyPlans } from '../study-plan-api';
+import { GROUPS, Group, Item, groupItems, planItems } from '../study-items';
 import { addDays, weekday } from '../study-period';
 
 /** A bar on the screen; `id` tells apart two that are the same. */
@@ -39,7 +40,7 @@ const MONTH_SHORT = format({ month: 'short' });
 const date = (day: string) => new Date(`${day}T00:00:00Z`);
 const between = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value));
 
-/** The study guide of an aprendizaje: what is done on each day, designed on a computer. */
+/** The study guide of an aprendizaje or a group: what is done on each day, designed on a computer. */
 @Component({
   imports: [RouterLink],
   styleUrls: ['./study-guide.css', './study-guide-calendar.css'],
@@ -47,6 +48,8 @@ const between = (value: number, low: number, high: number) => Math.min(high, Mat
 })
 export class StudyGuidePage implements OnInit {
   readonly id = input.required<string>();
+  readonly scope = input.required<PlanOf>();
+  private readonly shared = inject(Groups);
   private readonly courses = inject(Courses);
   private readonly plans = inject(StudyPlans);
   private readonly session = inject(Session);
@@ -56,7 +59,8 @@ export class StudyGuidePage implements OnInit {
   protected readonly hours = Array.from({ length: HOURS + 1 }, (_, index) => ({ top: (index / HOURS) * 100, text: `${FIRST_MINUTE / 60 + index}:00` }));
   protected readonly clock = clock;
 
-  protected readonly course = signal<CourseDetail | null>(null);
+  /** The aprendizaje or the group: its title and what it has. */
+  protected readonly content = signal<{ title: string; items: (pauses: number) => Item[] } | null>(null);
   protected readonly error = signal('');
   protected readonly busy = signal(false);
   protected readonly starts = signal('');
@@ -66,7 +70,7 @@ export class StudyGuidePage implements OnInit {
   /** What is kept in the server; null while there is no guide. */
   private readonly saved = signal<string | null>(null);
   protected readonly exists = computed(() => this.saved() !== null);
-  protected readonly changed = computed(() => !!this.course() && this.text() !== (this.saved() ?? this.untouched));
+  protected readonly changed = computed(() => !!this.content() && this.text() !== (this.saved() ?? this.untouched));
   private untouched = '';
 
   protected readonly view = signal<View>('semana');
@@ -80,10 +84,7 @@ export class StudyGuidePage implements OnInit {
   private readonly leaveDialog = viewChild.required<ElementRef<HTMLDialogElement>>('leaveDialog');
   private leaving?: (leave: boolean) => void;
 
-  protected readonly items = computed(() => {
-    const course = this.course();
-    return course ? planItems(course, this.session.pauses()) : [];
-  });
+  protected readonly items = computed(() => this.content()?.items(this.session.pauses()) ?? []);
   private readonly byKey = computed(() => new Map(this.items().map((item) => [item.key, item])));
   /** How the guide kept in the server is going. */
   private readonly progress = signal<Progress | null>(null);
@@ -213,20 +214,31 @@ export class StudyGuidePage implements OnInit {
 
   ngOnInit() {
     void this.attempt(async () => {
-      const [course, plan] = await Promise.all([this.courses.get(this.id()), this.plans.get(this.id())]);
-      await this.session.practise(course.baseLanguage, course.language);
-      this.session.course.set(course);
+      const [content, plan] = await Promise.all([this.load(), this.plans.get(this.scope(), this.id())]);
       // A new one starts tomorrow, unless another day is chosen.
       const tomorrow = addDays(localDay(), 1);
       this.starts.set(tomorrow);
       this.ends.set(defaultEnd(tomorrow));
-      this.course.set(course);
+      this.content.set(content);
       this.untouched = this.text();
       if (plan) {
         this.take(plan);
-        this.progress.set(await this.plans.progress(this.id()));
+        this.progress.set(await this.plans.progress(this.scope(), this.id()));
       } else this.day.set(tomorrow);
     });
+  }
+
+  private async load() {
+    if (this.scope() === 'groups') {
+      const group = await this.shared.get(this.id());
+      if (!group.mine) throw new Error('La guía de un grupo la diseña quien lo creó.');
+      this.session.course.set(null);
+      return { title: group.name, items: (pauses: number) => groupItems(group, pauses) };
+    }
+    const course = await this.courses.get(this.id());
+    await this.session.practise(course.baseLanguage, course.language);
+    this.session.course.set(course);
+    return { title: course.title, items: (pauses: number) => planItems(course, pauses) };
   }
 
   /** What is not done, shared again among the days left until the end. It is seen before it is saved. */
@@ -235,7 +247,9 @@ export class StudyGuidePage implements OnInit {
     this.note.set('');
     const today = localDay();
     const from = today > this.starts() ? today : this.starts();
-    const result = reorganized(this.bars(), (bar) => this.tracked().get(taskId(bar))?.done ?? 0, from, this.ends(), (key) => this.byKey().get(key)?.seconds ?? 0);
+    // In a group everybody follows it, each with their own progress: what is already past stays as it is.
+    const done = (bar: Bar) => this.scope() === 'groups' ? (bar.day < today ? 100 : 0) : (this.tracked().get(taskId(bar))?.done ?? 0);
+    const result = reorganized(this.bars(), done, from, this.ends(), (key) => this.byKey().get(key)?.seconds ?? 0);
     if (!result) return this.error.set('La fecha final ya ha pasado. Cámbiala y vuelve a reorganizar.');
     if (!result.moved) return this.note.set('No queda nada por hacer: no hay nada que reorganizar.');
     this.bars.set(result.tasks.map((bar) => ({ ...bar, id: ++this.nextId })));
@@ -495,10 +509,10 @@ export class StudyGuidePage implements OnInit {
     this.busy.set(true);
     await this.attempt(async () => {
       const sent = this.plan();
-      await this.plans.save(this.id(), sent);
+      await this.plans.save(this.scope(), this.id(), sent);
       this.saved.set(JSON.stringify(sent));
       this.note.set('');
-      this.progress.set(await this.plans.progress(this.id()));
+      this.progress.set(await this.plans.progress(this.scope(), this.id()));
     });
     this.busy.set(false);
   }
@@ -506,7 +520,7 @@ export class StudyGuidePage implements OnInit {
   protected async deleteGuide() {
     this.busy.set(true);
     await this.attempt(async () => {
-      await this.plans.remove(this.id());
+      await this.plans.remove(this.scope(), this.id());
       this.saved.set(null);
       this.progress.set(null);
       this.note.set('');

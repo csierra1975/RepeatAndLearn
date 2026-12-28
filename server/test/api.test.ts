@@ -1971,7 +1971,7 @@ describe('study guide', () => {
     const today = new Date().toISOString().slice(0, 10);
     const now = { starts: today, ends: today, tasks: [{ ...task, day: today }, { ...task, day: today, from: 50, to: 100 }] };
     assert.equal(await save(now), 200);
-    assert.deepEqual((await call('GET', '/api/plans', cookie)).body.courses, [{ id: course, title: 'Con guía' }]);
+    assert.deepEqual((await call('GET', '/api/plans', cookie)).body.plans, [{ of: 'courses', id: course, title: 'Con guía' }]);
     const states = async () =>
       (await call('GET', `${url}/progress?day=${today}`, cookie)).body.progress.tasks.map((one: { state: string }) => one.state);
     assert.deepEqual(await states(), ['hoy', 'hoy']);
@@ -1996,6 +1996,42 @@ describe('study guide', () => {
     assert.deepEqual((await call('GET', url, cookie)).body.plan.tasks, []);
     assert.equal((await call('DELETE', url, cookie)).status, 204);
     assert.deepEqual((await call('GET', url, cookie)).body, { plan: null });
+  });
+
+  it('is made in a group by whoever made it, and each person has their own progress', async () => {
+    const owner = await register('guia-grupo@example.com');
+    const member = await register('guia-miembro@example.com');
+    for (const [cookie, publicName] of [[owner, 'Guía Dueña'], [member, 'Guía Miembro']] as const)
+      assert.equal((await call('PATCH', '/api/me', cookie, { publicName })).status, 200);
+    const group = (await call('POST', '/api/groups', owner, { name: 'Clase con guía', language: 'en' })).body.id;
+    await call('POST', `/api/groups/${group}/invites`, owner, { email: 'guia-miembro@example.com' });
+    assert.equal((await call('POST', `/api/groups/${group}/accept`, member)).status, 204);
+    const url = `/api/groups/${group}/plan`;
+    const today = new Date().toISOString().slice(0, 10);
+    const empty = { starts: today, ends: today, tasks: [] };
+    assert.equal((await call('PUT', url, owner, empty)).status, 400);
+
+    const [book] = (await call('GET', '/api/situations', owner)).body;
+    await call('PUT', `/api/library/situations/${book.id}`, owner);
+    assert.equal((await call('POST', `/api/groups/${group}/items`, owner, { bookId: book.id })).status, 204);
+    const plan = { ...empty, tasks: [{ day: today, minute: 600, kind: 'book', item: book.id, from: 0, to: 100 }] };
+    assert.equal((await call('PUT', url, member, plan)).status, 403);
+    assert.equal((await call('DELETE', url, member)).status, 403);
+    assert.equal((await call('PUT', url, owner, plan)).status, 200);
+    assert.deepEqual((await call('GET', url, member)).body, { plan });
+    assert.deepEqual((await call('GET', '/api/plans', member)).body.plans, [{ of: 'groups', id: group, title: 'Clase con guía' }]);
+
+    const done = async (cookie: string) => (await call('GET', `${url}/progress?day=${today}`, cookie)).body.progress.tasks[0].done;
+    await db.query(
+      `INSERT INTO page_listens (user_id, book_id, page, signature, speak, learn)
+       SELECT id, $1, 1, '', 'es', 'en' FROM users WHERE email = 'guia-miembro@example.com'`,
+      [book.id],
+    );
+    assert.deepEqual([(await done(member)) > 0, await done(owner)], [true, 0]);
+
+    const other = await register('guia-fuera@example.com');
+    assert.equal((await call('GET', url, other)).status, 404);
+    assert.equal((await call('GET', `${url}/progress`, other)).status, 404);
   });
 });
 

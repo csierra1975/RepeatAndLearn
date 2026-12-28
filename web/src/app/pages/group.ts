@@ -6,10 +6,11 @@ import { about, bookTime } from '../estimate';
 import { Group, Groups, SharedItem, Shareable, kindOf, peopleCount, pictureOf } from '../groups';
 import { Icon, ICONS } from '../icon';
 import { LibraryAsk } from '../library-ask';
+import { TodayPlan } from '../today-plan';
 
 /** What is shared in a group and who is in it. */
 @Component({
-  imports: [Icon, LibraryAsk, RouterLink],
+  imports: [Icon, LibraryAsk, RouterLink, TodayPlan],
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/grupos">Volver a grupos</a>
@@ -29,10 +30,15 @@ import { LibraryAsk } from '../library-ask';
             <p class="callout">{{ news()!.ids.size ? 'Hay novedades desde tu última visita: están marcadas como «Nuevo».' : 'Desde tu última visita ha salido algo o alguien del grupo.' }}</p>
           }
 
+          <app-today-plan [group]="current.id" />
+
           <section class="stack" aria-labelledby="shared-title">
             <div class="row between">
               <h2 id="shared-title">Compartido</h2>
-              <button type="button" class="primary" (click)="openShare()">Compartir algo</button>
+              <div class="row">
+                @if (current.mine && current.items.length) { <a class="button" [routerLink]="['/grupos', current.id, 'guia']">Guía de estudio</a> }
+                <button type="button" class="primary" (click)="openShare()">Compartir algo</button>
+              </div>
             </div>
             @if (!current.items.length) { <p class="hint">Todavía no hay nada. Comparte una lista de frases, una situación o una actividad.</p> }
             <ul class="books">

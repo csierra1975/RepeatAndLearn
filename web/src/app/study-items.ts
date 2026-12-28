@@ -2,6 +2,7 @@
 import type { CourseDetail } from './api';
 import { bookName } from './book-name';
 import { bookTime, fichaTime, phrasesIn } from './estimate';
+import type { Group as SharedGroup } from './groups';
 import type { TaskKind } from './study-plan';
 
 export type Group = 'F' | 'S' | 'A' | 'K';
@@ -36,4 +37,17 @@ export function planItems(course: CourseDetail, pauses: number): Item[] {
     key: `card ${one.id}`, kind: 'card', id: one.id, group: 'K', title: one.title, seconds: fichaTime(one.total), total: one.total, unit: 'palabras',
   }));
   return [...books, ...activities, ...cards];
+}
+
+/** What is shared in a group. Fichas are not shared there. */
+export function groupItems(group: SharedGroup, pauses: number): Item[] {
+  return group.items.map((one): Item => {
+    const title = one.title || `Libro ${one.number}`;
+    if (one.activityId) {
+      return { key: `activity ${one.activityId}`, kind: 'activity', id: one.activityId, group: 'A', title, seconds: one.seconds ?? 0, total: one.exercises ?? 0, unit: 'ejercicios' };
+    }
+    const total = one.phrases ?? 0;
+    const seconds = bookTime({ spoken: one.spoken ?? 0, phraseCount: total, baseLanguage: one.language, languages: {} }, one.language, pauses);
+    return { key: `book ${one.bookId}`, kind: 'book', id: one.bookId!, group: one.situation ? 'S' : 'F', title, seconds, total, unit: 'frases' };
+  });
 }

@@ -4,18 +4,21 @@ import { firstValueFrom } from 'rxjs';
 import { localDay } from './api';
 import type { Plan, Progress } from './study-plan';
 
+/** Whose guide it is: of an aprendizaje or of a group, as the API calls them. */
+export type PlanOf = 'courses' | 'groups';
+
 @Injectable({ providedIn: 'root' })
 export class StudyPlans {
   private readonly http = inject(HttpClient);
-  private url = (course: string) => `/api/courses/${encodeURIComponent(course)}/plan`;
+  private url = (of: PlanOf, id: string) => `/api/${of}/${encodeURIComponent(id)}/plan`;
 
-  get = async (course: string) => (await firstValueFrom(this.http.get<{ plan: Plan | null }>(this.url(course)))).plan;
-  save = async (course: string, plan: Plan) => (await firstValueFrom(this.http.put<{ plan: Plan }>(this.url(course), plan))).plan;
-  /** The aprendizajes that have a guide. */
-  list = async () => (await firstValueFrom(this.http.get<{ courses: { id: string; title: string }[] }>('/api/plans'))).courses;
-  progress = async (course: string) => {
+  /** The guides of the person. */
+  list = async () => (await firstValueFrom(this.http.get<{ plans: { of: PlanOf; id: string; title: string }[] }>('/api/plans'))).plans;
+  get = async (of: PlanOf, id: string) => (await firstValueFrom(this.http.get<{ plan: Plan | null }>(this.url(of, id)))).plan;
+  progress = async (of: PlanOf, id: string) => {
     const params = { day: localDay(), zone: Intl.DateTimeFormat().resolvedOptions().timeZone };
-    return (await firstValueFrom(this.http.get<{ progress: Progress | null }>(`${this.url(course)}/progress`, { params }))).progress;
+    return (await firstValueFrom(this.http.get<{ progress: Progress | null }>(`${this.url(of, id)}/progress`, { params }))).progress;
   };
-  remove = (course: string) => firstValueFrom(this.http.delete(this.url(course)));
+  save = async (of: PlanOf, id: string, plan: Plan) => (await firstValueFrom(this.http.put<{ plan: Plan }>(this.url(of, id), plan))).plan;
+  remove = (of: PlanOf, id: string) => firstValueFrom(this.http.delete(this.url(of, id)));
 }
