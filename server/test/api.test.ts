@@ -40,7 +40,7 @@ before(async () => {
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
   // The other tests make more things than a new account may: the numbers have their own tests below.
-  await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50')`);
+  await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50'), ('users-limited', 'false')`);
   await db.query(await situationsSql(situationsDir));
   app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
@@ -1613,6 +1613,51 @@ describe('configuration and moderation', () => {
     assert.match(full.body.message, /máximo es 1/);
     assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50 })).status, 204);
     assert.equal((await call('POST', '/api/books', cookie, newBook(['Dos']))).status, 201);
+  });
+
+  it('admits only so many users, until the superadministrator says otherwise', async () => {
+    const save = (changes: object) => call('PUT', '/api/admin/settings', boss, { maxBooks: 50, ...changes });
+    const open = async () => (await call('GET', '/api/auth/register')).body.open;
+    const count = async () => (await db.query('SELECT count(*)::int AS total FROM users')).rows[0].total as number;
+    try {
+      await db.query("DELETE FROM settings WHERE name IN ('users-limited', 'max-users')");
+      const first = (await call('GET', '/api/admin/settings', boss)).body;
+      assert.deepEqual([first.limitUsers, first.maxUsers, first.userCount], [true, 50, await count()]);
+      for (const maxUsers of [0, -1, 10000, 2.5, 'muchos']) assert.equal((await save({ maxUsers })).status, 400);
+
+      // One place left, and two people with their email already sent.
+      assert.equal((await save({ limitUsers: true, maxUsers: (await count()) + 1 })).status, 204);
+      assert.equal(await open(), true);
+      const tokens = [await askAccount({ email: 'plaza1@example.com' }), await askAccount({ email: 'plaza2@example.com' })];
+      const confirm = (token: string) => call('POST', '/api/auth/register/confirm', undefined, { token, password });
+      const answers = await Promise.all(tokens.map(confirm));
+      assert.deepEqual(answers.map(({ status }) => status).sort(), [201, 403]);
+      const late = answers.findIndex(({ status }) => status === 403);
+      assert.match(answers[late]!.body.message, /no se admiten más usuarios.*contacto/);
+
+      // Full: the same answer with an email that has an account and with one that has not, and no emails.
+      assert.equal(await open(), false);
+      const sent = mails.length;
+      for (const email of ['plaza3@example.com', 'market-admin@example.com']) {
+        const { status, body } = await call('POST', '/api/auth/register', undefined, { email, password });
+        assert.equal(status, 403);
+        assert.match(body.message, /no se admiten más usuarios/);
+      }
+      assert.equal(mails.length, sent);
+
+      // Without a limit the number is kept, and the link that found no room works.
+      const { maxUsers } = (await call('GET', '/api/admin/settings', boss)).body;
+      assert.equal((await save({ limitUsers: false })).status, 204);
+      assert.equal(await open(), true);
+      assert.equal((await confirm(tokens[late]!)).status, 201);
+      const after = (await call('GET', '/api/admin/settings', boss)).body;
+      assert.deepEqual([after.limitUsers, after.maxUsers], [false, maxUsers]);
+      const { actions } = (await call('GET', '/api/admin/history', boss)).body;
+      assert.deepEqual(actions.slice(0, 2).map((entry: { action: string; detail: string }) => [entry.action, entry.detail]),
+        [['max-users', 'sin límite'], ['max-users', String(maxUsers)]]);
+    } finally {
+      await db.query("INSERT INTO settings (name, value) VALUES ('users-limited', 'false') ON CONFLICT (name) DO UPDATE SET value = 'false'");
+    }
   });
 
   it('judges what others read in the market, and the public name', async () => {

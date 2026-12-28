@@ -38,6 +38,7 @@ const ACTIONS: Record<string, string> = {
   'assistants-off': 'Dejó de permitir los asistentes de IA',
   'max-books': 'Cambió el máximo de listas por persona',
   'new-account-days': 'Cambió los días de espera de las cuentas nuevas',
+  'max-users': 'Cambió el máximo de usuarios',
   quotas: 'Cambió lo que puede crear cada persona',
   'user-quotas': 'Cambió lo que puede crear una cuenta',
 };
@@ -84,6 +85,23 @@ const ACTIONS: Record<string, string> = {
           <h2 id="books-title">Límites</h2>
           @if (settings(); as current) {
             <form class="stack" (submit)="saveSettings($event)">
+              <fieldset class="stack">
+                <legend>Usuarios de la aplicación</legend>
+                <label class="inline">
+                  <input type="checkbox" [checked]="limitUsers()" (change)="limitUsers.set($any($event.target).checked); saved.set(false)" />
+                  <span>Limitar el número de usuarios</span>
+                </label>
+                @if (limitUsers()) {
+                  <label class="field">
+                    <span>Máximo de usuarios (hasta 4 cifras)</span>
+                    <input name="users" class="figures" type="text" inputmode="numeric" autocomplete="off" required data-ask="Escribe un número entre 1 y 9999."
+                      [value]="current.maxUsers" (input)="onlyFigures($any($event.target)); saved.set(false)" />
+                  </label>
+                }
+                <p class="hint">Ahora hay {{ userCount() }} {{ userCount() === 1 ? 'usuario' : 'usuarios' }}. {{ limitUsers()
+                  ? 'Al llegar al máximo no se pueden crear más cuentas y se pide que contacten con nosotros. Las que ya existen se conservan.'
+                  : 'Sin límite, cualquiera puede crear una cuenta.' }}</p>
+              </fieldset>
               <fieldset class="stack">
                 <legend>Lo que puede crear cada persona</legend>
                 @for (kind of kinds; track kind.id) {
@@ -259,6 +277,9 @@ export class AdminPage {
   protected readonly filter = signal<PhraseFilter | null>(null);
   protected readonly history = signal<AdminAction[]>([]);
   protected readonly settings = signal<Settings | null>(null);
+  protected readonly userCount = signal(0);
+  /** The box of the form, before it is saved. */
+  protected readonly limitUsers = signal(true);
   protected readonly saved = signal(false);
   protected readonly actions = ACTIONS;
   protected readonly kinds = QUOTA_KINDS;
@@ -305,9 +326,11 @@ export class AdminPage {
       this.error.set('');
       this.saved.set(false);
       try {
-        const [filter, settings] = await Promise.all([this.admin.phraseFilter(), this.admin.settings()]);
+        const [filter, { userCount, ...settings }] = await Promise.all([this.admin.phraseFilter(), this.admin.settings()]);
         this.filter.set(filter);
         this.settings.set(settings);
+        this.userCount.set(userCount);
+        this.limitUsers.set(settings.limitUsers);
       } catch (error) {
         this.error.set(errorMessage(error));
       }
@@ -380,11 +403,27 @@ export class AdminPage {
     });
   }
 
+  /** Leaves in the field up to four figures, whatever is typed or pasted. */
+  protected onlyFigures(field: HTMLInputElement) {
+    const figures = field.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 4);
+    if (figures !== field.value) field.value = figures;
+  }
+
   protected async saveSettings(event: Event) {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
     const quotas = Object.fromEntries(QUOTA_KINDS.map(({ id }) => [id, Number(data.get(`quota-${id}`))])) as Settings['quotas'];
-    const settings = { quotas, maxBooks: Number(data.get('max')), newAccountDays: Number(data.get('days')), assistants: this.settings()!.assistants };
+    const current = this.settings()!;
+    const limitUsers = this.limitUsers();
+    const settings: Settings = {
+      limitUsers,
+      // Without a limit there is no field, and the number stays as it was.
+      maxUsers: limitUsers ? Number(data.get('users')) : current.maxUsers,
+      quotas,
+      maxBooks: Number(data.get('max')),
+      newAccountDays: Number(data.get('days')),
+      assistants: current.assistants,
+    };
     this.busy.set(true);
     this.error.set('');
     try {

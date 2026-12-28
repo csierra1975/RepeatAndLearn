@@ -5,7 +5,7 @@ import { AppError } from './errors.js';
 import { cleanText } from './format.js';
 import { record } from './moderation-records.js';
 import { HIGHEST, KINDS, KIND_NAMES, generalQuotas, settingName, type Kind, type Quotas } from './quota.js';
-import { assistantsAllowed, maxBooks, newAccountDays, saveSetting } from './settings.js';
+import { assistantsAllowed, countUsers, maxBooks, newAccountDays, saveSetting, userLimit } from './settings.js';
 
 const PAGE = 30;
 
@@ -171,10 +171,17 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
   // How the app is set up, besides the filter of the phrases.
   app.get('/api/admin/settings', async (request) => {
     await needSuperadmin(request.userId);
-    return { quotas: await generalQuotas(db), maxBooks: await maxBooks(db), newAccountDays: await newAccountDays(db), assistants: await assistantsAllowed(db) };
+    return {
+      ...(await userLimit(db)),
+      userCount: await countUsers(db),
+      quotas: await generalQuotas(db),
+      maxBooks: await maxBooks(db),
+      newAccountDays: await newAccountDays(db),
+      assistants: await assistantsAllowed(db),
+    };
   });
 
-  app.put<{ Body: { maxBooks: number; quotas?: Quotas; newAccountDays?: number; assistants?: boolean } }>(
+  app.put<{ Body: { limitUsers?: boolean; maxUsers?: number; maxBooks: number; quotas?: Quotas; newAccountDays?: number; assistants?: boolean } }>(
     '/api/admin/settings',
     {
       schema: {
@@ -183,6 +190,8 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
           required: ['maxBooks'],
           additionalProperties: false,
           properties: {
+            limitUsers: { type: 'boolean' },
+            maxUsers: { type: 'integer', minimum: 1, maximum: 9999 },
             maxBooks: { type: 'integer', minimum: 1, maximum: 1000 },
             quotas: quotasSchema(),
             newAccountDays: { type: 'integer', minimum: 0, maximum: 90 },
@@ -193,6 +202,13 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
     },
     async (request, reply) => {
       await needSuperadmin(request.userId);
+      const before = await userLimit(db);
+      const { limitUsers = before.limitUsers, maxUsers = before.maxUsers } = request.body;
+      if (limitUsers !== before.limitUsers || maxUsers !== before.maxUsers) {
+        await saveSetting(db, 'users-limited', limitUsers);
+        await saveSetting(db, 'max-users', maxUsers);
+        await record(db, request.userId, 'max-users', { detail: limitUsers ? String(maxUsers) : 'sin límite' });
+      }
       const value = request.body.maxBooks;
       if (value !== (await maxBooks(db))) {
         await saveSetting(db, 'max-books', value);

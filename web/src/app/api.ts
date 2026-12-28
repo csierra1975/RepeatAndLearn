@@ -367,6 +367,15 @@ export class Session {
     await firstValueFrom(this.http.post('/api/auth/register', { email, password, ...options }));
   }
 
+  /** Whether there is room for another account. If it cannot be known, the server will say it on asking for one. */
+  async registerOpen() {
+    try {
+      return (await firstValueFrom(this.http.get<{ open: boolean }>('/api/auth/register'))).open;
+    } catch {
+      return true;
+    }
+  }
+
   /** Makes the account, with the token of the email and the password chosen on asking for it. */
   confirmAccount(token: string, password: string) {
     return this.enter('register/confirm', { token, password });
@@ -700,6 +709,9 @@ export interface AdminBook {
 }
 
 export interface Settings {
+  /** Whether the app admits only so many accounts. */
+  limitUsers: boolean;
+  maxUsers: number;
   /** What each person can create of each kind. */
   quotas: Record<QuotaKind, number>;
   maxBooks: number;
@@ -737,7 +749,7 @@ export class Administration {
   setQuotas = (id: string, quotas: OwnQuotas) => firstValueFrom(this.http.put(`/api/admin/users/${id}/quotas`, quotas));
   phraseFilter = () => firstValueFrom(this.http.get<PhraseFilter>('/api/admin/phrase-filter'));
   turnPhraseFilter = (enabled: boolean) => firstValueFrom(this.http.put('/api/admin/phrase-filter', { enabled }));
-  settings = () => firstValueFrom(this.http.get<Settings>('/api/admin/settings'));
+  settings = () => firstValueFrom(this.http.get<Settings & { userCount: number }>('/api/admin/settings'));
   saveSettings = (settings: Settings) => firstValueFrom(this.http.put('/api/admin/settings', settings));
   history = (page: number) =>
     firstValueFrom(this.http.get<{ actions: AdminAction[]; more: boolean }>('/api/admin/history', { params: { page } }));
