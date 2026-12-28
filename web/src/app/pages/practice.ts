@@ -230,7 +230,11 @@ export class PracticePage implements OnInit {
   /** When repeating the phrases that are left, only these sound. */
   protected readonly only = signal<ReadonlySet<string> | null>(null);
   /** The voice session of what is on screen: one per page, order and language pair. */
-  private run: { id: Promise<string>; pauses: number; uploads: Promise<unknown>[] } | null = null;
+  private run: { id: Promise<string>; uploads: Promise<unknown>[] } | null = null;
+  /** Times paused since the last result. Kept apart from the voice session, which starts after the first turn. */
+  private pauses = 0;
+  /** Set to start playing once the player has the phrases that are about to change. */
+  private playWhenReady = false;
   /** Phrases paused or looked at before answering. */
   private readonly paused = new Set<string>();
   private readonly peeked = new Set<string>();
@@ -282,6 +286,10 @@ export class PracticePage implements OnInit {
         this.sound.clear();
         this.player.setTracks(tracks);
         this.mic.close();
+        if (this.playWhenReady) {
+          this.playWhenReady = false;
+          this.player.togglePage();
+        }
       });
     });
     // Results belong to one page, order and language pair.
@@ -412,6 +420,7 @@ export class PracticePage implements OnInit {
 
   private newSession() {
     this.run = null;
+    this.pauses = 0;
     this.results.set(new Map());
     this.summary.set(null);
     this.paused.clear();
@@ -460,7 +469,6 @@ export class PracticePage implements OnInit {
           this.session.course()?.id,
         )
         .then((run) => run.runId),
-      pauses: 0,
       uploads: [],
     };
     const run = this.run;
@@ -487,7 +495,9 @@ export class PracticePage implements OnInit {
     await Promise.all(run.uploads);
     if (this.run !== run) return;
     this.run = null;
-    await this.attempt(async () => this.summary.set(await this.books.finishRun(await run.id, run.pauses)));
+    const pauses = this.pauses;
+    this.pauses = 0;
+    await this.attempt(async () => this.summary.set(await this.books.finishRun(await run.id, pauses)));
   }
 
   /** Counts a page gone through whole, in order and without the voice correction. */
@@ -532,11 +542,10 @@ export class PracticePage implements OnInit {
 
   protected repeatMissing(ids: string[]) {
     this.newSession();
-    this.only.set(new Set(ids));
+    // Sound can only be allowed from the press itself; playing waits for the player to have these phrases.
     this.sound.unlock();
-    // The effect that follows the tracks has not run yet, so set them before playing.
-    this.player.setTracks(this.tracks());
-    this.player.togglePage();
+    this.playWhenReady = true;
+    this.only.set(new Set(ids));
   }
 
   protected setCorrection(correction: boolean) {
@@ -554,7 +563,7 @@ export class PracticePage implements OnInit {
     const id = this.current()?.id;
     if (state.playing && id && this.session.profile()!.correction) {
       if (state.step === 'listen' || state.step === 'turn') this.paused.add(id);
-      if (this.run) this.run.pauses++;
+      this.pauses++;
     }
     if (!state.playing) this.summary.set(null);
     if (state.single && state.index >= 0) {

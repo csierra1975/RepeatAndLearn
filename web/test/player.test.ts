@@ -128,6 +128,59 @@ describe('player', () => {
   });
 });
 
+describe('repeat and failures', () => {
+  it('repeats the phrase on screen, not the list', async () => {
+    const { player, heard, advance } = setup();
+    player.togglePage();
+    await advance(ROW + 0.5);
+    player.repeat();
+    await advance(0.5);
+    assert.deepEqual(heard, ['es0', 'en0', 'es1', 'es1']);
+  });
+
+  it('rests between phrases of the list, not after one played alone', async () => {
+    const { player, advance } = setup();
+    player.toggleRow(0);
+    await advance(ROW - 1.5); // all of it but the rest
+    assert.equal(player.state.playing, false);
+  });
+
+  it('tells each phrase gone through', async () => {
+    const done: string[] = [];
+    const { player, advance } = setup(2, { practised: (track) => done.push(track.id) });
+    player.togglePage();
+    await advance(ROW * 2);
+    assert.deepEqual(done, ['0', '1']);
+  });
+
+  it('tries an audio twice before stopping and saying so', async () => {
+    let asked = 0;
+    let broken = 1;
+    const failures: unknown[] = [];
+    const clip = { duration: 1, play: () => new Promise<void>(() => {}) };
+    const sound: Sound = {
+      load: async (url) => {
+        if (url !== 'es') return clip;
+        // The first time is the preload; the next ones are for the phrase that has to sound.
+        if (++asked > 1 && broken-- > 0) throw new Error('no audio');
+        return clip;
+      },
+    };
+    const clock: Clock = { now: () => 0, sleep: () => Promise.resolve() };
+    const player = new Player(sound, clock, () => ({ think: 0, calm: 0, rest: 0 }), () => {}, (e) => failures.push(e));
+    const play = async () => {
+      asked = 0;
+      player.setTracks([{ id: '0', source: 'es', target: 'en' }]);
+      player.togglePage();
+      await new Promise((resolve) => setImmediate(resolve));
+      return [asked, player.state.playing, failures.length];
+    };
+    assert.deepEqual(await play(), [3, true, 0]);
+    broken = 2;
+    assert.deepEqual(await play(), [3, false, 1]);
+  });
+});
+
 describe('own verdict', () => {
   it('waits for it after the answer, and asks again after a pause', async () => {
     let asked = 0;
