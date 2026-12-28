@@ -20,9 +20,12 @@ export interface RhythmSettings {
   /** Seconds to think, in the custom rhythm. */
   think: number;
 }
+/** Seconds to think at each speed, and of the silences there are at every speed: before the answer and between phrases. */
+export type Paces = Record<Exclude<Rhythm, 'personalizado'> | 'calm' | 'rest', number>;
 export interface Profile extends RhythmSettings, Look {
   id: string;
   email: string;
+  paces: Paces;
   /** The name others see in the market; null until the person gives one. */
   publicName: string | null;
   /** The look of the PDF documents they export. */
@@ -400,6 +403,8 @@ export class Session {
 
   /** Seconds of pause for each phrase at the speed the person practises. */
   readonly pauses = computed(() => pausesOf(this.profile()!));
+  /** The same where each one goes at their own pace: those of the normal speed. */
+  readonly ownPauses = computed(() => pausesOf({ ...this.profile()!, rhythm: 'normal' }));
 
   /** The language being learned, also while practising the other way round. */
   readonly studiedCode = computed(() => {
@@ -727,6 +732,7 @@ export interface Settings {
   newAccountDays: number;
   /** Whether people can connect AI assistants. */
   assistants: boolean;
+  paces: Paces;
 }
 
 /** A line of the history of the administration. */

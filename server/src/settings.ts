@@ -7,6 +7,12 @@ const MAX_BOOKS = 50;
 /** Accounts the app admits until the superadministrator says otherwise. */
 const MAX_USERS = 50;
 
+/** Seconds to think at each speed of the playback, and those of the silences there are at every speed: before the
+ *  answer and between phrases. They are these until the superadministrator says otherwise. */
+const PACES = { lento: 4, normal: 2.5, rapido: 1.5, 'muy-rapido': 1, ultrarrapido: 0.5, calm: 0.5, rest: 0.5 };
+export type Paces = typeof PACES;
+export const PACE_NAMES = Object.keys(PACES) as (keyof Paces)[];
+
 export async function readSetting(db: Db | Tx, name: string): Promise<unknown> {
   const { rows } = await db.query('SELECT value FROM settings WHERE name = $1', [name]);
   return rows[0]?.value;
@@ -29,6 +35,16 @@ export async function newAccountDays(db: Db | Tx): Promise<number> {
 /** Whether people can connect AI assistants. Off until the superadministrator turns it on. */
 export async function assistantsAllowed(db: Db | Tx): Promise<boolean> {
   return (await readSetting(db, 'assistants')) === true;
+}
+
+export async function readPaces(db: Db | Tx): Promise<Paces> {
+  const { rows } = await db.query("SELECT name, value FROM settings WHERE name LIKE 'pace-%'");
+  const saved = new Map(rows.map(({ name, value }) => [name, value]));
+  return Object.fromEntries(PACE_NAMES.map((name) => [name, saved.get(`pace-${name}`) ?? PACES[name]])) as Paces;
+}
+
+export async function savePaces(db: Db | Tx, paces: Paces) {
+  for (const name of PACE_NAMES) await saveSetting(db, `pace-${name}`, paces[name]);
 }
 
 export async function maxBooks(db: Db | Tx): Promise<number> {

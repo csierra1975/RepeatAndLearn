@@ -4,7 +4,7 @@ import { Book, Books, Courses, Session, errorMessage } from '../api';
 import { BookDelete } from '../book-delete';
 import { BookMarket } from '../book-market';
 import { bookName, levelName } from '../book-name';
-import { OWN_PACE, about, bookTime, linesTime, phrasesIn, phraseTime } from '../estimate';
+import { about, bookTime, linesTime, phrasesIn, phraseTime } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
 import { PdfExport } from '../pdf-export';
@@ -116,7 +116,7 @@ export class ChoosePage implements OnInit {
     const link = (...rest: string[]) => ['/libros', this.id(), ...rest];
     return [
       { name: 'Repetir', what: 'Oyes la frase, la dices tú y comparas.', icon: ICONS.voice, link: link(), time: about(this.seconds()(this.session.pauses())) },
-      { name: 'Oído', what: `La oyes en ${learning}, sin texto, y compruebas si la entiendes.`, icon: ICONS.listen, link: link('oido'), time: about(this.seconds()(OWN_PACE)) },
+      { name: 'Oído', what: `La oyes en ${learning}, sin texto, y compruebas si la entiendes.`, icon: ICONS.listen, link: link('oido'), time: about(this.seconds()(this.session.ownPauses())) },
       ...(this.varied()
         ? [{ name: 'Variaciones', what: 'Cambias una parte de la frase para construir otras.', icon: ICONS.random, link: link('variaciones'), time: about(this.varied()) }]
         : []),
@@ -127,8 +127,8 @@ export class ChoosePage implements OnInit {
   });
   private async look() {
     const [variations, dialogues] = await Promise.all([this.progress.variations(this.id()), this.progress.conversations(this.id())]);
-    this.varied.set(variations.reduce((sum, { variants }) => sum + variants.reduce((all, { source }) => all + phraseTime(source), 0), 0));
-    this.spoken.set(linesTime(dialogues.flatMap(({ lines }) => lines)));
+    this.varied.set(variations.reduce((sum, { variants }) => sum + variants.reduce((all, { source }) => all + phraseTime(source, this.session.ownPauses()), 0), 0));
+    this.spoken.set(linesTime(dialogues.flatMap(({ lines }) => lines), this.session.ownPauses()));
   }
 
   protected query() {

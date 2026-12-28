@@ -5,7 +5,7 @@ import { AppError } from './errors.js';
 import { cleanText } from './format.js';
 import { record } from './moderation-records.js';
 import { HIGHEST, KINDS, KIND_NAMES, generalQuotas, settingName, type Kind, type Quotas } from './quota.js';
-import { assistantsAllowed, countUsers, maxBooks, newAccountDays, saveSetting, userLimit } from './settings.js';
+import { assistantsAllowed, countUsers, maxBooks, newAccountDays, PACE_NAMES, type Paces, readPaces, savePaces, saveSetting, userLimit } from './settings.js';
 
 const PAGE = 30;
 
@@ -178,10 +178,11 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       maxBooks: await maxBooks(db),
       newAccountDays: await newAccountDays(db),
       assistants: await assistantsAllowed(db),
+      paces: await readPaces(db),
     };
   });
 
-  app.put<{ Body: { limitUsers?: boolean; maxUsers?: number; maxBooks: number; quotas?: Quotas; newAccountDays?: number; assistants?: boolean } }>(
+  app.put<{ Body: { limitUsers?: boolean; maxUsers?: number; maxBooks: number; quotas?: Quotas; newAccountDays?: number; assistants?: boolean; paces?: Paces } }>(
     '/api/admin/settings',
     {
       schema: {
@@ -196,6 +197,12 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
             quotas: quotasSchema(),
             newAccountDays: { type: 'integer', minimum: 0, maximum: 90 },
             assistants: { type: 'boolean' },
+            paces: {
+              type: 'object',
+              required: PACE_NAMES,
+              additionalProperties: false,
+              properties: Object.fromEntries(PACE_NAMES.map((name) => [name, { type: 'number', minimum: 0, maximum: 20 }])),
+            },
           },
         },
       },
@@ -229,6 +236,12 @@ export function adminRoutes(app: FastifyInstance, db: Db, { roles, needAdmin, ne
       if (assistants !== undefined && assistants !== (await assistantsAllowed(db))) {
         await saveSetting(db, 'assistants', assistants);
         await record(db, request.userId, assistants ? 'assistants-on' : 'assistants-off');
+      }
+      const { paces } = request.body;
+      const now = await readPaces(db);
+      if (paces && PACE_NAMES.some((name) => paces[name] !== now[name])) {
+        await savePaces(db, paces);
+        await record(db, request.userId, 'paces', { detail: PACE_NAMES.map((name) => String(paces[name]).replace('.', ',')).join(' · ') });
       }
       reply.code(204);
     },

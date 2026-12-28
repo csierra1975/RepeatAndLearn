@@ -9,8 +9,6 @@ import { duration } from './study-period';
 const PHRASE = 1.7;
 /** A phrase is heard, said and its answer heard. */
 const TIMES = 3;
-/** Seconds of pause for each phrase where each one goes at their own pace: those of the normal speed. */
-export const OWN_PACE = 3.5;
 /** Of a phrase: half of the lines of a dialogue are only heard. */
 const LINE = 0.75;
 /** Hearing a word of a ficha, finding it in the drawing, its example, and its turn in the test. */
@@ -22,14 +20,15 @@ const READ_WORD = 0.6;
 /** Hearing an example of the grammar, or seeing why a mistake is one. */
 const EXAMPLE = 10;
 
-/** A phrase at one's own pace. What it takes to say it is as in phrase_seconds() of the database. */
-export const phraseTime = (text: string) => TIMES * Math.max(1, text.length / 15) + OWN_PACE;
+/** A phrase, with `pauses` seconds. What it takes to say it is as in phrase_seconds() of the database. */
+export const phraseTime = (text: string, pauses: number) => TIMES * Math.max(1, text.length / 15) + pauses;
 /** These phrases, with `pauses` seconds for each one. */
 export const pageTime = (phrases: { seconds: number }[], pauses: number) =>
   phrases.reduce((sum, { seconds }) => sum + TIMES * seconds + pauses, 0);
 /** Phrases whose text is not at hand, with `pauses` seconds for each one. */
 export const phrasesTime = (phrases: number, pauses: number) => phrases * (TIMES * PHRASE + pauses);
-export const linesTime = (lines: { source: string }[]) => lines.reduce((sum, { source }) => sum + phraseTime(source) * LINE, 0);
+export const linesTime = (lines: { source: string }[], pauses: number) =>
+  lines.reduce((sum, { source }) => sum + phraseTime(source, pauses) * LINE, 0);
 export const fichaTime = (words: number) => words * WORD;
 export const flashcardsTime = (cards: number) => cards * FLASHCARD;
 

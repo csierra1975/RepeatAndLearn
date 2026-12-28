@@ -12,7 +12,7 @@ import type { Mailer } from './mail.js';
 import { needCanPublish } from './admin.js';
 import { rememberBlock, restoreBlock } from './moderation-records.js';
 import type { PhraseFilter } from './phrase-filter.js';
-import { needRoomForUsers, oneNewUserAtATime, roomForUsers } from './settings.js';
+import { needRoomForUsers, oneNewUserAtATime, readPaces, roomForUsers } from './settings.js';
 
 const COOKIE = 'session';
 const SESSION_DAYS = 30;
@@ -152,7 +152,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
-    return { ...rows[0], ...(await admins.roles(userId)) };
+    return { ...rows[0], paces: await readPaces(db), ...(await admins.roles(userId)) };
   }
 
   async function checkPassword(userId: string, password: string) {

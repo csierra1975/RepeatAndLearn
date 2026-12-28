@@ -1646,6 +1646,24 @@ describe('configuration and moderation', () => {
     assert.equal((await call('POST', '/api/books', cookie, newBook(['Dos']))).status, 201);
   });
 
+  it('lets only the superadministrator change the speeds of the practice, which everybody gets', async () => {
+    const cookie = await register('ritmos@example.com');
+    const usual = { lento: 4, normal: 2.5, rapido: 1.5, 'muy-rapido': 1, ultrarrapido: 0.5, calm: 0.5, rest: 0.5 };
+    const paces = { ...usual, normal: 3.2, rest: 0 };
+    const save = (values: object, who = boss) => call('PUT', '/api/admin/settings', who, { maxBooks: 50, paces: values });
+    assert.deepEqual((await call('GET', '/api/me', cookie)).body.paces, usual);
+    assert.equal((await save(paces, cookie)).status, 404);
+    assert.equal((await save({ ...usual, normal: -1 })).status, 400);
+    assert.equal((await save({ normal: 3 })).status, 400);
+    assert.equal((await save(paces)).status, 204);
+    assert.deepEqual((await call('GET', '/api/me', cookie)).body.paces, paces);
+    assert.deepEqual((await call('GET', '/api/admin/settings', boss)).body.paces, paces);
+    // What does not name them leaves them as they are.
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50 })).status, 204);
+    assert.deepEqual((await call('GET', '/api/me', cookie)).body.paces, paces);
+    assert.equal((await save(usual)).status, 204);
+  });
+
   it('admits only so many users, until the superadministrator says otherwise', async () => {
     const save = (changes: object) => call('PUT', '/api/admin/settings', boss, { maxBooks: 50, ...changes });
     const open = async () => (await call('GET', '/api/auth/register')).body.open;
