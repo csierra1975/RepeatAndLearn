@@ -2,7 +2,7 @@ import { Component, ElementRef, computed, inject, signal, viewChild } from '@ang
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Course, Courses, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
-import { CourseHelp } from '../course-help';
+import { GuideMap } from '../guide-map';
 import { Help } from '../help';
 import { ICONS, Icon } from '../icon';
 import { LastPractice, forgetPractice, lastPractice, stillThere } from '../last-practice';
@@ -15,7 +15,7 @@ import { WeekCard } from '../week-card';
 
 /** The first screen: go on where you were, today's review and the aprendizajes with how far they are. */
 @Component({
-  imports: [CourseHelp, Help, Icon, RouterLink, Tip, TodayReview, WeekCard],
+  imports: [GuideMap, Help, Icon, RouterLink, Tip, TodayReview, WeekCard],
   // Where there is room the menu already has «Mi cuenta»; on phones this is the way to it.
   styles: `@media (min-width: 701px) { .to-account { display: none; } }`,
   template: `
@@ -33,14 +33,8 @@ import { WeekCard } from '../week-card';
 
       @if (books(); as mine) {
         @if (!courses().length) {
-          <app-help name="inicio" heading="Qué puedes hacer en RepeatAndLearn">
-            <p>Aquí aprendes un idioma <strong>repitiendo frases</strong>: oyes una en tu idioma, la dices en el que aprendes y la comparas con la respuesta. Y para acompañar la práctica:</p>
-            <ul>
-              <li><strong>Oído:</strong> escucha una frase sin verla y comprueba si la entiendes.</li>
-              <li><strong>Gramática:</strong> consulta las reglas de inglés, francés, alemán y neerlandés.</li>
-              <li><strong>Mi cuaderno:</strong> anota tus dudas y guarda vocabulario y frases favoritas.</li>
-              <li><strong>Estadísticas:</strong> mira cómo progresas y qué frases se te resisten.</li>
-            </ul>
+          <app-help name="caminos" heading="¿Qué puedes hacer?">
+            <app-guide-map />
           </app-help>
         }
 
@@ -68,7 +62,6 @@ import { WeekCard } from '../week-card';
             @if (quotas.room('courses')) { <a class="button primary" routerLink="/aprendizajes/nuevo">Nuevo aprendizaje</a> }
           </div>
           @if (quotas.full('courses'); as full) { <p class="callout">{{ full }}</p> }
-          @if (!courses().length) { <app-course-help /> }
           <ul class="books">
             @for (course of courses(); track course.id) {
               @let far = progressOf(course.id);

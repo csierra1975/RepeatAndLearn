@@ -20,25 +20,6 @@ export class ContactPage {
 @Component({
   imports: [Document],
   template: `
-    <app-document heading="Cómo funciona">
-      <p>RepeatAndLearn te ayuda a aprender un idioma repitiendo frases en voz alta.</p>
-      <ol>
-        <li><strong>Elige frases y situaciones.</strong> Hay situaciones ya preparadas, como «Hotel y alojamiento» o «El médico», y puedes crear tus listas con las frases que quieras.</li>
-        <li><strong>Comparte, si quieres.</strong> En «Market» están las listas de frases que publican otras personas: añádelas a las tuyas, valóralas y publica las que hayas creado.</li>
-        <li><strong>Crea un aprendizaje.</strong> Reúne las frases, situaciones, actividades, fichas y expresiones con las que quieres aprender un idioma.</li>
-        <li><strong>Oye y repite.</strong> Suena una frase en tu idioma, la dices en el que aprendes y la comparas con la respuesta.</li>
-        <li><strong>Corrige tu voz, si quieres.</strong> Con «Corregir mi voz» recibes una nota en cada frase y ves cuáles se te resisten.</li>
-        <li><strong>Entrena el oído.</strong> En «Oído» escuchas una frase sin verla y compruebas si la entiendes.</li>
-        <li><strong>Repasa.</strong> En «Repaso» tienes cada día lo que más te cuesta. En «Cuaderno» guardas favoritas, notas y vocabulario.</li>
-      </ol>
-    </app-document>
-  `,
-})
-export class HowItWorksPage {}
-
-@Component({
-  imports: [Document],
-  template: `
     <app-document heading="Créditos y licencias">
       <p>RepeatAndLearn se apoya en el trabajo de otras personas, que lo comparten con licencias libres. Gracias.</p>
       <h2>Diccionario</h2>

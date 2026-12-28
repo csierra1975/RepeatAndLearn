@@ -1,0 +1,159 @@
+/* «¿Qué puedes hacer?»: the ways of using the application, drawn. Each way has its colour, by day and by night. */
+.way-biblioteca { --way: light-dark(#0f5c4b, #8fe0be); --way-soft: light-dark(#d5ebe0, #1f3a33); }
+.way-frases { --way: light-dark(#8a4b00, #f5c874); --way-soft: light-dark(#ffe9ba, #433418); }
+.way-aprendizaje { --way: light-dark(#1d4f91, #9cc4ff); --way-soft: light-dark(#d8e6f9, #1f3352); }
+.way-grupo { --way: light-dark(#5b2f91, #cfb2ff); --way-soft: light-dark(#e8def7, #38284f); }
+
+.page.guide { max-width: 1080px; }
+.guide .lead { max-width: 640px; margin-top: 4px; }
+.g-dot { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--way); background: var(--way-soft); color: var(--way); }
+.g-dot svg { width: 24px; height: 24px; }
+.g-soon { display: inline-block; padding: 1px 8px; border-radius: 99px; background: var(--warn-bg); color: var(--warn); font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
+
+/* The steps of a way, on a line that goes through them. */
+.g-stops { list-style: none; position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 0; }
+.g-stops::before { content: ''; position: absolute; left: 16.6%; right: 16.6%; top: 24px; height: 4px; background: var(--way); }
+.g-stops li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; padding: 0 4px; text-align: center; font-size: 0.9375rem; font-weight: 600; line-height: 1.25; overflow-wrap: break-word; }
+.g-stops .g-soon { display: block; width: fit-content; margin: 2px auto 0; }
+.g-maybe .g-dot { border-style: dashed; background: var(--card); }
+
+/* The map measures the room it has, not the window: it is also inside the help of Inicio. */
+app-guide-map { display: block; container-type: inline-size; }
+.help:has(app-guide-map) { max-width: none; }
+.guide-map { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 14px 34px; }
+.lane { grid-column: 1; position: relative; display: grid; grid-template-columns: minmax(0, 232px) minmax(0, 1fr); align-items: center; gap: 18px; padding: 16px 20px; border-radius: 20px; background: var(--card); }
+.help .lane { background: var(--bg); }
+.lane h2 { font-size: 1.25rem; line-height: 1.2; }
+.lane h2 a { color: inherit; text-decoration: none; }
+/* All the card opens the way. */
+.lane h2 a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: 20px; }
+.lane h2 a:focus-visible { outline: none; }
+.lane h2 a:focus-visible::after { outline: 3px solid var(--link); outline-offset: 2px; }
+.lane .hint { margin-top: 4px; line-height: 1.3; }
+.lane .more { display: inline-flex; align-items: center; gap: 2px; margin-top: 8px; color: var(--way); font-size: 0.9375rem; font-weight: 700; }
+.lane .more svg { width: 16px; height: 16px; }
+.lane .g-stops::before { right: -54px; }
+.lanes-end { grid-column: 2; grid-row: 1 / span 4; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 20px 18px; border-radius: 24px; border: 1.5px solid var(--panel-line); background: var(--panel); color: var(--on-panel); }
+.lanes-end h2 { font-size: 1.5rem; }
+.lanes-end ul { list-style: none; display: grid; gap: 8px; margin: 0; padding: 0; }
+.lanes-end li { display: flex; align-items: center; gap: 10px; min-width: 0; margin: 0; padding: 9px 12px; border-radius: 14px; background: var(--panel-chip); font-weight: 600; }
+.lanes-end .after { background: var(--accent); color: var(--on-accent); }
+.g-then { align-self: center; height: 20px; color: var(--panel-answer); }
+@media (hover: hover) { .lane:hover .more span { text-decoration: underline; text-underline-offset: 4px; } }
+@container (max-width: 760px) {
+  .guide-map { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lane { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px 14px; }
+  .lane .g-stops::before { right: 16.6%; }
+  .lane-name { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 8px; }
+  .lane-name > :is(h2, .hint) { grid-column: 1; }
+  .lane .more { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .lane .more span { display: none; }
+  .lane .more svg { width: 24px; height: 24px; }
+  .lanes-end { grid-column: 1; grid-row: auto; margin-top: 24px; }
+  .lanes-end ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lanes-end li { gap: 7px; padding: 9px 8px; font-size: 0.875rem; }
+  .g-stops .g-soon { padding: 1px 6px; font-size: 0.75rem; }
+  /* The four ways come down to it, each in its colour. */
+  .lanes-end::before { content: ''; position: absolute; top: -37px; left: 14%; right: 14%; height: 36px; background:
+    linear-gradient(light-dark(#0f5c4b, #8fe0be) 0 100%) 0 0 / 4px 100% no-repeat,
+    linear-gradient(light-dark(#8a4b00, #f5c874) 0 100%) 33.33% 0 / 4px 100% no-repeat,
+    linear-gradient(light-dark(#1d4f91, #9cc4ff) 0 100%) 66.66% 0 / 4px 100% no-repeat,
+    linear-gradient(light-dark(#5b2f91, #cfb2ff) 0 100%) 100% 0 / 4px 100% no-repeat; }
+}
+
+/* One phrase: heard, said and compared. */
+.guide-phrase { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin: 0; padding: 0; }
+.guide-phrase li { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--bg); }
+.guide-phrase li:not(:last-child)::after { content: ''; position: absolute; left: calc(100% + 8px); top: calc(50% - 7px); width: 13px; height: 13px; border: solid var(--link); border-width: 3px 3px 0 0; transform: rotate(45deg); }
+.guide-phrase .g-dot { border: 0; background: var(--soft); color: var(--link); }
+.guide-phrase .you .g-dot { background: var(--accent); color: var(--on-accent); }
+.guide-phrase .hint { display: block; }
+
+/* The page of a way: its steps, each with a small drawing of the screen where it is done. */
+.guide-title { display: flex; align-items: center; gap: 16px; }
+.guide-title .g-dot { width: 60px; height: 60px; }
+.guide-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 0; }
+.guide-steps > li { position: relative; display: flex; flex-direction: column; gap: 12px; }
+.guide-steps > li:not(:last-child)::before { content: ''; position: absolute; left: 50px; right: -22px; top: 20px; height: 4px; background: var(--way); }
+.g-num { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--way); color: var(--bg); font-size: 1.25rem; font-weight: 800; }
+.guide-steps h2, .guide-fork h2 { font-size: 1.25rem; line-height: 1.25; }
+.guide-steps .hint, .guide-fork .hint { margin-top: 4px; font-size: 1rem; }
+.g-shot { flex: 1; min-height: 214px; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 16px; border: 1.5px solid var(--line); border-radius: 20px; background: var(--card); font-size: 0.9375rem; }
+.g-shot > b { font-size: 0.875rem; }
+.g-shot > strong { font-size: 1.0625rem; }
+.g-shot .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.g-pill { padding: 4px 13px; border: 1.5px solid var(--field); border-radius: 99px; font-weight: 600; }
+.g-pill.on { border-color: var(--brand); background: var(--brand); color: var(--on-brand); }
+.g-box { padding: 8px 12px; border: 1.5px solid var(--field); border-radius: 12px; }
+.g-fake { align-self: flex-start; padding: 8px 16px; border-radius: 14px; background: var(--brand); color: var(--on-brand); font-weight: 700; }
+.g-line { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 12px; border-radius: 12px; background: var(--bg); font-weight: 600; line-height: 1.25; }
+.g-line svg { color: var(--way); }
+.g-line.on { background: var(--way-soft); color: var(--way); }
+.g-line :is(b, .g-soon), .g-line app-icon:not(:first-child) svg { margin-left: auto; white-space: nowrap; }
+.g-line b { color: var(--link); }
+.g-bar { height: 9px; border-radius: 9px; background: var(--off); overflow: hidden; }
+.g-bar i { display: block; height: 100%; border-radius: 9px; background: var(--brand); }
+
+/* What comes after the last step: the line comes down from it and divides. */
+.guide-fork { list-style: none; position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin: 0; padding: 46px 0 0; }
+.guide-fork > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 16px; align-items: center; padding: 18px; border: 3px solid var(--way); border-radius: 20px; background: var(--card); }
+.guide-fork.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.guide-fork.three > li { grid-template-columns: auto minmax(0, 1fr); }
+.guide-fork > .to-come { border-style: dashed; }
+.guide-fork .g-soon { margin-bottom: 6px; }
+.mini-list { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.g-week, .g-bars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; text-align: center; font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.g-week span { display: flex; flex-direction: column; gap: 4px; min-height: 92px; padding-top: 4px; border-radius: 8px; background: var(--bg); }
+.g-week i { height: 18px; margin: 0 3px; border-radius: 5px; border-left: 3px solid var(--way); background: var(--way-soft); }
+.g-bars { height: 104px; gap: 8px; }
+.g-bars span { display: flex; flex-direction: column; justify-content: flex-end; }
+.g-bars i { border-radius: 6px 6px 0 0; background: var(--way); }
+.guide-know { display: grid; gap: 8px; margin: 0; padding-left: 22px; }
+
+/* A group: from whom shares to whom practises. */
+.guide-share { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1.15fr) 56px minmax(0, 1fr); align-items: center; padding: 22px; border-radius: 24px; background: var(--card); }
+.guide-share h2 { font-size: 1.125rem; }
+.guide-share .arrow { position: relative; height: 4px; margin: 0 8px; background: var(--way); }
+.guide-share .arrow::after { content: ''; position: absolute; right: 1px; top: -5px; width: 14px; height: 14px; border: solid var(--way); border-width: 4px 4px 0 0; transform: rotate(45deg); }
+.group-box { overflow: hidden; border: 3px solid var(--way); border-radius: 20px; background: var(--bg); }
+.group-box img { display: block; width: 100%; height: auto; aspect-ratio: 340 / 221; }
+.group-box > div { padding: 12px 16px 14px; }
+.group-box strong { font-size: 1.25rem; }
+.g-person { padding: 9px 12px; }
+.g-person .hint { display: block; font-weight: 400; }
+.g-face { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--way-soft); color: var(--way); font-weight: 800; }
+
+/* The three steps over the form of a new aprendizaje. */
+.guide-strip { display: grid; gap: 10px; padding: 16px; border-radius: 20px; background: var(--card); }
+.guide-strip a { justify-self: center; padding: 6px; color: var(--link); font-size: 0.9375rem; font-weight: 600; text-underline-offset: 4px; }
+.guide-strip .now { color: var(--way); }
+.guide-strip .now .g-dot { background: var(--way); color: var(--card); }
+
+@media (min-width: 901px) {
+  .guide-fork::before { content: ''; position: absolute; top: 16px; left: calc(25% - 9px); right: calc(16.7% - 8px); height: 30px; border: solid var(--way); border-width: 4px 0 0 4px; border-radius: 16px 0 0; }
+  .guide-fork.three::before { left: calc(16.7% - 11px); }
+  .guide-fork::after { content: ''; position: absolute; top: -24px; right: calc(16.7% - 8px); width: 4px; height: 44px; background: var(--way); }
+  .guide-fork.three::after { height: 70px; }
+  .guide-fork > li:not(:first-child)::before { content: ''; position: absolute; left: calc(50% - 2px); top: -30px; width: 4px; height: 28px; background: var(--way); }
+  .guide-fork.three > li:last-child::before { content: none; }
+}
+@media (max-width: 900px) {
+  .guide-phrase { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .guide-phrase li:not(:last-child)::after { left: calc(50% - 7px); top: calc(100% + 2px); transform: rotate(135deg); }
+  .guide-steps { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .guide-steps > li { padding-left: 58px; }
+  .guide-steps > li > div:not(.g-shot) { padding-top: 8px; }
+  .g-num { position: absolute; left: 0; top: 0; }
+  .guide-steps > li:not(:last-child)::before, .guide-steps.to-fork > li:last-child::before { content: ''; left: 20px; right: auto; top: 50px; bottom: -16px; width: 4px; height: auto; position: absolute; background: var(--way); }
+  .guide-steps.to-fork > li:last-child::before { bottom: -25px; }
+  .g-shot { min-height: 0; }
+  .guide-fork, .guide-fork.three { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 0 0 58px; }
+  .guide-fork:not(.three) > li { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  .guide-fork > li::before { content: ''; position: absolute; left: -41px; top: 50%; width: 38px; height: 4px; background: var(--way); }
+  .guide-fork > li::after { content: ''; position: absolute; left: -41px; top: -19px; bottom: -19px; width: 4px; background: var(--way); }
+  .guide-fork > li:last-child::after { bottom: calc(50% - 4px); }
+  .guide-share { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px; }
+  .guide-share .arrow { width: 4px; height: 26px; margin: 4px auto 8px; }
+  .guide-share .arrow::after { right: -5px; top: auto; bottom: 1px; transform: rotate(135deg); }
+  .guide-go { align-self: stretch; }
+}

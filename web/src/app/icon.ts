@@ -37,6 +37,13 @@ export const ICONS = {
   play: 'M7 4l13 8-13 8z',
   dictionary: 'M19 17V3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12v-4H7a2 2 0 0 0-2 2M9.5 13l2.7-7 2.7 7M10.4 10.8h3.6',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5',
+  library: 'M5 4h5v16H5zM10 4h4v16h-4zM15 5l4-1 3 15-4 1z',
+  group: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-4 3-6 7-6s7 2 7 6M16 4.3a3.5 3.5 0 0 1 0 6.4M18 14.4c2.5.7 4 2.5 4 5.6',
+  calendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4',
+  mail: 'M3 6h18v12H3zM3 7l9 6 9-6',
+  share: 'M12 15V4M8 8l4-4 4 4M5 13v7h14v-7',
+  phrases: 'M4 5h16v11H11l-4 4v-4H4z',
   trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
 };
 
