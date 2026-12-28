@@ -6,7 +6,7 @@ import type { Topic } from './grammar-api';
 import { duration } from './study-period';
 
 /** Hearing a phrase, trying to say it, hearing the answer, and stopping now and then: the higher the level, the longer they are. */
-const PHRASE: Record<Level, number> = { principiante: 10, medio: 15, avanzado: 18 };
+const PHRASE: Record<Level, number> = { principiante: 6, medio: 9, avanzado: 12 };
 /** Of a phrase: half of the lines of a dialogue are only heard. */
 const LINE = 0.75;
 /** Hearing a word of a ficha, finding it in the drawing, its example, and its turn in the test. */
