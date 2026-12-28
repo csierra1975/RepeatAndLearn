@@ -1937,6 +1937,44 @@ describe('fichas', () => {
   });
 });
 
+describe('study guide', () => {
+  it('keeps what is planned for an aprendizaje, only with what it has', async () => {
+    const cookie = await register('guia@example.com');
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Con guía', language: 'en' })).body.id;
+    const card = (await call('GET', '/api/cards?from=es&to=en', cookie)).body[0].id;
+    await call('PUT', `/api/library/cards/${card}`, cookie);
+    assert.equal((await call('PATCH', `/api/courses/${course}`, cookie, { cardIds: [card] })).status, 200);
+    const url = `/api/courses/${course}/plan`;
+    assert.deepEqual((await call('GET', url, cookie)).body, { plan: null });
+
+    const task = { day: '2027-01-04', minute: 600, kind: 'card', item: card, from: 0, to: 50 };
+    const plan = { starts: '2027-01-04', ends: '2027-02-28', tasks: [task, { ...task, day: '2027-01-05', from: 50, to: 100 }] };
+    const save = async (body: object) => (await call('PUT', url, cookie, body)).status;
+    assert.equal(await save(plan), 200);
+    assert.deepEqual((await call('GET', url, cookie)).body, { plan });
+    for (const wrong of [
+      { ...plan, ends: '2027-01-01' },
+      { ...plan, ends: '2027-02-30' },
+      { ...plan, ends: '2030-01-01' },
+      { ...plan, tasks: [{ ...task, day: '2027-03-01' }] },
+      { ...plan, tasks: [{ ...task, from: 50 }] },
+      { ...plan, tasks: [{ ...task, minute: 1300 }] },
+      { ...plan, tasks: [{ ...task, item: 'otra' }] },
+    ]) assert.equal(await save(wrong), 400, JSON.stringify(wrong));
+
+    const other = await register('sin-guia@example.com');
+    assert.equal((await call('GET', url, other)).status, 404);
+    assert.equal((await call('PUT', url, other, plan)).status, 404);
+    assert.equal((await call('DELETE', url, other)).status, 404);
+
+    // What is taken out of the aprendizaje is no longer in its guide.
+    await call('PATCH', `/api/courses/${course}`, cookie, { cardIds: [] });
+    assert.deepEqual((await call('GET', url, cookie)).body.plan.tasks, []);
+    assert.equal((await call('DELETE', url, cookie)).status, 204);
+    assert.deepEqual((await call('GET', url, cookie)).body, { plan: null });
+  });
+});
+
 describe('activities', () => {
   const file = (over: object = {}) => ({
     title: 'En el hotel', subtitle: 'Llegar y preguntar', level: 'A2',

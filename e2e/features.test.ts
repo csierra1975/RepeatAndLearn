@@ -243,3 +243,67 @@ describe('the grammar guide', { concurrency: 1 }, () => {
     assert.deepEqual(app.errors, []);
   });
 });
+
+describe('the study guide', () => {
+  it('is designed by dragging, stretching and repeating, and is kept', async () => {
+    await app.db.query("UPDATE users SET max_lists = 10 WHERE email = 'ana@example.com'");
+    const phrases = Array.from({ length: 120 }, (_, i) => `frase ${i}`);
+    const book = await newList('En el aeropuerto', phrases);
+    const course = (await api(ana, 'post', '/api/courses', { title: 'Inglés para viajar', language: 'en', bookIds: [book] })).id as string;
+    await ana.setViewportSize({ width: 1600, height: 950 });
+    await ana.goto(`${url}/aprendizajes/${course}`);
+    await ana.getByRole('link', { name: 'Guía de estudio' }).click();
+    const item = ana.locator('.product', { hasText: 'En el aeropuerto' }).first();
+    await item.waitFor();
+    // While one page turns into the next, the pointer touches neither.
+    await ana.waitForFunction(() => document.getAnimations().length === 0);
+    const area = (await ana.locator('.area').boundingBox())!;
+    const drag = async (from: { x: number; y: number }, to: { x: number; y: number }) => {
+      await ana.mouse.move(from.x, from.y);
+      await ana.mouse.down();
+      await ana.mouse.move(to.x, to.y, { steps: 8 });
+      await ana.mouse.up();
+    };
+    const middle = async (selector: string) => {
+      const box = (await ana.locator(selector).first().boundingBox())!;
+      return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+    };
+    // The second day of the week, at 10:00.
+    const start = (await item.boundingBox())!;
+    await drag({ x: start.x + 40, y: start.y + 20 }, { x: area.x + (area.width / 7) * 1.5, y: area.y + area.height / 6 });
+    await ana.locator('.block').waitFor();
+    assert.equal(await ana.getByLabel('Hora de comienzo').inputValue(), '10:00');
+    await ana.getByLabel('Dedicar (%)').fill('50');
+    await ana.getByLabel('Dedicar (%)').press('Tab');
+    await see(ana, 'Queda por colocar del 50 al 100 %.');
+    await press(ana, 'Colocarlo el día siguiente');
+    await ana.waitForFunction(() => [...document.querySelectorAll('.two label')].some((one) => one.textContent?.includes('Empezar') && one.querySelector('input')?.value === '50'));
+    assert.equal(await ana.locator('.block').count(), 2);
+    // The one left moves to another time by dragging it, and is stretched from its edge.
+    await ana.getByLabel('Hora de comienzo').fill('12:00');
+    await ana.getByLabel('Hora de comienzo').press('Tab');
+    const handle = await middle('.block.now .handle');
+    await drag(handle, { x: handle.x, y: handle.y - 200 });
+    await ana.waitForFunction(() => [...document.querySelectorAll('.two label')].some((one) => one.textContent?.includes('Dedicar') && Number(one.querySelector('input')?.value) < 50));
+    const block = await middle('.block.now');
+    await drag(block, { x: block.x, y: block.y + 100 });
+    await ana.waitForFunction(() => document.querySelector<HTMLInputElement>('input[type=time]')?.value !== '12:00');
+    await press(ana, 'Repetir al día siguiente');
+    await see(ana, 'Repetición');
+    await press(ana, 'Copiar a la semana siguiente');
+    assert.equal(await ana.locator('.block').count(), 3);
+    await press(ana, 'Guardar guía');
+    await see(ana, 'Guardada');
+    await ana.reload();
+    await ana.locator('.block').first().waitFor();
+    assert.equal(await ana.locator('.block').count(), 3);
+    for (const view of ['Día', 'Mes', 'Año', 'Semana']) await press(ana, view);
+    await ana.locator('.block').first().click();
+    await mkdir(new URL('./results', import.meta.url), { recursive: true });
+    await ana.screenshot({ path: 'e2e/results/guia.png' });
+    await press(ana, 'Mes');
+    await ana.screenshot({ path: 'e2e/results/guia-mes.png' });
+    await ana.setViewportSize({ width: 1280, height: 900 });
+    assert.deepEqual(app.errors, []);
+  });
+});

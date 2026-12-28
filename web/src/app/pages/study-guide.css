@@ -1,0 +1,41 @@
+:host { display: block; }
+.guide { user-select: none; display: flex; flex-direction: column; gap: 10px; padding: 12px; font-size: 0.875rem; line-height: 1.3; }
+.guide button, .guide .button { min-height: 34px; padding: 0 12px; border-radius: 12px; font-size: 0.875rem; }
+.guide input { min-height: 34px; padding: 3px 8px; font-size: 0.875rem; }
+.guide h1 { font-size: 1.5rem; }
+.guide h2 { font-size: 1.0625rem; }
+.narrow-only { display: none; }
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.top .grow, .pane-head .grow { flex: 1; }
+.work { display: flex; height: max(640px, calc(100dvh - 170px)); min-width: 0; }
+.pane { background: var(--card); border-radius: 16px; overflow: auto; min-width: 0; min-height: 0; }
+.side-pane { flex: none; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.middle { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.split { flex: none; display: grid; place-items: center; touch-action: none; }
+.split::after { content: ''; border-radius: 9px; background: var(--line); }
+.split.upright { width: 12px; cursor: col-resize; }
+.split.upright::after { width: 5px; height: 48px; }
+.split.flat { height: 12px; cursor: row-resize; }
+.split.flat::after { height: 5px; width: 60px; }
+.split:hover::after, .split:focus-visible::after { background: var(--brand); }
+
+/* Kinds of things: their colours stay the same by day and by night, with dark writing on them. */
+.F { --fill: #d3ebe1; --edge: #0f5a49; }
+.S { --fill: #d6e6f8; --edge: #1c5594; }
+.A { --fill: #ffe9b8; --edge: #865200; }
+.K { --fill: #e8ddf6; --edge: #5c3898; }
+
+h3 { margin: 4px 0 0; font-size: 0.8125rem; color: var(--muted); }
+ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.product { display: flex; align-items: center; gap: 6px; padding: 5px 6px 5px 9px; border-radius: 10px; background: var(--fill); border-left: 4px solid var(--edge); color: #10231f; cursor: grab; touch-action: none; user-select: none; }
+.product.now { outline: 2.5px solid var(--ink); }
+.product > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.product b { display: block; }
+.product small { display: block; }
+.guide .product button { min-height: 30px; width: 30px; padding: 0; border-color: var(--edge); color: #10231f; }
+.done { font-weight: 700; white-space: nowrap; font-size: 0.8125rem; }
+
+@media (max-width: 899px) {
+  .work, .top .save { display: none; }
+  .narrow-only { display: block; }
+}

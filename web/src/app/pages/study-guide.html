@@ -1,0 +1,182 @@
+<div class="guide">
+  <div class="top">
+    <a class="button go-back" [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
+    <h1>Guía de estudio</h1>
+    @if (course(); as course) { <strong>{{ course.title }}</strong> }
+    <span class="grow"></span>
+    <span class="hint save" role="status">{{ changed() ? 'Hay cambios sin guardar' : exists() ? 'Guardada' : '' }}</span>
+    @if (exists()) { <button type="button" class="save danger" (click)="deleteDialog.showModal()">Borrar la guía</button> }
+    <button type="button" class="primary save" [disabled]="busy() || !course() || (!changed() && exists())" (click)="save()">Guardar guía</button>
+  </div>
+  <p role="alert" class="error">{{ error() }}</p>
+  <p class="narrow-only notice">La guía de estudio se diseña en el ordenador. Abre tu aprendizaje en una pantalla más ancha.</p>
+
+  @if (course()) {
+    <div class="work">
+      <aside class="pane side-pane" [style.width.px]="leftWidth()" aria-label="Lo que tiene el aprendizaje">
+        <h2>Lo que tengo</h2>
+        <p class="hint">Arrastra algo al calendario.</p>
+        @for (group of groups; track group.id) {
+          @if (of(group.id).length) {
+            <h3>{{ group.name }}</h3>
+            <ul>
+              @for (item of of(group.id); track item.key) {
+                <li>
+                  <div [class]="'product ' + item.group" [class.now]="chosen()?.item === item" (pointerdown)="takeItem($event, item)">
+                    <div>
+                      <b>{{ item.title }}</b>
+                      <small>{{ minutes(item) }} min · {{ item.total }} {{ item.unit }}</small>
+                      <small class="done">{{ covered(item) ? covered(item) + ' % colocado' : 'Sin colocar' }}</small>
+                    </div>
+                    <button type="button" [attr.aria-label]="'Poner ' + item.title + ' en el calendario'" title="Poner en el calendario" (click)="put(item)">+</button>
+                  </div>
+                </li>
+              }
+            </ul>
+          }
+        }
+        @if (!items().length) { <p>Añade primero listas, situaciones, actividades o fichas al aprendizaje.</p> }
+      </aside>
+      <div class="split upright" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho de la lista"
+        (pointerdown)="split($event, 'left')" (keydown)="splitKey($event, 'left')"></div>
+
+      <div class="middle">
+        <section class="pane plan" [style.height.px]="planHeight()" aria-label="Calendario">
+          <div class="pane-head">
+            <label class="inline">Comienzo <input type="date" [value]="starts()" (change)="setDate('starts', $event)" /></label>
+            <label class="inline">Final <input type="date" [value]="ends()" [min]="starts()" (change)="setDate('ends', $event)" /></label>
+            <span class="grow"></span>
+            <button type="button" aria-label="Antes" (click)="move(-1)">‹</button>
+            <strong aria-live="polite">{{ period() }}</strong>
+            <button type="button" aria-label="Después" (click)="move(1)">›</button>
+            @if (view() === 'semana') { <button type="button" (click)="copyWeek()">Copiar a la semana siguiente</button> }
+            <span class="grow"></span>
+            <div class="views" role="group" aria-label="Cuánto se ve">
+              @for (one of views; track one.id) {
+                <button type="button" [attr.aria-pressed]="view() === one.id" (click)="view.set(one.id)">{{ one.name }}</button>
+              }
+            </div>
+          </div>
+          <div class="heads">
+            <span class="gutter"></span>
+            <span class="columns-of">
+              @for (head of heads(); track $index) { <span class="day" [class.narrow-day]="view() === 'mes'" [style.flex-grow]="head.grow">{{ head.text }}</span> }
+            </span>
+          </div>
+          <div class="grid">
+            <div class="gutter hours" aria-hidden="true">
+              @for (hour of hours; track hour.text) { <span [style.top.%]="hour.top">{{ hour.text }}</span> }
+            </div>
+            <div class="area" #area>
+              @for (part of outside(); track $index) { <i class="outside" [style.left.%]="part.left" [style.width.%]="part.width"></i> }
+              @for (edge of edges(); track edge) { <i class="edge" [style.left.%]="edge"></i> }
+              @for (hour of hours; track hour.text) { <i class="hour" [style.top.%]="hour.top"></i> }
+              @for (block of blocks(); track block.bar.id) {
+                <div [class]="'block ' + block.item.group" role="button" tabindex="0"
+                  [class.again]="block.again && view() !== 'ano'" [class.now]="block.bar.id === selectedId()"
+                  [class.mini]="view() === 'mes'" [class.thin]="view() === 'ano'"
+                  [style.left.%]="block.left" [style.width.%]="block.width" [style.top.%]="block.top" [style.height.%]="block.height"
+                  [attr.aria-label]="block.item.title + ', ' + block.bar.day + ' a las ' + clock(block.bar.minute) + ', ' + block.minutes + ' minutos' + (block.again ? ', repetición' : '')"
+                  [title]="block.item.title + ' · ' + clock(block.bar.minute) + ' · ' + block.minutes + ' min'"
+                  (pointerdown)="takeBar($event, block.bar, block.item, 'move')" (keydown)="barKey($event, block.bar)">
+                  @if (view() === 'semana' || view() === 'dia') {
+                    <b>{{ block.item.title }}@if (view() === 'dia') { · {{ clock(block.bar.minute) }} · {{ block.minutes }} min · {{ block.bar.from }} a {{ block.bar.to }} % }</b>
+                    @if (view() === 'semana') { <span>{{ block.bar.from }} a {{ block.bar.to }} %</span> }
+                    <i class="handle" (pointerdown)="takeBar($event, block.bar, block.item, 'resize')"></i>
+                  }
+                </div>
+              }
+              @if (drop(); as ghost) {
+                <div [class]="'drop ' + ghost.group" [style.left.%]="ghost.left" [style.width.%]="ghost.width" [style.top.%]="ghost.top" [style.height.%]="ghost.height">{{ ghost.text }}</div>
+              }
+            </div>
+          </div>
+        </section>
+        <div class="split flat" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Alto del calendario"
+          (pointerdown)="split($event, 'flat')" (keydown)="splitKey($event, 'flat')"></div>
+
+        <section class="pane summary-pane" aria-label="Cómo va quedando">
+          <div class="pane-head"><h2>Así va quedando</h2><strong>{{ time() }}</strong><span class="grow"></span><span class="hint">A rayas, las repeticiones</span></div>
+          @for (row of rows(); track row.item.key) {
+            <div [class]="'line-row ' + row.item.group">
+              <span class="gutter" [title]="row.item.title">{{ row.item.title }}</span>
+              <span class="timeline">
+                @for (edge of edges(); track edge) { <i class="edge" [style.left.%]="edge"></i> }
+                @for (chip of row.chips; track chip.bar.id) {
+                  <span class="chip-bar" [class.again]="chip.again" [class.thin]="view() === 'ano'" [style.left.%]="chip.left" [style.width.%]="chip.width">{{ chip.text }}</span>
+                }
+              </span>
+            </div>
+          } @empty {
+            <p class="hint" style="padding: 12px">En estos días no hay nada todavía.</p>
+          }
+        </section>
+      </div>
+
+      <div class="split upright" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho de las propiedades"
+        (pointerdown)="split($event, 'right')" (keydown)="splitKey($event, 'right')"></div>
+      <aside class="pane side-pane" [style.width.px]="rightWidth()" aria-label="Propiedades">
+        <h2>Propiedades</h2>
+        @if (chosen(); as one) {
+          <div [class]="'product ' + one.item.group"><div><b>{{ one.item.title }}</b><small>{{ one.type }}</small></div></div>
+          <dl class="facts">
+            <dt>Tiempo total</dt><dd>{{ one.whole }} min</dd>
+            <dt>Contenido</dt><dd>{{ one.item.total }} {{ one.item.unit }}</dd>
+          </dl>
+          <label class="one">Día<input type="date" [value]="one.bar.day" [min]="starts()" [max]="ends()" (change)="setDay(one.bar, $event)" /></label>
+          <div class="two">
+            <label>Hora de comienzo<input type="time" step="900" min="08:00" max="19:45" [value]="clock(one.bar.minute).padStart(5, '0')" (change)="setTime(one.bar, $event)" /></label>
+            <label>Hora de fin<input type="text" readonly [value]="one.end" /></label>
+            <label>Empezar en el (%)<input type="number" min="0" max="99" [value]="one.bar.from" (change)="setFrom(one.bar, $event)" /></label>
+            <label>Dedicar (%)<input type="number" min="1" max="100" [value]="one.bar.to - one.bar.from" (change)="setSize(one.bar, $event)" /></label>
+          </div>
+          <dl class="facts">
+            <dt>Ese día</dt><dd>{{ one.minutes }} min</dd>
+            <dt>Le toca</dt><dd>{{ one.part }}</dd>
+            <dt>Pase</dt><dd>{{ one.again ? 'Repetición' : 'Primera vez' }}</dd>
+          </dl>
+          @if (one.missing; as left) {
+            <p class="notice">Queda por colocar del {{ left.from }} al {{ left.to }} %.</p>
+            <button type="button" class="primary" (click)="copyNext(one.bar, left)">Colocarlo el día siguiente</button>
+          }
+          <button type="button" (click)="copyNext(one.bar, { from: one.bar.from, to: one.bar.to })">Repetir al día siguiente</button>
+          <h3>Reparto en la guía</h3>
+          <ul class="where">
+            @for (place of one.where; track place.bar.id) {
+              <li><button type="button" [attr.aria-current]="place.bar.id === one.bar.id" (click)="select(place.bar)"><span>{{ place.when }}</span><span>{{ place.what }}</span></button></li>
+            }
+          </ul>
+          <button type="button" class="danger" (click)="remove(one.bar)">Quitar esta barra</button>
+        } @else {
+          <p class="hint">Pulsa una barra para ver y cambiar su tiempo.</p>
+        }
+      </aside>
+    </div>
+  } @else if (!error()) {
+    <p role="status">Cargando…</p>
+  }
+
+  @if (drag(); as moving) {
+    @if (moving.mode === 'new' && moving.moved) {
+      <div [class]="'product follow ' + moving.item.group" [style.left.px]="moving.x - 60" [style.top.px]="moving.y - 60"><div><b>{{ moving.item.title }}</b></div></div>
+    }
+  }
+</div>
+
+<dialog #leaveDialog aria-labelledby="leave-title" (cancel)="answerLeave(false)">
+  <div class="stack">
+    <h2 id="leave-title">¿Salir sin guardar?</h2>
+    <p>Se pierde lo que has cambiado en la guía.</p>
+    <div class="row end"><button type="button" (click)="answerLeave(true)">Salir sin guardar</button>
+      <button type="button" class="primary" (click)="answerLeave(false)">Seguir aquí</button></div>
+  </div>
+</dialog>
+
+<dialog #deleteDialog closedby="any" aria-labelledby="delete-guide-title">
+  <div class="stack">
+    <h2 id="delete-guide-title">¿Borrar la guía de estudio?</h2>
+    <p>Se borra todo lo planificado. El aprendizaje y lo que has practicado siguen igual.</p>
+    <div class="row end"><button type="button" (click)="deleteDialog.close()">Cancelar</button>
+      <button type="button" class="primary danger" (click)="deleteDialog.close(); deleteGuide()">Borrar la guía</button></div>
+  </div>
+</dialog>
