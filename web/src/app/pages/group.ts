@@ -134,7 +134,7 @@ export class GroupPage implements OnInit {
   protected readonly shareError = signal('');
   protected readonly inviteError = signal('');
   protected readonly notice = signal('');
-  /** What was new on coming in; it stays marked while the page is open. */
+  /** What has been new since coming in; it stays marked while the page is open. */
   protected readonly news = signal<{ changes: boolean; ids: Set<string> } | null>(null);
 
   ngOnInit() {
@@ -146,14 +146,18 @@ export class GroupPage implements OnInit {
     try {
       const group = await this.api.get(this.id());
       this.group.set(group);
-      if (!this.news()) {
-        this.news.set({
-          changes: group.changes,
-          ids: new Set([...group.items.filter((item) => item.isNew).map((item) => `item ${item.id}`), ...group.people.filter((person) => person.isNew).map((person) => person.id)]),
-        });
-        // Not being able to note it only means being warned again.
-        if (group.changes) await this.api.seen(group.id).catch(() => {});
-      }
+      // Added to what was already marked: something can arrive while the page is open.
+      const before = this.news();
+      this.news.set({
+        changes: group.changes || !!before?.changes,
+        ids: new Set([
+          ...(before?.ids ?? []),
+          ...group.items.filter((item) => item.isNew).map((item) => `item ${item.id}`),
+          ...group.people.filter((person) => person.isNew).map((person) => person.id),
+        ]),
+      });
+      // Not being able to note it only means being warned again.
+      if (group.changes) await this.api.seen(group.id, group.changedAt).catch(() => {});
     } catch (error) {
       this.error.set(errorMessage(error));
     }

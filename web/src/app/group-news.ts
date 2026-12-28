@@ -14,13 +14,16 @@ import { Icon, ICONS } from './icon';
   selector: 'app-group-news',
   imports: [Icon, RouterLink],
   template: `
-    @if (shown(); as found) {
-      <div class="group-news" role="status">
-        <span class="grow">{{ text(found) }}</span>
-        <a class="button primary" [routerLink]="found.groups.length === 1 && !found.invites ? ['/grupos', found.groups[0]!.id] : '/grupos'" (click)="news.set(null)">Ver</a>
-        <button type="button" class="round" aria-label="Cerrar el aviso" (click)="news.set(null)"><app-icon [path]="icons.cross" /></button>
-      </div>
-    }
+    <!-- Always there, so what appears in it is read out. -->
+    <div role="status">
+      @if (shown(); as found) {
+        <div class="group-news">
+          <span class="grow">{{ text(found) }}</span>
+          <a class="button primary" [routerLink]="found.groups.length === 1 && !found.invites ? ['/grupos', found.groups[0]!.id] : '/grupos'" (click)="news.set(null)">Ver</a>
+          <button type="button" class="round" aria-label="Cerrar el aviso" (click)="news.set(null)"><app-icon [path]="icons.cross" /></button>
+        </div>
+      }
+    </div>
   `,
 })
 export class GroupNewsNotice {
@@ -40,20 +43,30 @@ export class GroupNewsNotice {
   protected readonly shown = computed(() => (this.quiet() || this.inGroups() ? null : this.news()));
   private readonly user = computed(() => this.session.profile()?.id);
 
+  /** Whether «Grupos» has been opened since it was asked: then there is nothing left to say. */
+  private visited = false;
+
   constructor() {
     effect(() => {
       if (!this.user()) return;
       untracked(() => {
+        this.visited = this.inGroups();
+        this.news.set(null);
         this.api.news().then(
-          (found) => this.news.set(found.groups.length || found.invites ? found : null),
+          (found) => {
+            if (!this.visited && (found.groups.length || found.invites)) this.news.set(found);
+          },
           // Without it there is nothing to warn about.
           () => {},
         );
       });
     });
-    // Once in «Grupos» it has been seen.
     effect(() => {
-      if (this.inGroups()) untracked(() => this.news.set(null));
+      if (!this.inGroups()) return;
+      untracked(() => {
+        this.visited = true;
+        this.news.set(null);
+      });
     });
   }
 

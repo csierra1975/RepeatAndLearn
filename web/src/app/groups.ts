@@ -88,6 +88,8 @@ export interface Group {
   language: string;
   mine: boolean;
   changes: boolean;
+  /** When it last changed, to say up to where it has been seen. */
+  changedAt: string;
   people: { id: string; name: string; owner: boolean; me: boolean; isNew: boolean }[];
   invited: string[];
   items: SharedItem[];
@@ -100,7 +102,7 @@ export class Groups {
 
   list = () => firstValueFrom(this.http.get<{ groups: GroupSummary[]; invites: Invitation[] }>('/api/groups'));
   news = () => firstValueFrom(this.http.get<GroupNews>('/api/groups/news'));
-  seen = (id: string) => firstValueFrom(this.http.post(this.of(id, 'seen'), {}));
+  seen = (id: string, until: string) => firstValueFrom(this.http.post(this.of(id, 'seen'), { until }));
   get = (id: string) => firstValueFrom(this.http.get<Group>(this.of(id)));
   create = (group: { name: string; language: string }) => firstValueFrom(this.http.post<{ id: string }>('/api/groups', group));
   remove = (id: string) => firstValueFrom(this.http.delete(this.of(id)));

@@ -2254,12 +2254,30 @@ describe('groups', () => {
     // Each one is told what has changed since they looked, and not of what they did themselves.
     const news = async (cookie: string) => (await call('GET', '/api/groups/news', cookie)).body;
     assert.deepEqual((await news(ana)).groups.map((group: { name: string }) => group.name), ['Viajar']);
-    assert.equal((await news(bea)).groups.length, 0);
+    // Bea has shared since, but had not looked at what Ana shared: that is still news to Bea.
+    assert.equal((await news(bea)).groups.length, 1);
     assert.equal((await call('GET', '/api/groups', ana)).body.groups[0].changes, true);
     const fresh = (await call('GET', at, ana)).body;
     assert.deepEqual(fresh.items.map((item: { isNew: boolean }) => item.isNew), [true, false]);
-    assert.equal((await call('POST', `${at}/seen`, eva)).status, 404);
-    assert.equal((await call('POST', `${at}/seen`, ana)).status, 204);
+    const until = { until: fresh.changedAt as string };
+    assert.equal((await call('POST', `${at}/seen`, eva, until)).status, 404);
+    assert.equal((await call('POST', `${at}/seen`, ana, { until: 'ayer' })).status, 400);
+    // What changes after the page was read is still to be seen, also after changing something oneself.
+    await db.query('UPDATE groups SET changed_at = clock_timestamp() WHERE id = $1', [made.body.id]);
+    assert.equal((await call('POST', `${at}/seen`, ana, until)).status, 204);
+    assert.equal((await news(ana)).groups.length, 1);
+    const { bookId: extra } = (await call('POST', '/api/books', ana, newBook(['Otra cosa.']))).body;
+    assert.equal((await call('POST', `${at}/items`, ana, { bookId: extra })).status, 204);
+    assert.equal((await news(ana)).groups.length, 1);
+    const latest = (await call('GET', at, ana)).body.changedAt;
+    assert.equal((await call('POST', `${at}/seen`, ana, { until: latest })).status, 204);
+    assert.equal((await news(ana)).groups.length, 0);
+    // Deleting what is shared is also a change for the others.
+    assert.equal((await call('POST', `${at}/seen`, bea, { until: latest })).status, 204);
+    assert.equal((await news(bea)).groups.length, 0);
+    assert.equal((await call('DELETE', `/api/books/${extra}`, ana)).status, 204);
+    assert.equal((await news(bea)).groups.length, 1);
+    assert.equal((await call('POST', `${at}/seen`, ana, { until: (await call('GET', at, ana)).body.changedAt })).status, 204);
     assert.equal((await news(ana)).groups.length, 0);
     assert.equal((await call('GET', at, ana)).body.items[0].isNew, false);
 
