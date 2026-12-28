@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { KINDS, Market, MarketDetail, MarketReview, ReviewSort, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
+import { about, phrasesIn, phrasesTime } from '../estimate';
 import { LibraryAsk } from '../library-ask';
 import { STAR, Stars, oneDecimal } from '../stars';
 
@@ -23,7 +24,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
             <span class="badges"><span class="badge">{{ kindName(current) }}</span><span class="badge">{{ levelName(current.level) }}</span></span>
             <h1>{{ current.title }}</h1>
             <p>{{ current.description }}</p>
-            <p class="hint">De {{ current.author }} · {{ current.phraseCount === 1 ? '1 frase' : current.phraseCount + ' frases' }} · {{ languages(current) }} · actualizado el {{ day(current.updatedAt) }}</p>
+            <p class="hint">De {{ current.author }} · {{ current.phraseCount === 1 ? '1 frase' : current.phraseCount + ' frases' }} · {{ time(current) }} · {{ languages(current) }} · actualizado el {{ day(current.updatedAt) }}</p>
             @if (current.automatic) { <p class="hint">{{ current.automatic === 1 ? '1 frase tiene' : current.automatic + ' frases tienen' }} traducciones automáticas sin revisar.</p> }
             @if (!current.visible) {
               <p class="callout">{{ current.removed ? 'Esta lista está oculta en el market mientras se revisa.' : 'No está publicada: ahora solo la ves tú.' }}</p>
@@ -155,6 +156,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
   `,
 })
 export class MarketBookPage implements OnInit {
+  protected readonly time = (book: MarketDetail) => about(phrasesTime(phrasesIn(book, this.session.libraryLanguage(this.idioma()))));
   protected readonly session = inject(Session);
   protected readonly router = inject(Router);
   private readonly market = inject(Market);

@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, computed, effect, inject, input, signal,
 import { Router, RouterLink } from '@angular/router';
 import { Book, CourseDetail, Courses, Session, StudyCard, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
+import { about, fichaTime, flashcardsTime, phrasesIn, phrasesTime } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
 import { KIND_NAMES } from '../levels';
@@ -76,6 +77,7 @@ import { TodayReview } from '../today-review';
                   <a class="progress-card mini" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
                     <strong>{{ name(book) }}</strong>
                     <span>{{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ levelName(book.level) }}</span>
+                    <span>{{ about(phrasesTime(phrasesIn(book, current.language))) }}</span>
                     @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
                       <span>{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}</span>
                     }
@@ -104,6 +106,7 @@ import { TodayReview } from '../today-review';
                 <a class="progress-card mini" [class]="share(activity.done, activity.total)" [routerLink]="['/actividades', activity.id]" [queryParams]="{ aprendizaje: current.id }">
                   <strong>{{ activity.title }}</strong>
                   <span>{{ activity.level }} · {{ activity.total === 1 ? '1 ejercicio' : activity.total + ' ejercicios' }}</span>
+                  <span>{{ about(activity.seconds) }}</span>
                   <progress [value]="activity.done" [max]="activity.total || 1" [attr.aria-label]="activity.done + ' de ' + activity.total + ' ejercicios hechos'"></progress>
                   <span>{{ activity.done >= activity.total ? 'Hecha' : activity.done ? activity.done + ' de ' + activity.total + ' hechos' : 'Nueva' }}</span>
                 </a>
@@ -127,6 +130,7 @@ import { TodayReview } from '../today-review';
                 <a class="progress-card mini" [class]="share(card.learned, card.total)" [routerLink]="['/fichas', card.id]" [queryParams]="{ aprendizaje: current.id }">
                   <strong>{{ card.title }}</strong>
                   <span>{{ card.total }} palabras</span>
+                  <span>{{ about(fichaTime(card.total)) }}</span>
                   <progress [value]="card.learned" [max]="card.total || 1" [attr.aria-label]="card.learned + ' de ' + card.total + ' palabras'"></progress>
                   <span>{{ card.learned }} de {{ card.total }}</span>
                 </a>
@@ -151,6 +155,7 @@ import { TodayReview } from '../today-review';
                   <a class="progress-card mini" [class]="share(pack.learned, pack.total)" [routerLink]="['/aprendizajes', current.id, 'anadir', 'palabras']" [queryParams]="{ nivel: pack.level }">
                     <strong>{{ pack.name }}</strong>
                     <span>{{ pack.level }} · {{ pack.total }}</span>
+                    <span>{{ about(flashcardsTime(pack.total)) }}</span>
                     <progress [value]="pack.learned" [max]="pack.total || 1" [attr.aria-label]="pack.learned + ' de ' + pack.total + ' aprendidos'"></progress>
                     <span>{{ pack.learned }} aprendidos</span>
                   </a>
@@ -165,7 +170,7 @@ import { TodayReview } from '../today-review';
               @if (cards.review.length || cards.fresh.length) {
                 <div class="panel stack">
                   <h3>Hoy te tocan {{ cards.review.length + cards.fresh.length }}</h3>
-                  <p class="hint">{{ cards.fresh.length }} nuevas y {{ cards.review.length }} de repaso</p>
+                  <p class="hint">{{ cards.fresh.length }} nuevas y {{ cards.review.length }} de repaso · {{ about(flashcardsTime(cards.review.length + cards.fresh.length)) }}</p>
                   <a class="button primary start" [routerLink]="['/aprendizajes', current.id, 'tarjetas']">Practicar con tarjetas</a>
                 </div>
               } @else if (current.expressions.length) {
@@ -209,6 +214,11 @@ import { TodayReview } from '../today-review';
   `,
 })
 export class CoursePage implements OnInit {
+  protected readonly about = about;
+  protected readonly phrasesIn = phrasesIn;
+  protected readonly phrasesTime = phrasesTime;
+  protected readonly fichaTime = fichaTime;
+  protected readonly flashcardsTime = flashcardsTime;
   protected readonly session = inject(Session);
   private readonly courses = inject(Courses);
   private readonly notebooks = inject(Notebook);

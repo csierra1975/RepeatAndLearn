@@ -4,6 +4,7 @@ import type { FastifyInstance } from 'fastify';
 import { needCanPublish, needOldEnough } from './admin.js';
 import { MAX_ACTIVITIES, fileOf, textsOf } from './activities.js';
 import type { Kept } from './activity-format.js';
+import { activityTime } from './activity-time.js';
 import { UUID } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
@@ -108,6 +109,7 @@ export function activityMarketRoutes(app: FastifyInstance, db: Db, { admins, mai
       color: content.color,
       types: [...new Set((content.exercises as Kept[]).map((one) => (fileOf(one) as { type?: string }).type).filter(Boolean))],
       exercises: content.exercises.length,
+      seconds: activityTime(content.exercises),
     }));
   });
 

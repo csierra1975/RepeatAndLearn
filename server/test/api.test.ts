@@ -1198,6 +1198,8 @@ describe('aprendizajes with activities, fichas and expressions', () => {
     assert.equal((await patch({ activityIds: [activity], cardIds: [cards[0].id], items: keys })).status, 200);
     const full = (await call('GET', url, cookie)).body;
     assert.deepEqual([full.activities.length, full.fichas[0].learned, full.expressions.length], [1, 0, keys.length]);
+    assert.ok(full.activities[0].total > 0 && full.activities[0].seconds > 0);
+    assert.equal(full.activities[0].exercises, undefined, 'only what is shown is sent');
 
     const day = (ahead: number) => new Date(Date.now() + ahead * 86400000).toISOString().slice(0, 10);
     const study = () => call('GET', `${url}/study?day=${day(0)}`, cookie);
@@ -1929,6 +1931,10 @@ describe('activities', () => {
     assert.deepEqual((await call('POST', `${at}/exercises/${first.id}/check`, cookie, { answers: ['Booked'] })).body, { good: 1, total: 1, items: [{ ok: true, answer: 'booked' }] });
     const [listed] = (await call('GET', '/api/activities', cookie)).body;
     assert.deepEqual([listed.ready, listed.problems, listed.done, listed.good, listed.total], [2, 1, 1, 1, 1]);
+    // The one with a problem is not done, so it takes no time.
+    assert.equal(broken.seconds, 0);
+    assert.ok(first.seconds > 0);
+    assert.equal(listed.seconds, first.seconds + last.seconds);
     assert.equal((await call('GET', `${at}/exercises/${first.id}/audio/0`, cookie)).response.body, 'en:I booked a room.');
     assert.equal((await call('GET', `${at}/exercises/${first.id}/audio/1`, cookie)).status, 404);
 
@@ -2308,6 +2314,7 @@ describe('groups', () => {
     })).body.id;
     const offered = (await call('GET', `${at}/available`, bea)).body;
     assert.deepEqual(offered.map((one: { activityId: string }) => one.activityId), [activity]);
+    assert.ok(offered[0].exercises > 0 && offered[0].seconds > 0);
     assert.equal((await call('POST', `${at}/items`, bea, { activityId: french })).status, 400);
     assert.equal((await call('POST', `${at}/items`, bea, { activityId: activity })).status, 204);
     const shared = (await call('GET', `/api/activities/${activity}`, ana)).body;

@@ -2,6 +2,7 @@ import { Component, DestroyRef, effect, inject, input, signal, untracked } from 
 import { RouterLink } from '@angular/router';
 import { LEVELS, Market, MarketBook, MarketSort, Session, errorMessage } from './api';
 import { levelName } from './book-name';
+import { about, phrasesIn, phrasesTime } from './estimate';
 import { Stars, oneDecimal } from './stars';
 
 /** The books other people have published, to search and choose. */
@@ -35,7 +36,7 @@ import { Stars, oneDecimal } from './stars';
                 <span class="badges"><span class="badge">{{ levelName(book.level) }}</span></span>
                 <strong class="book-title">{{ book.title }}</strong>
                 <span>{{ book.description }}</span>
-                <span class="hint">De {{ book.author }} · {{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }}{{ languages(book) }}</span>
+                <span class="hint">De {{ book.author }} · {{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ time(book) }}{{ languages(book) }}</span>
                 <span class="row between market-foot">
                   @if (book.ratings) {
                     <span class="rating"><app-stars [value]="book.average!" /><strong>{{ mark(book.average!) }}</strong><span class="hint">({{ book.ratings }})</span></span>
@@ -57,6 +58,7 @@ import { Stars, oneDecimal } from './stars';
   `,
 })
 export class MarketList {
+  protected readonly time = (book: MarketBook) => about(phrasesTime(phrasesIn(book, this.language())));
   /** Lists of phrases, or situations people made. */
   readonly kind = input.required<'personalizado' | 'situacion'>();
   protected readonly session = inject(Session);

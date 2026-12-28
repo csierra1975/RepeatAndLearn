@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, input, signal, untracked } from '@
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { errorMessage } from '../api';
+import { about, topicTime } from '../estimate';
 import { favoriteItems } from '../favorite-items';
 import { Grammar, GuideText, Topic } from '../grammar-api';
 import { speaker } from '../speaker';
@@ -37,7 +38,7 @@ function storedLang(): GuideText {
       @if (topic(); as topic) {
         <header>
           <h1 [lang]="code(lang())">{{ topic[lang()].title }}</h1>
-          <p class="hint">{{ topic[lang()].block }} · {{ topic.level }}</p>
+          <p class="hint">{{ topic[lang()].block }} · {{ topic.level }} · {{ time(topic) }}</p>
           <div class="row">
             <div class="row" role="group" aria-label="Idioma de la explicación">
               <button type="button" class="chip" [attr.aria-pressed]="lang() === 'es'" (click)="choose('es')">Español</button>
@@ -140,6 +141,7 @@ function storedLang(): GuideText {
   `,
 })
 export class GrammarTopicPage {
+  protected readonly time = (topic: Topic) => about(topicTime(topic));
   private readonly grammar = inject(Grammar);
   readonly tema = input.required<string>();
   protected readonly topic = signal<Topic | null>(null);

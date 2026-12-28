@@ -2,6 +2,7 @@ import { Component, ElementRef, computed, inject, input, signal, viewChild } fro
 import { RouterLink } from '@angular/router';
 import { ACTIVITY_LEVELS, Activities, ActivitySummary, ReadyActivity, SharedActivity, TYPES, typeOf } from './activities';
 import { Session, errorMessage } from './api';
+import { about } from './estimate';
 import { Icon, ICONS } from './icon';
 import { LibraryAsk } from './library-ask';
 
@@ -37,7 +38,7 @@ import { LibraryAsk } from './library-ask';
                   <span class="badges"><span class="lvl">{{ activity.level }}</span></span>
                   <h3 class="book-title">{{ activity.title }}</h3>
                   <span>{{ activity.subtitle }}</span>
-                  <span class="hint">De {{ activity.author }} · {{ session.languageName(activity.language) }} · {{ count(activity.exercises) }}</span>
+                  <span class="hint">De {{ activity.author }} · {{ session.languageName(activity.language) }} · {{ count(activity.exercises) }} · {{ about(activity.seconds) }}</span>
                   @if (activity.own) { <span class="badge">Es tuya</span> }
                   @else {
                     @if (activity.added) { <span class="in-library">✓ En «Mías»</span> }
@@ -56,7 +57,7 @@ import { LibraryAsk } from './library-ask';
                   <span class="badges"><span class="lvl">{{ activity.level }}</span></span>
                   <h3 class="book-title">{{ activity.title }}</h3>
                   <span>{{ activity.subtitle }}</span>
-                  <span class="hint">{{ session.languageName(activity.language) }} · {{ activity.exercises.length }} ejercicios</span>
+                  <span class="hint">{{ session.languageName(activity.language) }} · {{ activity.exercises.length }} ejercicios · {{ readyTime(activity) }}</span>
                   @if (activity.added) { <span class="in-library">✓ En «Mías»</span> }
                   @else { <button type="button" class="add-ready" [attr.aria-label]="'Añadir ' + activity.title" (click)="add(activity)">Añadir</button> }
                 </div>
@@ -191,8 +192,13 @@ export class ActivityList {
     }, 'Sale de «Mías» y de los aprendizajes en los que esté, con lo que has hecho en ella. Si sigue en el market, puedes volver a añadirla.');
   }
 
-  protected size({ ready }: ActivitySummary) {
-    return this.count(ready);
+  protected size({ ready, seconds }: ActivitySummary) {
+    return [this.count(ready), about(seconds)].filter(Boolean).join(' · ');
+  }
+
+  protected readonly about = about;
+  protected readyTime({ exercises }: ReadyActivity) {
+    return about(exercises.reduce((sum, { seconds }) => sum + seconds, 0));
   }
 
   protected count(total: number) {

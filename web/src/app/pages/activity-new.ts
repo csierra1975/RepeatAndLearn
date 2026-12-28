@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Activities, ActivityReading, typeOf } from '../activities';
 import { Session, errorMessage } from '../api';
+import { about } from '../estimate';
 import { Icon } from '../icon';
 import { JsonSource } from '../json-source';
 import { injectQuotas } from '../quotas';
@@ -35,7 +36,7 @@ import { injectQuotas } from '../quotas';
             </div>
             @if (one.description) { <p class="lines">{{ one.description }}</p> }
             @let bad = broken(one);
-            <p><strong>{{ count(one.exercises.length - bad) }}@if (bad) { y {{ bad }} por arreglar }</strong></p>
+            <p><strong>{{ count(one.exercises.length - bad) }}@if (bad) { y {{ bad }} por arreglar }@if (time(one); as time) { · {{ time }} }</strong></p>
             <ol class="exlist">
               @for (exercise of one.exercises; track $index) {
                 <li>
@@ -71,6 +72,10 @@ export class ActivityNewPage {
   protected broken(one: ActivityReading) {
     return one.exercises.filter(({ problem }) => problem).length;
   }
+  protected time({ exercises }: ActivityReading) {
+    return about(exercises.reduce((sum, { seconds }) => sum + seconds, 0));
+  }
+
   protected count(ready: number) {
     return ready === 1 ? '1 ejercicio listo ' : `${ready} ejercicios listos `;
   }

@@ -1,5 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { about, phrasesTime } from './estimate';
 import { Summary } from './notebook';
 
 /** What is left to go over today, with the daily goal and the run of days. */
@@ -32,6 +33,7 @@ export class TodayReview {
       ...count(review.favorites, 'favorita', 'favoritas'),
       ...count(review.words, 'palabra', 'palabras'),
     ];
-    return parts.length ? parts.join(', ').replace(/, ([^,]*)$/, ' y $1') : 'Hoy no te queda nada pendiente.';
+    const time = about(phrasesTime(review.failed + review.favorites + review.words));
+    return parts.length ? `${parts.join(', ').replace(/, ([^,]*)$/, ' y $1')} · ${time}` : 'Hoy no te queda nada pendiente.';
   });
 }

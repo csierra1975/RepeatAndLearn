@@ -68,7 +68,7 @@ export interface Course {
 }
 export interface CourseDetail extends Course {
   books: Book[];
-  activities: { id: string; title: string; level: string; color: string; total: number; done: number }[];
+  activities: { id: string; title: string; level: string; color: string; total: number; done: number; seconds: number }[];
   fichas: { id: string; title: string; total: number; learned: number }[];
   expressions: { key: string; kind: string; level: string; text: string; meaning: string; learned: boolean }[];
 }

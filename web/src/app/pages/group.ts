@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, inject, input, signal, viewChild } from 
 import { Router, RouterLink } from '@angular/router';
 import { Level, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
+import { about, phrasesTime } from '../estimate';
 import { Group, Groups, SharedItem, Shareable, kindOf, peopleCount, pictureOf } from '../groups';
 import { Icon, ICONS } from '../icon';
 import { LibraryAsk } from '../library-ask';
@@ -176,8 +177,10 @@ export class GroupPage implements OnInit {
   }
 
   protected size(one: Shareable) {
-    if (one.activityId) return one.exercises === 1 ? '1 ejercicio' : `${one.exercises} ejercicios`;
-    return one.phrases === 1 ? '1 frase' : `${one.phrases} frases`;
+    const size = one.activityId
+      ? one.exercises === 1 ? '1 ejercicio' : `${one.exercises} ejercicios`
+      : one.phrases === 1 ? '1 frase' : `${one.phrases} frases`;
+    return [size, about(one.seconds ?? phrasesTime(one.phrases ?? 0))].filter(Boolean).join(' · ');
   }
 
   protected link(item: SharedItem) {

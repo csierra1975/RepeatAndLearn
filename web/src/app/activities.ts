@@ -53,6 +53,8 @@ export interface Outline {
   title: string;
   /** What has to be put right before it can be done. */
   problem: string | null;
+  /** About how long it takes. */
+  seconds: number;
 }
 export interface ActivityExercise extends Outline {
   id: string;
@@ -100,6 +102,8 @@ export interface SharedActivity {
   color: string;
   types: ExerciseType[];
   exercises: number;
+  /** About how long it takes. */
+  seconds: number;
   author: string;
   own: boolean;
   added: boolean;
@@ -114,6 +118,8 @@ export interface ActivitySummary extends Omit<ActivityDetails, 'description'> {
   /** Whether it is in the market now. */
   published: boolean;
   problems: number;
+  /** About how long it takes. */
+  seconds: number;
   done: number;
   good: number;
   total: number;

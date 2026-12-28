@@ -4,6 +4,7 @@ import { Session, errorMessage } from '../api';
 import { CardPicture } from '../card-picture';
 import { CardWord } from '../card-words';
 import { CardContent, Cards } from '../cards-api';
+import { about, fichaTime } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { Notebook, wordKey } from '../notebook';
 import { speaker } from '../speaker';
@@ -43,7 +44,7 @@ interface Test {
         <header class="row between">
           <div>
             <h1>{{ card.title }}</h1>
-            <p class="hint"><span [lang]="pair().to">{{ card.translation }}</span> · {{ drawing.words.length }} palabras</p>
+            <p class="hint"><span [lang]="pair().to">{{ card.translation }}</span> · {{ drawing.words.length }} palabras · {{ time(drawing.words.length) }}</p>
           </div>
           <div class="row card-actions">
             @if (test()) {
@@ -153,6 +154,7 @@ interface Test {
   `,
 })
 export class CardPage {
+  protected readonly time = (words: number) => about(fichaTime(words));
   /** From the address: the ficha, and which of its drawings. */
   readonly id = input.required<string>();
   /** The aprendizaje it was opened from, which is where the words learnt are shown. */
