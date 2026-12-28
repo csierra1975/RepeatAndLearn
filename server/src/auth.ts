@@ -3,6 +3,7 @@ import argon2 from 'argon2';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import type { Administrators } from './admin.js';
 import { transaction, type Db } from './db.js';
+import { dayFormat } from './practice.js';
 import { checkPublicName, setPublicName } from './market.js';
 import { needLanguages, useLanguages } from './learnings.js';
 import { AppError } from './errors.js';
@@ -148,7 +149,7 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     const { rows } = await db.query(
       `SELECT u.id, u.email, u.public_name AS "publicName", u.public_name_locked AS "publicNameLocked", u.base_language AS "baseLanguage", u.default_language AS "defaultLanguage", u.speak_language AS "speakLanguage", u.learn_language AS "learnLanguage",
               u.learning_id AS "learningId", l.daily_goal AS "dailyGoal", u.rhythm, u.correction, u.theme, u.mode, u.pdf_style AS "pdfStyle",
-              u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think
+              u.blocked_at IS NOT NULL AS blocked, u.think_seconds AS think, u.guide_reminder AS "guideReminder"
        FROM users u JOIN learnings l ON l.id = u.learning_id WHERE u.id = $1`,
       [userId],
     );
@@ -443,6 +444,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       password?: string;
       currentPassword?: string;
       publicName?: string;
+      guideReminder?: boolean;
+      timeZone?: string;
     };
   }>(
     '/api/me',
@@ -465,6 +468,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
             password: { type: 'string', maxLength: 200 },
             currentPassword: { type: 'string', maxLength: 200 },
             publicName: { type: 'string', maxLength: 200 },
+            guideReminder: { type: 'boolean' },
+            timeZone: { type: 'string', maxLength: 60 },
           },
         },
       },
@@ -472,11 +477,14 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     async (request, reply) => {
       const {
         speakLanguage, learnLanguage, defaultLanguage, rhythm, correction, theme, mode, pdfStyle, dailyGoal, think, password, currentPassword, publicName,
+        guideReminder, timeZone,
       } = request.body;
       if (defaultLanguage !== undefined) {
         const { rows } = await db.query('SELECT base_language AS base FROM users WHERE id = $1', [request.userId]);
         needLanguages(rows[0].base, defaultLanguage);
       }
+      // Refuses a zone that does not exist.
+      if (timeZone !== undefined) dayFormat(timeZone);
       // Judged before anything is changed. A blocked person's name is not changed for another one.
       if (publicName !== undefined) {
         await needCanPublish(db, request.userId);
@@ -521,8 +529,10 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
                           theme = coalesce($5, theme),
                           mode = coalesce($6, mode),
                           default_language = coalesce($7, default_language),
-                          pdf_style = coalesce($8, pdf_style) WHERE id = $1`,
-        [request.userId, rhythm, think, correction, theme, mode, defaultLanguage, pdfStyle].map((value) => value ?? null),
+                          pdf_style = coalesce($8, pdf_style),
+                          guide_reminder = coalesce($9, guide_reminder),
+                          time_zone = coalesce($10, time_zone) WHERE id = $1`,
+        [request.userId, rhythm, think, correction, theme, mode, defaultLanguage, pdfStyle, guideReminder, timeZone].map((value) => value ?? null),
       );
       return profile(request.userId);
     },

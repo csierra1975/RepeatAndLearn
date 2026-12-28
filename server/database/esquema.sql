@@ -36,7 +36,13 @@ CREATE TABLE users (
   -- reports, blocks people and hides books; a superadministrator also names administrators and sets up the app.
   admin boolean NOT NULL DEFAULT false,
   superadmin boolean NOT NULL DEFAULT false,
-  blocked_at timestamptz
+  blocked_at timestamptz,
+  -- One email a day, to who asks for it, when their study guide has something for that day and it is not done.
+  guide_reminder boolean NOT NULL DEFAULT false,
+  -- Where the person is, to know which day and hour it is for them.
+  time_zone text,
+  -- The last day the reminder was sent.
+  guide_reminded date
 );
 CREATE UNIQUE INDEX users_public_name ON users (lower(public_name));
 

@@ -60,16 +60,17 @@ const planSchema = {
 /** Whether it is a day of the calendar: «2027-02-30» is not. */
 const real = (day: string) => new Date(`${day}T00:00:00Z`).toJSON()?.startsWith(day) === true;
 
-export function studyPlanRoutes(app: FastifyInstance, db: Db) {
-  /** Whose guide it is, for one person: what it has, as «kind item», in which language, and who may change it. */
-  interface Owner {
-    column: 'course_id' | 'group_id';
-    id: string;
-    has: Set<string>;
-    language: string;
-    mine: boolean;
-  }
+/** Whose guide it is, for one person: what it has, as «kind item», in which language, and who may change it. */
+interface Owner {
+  column: 'course_id' | 'group_id';
+  id: string;
+  has: Set<string>;
+  language: string;
+  mine: boolean;
+}
 
+/** Reads the guides and what has been done of them, for the routes and for the reminder. */
+export function guideReader(db: Db) {
   async function course(userId: string, id: string): Promise<Owner> {
     if (UUID.test(id)) {
       const { rows } = await db.query(
@@ -99,11 +100,6 @@ export function studyPlanRoutes(app: FastifyInstance, db: Db) {
     }
     throw new AppError(404, 'No encontramos ese grupo.');
   }
-
-  const owned = (owner: Owner) => {
-    if (!owner.mine) throw new AppError(403, 'Solo quien creó el grupo puede hacerlo.');
-    return owner;
-  };
 
   /** What was taken out of the aprendizaje or the group is left out of its guide. */
   async function read({ column, id, has }: Owner): Promise<Plan | null> {
@@ -143,6 +139,17 @@ export function studyPlanRoutes(app: FastifyInstance, db: Db) {
       .map((row): Work => ({ kind: row.kind, item: row.item, amount: Number(row.amount), day: dayOf(row.date) }))
       .filter((work) => work.day >= plan.starts && work.day <= today);
   }
+
+  return { course, group, find: { courses: course, groups: group }, read, worked };
+}
+
+export function studyPlanRoutes(app: FastifyInstance, db: Db) {
+  const { course, group, read, worked } = guideReader(db);
+
+  const owned = (owner: Owner) => {
+    if (!owner.mine) throw new AppError(403, 'Solo quien creó el grupo puede hacerlo.');
+    return owner;
+  };
 
   /** The guides of a person, for «Hoy te toca»: of their aprendizajes and of their groups. */
   app.get('/api/plans', async (request) => {
