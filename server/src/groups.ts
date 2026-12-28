@@ -299,6 +299,10 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
   const BOOKS = `FROM books b WHERE b.closed AND (b.owner_id = $1
     OR (b.owner_id IS NULL AND EXISTS (SELECT 1 FROM library_items l WHERE l.user_id = $1 AND l.kind = 'situation' AND l.item = b.id::text)))`;
 
+  /** A group is for one language: a list has to have something written in it. `lang` is the parameter it comes in. */
+  const written = (lang: string) => `(b.base_language = ${lang}
+    OR EXISTS (SELECT 1 FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id WHERE p.book_id = b.id AND t.lang = ${lang}))`;
+
   app.get<OfGroup>('/api/groups/:id/available', async (request) => {
     const group = await joined(request.userId, request.params.id);
     const { rows: books } = await db.query(
@@ -311,14 +315,16 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
            ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
          FROM books WHERE owner_id = $1 OR owner_id IS NULL
        ) b WHERE b.id IN (SELECT b.id ${BOOKS}) AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.book_id = b.id)
+         AND ${written('$3')}
        ORDER BY lower(b.title), b.collection, b.number`,
-      [request.userId, group.id],
+      [request.userId, group.id, group.language],
     );
     const { rows: activities } = await db.query(
       `SELECT a.id AS "activityId", a.title, a.level, a.language, json_array_length(a.exercises) AS exercises
-       FROM activities a WHERE a.user_id = $1 AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.activity_id = a.id)
+       FROM activities a WHERE a.user_id = $1 AND a.language = $3
+         AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.activity_id = a.id)
        ORDER BY lower(a.title), a.id`,
-      [request.userId, group.id],
+      [request.userId, group.id, group.language],
     );
     return [...books, ...activities];
   });
@@ -339,6 +345,11 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
           [request.userId, id],
         )).rowCount;
         if (!own) throw new AppError(404, 'Solo puedes compartir lo que tienes en «Mías», y las listas, cuando estén listas para practicar.');
+        const inLanguage = (await tx.query(
+          bookId ? `SELECT 1 FROM books b WHERE b.id = $1 AND ${written('$2')}` : 'SELECT 1 FROM activities WHERE id = $1 AND language = $2',
+          [id, group.language],
+        )).rowCount;
+        if (!inLanguage) throw new AppError(400, 'En este grupo solo se puede compartir lo que está en su idioma.');
         const { rows: [count] } = await tx.query('SELECT count(*)::int AS total FROM group_items WHERE group_id = $1', [group.id]);
         if (count.total >= MAX_ITEMS) throw new AppError(400, `En un grupo caben ${MAX_ITEMS} cosas como mucho.`);
         await changing(tx, group.id, request.userId, async () => {

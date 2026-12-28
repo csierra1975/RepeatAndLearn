@@ -2275,6 +2275,16 @@ describe('groups', () => {
         exercises: [{ type: 'huecos', title: 'Uno', items: [{ text: 'I ___ here.', answers: ['am'] }] }],
       }),
     })).body.id;
+    // A group is for one language: nothing of another one is offered or taken.
+    const french = (await call('POST', '/api/activities', bea, {
+      content: JSON.stringify({
+        formatVersion: 1, kind: 'actividad', title: 'Trous', level: 'A1', language: 'fr',
+        exercises: [{ type: 'huecos', title: 'Un', items: [{ text: 'Je ___ ici.', answers: ['suis'] }] }],
+      }),
+    })).body.id;
+    const offered = (await call('GET', `${at}/available`, bea)).body;
+    assert.deepEqual(offered.map((one: { activityId: string }) => one.activityId), [activity]);
+    assert.equal((await call('POST', `${at}/items`, bea, { activityId: french })).status, 400);
     assert.equal((await call('POST', `${at}/items`, bea, { activityId: activity })).status, 204);
     const shared = (await call('GET', `/api/activities/${activity}`, ana)).body;
     assert.deepEqual([shared.sharedBy, shared.fromMarket, shared.downloadable], ['Bea grupo', true, false]);
