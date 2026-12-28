@@ -3,7 +3,8 @@
 import type { FastifyInstance } from 'fastify';
 import { transaction, type Db } from './db.js';
 import { AppError } from './errors.js';
-import { daySchema } from './practice.js';
+import { dayFormat, daySchema, localDay } from './practice.js';
+import { track, type Work } from './study-track.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 /** The hours of the calendar, in minutes since midnight. */
@@ -86,6 +87,59 @@ export function studyPlanRoutes(app: FastifyInstance, db: Db) {
     );
     return { starts: plan.starts, ends: plan.ends, tasks: (rows as Task[]).filter((task) => has.has(`${task.kind} ${task.item}`)) };
   }
+
+  /** What has been practised, from the day the guide starts, of what an aprendizaje has. */
+  async function worked(userId: string, courseId: string, plan: Plan, today: string, dayOf: (date: Date) => string) {
+    const { rows: course } = await db.query(
+      `SELECT CASE WHEN l.base_language = u.base_language THEN l.target_language ELSE l.base_language END AS language
+       FROM courses c JOIN users u ON u.id = c.user_id JOIN learnings l ON l.id = c.learning_id WHERE c.id = $1`,
+      [courseId],
+    );
+    const language = course[0].language as string;
+    const of = (kind: Task['kind']) => [...new Set(plan.tasks.filter((task) => task.kind === kind).map((task) => task.item))];
+    // A list or a situation is done page by page, repeating it or only listening: each page is its share of it.
+    const { rows: pages } = await db.query(
+      `SELECT 'book' AS kind, b.id::text AS item, x.date,
+         100.0 * least(b.phrases_per_page, n.total - (x.page - 1) * b.phrases_per_page) / n.total AS amount
+       FROM (SELECT book_id, page, finished_at AS date FROM practice_runs WHERE user_id = $1 AND learn = $3 AND completed
+             UNION ALL SELECT book_id, page, listened_at FROM page_listens WHERE user_id = $1 AND learn = $3) x
+       JOIN books b ON b.id = x.book_id
+       CROSS JOIN LATERAL (SELECT count(*)::int AS total FROM phrases p
+         JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $3 WHERE p.book_id = b.id) n
+       WHERE b.id = ANY($2::uuid[]) AND n.total > (x.page - 1) * b.phrases_per_page`,
+      [userId, of('book'), language],
+    );
+    const { rows: passes } = await db.query(
+      `SELECT 'activity' AS kind, activity_id::text AS item, done_at AS date, 100 AS amount
+       FROM activity_passes WHERE user_id = $1 AND activity_id = ANY($2::uuid[])
+       UNION ALL SELECT 'card', card, done_at, 100 FROM card_passes WHERE user_id = $1 AND lang = $3 AND card = ANY($4::text[])`,
+      [userId, of('activity'), language, of('card')],
+    );
+    return [...pages, ...passes]
+      .map((row): Work => ({ kind: row.kind, item: row.item, amount: Number(row.amount), day: dayOf(row.date) }))
+      .filter((work) => work.day >= plan.starts && work.day <= today);
+  }
+
+  /** The aprendizajes that have a guide, for «Hoy te toca». */
+  app.get('/api/plans', async (request) => {
+    const { rows } = await db.query(
+      `SELECT c.id, c.title FROM courses c JOIN study_plans s ON s.course_id = c.id WHERE c.user_id = $1 ORDER BY c.created_at`,
+      [request.userId],
+    );
+    return { courses: rows as { id: string; title: string }[] };
+  });
+
+  app.get<{ Params: { id: string }; Querystring: { day?: string; zone?: string } }>(
+    '/api/courses/:id/plan/progress',
+    { schema: { querystring: { type: 'object', additionalProperties: false, properties: { day: daySchema, zone: { type: 'string', maxLength: 60 } } } } },
+    async (request) => {
+      const plan = await read(request.params.id, await contents(request.userId, request.params.id));
+      if (!plan) return { progress: null };
+      const today = localDay(request.query.day);
+      const work = await worked(request.userId, request.params.id, plan, today, dayFormat(request.query.zone ?? 'UTC'));
+      return { progress: { today, starts: plan.starts, ends: plan.ends, tasks: track(plan.tasks, work, today) } };
+    },
+  );
 
   app.get<{ Params: { id: string } }>('/api/courses/:id/plan', async (request) => ({
     plan: await read(request.params.id, await contents(request.userId, request.params.id)),

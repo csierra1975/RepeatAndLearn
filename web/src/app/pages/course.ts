@@ -8,11 +8,12 @@ import { LanguagePair } from '../language-pair';
 import { KIND_NAMES } from '../levels';
 import { Notebook, Summary } from '../notebook';
 import { BookProgress, Progress, STATES, stateOf, sum } from '../progress';
+import { TodayPlan } from '../today-plan';
 import { TodayReview } from '../today-review';
 
 /** Inside an aprendizaje: what was chosen for it, and the notebook and review of its language. */
 @Component({
-  imports: [Icon, LanguagePair, RouterLink, TodayReview],
+  imports: [Icon, LanguagePair, RouterLink, TodayPlan, TodayReview],
   // Everything sits on one card, so what goes inside is told apart by its background.
   styles: `
     .course-panel :is(.panel, .progress-card.nuevo) { background: var(--bg); }
@@ -46,6 +47,8 @@ import { TodayReview } from '../today-review';
             <a class="button" [routerLink]="['/aprendizajes', current.id, 'guia']">Guía de estudio</a>
           </div>
         </div>
+
+        <app-today-plan [course]="current.id" />
 
         @if (books().length) {
           <section class="panel stack" aria-label="Lo que llevas">

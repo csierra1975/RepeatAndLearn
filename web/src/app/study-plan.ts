@@ -18,6 +18,34 @@ export interface Plan {
   ends: string;
   tasks: PlanTask[];
 }
+/** What has become of a task: done, still recoverable this week, lost, or to come. */
+export type State = 'a-tiempo' | 'con-retraso' | 'no-hecha' | 'atrasada' | 'hoy' | 'pendiente';
+export type TrackedTask = PlanTask & { done: number; state: State };
+export interface Progress {
+  today: string;
+  starts: string;
+  ends: string;
+  tasks: TrackedTask[];
+}
+export const STATES: Record<State, string> = {
+  'a-tiempo': 'Hecha a tiempo', 'con-retraso': 'Hecha con retraso', 'no-hecha': 'No hecha', atrasada: 'Atrasada', hoy: 'Para hoy', pendiente: 'Pendiente',
+};
+/** Tells a task apart from the others: it changes when the bar is moved or stretched. */
+export const taskId = (task: PlanTask) => [task.day, task.minute, keyOf(task), task.from, task.to].join(' ');
+
+/** How much of what was planned up to today is done, by time, in percent; null while nothing was due. */
+export function toDate(tasks: TrackedTask[], today: string, seconds: (key: string) => number): number | null {
+  let due = 0;
+  let done = 0;
+  for (const task of tasks) {
+    if (task.day > today) continue;
+    const whole = seconds(keyOf(task));
+    due += whole * (task.to - task.from);
+    done += whole * task.done;
+  }
+  return due ? Math.floor((done / due) * 100) : null;
+}
+
 export type View = 'dia' | 'semana' | 'mes' | 'ano';
 
 export const FIRST_MINUTE = 8 * 60;
@@ -123,4 +151,47 @@ export function lanes<T>(bars: T[], span: (bar: T) => { start: number; end: numb
   }
   close();
   return result;
+}
+
+/**
+ * Shares what is not done among the days left until the end, in the same order and on the days of the week
+ * already used. `done` says how much of each task is done; what is done stays where it was.
+ */
+export function reorganized<T extends PlanTask>(
+  tasks: T[], done: (task: T) => number, from: string, ends: string, seconds: (key: string) => number,
+): { tasks: T[]; moved: number; most: number; before: number } | null {
+  const load = (list: PlanTask[]) => {
+    const days = new Map<string, number>();
+    for (const task of list) days.set(task.day, (days.get(task.day) ?? 0) + minutesOf(seconds(keyOf(task)), task));
+    return Math.max(0, ...days.values());
+  };
+  const kept: T[] = [];
+  const open: T[] = [];
+  for (const task of [...tasks].sort(before)) {
+    const part = Math.min(done(task), task.to - task.from);
+    if (part >= task.to - task.from) kept.push(task);
+    else if (part > 0) {
+      kept.push({ ...task, to: task.from + part });
+      open.push({ ...task, from: task.from + part });
+    } else open.push(task);
+  }
+  const used = new Set(tasks.map((task) => weekday(task.day)));
+  const all: string[] = [];
+  for (let day = from; day <= ends; day = addDays(day, 1)) all.push(day);
+  const usual = all.filter((day) => used.has(weekday(day)));
+  const days = usual.length ? usual : all;
+  if (!days.length) return null;
+
+  const sizes = open.map((task) => minutesOf(seconds(keyOf(task)), task));
+  const total = sizes.reduce((sum, size) => sum + size, 0);
+  const free = new Map<string, number>();
+  let gone = 0;
+  const placed = open.map((task, index) => {
+    const day = days[Math.min(days.length - 1, Math.floor(((gone + sizes[index]! / 2) / total) * days.length))]!;
+    gone += sizes[index]!;
+    const minute = snap(Math.max(task.minute, free.get(day) ?? 0));
+    free.set(day, Math.ceil((minute + sizes[index]!) / STEP) * STEP);
+    return { ...task, day, minute };
+  });
+  return { tasks: [...kept, ...placed], moved: placed.length, most: load(placed), before: load(tasks) };
 }

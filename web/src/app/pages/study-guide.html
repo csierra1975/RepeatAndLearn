@@ -3,12 +3,15 @@
     <a class="button go-back" [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
     <h1>Guía de estudio</h1>
     @if (course(); as course) { <strong>{{ course.title }}</strong> }
+    @if (percent() !== null) { <span class="hint">{{ percent() }} % del plan a hoy</span> }
     <span class="grow"></span>
     <span class="hint save" role="status">{{ changed() ? 'Hay cambios sin guardar' : exists() ? 'Guardada' : '' }}</span>
+    @if (exists()) { <button type="button" class="save" (click)="reorganize()">Reorganizar</button> }
     @if (exists()) { <button type="button" class="save danger" (click)="deleteDialog.showModal()">Borrar la guía</button> }
     <button type="button" class="primary save" [disabled]="busy() || !course() || (!changed() && exists())" (click)="save()">Guardar guía</button>
   </div>
   <p role="alert" class="error">{{ error() }}</p>
+  @if (note()) { <p class="notice save" role="status">{{ note() }}</p> }
   <p class="narrow-only notice">La guía de estudio se diseña en el ordenador. Abre tu aprendizaje en una pantalla más ancha.</p>
 
   @if (course()) {
@@ -80,7 +83,7 @@
                   [title]="block.item.title + ' · ' + clock(block.bar.minute) + ' · ' + block.minutes + ' min'"
                   (pointerdown)="takeBar($event, block.bar, block.item, 'move')" (keydown)="barKey($event, block.bar)">
                   @if (view() === 'semana' || view() === 'dia') {
-                    <b>{{ block.item.title }}@if (view() === 'dia') { · {{ clock(block.bar.minute) }} · {{ block.minutes }} min · {{ block.bar.from }} a {{ block.bar.to }} % }</b>
+                    <b>{{ block.mark }}{{ block.item.title }}@if (view() === 'dia') { · {{ clock(block.bar.minute) }} · {{ block.minutes }} min · {{ block.bar.from }} a {{ block.bar.to }} % }</b>
                     @if (view() === 'semana') { <span>{{ block.bar.from }} a {{ block.bar.to }} %</span> }
                     <i class="handle" (pointerdown)="takeBar($event, block.bar, block.item, 'resize')"></i>
                   }
@@ -134,6 +137,7 @@
             <dt>Ese día</dt><dd>{{ one.minutes }} min</dd>
             <dt>Le toca</dt><dd>{{ one.part }}</dd>
             <dt>Pase</dt><dd>{{ one.again ? 'Repetición' : 'Primera vez' }}</dd>
+            <dt>Estado</dt><dd>{{ one.state }}</dd>
           </dl>
           @if (one.missing; as left) {
             <p class="notice">Queda por colocar del {{ left.from }} al {{ left.to }} %.</p>

@@ -303,6 +303,32 @@ describe('the study guide', () => {
     await ana.screenshot({ path: 'e2e/results/guia.png' });
     await press(ana, 'Mes');
     await ana.screenshot({ path: 'e2e/results/guia-mes.png' });
+
+    // With a bar for today, the home page says what there is to do.
+    const today = await ana.evaluate(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+    await ana.getByLabel('Comienzo', { exact: true }).fill(today);
+    await press(ana, 'Semana');
+    // The button puts it on the first day of the guide in sight, which is today.
+    await press(ana, 'Poner En el aeropuerto en el calendario');
+    await press(ana, 'Guardar guía');
+    await see(ana, '0 % del plan a hoy');
+    await ana.goto(`${url}/`);
+    const todays = ana.getByRole('region', { name: 'Hoy te toca' });
+    await todays.getByText('Para hoy').waitFor();
+    await ana.screenshot({ path: 'e2e/results/hoy.png', fullPage: true });
+    // Listening to every page does it.
+    const { pages } = (await (await ana.request.get(`${url}/api/books/${book}/phrases?page=1`)).json()) as { pages: number };
+    for (let page = 1; page <= pages; page++) await api(ana, 'post', '/api/listens', { bookId: book, page, courseId: course });
+    await ana.reload();
+    await todays.getByText('Hecha a tiempo').first().waitFor();
+    await see(ana, '100 % del plan a hoy');
+    await ana.goto(`${url}/aprendizajes/${course}/guia`);
+    await ana.locator('.block').first().waitFor();
+    await press(ana, 'Reorganizar');
+    await see(ana, 'Hay cambios sin guardar');
+    await ana.screenshot({ path: 'e2e/results/guia-reorganizada.png' });
+    await press(ana, 'Guardar guía');
+    await see(ana, 'Guardada');
     await ana.setViewportSize({ width: 1280, height: 900 });
     assert.deepEqual(app.errors, []);
   });
