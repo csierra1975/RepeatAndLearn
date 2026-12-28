@@ -45,6 +45,7 @@ interface Test {
           <div>
             <h1>{{ card.title }}</h1>
             <p class="hint"><span [lang]="pair().to">{{ card.translation }}</span> · {{ drawing.words.length }} palabras · {{ time(drawing.words.length) }}</p>
+            <p class="hint" role="status">{{ studied() }}</p>
           </div>
           <div class="row card-actions">
             @if (test()) {
@@ -173,6 +174,15 @@ export class CardPage {
   protected readonly icons = ICONS;
   protected readonly card = signal<CardContent | null>(null);
   protected readonly error = signal('');
+  /** How much of the ficha has been pressed, which is what completes it. */
+  protected readonly studied = computed(() => {
+    const card = this.card();
+    if (!card) return '';
+    const total = card.drawings.reduce((sum, drawing) => sum + drawing.words.length, 0);
+    const times = card.passes === 1 ? '1 vez' : `${card.passes} veces`;
+    if (!card.seen.length) return card.passes ? `Ficha completada ${times}` : `Pulsa las ${total} palabras para completar la ficha`;
+    return `Palabras pulsadas: ${card.seen.length} de ${total}` + (card.passes ? ` · completada ${times}` : '');
+  });
   private readonly part = signal('');
   protected readonly shown = computed(() => {
     const drawings = this.card()?.drawings;
@@ -242,6 +252,18 @@ export class CardPage {
   protected pick(word: CardWord) {
     this.choose(word);
     this.say(word);
+    this.press(word);
+  }
+
+  private press(word: CardWord) {
+    const id = this.id();
+    this.cards.seen(id, this.pair().to, word.key).then(
+      (studied) => {
+        const card = this.card();
+        if (card?.id === id) this.card.set({ ...card, ...studied });
+      },
+      (error) => this.error.set(errorMessage(error)),
+    );
   }
 
   protected say(word: CardWord, example = false) {
@@ -277,6 +299,7 @@ export class CardPage {
     const wanted = test.words[test.index]!;
     this.test.set({ ...test, answer, failed: answer === wanted ? test.failed : [...test.failed, wanted] });
     this.say(wanted);
+    if (answer === wanted) this.press(wanted);
     if (answer !== wanted || wanted.learned) return;
     this.cards.learned(this.id(), this.pair().to, [wanted.key]).then(
       () => (wanted.learned = true),
