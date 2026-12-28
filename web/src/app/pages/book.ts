@@ -7,6 +7,7 @@ import { BookDelete } from '../book-delete';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { BookTranslate } from '../book-translate';
+import { about, bookTime, pageTime } from '../estimate';
 import { Pagination } from '../pagination';
 import { PhraseAdder } from '../phrase-adder';
 import { Draft, TranslationField } from '../translation-fields';
@@ -61,6 +62,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
             </span>
             <h1>{{ name(current) }}</h1>
             @if (current.description) { <p>{{ current.description }}</p> }
+            @if (current.phraseCount) { <p class="hint">{{ current.phraseCount === 1 ? '1 frase' : current.phraseCount + ' frases' }} · {{ time(current) }}</p> }
           </div>
           @if (!current.closed) {
             <button type="button" class="primary" [disabled]="!current.phraseCount" (click)="open({ kind: 'close' })">Listo para practicar</button>
@@ -205,6 +207,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
             }
           </ol>
           @if (page.pages > 1) {
+            <p class="hint">Practicar esta página: {{ pageTime(page.phrases) }}</p>
             <app-pagination [page]="page.page" [pages]="page.pages" (go)="goTo($event)" />
           }
         }
@@ -297,6 +300,8 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
   `,
 })
 export class BookPage implements OnInit {
+  protected readonly pageTime = (phrases: Phrase[]) => about(pageTime(phrases, this.session.pauses()));
+  protected readonly time = (book: Book) => about(bookTime(book, this.session.libraryLanguage(this.idioma()), this.session.pauses()));
   protected readonly maxPhrase = MAX_PHRASE;
   protected readonly session = inject(Session);
   private readonly books = inject(Books);

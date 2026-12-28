@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { BOOK_SPOKEN } from './phrase-time.js';
 import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
@@ -199,13 +200,14 @@ async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0,
   const { rows } = await db.query(
     `SELECT p.code AS id, p.id AS key, p.position,
        jsonb_object_agg(t.lang, t.content) AS text,
+       coalesce(max(t.seconds) FILTER (WHERE t.lang = $5), 1) AS seconds,
        coalesce(jsonb_agg(t.lang ORDER BY t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
      FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
      WHERE p.book_id = $1 AND ${written(4)}
      GROUP BY p.id ORDER BY ${random ? 'random()' : 'p.position'} LIMIT $2 OFFSET $3`,
-    [book.id, limit, offset, languages],
+    [book.id, limit, offset, languages, book.baseLanguage],
   );
-  return rows as { id: string; key: string; position: number; text: Record<string, string>; automatic: string[] }[];
+  return rows as { id: string; key: string; position: number; text: Record<string, string>; seconds: number; automatic: string[] }[];
 }
 
 /**
@@ -228,6 +230,7 @@ export async function listBooks(
        coalesce(b.owner_id = $1 AND m.published AND NOT m.removed, false) AS published,
        coalesce(b.owner_id = $1 AND b.copied AND m.published AND NOT m.removed AND m.version > greatest(b.market_version, b.market_skipped), false) AS "hasUpdate",
        (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS "phraseCount",
+       ${BOOK_SPOKEN} AS spoken,
        (SELECT coalesce(jsonb_object_agg(x.lang, x.total), '{}') FROM (
           SELECT t.lang, count(*)::int AS total FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
           WHERE p.book_id = b.id GROUP BY t.lang) x) AS languages

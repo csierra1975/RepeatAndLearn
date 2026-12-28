@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ActivityList } from '../activity-list';
 import { Book, Books, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
+import { about, bookTime } from '../estimate';
 import { Icon, ICONS } from '../icon';
 import { LibraryAsk } from '../library-ask';
 import { LibraryTabs } from '../library-tabs';
@@ -57,7 +58,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
                   <div class="progress-card">
                     <span class="badges"><span class="badge">{{ levelName(book.level) }}</span></span>
                     <strong class="book-title">{{ book.title }}</strong>
-                    <span>{{ book.phraseCount }} frases</span>
+                    <span>{{ book.phraseCount }} frases · {{ time(book) }}</span>
                     @if (book.added) { <span class="in-library">✓ En «Mías»</span> }
                     @else { <button type="button" class="primary start" [attr.aria-label]="'Añadir ' + book.title" (click)="add(book)">Añadir</button> }
                   </div>
@@ -65,7 +66,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
                   <a class="progress-card" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ idioma: language() }">
                     <span class="badges"><span class="badge">{{ levelName(book.level) }}</span> <span class="badge">del market</span></span>
                     <strong class="book-title">{{ book.title }}</strong>
-                    <span>{{ book.phraseCount }} frases</span>
+                    <span>{{ book.phraseCount }} frases · {{ time(book) }}</span>
                   </a>
                   <button type="button" class="take-out" [attr.aria-label]="'Quitar ' + book.title" (click)="remove(book)"><app-icon [path]="icons.trash" /></button>
                 }
@@ -209,6 +210,10 @@ export class BooksPage {
     return !phraseCount || chosen === baseLanguage || !!languages[chosen];
   }
 
+  protected time(book: Book) {
+    return about(bookTime(book, this.language(), this.session.pauses()));
+  }
+
   protected summary(book: Book) {
     const phrases = book.phraseCount === 1 ? '1 frase' : `${book.phraseCount} frases`;
     const languages = Object.keys(book.languages)
@@ -217,6 +222,6 @@ export class BooksPage {
       .join(', ');
     const chosen = this.language();
     const lacks = book.phraseCount && chosen !== book.baseLanguage && !book.languages[chosen];
-    return [phrases, languages, lacks && `sin traducir al ${this.session.languageName(chosen).toLowerCase()}`].filter(Boolean).join(' · ');
+    return [phrases, this.time(book), languages, lacks && `sin traducir al ${this.session.languageName(chosen).toLowerCase()}`].filter(Boolean).join(' · ');
   }
 }

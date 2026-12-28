@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import { clips, heardAs, mark } from './activity-marking.js';
 import { activityListing } from './activity-market.js';
+import { activityTime, exerciseTime } from './activity-time.js';
 import {
   MAX_ACTIVITY_BYTES, MAX_EXERCISES, isObject, isType, parseActivity, parseExercises, readDetails, readExercise,
   type ActivityDetails, type Exercise, type Kept,
@@ -40,6 +41,8 @@ function outline(kept: Unkept, index: number) {
     type: isType(data['type']) ? data['type'] : null,
     title: title || `Ejercicio ${index + 1}`,
     problem: 'problem' in kept ? kept.problem : null,
+    /** About how long it takes. */
+    seconds: 'exercise' in kept ? exerciseTime(kept.exercise) : 0,
   };
 }
 
@@ -185,6 +188,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
         types: [...new Set(exercises.map((one, index) => outline(one, index).type).filter(Boolean))],
         ready: able.length,
         problems: exercises.length - able.length,
+        seconds: activityTime(exercises),
         done: done.length,
         good: done.reduce((sum, [good]) => sum + good, 0),
         total: done.reduce((sum, [, total]) => sum + total, 0),

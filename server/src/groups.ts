@@ -2,12 +2,15 @@
 // market. Nobody is in a group without accepting, and what is shared can be used while it is there: each
 // person practises it with their own marks, and only whoever put it there can change it.
 import type { FastifyInstance } from 'fastify';
+import type { Kept } from './activity-format.js';
+import { activityTime } from './activity-time.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LANGUAGES, cleanText } from './format.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
 import type { PhraseFilter } from './phrase-filter.js';
+import { BOOK_SPOKEN } from './phrase-time.js';
 import { oneAtATime } from './quota.js';
 import { checkedText } from './text.js';
 
@@ -16,6 +19,10 @@ export const MAX_PEOPLE = 100;
 export const MAX_ITEMS = 200;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/** What is told of the exercises of an activity, instead of sending them: how many and about how long. */
+const sizeOf = ({ exercises }: { exercises?: Kept[] | null }) =>
+  exercises ? { exercises: exercises.length, seconds: activityTime(exercises) } : {};
 
 /** How a person is called in a group: by their nick, never by their email. */
 const NAME = (user: string) => `coalesce(${user}.public_name, 'Sin nick')`;
@@ -189,7 +196,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
          coalesce(a.level, b.level) AS level, coalesce(a.language, b.base_language) AS language,
          b.as_situation OR b.owner_id IS NULL AS situation, b.owner_id IS NULL AS standard,
          (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS phrases,
-         json_array_length(a.exercises) AS exercises,
+         CASE WHEN b.id IS NOT NULL THEN ${BOOK_SPOKEN} END AS spoken, a.exercises,
          CASE WHEN b.owner_id IS NOT NULL THEN (
            SELECT count(*)::int + 1 FROM books o WHERE o.owner_id = b.owner_id AND o.copied = b.copied AND o.collection = b.collection
              AND (NOT o.closed, array_position(ARRAY['principiante', 'medio', 'avanzado'], o.level), o.created_at, o.id)
@@ -199,7 +206,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
        WHERE i.group_id = $1 AND (u.blocked_at IS NULL OR u.id = $2) ORDER BY i.added_at DESC, i.id DESC`,
       [group.id, request.userId],
     );
-    return { ...group, changes: looked.changes as boolean, changedAt: looked.changedAt as string, people, invited, items: items.map((item) => ({ ...item, removable: item.mine || group.mine })) };
+    return { ...group, changes: looked.changes as boolean, changedAt: looked.changedAt as string, people, invited, items: items.map((item) => ({ ...item, ...sizeOf(item), removable: item.mine || group.mine })) };
   });
 
   app.delete<OfGroup>('/api/groups/:id', async (request, reply) => {
@@ -308,7 +315,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     const { rows: books } = await db.query(
       `SELECT b.id AS "bookId", b.title, b.collection, b.level, b.base_language AS language,
          b.as_situation OR b.owner_id IS NULL AS situation, b.owner_id IS NULL AS standard,
-         (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS phrases, b.number
+         (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS phrases, ${BOOK_SPOKEN} AS spoken, b.number
        FROM (
          SELECT *, (row_number() OVER (
            PARTITION BY owner_id, copied, collection
@@ -320,13 +327,13 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
       [request.userId, group.id, group.language],
     );
     const { rows: activities } = await db.query(
-      `SELECT a.id AS "activityId", a.title, a.level, a.language, json_array_length(a.exercises) AS exercises
+      `SELECT a.id AS "activityId", a.title, a.level, a.language, a.exercises
        FROM activities a WHERE a.user_id = $1 AND a.language = $3
          AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.activity_id = a.id)
        ORDER BY lower(a.title), a.id`,
       [request.userId, group.id, group.language],
     );
-    return [...books, ...activities];
+    return [...books, ...activities.map((one) => ({ ...one, ...sizeOf(one) }))];
   });
 
   app.post<OfGroup & { Body: { bookId?: string; activityId?: string } }>(

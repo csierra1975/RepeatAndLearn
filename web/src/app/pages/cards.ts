@@ -5,6 +5,7 @@ import { LibraryAsk } from '../library-ask';
 import { LibraryTabs } from '../library-tabs';
 import { Session, errorMessage } from '../api';
 import { CardSummary, Cards } from '../cards-api';
+import { about, fichaTime } from '../estimate';
 import { plain } from '../grammar-api';
 
 const GROUPS = [
@@ -49,7 +50,7 @@ const GROUPS = [
                   <span class="card-text">
                     <strong>{{ card.title }}</strong>
                     <span class="hint" [lang]="card.match ? null : language()">{{ card.match || card.translation }}</span>
-                    <small>{{ card.total }} palabras</small>
+                    <small>{{ card.total }} palabras · {{ time(card) }}</small>
                     @if (card.added) { <span class="in-library">✓ En «Mías»</span> }
                     @else { <button type="button" class="primary" [attr.aria-label]="'Añadir ' + card.title" (click)="add(card)">Añadir</button> }
                   </span>
@@ -60,7 +61,7 @@ const GROUPS = [
                   <span class="card-text">
                     <strong>{{ card.title }}</strong>
                     <span class="hint" [lang]="card.match ? null : language()">{{ card.match || card.translation }}</span>
-                    <small>{{ card.total }} palabras · del market</small>
+                    <small>{{ card.total }} palabras · {{ time(card) }} · del market</small>
                   </span>
                 </a>
                 <button type="button" class="take-out" [attr.aria-label]="'Quitar ' + card.title" (click)="remove(card)"><app-icon [path]="icons.trash" /></button>
@@ -145,5 +146,6 @@ export class CardsPage {
     this.all.update((all) => all?.map((one) => (one.id === id ? { ...one, added } : one)) ?? null);
   }
 
+  protected time = ({ total }: CardSummary) => about(fichaTime(total));
   protected picture = ({ image, thumb }: CardSummary) => `fichas/${image}.svg#svgView(viewBox(${thumb.join(',')}))`;
 }

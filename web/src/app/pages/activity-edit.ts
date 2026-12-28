@@ -2,6 +2,7 @@ import { Component, ElementRef, OnInit, inject, input, signal, viewChild } from 
 import { RouterLink } from '@angular/router';
 import { ACTIVITY_LEVELS, Activities, Activity, ActivityDetails, ActivityExercise, COLORS, typeOf } from '../activities';
 import { errorMessage } from '../api';
+import { about } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { JsonSource } from '../json-source';
 
@@ -34,13 +35,14 @@ import { JsonSource } from '../json-source';
             </form>
           </section>
           <section class="panel stack" aria-labelledby="exercises-title">
-            <div><h2 id="exercises-title">Ejercicios</h2><p class="hint">En el orden en que salen. Lo que cambies aquí se guarda al momento.</p></div>
+            <div><h2 id="exercises-title">Ejercicios</h2><p class="hint">En el orden en que salen. Lo que cambies aquí se guarda al momento.</p>
+              @if (time(one); as time) { <p class="hint">Hacerlos todos: {{ time }}</p> }</div>
             <p role="alert" class="error">{{ listError() }}</p>
             <ol class="exlist editing">
               @for (exercise of one.exercises; track exercise.id; let first = $first; let last = $last) {
                 <li>
                   <b class="num">{{ $index + 1 }}</b><span class="n"><app-icon [path]="kind(exercise.type).icon" /></span>
-                  <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}</small>
+                  <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}@if (exercise.seconds) { · {{ about(exercise.seconds) }} }</small>
                     @if (exercise.problem) { <span class="error">Hay que arreglarlo: {{ exercise.problem }}</span> }</div>
                   <span class="tools">
                     <button type="button" class="tool" [disabled]="first || busy()" [attr.aria-label]="'Subir ' + exercise.title" (click)="move($index, -1)"><app-icon [path]="icons.up" /></button>
@@ -78,6 +80,8 @@ import { JsonSource } from '../json-source';
   `,
 })
 export class ActivityEditPage implements OnInit {
+  protected readonly about = about;
+  protected readonly time = ({ exercises }: Activity) => about(exercises.reduce((sum, { seconds }) => sum + seconds, 0));
   private readonly activities = inject(Activities);
   readonly id = input.required<string>();
   protected readonly icons = ICONS;

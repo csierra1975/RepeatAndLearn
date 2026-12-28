@@ -519,9 +519,9 @@ describe('books', () => {
   it('saves the rhythm of each person', async () => {
     const cookie = await register('rhythm@example.com');
     assert.equal((await call('GET', '/api/me', cookie)).body.rhythm, 'normal');
-    const saved = await call('PATCH', '/api/me', cookie, { rhythm: 'personalizado', think: 3.5, calm: 0.5, rest: 0 });
-    assert.deepEqual([saved.body.think, saved.body.calm, saved.body.rest], [3.5, 0.5, 0]);
-    assert.equal((await call('PATCH', '/api/me', cookie, { calm: 0.1 })).status, 400);
+    const saved = await call('PATCH', '/api/me', cookie, { rhythm: 'personalizado', think: 3.5 });
+    assert.deepEqual([saved.body.rhythm, saved.body.think], ['personalizado', 3.5]);
+    assert.equal((await call('PATCH', '/api/me', cookie, { think: 21 })).status, 400);
   });
 
   it('exports a book that imports back identical', async () => {
@@ -1149,6 +1149,9 @@ describe('books of situations', () => {
     const cookie = await register('situations@example.com');
     const [book] = (await call('GET', '/api/situations', cookie)).body;
     assert.deepEqual([book.standard, book.number, book.title, book.phraseCount], [true, 1, 'En la prueba', 2]);
+    assert.equal(book.spoken, 2.6, 'more letters, more time');
+    const { phrases } = (await call('GET', `/api/books/${book.id}/phrases?page=1`, cookie)).body;
+    assert.deepEqual(phrases.map((phrase: { seconds: number }) => phrase.seconds), [1.2, 1.4]);
     assert.deepEqual((await call('GET', '/api/books', cookie)).body, []);
     const url = `/api/books/${book.id}`;
     const [{ phraseId, text }] = (await call('GET', `${url}/phrases`, cookie)).body.phrases;
@@ -1198,6 +1201,8 @@ describe('aprendizajes with activities, fichas and expressions', () => {
     assert.equal((await patch({ activityIds: [activity], cardIds: [cards[0].id], items: keys })).status, 200);
     const full = (await call('GET', url, cookie)).body;
     assert.deepEqual([full.activities.length, full.fichas[0].learned, full.expressions.length], [1, 0, keys.length]);
+    assert.ok(full.activities[0].total > 0 && full.activities[0].seconds > 0);
+    assert.equal(full.activities[0].exercises, undefined, 'only what is shown is sent');
 
     const day = (ahead: number) => new Date(Date.now() + ahead * 86400000).toISOString().slice(0, 10);
     const study = () => call('GET', `${url}/study?day=${day(0)}`, cookie);
@@ -1421,6 +1426,8 @@ describe('the market', () => {
     assert.equal((await found(ben, '?q=peluqueria&language=en')).length, 1);
     assert.equal((await found(ben, '?q=peluqueria&language=nl')).length, 0);
     assert.deepEqual([book.title, book.author, book.phraseCount, book.ratings, book.copyId], [details.title, 'Ana', 3, 0, null]);
+    assert.equal(book.spoken, 3.1);
+    assert.equal((await call('GET', `/api/books/${bookId}`, ana)).body.spoken, 3.1, 'the same as in the market');
     marketId = book.id;
     assert.doesNotMatch(JSON.stringify((await call('GET', `/api/market/${marketId}`, ben)).body), /market-ana@/);
     assert.equal((await found(ben, '?kind=personalizado')).length, 0);
@@ -1637,6 +1644,24 @@ describe('configuration and moderation', () => {
     assert.match(full.body.message, /máximo es 1/);
     assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50 })).status, 204);
     assert.equal((await call('POST', '/api/books', cookie, newBook(['Dos']))).status, 201);
+  });
+
+  it('lets only the superadministrator change the speeds of the practice, which everybody gets', async () => {
+    const cookie = await register('ritmos@example.com');
+    const usual = { lento: 4, normal: 2.5, rapido: 1.5, 'muy-rapido': 1, ultrarrapido: 0.5, calm: 0.5, rest: 0.5 };
+    const paces = { ...usual, normal: 3.2, rest: 0 };
+    const save = (values: object, who = boss) => call('PUT', '/api/admin/settings', who, { maxBooks: 50, paces: values });
+    assert.deepEqual((await call('GET', '/api/me', cookie)).body.paces, usual);
+    assert.equal((await save(paces, cookie)).status, 404);
+    assert.equal((await save({ ...usual, normal: -1 })).status, 400);
+    assert.equal((await save({ normal: 3 })).status, 400);
+    assert.equal((await save(paces)).status, 204);
+    assert.deepEqual((await call('GET', '/api/me', cookie)).body.paces, paces);
+    assert.deepEqual((await call('GET', '/api/admin/settings', boss)).body.paces, paces);
+    // What does not name them leaves them as they are.
+    assert.equal((await call('PUT', '/api/admin/settings', boss, { maxBooks: 50 })).status, 204);
+    assert.deepEqual((await call('GET', '/api/me', cookie)).body.paces, paces);
+    assert.equal((await save(usual)).status, 204);
   });
 
   it('admits only so many users, until the superadministrator says otherwise', async () => {
@@ -1929,6 +1954,10 @@ describe('activities', () => {
     assert.deepEqual((await call('POST', `${at}/exercises/${first.id}/check`, cookie, { answers: ['Booked'] })).body, { good: 1, total: 1, items: [{ ok: true, answer: 'booked' }] });
     const [listed] = (await call('GET', '/api/activities', cookie)).body;
     assert.deepEqual([listed.ready, listed.problems, listed.done, listed.good, listed.total], [2, 1, 1, 1, 1]);
+    // The one with a problem is not done, so it takes no time.
+    assert.equal(broken.seconds, 0);
+    assert.ok(first.seconds > 0);
+    assert.equal(listed.seconds, first.seconds + last.seconds);
     assert.equal((await call('GET', `${at}/exercises/${first.id}/audio/0`, cookie)).response.body, 'en:I booked a room.');
     assert.equal((await call('GET', `${at}/exercises/${first.id}/audio/1`, cookie)).status, 404);
 
@@ -2308,6 +2337,7 @@ describe('groups', () => {
     })).body.id;
     const offered = (await call('GET', `${at}/available`, bea)).body;
     assert.deepEqual(offered.map((one: { activityId: string }) => one.activityId), [activity]);
+    assert.ok(offered[0].exercises > 0 && offered[0].seconds > 0);
     assert.equal((await call('POST', `${at}/items`, bea, { activityId: french })).status, 400);
     assert.equal((await call('POST', `${at}/items`, bea, { activityId: activity })).status, 204);
     const shared = (await call('GET', `/api/activities/${activity}`, ana)).body;
@@ -2324,7 +2354,9 @@ describe('groups', () => {
     const block = (blocked: boolean) => db.query(`UPDATE users SET blocked_at = ${blocked ? 'now()' : 'NULL'} WHERE email = 'grupo-ana@example.com'`);
     await block(true);
     assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 404);
-    assert.equal((await call('GET', at, bea)).body.items.length, 1);
+    const { items: left } = (await call('GET', at, bea)).body;
+    assert.equal(left.length, 1);
+    assert.ok(left[0].seconds > 0);
     assert.equal((await call('GET', '/api/groups', bea)).body.groups[0].items, 1);
     assert.equal((await call('GET', `/api/books/${bookId}`, ana)).status, 200);
     await block(false);

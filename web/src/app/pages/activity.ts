@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, input, signal, viewChild } from '@
 import { Router, RouterLink } from '@angular/router';
 import { Activities, Activity, ActivityListing, typeOf } from '../activities';
 import { Session, errorMessage } from '../api';
+import { about } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { LibraryAsk } from '../library-ask';
 
@@ -24,6 +25,7 @@ import { LibraryAsk } from '../library-ask';
               <ul class="book-facts">
                 <li>Nivel {{ one.level }}</li>
                 <li>{{ able().length === 1 ? '1 ejercicio' : able().length + ' ejercicios' }}</li>
+                @if (time(); as time) { <li>{{ time }}</li> }
                 <li>{{ session.languageName(one.language) }}</li>
                 @if (one.sharedBy) { <li>De {{ one.sharedBy }}, en un grupo</li> }
               </ul>
@@ -45,7 +47,7 @@ import { LibraryAsk } from '../library-ask';
               @for (exercise of one.exercises; track exercise.id) {
                 <li>
                   <b class="num">{{ $index + 1 }}</b><span class="n"><app-icon [path]="kind(exercise.type).icon" /></span>
-                  <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}</small></div>
+                  <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}@if (exercise.seconds) { · {{ about(exercise.seconds) }} }</small></div>
                   @if (exercise.problem) { <span class="score casi">Por arreglar</span> }
                   @else if (aprendizaje() && exercise.mark; as mark) {
                     <span class="score" [class]="mark.good === mark.total ? 'bien' : mark.good ? 'casi' : 'repetir'">{{ mark.good }} de {{ mark.total }}</span>
@@ -110,6 +112,8 @@ export class ActivityPage implements OnInit {
   protected readonly problem = signal('');
   protected readonly busy = signal(false);
   protected readonly able = computed(() => this.activity()?.exercises.filter(({ problem }) => !problem) ?? []);
+  protected readonly about = about;
+  protected readonly time = computed(() => about(this.able().reduce((sum, { seconds }) => sum + seconds, 0)));
   /** The Biblioteca is opened again in the language of the activity, where it is. */
   protected readonly back = computed(() => this.session.libraryQuery(this.activity()?.language ?? this.session.profile()!.defaultLanguage));
   protected readonly done = computed(() => this.able().filter(({ mark }) => mark).length);

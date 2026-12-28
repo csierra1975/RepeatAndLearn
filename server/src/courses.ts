@@ -4,6 +4,7 @@
 import type { FastifyInstance } from 'fastify';
 import { listBooks } from './books.js';
 import { inLibrary } from './library.js';
+import { activityTime } from './activity-time.js';
 import { cards } from './cards.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
@@ -115,7 +116,7 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
   /** How far each thing chosen has got: exercises of an activity, words of a ficha, expressions known. */
   async function restOf(userId: string, course: { language: string; activityIds: string[]; cardIds: string[]; items: string[] }) {
     const { rows: activities } = await db.query(
-      `SELECT a.id, a.title, a.level, a.color, json_array_length(a.exercises)::int AS total,
+      `SELECT a.id, a.title, a.level, a.color, a.exercises,
          (SELECT count(*)::int FROM activity_marks m WHERE m.activity_id = a.id AND m.user_id = a.user_id) AS done
        FROM activities a WHERE a.id = ANY($1::uuid[]) AND a.user_id = $2 ORDER BY a.level, a.title, a.id`,
       [course.activityIds, userId],
@@ -148,7 +149,11 @@ export function courseRoutes(app: FastifyInstance, db: Db) {
       const item = expressionOf(key);
       return item ? [{ key, kind: item.kind, level: item.level, text: item.text, meaning: item.meaning, learned: learned.has(key) }] : [];
     });
-    return { activities, fichas, expressions };
+    return {
+      activities: activities.map(({ exercises, ...activity }) => ({ ...activity, total: exercises.length, seconds: activityTime(exercises) })),
+      fichas,
+      expressions,
+    };
   }
 
   app.get('/api/courses', async (request) => (await db.query(`${COURSES} ORDER BY c.created_at, c.id`, [request.userId])).rows);

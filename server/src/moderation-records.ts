@@ -10,7 +10,7 @@ const fingerprint = (text: string) => createHash('sha256').update(text).digest('
 export type Action =
   | 'block' | 'unblock' | 'admin-on' | 'admin-off'
   | 'book-hidden' | 'book-shown' | 'book-kept' | 'activity-hidden' | 'activity-shown' | 'activity-kept' | 'review-hidden' | 'review-shown' | 'review-kept'
-  | 'filter-on' | 'filter-off' | 'assistants-on' | 'assistants-off' | 'max-books' | 'max-users' | 'new-account-days' | 'quotas' | 'user-quotas';
+  | 'filter-on' | 'filter-off' | 'assistants-on' | 'assistants-off' | 'max-books' | 'max-users' | 'new-account-days' | 'quotas' | 'user-quotas' | 'paces';
 
 /** Adds a line to the history of the administration. */
 export async function record(db: Db | Tx, actorId: string, action: Action, about: { userId?: string; detail?: string } = {}) {

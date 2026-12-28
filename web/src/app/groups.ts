@@ -71,6 +71,10 @@ export interface Shareable {
   standard: boolean | null;
   phrases: number | null;
   exercises: number | null;
+  /** About how long an activity takes. */
+  seconds?: number;
+  /** Seconds it takes to say once each phrase of a list. */
+  spoken?: number | null;
 }
 
 export interface SharedItem extends Shareable {

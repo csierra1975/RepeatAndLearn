@@ -5,6 +5,7 @@ import { Book, Books, CourseDetail, Courses, Session, errorMessage } from '../ap
 import { BookTranslate } from '../book-translate';
 import { bookName, levelName } from '../book-name';
 import { CardSummary, Cards } from '../cards-api';
+import { about, bookTime, fichaTime } from '../estimate';
 import { Expression, Grammar, Target } from '../grammar-api';
 import { KIND_NAMES, above } from '../levels';
 
@@ -178,13 +179,13 @@ export class CourseAddPage implements OnInit {
           .filter((activity) => activity.language === course.language)
           .map((activity) => ({
             id: activity.id, title: activity.title, level: activity.level, chosen: chosen.has(activity.id),
-            detail: `${activity.level} · ${activity.ready} ejercicios`,
+            detail: `${activity.level} · ${activity.ready} ejercicios · ${about(activity.seconds)}`,
           }));
       }
       case 'fichas': {
         const chosen = new Set(course.cardIds);
         return this.fichas().map((card) => ({
-          id: card.id, title: card.title, level: null, chosen: chosen.has(card.id), detail: `${card.total} palabras`,
+          id: card.id, title: card.title, level: null, chosen: chosen.has(card.id), detail: `${card.total} palabras · ${about(fichaTime(card.total))}`,
         }));
       }
       default:
@@ -194,7 +195,7 @@ export class CourseAddPage implements OnInit {
           const partly = written < book.phraseCount ? ` · ${written} en ${this.session.languageName(lang).toLowerCase()}` : '';
           return {
             id: book.id, title: bookName(book), level: book.level, chosen: books.has(book.id),
-            detail: `${book.closed ? levelName(book.level) : 'borrador'} · ${book.phraseCount} frases${book.standard ? '' : partly}`,
+            detail: `${book.closed ? levelName(book.level) : 'borrador'} · ${book.phraseCount} frases${book.standard ? '' : partly}${book.phraseCount ? ` · ${about(bookTime(book, lang, this.session.pauses()))}` : ''}`,
             draft: !book.closed,
             untranslated: book.closed && !book.standard && !written ? book : undefined,
           };

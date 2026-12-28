@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
 import type { Target } from './grammar-api';
 import { Look, applyLook } from './look';
+import { pausesOf } from './rhythm';
 import type { PdfStyle } from './pdf/styles';
 import type { QuotaKind } from './quotas';
 
@@ -16,14 +17,15 @@ export interface RhythmSettings {
   rhythm: Rhythm;
   /** Listen to the person and mark what they say. */
   correction: boolean;
-  /** Seconds used by the custom rhythm. */
+  /** Seconds to think, in the custom rhythm. */
   think: number;
-  calm: number;
-  rest: number;
 }
+/** Seconds to think at each speed, and of the silences there are at every speed: before the answer and between phrases. */
+export type Paces = Record<Exclude<Rhythm, 'personalizado'> | 'calm' | 'rest', number>;
 export interface Profile extends RhythmSettings, Look {
   id: string;
   email: string;
+  paces: Paces;
   /** The name others see in the market; null until the person gives one. */
   publicName: string | null;
   /** The look of the PDF documents they export. */
@@ -68,7 +70,7 @@ export interface Course {
 }
 export interface CourseDetail extends Course {
   books: Book[];
-  activities: { id: string; title: string; level: string; color: string; total: number; done: number }[];
+  activities: { id: string; title: string; level: string; color: string; total: number; done: number; seconds: number }[];
   fichas: { id: string; title: string; total: number; learned: number }[];
   expressions: { key: string; kind: string; level: string; text: string; meaning: string; learned: boolean }[];
 }
@@ -99,6 +101,8 @@ export interface Book {
   baseLanguage: string;
   phrasesPerPage: number;
   phraseCount: number;
+  /** Seconds it takes to say each of them once. */
+  spoken: number;
   /** Phrases to review today. */
   due: number;
   languages: Record<string, number>;
@@ -128,6 +132,8 @@ export interface Phrase {
   id: string;
   position: number;
   text: Record<string, string>;
+  /** About how long it takes to say it. */
+  seconds: number;
   automatic: string[];
   /** The phrase's own number, whatever book it is in. */
   phraseId: string;
@@ -395,6 +401,11 @@ export class Session {
     this.profile.set(null);
   }
 
+  /** Seconds of pause for each phrase at the speed the person practises. */
+  readonly pauses = computed(() => pausesOf(this.profile()!));
+  /** The same where each one goes at their own pace: those of the normal speed. */
+  readonly ownPauses = computed(() => pausesOf({ ...this.profile()!, rhythm: 'normal' }));
+
   /** The language being learned, also while practising the other way round. */
   readonly studiedCode = computed(() => {
     const { speakLanguage, learnLanguage, baseLanguage } = this.profile()!;
@@ -575,6 +586,8 @@ export interface MarketBook {
   level: Level;
   baseLanguage: string;
   phraseCount: number;
+  /** Seconds it takes to say each of them once. */
+  spoken: number;
   languages: Record<string, number>;
   updatedAt: string;
   author: string;
@@ -719,6 +732,7 @@ export interface Settings {
   newAccountDays: number;
   /** Whether people can connect AI assistants. */
   assistants: boolean;
+  paces: Paces;
 }
 
 /** A line of the history of the administration. */

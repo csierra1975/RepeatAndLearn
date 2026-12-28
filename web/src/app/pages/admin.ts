@@ -2,10 +2,11 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AccountTabs } from '../account-tabs';
-import { AdminAction, AdminBook, AdminUser, Administration, Market, OwnQuotas, PhraseFilter, Session, Settings, errorMessage } from '../api';
+import { AdminAction, AdminBook, AdminUser, Administration, Market, OwnQuotas, Paces, PhraseFilter, Session, Settings, errorMessage } from '../api';
 import { DevNoticeList } from '../dev-notices';
 import { HIGHEST_QUOTA, QUOTA_KINDS, QuotaKind } from '../quotas';
 import { Reports } from '../reports';
+import { RHYTHMS } from '../rhythm';
 
 const TABS = [
   { id: 'usuarios', name: 'Usuarios' },
@@ -37,6 +38,7 @@ const ACTIONS: Record<string, string> = {
   'assistants-on': 'Permitió conectar asistentes de IA',
   'assistants-off': 'Dejó de permitir los asistentes de IA',
   'max-books': 'Cambió el máximo de listas por persona',
+  paces: 'Cambió las velocidades de la práctica',
   'new-account-days': 'Cambió los días de espera de las cuentas nuevas',
   'max-users': 'Cambió el máximo de usuarios',
   quotas: 'Cambió lo que puede crear cada persona',
@@ -125,6 +127,28 @@ const ACTIONS: Record<string, string> = {
               <p class="hint">Con 0 no hay espera. Con uno o más días, crear otra cuenta para saltarse un bloqueo cuesta más.</p>
               <button class="primary start" [disabled]="busy()">Guardar</button>
               <p role="status">{{ saved() ? 'Guardado.' : '' }}</p>
+            </form>
+          }
+        </section>
+        <section class="panel stack" aria-labelledby="paces-title">
+          <h2 id="paces-title">Velocidad al practicar</h2>
+          @if (settings(); as current) {
+            <form class="stack" (submit)="savePaces($event, current)">
+              @for (group of paces; track group.name) {
+                <fieldset class="stack">
+                  <legend>{{ group.name }}</legend>
+                  @for (pace of group.fields; track pace.id) {
+                    <label class="field">
+                      <span>{{ pace.name }}</span>
+                      <input [name]="pace.id" type="number" inputmode="decimal" min="0" max="20" step="0.1" required
+                        [value]="current.paces[pace.id]" (input)="savedPaces.set(false)" />
+                    </label>
+                  }
+                </fieldset>
+              }
+              <p class="hint">Valen para todas las personas, al practicar y en el tiempo aproximado de cada lista. A quien tenga la app abierta le llegan la próxima vez que la abra. En «Personalizado», los segundos para pensar los elige cada persona.</p>
+              <button class="primary start" [disabled]="busy()">Guardar</button>
+              <p role="status">{{ savedPaces() ? 'Guardado.' : '' }}</p>
             </form>
           }
         </section>
@@ -277,6 +301,11 @@ export class AdminPage {
   protected readonly filter = signal<PhraseFilter | null>(null);
   protected readonly history = signal<AdminAction[]>([]);
   protected readonly settings = signal<Settings | null>(null);
+  protected readonly savedPaces = signal(false);
+  protected readonly paces: { name: string; fields: { id: keyof Paces; name: string }[] }[] = [
+    { name: 'Segundos para pensar', fields: RHYTHMS.flatMap(({ id, name }) => (id === 'personalizado' ? [] : [{ id, name }])) },
+    { name: 'Segundos de silencio, a cualquier velocidad', fields: [{ id: 'calm', name: 'Antes de la respuesta' }, { id: 'rest', name: 'Entre una frase y la siguiente' }] },
+  ];
   protected readonly userCount = signal(0);
   /** The box of the form, before it is saved. */
   protected readonly limitUsers = signal(true);
@@ -325,6 +354,7 @@ export class AdminPage {
       this.busy.set(false);
       this.error.set('');
       this.saved.set(false);
+      this.savedPaces.set(false);
       try {
         const [filter, { userCount, ...settings }] = await Promise.all([this.admin.phraseFilter(), this.admin.settings()]);
         this.filter.set(filter);
@@ -423,6 +453,7 @@ export class AdminPage {
       maxBooks: Number(data.get('max')),
       newAccountDays: Number(data.get('days')),
       assistants: current.assistants,
+      paces: current.paces,
     };
     this.busy.set(true);
     this.error.set('');
@@ -430,6 +461,24 @@ export class AdminPage {
       await this.admin.saveSettings(settings);
       this.settings.set(settings);
       this.saved.set(true);
+    } catch (error) {
+      this.error.set(errorMessage(error));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async savePaces(event: Event, current: Settings) {
+    event.preventDefault();
+    const data = new FormData(event.target as HTMLFormElement);
+    const paces = Object.fromEntries(this.paces.flatMap(({ fields }) => fields).map(({ id }) => [id, Number(data.get(id))])) as Paces;
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await this.admin.saveSettings({ ...current, paces });
+      this.settings.set({ ...current, paces });
+      this.session.profile.update((profile) => profile && { ...profile, paces });
+      this.savedPaces.set(true);
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {
