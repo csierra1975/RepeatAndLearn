@@ -59,6 +59,28 @@ describe('the main flows', { concurrency: 1 }, () => {
     await page.waitForURL((where) => where.pathname === '/');
   });
 
+  it('shows the ways of using the application until they are closed, each with its steps', async () => {
+    const { page } = app;
+    const help = page.locator('app-help', { hasText: '¿Qué puedes hacer?' });
+    await help.getByRole('link', { name: 'Crear un aprendizaje' }).click();
+    await page.waitForURL('**/como-funciona/aprendizaje');
+    await page.getByRole('heading', { name: 'Añade cosas' }).waitFor();
+    await page.locator('a.guide-go').click();
+    await page.waitForURL('**/aprendizajes/nuevo');
+    for (const [way, address] of [['Practicar ya', '/libros'], ['Usar tus propias frases', '/libros/nuevo'], ['Aprender en grupo', '/grupos']] as const) {
+      await page.goto(`${url}/como-funciona`);
+      await page.getByRole('link', { name: way }).click();
+      await page.getByRole('heading', { name: way, level: 1 }).waitFor();
+      await page.locator('a.guide-go').click();
+      await page.waitForURL((where) => where.pathname === address);
+    }
+    await page.goto(url);
+    await help.getByRole('button', { name: 'Entendido' }).click();
+    await page.reload();
+    await help.waitFor();
+    assert.equal(await help.locator('.guide-map').isVisible(), false);
+  });
+
   it('writes a list of phrases and leaves it ready to practise', async () => {
     const { page } = app;
     await page.goto(`${url}/libros/nuevo`);

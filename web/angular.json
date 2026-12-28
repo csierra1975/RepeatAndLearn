@@ -34,6 +34,7 @@
               "src/grammar.css",
               "src/cards.css",
               "src/groups.css",
+              "src/guide.css",
               "src/activities.css"
             ]
           },

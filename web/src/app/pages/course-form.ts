@@ -1,8 +1,8 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Courses, LEVELS, Level, Session, errorMessage } from '../api';
-import { CourseHelp } from '../course-help';
 import { levelName } from '../book-name';
+import { GuideStrip } from '../guide-strip';
 import { injectQuotas } from '../quotas';
 
 type Missing = 'language' | 'title';
@@ -15,12 +15,12 @@ const MISSING: Record<Missing, { text: string; control: string }> = {
 
 /** Creates an aprendizaje, or changes the title and level of the one in the address. What goes in it is added inside. */
 @Component({
-  imports: [CourseHelp, RouterLink],
+  imports: [GuideStrip, RouterLink],
   template: `
     <div class="page narrow-page">
       <a class="button go-back" [routerLink]="id() ? ['/aprendizajes', id()] : ['/']">Volver</a>
       <h1>{{ id() ? 'Cambiar el aprendizaje' : 'Nuevo aprendizaje' }}</h1>
-      <app-course-help />
+      @if (!id()) { <app-guide-strip /> }
       @if (!id() && quotas.full('courses'); as full) { <p class="callout">{{ full }}</p> }
       @else if (id() || quotas.room('courses')) {
       <form class="stack" novalidate (submit)="save($event)">
