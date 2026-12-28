@@ -41,6 +41,13 @@ export interface GroupSummary {
   mine: boolean;
   people: number;
   items: number;
+  /** Something has changed since the person last looked. */
+  changes: boolean;
+}
+
+export interface GroupNews {
+  groups: { id: string; name: string }[];
+  invites: number;
 }
 
 export interface Invitation {
@@ -71,6 +78,7 @@ export interface SharedItem extends Shareable {
   by: string;
   mine: boolean;
   removable: boolean;
+  isNew: boolean;
 }
 
 export interface Group {
@@ -79,7 +87,8 @@ export interface Group {
   kind: GroupKind;
   language: string;
   mine: boolean;
-  people: { id: string; name: string; owner: boolean; me: boolean }[];
+  changes: boolean;
+  people: { id: string; name: string; owner: boolean; me: boolean; isNew: boolean }[];
   invited: string[];
   items: SharedItem[];
 }
@@ -90,6 +99,8 @@ export class Groups {
   private readonly of = (id: string, ...rest: string[]) => ['/api/groups', ...[id, ...rest].map(encodeURIComponent)].join('/');
 
   list = () => firstValueFrom(this.http.get<{ groups: GroupSummary[]; invites: Invitation[] }>('/api/groups'));
+  news = () => firstValueFrom(this.http.get<GroupNews>('/api/groups/news'));
+  seen = (id: string) => firstValueFrom(this.http.post(this.of(id, 'seen'), {}));
   get = (id: string) => firstValueFrom(this.http.get<Group>(this.of(id)));
   create = (group: { name: string; language: string }) => firstValueFrom(this.http.post<{ id: string }>('/api/groups', group));
   remove = (id: string) => firstValueFrom(this.http.delete(this.of(id)));

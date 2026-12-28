@@ -603,7 +603,9 @@ CREATE TABLE groups (
   -- Only the normal ones can be created for now.
   kind text NOT NULL CHECK (kind IN ('normal', 'teaching', 'ranking')),
   language text NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  -- When something was last shared or taken out, or somebody joined or left.
+  changed_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX groups_owner ON groups (owner_id);
 
@@ -612,6 +614,8 @@ CREATE TABLE group_members (
   group_id uuid NOT NULL REFERENCES groups ON DELETE CASCADE,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   joined_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  -- When this person last looked at it.
+  seen_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   PRIMARY KEY (group_id, user_id)
 );
 CREATE INDEX group_members_user ON group_members (user_id);

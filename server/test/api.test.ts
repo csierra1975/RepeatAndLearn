@@ -2251,6 +2251,18 @@ describe('groups', () => {
     await block(false);
     assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 200);
 
+    // Each one is told what has changed since they looked, and not of what they did themselves.
+    const news = async (cookie: string) => (await call('GET', '/api/groups/news', cookie)).body;
+    assert.deepEqual((await news(ana)).groups.map((group: { name: string }) => group.name), ['Viajar']);
+    assert.equal((await news(bea)).groups.length, 0);
+    assert.equal((await call('GET', '/api/groups', ana)).body.groups[0].changes, true);
+    const fresh = (await call('GET', at, ana)).body;
+    assert.deepEqual(fresh.items.map((item: { isNew: boolean }) => item.isNew), [true, false]);
+    assert.equal((await call('POST', `${at}/seen`, eva)).status, 404);
+    assert.equal((await call('POST', `${at}/seen`, ana)).status, 204);
+    assert.equal((await news(ana)).groups.length, 0);
+    assert.equal((await call('GET', at, ana)).body.items[0].isNew, false);
+
     // Whoever made the group can take anything out; another person only their own.
     const items = (await call('GET', at, bea)).body.items;
     const list = items.find((item: { bookId: string | null }) => item.bookId === bookId);
@@ -2269,6 +2281,7 @@ describe('groups', () => {
     assert.equal((await call('GET', `/api/activities/${activity}`, bea)).status, 200);
     assert.deepEqual((await call('GET', at, ana)).body.items.map((item: { bookId: string }) => item.bookId), [bookId]);
 
+    assert.equal((await call('GET', '/api/groups', ana)).body.groups[0].changes, true, 'somebody left');
     assert.equal((await call('DELETE', at, ana)).status, 204);
     assert.deepEqual((await call('GET', '/api/groups', ana)).body, { groups: [], invites: [] });
     assert.equal((await call('GET', '/api/groups')).status, 401);
