@@ -6,11 +6,12 @@ import { BookMarket } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
+import { PdfExport } from '../pdf-export';
 import { Progress } from '../progress';
 
 /** After choosing a book: what to do with it. Each way of practising has its own screen and statistics. */
 @Component({
-  imports: [BookDelete, BookMarket, Icon, LanguagePair, RouterLink],
+  imports: [BookDelete, BookMarket, Icon, LanguagePair, PdfExport, RouterLink],
   template: `
     <div class="page book-page">
       @if (session.course(); as course) {
@@ -57,7 +58,7 @@ import { Progress } from '../progress';
               @if (current.standard || current.copied) { <app-icon [path]="icons.translations" />Ver frases }
               @else { <app-icon [path]="icons.edit" /><span>Editar<span class="long"> frases</span></span> }
             </a>
-            @if (!current.copied) { <a class="button" [routerLink]="['/pdf/frases', current.id]" [queryParams]="query()"><app-icon [path]="icons.download" />Exportar PDF</a> }
+            @if (!current.copied) { <app-pdf-export [book]="current" [query]="query()" /> }
             @if (current.copied && current.published) { <a class="button" [routerLink]="['/market', current.marketId]"><app-icon [path]="icons.market" />Reseñas</a> }
             @if (!current.standard && !current.shared) { <app-book-delete [book]="current" /> }
           </footer>
