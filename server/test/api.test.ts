@@ -1967,8 +1967,32 @@ describe('study guide', () => {
     assert.equal((await call('PUT', url, other, plan)).status, 404);
     assert.equal((await call('DELETE', url, other)).status, 404);
 
+    // What is practised from the day it starts goes to its tasks.
+    const today = new Date().toISOString().slice(0, 10);
+    const now = { starts: today, ends: today, tasks: [{ ...task, day: today }, { ...task, day: today, from: 50, to: 100 }] };
+    assert.equal(await save(now), 200);
+    assert.deepEqual((await call('GET', '/api/plans', cookie)).body.courses, [{ id: course, title: 'Con guía' }]);
+    const states = async () =>
+      (await call('GET', `${url}/progress?day=${today}`, cookie)).body.progress.tasks.map((one: { state: string }) => one.state);
+    assert.deepEqual(await states(), ['hoy', 'hoy']);
+    await db.query("INSERT INTO card_passes (user_id, card, lang) SELECT user_id, $2, 'en' FROM courses WHERE id = $1", [course, card]);
+    assert.deepEqual(await states(), ['a-tiempo', 'a-tiempo']);
+    assert.equal((await call('GET', `${url}/progress`, other)).status, 404);
+
+    // A list counts page by page, listened or repeated.
+    const [book] = (await call('GET', '/api/situations', cookie)).body;
+    await call('PUT', `/api/library/situations/${book.id}`, cookie);
+    assert.equal((await call('PATCH', `/api/courses/${course}`, cookie, { bookIds: [book.id] })).status, 200);
+    assert.equal(await save({ starts: today, ends: today, tasks: [{ ...task, day: today, kind: 'book', item: book.id, to: 100 }] }), 200);
+    await db.query(
+      `INSERT INTO page_listens (user_id, book_id, page, signature, speak, learn) SELECT user_id, $2, 1, '', 'es', 'en' FROM courses WHERE id = $1`,
+      [course, book.id],
+    );
+    const [listened] = (await call('GET', `${url}/progress?day=${today}`, cookie)).body.progress.tasks;
+    assert.ok(listened.done > 0, JSON.stringify(listened));
+
     // What is taken out of the aprendizaje is no longer in its guide.
-    await call('PATCH', `/api/courses/${course}`, cookie, { cardIds: [] });
+    await call('PATCH', `/api/courses/${course}`, cookie, { cardIds: [], bookIds: [] });
     assert.deepEqual((await call('GET', url, cookie)).body.plan.tasks, []);
     assert.equal((await call('DELETE', url, cookie)).status, 204);
     assert.deepEqual((await call('GET', url, cookie)).body, { plan: null });
