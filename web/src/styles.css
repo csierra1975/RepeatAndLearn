@@ -916,7 +916,7 @@ app-pagination { display: block; container-type: inline-size; }
 .in-library { font-weight: 700; color: var(--good); }
 
 /* The dictionary: a button always at hand and the window it opens over any page. */
-.dic-open { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-left: 8px; padding: 0 18px; border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.dic-open { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-left: 8px; padding: 0 18px; border-radius: 14px; background: var(--card); font-weight: 700; }
 .topbar { display: none; }
 dialog.dic { width: min(680px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 96px); margin: 64px auto auto; padding: 0; overflow: hidden; border-radius: 24px; background: var(--card); color: var(--ink); text-align: left; }
 dialog.dic[open] { display: flex; flex-direction: column; }
