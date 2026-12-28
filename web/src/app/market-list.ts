@@ -2,7 +2,7 @@ import { Component, DestroyRef, effect, inject, input, signal, untracked } from 
 import { RouterLink } from '@angular/router';
 import { LEVELS, Market, MarketBook, MarketSort, Session, errorMessage } from './api';
 import { levelName } from './book-name';
-import { about, phrasesIn, phrasesTime } from './estimate';
+import { about, bookTime } from './estimate';
 import { Stars, oneDecimal } from './stars';
 
 /** The books other people have published, to search and choose. */
@@ -58,7 +58,7 @@ import { Stars, oneDecimal } from './stars';
   `,
 })
 export class MarketList {
-  protected readonly time = (book: MarketBook) => about(phrasesTime(phrasesIn(book, this.language()), book.level));
+  protected readonly time = (book: MarketBook) => about(bookTime(book, this.language()));
   /** Lists of phrases, or situations people made. */
   readonly kind = input.required<'personalizado' | 'situacion'>();
   protected readonly session = inject(Session);

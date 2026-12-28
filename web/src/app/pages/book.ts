@@ -7,7 +7,7 @@ import { BookDelete } from '../book-delete';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { BookTranslate } from '../book-translate';
-import { about, phrasesIn, phrasesTime } from '../estimate';
+import { about, bookTime } from '../estimate';
 import { Pagination } from '../pagination';
 import { PhraseAdder } from '../phrase-adder';
 import { Draft, TranslationField } from '../translation-fields';
@@ -299,7 +299,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
   `,
 })
 export class BookPage implements OnInit {
-  protected readonly time = (book: Book) => about(phrasesTime(phrasesIn(book, this.session.libraryLanguage(this.idioma())), book.level));
+  protected readonly time = (book: Book) => about(bookTime(book, this.session.libraryLanguage(this.idioma())));
   protected readonly maxPhrase = MAX_PHRASE;
   protected readonly session = inject(Session);
   private readonly books = inject(Books);

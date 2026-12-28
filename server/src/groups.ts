@@ -10,6 +10,7 @@ import { LANGUAGES, cleanText } from './format.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
 import type { PhraseFilter } from './phrase-filter.js';
+import { BOOK_SECONDS } from './phrase-time.js';
 import { oneAtATime } from './quota.js';
 import { checkedText } from './text.js';
 
@@ -21,7 +22,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** What is told of the exercises of an activity, instead of sending them: how many and about how long. */
 const sizeOf = ({ exercises }: { exercises?: Kept[] | null }) =>
-  exercises ? { exercises: exercises.length, seconds: activityTime(exercises) } : { exercises: null, seconds: null };
+  exercises ? { exercises: exercises.length, seconds: activityTime(exercises) } : {};
 
 /** How a person is called in a group: by their nick, never by their email. */
 const NAME = (user: string) => `coalesce(${user}.public_name, 'Sin nick')`;
@@ -195,7 +196,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
          coalesce(a.level, b.level) AS level, coalesce(a.language, b.base_language) AS language,
          b.as_situation OR b.owner_id IS NULL AS situation, b.owner_id IS NULL AS standard,
          (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS phrases,
-         a.exercises,
+         CASE WHEN b.id IS NOT NULL THEN ${BOOK_SECONDS} END AS seconds, a.exercises,
          CASE WHEN b.owner_id IS NOT NULL THEN (
            SELECT count(*)::int + 1 FROM books o WHERE o.owner_id = b.owner_id AND o.copied = b.copied AND o.collection = b.collection
              AND (NOT o.closed, array_position(ARRAY['principiante', 'medio', 'avanzado'], o.level), o.created_at, o.id)
@@ -314,7 +315,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     const { rows: books } = await db.query(
       `SELECT b.id AS "bookId", b.title, b.collection, b.level, b.base_language AS language,
          b.as_situation OR b.owner_id IS NULL AS situation, b.owner_id IS NULL AS standard,
-         (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS phrases, b.number
+         (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS phrases, ${BOOK_SECONDS} AS seconds, b.number
        FROM (
          SELECT *, (row_number() OVER (
            PARTITION BY owner_id, copied, collection

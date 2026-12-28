@@ -7,6 +7,7 @@ import { UUID, listBooks, needRoom, ownBook } from './books.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
 import { LANGUAGE_PATTERN, LEVELS, cleanText } from './format.js';
+import { MARKET_SECONDS } from './phrase-time.js';
 import { checkedText, nickProblem } from './text.js';
 import { limiter } from './limits.js';
 import type { Mailer } from './mail.js';
@@ -186,7 +187,7 @@ const plain = (sql: string) => `translate(lower(${sql}), 'áàâäéèêëíìî
 /** What is shown of a published book; $1 is the person looking. */
 const LISTING = `
   SELECT m.id, m.title, m.description, m.kind, m.level, m.base_language AS "baseLanguage", m.phrase_count AS "phraseCount",
-    m.languages, m.updated_at AS "updatedAt", a.public_name AS author, m.author_id = $1 AS own, c.id AS "copyId",
+    ${MARKET_SECONDS} AS seconds, m.languages, m.updated_at AS "updatedAt", a.public_name AS author, m.author_id = $1 AS own, c.id AS "copyId",
     r.average, r.ratings
   FROM market_books m
   JOIN users a ON a.id = m.author_id

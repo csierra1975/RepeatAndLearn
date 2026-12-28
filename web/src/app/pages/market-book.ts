@@ -3,7 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { KINDS, Market, MarketDetail, MarketReview, ReviewSort, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
-import { about, phrasesIn, phrasesTime } from '../estimate';
+import { about, bookTime } from '../estimate';
 import { LibraryAsk } from '../library-ask';
 import { STAR, Stars, oneDecimal } from '../stars';
 
@@ -156,7 +156,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
   `,
 })
 export class MarketBookPage implements OnInit {
-  protected readonly time = (book: MarketDetail) => about(phrasesTime(phrasesIn(book, this.session.libraryLanguage(this.idioma())), book.level));
+  protected readonly time = (book: MarketDetail) => about(bookTime(book, this.session.libraryLanguage(this.idioma())));
   protected readonly session = inject(Session);
   protected readonly router = inject(Router);
   private readonly market = inject(Market);

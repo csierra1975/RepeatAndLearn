@@ -2,7 +2,7 @@ import { Component, ElementRef, OnInit, computed, effect, inject, input, signal,
 import { Router, RouterLink } from '@angular/router';
 import { Book, CourseDetail, Courses, Session, StudyCard, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
-import { about, fichaTime, flashcardsTime, phrasesIn, phrasesTime } from '../estimate';
+import { about, bookTime, fichaTime, flashcardsTime } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
 import { KIND_NAMES } from '../levels';
@@ -77,7 +77,7 @@ import { TodayReview } from '../today-review';
                   <a class="progress-card mini" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
                     <strong>{{ name(book) }}</strong>
                     <span>{{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ levelName(book.level) }}</span>
-                    <span>{{ about(phrasesTime(phrasesIn(book, current.language), book.level)) }}</span>
+                    <span>{{ about(bookTime(book, current.language)) }}</span>
                     @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
                       <span>{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}</span>
                     }
@@ -215,8 +215,7 @@ import { TodayReview } from '../today-review';
 })
 export class CoursePage implements OnInit {
   protected readonly about = about;
-  protected readonly phrasesIn = phrasesIn;
-  protected readonly phrasesTime = phrasesTime;
+  protected readonly bookTime = bookTime;
   protected readonly fichaTime = fichaTime;
   protected readonly flashcardsTime = flashcardsTime;
   protected readonly session = inject(Session);

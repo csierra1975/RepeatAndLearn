@@ -5,7 +5,7 @@ import { Book, Books, CourseDetail, Courses, Session, errorMessage } from '../ap
 import { BookTranslate } from '../book-translate';
 import { bookName, levelName } from '../book-name';
 import { CardSummary, Cards } from '../cards-api';
-import { about, fichaTime, phrasesIn, phrasesTime } from '../estimate';
+import { about, bookTime, fichaTime } from '../estimate';
 import { Expression, Grammar, Target } from '../grammar-api';
 import { KIND_NAMES, above } from '../levels';
 
@@ -195,7 +195,7 @@ export class CourseAddPage implements OnInit {
           const partly = written < book.phraseCount ? ` · ${written} en ${this.session.languageName(lang).toLowerCase()}` : '';
           return {
             id: book.id, title: bookName(book), level: book.level, chosen: books.has(book.id),
-            detail: `${book.closed ? levelName(book.level) : 'borrador'} · ${book.phraseCount} frases${book.standard ? '' : partly}${book.phraseCount ? ` · ${about(phrasesTime(phrasesIn(book, lang), book.level))}` : ''}`,
+            detail: `${book.closed ? levelName(book.level) : 'borrador'} · ${book.phraseCount} frases${book.standard ? '' : partly}${book.phraseCount ? ` · ${about(bookTime(book, lang))}` : ''}`,
             draft: !book.closed,
             untranslated: book.closed && !book.standard && !written ? book : undefined,
           };

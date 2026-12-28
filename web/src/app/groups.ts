@@ -71,8 +71,8 @@ export interface Shareable {
   standard: boolean | null;
   phrases: number | null;
   exercises: number | null;
-  /** About how long an activity takes; null for the phrases. */
-  seconds: number | null;
+  /** About how long it takes. */
+  seconds: number;
 }
 
 export interface SharedItem extends Shareable {

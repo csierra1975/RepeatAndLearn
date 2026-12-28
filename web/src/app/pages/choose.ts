@@ -4,7 +4,7 @@ import { Book, Books, Courses, Session, errorMessage } from '../api';
 import { BookDelete } from '../book-delete';
 import { BookMarket } from '../book-market';
 import { bookName, levelName } from '../book-name';
-import { about, linesTime, phrasesIn, phrasesTime } from '../estimate';
+import { about, bookTime, linesTime, phrasesIn, phraseTime } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
 import { PdfExport } from '../pdf-export';
@@ -91,7 +91,7 @@ export class ChoosePage implements OnInit {
     return list.charAt(0).toUpperCase() + list.slice(1);
   });
   private readonly progress = inject(Progress);
-  /** How many variations and lines of dialogue it has: only some books have them written. */
+  /** Seconds its variations and its dialogues take: only some books have them written. */
   private readonly varied = signal(0);
   private readonly spoken = signal(0);
   /** Those there are to practise in the language being learned. */
@@ -99,31 +99,36 @@ export class ChoosePage implements OnInit {
     const book = this.book();
     return book ? phrasesIn(book, this.session.studiedCode()) : 0;
   });
+  private readonly seconds = computed(() => {
+    const book = this.book();
+    return book ? bookTime(book, this.session.studiedCode()) : 0;
+  });
   /** Of one page, when there are several. */
   protected readonly pageTime = computed(() => {
     const size = this.book()?.phrasesPerPage ?? 0;
-    return this.phrases() > size ? about(phrasesTime(size, this.book()?.level)) : '';
+    const all = this.phrases();
+    return all > size ? about((this.seconds() * size) / all) : '';
   });
   /** Only the ways of practising this book has. */
   protected readonly modes = computed(() => {
     const learning = this.session.languageName(this.session.profile()!.learnLanguage).toLowerCase();
-    const all = about(phrasesTime(this.phrases(), this.book()?.level));
+    const all = about(this.seconds());
     const link = (...rest: string[]) => ['/libros', this.id(), ...rest];
     return [
       { name: 'Repetir', what: 'Oyes la frase, la dices tú y comparas.', icon: ICONS.voice, link: link(), time: all },
       { name: 'Oído', what: `La oyes en ${learning}, sin texto, y compruebas si la entiendes.`, icon: ICONS.listen, link: link('oido'), time: all },
       ...(this.varied()
-        ? [{ name: 'Variaciones', what: 'Cambias una parte de la frase para construir otras.', icon: ICONS.random, link: link('variaciones'), time: about(phrasesTime(this.varied(), this.book()?.level)) }]
+        ? [{ name: 'Variaciones', what: 'Cambias una parte de la frase para construir otras.', icon: ICONS.random, link: link('variaciones'), time: about(this.varied()) }]
         : []),
       ...(this.spoken()
-        ? [{ name: 'Conversación', what: 'Un diálogo: la app dice un papel y tú el otro.', icon: ICONS.talk, link: link('conversacion'), time: about(linesTime(this.spoken(), this.book()?.level ?? 'medio')) }]
+        ? [{ name: 'Conversación', what: 'Un diálogo: la app dice un papel y tú el otro.', icon: ICONS.talk, link: link('conversacion'), time: about(this.spoken()) }]
         : []),
     ];
   });
   private async look() {
     const [variations, dialogues] = await Promise.all([this.progress.variations(this.id()), this.progress.conversations(this.id())]);
-    this.varied.set(variations.reduce((sum, { variants }) => sum + variants.length, 0));
-    this.spoken.set(dialogues.reduce((sum, { lines }) => sum + lines.length, 0));
+    this.varied.set(variations.reduce((sum, { variants }) => sum + variants.reduce((all, { source }) => all + phraseTime(source), 0), 0));
+    this.spoken.set(linesTime(dialogues.flatMap(({ lines }) => lines)));
   }
 
   protected query() {

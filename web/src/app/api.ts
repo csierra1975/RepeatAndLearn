@@ -99,6 +99,8 @@ export interface Book {
   baseLanguage: string;
   phrasesPerPage: number;
   phraseCount: number;
+  /** About how long it takes to practise them all. */
+  seconds: number;
   /** Phrases to review today. */
   due: number;
   languages: Record<string, number>;
@@ -575,6 +577,8 @@ export interface MarketBook {
   level: Level;
   baseLanguage: string;
   phraseCount: number;
+  /** About how long it takes to practise them all. */
+  seconds: number;
   languages: Record<string, number>;
   updatedAt: string;
   author: string;

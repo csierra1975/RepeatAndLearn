@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import { ActivityList } from '../activity-list';
 import { Book, Books, Session, errorMessage } from '../api';
 import { bookName, levelName } from '../book-name';
-import { about, phrasesIn, phrasesTime } from '../estimate';
+import { about, bookTime } from '../estimate';
 import { Icon, ICONS } from '../icon';
 import { LibraryAsk } from '../library-ask';
 import { LibraryTabs } from '../library-tabs';
@@ -211,7 +211,7 @@ export class BooksPage {
   }
 
   protected time(book: Book) {
-    return about(phrasesTime(phrasesIn(book, this.language()), book.level));
+    return about(bookTime(book, this.language()));
   }
 
   protected summary(book: Book) {
