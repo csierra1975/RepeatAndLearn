@@ -84,6 +84,8 @@
 .pdf-page .pdf-phrases td.n { color: var(--grey); font-size: 8.5pt; padding-inline: 2mm; overflow-wrap: normal; }
 .pdf-page .pdf-phrases td.to { background: var(--soft-c); font-weight: 700; }
 .pdf-page .pdf-phrases td.sound { font-size: 9.5pt; }
+/* With several translations, a lighter line between those of one phrase. */
+.pdf-page .pdf-phrases tr.joined :is(td.to, td.sound) { border-bottom: 0.25mm dotted #c9c9c9; }
 
 /* Grammar. */
 .pdf-section { margin: 2mm 0 2.5mm; font-size: 14pt; font-weight: 800; color: var(--c); line-height: 1.2; }

@@ -4,6 +4,7 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { Session } from './api';
 import { DevBar } from './dev-notices';
 import { Footer } from './footer';
+import { GroupNewsNotice } from './group-news';
 import { AppNav } from './nav';
 import { StudyTime } from './study-time';
 import { WordSearchWindow } from './word-search';
@@ -30,7 +31,7 @@ function focusTitle() {
 }
 
 @Component({
-  imports: [AppNav, DevBar, Footer, RouterOutlet, WordSearchWindow],
+  imports: [AppNav, DevBar, Footer, GroupNewsNotice, RouterOutlet, WordSearchWindow],
   selector: 'app-root',
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
@@ -39,6 +40,7 @@ function focusTitle() {
       <app-dev-bar />
       <app-word-search />
     }
+    @if (session.profile()) { <app-group-news [quiet]="!nav() || !footer()" /> }
     <main id="contenido" tabindex="-1"><router-outlet /></main>
     @if (footer()) { <app-footer /> }
   `,

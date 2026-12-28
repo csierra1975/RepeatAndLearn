@@ -58,7 +58,7 @@ before(async () => {
   const mailer = { send: async (to: string, _subject: string, text: string) => void mails.push({ to, text }) };
   const situationsDir = fileURLToPath(new URL('./fixtures/situations', import.meta.url));
   // The other tests make more things than a new account may: the numbers have their own tests below.
-  await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50')`);
+  await db.query(`INSERT INTO settings (name, value) VALUES ('limit-lists', '1000'), ('limit-situations', '1000'), ('limit-activities', '200'), ('limit-courses', '50'), ('users-limited', 'false')`);
   await db.query(await situationsSql(situationsDir));
   app = await buildApp({ db, speech, translator, recognizer, mailer, appUrl: 'https://app.example', situationsDir, admins: ['market-admin@example.com'], moderator });
 });
@@ -1639,6 +1639,51 @@ describe('configuration and moderation', () => {
     assert.equal((await call('POST', '/api/books', cookie, newBook(['Dos']))).status, 201);
   });
 
+  it('admits only so many users, until the superadministrator says otherwise', async () => {
+    const save = (changes: object) => call('PUT', '/api/admin/settings', boss, { maxBooks: 50, ...changes });
+    const open = async () => (await call('GET', '/api/auth/register')).body.open;
+    const count = async () => (await db.query('SELECT count(*)::int AS total FROM users')).rows[0].total as number;
+    try {
+      await db.query("DELETE FROM settings WHERE name IN ('users-limited', 'max-users')");
+      const first = (await call('GET', '/api/admin/settings', boss)).body;
+      assert.deepEqual([first.limitUsers, first.maxUsers, first.userCount], [true, 50, await count()]);
+      for (const maxUsers of [0, -1, 10000, 2.5, 'muchos']) assert.equal((await save({ maxUsers })).status, 400);
+
+      // One place left, and two people with their email already sent.
+      assert.equal((await save({ limitUsers: true, maxUsers: (await count()) + 1 })).status, 204);
+      assert.equal(await open(), true);
+      const tokens = [await askAccount({ email: 'plaza1@example.com' }), await askAccount({ email: 'plaza2@example.com' })];
+      const confirm = (token: string) => call('POST', '/api/auth/register/confirm', undefined, { token, password });
+      const answers = await Promise.all(tokens.map(confirm));
+      assert.deepEqual(answers.map(({ status }) => status).sort(), [201, 403]);
+      const late = answers.findIndex(({ status }) => status === 403);
+      assert.match(answers[late]!.body.message, /no se admiten más usuarios.*contacto/);
+
+      // Full: the same answer with an email that has an account and with one that has not, and no emails.
+      assert.equal(await open(), false);
+      const sent = mails.length;
+      for (const email of ['plaza3@example.com', 'market-admin@example.com']) {
+        const { status, body } = await call('POST', '/api/auth/register', undefined, { email, password });
+        assert.equal(status, 403);
+        assert.match(body.message, /no se admiten más usuarios/);
+      }
+      assert.equal(mails.length, sent);
+
+      // Without a limit the number is kept, and the link that found no room works.
+      const { maxUsers } = (await call('GET', '/api/admin/settings', boss)).body;
+      assert.equal((await save({ limitUsers: false })).status, 204);
+      assert.equal(await open(), true);
+      assert.equal((await confirm(tokens[late]!)).status, 201);
+      const after = (await call('GET', '/api/admin/settings', boss)).body;
+      assert.deepEqual([after.limitUsers, after.maxUsers], [false, maxUsers]);
+      const { actions } = (await call('GET', '/api/admin/history', boss)).body;
+      assert.deepEqual(actions.slice(0, 2).map((entry: { action: string; detail: string }) => [entry.action, entry.detail]),
+        [['max-users', 'sin límite'], ['max-users', String(maxUsers)]]);
+    } finally {
+      await db.query("INSERT INTO settings (name, value) VALUES ('users-limited', 'false') ON CONFLICT (name) DO UPDATE SET value = 'false'");
+    }
+  });
+
   it('judges what others read in the market, and the public name', async () => {
     const cookie = await register('textos@example.com');
     const bookId = await makeBook(cookie, ['Buenos días']);
@@ -2254,6 +2299,16 @@ describe('groups', () => {
         exercises: [{ type: 'huecos', title: 'Uno', items: [{ text: 'I ___ here.', answers: ['am'] }] }],
       }),
     })).body.id;
+    // A group is for one language: nothing of another one is offered or taken.
+    const french = (await call('POST', '/api/activities', bea, {
+      content: JSON.stringify({
+        formatVersion: 1, kind: 'actividad', title: 'Trous', level: 'A1', language: 'fr',
+        exercises: [{ type: 'huecos', title: 'Un', items: [{ text: 'Je ___ ici.', answers: ['suis'] }] }],
+      }),
+    })).body.id;
+    const offered = (await call('GET', `${at}/available`, bea)).body;
+    assert.deepEqual(offered.map((one: { activityId: string }) => one.activityId), [activity]);
+    assert.equal((await call('POST', `${at}/items`, bea, { activityId: french })).status, 400);
     assert.equal((await call('POST', `${at}/items`, bea, { activityId: activity })).status, 204);
     const shared = (await call('GET', `/api/activities/${activity}`, ana)).body;
     assert.deepEqual([shared.sharedBy, shared.fromMarket, shared.downloadable], ['Bea grupo', true, false]);
@@ -2275,6 +2330,36 @@ describe('groups', () => {
     await block(false);
     assert.equal((await call('GET', `/api/books/${bookId}`, bea)).status, 200);
 
+    // Each one is told what has changed since they looked, and not of what they did themselves.
+    const news = async (cookie: string) => (await call('GET', '/api/groups/news', cookie)).body;
+    assert.deepEqual((await news(ana)).groups.map((group: { name: string }) => group.name), ['Viajar']);
+    // Bea has shared since, but had not looked at what Ana shared: that is still news to Bea.
+    assert.equal((await news(bea)).groups.length, 1);
+    assert.equal((await call('GET', '/api/groups', ana)).body.groups[0].changes, true);
+    const fresh = (await call('GET', at, ana)).body;
+    assert.deepEqual(fresh.items.map((item: { isNew: boolean }) => item.isNew), [true, false]);
+    const until = { until: fresh.changedAt as string };
+    assert.equal((await call('POST', `${at}/seen`, eva, until)).status, 404);
+    assert.equal((await call('POST', `${at}/seen`, ana, { until: 'ayer' })).status, 400);
+    // What changes after the page was read is still to be seen, also after changing something oneself.
+    await db.query('UPDATE groups SET changed_at = clock_timestamp() WHERE id = $1', [made.body.id]);
+    assert.equal((await call('POST', `${at}/seen`, ana, until)).status, 204);
+    assert.equal((await news(ana)).groups.length, 1);
+    const { bookId: extra } = (await call('POST', '/api/books', ana, newBook(['Otra cosa.']))).body;
+    assert.equal((await call('POST', `${at}/items`, ana, { bookId: extra })).status, 204);
+    assert.equal((await news(ana)).groups.length, 1);
+    const latest = (await call('GET', at, ana)).body.changedAt;
+    assert.equal((await call('POST', `${at}/seen`, ana, { until: latest })).status, 204);
+    assert.equal((await news(ana)).groups.length, 0);
+    // Deleting what is shared is also a change for the others.
+    assert.equal((await call('POST', `${at}/seen`, bea, { until: latest })).status, 204);
+    assert.equal((await news(bea)).groups.length, 0);
+    assert.equal((await call('DELETE', `/api/books/${extra}`, ana)).status, 204);
+    assert.equal((await news(bea)).groups.length, 1);
+    assert.equal((await call('POST', `${at}/seen`, ana, { until: (await call('GET', at, ana)).body.changedAt })).status, 204);
+    assert.equal((await news(ana)).groups.length, 0);
+    assert.equal((await call('GET', at, ana)).body.items[0].isNew, false);
+
     // Whoever made the group can take anything out; another person only their own.
     const items = (await call('GET', at, bea)).body.items;
     const list = items.find((item: { bookId: string | null }) => item.bookId === bookId);
@@ -2293,6 +2378,7 @@ describe('groups', () => {
     assert.equal((await call('GET', `/api/activities/${activity}`, bea)).status, 200);
     assert.deepEqual((await call('GET', at, ana)).body.items.map((item: { bookId: string }) => item.bookId), [bookId]);
 
+    assert.equal((await call('GET', '/api/groups', ana)).body.groups[0].changes, true, 'somebody left');
     assert.equal((await call('DELETE', at, ana)).status, 204);
     assert.deepEqual((await call('GET', '/api/groups', ana)).body, { groups: [], invites: [] });
     assert.equal((await call('GET', '/api/groups')).status, 401);

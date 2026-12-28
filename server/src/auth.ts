@@ -12,6 +12,7 @@ import type { Mailer } from './mail.js';
 import { needCanPublish } from './admin.js';
 import { rememberBlock, restoreBlock } from './moderation-records.js';
 import type { PhraseFilter } from './phrase-filter.js';
+import { needRoomForUsers, oneNewUserAtATime, roomForUsers } from './settings.js';
 
 const COOKIE = 'session';
 const SESSION_DAYS = 30;
@@ -198,6 +199,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
     mailer.send(to, subject, text).catch((error) => request.log.error(error, 'No se ha podido enviar el correo'));
   }
 
+  // Asked before showing the form, so nobody fills it in for nothing.
+  app.get('/api/auth/register', { config: { public: true } }, async () => ({ open: await roomForUsers(db) }));
+
   // Always answers the same, so it cannot be used to find out who has an account.
   app.post<{ Body: { email: string; password: string; remember?: boolean; baseLanguage?: string; speakLanguage?: string; learnLanguage?: string } }>(
     '/api/auth/register',
@@ -211,6 +215,8 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       needLanguages(speakLanguage, learnLanguage);
       mailsFrom.use(visitor(request.ip));
       registrationsTo.use(email);
+      // Before looking for the account, so this does not tell who has one either.
+      await needRoomForUsers(db);
       const hash = await argon2.hash(request.body.password, { type: argon2.argon2id });
       reply.code(202);
       const { rows } = await db.query('SELECT 1 FROM users WHERE email = $1', [email]);
@@ -254,6 +260,9 @@ export function authRoutes(app: FastifyInstance, db: Db, { secureCookie, mailer,
       failuresFrom.giveBack(from);
       failures.forget(tokenHash);
       const userId = await transaction(db, async (tx) => {
+        // The last place may have gone since the email was sent. The link goes on working in case there is room later.
+        await oneNewUserAtATime(tx);
+        await needRoomForUsers(tx);
         const { rows: made } = await tx.query(
           'INSERT INTO users (email, password_hash) VALUES ($1, $2) ON CONFLICT (email) DO NOTHING RETURNING id',
           [asked.email, asked.hash],

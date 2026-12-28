@@ -61,9 +61,60 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     return group;
   }
 
+  /**
+   * Makes a change and notes it for everybody else. Whoever makes it stays up to date only if they were: what
+   * others did and they have not looked at yet is still news to them.
+   */
+  async function changing<T>(tx: Tx, groupId: string, by: string, work: () => Promise<T>): Promise<T> {
+    const { rows: [before] } = await tx.query(
+      `SELECT m.seen_at >= g.changed_at AS "upToDate" FROM group_members m JOIN groups g ON g.id = m.group_id
+       WHERE m.group_id = $1 AND m.user_id = $2`,
+      [groupId, by],
+    );
+    const done = await work();
+    await tx.query('UPDATE groups SET changed_at = clock_timestamp() WHERE id = $1', [groupId]);
+    // Who has just come in has nothing to catch up with.
+    if (before?.upToDate ?? true) {
+      await tx.query(
+        'UPDATE group_members m SET seen_at = g.changed_at FROM groups g WHERE g.id = $1 AND m.group_id = g.id AND m.user_id = $2',
+        [groupId, by],
+      );
+    }
+    return done;
+  }
+
+  // What to warn about when the person comes in.
+  app.get('/api/groups/news', async (request) => {
+    const { rows: groups } = await db.query(
+      `SELECT g.id, g.name FROM groups g JOIN group_members m ON m.group_id = g.id AND m.user_id = $1
+       WHERE g.changed_at > m.seen_at ORDER BY g.changed_at DESC, g.id`,
+      [request.userId],
+    );
+    const { rows: [invites] } = await db.query(
+      'SELECT count(*)::int AS total FROM group_invites i JOIN users u ON u.email = i.email WHERE u.id = $1',
+      [request.userId],
+    );
+    return { groups, invites: invites.total as number };
+  });
+
+  // «until» is the last change the page had when it was read: a later one is still to be seen.
+  app.post<OfGroup & { Body: { until: string } }>(
+    '/api/groups/:id/seen',
+    { schema: body({ until: { type: 'string', pattern: '^\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?[+-]\\d\\d(:\\d\\d)?$' } }, ['until']) },
+    async (request, reply) => {
+      const group = await joined(request.userId, request.params.id);
+      await db.query(
+        `UPDATE group_members m SET seen_at = greatest(m.seen_at, least($3::timestamptz, g.changed_at))
+         FROM groups g WHERE g.id = $1 AND m.group_id = g.id AND m.user_id = $2`,
+        [group.id, request.userId, request.body.until],
+      );
+      return reply.code(204).send();
+    },
+  );
+
   app.get('/api/groups', async (request) => {
     const { rows: groups } = await db.query(
-      `SELECT g.id, g.name, g.kind, g.language, g.owner_id = $1 AS mine, ${PEOPLE} AS people,
+      `SELECT g.id, g.name, g.kind, g.language, g.owner_id = $1 AS mine, ${PEOPLE} AS people, g.changed_at > m.seen_at AS changes,
          (SELECT count(*)::int FROM group_items i JOIN users a ON a.id = i.added_by
            WHERE i.group_id = g.id AND (a.blocked_at IS NULL OR a.id = $1)) AS items
        FROM groups g JOIN group_members m ON m.group_id = g.id AND m.user_id = $1
@@ -114,8 +165,15 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
 
   app.get<OfGroup>('/api/groups/:id', async (request) => {
     const group = await joined(request.userId, request.params.id);
+    // What is new is told against the last time this person looked; «seen» is asked for apart.
+    const { rows: [looked] } = await db.query(
+      `SELECT g.changed_at > m.seen_at AS changes, g.changed_at::text AS "changedAt" FROM group_members m JOIN groups g ON g.id = m.group_id
+       WHERE m.group_id = $1 AND m.user_id = $2`,
+      [group.id, request.userId],
+    );
     const { rows: people } = await db.query(
-      `SELECT u.id, ${NAME('u')} AS name, u.id = g.owner_id AS owner, u.id = $2 AS me
+      `SELECT u.id, ${NAME('u')} AS name, u.id = g.owner_id AS owner, u.id = $2 AS me,
+         u.id <> $2 AND m.joined_at > (SELECT seen_at FROM group_members WHERE group_id = $1 AND user_id = $2) AS "isNew"
        FROM group_members m JOIN users u ON u.id = m.user_id JOIN groups g ON g.id = m.group_id
        WHERE m.group_id = $1 ORDER BY m.joined_at, u.id`,
       [group.id, request.userId],
@@ -126,6 +184,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
       : [];
     const { rows: items } = await db.query(
       `SELECT i.id::int AS id, i.book_id AS "bookId", i.activity_id AS "activityId", i.added_by = $2 AS mine,
+         i.added_by <> $2 AND i.added_at > (SELECT seen_at FROM group_members WHERE group_id = $1 AND user_id = $2) AS "isNew",
          ${NAME('u')} AS "by", coalesce(a.title, b.title) AS title, b.collection,
          coalesce(a.level, b.level) AS level, coalesce(a.language, b.base_language) AS language,
          b.as_situation OR b.owner_id IS NULL AS situation, b.owner_id IS NULL AS standard,
@@ -140,7 +199,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
        WHERE i.group_id = $1 AND (u.blocked_at IS NULL OR u.id = $2) ORDER BY i.added_at DESC, i.id DESC`,
       [group.id, request.userId],
     );
-    return { ...group, people, invited, items: items.map((item) => ({ ...item, removable: item.mine || group.mine })) };
+    return { ...group, changes: looked.changes as boolean, changedAt: looked.changedAt as string, people, invited, items: items.map((item) => ({ ...item, removable: item.mine || group.mine })) };
   });
 
   app.delete<OfGroup>('/api/groups/:id', async (request, reply) => {
@@ -206,7 +265,8 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     await needNick(request.userId);
     await transaction(db, async (tx) => {
       await answered(tx, request.userId, request.params.id);
-      await tx.query('INSERT INTO group_members (group_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [request.params.id, request.userId]);
+      await changing(tx, request.params.id, request.userId, () =>
+        tx.query('INSERT INTO group_members (group_id, user_id) VALUES ($1, $2) ON CONFLICT DO NOTHING', [request.params.id, request.userId]));
     });
     return reply.code(204).send();
   });
@@ -224,9 +284,11 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
         ? await joined(request.userId, id, tx, 'FOR UPDATE')
         : await owned(request.userId, id, tx, 'FOR UPDATE');
       if (user === request.userId && group.mine) throw new AppError(400, 'El grupo es tuyo: si ya no lo quieres, bórralo.');
-      const found = UUID.test(user) && (await tx.query('DELETE FROM group_members WHERE group_id = $1 AND user_id = $2', [group.id, user])).rowCount;
-      if (!found) throw new AppError(404, 'Esa persona no está en el grupo.');
-      await tx.query('DELETE FROM group_items WHERE group_id = $1 AND added_by = $2', [group.id, user]);
+      await changing(tx, group.id, request.userId, async () => {
+        const found = UUID.test(user) && (await tx.query('DELETE FROM group_members WHERE group_id = $1 AND user_id = $2', [group.id, user])).rowCount;
+        if (!found) throw new AppError(404, 'Esa persona no está en el grupo.');
+        await tx.query('DELETE FROM group_items WHERE group_id = $1 AND added_by = $2', [group.id, user]);
+      });
     });
     return reply.code(204).send();
   });
@@ -236,6 +298,10 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
   /** What a person can put in a group: their finished lists, their situations and their activities. */
   const BOOKS = `FROM books b WHERE b.closed AND (b.owner_id = $1
     OR (b.owner_id IS NULL AND EXISTS (SELECT 1 FROM library_items l WHERE l.user_id = $1 AND l.kind = 'situation' AND l.item = b.id::text)))`;
+
+  /** A group is for one language: a list has to have something written in it. `lang` is the parameter it comes in. */
+  const written = (lang: string) => `(b.base_language = ${lang}
+    OR EXISTS (SELECT 1 FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id WHERE p.book_id = b.id AND t.lang = ${lang}))`;
 
   app.get<OfGroup>('/api/groups/:id/available', async (request) => {
     const group = await joined(request.userId, request.params.id);
@@ -249,14 +315,16 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
            ORDER BY closed DESC, array_position(ARRAY['principiante', 'medio', 'avanzado'], level), created_at, id))::int AS number
          FROM books WHERE owner_id = $1 OR owner_id IS NULL
        ) b WHERE b.id IN (SELECT b.id ${BOOKS}) AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.book_id = b.id)
+         AND ${written('$3')}
        ORDER BY lower(b.title), b.collection, b.number`,
-      [request.userId, group.id],
+      [request.userId, group.id, group.language],
     );
     const { rows: activities } = await db.query(
       `SELECT a.id AS "activityId", a.title, a.level, a.language, json_array_length(a.exercises) AS exercises
-       FROM activities a WHERE a.user_id = $1 AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.activity_id = a.id)
+       FROM activities a WHERE a.user_id = $1 AND a.language = $3
+         AND NOT EXISTS (SELECT 1 FROM group_items i WHERE i.group_id = $2 AND i.activity_id = a.id)
        ORDER BY lower(a.title), a.id`,
-      [request.userId, group.id],
+      [request.userId, group.id, group.language],
     );
     return [...books, ...activities];
   });
@@ -277,13 +345,20 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
           [request.userId, id],
         )).rowCount;
         if (!own) throw new AppError(404, 'Solo puedes compartir lo que tienes en «Mías», y las listas, cuando estén listas para practicar.');
+        const inLanguage = (await tx.query(
+          bookId ? `SELECT 1 FROM books b WHERE b.id = $1 AND ${written('$2')}` : 'SELECT 1 FROM activities WHERE id = $1 AND language = $2',
+          [id, group.language],
+        )).rowCount;
+        if (!inLanguage) throw new AppError(400, 'En este grupo solo se puede compartir lo que está en su idioma.');
         const { rows: [count] } = await tx.query('SELECT count(*)::int AS total FROM group_items WHERE group_id = $1', [group.id]);
         if (count.total >= MAX_ITEMS) throw new AppError(400, `En un grupo caben ${MAX_ITEMS} cosas como mucho.`);
-        const added = await tx.query(
-          'INSERT INTO group_items (group_id, book_id, activity_id, added_by) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING',
-          [group.id, bookId ?? null, activityId ?? null, request.userId],
-        );
-        if (!added.rowCount) throw new AppError(409, 'Eso ya está en el grupo.');
+        await changing(tx, group.id, request.userId, async () => {
+          const added = await tx.query(
+            'INSERT INTO group_items (group_id, book_id, activity_id, added_by) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING',
+            [group.id, bookId ?? null, activityId ?? null, request.userId],
+          );
+          if (!added.rowCount) throw new AppError(409, 'Eso ya está en el grupo.');
+        });
       });
       return reply.code(204).send();
     },
@@ -293,12 +368,16 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     '/api/groups/:id/items/:item',
     { schema: { params: { type: 'object', properties: { item: { type: 'integer', minimum: 1, maximum: Number.MAX_SAFE_INTEGER } } } } },
     async (request, reply) => {
-      const group = await joined(request.userId, request.params.id);
-      const { rowCount } = await db.query(
-        'DELETE FROM group_items WHERE group_id = $1 AND id = $2 AND (added_by = $3 OR $4)',
-        [group.id, request.params.item, request.userId, group.mine],
-      );
-      if (!rowCount) throw new AppError(404, 'No puedes quitar eso del grupo.');
+      await transaction(db, async (tx) => {
+        const group = await joined(request.userId, request.params.id, tx, 'FOR UPDATE');
+        await changing(tx, group.id, request.userId, async () => {
+          const { rowCount } = await tx.query(
+            'DELETE FROM group_items WHERE group_id = $1 AND id = $2 AND (added_by = $3 OR $4)',
+            [group.id, request.params.item, request.userId, group.mine],
+          );
+          if (!rowCount) throw new AppError(404, 'No puedes quitar eso del grupo.');
+        });
+      });
       return reply.code(204).send();
     },
   );

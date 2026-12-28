@@ -77,20 +77,20 @@ export class Pages {
     if (at) this.mark(at);
   }
 
-  /** Adds a row to a table, which is begun again with its head on every page. */
-  row(table: () => HTMLTableElement, row: HTMLTableRowElement) {
+  /** Adds rows that go together to a table, which is begun again with its head on every page. */
+  row(table: () => HTMLTableElement, ...group: HTMLTableRowElement[]) {
     let last = this.body.lastElementChild as HTMLElement | null;
     if (last?.tagName !== 'TABLE') this.body.append((last = table()));
     const rows = (last as HTMLTableElement).tBodies[0]!;
-    rows.append(row);
+    rows.append(...group);
     if (fits(this.body)) return;
-    row.remove();
+    for (const row of group) row.remove();
     const alone = !rows.childElementCount;
     if (alone) last!.remove();
     if (!alone || this.body.childElementCount) this.more();
     const next = table();
     this.body.append(next);
-    next.tBodies[0]!.append(row);
+    next.tBodies[0]!.append(...group);
     this.shrink(next, this.body);
   }
 

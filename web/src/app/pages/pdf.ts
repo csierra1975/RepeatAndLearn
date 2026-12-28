@@ -11,6 +11,7 @@ import { Grammar } from '../grammar-api';
 import { activityPages } from '../pdf/activity';
 import { cardPages } from '../pdf/card';
 import { grammarPages } from '../pdf/grammar';
+import { chosenLanguages, exportLanguages } from '../pdf/languages';
 import { phrasePages } from '../pdf/phrases';
 
 /** Width of an A4 page on screen, in pixels, to make it fit a phone. */
@@ -52,6 +53,8 @@ export class PdfPage {
   readonly id = input.required<string>();
   readonly aprendizaje = input<string>();
   readonly idioma = input<string>();
+  /** The translations of a list of phrases, «en,fr». */
+  readonly idiomas = input<string>();
   protected readonly location = inject(Location);
   private readonly session = inject(Session);
   private readonly books = inject(Books);
@@ -118,12 +121,14 @@ export class PdfPage {
           phrases.push(...got.phrases);
           pages = got.pages;
         }
-        const { baseLanguage, learnLanguage, speakLanguage } = this.session.profile()!;
-        const written = new Set([book.baseLanguage, ...Object.keys(book.languages)]);
-        const from = written.has(baseLanguage) ? baseLanguage : book.baseLanguage;
-        const to = [learnLanguage, speakLanguage, ...written].find((code) => code !== from && written.has(code)) ?? learnLanguage;
-        const sounds = await this.sounds(to, phrases.map((phrase) => phrase.text[to]).filter((text): text is string => !!text));
-        return phrasePages(root, { book, phrases, from, to, sounds, style, languageName: (code) => this.session.languageName(code) });
+        const choice = exportLanguages(book, this.session.profile()!, this.session.languages().map(({ code }) => code));
+        const to = chosenLanguages(this.idiomas(), choice);
+        const translations = [];
+        for (const lang of to) {
+          const sounds = await this.sounds(lang, phrases.map((phrase) => phrase.text[lang]).filter((text): text is string => !!text));
+          translations.push({ lang, sounds });
+        }
+        return phrasePages(root, { book, phrases, from: choice.from, translations, style, languageName: (code) => this.session.languageName(code) });
       }
       case 'ficha': {
         const pair = this.aprendizaje() || !this.idioma() ? this.cards.practised() : this.cards.inLibrary(this.session.libraryLanguage(this.idioma()));
