@@ -5,6 +5,7 @@ import { wikdictDictionary } from './dictionary.js';
 import { smtpMailer } from './mail.js';
 import { moderatorFrom } from './moderation.js';
 import { whisperRecognizer } from './recognizer.js';
+import { sendReminders } from './reminders.js';
 import { piperSpeech } from './speech.js';
 import { opusTranslator } from './translator.js';
 
@@ -17,14 +18,16 @@ const db = await connect(env('DATABASE_URL', 'postgres://repeat:repeat@localhost
   console.error(error.message);
   process.exit(1);
 });
+const mailer = smtpMailer(env('SMTP_URL', 'smtp://127.0.0.1:1125'), env('MAIL_FROM', 'RepeatAndLearn <no-reply@localhost>'));
+const appUrl = env('APP_URL', `http://localhost:${port}`);
 const app = await buildApp({
   db,
   speech: piperSpeech(env('PIPER_URL', 'http://127.0.0.1:8102'), env('AUDIO_DIR', fromHere('../../data/audio')), Number(env('AUDIO_MAX_MB', '2048')) * 1024 ** 2),
   recognizer: whisperRecognizer(env('WHISPER_URL', 'http://127.0.0.1:8101')),
   translator: opusTranslator(env('MODELS_DIR', fromHere('../../data/models'))),
   dictionary: wikdictDictionary(env('DICTIONARY_DIR', fromHere('../../data/dictionaries'))),
-  mailer: smtpMailer(env('SMTP_URL', 'smtp://127.0.0.1:1125'), env('MAIL_FROM', 'RepeatAndLearn <no-reply@localhost>')),
-  appUrl: env('APP_URL', `http://localhost:${port}`),
+  mailer,
+  appUrl,
   logger: true,
   moderator: moderatorFrom(process.env),
   situationsDir: fromHere('../content/situations'),
@@ -34,3 +37,11 @@ const app = await buildApp({
   webRoot: fromHere('../../web/dist/web/browser'),
 });
 await app.listen({ port, host: env('HOST', '127.0.0.1') });
+
+// Looked at every quarter of an hour: each person gets theirs from the evening of their own day.
+const remind = () => {
+  const failed = (error: unknown) => app.log.error(error, 'No se ha podido enviar un recordatorio');
+  sendReminders(db, mailer, appUrl, failed).catch(failed);
+};
+remind();
+setInterval(remind, 15 * 60 * 1000).unref();

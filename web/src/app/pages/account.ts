@@ -6,7 +6,7 @@ import { ConnectedAssistants } from '../assistants';
 import { Look, MODES, THEMES } from '../look';
 import { PDF_STYLES, PdfStyle } from '../pdf/styles';
 
-type Part = 'pdf' | 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete';
+type Part = 'pdf' | 'look' | 'language' | 'name' | 'goal' | 'reminder' | 'password' | 'delete';
 
 @Component({
   imports: [AccountTabs, ConnectedAssistants, RouterLink],
@@ -51,6 +51,12 @@ type Part = 'pdf' | 'look' | 'language' | 'name' | 'goal' | 'password' | 'delete
           </select>
         </label>
         <p role="alert" class="error">{{ errorIn('goal') }}</p>
+        <label class="inline">
+          <input type="checkbox" aria-describedby="reminder-help" [checked]="session.profile()?.guideReminder" (change)="setReminder($event)" />
+          <span>Avisarme por correo de lo que me toca en la guía de estudio</span>
+        </label>
+        <p id="reminder-help" class="hint">Como mucho un correo al día, a partir de las 18:00, y solo si queda algo por hacer.</p>
+        <p role="alert" class="error">{{ errorIn('reminder') }}</p>
       </section>
 
       <section class="panel stack" aria-labelledby="look-title">
@@ -203,6 +209,17 @@ export class AccountPage {
       await this.session.setDailyGoal(Number((event.target as HTMLSelectElement).value));
     } catch (error) {
       this.fail('goal', error);
+    }
+  }
+
+  protected async setReminder(event: Event) {
+    const box = event.target as HTMLInputElement;
+    this.clear();
+    try {
+      await this.session.setGuideReminder(box.checked);
+    } catch (error) {
+      box.checked = !box.checked;
+      this.fail('reminder', error);
     }
   }
 

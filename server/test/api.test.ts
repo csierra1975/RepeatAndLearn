@@ -5,6 +5,7 @@ import { after, before, describe, it } from 'node:test';
 import type { FastifyInstance } from 'fastify';
 import writeXlsxFile from 'write-excel-file/node';
 import { fileURLToPath } from 'node:url';
+import { sendReminders } from '../src/reminders.js';
 import { buildApp } from '../src/app.js';
 import { createDb, type Db } from '../src/db.js';
 import { situationsSql } from '../src/situations.js';
@@ -2032,6 +2033,38 @@ describe('study guide', () => {
     const other = await register('guia-fuera@example.com');
     assert.equal((await call('GET', url, other)).status, 404);
     assert.equal((await call('GET', `${url}/progress`, other)).status, 404);
+  });
+
+  it('reminds once a day, in the evening, who has asked for it and has something left', async () => {
+    const email = 'guia-aviso@example.com';
+    const cookie = await register(email);
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Con aviso', language: 'en' })).body.id;
+    const card = (await call('GET', '/api/cards?from=es&to=en', cookie)).body[0];
+    await call('PUT', `/api/library/cards/${card.id}`, cookie);
+    await call('PATCH', `/api/courses/${course}`, cookie, { cardIds: [card.id] });
+    const today = new Date().toISOString().slice(0, 10);
+    const tasks = [{ day: today, minute: 600, kind: 'card', item: card.id, from: 0, to: 100 }];
+    assert.equal((await call('PUT', `/api/courses/${course}/plan`, cookie, { starts: today, ends: today, tasks })).status, 200);
+
+    const sent: { to: string; text: string }[] = [];
+    const mailer = { send: async (to: string, _subject: string, text: string) => void sent.push({ to, text }) };
+    const remind = (hour: string) => sendReminders(db, mailer, 'https://app.example', assert.fail, new Date(`${today}T${hour}:00:00Z`));
+    const forget = () => db.query('UPDATE users SET guide_reminded = NULL WHERE email = $1', [email]);
+    await remind('19');
+    assert.equal(sent.length, 0, 'nobody gets it without asking');
+    assert.equal((await call('PATCH', '/api/me', cookie, { timeZone: 'Marte/Olimpo' })).status, 400);
+    assert.equal((await call('PATCH', '/api/me', cookie, { guideReminder: true, timeZone: 'UTC' })).body.guideReminder, true);
+    await remind('17');
+    assert.equal(sent.length, 0, 'not before the evening');
+    await remind('18');
+    await remind('20');
+    assert.deepEqual(sent.map((mail) => mail.to), [email]);
+    assert.ok(sent[0]!.text.includes(card.title) && sent[0]!.text.includes('https://app.example/cuenta'), sent[0]!.text);
+
+    await forget();
+    await db.query("INSERT INTO card_passes (user_id, card, lang) SELECT user_id, $2, 'en' FROM courses WHERE id = $1", [course, card.id]);
+    await remind('19');
+    assert.equal(sent.length, 1, 'nothing once it is done');
   });
 });
 

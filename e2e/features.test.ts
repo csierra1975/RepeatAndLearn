@@ -355,4 +355,15 @@ describe('the study guide', () => {
     await ana.setViewportSize({ width: 1280, height: 900 });
     assert.deepEqual(app.errors, []);
   });
+
+  it('turns the email reminder on and off in the account', async () => {
+    await ana.goto(`${url}/cuenta`);
+    const box = ana.getByRole('checkbox', { name: /Avisarme por correo/ });
+    await box.check();
+    await ana.reload();
+    await ana.waitForFunction(() => document.querySelector<HTMLInputElement>('input[aria-describedby=reminder-help]')?.checked === true);
+    await ana.screenshot({ path: 'e2e/results/aviso.png' });
+    await box.uncheck();
+    assert.deepEqual(app.errors, []);
+  });
 });

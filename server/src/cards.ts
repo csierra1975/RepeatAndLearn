@@ -36,6 +36,9 @@ export const cards: Card[] = readdirSync(folder)
 const byId = new Map(cards.map((card) => [card.id, card]));
 const wordsOf = (card: Card) => card.drawings.flatMap((drawing) => drawing.words.map((word) => ({ key: `${drawing.id}:${word.id}`, word })));
 
+/** What a ficha is called in a language. */
+export const cardTitle = (id: string, lang: string) => byId.get(id)?.title[lang as Lang] ?? 'Ficha';
+
 function cardOf(id: string): Card {
   const card = byId.get(id);
   if (!card) throw new AppError(404, 'No encontramos esa ficha.');

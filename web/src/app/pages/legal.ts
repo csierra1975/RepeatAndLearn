@@ -59,7 +59,7 @@ export class LegalNoticePage {
         <li><strong>Darte el servicio que pides</strong> al crear la cuenta y al activar la corrección de voz: es necesario para cumplir las condiciones de uso.</li>
         <li><strong>Mantener la aplicación segura</strong> con los datos técnicos: es nuestro interés legítimo.</li>
       </ul>
-      <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña. No enviamos publicidad.</p>
+      <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña, para avisarte de las invitaciones a grupos y, si lo activas en «Mi cuenta», para recordarte lo que te toca en tu guía de estudio. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
       <p>Solo lo que tú publiques: las listas de frases que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. En un grupo, quienes están en él ven tu nick y lo que compartes, mientras siga compartido; quien crea un grupo escribe el correo de las personas a las que invita, y solo esa persona lo ve. Tus notas, tu progreso y lo que ni publicas ni compartes no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>

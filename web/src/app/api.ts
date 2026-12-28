@@ -30,6 +30,8 @@ export interface Profile extends RhythmSettings, Look {
   publicName: string | null;
   /** The look of the PDF documents they export. */
   pdfStyle: PdfStyle;
+  /** Gets an email the day their study guide has something left. */
+  guideReminder: boolean;
   /** The person has published with that nick, so it stays. */
   publicNameLocked: boolean;
   /** Can enter the administration. */
@@ -451,6 +453,12 @@ export class Session {
   async setLook(changes: Partial<Look>) {
     this.profile.update((profile) => profile && { ...profile, ...changes });
     await firstValueFrom(this.http.patch('/api/me', changes));
+  }
+
+  /** With the zone, so it arrives in the evening of the person. */
+  async setGuideReminder(guideReminder: boolean) {
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    this.profile.set(await firstValueFrom(this.http.patch<Profile>('/api/me', { guideReminder, timeZone })));
   }
 
   /** The nick as it would be kept, if it is free. */
