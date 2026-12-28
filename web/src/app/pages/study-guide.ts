@@ -1,6 +1,6 @@
 import { Component, ElementRef, HostListener, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Courses, Session, errorMessage, localDay } from '../api';
+import { Courses, Session, ShownError, errorMessage, localDay } from '../api';
 import {
   FIRST_MINUTE, LAST_MINUTE, STEP, STATES, Plan, PlanTask, Progress, State, View,
   clock, daysOf, defaultEnd, keyOf, lanes, minuteOf, minutesOf, missing, moved, planned, reorganized, repetitions, snap, taskId, toDate,
@@ -58,6 +58,8 @@ export class StudyGuidePage implements OnInit {
   protected readonly views: { id: View; name: string }[] = [{ id: 'dia', name: 'Día' }, { id: 'semana', name: 'Semana' }, { id: 'mes', name: 'Mes' }, { id: 'ano', name: 'Año' }];
   protected readonly hours = Array.from({ length: HOURS + 1 }, (_, index) => ({ top: (index / HOURS) * 100, text: `${FIRST_MINUTE / 60 + index}:00` }));
   protected readonly clock = clock;
+  /** How narrow and how wide, in pixels, the lists at the sides and the calendar can be made. */
+  protected readonly sizes = { side: [180, 460], plan: [260, 900] } as const;
 
   /** The aprendizaje or the group: its title and what it has. */
   protected readonly content = signal<{ title: string; items: (pauses: number) => Item[] } | null>(null);
@@ -102,11 +104,13 @@ export class StudyGuidePage implements OnInit {
     const days = this.days();
     if (view === 'ano') {
       return days.filter((day) => day.endsWith('-01')).map((day) => ({
-        text: MONTH_SHORT.format(date(day)), grow: days.filter((one) => one.startsWith(day.slice(0, 7))).length,
+        text: MONTH_SHORT.format(date(day)), short: '', grow: days.filter((one) => one.startsWith(day.slice(0, 7))).length,
       }));
     }
     return days.map((day) => ({
       text: view === 'mes' ? `${'LMXJVSD'[weekday(day)]}\n${date(day).getUTCDate()}` : `${DAY_NAMES[weekday(day)]} ${date(day).getUTCDate()}`,
+      // Where the whole name does not fit.
+      short: view === 'semana' ? `${'LMXJVSD'[weekday(day)]} ${date(day).getUTCDate()}` : '',
       grow: 1,
     }));
   });
@@ -231,7 +235,7 @@ export class StudyGuidePage implements OnInit {
   private async load() {
     if (this.scope() === 'groups') {
       const group = await this.shared.get(this.id());
-      if (!group.mine) throw new Error('La guía de un grupo la diseña quien lo creó.');
+      if (!group.mine) throw new ShownError('La guía de un grupo la diseña quien lo creó.');
       this.session.course.set(null);
       return { title: group.name, items: (pauses: number) => groupItems(group, pauses) };
     }
@@ -285,6 +289,13 @@ export class StudyGuidePage implements OnInit {
   }
   protected minutes(item: Item) {
     return minutesOf(item.seconds, { from: 0, to: 100 });
+  }
+  protected amount(item: Item) {
+    // «frases» and «palabras» lose the s; «ejercicios» too.
+    return `${item.total} ${item.total === 1 ? item.unit.slice(0, -1) : item.unit}`;
+  }
+  protected dayName(day: string) {
+    return SHORT.format(date(day));
   }
   protected covered(item: Item) {
     return planned(this.bars(), item.key);
@@ -499,8 +510,8 @@ export class StudyGuidePage implements OnInit {
     return (which === 'left' ? this.leftWidth : which === 'right' ? this.rightWidth : this.planHeight)();
   }
   private resize(which: 'left' | 'right' | 'flat', size: number) {
-    if (which === 'flat') this.planHeight.set(between(size, 260, 900));
-    else (which === 'left' ? this.leftWidth : this.rightWidth).set(between(size, 180, 460));
+    if (which === 'flat') this.planHeight.set(between(size, ...this.sizes.plan));
+    else (which === 'left' ? this.leftWidth : this.rightWidth).set(between(size, ...this.sizes.side));
   }
 
   protected async save() {

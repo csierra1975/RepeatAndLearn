@@ -83,7 +83,7 @@ const GUIDES: Record<Target, { title: string; tabs: Record<string, { name: strin
 
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" [placeholder]="sounds() ? 'Buscar: θ, th, think…' : (open()?.search ?? guide().search)"
+        <input type="search" maxlength="100" [placeholder]="sounds() ? 'Buscar: θ, th, think…' : (open()?.search ?? guide().search)"
           [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
 

@@ -13,7 +13,7 @@
   </div>
   <p role="alert" class="error">{{ error() }}</p>
   @if (note()) { <p class="notice save" role="status">{{ note() }}</p> }
-  <p class="narrow-only notice">La guía de estudio se diseña en el ordenador. Ábrela en una pantalla más ancha.</p>
+  <p class="narrow-only notice">La guía de estudio se diseña en el ordenador, en una pantalla más ancha. Aquí tienes lo de cada día en «Hoy te toca», en <a routerLink="/">Inicio</a>.</p>
 
   @if (content()) {
     <div class="work">
@@ -29,7 +29,7 @@
                   <div [class]="'product ' + item.group" [class.now]="chosen()?.item === item" (pointerdown)="takeItem($event, item)">
                     <div>
                       <b>{{ item.title }}</b>
-                      <small>{{ minutes(item) }} min · {{ item.total }} {{ item.unit }}</small>
+                      <small>{{ minutes(item) }} min · {{ amount(item) }}</small>
                       <small class="done">{{ covered(item) ? covered(item) + ' % colocado' : 'Sin colocar' }}</small>
                     </div>
                     <button type="button" [attr.aria-label]="'Poner ' + item.title + ' en el calendario'" title="Poner en el calendario" (click)="put(item)">+</button>
@@ -42,17 +42,20 @@
         @if (!items().length) { <p>{{ scope() === 'groups' ? 'Comparte primero algo en el grupo.' : 'Añade primero listas, situaciones, actividades o fichas al aprendizaje.' }}</p> }
       </aside>
       <div class="split upright" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho de la lista"
+        [attr.aria-valuenow]="leftWidth()" [attr.aria-valuemin]="sizes.side[0]" [attr.aria-valuemax]="sizes.side[1]"
         (pointerdown)="split($event, 'left')" (keydown)="splitKey($event, 'left')"></div>
 
       <div class="middle">
-        <section class="pane plan" [style.height.px]="planHeight()" aria-label="Calendario">
+        <section class="pane week-plan" [style.height.px]="planHeight()" aria-label="Calendario">
           <div class="pane-head">
             <label class="inline">Comienzo <input type="date" [value]="starts()" (change)="setDate('starts', $event)" /></label>
             <label class="inline">Final <input type="date" [value]="ends()" [min]="starts()" (change)="setDate('ends', $event)" /></label>
             <span class="grow"></span>
-            <button type="button" aria-label="Antes" (click)="move(-1)">‹</button>
-            <strong aria-live="polite">{{ period() }}</strong>
-            <button type="button" aria-label="Después" (click)="move(1)">›</button>
+            <span class="when">
+              <button type="button" aria-label="Antes" (click)="move(-1)">‹</button>
+              <strong aria-live="polite">{{ period() }}</strong>
+              <button type="button" aria-label="Después" (click)="move(1)">›</button>
+            </span>
             @if (view() === 'semana') { <button type="button" (click)="copyWeek()">Copiar a la semana siguiente</button> }
             <span class="grow"></span>
             <div class="views" role="group" aria-label="Cuánto se ve">
@@ -64,7 +67,7 @@
           <div class="heads">
             <span class="gutter"></span>
             <span class="columns-of">
-              @for (head of heads(); track $index) { <span class="day" [class.narrow-day]="view() === 'mes'" [style.flex-grow]="head.grow">{{ head.text }}</span> }
+              @for (head of heads(); track $index) { <span class="day" [class.narrow-day]="view() === 'mes'" [style.flex-grow]="head.grow">@if (head.short) { <span class="whole">{{ head.text }}</span><span class="short">{{ head.short }}</span> } @else { {{ head.text }} }</span> }
             </span>
           </div>
           <div class="grid">
@@ -80,7 +83,7 @@
                   [class.again]="block.again && view() !== 'ano'" [class.now]="block.bar.id === selectedId()"
                   [class.mini]="view() === 'mes'" [class.thin]="view() === 'ano'"
                   [style.left.%]="block.left" [style.width.%]="block.width" [style.top.%]="block.top" [style.height.%]="block.height"
-                  [attr.aria-label]="block.item.title + ', ' + block.bar.day + ' a las ' + clock(block.bar.minute) + ', ' + block.minutes + ' minutos' + (block.again ? ', repetición' : '')"
+                  [attr.aria-label]="block.item.title + ' ' + block.bar.from + ' a ' + block.bar.to + ' %, ' + dayName(block.bar.day) + ' a las ' + clock(block.bar.minute) + ', ' + block.minutes + ' minutos' + (block.again ? ', repetición' : '')"
                   [title]="block.item.title + ' · ' + clock(block.bar.minute) + ' · ' + block.minutes + ' min'"
                   (pointerdown)="takeBar($event, block.bar, block.item, 'move')" (keydown)="barKey($event, block.bar)">
                   @if (view() === 'semana' || view() === 'dia') {
@@ -97,6 +100,7 @@
           </div>
         </section>
         <div class="split flat" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Alto del calendario"
+          [attr.aria-valuenow]="planHeight()" [attr.aria-valuemin]="sizes.plan[0]" [attr.aria-valuemax]="sizes.plan[1]"
           (pointerdown)="split($event, 'flat')" (keydown)="splitKey($event, 'flat')"></div>
 
         <section class="pane summary-pane" aria-label="Cómo va quedando">
@@ -118,6 +122,7 @@
       </div>
 
       <div class="split upright" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho de las propiedades"
+        [attr.aria-valuenow]="rightWidth()" [attr.aria-valuemin]="sizes.side[0]" [attr.aria-valuemax]="sizes.side[1]"
         (pointerdown)="split($event, 'right')" (keydown)="splitKey($event, 'right')"></div>
       <aside class="pane side-pane" [style.width.px]="rightWidth()" aria-label="Propiedades">
         <h2>Propiedades</h2>
@@ -125,7 +130,7 @@
           <div [class]="'product ' + one.item.group"><div><b>{{ one.item.title }}</b><small>{{ one.type }}</small></div></div>
           <dl class="facts">
             <dt>Tiempo total</dt><dd>{{ one.whole }} min</dd>
-            <dt>Contenido</dt><dd>{{ one.item.total }} {{ one.item.unit }}</dd>
+            <dt>Contenido</dt><dd>{{ amount(one.item) }}</dd>
           </dl>
           <label class="one">Día<input type="date" [value]="one.bar.day" [min]="starts()" [max]="ends()" (change)="setDay(one.bar, $event)" /></label>
           <div class="two">

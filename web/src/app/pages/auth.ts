@@ -37,7 +37,7 @@ import { FullNotice } from '../full-notice';
           <form (submit)="submit($event)" class="stack">
             <label class="field">
               <span>Correo electrónico</span>
-              <input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required />
+              <input name="email" type="email" maxlength="254" autocomplete="username" autocapitalize="none" spellcheck="false" required />
             </label>
             <label class="field">
               <span>Contraseña</span>

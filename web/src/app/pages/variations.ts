@@ -41,7 +41,7 @@ import { EarMark, Progress, Varied } from '../progress';
               <form class="stack" (submit)="check($event)">
                 <label class="field">
                   <span>Escríbela</span>
-                  <input name="answer" required data-ask="Escribe la frase, o pulsa «ver la respuesta»." autocomplete="off" autocapitalize="off" spellcheck="false" [lang]="learn()" />
+                  <input name="answer" maxlength="1000" required data-ask="Escribe la frase, o pulsa «ver la respuesta»." autocomplete="off" autocapitalize="off" spellcheck="false" [lang]="learn()" />
                 </label>
                 <button class="play">Comprobar</button>
               </form>

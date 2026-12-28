@@ -146,8 +146,8 @@ import { ICONS, Icon } from '../icon';
                 <div class="g-line"><app-icon [path]="icons.image" />La calle</div>
               </div>
             </li>
-            <li class="to-come">
-              <div><span class="g-soon">Próximamente</span><h2>Con guía de estudio</h2><p class="hint">Un calendario te dirá qué toca cada día.</p></div>
+            <li>
+              <div><h2>Con guía de estudio</h2><p class="hint">Un calendario te dice qué toca cada día.</p></div>
               <div class="g-week" aria-hidden="true">
                 <span>L<i class="way-biblioteca"></i><i class="way-frases"></i></span><span>M<i class="way-aprendizaje"></i></span>
                 <span>X<i class="way-biblioteca"></i><i class="way-grupo"></i></span><span>J<i class="way-frases"></i></span>
@@ -155,6 +155,47 @@ import { ICONS, Icon } from '../icon';
               </div>
             </li>
           </ul>
+          <h2>Cómo funciona la guía de estudio</h2>
+          <ol class="guide-steps">
+            <li>
+              <span class="g-num" aria-hidden="true">1</span>
+              <div><h3>Diséñala</h3><p class="hint">En el ordenador, con «Guía de estudio», dentro de tu aprendizaje. Arrastra lo que tienes al calendario, o pulsa «+».</p></div>
+              <div class="g-shot" aria-hidden="true">
+                <div class="g-line"><app-icon [path]="icons.phrases" />Mis frases<b>+</b></div>
+                <div class="g-week">
+                  <span>L<i class="way-frases"></i></span><span>M<i class="way-biblioteca"></i></span><span>X<i class="way-frases"></i></span>
+                  <span>J<i class="way-aprendizaje"></i></span><span>V<i class="way-biblioteca"></i></span>
+                </div>
+                <span class="g-fake">Guardar guía</span>
+              </div>
+            </li>
+            <li>
+              <span class="g-num" aria-hidden="true">2</span>
+              <div><h3>Haz lo de cada día</h3><p class="hint">Está en Inicio, en «Hoy te toca», también en el móvil. Se marca solo al terminarlo.</p></div>
+              <div class="g-shot" aria-hidden="true">
+                <strong>Hoy te toca</strong>
+                <div class="g-line"><app-icon [path]="icons.phrases" />Mis frases<b>Hecha a tiempo</b></div>
+                <div class="g-line"><app-icon [path]="icons.talk" />El médico<b>Para hoy</b></div>
+              </div>
+            </li>
+            <li>
+              <span class="g-num" aria-hidden="true">3</span>
+              <div><h3>Si te atrasas, recupera</h3><p class="hint">Tienes hasta el domingo. «Reorganizar» reparte lo que falta entre los días que quedan.</p></div>
+              <div class="g-shot" aria-hidden="true">
+                <div class="g-line"><app-icon [path]="icons.talk" />El médico<span class="g-soon">Atrasada</span></div>
+                <span class="g-fake">Reorganizar</span>
+              </div>
+            </li>
+          </ol>
+          <section class="panel stack" aria-labelledby="done-title">
+            <h2 id="done-title">Qué cuenta como hecho</h2>
+            <ul class="guide-know">
+              <li><strong>Listas y situaciones:</strong> cada página que haces entera con «Repetir», con o sin corrección de voz.</li>
+              <li><strong>Actividades:</strong> resolver todos los ejercicios.</li>
+              <li><strong>Fichas:</strong> pulsar todas las palabras.</li>
+              <li><strong>Si quieres un aviso,</strong> actívalo en «Mi cuenta»: un correo al día como mucho, si queda algo por hacer.</li>
+            </ul>
+          </section>
           <section class="panel stack" aria-labelledby="know-title">
             <h2 id="know-title">Bueno saber</h2>
             <ul class="guide-know">
@@ -214,6 +255,15 @@ import { ICONS, Icon } from '../icon';
               </div>
             </li>
           </ol>
+          <section class="panel stack" aria-labelledby="group-know-title">
+            <h2 id="group-know-title">Bueno saber</h2>
+            <ul class="guide-know">
+              <li><strong>Se te ve por tu nick,</strong> nunca por tu correo. Se pone en «Mi cuenta».</li>
+              <li><strong>Lo compartido no se publica:</strong> solo lo ve el grupo, y puedes quitarlo cuando quieras.</li>
+              <li><strong>Puede tener una guía de estudio:</strong> la diseña quien creó el grupo, en el ordenador, y cada persona ve en «Hoy te toca» lo suyo.</li>
+              <li><strong>Tu progreso es solo tuyo:</strong> las demás personas no lo ven.</li>
+            </ul>
+          </section>
         }
       }
 

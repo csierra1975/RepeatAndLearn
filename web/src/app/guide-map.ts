@@ -18,8 +18,8 @@ import { ICONS, Icon } from './icon';
           </div>
           <ol class="g-stops">
             @for (stop of way.stops; track stop.text) {
-              <li [class.g-maybe]="stop.soon"><span class="g-dot"><app-icon [path]="stop.icon" /></span>
-                <span>{{ stop.text }}@if (stop.soon) { <span class="g-soon">Próximamente</span> }</span></li>
+              <li><span class="g-dot"><app-icon [path]="stop.icon" /></span>
+                <span>{{ stop.text }}</span></li>
             }
           </ol>
         </section>

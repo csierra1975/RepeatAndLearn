@@ -22,7 +22,7 @@ const HINTS = {
       </header>
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" [placeholder]="hints.search" [value]="query()" (input)="query.set($any($event.target).value)" />
+        <input type="search" maxlength="100" [placeholder]="hints.search" [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
       <p role="alert" class="error">{{ error() || voice.error() }}</p>
       <ul class="entries">

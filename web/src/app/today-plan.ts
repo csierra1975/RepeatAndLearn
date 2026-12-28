@@ -14,6 +14,8 @@ interface Guide {
   percent: number | null;
   /** The day it starts, while it has not. */
   starts: string | null;
+  /** Whether something of today is left that is done page by page. */
+  pages: boolean;
   tasks: { task: TrackedTask; item: Item; minutes: number; link: string[] }[];
 }
 
@@ -55,6 +57,7 @@ const PAGES = { book: '/libros', activity: '/actividades', card: '/fichas' };
                 <li class="hint">Hoy no te toca nada de la guía.</li>
               }
             </ul>
+            @if (guide.pages) { <p class="hint">Las listas y situaciones cuentan al hacer sus páginas enteras con «Repetir».</p> }
           }
         }
       </section>
@@ -107,6 +110,7 @@ export class TodayPlan implements OnInit {
       query: content.query,
       percent: toDate(tasks, today, (key) => items.get(key)?.seconds ?? 0),
       starts: today < starts ? DATE.format(new Date(`${starts}T00:00:00Z`)) : null,
+      pages: now.some((task) => task.kind === 'book' && task.done < task.to - task.from),
       tasks: now.flatMap((task) => {
         const item = items.get(keyOf(task));
         if (!item) return [];

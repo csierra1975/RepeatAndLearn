@@ -1989,8 +1989,16 @@ describe('study guide', () => {
       `INSERT INTO page_listens (user_id, book_id, page, signature, speak, learn) SELECT user_id, $2, 1, '', 'es', 'en' FROM courses WHERE id = $1`,
       [course, book.id],
     );
-    const [listened] = (await call('GET', `${url}/progress?day=${today}`, cookie)).body.progress.tasks;
-    assert.ok(listened.done > 0, JSON.stringify(listened));
+    const listened = async () => (await call('GET', `${url}/progress?day=${today}`, cookie)).body.progress.tasks[0].done;
+    assert.ok((await listened()) > 0);
+    // Also the other way round, hearing the language that is learnt and saying it in one's own.
+    await db.query('DELETE FROM page_listens WHERE book_id = $1', [book.id]);
+    assert.equal(await listened(), 0);
+    await db.query(
+      `INSERT INTO page_listens (user_id, book_id, page, signature, speak, learn) SELECT user_id, $2, 1, '', 'en', 'es' FROM courses WHERE id = $1`,
+      [course, book.id],
+    );
+    assert.ok((await listened()) > 0);
 
     // What is taken out of the aprendizaje is no longer in its guide.
     await call('PATCH', `/api/courses/${course}`, cookie, { cardIds: [], bookIds: [] });
@@ -2065,6 +2073,48 @@ describe('study guide', () => {
     await db.query("INSERT INTO card_passes (user_id, card, lang) SELECT user_id, $2, 'en' FROM courses WHERE id = $1", [course, card.id]);
     await remind('19');
     assert.equal(sent.length, 1, 'nothing once it is done');
+  });
+});
+
+describe('what is sent on purpose to break it', () => {
+  const hostile = ["'; DROP TABLE users; --", "' OR '1'='1", '"><img src=x onerror=alert(1)>', '../../etc/passwd', '%', '\\', '\u0000', '__proto__', 'x'.repeat(100_000), '', '99999999999999999999', 2147483648, -1, 1e308, null, [], { a: 1 }];
+
+  it('answers without failing, and touches nobody else', async () => {
+    const cookie = await register('hostil@example.com');
+    const bookId = (await call('POST', '/api/books', cookie, { title: 'Mía', level: 'principiante', baseLanguage: 'es', phrasesPerPage: 25, phrases: ['Hola'] })).body.bookId;
+    const course = (await call('POST', '/api/courses', cookie, { title: 'Mío', language: 'en' })).body.id;
+    const users = async () => (await db.query('SELECT count(*)::int AS total FROM users')).rows[0].total;
+    const before = await users();
+    const today = new Date().toISOString().slice(0, 10);
+    const task = { day: today, minute: 600, kind: 'book', item: bookId, from: 0, to: 100 };
+    const failed: string[] = [];
+    const send = async (method: Method, url: string, body?: object) => {
+      const { status } = await call(method, url, cookie, body);
+      if (status >= 500) failed.push(`${method} ${url.slice(0, 80)} ${JSON.stringify(body)?.slice(0, 120)}: ${status}`);
+    };
+    for (const value of hostile) {
+      const inUrl = encodeURIComponent(String(value).slice(0, 2000));
+      for (const path of ['books', 'courses', 'groups', 'activities', 'market', 'cards']) await send('GET', `/api/${path}/${inUrl || '%20'}`);
+      await send('GET', `/api/market?q=${inUrl}&page=${inUrl}`);
+      await send('GET', `/api/dictionary?text=${inUrl}&from=es&to=en`);
+      await send('GET', `/api/books/${bookId}/phrases?page=${inUrl}`);
+      await send('GET', `/api/courses/${course}/plan/progress?day=${inUrl}&zone=${inUrl}`);
+      await send('POST', '/api/runs', { bookId, page: value });
+      await send('POST', '/api/runs', { bookId: value, page: 1 });
+      await send('POST', '/api/listens', { bookId, page: value });
+      await send('POST', '/api/groups', { name: value, language: 'en' });
+      await send('POST', '/api/note-sections', { name: value });
+      await send('POST', '/api/words', { word: value, lang: 'en', meaning: value });
+      await send('POST', '/api/courses', { title: value, language: 'en' });
+      await send('POST', '/api/activities', { content: value });
+      await send('PATCH', '/api/me', { publicName: value });
+      await send('PATCH', '/api/me', { timeZone: value });
+      for (const key of Object.keys(task)) await send('PUT', `/api/courses/${course}/plan`, { starts: today, ends: today, tasks: [{ ...task, [key]: value }] });
+      await send('PUT', `/api/courses/${course}/plan`, { starts: value as string, ends: today, tasks: [] });
+    }
+    assert.deepEqual(failed, []);
+    assert.equal(await users(), before);
+    assert.equal((await call('GET', `/api/books/${bookId}`, cookie)).body.title, 'Mía');
   });
 });
 

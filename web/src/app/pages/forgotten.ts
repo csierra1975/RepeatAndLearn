@@ -14,7 +14,7 @@ import { Session, errorMessage } from '../api';
         <form class="stack" (submit)="send($event)">
           <label class="field">
             <span>Correo electrónico</span>
-            <input name="email" type="email" autocomplete="username" required />
+            <input name="email" type="email" maxlength="254" autocomplete="username" required />
           </label>
           <p role="alert" class="error">{{ error() }}</p>
           <button class="primary" [disabled]="busy()">Enviarme el enlace</button>
