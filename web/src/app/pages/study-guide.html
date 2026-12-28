@@ -1,22 +1,23 @@
 <div class="guide">
   <div class="top">
-    <a class="button go-back" [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
+    <a class="button go-back" [routerLink]="[scope() === 'groups' ? '/grupos' : '/aprendizajes', id()]">{{ scope() === 'groups' ? 'Volver al grupo' : 'Volver al aprendizaje' }}</a>
     <h1>Guía de estudio</h1>
-    @if (course(); as course) { <strong>{{ course.title }}</strong> }
+    @if (content(); as content) { <strong>{{ content.title }}</strong> }
+    @if (scope() === 'groups') { <span class="hint">La siguen todas las personas del grupo.</span> }
     @if (percent() !== null) { <span class="hint">{{ percent() }} % del plan a hoy</span> }
     <span class="grow"></span>
     <span class="hint save" role="status">{{ changed() ? 'Hay cambios sin guardar' : exists() ? 'Guardada' : '' }}</span>
     @if (exists()) { <button type="button" class="save" (click)="reorganize()">Reorganizar</button> }
     @if (exists()) { <button type="button" class="save danger" (click)="deleteDialog.showModal()">Borrar la guía</button> }
-    <button type="button" class="primary save" [disabled]="busy() || !course() || (!changed() && exists())" (click)="save()">Guardar guía</button>
+    <button type="button" class="primary save" [disabled]="busy() || !content() || (!changed() && exists())" (click)="save()">Guardar guía</button>
   </div>
   <p role="alert" class="error">{{ error() }}</p>
   @if (note()) { <p class="notice save" role="status">{{ note() }}</p> }
-  <p class="narrow-only notice">La guía de estudio se diseña en el ordenador. Abre tu aprendizaje en una pantalla más ancha.</p>
+  <p class="narrow-only notice">La guía de estudio se diseña en el ordenador. Ábrela en una pantalla más ancha.</p>
 
-  @if (course()) {
+  @if (content()) {
     <div class="work">
-      <aside class="pane side-pane" [style.width.px]="leftWidth()" aria-label="Lo que tiene el aprendizaje">
+      <aside class="pane side-pane" [style.width.px]="leftWidth()" aria-label="Lo que tengo">
         <h2>Lo que tengo</h2>
         <p class="hint">Arrastra algo al calendario.</p>
         @for (group of groups; track group.id) {
@@ -38,7 +39,7 @@
             </ul>
           }
         }
-        @if (!items().length) { <p>Añade primero listas, situaciones, actividades o fichas al aprendizaje.</p> }
+        @if (!items().length) { <p>{{ scope() === 'groups' ? 'Comparte primero algo en el grupo.' : 'Añade primero listas, situaciones, actividades o fichas al aprendizaje.' }}</p> }
       </aside>
       <div class="split upright" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Ancho de la lista"
         (pointerdown)="split($event, 'left')" (keydown)="splitKey($event, 'left')"></div>
@@ -179,7 +180,7 @@
 <dialog #deleteDialog closedby="any" aria-labelledby="delete-guide-title">
   <div class="stack">
     <h2 id="delete-guide-title">¿Borrar la guía de estudio?</h2>
-    <p>Se borra todo lo planificado. El aprendizaje y lo que has practicado siguen igual.</p>
+    <p>Se borra todo lo planificado. Lo que hay en {{ scope() === 'groups' ? 'el grupo' : 'el aprendizaje' }} y lo practicado siguen igual.</p>
     <div class="row end"><button type="button" (click)="deleteDialog.close()">Cancelar</button>
       <button type="button" class="primary danger" (click)="deleteDialog.close(); deleteGuide()">Borrar la guía</button></div>
   </div>

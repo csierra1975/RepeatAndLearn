@@ -332,4 +332,27 @@ describe('the study guide', () => {
     await ana.setViewportSize({ width: 1280, height: 900 });
     assert.deepEqual(app.errors, []);
   });
+
+  it('is made for a group by whoever made it, and the others see what there is to do', async () => {
+    const book = await newList('En el hotel', ['una habitación', 'dos noches']);
+    const group = (await api(ana, 'post', '/api/groups', { name: 'Viajeros', language: 'en' })).id as string;
+    await api(ana, 'post', `/api/groups/${group}/items`, { bookId: book });
+    await api(ana, 'post', `/api/groups/${group}/invites`, { email: 'ben@example.com' });
+    await api(ben, 'post', `/api/groups/${group}/accept`, {});
+    await ana.setViewportSize({ width: 1600, height: 950 });
+    await ana.goto(`${url}/grupos/${group}`);
+    await ana.getByRole('link', { name: 'Guía de estudio' }).click();
+    await ana.locator('.product', { hasText: 'En el hotel' }).first().waitFor();
+    const today = await ana.evaluate(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
+    await ana.getByLabel('Comienzo', { exact: true }).fill(today);
+    await press(ana, 'Poner En el hotel en el calendario');
+    await press(ana, 'Guardar guía');
+    await see(ana, 'Guardada');
+    await ben.goto(`${url}/grupos/${group}`);
+    const todays = ben.getByRole('region', { name: 'Hoy te toca' });
+    await todays.getByText('Para hoy').waitFor();
+    assert.equal(await ben.getByRole('link', { name: 'Guía de estudio' }).count(), 0);
+    await ana.setViewportSize({ width: 1280, height: 900 });
+    assert.deepEqual(app.errors, []);
+  });
 });
