@@ -17,10 +17,8 @@ export interface RhythmSettings {
   rhythm: Rhythm;
   /** Listen to the person and mark what they say. */
   correction: boolean;
-  /** Seconds used by the custom rhythm. */
+  /** Seconds to think, in the custom rhythm. */
   think: number;
-  calm: number;
-  rest: number;
 }
 export interface Profile extends RhythmSettings, Look {
   id: string;
@@ -131,6 +129,8 @@ export interface Phrase {
   id: string;
   position: number;
   text: Record<string, string>;
+  /** About how long it takes to say it. */
+  seconds: number;
   automatic: string[];
   /** The phrase's own number, whatever book it is in. */
   phraseId: string;

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { OWN_PACE, about as said, fichaTime, bookTime, phrasesIn, phraseTime } from '../src/app/estimate.ts';
+import { OWN_PACE, about as said, fichaTime, bookTime, pageTime, phrasesIn, phraseTime } from '../src/app/estimate.ts';
 import { pausesOf } from '../src/app/rhythm.ts';
 
 const about = (seconds: number) => said(seconds).replaceAll('\u00a0', ' ');
@@ -10,14 +10,19 @@ test('a phrase takes longer the more there is to say in it', () => {
   assert.equal(round('Me llamo Carlos.'), 7);
   assert.equal(round('Sí.'), 7);
   assert.equal(round('¿Puede traernos la cuenta, por favor?'), 11);
-  assert.equal(round('Si hubiera sabido que venías, te habría preparado algo de cenar.'), 17);
+  assert.equal(round('Si hubiera sabido que venías, te habría preparado algo de cenar.'), 16);
 });
 
 test('and longer the slower the speed being practised', () => {
-  const mine = { think: 5, calm: 1, rest: 1 };
-  const pauses = (['lento', 'normal', 'rapido', 'personalizado'] as const).map((rhythm) => pausesOf({ rhythm, ...mine }).toFixed(1));
-  assert.deepEqual(pauses, ['6.5', '3.8', '2.4', '7.0']);
-  assert.equal(pausesOf({ rhythm: 'normal', ...mine }), OWN_PACE);
+  // Heard, said and heard again, the time to think of the speed, and half a second twice.
+  const one = (['lento', 'normal', 'rapido', 'muy-rapido', 'ultrarrapido', 'personalizado'] as const).map((rhythm) =>
+    pageTime([{ seconds: 1.1 }], pausesOf({ rhythm, think: 3 })).toFixed(1));
+  assert.deepEqual(one, ['8.3', '6.8', '5.8', '5.3', '4.8', '7.3']);
+  assert.equal(pausesOf({ rhythm: 'normal', think: 3 }), OWN_PACE);
+});
+
+test('a page takes what its own phrases take', () => {
+  assert.equal(pageTime([{ seconds: 1 }, { seconds: 3 }], 2), 16);
 });
 
 test('it is said without false precision', () => {

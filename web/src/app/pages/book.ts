@@ -7,7 +7,7 @@ import { BookDelete } from '../book-delete';
 import { BookMarket, BookUpdateNotice } from '../book-market';
 import { bookName, levelName } from '../book-name';
 import { BookTranslate } from '../book-translate';
-import { about, bookTime } from '../estimate';
+import { about, bookTime, pageTime } from '../estimate';
 import { Pagination } from '../pagination';
 import { PhraseAdder } from '../phrase-adder';
 import { Draft, TranslationField } from '../translation-fields';
@@ -207,6 +207,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
             }
           </ol>
           @if (page.pages > 1) {
+            <p class="hint">Practicar esta página: {{ pageTime(page.phrases) }}</p>
             <app-pagination [page]="page.page" [pages]="page.pages" (go)="goTo($event)" />
           }
         }
@@ -299,6 +300,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
   `,
 })
 export class BookPage implements OnInit {
+  protected readonly pageTime = (phrases: Phrase[]) => about(pageTime(phrases, this.session.pauses()));
   protected readonly time = (book: Book) => about(bookTime(book, this.session.libraryLanguage(this.idioma()), this.session.pauses()));
   protected readonly maxPhrase = MAX_PHRASE;
   protected readonly session = inject(Session);

@@ -17,6 +17,7 @@ CREATE TABLE users (
   -- Playback rhythm.
   rhythm text NOT NULL DEFAULT 'normal',
   think_seconds real NOT NULL DEFAULT 2,
+  -- These two are not used now: both pauses last the same for everybody.
   calm_seconds real NOT NULL DEFAULT 0.8,
   rest_seconds real NOT NULL DEFAULT 1,
   correction boolean NOT NULL DEFAULT false,
@@ -105,11 +106,17 @@ CREATE TABLE phrases (
 );
 CREATE INDEX phrases_order ON phrases (book_id, position);
 
+-- About how many seconds it takes to say a phrase, from its letters: some 15 a second, and never less than one.
+CREATE FUNCTION phrase_seconds(said text) RETURNS real LANGUAGE sql IMMUTABLE AS $$
+  SELECT round(greatest(1, length(said) / 15.0), 1)::real
+$$;
+
 CREATE TABLE phrase_texts (
   phrase_id bigint NOT NULL REFERENCES phrases ON DELETE CASCADE,
   lang text NOT NULL,
   content text NOT NULL,
   automatic boolean NOT NULL DEFAULT false,
+  seconds real NOT NULL GENERATED ALWAYS AS (phrase_seconds(content)) STORED,
   PRIMARY KEY (phrase_id, lang)
 );
 

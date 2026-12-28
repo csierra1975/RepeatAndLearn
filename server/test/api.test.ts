@@ -519,9 +519,9 @@ describe('books', () => {
   it('saves the rhythm of each person', async () => {
     const cookie = await register('rhythm@example.com');
     assert.equal((await call('GET', '/api/me', cookie)).body.rhythm, 'normal');
-    const saved = await call('PATCH', '/api/me', cookie, { rhythm: 'personalizado', think: 3.5, calm: 0.5, rest: 0 });
-    assert.deepEqual([saved.body.think, saved.body.calm, saved.body.rest], [3.5, 0.5, 0]);
-    assert.equal((await call('PATCH', '/api/me', cookie, { calm: 0.1 })).status, 400);
+    const saved = await call('PATCH', '/api/me', cookie, { rhythm: 'personalizado', think: 3.5 });
+    assert.deepEqual([saved.body.rhythm, saved.body.think], ['personalizado', 3.5]);
+    assert.equal((await call('PATCH', '/api/me', cookie, { think: 21 })).status, 400);
   });
 
   it('exports a book that imports back identical', async () => {
@@ -1150,6 +1150,8 @@ describe('books of situations', () => {
     const [book] = (await call('GET', '/api/situations', cookie)).body;
     assert.deepEqual([book.standard, book.number, book.title, book.phraseCount], [true, 1, 'En la prueba', 2]);
     assert.equal(book.spoken, 2.6, 'more letters, more time');
+    const { phrases } = (await call('GET', `/api/books/${book.id}/phrases?page=1`, cookie)).body;
+    assert.deepEqual(phrases.map((phrase: { seconds: number }) => phrase.seconds), [1.2, 1.4]);
     assert.deepEqual((await call('GET', '/api/books', cookie)).body, []);
     const url = `/api/books/${book.id}`;
     const [{ phraseId, text }] = (await call('GET', `${url}/phrases`, cookie)).body.phrases;

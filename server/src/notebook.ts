@@ -42,6 +42,7 @@ const PHRASES = `
     ((SELECT count(*) FROM phrases o WHERE o.book_id = p.book_id AND o.position < p.position)::int
       / b.phrases_per_page) + 1 AS page,
     (SELECT jsonb_object_agg(t.lang, t.content) FROM phrase_texts t WHERE t.phrase_id = p.id) AS text,
+    coalesce((SELECT t.seconds FROM phrase_texts t WHERE t.phrase_id = p.id AND t.lang = b.base_language), 1) AS seconds,
     (SELECT coalesce(jsonb_agg(t.lang), '[]') FROM phrase_texts t WHERE t.phrase_id = p.id AND t.automatic) AS automatic,
     EXISTS (SELECT 1 FROM favorites f WHERE f.learning_id = ${ACTIVE} AND f.phrase_id = p.id) AS favorite,
     coalesce((SELECT n.content FROM phrase_notes n WHERE n.learning_id = ${ACTIVE} AND n.phrase_id = p.id), '') AS note

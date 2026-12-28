@@ -2,17 +2,21 @@
 import type { Rhythm, RhythmSettings } from './api';
 import type { Timing } from './player';
 
-export const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
-  { id: 'lento', name: 'Lento', timing: { think: 4, calm: 1, rest: 1.5 } },
-  { id: 'normal', name: 'Normal', timing: { think: 2, calm: 0.8, rest: 1 } },
-  { id: 'rapido', name: 'Rápido', timing: { think: 1.2, calm: 0.7, rest: 0.5 } },
-  { id: 'muy-rapido', name: 'Muy rápido', timing: { think: 0.6, calm: 0.6, rest: 0.3 } },
-  { id: 'ultrarrapido', name: 'Ultrarrápido', timing: { think: 0.2, calm: 0.5, rest: 0 } },
+/** Seconds to think, before what the phrase takes to say: what changes with the speed. */
+export const RHYTHMS: { id: Rhythm; name: string; think?: number }[] = [
+  { id: 'lento', name: 'Lento', think: 4 },
+  { id: 'normal', name: 'Normal', think: 2.5 },
+  { id: 'rapido', name: 'Rápido', think: 1.5 },
+  { id: 'muy-rapido', name: 'Muy rápido', think: 1 },
+  { id: 'ultrarrapido', name: 'Ultrarrápido', think: 0.5 },
   { id: 'personalizado', name: 'Personalizado' },
 ];
+/** Before the answer and between phrases, at every speed. */
+const CALM = 0.5;
+const REST = 0.5;
 
-export function timingOf(me: Pick<RhythmSettings, 'rhythm'> & Timing): Timing {
-  return RHYTHMS.find((rhythm) => rhythm.id === me.rhythm)?.timing ?? me;
+export function timingOf(me: Pick<RhythmSettings, 'rhythm' | 'think'>): Timing {
+  return { think: RHYTHMS.find((rhythm) => rhythm.id === me.rhythm)?.think ?? me.think, calm: CALM, rest: REST };
 }
 
 /** Seconds of silence for each phrase, besides what it takes to say it. */

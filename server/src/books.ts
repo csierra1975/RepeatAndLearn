@@ -200,13 +200,14 @@ async function readPhrases(db: Db, book: Book, limit: number | null, offset = 0,
   const { rows } = await db.query(
     `SELECT p.code AS id, p.id AS key, p.position,
        jsonb_object_agg(t.lang, t.content) AS text,
+       coalesce(max(t.seconds) FILTER (WHERE t.lang = $5), 1) AS seconds,
        coalesce(jsonb_agg(t.lang ORDER BY t.lang) FILTER (WHERE t.automatic), '[]') AS automatic
      FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
      WHERE p.book_id = $1 AND ${written(4)}
      GROUP BY p.id ORDER BY ${random ? 'random()' : 'p.position'} LIMIT $2 OFFSET $3`,
-    [book.id, limit, offset, languages],
+    [book.id, limit, offset, languages, book.baseLanguage],
   );
-  return rows as { id: string; key: string; position: number; text: Record<string, string>; automatic: string[] }[];
+  return rows as { id: string; key: string; position: number; text: Record<string, string>; seconds: number; automatic: string[] }[];
 }
 
 /**

@@ -14,6 +14,7 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Book, Books, Courses, Grade, Phrase, PhrasePage, Rhythm, RunSummary, Session, TranslationStatus, VoiceResult, errorMessage } from '../api';
+import { about, pageTime } from '../estimate';
 import { microphone } from '../mic';
 import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
@@ -38,11 +39,8 @@ function readFlag(key: string) {
   }
 }
 
-const CUSTOM = [
-  { key: 'think', label: 'Segundos para pensar', min: 0 },
-  { key: 'calm', label: 'Segundos antes de la respuesta', min: 0.5 },
-  { key: 'rest', label: 'Segundos entre frases', min: 0 },
-] as const;
+/** Seconds without speaking that close your turn: longer than the pause before the answer, not to cut who hesitates. */
+const SILENCE = 0.8;
 
 type Dialog =
   | { kind: 'edit'; phrase: Phrase }
@@ -124,8 +122,11 @@ export class PracticePage implements OnInit {
   /** Under the title: which book it is and the phrases on screen. */
   protected readonly detail = computed(() => {
     const book = this.book();
-    if (this.mixed()) return this.range();
-    return book ? `Repetir · ${this.range()}` : '';
+    const [speak, learn] = [this.speak(), this.learn()];
+    const time = about(pageTime(this.data()?.phrases.filter(({ text }) => text[speak] && text[learn]) ?? [], this.session.pauses()));
+    const here = [this.range(), time].filter(Boolean).join(' · ');
+    if (this.mixed()) return here;
+    return book ? `Repetir · ${here}` : '';
   });
 
   /** The language of the pair that a book may not have in every phrase. */
@@ -144,7 +145,6 @@ export class PracticePage implements OnInit {
     { name: 'Compara', tip: 'Suena la respuesta y se muestra escrita' },
   ];
   protected readonly rhythms = RHYTHMS;
-  protected readonly custom = CUSTOM;
   protected readonly order = signal<'ordered' | 'random' | 'review'>('ordered');
   protected readonly random = computed(() => this.order() === 'random');
   protected readonly count = signal<number | null>(null);
@@ -441,10 +441,9 @@ export class PracticePage implements OnInit {
   /** Records your turn and sends it to be marked, without holding up the answer. */
   private async listenTurn(phraseId: string, seconds: number, answer: number, signal: AbortSignal) {
     if (this.shown().has(phraseId)) this.peeked.add(phraseId);
-    const silence = Math.min(1, Math.max(0.5, this.timing().calm));
     let recording;
     try {
-      recording = await this.mic.listen({ seconds, answer, silence }, signal);
+      recording = await this.mic.listen({ seconds, answer, silence: SILENCE }, signal);
     } catch (error) {
       if (signal.aborted) throw error;
       // Without a microphone the practice goes on, and the phrase gets no mark.
@@ -600,10 +599,10 @@ export class PracticePage implements OnInit {
     void this.attempt(() => this.session.setRhythm({ rhythm: (event.target as HTMLSelectElement).value as Rhythm }));
   }
 
-  protected setSeconds(key: 'think' | 'calm' | 'rest', event: Event) {
+  protected setThink(event: Event) {
     const field = event.target as HTMLInputElement;
     if (field.value === '' || !field.checkValidity()) return;
-    void this.attempt(() => this.session.setRhythm({ [key]: field.valueAsNumber }));
+    void this.attempt(() => this.session.setRhythm({ think: field.valueAsNumber }));
   }
 
   protected setOrder(order: 'ordered' | 'random' | 'review') {
