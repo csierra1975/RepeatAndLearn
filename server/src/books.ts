@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { BOOK_SECONDS } from './phrase-time.js';
+import { BOOK_SPOKEN } from './phrase-time.js';
 import type { Speech } from './speech.js';
 import { transaction, type Db, type Tx } from './db.js';
 import { AppError } from './errors.js';
@@ -229,7 +229,7 @@ export async function listBooks(
        coalesce(b.owner_id = $1 AND m.published AND NOT m.removed, false) AS published,
        coalesce(b.owner_id = $1 AND b.copied AND m.published AND NOT m.removed AND m.version > greatest(b.market_version, b.market_skipped), false) AS "hasUpdate",
        (SELECT count(*)::int FROM phrases p WHERE p.book_id = b.id) AS "phraseCount",
-       ${BOOK_SECONDS} AS seconds,
+       ${BOOK_SPOKEN} AS spoken,
        (SELECT coalesce(jsonb_object_agg(x.lang, x.total), '{}') FROM (
           SELECT t.lang, count(*)::int AS total FROM phrases p JOIN phrase_texts t ON t.phrase_id = p.id
           WHERE p.book_id = b.id GROUP BY t.lang) x) AS languages

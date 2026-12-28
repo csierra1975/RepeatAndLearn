@@ -211,7 +211,7 @@ export class BooksPage {
   }
 
   protected time(book: Book) {
-    return about(bookTime(book, this.language()));
+    return about(bookTime(book, this.language(), this.session.pauses()));
   }
 
   protected summary(book: Book) {

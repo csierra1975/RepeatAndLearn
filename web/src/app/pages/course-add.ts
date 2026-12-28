@@ -195,7 +195,7 @@ export class CourseAddPage implements OnInit {
           const partly = written < book.phraseCount ? ` · ${written} en ${this.session.languageName(lang).toLowerCase()}` : '';
           return {
             id: book.id, title: bookName(book), level: book.level, chosen: books.has(book.id),
-            detail: `${book.closed ? levelName(book.level) : 'borrador'} · ${book.phraseCount} frases${book.standard ? '' : partly}${book.phraseCount ? ` · ${about(bookTime(book, lang))}` : ''}`,
+            detail: `${book.closed ? levelName(book.level) : 'borrador'} · ${book.phraseCount} frases${book.standard ? '' : partly}${book.phraseCount ? ` · ${about(bookTime(book, lang, this.session.pauses()))}` : ''}`,
             draft: !book.closed,
             untranslated: book.closed && !book.standard && !written ? book : undefined,
           };

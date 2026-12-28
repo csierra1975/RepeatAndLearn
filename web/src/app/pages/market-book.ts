@@ -156,7 +156,7 @@ const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 
   `,
 })
 export class MarketBookPage implements OnInit {
-  protected readonly time = (book: MarketDetail) => about(bookTime(book, this.session.libraryLanguage(this.idioma())));
+  protected readonly time = (book: MarketDetail) => about(bookTime(book, this.session.libraryLanguage(this.idioma()), this.session.pauses()));
   protected readonly session = inject(Session);
   protected readonly router = inject(Router);
   private readonly market = inject(Market);

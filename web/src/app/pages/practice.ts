@@ -27,16 +27,9 @@ import { Words } from '../words';
 import { ICONS } from '../icon';
 import { Pagination } from '../pagination';
 import { CommonOptions, Option, OptionGroup, PracticeTop, oneOf } from '../practice-top';
+import { RHYTHMS, timingOf } from '../rhythm';
 import { Transcription } from '../transcriptions';
 
-const RHYTHMS: { id: Rhythm; name: string; timing?: Timing }[] = [
-  { id: 'lento', name: 'Lento', timing: { think: 4, calm: 1, rest: 1.5 } },
-  { id: 'normal', name: 'Normal', timing: { think: 2, calm: 0.8, rest: 1 } },
-  { id: 'rapido', name: 'Rápido', timing: { think: 1.2, calm: 0.7, rest: 0.5 } },
-  { id: 'muy-rapido', name: 'Muy rápido', timing: { think: 0.6, calm: 0.6, rest: 0.3 } },
-  { id: 'ultrarrapido', name: 'Ultrarrápido', timing: { think: 0.2, calm: 0.5, rest: 0 } },
-  { id: 'personalizado', name: 'Personalizado' },
-];
 function readFlag(key: string) {
   try {
     return localStorage.getItem(key) === 'yes';
@@ -359,8 +352,7 @@ export class PracticePage implements OnInit {
   }
 
   private timing(): Timing {
-    const me = this.session.profile()!;
-    return RHYTHMS.find((rhythm) => rhythm.id === me.rhythm)?.timing ?? me;
+    return timingOf(this.session.profile()!);
   }
 
   private onPlayback(state: PlayerState) {

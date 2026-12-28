@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { catchError, firstValueFrom, throwError } from 'rxjs';
 import type { Target } from './grammar-api';
 import { Look, applyLook } from './look';
+import { pausesOf } from './rhythm';
 import type { PdfStyle } from './pdf/styles';
 import type { QuotaKind } from './quotas';
 
@@ -99,8 +100,8 @@ export interface Book {
   baseLanguage: string;
   phrasesPerPage: number;
   phraseCount: number;
-  /** About how long it takes to practise them all. */
-  seconds: number;
+  /** Seconds it takes to say each of them once. */
+  spoken: number;
   /** Phrases to review today. */
   due: number;
   languages: Record<string, number>;
@@ -397,6 +398,9 @@ export class Session {
     this.profile.set(null);
   }
 
+  /** Seconds of pause for each phrase at the speed the person practises. */
+  readonly pauses = computed(() => pausesOf(this.profile()!));
+
   /** The language being learned, also while practising the other way round. */
   readonly studiedCode = computed(() => {
     const { speakLanguage, learnLanguage, baseLanguage } = this.profile()!;
@@ -577,8 +581,8 @@ export interface MarketBook {
   level: Level;
   baseLanguage: string;
   phraseCount: number;
-  /** About how long it takes to practise them all. */
-  seconds: number;
+  /** Seconds it takes to say each of them once. */
+  spoken: number;
   languages: Record<string, number>;
   updatedAt: string;
   author: string;

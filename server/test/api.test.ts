@@ -1149,7 +1149,7 @@ describe('books of situations', () => {
     const cookie = await register('situations@example.com');
     const [book] = (await call('GET', '/api/situations', cookie)).body;
     assert.deepEqual([book.standard, book.number, book.title, book.phraseCount], [true, 1, 'En la prueba', 2]);
-    assert.equal(book.seconds, 13, 'more letters, more time');
+    assert.equal(book.spoken, 2.6, 'more letters, more time');
     assert.deepEqual((await call('GET', '/api/books', cookie)).body, []);
     const url = `/api/books/${book.id}`;
     const [{ phraseId, text }] = (await call('GET', `${url}/phrases`, cookie)).body.phrases;
@@ -1424,8 +1424,8 @@ describe('the market', () => {
     assert.equal((await found(ben, '?q=peluqueria&language=en')).length, 1);
     assert.equal((await found(ben, '?q=peluqueria&language=nl')).length, 0);
     assert.deepEqual([book.title, book.author, book.phraseCount, book.ratings, book.copyId], [details.title, 'Ana', 3, 0, null]);
-    assert.equal(book.seconds, 17);
-    assert.equal((await call('GET', `/api/books/${bookId}`, ana)).body.seconds, 17, 'the same as in the market');
+    assert.equal(book.spoken, 3.1);
+    assert.equal((await call('GET', `/api/books/${bookId}`, ana)).body.spoken, 3.1, 'the same as in the market');
     marketId = book.id;
     assert.doesNotMatch(JSON.stringify((await call('GET', `/api/market/${marketId}`, ben)).body), /market-ana@/);
     assert.equal((await found(ben, '?kind=personalizado')).length, 0);

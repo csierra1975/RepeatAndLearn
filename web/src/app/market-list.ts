@@ -58,7 +58,7 @@ import { Stars, oneDecimal } from './stars';
   `,
 })
 export class MarketList {
-  protected readonly time = (book: MarketBook) => about(bookTime(book, this.language()));
+  protected readonly time = (book: MarketBook) => about(bookTime(book, this.language(), this.session.pauses()));
   /** Lists of phrases, or situations people made. */
   readonly kind = input.required<'personalizado' | 'situacion'>();
   protected readonly session = inject(Session);

@@ -1,5 +1,6 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Session } from './api';
 import { about, phrasesTime } from './estimate';
 import { Summary } from './notebook';
 
@@ -24,6 +25,7 @@ import { Summary } from './notebook';
   `,
 })
 export class TodayReview {
+  private readonly session = inject(Session);
   readonly summary = input.required<Summary>();
   protected readonly text = computed(() => {
     const { review } = this.summary();
@@ -33,7 +35,7 @@ export class TodayReview {
       ...count(review.favorites, 'favorita', 'favoritas'),
       ...count(review.words, 'palabra', 'palabras'),
     ];
-    const time = about(phrasesTime(review.failed + review.favorites + review.words));
+    const time = about(phrasesTime(review.failed + review.favorites + review.words, this.session.pauses()));
     return parts.length ? `${parts.join(', ').replace(/, ([^,]*)$/, ' y $1')} · ${time}` : 'Hoy no te queda nada pendiente.';
   });
 }

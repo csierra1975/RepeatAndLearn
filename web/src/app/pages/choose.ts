@@ -4,7 +4,7 @@ import { Book, Books, Courses, Session, errorMessage } from '../api';
 import { BookDelete } from '../book-delete';
 import { BookMarket } from '../book-market';
 import { bookName, levelName } from '../book-name';
-import { about, bookTime, linesTime, phrasesIn, phraseTime } from '../estimate';
+import { OWN_PACE, about, bookTime, linesTime, phrasesIn, phraseTime } from '../estimate';
 import { ICONS, Icon } from '../icon';
 import { LanguagePair } from '../language-pair';
 import { PdfExport } from '../pdf-export';
@@ -99,24 +99,24 @@ export class ChoosePage implements OnInit {
     const book = this.book();
     return book ? phrasesIn(book, this.session.studiedCode()) : 0;
   });
+  /** By the seconds of pause for each phrase. */
   private readonly seconds = computed(() => {
     const book = this.book();
-    return book ? bookTime(book, this.session.studiedCode()) : 0;
+    return book ? (pauses: number) => bookTime(book, this.session.studiedCode(), pauses) : () => 0;
   });
   /** Of one page, when there are several. */
   protected readonly pageTime = computed(() => {
     const size = this.book()?.phrasesPerPage ?? 0;
     const all = this.phrases();
-    return all > size ? about((this.seconds() * size) / all) : '';
+    return all > size ? about((this.seconds()(this.session.pauses()) * size) / all) : '';
   });
   /** Only the ways of practising this book has. */
   protected readonly modes = computed(() => {
     const learning = this.session.languageName(this.session.profile()!.learnLanguage).toLowerCase();
-    const all = about(this.seconds());
     const link = (...rest: string[]) => ['/libros', this.id(), ...rest];
     return [
-      { name: 'Repetir', what: 'Oyes la frase, la dices tú y comparas.', icon: ICONS.voice, link: link(), time: all },
-      { name: 'Oído', what: `La oyes en ${learning}, sin texto, y compruebas si la entiendes.`, icon: ICONS.listen, link: link('oido'), time: all },
+      { name: 'Repetir', what: 'Oyes la frase, la dices tú y comparas.', icon: ICONS.voice, link: link(), time: about(this.seconds()(this.session.pauses())) },
+      { name: 'Oído', what: `La oyes en ${learning}, sin texto, y compruebas si la entiendes.`, icon: ICONS.listen, link: link('oido'), time: about(this.seconds()(OWN_PACE)) },
       ...(this.varied()
         ? [{ name: 'Variaciones', what: 'Cambias una parte de la frase para construir otras.', icon: ICONS.random, link: link('variaciones'), time: about(this.varied()) }]
         : []),
