@@ -90,6 +90,8 @@ export const routes: Routes = [
       { path: 'aprendizajes/:id/estadisticas', title: 'Estadísticas · RepeatAndLearn', loadComponent: () => import('./pages/course-stats').then((m) => m.CourseStatsPage) },
       { path: 'aprendizajes/:id/anadir/:tipo', title: 'Añadir al aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course-add').then((m) => m.CourseAddPage) },
       { path: 'aprendizajes/:id/tarjetas', data: { footer: false }, title: 'Tarjetas · RepeatAndLearn', loadComponent: () => import('./pages/course-study').then((m) => m.CourseStudyPage) },
+      { path: 'aprendizajes/:id/guia', data: { footer: false }, title: 'Guía de estudio · RepeatAndLearn', loadComponent: () => import('./pages/study-guide').then((m) => m.StudyGuidePage),
+        canDeactivate: [(page: { canLeave(): boolean | Promise<boolean> }) => page.canLeave()] },
       { path: 'aprendizajes/:id', title: 'Aprendizaje · RepeatAndLearn', loadComponent: () => import('./pages/course').then((m) => m.CoursePage) },
       { path: 'fichas', title: 'Fichas · RepeatAndLearn', loadComponent: () => import('./pages/cards').then((m) => m.CardsPage) },
       { path: 'fichas/:id', title: 'Ficha · RepeatAndLearn', loadComponent: () => import('./pages/card').then((m) => m.CardPage) },

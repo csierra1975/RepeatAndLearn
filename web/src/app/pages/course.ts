@@ -41,7 +41,10 @@ import { TodayReview } from '../today-review';
         <div class="stack">
           <p class="hint">{{ session.languageName(current.language) }} · nivel {{ levelName(current.level) }}</p>
           <app-language-pair />
-          <a class="button start" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
+          <div class="row">
+            <a class="button" [routerLink]="['/aprendizajes', current.id, 'estadisticas']">Ver estadísticas</a>
+            <a class="button" [routerLink]="['/aprendizajes', current.id, 'guia']">Guía de estudio</a>
+          </div>
         </div>
 
         @if (books().length) {
@@ -192,7 +195,7 @@ import { TodayReview } from '../today-review';
       @if (taking(); as one) {
         <div class="stack">
           <h2 id="take-title">¿Seguro que quieres quitar «{{ one.name }}»?</h2>
-          <p>Sale de este aprendizaje. Sigue en la Biblioteca y no se pierde lo que has practicado.</p>
+          <p>Sale de este aprendizaje y de su guía de estudio. Sigue en la Biblioteca y no se pierde lo que has practicado.</p>
           <div class="row end">
             <button type="button" (click)="confirmTake.close()">Cancelar</button>
             <button type="button" class="primary danger" [disabled]="removing()" (click)="take()">Quitar</button>

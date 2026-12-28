@@ -1,0 +1,45 @@
+/* The calendar, the summary under it and the properties. */
+.plan { flex: none; display: flex; flex-direction: column; overflow: hidden; }
+.pane-head { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+.views { display: flex; gap: 4px; }
+.views button[aria-pressed='true'] { background: var(--brand); color: var(--on-brand); }
+.heads, .line-row { display: flex; flex: none; }
+.gutter { flex: none; width: 130px; box-sizing: border-box; }
+.heads { border-bottom: 1px solid var(--line); text-align: center; font-weight: 700; }
+.heads .columns-of { flex: 1; display: flex; min-width: 0; }
+.heads span.day { flex: 1; min-width: 0; padding: 5px 0; overflow: hidden; white-space: nowrap; }
+.heads .narrow-day { white-space: pre-line !important; font-size: 0.75rem; line-height: 1.15; }
+.grid { flex: 1; min-height: 120px; display: flex; margin: 10px 0; }
+.hours { position: relative; }
+.hours span { position: absolute; right: 8px; transform: translateY(-50%); font-size: 0.75rem; color: var(--muted); }
+.area { position: relative; flex: 1; min-width: 0; }
+.hour { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); opacity: 0.7; }
+.edge { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); opacity: 0.7; }
+.outside { position: absolute; top: 0; bottom: 0; background: var(--off); opacity: 0.55; }
+.block { position: absolute; box-sizing: border-box; min-height: 18px; overflow: hidden; background: var(--fill); color: #10231f; border: 1.5px solid var(--edge); border-left-width: 4px; border-radius: 6px; padding: 0 3px; font-size: 0.75rem; line-height: 1.25; cursor: grab; touch-action: none; user-select: none; text-align: left; }
+.guide .block { display: block; min-height: 18px; padding: 0 3px; border-radius: 6px; border: 1.5px solid var(--edge); border-left-width: 4px; font-size: 0.75rem; font-weight: 400; color: #10231f; background: var(--fill); }
+.block b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.again { background-image: repeating-linear-gradient(135deg, transparent 0 5px, #fff9 5px 9px) !important; border-style: dashed !important; border-left-style: solid !important; }
+.guide .block.now { outline: 3px solid var(--ink); outline-offset: 1px; z-index: 3; }
+.block.mini { border-width: 1px !important; padding: 0 !important; }
+.block.thin { border: 0 !important; border-radius: 0 !important; padding: 0 !important; background: var(--edge) !important; }
+.handle { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; cursor: ns-resize; background: color-mix(in srgb, var(--edge) 35%, transparent); }
+.drop { position: absolute; box-sizing: border-box; border: 2.5px dashed var(--edge); background: var(--fill); color: #10231f; border-radius: 7px; font-weight: 700; padding: 2px 6px; pointer-events: none; white-space: nowrap; z-index: 5; }
+
+.summary-pane { flex: 1; display: flex; flex-direction: column; }
+.line-row { border-bottom: 1px solid var(--line); min-height: 28px; }
+.line-row .gutter { padding: 4px 8px; font-weight: 600; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.timeline { position: relative; flex: 1; min-width: 0; }
+.chip-bar { position: absolute; top: 4px; bottom: 4px; box-sizing: border-box; min-width: 3px; background: var(--fill); color: #10231f; border: 1px solid var(--edge); border-radius: 6px; font-size: 0.75rem; font-weight: 700; text-align: center; white-space: nowrap; overflow: hidden; }
+.chip-bar.thin { background: var(--edge); border-radius: 2px; }
+
+.facts { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; margin: 0; }
+.facts dd { margin: 0; font-weight: 700; text-align: right; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.two label, .one { display: flex; flex-direction: column; gap: 3px; min-width: 0; color: var(--muted); font-size: 0.8125rem; }
+.two input, .one input { width: 100%; box-sizing: border-box; color: var(--ink); }
+.where button { width: 100%; justify-content: space-between; border-color: var(--line); font-weight: 400; }
+.where button[aria-current='true'] { background: var(--soft); font-weight: 700; }
+
+.follow { position: fixed; z-index: 50; pointer-events: none; width: 200px; box-shadow: 0 8px 22px rgb(0 0 0 / 0.3); }
+
