@@ -97,7 +97,7 @@ import { LibraryAsk } from '../library-ask';
           <p class="hint">Quienes estén en «{{ current.name }}» podrán usarlo mientras siga en el grupo. No pongas datos personales.</p>
           <p role="alert" class="error">{{ shareError() }}</p>
           @if (available(); as all) {
-            @if (!all.length) { <p class="hint">No te queda nada por compartir. Aquí salen tus listas listas para practicar, tus situaciones y tus actividades.</p> }
+            @if (!all.length) { <p class="hint">No te queda nada por compartir. Aquí salen tus listas listas para practicar, tus situaciones y tus actividades que estén en {{ session.languageName(current.language).toLowerCase() }}.</p> }
             <ul class="share-list">
               @for (one of all; track one.bookId ?? one.activityId) {
                 <li>

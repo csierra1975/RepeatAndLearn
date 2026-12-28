@@ -32,7 +32,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
         <app-activity-list [market]="market()" [language]="language()" />
       } @else if (current() === 'situaciones') {
         @if (situations(); as all) {
-          @if (!market() && !shownSituations().length && !ownSituations().length) {
+          @if (!market() && !shownSituations().length && !ownSituations().length && !untranslated().length) {
             <p class="hint">Todavía no tienes situaciones. Crea la tuya o añade las que quieras desde <a routerLink="/libros" [queryParams]="{ ver: 'situaciones', de: 'market' }" queryParamsHandling="merge">Market</a>.</p>
           }
           <ul class="books">
@@ -80,7 +80,7 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
           }
         }
       } @else if (books(); as mine) {
-        @if (!own().length && !copies().length) {
+        @if (!own().length && !copies().length && !untranslated().length) {
           <p class="hint">Crea tu primera lista con las frases que quieras aprender, una a una o desde un fichero, o añade una del market.</p>
         }
         @if (own().length) {
@@ -122,6 +122,11 @@ const TABS = ['mios', 'market', 'situaciones', 'actividades'];
           </section>
         }
       }
+      @if (!market() && untranslated().length) {
+        <button type="button" class="link" [attr.aria-expanded]="showAll()" (click)="showAll.set(!showAll())">
+          {{ showAll() ? 'Ocultar' : 'Ver' }} las no traducidas al {{ session.languageName(language()).toLowerCase() }} ({{ untranslated().length }})
+        </button>
+      }
       </section>
       <app-library-ask />
     </div>
@@ -150,9 +155,18 @@ export class BooksPage {
   protected readonly error = signal('');
   protected readonly name = bookName;
   protected readonly levelName = levelName;
-  protected readonly own = computed(() => (this.books() ?? []).filter((book) => !book.copied && !book.asSituation));
-  protected readonly copies = computed(() => (this.books() ?? []).filter((book) => book.copied && !book.asSituation));
-  protected readonly ownSituations = computed(() => (this.books() ?? []).filter((book) => book.asSituation));
+  /** Asked to see the lists that have nothing in the language chosen too, to open and translate them. */
+  protected readonly showAll = signal(false);
+  private readonly mine = computed(() => (this.books() ?? []).filter((book) => this.showAll() || this.inLanguage(book)));
+  protected readonly own = computed(() => this.mine().filter((book) => !book.copied && !book.asSituation));
+  protected readonly copies = computed(() => this.mine().filter((book) => book.copied && !book.asSituation));
+  protected readonly ownSituations = computed(() => this.mine().filter((book) => book.asSituation));
+  /** Those of this tab that are left out. */
+  protected readonly untranslated = computed(() => {
+    const current = this.current();
+    if (current !== 'mios' && current !== 'situaciones') return [];
+    return (this.books() ?? []).filter((book) => book.asSituation === (current === 'situaciones') && !this.inLanguage(book));
+  });
   /** The server sends books ordered by collection and number, so grouping keeps that order. */
   protected readonly collections = computed(() => {
     const groups = new Map<string, Book[]>();
@@ -187,6 +201,12 @@ export class BooksPage {
 
   private mark({ id }: Book, added: boolean) {
     this.situations.update((all) => all?.map((one) => (one.id === id ? { ...one, added } : one)) ?? null);
+  }
+
+  /** Whether something of it is written in the language chosen. One still empty is being made. */
+  private inLanguage({ baseLanguage, languages, phraseCount }: Book) {
+    const chosen = this.language();
+    return !phraseCount || chosen === baseLanguage || !!languages[chosen];
   }
 
   protected summary(book: Book) {
