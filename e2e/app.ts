@@ -5,6 +5,8 @@ import { chromium, type Browser, type Page } from 'playwright';
 import { buildApp } from '../server/src/app.js';
 import { createDb } from '../server/src/db.js';
 
+/** Whoever makes an account with it is superadministrator. */
+export const ADMIN = 'jefa@example.com';
 const FIRST_PORT = Number(process.env['E2E_PORT'] ?? 3999);
 
 /** Half a second of silence. */
@@ -44,6 +46,7 @@ export async function start(name = 'e2e', number = 0) {
     recognizer: { transcribe: async () => heard.shift() ?? 'nothing at all' },
     mailer: { send: async (to, _subject, text) => void mails.push({ to, text }) },
     appUrl: url,
+    admins: [ADMIN],
     situationsDir: fileURLToPath(new URL('../server/content/situations', import.meta.url)),
     webRoot: fileURLToPath(new URL('../web/dist/web/browser', import.meta.url)),
   });

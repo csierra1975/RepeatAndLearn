@@ -5,8 +5,6 @@ export type WayId = 'biblioteca' | 'frases' | 'aprendizaje' | 'grupo';
 export interface Stop {
   icon: string;
   text: string;
-  /** Not made yet: it is shown, but as something to come. */
-  soon?: boolean;
 }
 
 export interface Way {
@@ -38,7 +36,7 @@ export const WAYS: Way[] = [
   },
   {
     id: 'aprendizaje', icon: ICONS.book, name: 'Crear un aprendizaje', when: 'Todo lo que estudias de un idioma, junto.',
-    stops: [{ icon: ICONS.book, text: 'Elige idioma y nivel' }, { icon: ICONS.plus, text: 'Añade lo que quieras' }, { icon: ICONS.calendar, text: 'Guía de estudio', soon: true }],
+    stops: [{ icon: ICONS.book, text: 'Elige idioma y nivel' }, { icon: ICONS.plus, text: 'Añade lo que quieras' }, { icon: ICONS.calendar, text: 'Planifica tus días, si quieres' }],
     lead: 'Junta en un sitio todo lo que estudias de un idioma.',
     go: { name: 'Crear un aprendizaje', link: '/aprendizajes/nuevo' },
   },

@@ -13,6 +13,8 @@ const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
 const PENALTY = 10;
 /** Days until a phrase comes back after each good answer. */
 export const INTERVALS = [1, 3, 7, 14, 30];
+/** The page of a book. The database keeps it as an integer, which has a limit. */
+const pageSchema = { type: 'integer', minimum: 1, maximum: 100_000 } as const;
 export const daySchema = { type: 'string', pattern: '^\\d{4}-\\d{2}-\\d{2}$' } as const;
 
 /** The person's local date, accepted only if it is close to the server's. */
@@ -184,7 +186,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
           // "null" goes first so that type coercion does not turn null into 0.
           properties: {
             bookId: { anyOf: [{ type: 'null' }, { type: 'string' }] },
-            page: { anyOf: [{ type: 'null' }, { type: 'integer', minimum: 1 }] },
+            page: { anyOf: [{ type: 'null' }, pageSchema] },
             courseId: { type: 'string' },
           },
         },
@@ -245,7 +247,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
           type: 'object',
           required: ['bookId', 'page'],
           additionalProperties: false,
-          properties: { bookId: { type: 'string' }, page: { type: 'integer', minimum: 1 }, courseId: { type: 'string' } },
+          properties: { bookId: { type: 'string' }, page: pageSchema, courseId: { type: 'string' } },
         },
       },
     },

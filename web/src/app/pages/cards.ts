@@ -30,7 +30,7 @@ const GROUPS = [
       </header>
       <label class="field">
         <span class="unseen">Buscar</span>
-        <input type="search" placeholder="Buscar: cocina, rodilla, coche…" [value]="query()" (input)="query.set($any($event.target).value)" />
+        <input type="search" maxlength="100" placeholder="Buscar: cocina, rodilla, coche…" [value]="query()" (input)="query.set($any($event.target).value)" />
       </label>
       <div class="card-groups" role="group" aria-label="Filtrar por tema">
         <button type="button" class="chip" [attr.aria-pressed]="!group()" (click)="group.set(null)">Todas</button>

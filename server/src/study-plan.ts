@@ -117,12 +117,13 @@ export function guideReader(db: Db) {
   /** What a person has practised, from the day the guide starts, of what is planned in it. */
   async function worked(userId: string, language: string, plan: Plan, today: string, dayOf: (date: Date) => string) {
     const of = (kind: Task['kind']) => [...new Set(plan.tasks.filter((task) => task.kind === kind).map((task) => task.item))];
-    // A list or a situation is done page by page, repeating it or only listening: each page is its share of it.
+    // A list or a situation is done page by page, repeating it or only listening, in either direction: each page is
+    // its share of it.
     const { rows: pages } = await db.query(
       `SELECT 'book' AS kind, b.id::text AS item, x.date,
          100.0 * least(b.phrases_per_page, n.total - (x.page - 1) * b.phrases_per_page) / n.total AS amount
-       FROM (SELECT book_id, page, finished_at AS date FROM practice_runs WHERE user_id = $1 AND learn = $3 AND completed
-             UNION ALL SELECT book_id, page, listened_at FROM page_listens WHERE user_id = $1 AND learn = $3) x
+       FROM (SELECT book_id, page, finished_at AS date FROM practice_runs WHERE user_id = $1 AND $3 IN (learn, speak) AND completed
+             UNION ALL SELECT book_id, page, listened_at FROM page_listens WHERE user_id = $1 AND $3 IN (learn, speak)) x
        JOIN books b ON b.id = x.book_id
        CROSS JOIN LATERAL (SELECT count(*)::int AS total FROM phrases p
          JOIN phrase_texts t ON t.phrase_id = p.id AND t.lang = $3 WHERE p.book_id = b.id) n

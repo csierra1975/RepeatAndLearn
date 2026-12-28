@@ -24,6 +24,7 @@
     "test:e2e": "npm run build -w web && tsc -p e2e/tsconfig.json && tsx --test e2e/*.test.ts"
   },
   "devDependencies": {
+    "axe-core": "^4.14.1",
     "playwright": "^1.63.0",
     "tsx": "^4.23.16",
     "typescript": "~6.0.2"
