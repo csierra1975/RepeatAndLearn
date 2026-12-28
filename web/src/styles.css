@@ -368,7 +368,7 @@ app-help, app-course-help { display: block; }
 .trainer :focus-visible { outline-color: var(--on-panel); }
 .trainer select, .trainer input { color: var(--ink); }
 .phrases li.current { background: var(--now); box-shadow: inset 0 0 0 2px var(--accent); }
-input[type='number'] { width: 110px; }
+input[type='number'], .field input.figures { width: 110px; }
 
 .score { min-width: 44px; padding: 4px 8px; border-radius: 8px; text-align: center; }
 .score.bien { background: var(--good-bg); color: var(--good); }

@@ -1,9 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
+import { FullNotice } from '../full-notice';
 
 @Component({
-  imports: [RouterLink],
+  imports: [FullNotice, RouterLink],
   template: `
     <div class="page narrow">
       <span class="brand">RepeatAndLearn</span>
@@ -30,53 +31,57 @@ import { Session, errorMessage } from '../api';
         <h1>{{ creating() ? 'Crear cuenta' : 'Entrar' }}</h1>
         @if (back !== '/') { <p class="callout">Entra en tu cuenta para conectar tu asistente.</p> }
         <p>Aprende idiomas repitiendo frases en voz alta, con gramática, un cuaderno para tus dudas y vocabulario, y estadísticas de tu progreso.</p>
-        <form (submit)="submit($event)" class="stack">
-          <label class="field">
-            <span>Correo electrónico</span>
-            <input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required />
-          </label>
-          <label class="field">
-            <span>Contraseña</span>
-            <input name="password" type="password" required
-              [attr.minlength]="creating() ? 12 : null"
-              [autocomplete]="creating() ? 'new-password' : 'current-password'"
-              [attr.aria-describedby]="creating() ? 'password-help' : null" />
-          </label>
-          @if (creating()) {
-            <span id="password-help" class="hint">Al menos 12 caracteres.</span>
+        @if (creating() && full()) {
+          <app-full-notice />
+        } @else {
+          <form (submit)="submit($event)" class="stack">
             <label class="field">
-              <span>Mi idioma (el que ya hablas)</span>
-              <select name="base" (change)="base.set($any($event.target).value)">
-                @for (language of session.languages(); track language.code) {
-                  <option [value]="language.code" [selected]="language.code === base()">{{ language.name }}</option>
-                }
-              </select>
+              <span>Correo electrónico</span>
+              <input name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required />
             </label>
-            <span class="hint">No se puede cambiar después.</span>
             <label class="field">
-              <span>Idioma que quiero aprender</span>
-              <select name="learn" (change)="learn.set($any($event.target).value)">
-                @for (language of targets(); track language.code) {
-                  <option [value]="language.code" [selected]="language.code === learning()">{{ language.name }}</option>
-                }
-              </select>
+              <span>Contraseña</span>
+              <input name="password" type="password" required
+                [attr.minlength]="creating() ? 12 : null"
+                [autocomplete]="creating() ? 'new-password' : 'current-password'"
+                [attr.aria-describedby]="creating() ? 'password-help' : null" />
             </label>
-            <span class="hint">Podrás cambiarlo en tu cuenta y aprender también otros.</span>
-          }
-          <label class="tick">
-            <input name="remember" type="checkbox" />
-            <span>Mantener la sesión abierta (usa una <a routerLink="/cookies" target="_blank">cookie</a> durante 30 días)</span>
-          </label>
-          @if (creating()) {
+            @if (creating()) {
+              <span id="password-help" class="hint">Al menos 12 caracteres.</span>
+              <label class="field">
+                <span>Mi idioma (el que ya hablas)</span>
+                <select name="base" (change)="base.set($any($event.target).value)">
+                  @for (language of session.languages(); track language.code) {
+                    <option [value]="language.code" [selected]="language.code === base()">{{ language.name }}</option>
+                  }
+                </select>
+              </label>
+              <span class="hint">No se puede cambiar después.</span>
+              <label class="field">
+                <span>Idioma que quiero aprender</span>
+                <select name="learn" (change)="learn.set($any($event.target).value)">
+                  @for (language of targets(); track language.code) {
+                    <option [value]="language.code" [selected]="language.code === learning()">{{ language.name }}</option>
+                  }
+                </select>
+              </label>
+              <span class="hint">Podrás cambiarlo en tu cuenta y aprender también otros.</span>
+            }
             <label class="tick">
-              <input name="age" type="checkbox" required />
-              <span>Tengo 14 años o más</span>
+              <input name="remember" type="checkbox" />
+              <span>Mantener la sesión abierta (usa una <a routerLink="/cookies" target="_blank">cookie</a> durante 30 días)</span>
             </label>
-            <p class="hint">Al crear la cuenta aceptas las <a routerLink="/condiciones" target="_blank">condiciones de uso</a>. En <a routerLink="/privacidad" target="_blank">privacidad</a> te contamos qué datos guardamos.</p>
-          }
-          <p role="alert" class="error">{{ error() }}</p>
-          <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
-        </form>
+            @if (creating()) {
+              <label class="tick">
+                <input name="age" type="checkbox" required />
+                <span>Tengo 14 años o más</span>
+              </label>
+              <p class="hint">Al crear la cuenta aceptas las <a routerLink="/condiciones" target="_blank">condiciones de uso</a>. En <a routerLink="/privacidad" target="_blank">privacidad</a> te contamos qué datos guardamos.</p>
+            }
+            <p role="alert" class="error">{{ error() }}</p>
+            <button class="primary" [disabled]="busy()">{{ creating() ? 'Crear cuenta' : 'Entrar' }}</button>
+          </form>
+        }
         @if (!creating()) {
           <a class="link back" routerLink="/olvidada">He olvidado la contraseña</a>
         }
@@ -95,6 +100,8 @@ export class AuthPage {
     ? inject(ActivatedRoute).snapshot.queryParamMap.get('volver')!
     : '/';
   protected readonly creating = signal(false);
+  /** No more accounts are admitted. */
+  protected readonly full = signal(false);
   protected readonly base = signal('es');
   protected readonly learn = signal('en');
   protected readonly targets = computed(() => this.session.languages().filter(({ code }) => code !== this.base()));
@@ -108,6 +115,7 @@ export class AuthPage {
   protected readonly error = signal('');
 
   constructor() {
+    void this.session.registerOpen().then((open) => this.full.set(!open));
     this.session.loadLanguages().catch((error) => this.error.set(errorMessage(error)));
   }
 
