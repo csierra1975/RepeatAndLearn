@@ -357,11 +357,24 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       const { activity, exercise } = await ready(request.userId, request.params);
       const marked = mark(exercise, request.body.answers, activity.language);
       const good = marked.filter(({ ok }) => ok).length;
-      await db.query(
-        `INSERT INTO activity_marks (activity_id, exercise, good, total, user_id) VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (activity_id, user_id, exercise) DO UPDATE SET good = excluded.good, total = excluded.total`,
-        [activity.id, request.params.exercise, good, marked.length, request.userId],
-      );
+      const able = activity.exercises.flatMap((one) => ('exercise' in one ? [one.id] : []));
+      await transaction(db, async (tx) => {
+        // Two answers at once must not both miss that the last one is in.
+        await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`${request.userId} ${activity.id}`]);
+        await tx.query(
+          `INSERT INTO activity_marks (activity_id, exercise, good, total, user_id) VALUES ($1, $2, $3, $4, $5)
+           ON CONFLICT (activity_id, user_id, exercise) DO UPDATE SET good = excluded.good, total = excluded.total, counted = false`,
+          [activity.id, request.params.exercise, good, marked.length, request.userId],
+        );
+        const { rows } = await tx.query(
+          'SELECT count(*)::int AS n FROM activity_marks WHERE activity_id = $1 AND user_id = $2 AND NOT counted AND exercise = ANY($3::text[])',
+          [activity.id, request.userId, able],
+        );
+        // Every exercise answered since the last time: it has been gone through once more.
+        if (rows[0].n < able.length) return;
+        await tx.query('INSERT INTO activity_passes (activity_id, user_id) VALUES ($1, $2)', [activity.id, request.userId]);
+        await tx.query('UPDATE activity_marks SET counted = true WHERE activity_id = $1 AND user_id = $2', [activity.id, request.userId]);
+      });
       return { good, total: marked.length, items: marked };
     },
   );

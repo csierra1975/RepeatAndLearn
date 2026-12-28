@@ -1,7 +1,7 @@
 // The fichas: families of words on a drawing. Fixed content in server/content/cards, the same for everybody.
 import { readdirSync, readFileSync } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
-import type { Db } from './db.js';
+import { transaction, type Db } from './db.js';
 import { AppError } from './errors.js';
 import { ACTIVE } from './learnings.js';
 import { inLibrary } from './library.js';
@@ -54,6 +54,16 @@ export function cardRoutes(app: FastifyInstance, db: Db, voice: Speech) {
     return new Set(rows.map((row) => row.word as string));
   };
 
+  /** The words pressed since the ficha was last completed, and how many times it has been. */
+  const studiedBy = async (userId: string, card: string, to: Lang) => {
+    const { rows } = await db.query(
+      `SELECT array(SELECT word FROM card_seen WHERE user_id = $1 AND card = $2 AND lang = $3) AS seen,
+         (SELECT count(*)::int FROM card_passes WHERE user_id = $1 AND card = $2 AND lang = $3) AS passes`,
+      [userId, card, to],
+    );
+    return rows[0] as { seen: string[]; passes: number };
+  };
+
   app.get<Pair>('/api/cards', { schema: pair }, async (request) => {
     const { from, to } = request.query;
     const learned = await learnedBy(request.userId, to);
@@ -86,6 +96,7 @@ export function cardRoutes(app: FastifyInstance, db: Db, voice: Speech) {
       id: card.id,
       title: card.title[from],
       translation: card.title[to],
+      ...(await studiedBy(request.userId, card.id, to)),
       drawings: card.drawings.map(({ id, title, box, words }) => ({
         id,
         title,
@@ -116,6 +127,35 @@ export function cardRoutes(app: FastifyInstance, db: Db, voice: Speech) {
       const audio = await voice.say(spoken, (example ? found.example : found.text)[spoken]);
       reply.type('audio/wav');
       return audio;
+    },
+  );
+
+  // A word of the ficha has been pressed. With all of them it is completed, and starts over.
+  app.post<{ Params: { id: string }; Body: { lang: Lang; word: string } }>(
+    '/api/cards/:id/seen',
+    {
+      schema: {
+        body: { type: 'object', required: ['lang', 'word'], additionalProperties: false, properties: { lang, word: { type: 'string', maxLength: 80 } } },
+      },
+    },
+    async (request) => {
+      const card = cardOf(request.params.id);
+      const keys = wordsOf(card).map(({ key }) => key);
+      const { lang: spoken, word } = request.body;
+      if (!keys.includes(word)) throw new AppError(404, 'No encontramos esa palabra.');
+      const of = [request.userId, card.id, spoken];
+      await transaction(db, async (tx) => {
+        await tx.query('SELECT pg_advisory_xact_lock(hashtext($1))', [of.join(' ')]);
+        await tx.query('INSERT INTO card_seen (user_id, card, lang, word) VALUES ($1, $2, $3, $4) ON CONFLICT DO NOTHING', [...of, word]);
+        const { rows } = await tx.query(
+          'SELECT count(*)::int AS n FROM card_seen WHERE user_id = $1 AND card = $2 AND lang = $3 AND word = ANY($4::text[])',
+          [...of, keys],
+        );
+        if (rows[0].n < keys.length) return;
+        await tx.query('DELETE FROM card_seen WHERE user_id = $1 AND card = $2 AND lang = $3', of);
+        await tx.query('INSERT INTO card_passes (user_id, card, lang) VALUES ($1, $2, $3)', of);
+      });
+      return studiedBy(request.userId, card.id, spoken);
     },
   );
 

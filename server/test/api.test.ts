@@ -1900,6 +1900,21 @@ describe('fichas', () => {
     assert.equal((await call('GET', '/api/cards?from=es&to=xx', cookie)).status, 400);
   });
 
+  it('completes a ficha when every word of it has been pressed, and counts each time', async () => {
+    const cookie = await register('pulsa@example.com');
+    const { body: card } = await call('GET', `/api/cards/cocina?${pair}`, cookie);
+    const keys: string[] = card.drawings.flatMap((drawing: { words: { key: string }[] }) => drawing.words.map((word) => word.key));
+    const press = async (word: string) => (await call('POST', '/api/cards/cocina/seen', cookie, { lang: 'en', word })).body;
+    assert.deepEqual([card.seen, card.passes], [[], 0]);
+    await press(keys[0]!);
+    assert.deepEqual(await press(keys[0]!), { seen: [keys[0]], passes: 0 });
+    for (const key of keys.slice(1, -1)) await press(key);
+    assert.deepEqual(await press(keys.at(-1)!), { seen: [], passes: 1 });
+    for (const key of keys) await press(key);
+    assert.equal((await call('GET', `/api/cards/cocina?${pair}`, cookie)).body.passes, 2);
+    assert.equal((await call('POST', '/api/cards/cocina/seen', cookie, { lang: 'en', word: 'cocina:nada' })).status, 404);
+  });
+
   it('says a word and its example, and keeps the ones that are learned by language', async () => {
     const cookie = await register('fichas2@example.com');
     const { body: card } = await call('GET', `/api/cards/cocina?${pair}`, cookie);
@@ -1933,6 +1948,29 @@ describe('activities', () => {
     ...over,
   });
   const send = (cookie: string, url: string, content: object) => call('POST', url, cookie, { content: JSON.stringify(content) });
+
+  it('keeps each time every exercise of an activity has been answered', async () => {
+    const cookie = await register('pasadas@example.com');
+    const { body: { id } } = await send(cookie, '/api/activities', file());
+    const at = `/api/activities/${id}`;
+    // The second one has a problem, so it is not one to be done.
+    const [first, , last] = (await call('GET', at, cookie)).body.exercises;
+    const check = async (one: { id: string }) =>
+      assert.equal((await call('POST', `${at}/exercises/${one.id}/check`, cookie, { answers: [] })).status, 200);
+    const passes = async () => (await db.query('SELECT count(*)::int AS n FROM activity_passes WHERE activity_id = $1', [id])).rows[0].n;
+    await check(first);
+    await check(first);
+    assert.equal(await passes(), 0);
+    await check(last);
+    assert.equal(await passes(), 1);
+    // Another one needs all of them again, whether or not it is started over.
+    await check(last);
+    assert.equal(await passes(), 1);
+    await check(first);
+    assert.equal(await passes(), 2);
+    await call('DELETE', `${at}/marks`, cookie);
+    assert.equal(await passes(), 2);
+  });
 
   it('imports, does, changes and exports an activity', async () => {
     const cookie = await register('activities@example.com');

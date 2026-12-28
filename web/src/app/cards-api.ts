@@ -33,6 +33,10 @@ export interface CardContent {
   title: string;
   translation: string;
   drawings: CardDrawing[];
+  /** The words pressed since it was last completed. */
+  seen: string[];
+  /** Times every word of it has been pressed. */
+  passes: number;
 }
 
 /** The language of the meanings and the one of the words. */
@@ -54,6 +58,8 @@ export class Cards {
   one = (id: string, pair: CardPair) => firstValueFrom(this.http.get<CardContent>(`/api/cards/${encodeURIComponent(id)}`, { params: { ...pair } }));
   add = (id: string) => firstValueFrom(this.http.put(`/api/library/cards/${encodeURIComponent(id)}`, {}));
   remove = (id: string) => firstValueFrom(this.http.delete(`/api/library/cards/${encodeURIComponent(id)}`));
+  seen = (id: string, lang: string, word: string) =>
+    firstValueFrom(this.http.post<Pick<CardContent, 'seen' | 'passes'>>(`/api/cards/${encodeURIComponent(id)}/seen`, { lang, word }));
   learned = (id: string, lang: string, words: string[]) =>
     firstValueFrom(this.http.post(`/api/cards/${encodeURIComponent(id)}/learned`, { lang, words }));
   audio = (id: string, lang: string, word: string, example = false) =>
