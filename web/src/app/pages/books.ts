@@ -211,7 +211,7 @@ export class BooksPage {
   }
 
   protected time(book: Book) {
-    return about(phrasesTime(phrasesIn(book, this.language())));
+    return about(phrasesTime(phrasesIn(book, this.language()), book.level));
   }
 
   protected summary(book: Book) {

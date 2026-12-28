@@ -77,7 +77,7 @@ import { TodayReview } from '../today-review';
                   <a class="progress-card mini" [class]="stateOf(far).id" [routerLink]="['/libros', book.id, 'elegir']" [queryParams]="{ aprendizaje: current.id }">
                     <strong>{{ name(book) }}</strong>
                     <span>{{ book.phraseCount === 1 ? '1 frase' : book.phraseCount + ' frases' }} · {{ levelName(book.level) }}</span>
-                    <span>{{ about(phrasesTime(phrasesIn(book, current.language))) }}</span>
+                    <span>{{ about(phrasesTime(phrasesIn(book, current.language), book.level)) }}</span>
                     @if (!book.standard && (book.languages[current.language] ?? 0) < book.phraseCount && current.language !== book.baseLanguage) {
                       <span>{{ book.languages[current.language] ?? 0 }} en {{ session.languageName(current.language).toLowerCase() }}</span>
                     }

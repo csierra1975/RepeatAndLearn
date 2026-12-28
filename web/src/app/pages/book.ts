@@ -299,7 +299,7 @@ import { LengthLimit, MAX_PHRASE } from '../length-limit';
   `,
 })
 export class BookPage implements OnInit {
-  protected readonly time = (book: Book) => about(phrasesTime(phrasesIn(book, this.session.libraryLanguage(this.idioma()))));
+  protected readonly time = (book: Book) => about(phrasesTime(phrasesIn(book, this.session.libraryLanguage(this.idioma())), book.level));
   protected readonly maxPhrase = MAX_PHRASE;
   protected readonly session = inject(Session);
   private readonly books = inject(Books);

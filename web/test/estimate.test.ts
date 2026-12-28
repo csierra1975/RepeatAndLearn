@@ -4,13 +4,14 @@ import { about as said, fichaTime, phrasesIn, phrasesTime } from '../src/app/est
 
 const about = (seconds: number) => said(seconds).replaceAll('\u00a0', ' ');
 
-test('a hundred phrases take over half an hour, and it is said without false precision', () => {
-  assert.equal(phrasesTime(100), 2000);
-  assert.equal(about(phrasesTime(100)), '35 min aprox.');
-  assert.equal(about(phrasesTime(25)), '8 min aprox.');
-  assert.equal(about(phrasesTime(1)), '1 min aprox.');
-  assert.equal(about(phrasesTime(178)), '1 h aprox.');
-  assert.equal(about(phrasesTime(750)), '4 h 15 min aprox.');
+test('the phrases take longer the higher their level, and it is said without false precision', () => {
+  assert.deepEqual((['principiante', 'medio', 'avanzado'] as const).map((level) => phrasesTime(100, level)), [1000, 1500, 1800]);
+  assert.equal(about(phrasesTime(100, 'principiante')), '15 min aprox.');
+  assert.equal(about(phrasesTime(25, 'principiante')), '4 min aprox.');
+  assert.equal(about(phrasesTime(1, 'principiante')), '1 min aprox.');
+  assert.equal(about(phrasesTime(200, 'avanzado')), '1 h aprox.');
+  assert.equal(about(phrasesTime(750, 'principiante')), '2 h aprox.');
+  assert.equal(about(phrasesTime(750, 'medio')), '3 h 15 min aprox.');
   assert.equal(about(0), '');
 });
 

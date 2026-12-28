@@ -1,13 +1,14 @@
 // About how long each thing takes to somebody who is learning: with its pauses, its doubts and the time to
 // think, not how fast it could be gone through. What activities take is worked out by the server, which has
 // their exercises (server/src/activity-time.ts). Without Angular, so it can be tested alone.
+import type { Level } from './api';
 import type { Topic } from './grammar-api';
 import { duration } from './study-period';
 
-/** Hearing a phrase, trying to say it, hearing the answer, and stopping now and then. */
-const PHRASE = 20;
-/** Half of the lines of a dialogue are only heard. */
-const LINE = 15;
+/** Hearing a phrase, trying to say it, hearing the answer, and stopping now and then: the higher the level, the longer they are. */
+const PHRASE: Record<Level, number> = { principiante: 10, medio: 15, avanzado: 18 };
+/** Of a phrase: half of the lines of a dialogue are only heard. */
+const LINE = 0.75;
 /** Hearing a word of a ficha, finding it in the drawing, its example, and its turn in the test. */
 const WORD = 25;
 /** Remembering an expression, turning its card over and marking it. */
@@ -17,8 +18,9 @@ const READ_WORD = 0.6;
 /** Hearing an example of the grammar, or seeing why a mistake is one. */
 const EXAMPLE = 10;
 
-export const phrasesTime = (phrases: number) => phrases * PHRASE;
-export const linesTime = (lines: number) => lines * LINE;
+/** Phrases of several levels together count as the middle one. */
+export const phrasesTime = (phrases: number, level: Level = 'medio') => phrases * PHRASE[level];
+export const linesTime = (lines: number, level: Level) => phrasesTime(lines, level) * LINE;
 export const fichaTime = (words: number) => words * WORD;
 export const flashcardsTime = (cards: number) => cards * FLASHCARD;
 

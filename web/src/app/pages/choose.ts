@@ -102,21 +102,21 @@ export class ChoosePage implements OnInit {
   /** Of one page, when there are several. */
   protected readonly pageTime = computed(() => {
     const size = this.book()?.phrasesPerPage ?? 0;
-    return this.phrases() > size ? about(phrasesTime(size)) : '';
+    return this.phrases() > size ? about(phrasesTime(size, this.book()?.level)) : '';
   });
   /** Only the ways of practising this book has. */
   protected readonly modes = computed(() => {
     const learning = this.session.languageName(this.session.profile()!.learnLanguage).toLowerCase();
-    const all = about(phrasesTime(this.phrases()));
+    const all = about(phrasesTime(this.phrases(), this.book()?.level));
     const link = (...rest: string[]) => ['/libros', this.id(), ...rest];
     return [
       { name: 'Repetir', what: 'Oyes la frase, la dices tú y comparas.', icon: ICONS.voice, link: link(), time: all },
       { name: 'Oído', what: `La oyes en ${learning}, sin texto, y compruebas si la entiendes.`, icon: ICONS.listen, link: link('oido'), time: all },
       ...(this.varied()
-        ? [{ name: 'Variaciones', what: 'Cambias una parte de la frase para construir otras.', icon: ICONS.random, link: link('variaciones'), time: about(phrasesTime(this.varied())) }]
+        ? [{ name: 'Variaciones', what: 'Cambias una parte de la frase para construir otras.', icon: ICONS.random, link: link('variaciones'), time: about(phrasesTime(this.varied(), this.book()?.level)) }]
         : []),
       ...(this.spoken()
-        ? [{ name: 'Conversación', what: 'Un diálogo: la app dice un papel y tú el otro.', icon: ICONS.talk, link: link('conversacion'), time: about(linesTime(this.spoken())) }]
+        ? [{ name: 'Conversación', what: 'Un diálogo: la app dice un papel y tú el otro.', icon: ICONS.talk, link: link('conversacion'), time: about(linesTime(this.spoken(), this.book()?.level ?? 'medio')) }]
         : []),
     ];
   });

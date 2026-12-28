@@ -180,7 +180,7 @@ export class GroupPage implements OnInit {
     const size = one.activityId
       ? one.exercises === 1 ? '1 ejercicio' : `${one.exercises} ejercicios`
       : one.phrases === 1 ? '1 frase' : `${one.phrases} frases`;
-    return [size, about(one.seconds ?? phrasesTime(one.phrases ?? 0))].filter(Boolean).join(' · ');
+    return [size, about(one.seconds ?? phrasesTime(one.phrases ?? 0, one.level as Level))].filter(Boolean).join(' · ');
   }
 
   protected link(item: SharedItem) {
