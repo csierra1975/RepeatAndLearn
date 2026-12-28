@@ -308,8 +308,8 @@ describe('the study guide', () => {
     const today = await ana.evaluate(() => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10));
     await ana.getByLabel('Comienzo', { exact: true }).fill(today);
     await press(ana, 'Semana');
+    // The button puts it on the first day of the guide in sight, which is today.
     await press(ana, 'Poner En el aeropuerto en el calendario');
-    await ana.getByLabel('Día', { exact: true }).fill(today);
     await press(ana, 'Guardar guía');
     await see(ana, '0 % del plan a hoy');
     await ana.goto(`${url}/`);
