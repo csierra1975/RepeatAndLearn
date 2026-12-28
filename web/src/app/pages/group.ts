@@ -24,6 +24,10 @@ import { LibraryAsk } from '../library-ask';
             </div>
           </header>
 
+          @if (news()?.changes) {
+            <p class="callout">{{ news()!.ids.size ? 'Hay novedades desde tu última visita: están marcadas como «Nuevo».' : 'Desde tu última visita ha salido algo o alguien del grupo.' }}</p>
+          }
+
           <section class="stack" aria-labelledby="shared-title">
             <div class="row between">
               <h2 id="shared-title">Compartido</h2>
@@ -34,7 +38,8 @@ import { LibraryAsk } from '../library-ask';
               @for (item of current.items; track item.id) {
                 <li [class.takeable]="item.removable">
                   <a class="progress-card" [routerLink]="link(item)" [queryParams]="item.bookId ? { idioma: current.language } : {}">
-                    <span class="badges"><span class="badge">{{ typeName(item) }}</span> <span class="badge">{{ level(item.level) }}</span></span>
+                    <span class="badges"><span class="badge">{{ typeName(item) }}</span> <span class="badge">{{ level(item.level) }}</span>
+                      @if (news()?.ids?.has('item ' + item.id)) { <span class="badge warn">Nuevo</span> }</span>
                     <strong class="book-title">{{ title(item) }}</strong>
                     <span>{{ size(item) }} · {{ session.languageName(item.language) }}</span>
                     <span class="hint">{{ item.mine ? 'Lo compartes tú' : 'De ' + item.by }}</span>
@@ -53,7 +58,8 @@ import { LibraryAsk } from '../library-ask';
               @for (person of current.people; track person.id) {
                 <li>
                   <span><strong>{{ person.name }}</strong>@if (person.me) { (tú) }
-                    @if (person.owner) { <span class="badge">creó el grupo</span> }</span>
+                    @if (person.owner) { <span class="badge">creó el grupo</span> }
+                    @if (news()?.ids?.has(person.id)) { <span class="badge warn">Nuevo</span> }</span>
                   @if (current.mine && !person.me) { <button type="button" [attr.aria-label]="'Quitar a ' + person.name" (click)="expel(person)">Quitar</button> }
                 </li>
               }
@@ -128,6 +134,8 @@ export class GroupPage implements OnInit {
   protected readonly shareError = signal('');
   protected readonly inviteError = signal('');
   protected readonly notice = signal('');
+  /** What has been new since coming in; it stays marked while the page is open. */
+  protected readonly news = signal<{ changes: boolean; ids: Set<string> } | null>(null);
 
   ngOnInit() {
     this.session.course.set(null);
@@ -136,7 +144,20 @@ export class GroupPage implements OnInit {
 
   private async load() {
     try {
-      this.group.set(await this.api.get(this.id()));
+      const group = await this.api.get(this.id());
+      this.group.set(group);
+      // Added to what was already marked: something can arrive while the page is open.
+      const before = this.news();
+      this.news.set({
+        changes: group.changes || !!before?.changes,
+        ids: new Set([
+          ...(before?.ids ?? []),
+          ...group.items.filter((item) => item.isNew).map((item) => `item ${item.id}`),
+          ...group.people.filter((person) => person.isNew).map((person) => person.id),
+        ]),
+      });
+      // Not being able to note it only means being warned again.
+      if (group.changes) await this.api.seen(group.id, group.changedAt).catch(() => {});
     } catch (error) {
       this.error.set(errorMessage(error));
     }

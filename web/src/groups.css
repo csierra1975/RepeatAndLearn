@@ -1,5 +1,7 @@
 /* «Grupos»: the cards, the invitations and the dialogs. */
 .head { flex-wrap: nowrap; }
+.card-text .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.card-text .news { margin-bottom: 8px; }
 .kind { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 8px; padding: 4px 11px 4px 9px; border-radius: 999px; font-size: 0.875rem; font-weight: 700; background: #fff; color: #10231f; border: 1.5px solid #10231f; }
 .kind.teaching { background: #ffc94d; }
 .kind.ranking { background: #0f4a3f; color: #fff; }
@@ -54,3 +56,8 @@ dialog.new-group { width: min(980px, calc(100vw - 32px)); }
   .invites li { flex-direction: column; align-items: stretch; }
   .invites li .row button { flex: 1; }
 }
+
+/* The warning on coming in. */
+.group-news { display: flex; align-items: center; gap: 12px; box-sizing: border-box; width: calc(100% - 28px); max-width: 928px; margin: 12px auto 0; padding: 10px 12px 10px 18px; border-radius: 16px; background: var(--now); font-weight: 700; }
+.group-news .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.group-news :is(a, button) { flex: none; }

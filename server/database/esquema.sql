@@ -603,7 +603,9 @@ CREATE TABLE groups (
   -- Only the normal ones can be created for now.
   kind text NOT NULL CHECK (kind IN ('normal', 'teaching', 'ranking')),
   language text NOT NULL,
-  created_at timestamptz NOT NULL DEFAULT clock_timestamp()
+  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  -- When something was last shared or taken out, or somebody joined or left.
+  changed_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
 CREATE INDEX groups_owner ON groups (owner_id);
 
@@ -612,6 +614,8 @@ CREATE TABLE group_members (
   group_id uuid NOT NULL REFERENCES groups ON DELETE CASCADE,
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
   joined_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+  -- When this person last looked at it.
+  seen_at timestamptz NOT NULL DEFAULT clock_timestamp(),
   PRIMARY KEY (group_id, user_id)
 );
 CREATE INDEX group_members_user ON group_members (user_id);
@@ -652,3 +656,12 @@ CREATE FUNCTION shared_activity(reader uuid, activity uuid) RETURNS boolean LANG
     JOIN users a ON a.id = i.added_by AND a.blocked_at IS NULL
     WHERE i.activity_id = activity AND m.user_id = reader)
 $$;
+
+CREATE FUNCTION group_has_changed() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+  UPDATE groups SET changed_at = clock_timestamp() WHERE id = OLD.group_id;
+  RETURN NULL;
+END
+$$;
+CREATE TRIGGER group_items_gone AFTER DELETE ON group_items FOR EACH ROW EXECUTE FUNCTION group_has_changed();
+CREATE TRIGGER group_members_gone AFTER DELETE ON group_members FOR EACH ROW EXECUTE FUNCTION group_has_changed();

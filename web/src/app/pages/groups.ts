@@ -54,7 +54,8 @@ import { NickNeeded } from '../nick-needed';
                 <a [routerLink]="['/grupos', group.id]">
                   <img [src]="picture(group.kind)" alt="" width="340" height="221" />
                   <span class="card-text">
-                    <span class="kind" [class]="group.kind"><app-icon [path]="kind(group.kind).icon" />{{ kind(group.kind).name }}</span>
+                    <span class="badges"><span class="kind" [class]="group.kind"><app-icon [path]="kind(group.kind).icon" />{{ kind(group.kind).name }}</span>
+                      @if (group.changes) { <span class="badge warn news">Novedades</span> }</span>
                     <strong>{{ group.name }}</strong>
                     <span class="hint">{{ session.languageName(group.language) }} · {{ people(group.people) }}</span>
                     <small>{{ group.items === 1 ? '1 cosa compartida' : group.items + ' cosas compartidas' }}</small>

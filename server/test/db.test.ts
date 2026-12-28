@@ -67,7 +67,8 @@ test('a database from before, with its migrations, ends up like a new one', asyn
       return await contents(db);
     } finally {
       await db.end();
-      await server.query(`DROP DATABASE ${name} WITH (FORCE)`);
+      // Without FORCE, which waits for the connections just closed instead of cutting them: cutting one fails the test.
+      await server.query(`DROP DATABASE ${name}`);
       await server.end();
     }
   };
