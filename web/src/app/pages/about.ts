@@ -28,7 +28,7 @@ export class ContactPage {
       <p>Las frases se leen con <a href="https://github.com/OHF-Voice/piper1-gpl" rel="noopener">Piper</a> y estas voces:</p>
       <ul>
         <li><strong>Inglés:</strong> voz de Cori Samuel, hecha con el <a href="https://www.openslr.org/109/" rel="noopener">Hi-Fi Multi-Speaker English TTS Dataset</a> de NVIDIA Corporation, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>.</li>
-        <li><strong>Francés:</strong> hecha con el <a href="https://datashare.is.ed.ac.uk/handle/10283/2353" rel="noopener">corpus SIWIS</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, y a partir de la voz inglesa.</li>
+        <li><strong>Francés:</strong> hecha con el <a href="https://doi.org/10.7488/ds/1705" rel="noopener">corpus SIWIS</a> (2017), de Junichi Yamagishi, Pierre-Edouard Honnet, Philip Garner y Alexandros Lazaridis, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" rel="noopener">CC BY 4.0</a>, y a partir de la voz inglesa.</li>
         <li><strong>Español:</strong> voz «davefx», de <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice</a>, CC0.</li>
         <li><strong>Alemán:</strong> voz de Thorsten Müller, del proyecto <a href="https://github.com/thorstenMueller/Thorsten-Voice" rel="noopener">Thorsten-Voice</a>, CC0.</li>
         <li><strong>Neerlandés:</strong> voz «pim», de <a href="https://github.com/OHF-Voice/voice-datasets" rel="noopener">OHF-Voice</a>, CC0.</li>
