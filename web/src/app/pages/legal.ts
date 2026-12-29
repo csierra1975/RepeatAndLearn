@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { Document } from '../document';
 import { CONTACT_EMAIL, OWNER } from '../owner';
 
-const UPDATED = '28 de diciembre de 2026';
+const UPDATED = '29 de diciembre de 2026';
 
 @Component({
   imports: [Document, RouterLink],
@@ -62,7 +62,7 @@ export class LegalNoticePage {
       <p>El correo solo se usa para confirmar tu cuenta, para entrar y para recuperar la contraseña, para avisarte de las invitaciones a grupos y, si lo activas en «Mi cuenta», para recordarte lo que te toca en tu guía de estudio. No enviamos publicidad.</p>
 
       <h2>Lo que ven los demás</h2>
-      <p>Solo lo que tú publiques: las listas de frases, situaciones y actividades que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. En un grupo, quienes están en él ven tu nick y lo que compartes, mientras siga compartido, y la guía de estudio del grupo si lo creaste tú; quien crea un grupo escribe el correo de las personas a las que invita, y solo esa persona lo ve. Tus notas, tu progreso y lo que ni publicas ni compartes no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
+      <p>Solo lo que tú publiques: las listas de frases, situaciones y actividades que pones en el market, con su nombre y descripción, y tus reseñas, siempre junto a tu nick. Tu correo no se enseña a las demás personas. En un grupo, quienes están en él ven tu nick y lo que compartes, mientras siga compartido, y la guía de estudio del grupo si lo creaste tú; quien crea un grupo escribe el correo de las personas a las que invita, y solo esa persona lo ve. En un grupo «Teaching», quien lo creó ve además, de cada persona y solo sobre lo compartido en él, cuánto lleva hecho, sus notas medias, su ritmo de audio, el tiempo que le dedica y el último día. En un grupo «Ranking», todo el grupo ve el puesto, los puntos y el tiempo de cada cual en lo compartido. Antes de unirte se te avisa del tipo de grupo, y al salir dejan de verse. Fuera de eso, tus notas, tu progreso y lo que ni publicas ni compartes no los ve nadie más. Quienes administran la aplicación ven el correo y el nick de cada cuenta, lo que se publica en el market y las denuncias, con quién las envía, para poder atenderlas.</p>
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>

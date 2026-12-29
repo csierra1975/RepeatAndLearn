@@ -14,7 +14,7 @@ let ana: Page;
 let ben: Page;
 const password = 'una-clave-bien-larga';
 /** What there is to open. */
-const made = { book: '', activity: '', exercise: '', card: '', course: '', group: '', situation: '', listing: '' };
+const made = { book: '', activity: '', exercise: '', card: '', course: '', group: '', situation: '', listing: '', teaching: '', ranking: '' };
 
 async function api(page: Page, method: 'get' | 'post' | 'put' | 'patch', path: string, data?: object) {
   const response = await page.request[method](`${url}${path}`, { data });
@@ -59,6 +59,13 @@ before(async () => {
   await api(ana, 'post', `/api/groups/${made.group}/items`, { bookId: made.book });
   await api(ana, 'post', `/api/groups/${made.group}/invites`, { email: 'ben@example.com' });
   await api(ben, 'post', `/api/groups/${made.group}/accept`, {});
+  for (const [kind, name] of [['teaching', 'Clase de tarde'], ['ranking', 'Liga de junio']] as const) {
+    made[kind] = (await api(ana, 'post', '/api/groups', { name, language: 'en', kind })).id;
+    await api(ana, 'post', `/api/groups/${made[kind]}/items`, { bookId: made.book });
+    await api(ana, 'post', `/api/groups/${made[kind]}/items`, { activityId: made.activity });
+    await api(ana, 'post', `/api/groups/${made[kind]}/invites`, { email: 'ben@example.com' });
+    await api(ben, 'post', `/api/groups/${made[kind]}/accept`, {});
+  }
   const day = new Date().toISOString().slice(0, 10);
   const plan = (kind: string, item: string) => ({ starts: day, ends: day, tasks: [{ day, minute: 600, kind, item, from: 0, to: 100 }] });
   await api(ana, 'put', `/api/courses/${made.course}/plan`, plan('card', made.card));
@@ -67,7 +74,7 @@ before(async () => {
 after(() => app?.stop());
 
 const SCREENS = () => [
-  '/', '/progreso', '/grupos', `/grupos/${made.group}`, `/grupos/${made.group}/guia`, '/repaso',
+  '/', '/progreso', '/grupos', `/grupos/${made.group}`, `/grupos/${made.group}/guia`, `/grupos/${made.teaching}`, `/grupos/${made.ranking}`, '/repaso',
   '/libros', '/libros?ver=situaciones', '/libros?ver=actividades', '/fichas', '/libros?de=market', '/libros/nuevo',
   `/libros/${made.book}`, `/libros/${made.book}/elegir`, `/libros/${made.book}/editar`, `/libros/${made.book}/oido`,
   `/libros/${made.book}/estadisticas`, `/libros/${made.book}/oido/estadisticas`,

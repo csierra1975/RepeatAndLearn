@@ -2490,7 +2490,7 @@ describe('groups', () => {
     }
     const idOf = async (cookie: string) => (await call('GET', '/api/me', cookie)).body.id as string;
 
-    assert.equal((await call('POST', '/api/groups', ana, { name: 'Clase', language: 'en', kind: 'teaching' })).status, 400);
+    assert.equal((await call('POST', '/api/groups', ana, { name: 'Clase', language: 'en', kind: 'otro' })).status, 400);
     const made = await call('POST', '/api/groups', ana, { name: 'Viajar', language: 'en' });
     assert.equal(made.status, 201);
     const at = `/api/groups/${made.body.id}`;
@@ -2633,6 +2633,102 @@ describe('groups', () => {
     assert.equal((await call('DELETE', at, ana)).status, 204);
     assert.deepEqual((await call('GET', '/api/groups', ana)).body, { groups: [], invites: [] });
     assert.equal((await call('GET', '/api/groups')).status, 401);
+  });
+});
+
+describe('teaching and ranking groups', () => {
+  interface Told {
+    name: string;
+    me: boolean;
+    week: { points: number; seconds: number };
+    all: { points: number; seconds: number };
+    lastDay?: string;
+    items?: { percent: number; done: number; total: number; score: number | null }[];
+  }
+  const today = new Date().toISOString().slice(0, 10);
+
+  async function classOf(kind: string, tag: string) {
+    const [owner, one, two] = await Promise.all(['jefa', 'uno', 'dos'].map((who) => register(`${tag}-${who}@example.com`)));
+    for (const [cookie, publicName] of [[owner, `Jefa ${tag}`], [one, `Uno ${tag}`], [two, `Dos ${tag}`]] as const)
+      assert.equal((await call('PATCH', '/api/me', cookie, { publicName })).status, 200);
+    const made = await call('POST', '/api/groups', owner, { name: 'Clase', language: 'en', kind });
+    assert.equal(made.status, 201);
+    const group = made.body.id as string;
+    const before = mails.length;
+    for (const who of ['uno', 'dos']) await call('POST', `/api/groups/${group}/invites`, owner, { email: `${tag}-${who}@example.com` });
+    await mailsArrive(() => mails.length >= before + 2);
+    const sent = mails.splice(before);
+    for (const cookie of [one, two]) assert.equal((await call('POST', `/api/groups/${group}/accept`, cookie)).status, 204);
+    // Three phrases in pages of two, and an activity of one exercise.
+    const bookId = (await call('POST', '/api/books', owner, newBook(['Uno', 'Dos', 'Tres'], 10))).body.bookId as string;
+    await db.query('UPDATE books SET phrases_per_page = 2 WHERE id = $1', [bookId]);
+    await db.query(
+      `INSERT INTO phrase_texts (phrase_id, lang, content) SELECT id, 'en', 'x' || position FROM phrases WHERE book_id = $1
+       ON CONFLICT DO NOTHING`, [bookId]);
+    await db.query('UPDATE books SET closed = true WHERE id = $1', [bookId]);
+    const shared = await call('POST', `/api/groups/${group}/items`, owner, { bookId });
+    assert.equal(shared.status, 204, shared.body?.message);
+    const listen = async (cookie: string, page: number) =>
+      db.query(
+        `INSERT INTO page_listens (user_id, book_id, page, signature, speak, learn) VALUES ($1, $2, $3, '', 'es', 'en')`,
+        [(await call('GET', '/api/me', cookie)).body.id, bookId, page],
+      );
+    const studied = async (cookie: string, seconds: number) =>
+      assert.equal((await call('POST', '/api/study-time', cookie, { day: today, entries: [{ kind: 'escuchar', item: bookId, seconds }] })).status, 204);
+    const told = async (cookie: string) => (await call('GET', `/api/groups/${group}/progress?day=${today}`, cookie));
+    return { owner, one, two, group, bookId, sent, listen, studied, told };
+  }
+
+  it('tells whoever teaches how each one is doing, and each one only their own', async () => {
+    const { owner, one, two, group, sent, listen, studied, told } = await classOf('teaching', 'clase');
+    assert.match(sent[0]!.text, /Quien enseña verá tu progreso/);
+    await listen(one, 1);
+    await studied(one, 120);
+    const seen = (await told(owner)).body;
+    assert.equal(seen.mine, true);
+    assert.deepEqual(seen.people.map((person: Told) => person.name), ['Uno clase', 'Dos clase']);
+    const [first, second] = seen.people as Told[];
+    assert.deepEqual(first!.items!.map(({ percent, done, total }) => [percent, done, total]), [[50, 1, 2]]);
+    assert.deepEqual([first!.week, first!.all, first!.lastDay], [{ points: 2, seconds: 120 }, { points: 2, seconds: 120 }, today]);
+    assert.deepEqual([second!.items![0]!.percent, second!.all.points, second!.lastDay], [0, 0, null]);
+    assert.deepEqual((await told(one)).body.people.map((person: Told) => person.name), ['Uno clase']);
+    assert.deepEqual((await told(two)).body.people.map((person: Told) => person.name), ['Dos clase']);
+    // Who leaves is no longer told about.
+    const id = (await call('GET', '/api/me', two)).body.id;
+    assert.equal((await call('DELETE', `/api/groups/${group}/members/${id}`, two)).status, 204);
+    assert.equal((await told(two)).status, 404);
+    assert.equal((await told(owner)).body.people.length, 1);
+  });
+
+  it('ranks everybody for everybody, with what is done in the group since they joined', async () => {
+    const { owner, one, two, group, bookId, sent, listen, studied, told } = await classOf('ranking', 'liga');
+    assert.match(sent[0]!.text, /El grupo verá tu puesto/);
+    await listen(one, 1);
+    await listen(one, 2);
+    await studied(two, 60);
+    // Done before joining, or in something that is not shared, gives nothing.
+    await listen(two, 1);
+    await db.query("UPDATE page_listens SET listened_at = now() - interval '30 days' WHERE user_id = $1", [(await call('GET', '/api/me', two)).body.id]);
+    const other = (await call('POST', '/api/books', two, newBook(['Cuatro']))).body.bookId;
+    await call('POST', '/api/study-time', two, { day: today, entries: [{ kind: 'escuchar', item: other, seconds: 900 }] });
+    for (const cookie of [owner, one, two]) {
+      const people = (await told(cookie)).body.people as Told[];
+      assert.deepEqual(people.map(({ name, all }) => [name, all.points, all.seconds]), [['Jefa liga', 0, 0], ['Uno liga', 3, 0], ['Dos liga', 0, 60]]);
+      assert.equal(people.filter((person) => person.me).length, 1);
+      assert.ok(people.every((person) => !('items' in person) && !('lastDay' in person)));
+    }
+    // A blocked account is not shown to the others, and what is taken out stops counting.
+    await db.query('UPDATE users SET blocked_at = now() WHERE email = $1', ['liga-dos@example.com']);
+    assert.equal((await told(one)).body.people.length, 2);
+    const item = (await call('GET', `/api/groups/${group}`, owner)).body.items.find((shared: { bookId: string }) => shared.bookId === bookId).id;
+    assert.equal((await call('DELETE', `/api/groups/${group}/items/${item}`, owner)).status, 204);
+    assert.ok((await told(one)).body.people.every((person: Told) => person.all.points === 0 && person.all.seconds === 0));
+    assert.equal((await told(await register('liga-fuera@example.com'))).status, 404);
+  });
+
+  it('tells nothing in a normal group', async () => {
+    const { owner, told } = await classOf('normal', 'normal-sin');
+    assert.equal((await told(owner)).status, 404);
   });
 });
 
