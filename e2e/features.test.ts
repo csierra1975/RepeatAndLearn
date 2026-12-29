@@ -285,11 +285,11 @@ describe('the study guide', () => {
     await ana.getByRole('link', { name: 'Guía de estudio' }).click();
     const item = ana.locator('.product', { hasText: 'En el aeropuerto' }).first();
     await item.waitFor();
-    // Designed for next week, so that no day of it is already gone by whatever day the test runs.
+    // A new guide starts tomorrow, so which days of this week take a bar depends on the day. Next week takes them all.
     const monday = await ana.evaluate(() => {
-      const date = new Date(Date.now() - new Date().getTimezoneOffset() * 60000);
-      date.setUTCDate(date.getUTCDate() - ((date.getUTCDay() + 6) % 7) + 7);
-      return date.toISOString().slice(0, 10);
+      const day = new Date();
+      day.setDate(day.getDate() + 7 - ((day.getDay() + 6) % 7));
+      return new Date(day.getTime() - day.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     });
     await ana.getByLabel('Comienzo', { exact: true }).fill(monday);
     // While one page turns into the next, the pointer touches neither.

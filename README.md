@@ -83,6 +83,7 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 - Elegir el alojamiento y el proveedor de correo, firmar con ellos el contrato de protección de datos y nombrarlos en la página de privacidad.
 - Servir la aplicación con HTTPS y poner `COOKIE_SECURE=true`.
 - Registrar la cuenta del superadministrador y ponerla en `ADMIN_EMAILS`.
+- Comprobar que las voces instaladas son las rehechas el 9 de noviembre de 2026, las únicas de [la lista de uso comercial](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md). Con los servicios en marcha, `docker compose exec piper sh -c "sha256sum /models/*.onnx"` debe dar valores que empiecen por: es_ES-davefx `d2c9224e1223`, en_GB-cori `2e0a55e140de`, de_DE-thorsten `fd270eb3d1eb`, fr_FR-siwis `b1d946fd68d0`, nl_NL-pim `1e1ed370c3b6`.
 
 Si algún día se cobra, se pone publicidad o se añade analítica, hay que cambiar los textos legales: el aviso legal necesitará nombre, NIF y domicilio, y las cookies que no sean necesarias, un aviso para aceptarlas o rechazarlas.
 

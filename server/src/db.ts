@@ -31,9 +31,14 @@ export async function createDb(connectionString: string): Promise<Db> {
 /** The database is not the one this version of the app needs. Its message says what to run. */
 export class DatabaseOutdated extends Error {}
 
+/** A connection that is cut with nobody waiting for an answer ends the whole server unless somebody listens. */
+const cut = (error: Error) => console.error('[base de datos] conexión cortada:', error.message);
+
 /** Opens the database as it is, and refuses if it has not been made or lacks migrations. */
 export async function connect(connectionString: string): Promise<Db> {
   const db = new pg.Pool({ connectionString });
+  // The pool drops that connection by itself and opens another one when it is needed.
+  db.on('error', cut);
   try {
     const { rows } = await db.query('SELECT name FROM migrations');
     const done = new Set(rows.map((row) => row.name));
@@ -50,15 +55,20 @@ export async function connect(connectionString: string): Promise<Db> {
 
 export async function transaction<T>(db: Db, work: (tx: Tx) => Promise<T>): Promise<T> {
   const tx = await db.connect();
+  // While it is lent, the pool does not listen to it.
+  tx.on('error', cut);
+  let broken = false;
   try {
     await tx.query('BEGIN');
     const result = await work(tx);
     await tx.query('COMMIT');
     return result;
   } catch (error) {
-    await tx.query('ROLLBACK');
+    // Without a connection there is nothing to undo, and what matters is the first error.
+    await tx.query('ROLLBACK').catch(() => (broken = true));
     throw error;
   } finally {
-    tx.release();
+    tx.off('error', cut);
+    tx.release(broken);
   }
 }
