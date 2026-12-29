@@ -25,7 +25,7 @@ const DAY = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', ti
             </div>
           </div>
           <p class="hint">Un punto por cada frase de una página hecha entera o respondida en «Oído», y por cada ejercicio de una actividad completada. Solo cuenta lo compartido aquí, desde que cada persona entró.</p>
-          <ol class="ranking">
+          <ol class="standings">
             @for (row of ranked(current.people); track row.person.id) {
               <li [class.me]="row.person.me">
                 <span class="place" [class.first]="row.place === 1 && row.person[period()].points">{{ row.place }}</span>

@@ -140,9 +140,9 @@ describe('a group', { concurrency: 1 }, () => {
       await ana.goto(`${url}${path}`);
       await ben.goto(`${url}${path}`);
       if (kind === 'Ranking') {
-        for (const page of [ana, ben]) await page.locator('.ranking li', { hasText: 'Ben Viajero' }).waitFor();
+        for (const page of [ana, ben]) await page.locator('.standings li', { hasText: 'Ben Viajero' }).waitFor();
         await press(ben, 'Desde el principio');
-        await ben.locator('.ranking li', { hasText: 'Ana Lectora' }).waitFor();
+        await ben.locator('.standings li', { hasText: 'Ana Lectora' }).waitFor();
       } else {
         await ana.locator('.pupils', { hasText: 'Ben Viajero' }).waitFor();
         await see(ben, 'Esto es lo que ve quien creó el grupo');

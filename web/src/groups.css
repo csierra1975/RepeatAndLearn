@@ -58,14 +58,14 @@ dialog.new-group { width: min(980px, calc(100vw - 32px)); }
 }
 
 /* How people are doing: the classification and the class. */
-.ranking, .pupils, .reached { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.ranking li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); }
-.ranking li.me { border-color: var(--brand); border-width: 2.5px; }
-.ranking .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.standings, .pupils, .reached { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.standings li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 14px; border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); }
+.standings li.me { border-color: var(--brand); border-width: 2.5px; }
+.standings .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .pupils summary .grow { flex: 1 1 10rem; min-width: 0; overflow-wrap: anywhere; }
-.place { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--panel-chip); font-weight: 800; }
+.place { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--soft); font-weight: 800; }
 .place.first { background: #ffc94d; color: #10231f; }
-.ranking .score { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
+.standings .score { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
 .pupils > li { border-radius: 14px; background: var(--card); border: 1.5px solid var(--line); }
 .pupils summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 52px; padding: 6px 14px; cursor: pointer; }
 .pupils details > :not(summary) { margin: 0 14px 14px; }
