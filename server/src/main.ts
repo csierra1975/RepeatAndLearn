@@ -1,6 +1,9 @@
 import { fileURLToPath } from 'node:url';
 import { buildApp } from './app.js';
 import { connect, DatabaseOutdated } from './db.js';
+import { logFailure } from './log.js';
+import { periodic } from './monitor.js';
+import { telemetryFrom } from './telemetry.js';
 import { wikdictDictionary } from './dictionary.js';
 import { smtpMailer } from './mail.js';
 import { moderatorFrom } from './moderation.js';
@@ -30,6 +33,7 @@ const app = await buildApp({
   appUrl,
   logger: true,
   moderator: moderatorFrom(process.env),
+  telemetry: telemetryFrom(process.env),
   situationsDir: fromHere('../content/situations'),
   admins: env('ADMIN_EMAILS', '').split(',').map((email) => email.trim().toLowerCase()).filter(Boolean),
   secureCookie: process.env['COOKIE_SECURE'] === 'true',
@@ -40,8 +44,8 @@ await app.listen({ port, host: env('HOST', '127.0.0.1') });
 
 // Looked at every quarter of an hour: each person gets theirs from the evening of their own day.
 const remind = () => {
-  const failed = (error: unknown) => app.log.error(error, 'No se ha podido enviar un recordatorio');
-  sendReminders(db, mailer, appUrl, failed).catch(failed);
+  const failed = (error: unknown) => logFailure('No se ha podido enviar un recordatorio', error);
+  periodic('recordatorios', 15, () => sendReminders(db, mailer, appUrl, failed)).catch(failed);
 };
 remind();
 setInterval(remind, 15 * 60 * 1000).unref();

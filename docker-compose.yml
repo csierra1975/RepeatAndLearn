@@ -4,6 +4,11 @@ name: repeatandlearn
 x-voice: &voice
   build: ./voice
   image: repeatandlearn-voice
+  # Failures and timings to Sentry, only if SENTRY_DSN_VOICE is in .env.
+  environment:
+    SENTRY_DSN: ${SENTRY_DSN_VOICE:-}
+    SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-}
+    SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-}
   restart: unless-stopped
   healthcheck:
     test: ['CMD', 'python', '-c', "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]

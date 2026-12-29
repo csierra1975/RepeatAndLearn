@@ -9,7 +9,12 @@ COPY web/package.json web/
 RUN npm ci
 COPY server server
 COPY web web
-RUN npm run build && npm prune --omit=dev --workspace server --include-workspace-root
+COPY scripts/sentry-maps.mjs scripts/
+RUN npm run build
+# Without these three nothing is uploaded. A failed upload does not stop the publication.
+ARG SENTRY_AUTH_TOKEN SENTRY_ORG SENTRY_PROJECT_WEB
+RUN node scripts/sentry-maps.mjs || echo "AVISO: no se han subido los mapas del código a Sentry"
+RUN find web/dist -name '*.map' -delete && npm prune --omit=dev --workspace server --include-workspace-root
 # Packages whose version differs from the web's are kept apart, in the server's own folder.
 RUN mkdir -p server/node_modules
 
@@ -25,5 +30,8 @@ COPY --from=build /app/server/database server/database
 COPY --from=build /app/web/dist/web/browser web/dist/web/browser
 RUN mkdir /data && chown node /data
 USER node
+# Loads Sentry before the app when .env has its key. An option of Node and not of the command, so that the
+# process that reads Excel files does not inherit it.
+ENV NODE_OPTIONS="--import /app/server/dist/instrument.js"
 EXPOSE 3000
 CMD ["node", "server/dist/main.js"]

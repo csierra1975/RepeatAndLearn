@@ -51,7 +51,7 @@ Aplicación web para practicar un idioma repitiendo frases. Angular en el navega
 - Tres temas (Entrenador, Cuaderno y Pista), con colores de día y de noche, a elegir en «Mi cuenta».
 - Exportar a PDF las listas de frases (con su traducción y fonética, en uno o varios idiomas), los temas de gramática, las fichas y las actividades, en cuatro estilos a elegir en «Mi cuenta». El PDF se guarda desde la ventana de imprimir del navegador. Lo que otras personas han publicado en el market no se exporta.
 - Pie de página con ayuda, contacto, créditos y páginas legales (aviso legal, privacidad, cookies y condiciones), que se leen también sin cuenta. No sale mientras se practica.
-- Sin publicidad, analítica ni conexiones del navegador con terceros, así que no hace falta aviso de cookies. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».
+- Sin publicidad ni conexiones del navegador con terceros, y sin cookies de analítica, así que no hace falta aviso de cookies. Los errores (Sentry) y el uso (PostHog) solo se envían si se ponen sus claves (ver «Errores y uso»), y pasan por el propio servidor. La única cookie es la de la sesión, y solo dura 30 días si se marca «Mantener la sesión abierta».
 - Al crear una cuenta hay que confirmar el correo: se abre el enlace que llega y se escribe otra vez la contraseña elegida. Hasta entonces la cuenta no existe.
 - Límites de uso, en memoria: intentos de contraseña, correos pedidos, voz, traducción, importaciones y denuncias (`server/src/limits.ts`). Los ficheros Excel se leen en un proceso aparte, con memoria y tiempo limitados.
 - Recuperar la contraseña por correo y copias de seguridad de la base de datos.
@@ -85,7 +85,9 @@ La corrección de voz solo se ha probado con voces sintéticas. Antes de fiarse 
 - Registrar la cuenta del superadministrador y ponerla en `ADMIN_EMAILS`.
 - Comprobar que las voces instaladas son las rehechas el 9 de noviembre de 2026, las únicas de [la lista de uso comercial](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/COMMERCIAL_USE.md). Con los servicios en marcha, `docker compose exec piper sh -c "sha256sum /models/*.onnx"` debe dar valores que empiecen por: es_ES-davefx `d2c9224e1223`, en_GB-cori `2e0a55e140de`, de_DE-thorsten `fd270eb3d1eb`, fr_FR-siwis `b1d946fd68d0`, nl_NL-pim `1e1ed370c3b6`.
 
-Si algún día se cobra, se pone publicidad o se añade analítica, hay que cambiar los textos legales: el aviso legal necesitará nombre, NIF y domicilio, y las cookies que no sean necesarias, un aviso para aceptarlas o rechazarlas.
+Antes de poner las claves de Sentry y PostHog con personas reales, aceptar sus contratos de protección de datos, nombrarlos en la revisión legal y repasar lo que dice la página de privacidad, que solo los menciona cuando hay claves.
+
+Si algún día se cobra, se pone publicidad o se añade analítica con cookies, hay que cambiar los textos legales: el aviso legal necesitará nombre, NIF y domicilio, y las cookies que no sean necesarias, un aviso para aceptarlas o rechazarlas.
 
 ## Mejoras para el futuro
 
@@ -180,6 +182,23 @@ Al crearla de nuevo las cuentas se pierden: quien administre tiene que estar en 
 Cuando algo falla por nuestra parte, la persona lee un mensaje genérico con un código de seis letras y números. La causa se guarda en el registro del servidor con el mismo código: `docker compose -f docker-compose.prod.yml logs app | grep CODIGO`.
 
 `GET /api/health` responde `{"status":"ok"}` (200) si la aplicación llega a la base de datos y `{"status":"error"}` (503) si no. No pide sesión, y no comprueba la voz ni el traductor.
+
+## Errores y uso
+
+Sin claves en `.env` no se envía nada. Las dos cuentas se crean en la región de la **Unión Europea** (en Sentry no se puede cambiar después).
+
+1. En [Sentry](https://sentry.io), tres proyectos: Node (`SENTRY_DSN`), Angular (`SENTRY_DSN_WEB`) y Python (`SENTRY_DSN_VOICE`). Los avisos por correo se activan en Sentry, en «Alerts».
+2. En [PostHog](https://eu.posthog.com), la «Project API key» (`POSTHOG_KEY`).
+3. Para que los errores de la web señalen la línea, `SENTRY_AUTH_TOKEN`, `SENTRY_ORG` y `SENTRY_PROJECT_WEB`. Al publicar con Docker se suben solos; sin Docker, `npm run build && npm run sentry:mapas`.
+4. Volver a arrancar: `docker compose up -d --build`.
+
+Qué sale:
+
+- **A Sentry:** el tipo y el mensaje del error (sin correos, direcciones IP ni textos entre comillas), la línea del código, la ruta (`POST /api/books/:id`) o la pantalla (`/libros/:id`), el código que ve la persona, y cuánto tardan las peticiones, las consultas (sin sus valores), la voz, la traducción y la lectura de Excel (idioma y tamaño). También el sistema y la versión del servidor.
+- **A PostHog:** las pantallas y funciones que se usan (lista en `server/src/usage-events.ts`), con datos como idioma, nivel o modo. Cada visitante es un número que cambia cada día; no se envía su dirección IP. Cada persona lo apaga en «Mi cuenta».
+- **Nunca:** correos, nombres, identificadores de cuenta, direcciones IP, frases, notas, grabaciones, cuerpos de peticiones, cabeceras ni cookies.
+
+`server/test/telemetry.test.ts` comprueba lo que sale con un sustituto de los dos servicios. El navegador solo habla con tu servidor (`/api/t/…`), que lo reenvía (`server/src/telemetry.ts`).
 
 ## Copias de seguridad
 

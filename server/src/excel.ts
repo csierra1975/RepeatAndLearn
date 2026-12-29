@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 import { AppError } from './errors.js';
 import { logFailure } from './log.js';
+import { measure } from './monitor.js';
 
 /** A full book, 5000 phrases of 500 characters in four languages, is about 11 MB of XML. */
 const MAX_UNPACKED_BYTES = 30 * 1024 * 1024;
@@ -31,12 +32,19 @@ function unpackedBytes(bytes: Buffer): number {
   return total;
 }
 
+/** The options of the server, without those that load Sentry (and the value that follows «--import»). */
+export function withoutMonitoring(options: string[]): string[] {
+  const unwanted = (option = '') => /instrument\.(js|ts)$|^--env-file/.test(option);
+  return options.filter((option, index) => !unwanted(option) && !(option === '--import' && unwanted(options[index + 1])));
+}
+
 function readApart(bytes: Buffer): Promise<string[][]> {
   // The same file, before and after being compiled.
   const file = fileURLToPath(new URL(`./excel-reader${import.meta.url.endsWith('.ts') ? '.ts' : '.js'}`, import.meta.url));
   // A process and not a thread: the limit of memory of a thread does not stop it in time.
   const reader = fork(file, {
-    execArgv: [...process.execArgv, `--max-old-space-size=${MAX_MEMORY_MB}`],
+    // Without Sentry, which would load itself and the .env of the server in there too.
+    execArgv: [...withoutMonitoring(process.execArgv), `--max-old-space-size=${MAX_MEMORY_MB}`],
     env: {}, // It needs none of the passwords of the server.
     serialization: 'advanced',
     stdio: ['ignore', 'ignore', 'ignore', 'ipc'],
@@ -66,7 +74,7 @@ let last: Promise<unknown> = Promise.resolve();
 /** The cells of the first sheet. */
 export async function readExcel(bytes: Buffer): Promise<string[][]> {
   if (unpackedBytes(bytes) > MAX_UNPACKED_BYTES) throw tooBig();
-  const reading = last.then(() => readApart(bytes));
+  const reading = last.then(() => measure('lectura de Excel', { bytes: bytes.length }, () => readApart(bytes)));
   last = reading.catch(() => {});
   return reading;
 }

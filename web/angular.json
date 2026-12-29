@@ -53,6 +53,7 @@
                 }
               ],
               "outputHashing": "all",
+              "sourceMap": { "scripts": true, "styles": false, "vendor": false, "hidden": true },
               "optimization": {
                 "scripts": true,
                 "styles": {

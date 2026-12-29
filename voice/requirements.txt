@@ -1,3 +1,4 @@
 piper-tts[alignment]==1.9.2
 faster-whisper==1.2.1
 av<17  # faster-whisper 1.2.1 no funciona con versiones posteriores
+sentry-sdk==3.1.0

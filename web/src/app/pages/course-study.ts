@@ -1,3 +1,4 @@
+import { track } from '../telemetry';
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Courses, Session, StudyCard, errorMessage } from '../api';
@@ -75,6 +76,7 @@ export class CourseStudyPage implements OnInit {
       await this.courses.answer(this.id(), this.card()!.key, knew);
       this.shown.set(false);
       this.at.update((at) => at + 1);
+      if (!this.card()) track('repaso_terminado', { frases: this.cards()!.length });
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {

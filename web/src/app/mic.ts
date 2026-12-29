@@ -1,5 +1,6 @@
 // Records your turn from the microphone.
 import { TurnLimits, turnDetector } from './turn';
+import { track } from './telemetry';
 
 const RATE = 16000;
 const BLOCK = 0.05;
@@ -62,7 +63,10 @@ export function microphone() {
   function open() {
     if (!session) {
       session = start();
-      session.catch(() => (session = null));
+      session.catch((error) => {
+        session = null;
+        track('microfono_fallido', { motivo: (error as Error)?.name });
+      });
     }
     return session;
   }

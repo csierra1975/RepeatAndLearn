@@ -7,6 +7,7 @@ import { Footer } from './footer';
 import { GroupNewsNotice } from './group-news';
 import { AppNav } from './nav';
 import { StudyTime } from './study-time';
+import { setPage, track } from './telemetry';
 import { WordSearchWindow } from './word-search';
 
 /**
@@ -28,6 +29,20 @@ function focusTitle() {
     } else if (Date.now() < until) setTimeout(look, 100);
   };
   setTimeout(look);
+}
+
+const PRACTICES: Record<string, string> = {
+  '/libros/:id': 'repetir', '/libros/:id/oido': 'oido', '/libros/:id/variaciones': 'variaciones',
+  '/libros/:id/conversacion': 'conversacion', '/cuaderno/practicar/:mezcla': 'cuaderno',
+};
+
+/** The page is counted by its template: addresses carry identifiers, and in administration even an email. */
+function countPage(template: string, data: Record<string, unknown>) {
+  setPage(template);
+  track('pagina_vista');
+  if (typeof data['way'] === 'string') track('guia_vista', { camino: data['way'] });
+  const mode = PRACTICES[template];
+  if (mode) track('practica_empezada', { modo: mode });
 }
 
 @Component({
@@ -60,7 +75,11 @@ export class App {
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
       let route = this.router.routerState.snapshot.root;
-      while (route.firstChild) route = route.firstChild;
+      const parts: string[] = [];
+      while (route.firstChild) {
+        route = route.firstChild;
+        if (route.routeConfig?.path) parts.push(route.routeConfig.path);
+      }
       this.footer.set(route.data['footer'] !== false);
       this.nav.set(route.data['nav'] !== false);
       // The footer is at the bottom, so another page would open already scrolled. Going back is left to the browser.
@@ -69,6 +88,7 @@ export class App {
       if (this.path && path !== this.path && !back) scrollTo(0, 0);
       if (this.path && path !== this.path) focusTitle();
       if (this.path && path !== this.path) void study.send();
+      if (path !== this.path) countPage(`/${parts.join('/')}`, route.data);
       this.path = path;
     });
   }

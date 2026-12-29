@@ -1,3 +1,4 @@
+import { track } from '../telemetry';
 import { Component, DestroyRef, ElementRef, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { Book, Books, Courses, Grade, Phrase, PhrasePage, Session, errorMessage } from '../api';
 import { bookName } from '../book-name';
@@ -237,6 +238,7 @@ export class EarPage implements OnInit {
     this.audio.pause();
     this.clear();
     this.index.update((index) => index + 1);
+    if (this.finished()) track('practica_terminada', { modo: 'oido' });
     focusNext('.trainer input, main section.panel button');
   }
 

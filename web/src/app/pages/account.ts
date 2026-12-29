@@ -5,6 +5,7 @@ import { Session, errorMessage } from '../api';
 import { ConnectedAssistants } from '../assistants';
 import { Look, MODES, THEMES } from '../look';
 import { PDF_STYLES, PdfStyle } from '../pdf/styles';
+import { loadTelemetry, setUsageOff, usageOff } from '../telemetry';
 
 type Part = 'pdf' | 'look' | 'language' | 'name' | 'goal' | 'reminder' | 'password' | 'delete';
 
@@ -58,6 +59,17 @@ type Part = 'pdf' | 'look' | 'language' | 'name' | 'goal' | 'reminder' | 'passwo
         <p id="reminder-help" class="hint">Como mucho un correo al día, a partir de las 18:00, y solo si queda algo por hacer.</p>
         <p role="alert" class="error">{{ errorIn('reminder') }}</p>
       </section>
+
+      @if (countsUse()) {
+        <section class="panel stack" aria-labelledby="usage-title">
+          <h2 id="usage-title">Estadísticas de uso</h2>
+          <label class="inline">
+            <input type="checkbox" aria-describedby="usage-help" [checked]="counted()" (change)="setCounted($event)" />
+            <span>Contar lo que hago en la web para mejorarla</span>
+          </label>
+          <p id="usage-help" class="hint">Qué pantallas y funciones se usan, nunca lo que escribes ni quién eres. Se recuerda en este navegador. Más en <a routerLink="/privacidad">privacidad</a>.</p>
+        </section>
+      }
 
       <section class="panel stack" aria-labelledby="look-title">
         <h2 id="look-title">Aspecto</h2>
@@ -175,6 +187,9 @@ export class AccountPage {
   protected readonly modes = MODES;
   protected readonly pdfStyles = PDF_STYLES;
   protected readonly goals = [10, 20, 30, 50, 100];
+  /** Only when the use is counted at all. */
+  protected readonly countsUse = signal(false);
+  protected readonly counted = signal(!usageOff());
   private readonly route = inject(ActivatedRoute).snapshot;
   /** Where the person was when asked for a nick, to go back once they have it. */
   protected readonly back: string = this.route.queryParamMap.get('volver') ?? '';
@@ -185,7 +200,14 @@ export class AccountPage {
   /** A nick found free, waiting for the person to accept it. */
   protected readonly proposed = signal('');
 
+  protected setCounted(event: Event) {
+    const counted = (event.target as HTMLInputElement).checked;
+    setUsageOff(!counted);
+    this.counted.set(counted);
+  }
+
   constructor() {
+    void loadTelemetry().then(({ usage }) => this.countsUse.set(usage));
     afterNextRender(() => {
       if (this.route.fragment === 'nick') this.nickSection().nativeElement.scrollIntoView();
     });

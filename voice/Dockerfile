@@ -3,7 +3,7 @@ FROM python:3.13-slim
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-COPY server.py .
+COPY server.py monitor.py ./
 RUN useradd --system --user-group speech && mkdir /models && chown speech /models
 USER speech
 # ONNX Runtime, used by both models, would otherwise send usage data to Microsoft.

@@ -40,6 +40,7 @@ import type { Mailer } from './mail.js';
 import type { Speech } from './speech.js';
 import { transcriptionRoutes } from './transcription.js';
 import { wordSearchRoutes } from './word-search.js';
+import { noTelemetry, telemetryRoutes, type Telemetry } from './telemetry.js';
 import { translationQueue } from './translations.js';
 import type { Translator } from './translator.js';
 
@@ -85,9 +86,11 @@ export interface AppOptions {
   /** Folder with the built Angular app; omitted while developing. */
   webRoot?: string;
   logger?: boolean;
+  /** Where errors and use of the web are sent; nowhere without keys. */
+  telemetry?: Telemetry;
 }
 
-export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, admins = [], moderator = null, secureCookie = false, trustProxy = false, webRoot, logger = false }: AppOptions) {
+export async function buildApp({ db, speech, translator, recognizer, mailer, dictionary = noDictionary, describeItem, appUrl = 'http://localhost:3000', situationsDir, admins = [], moderator = null, secureCookie = false, trustProxy = false, webRoot, logger = false, telemetry = noTelemetry }: AppOptions) {
   // What is searched for can be an email: the address is logged without it.
   const requestLog = {
     req: (request: { method: string; url: string; ip: string }) => ({ method: request.method, url: request.url.split('?')[0], remoteAddress: request.ip }),
@@ -140,6 +143,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
       clearTimeout(timer);
     }
   });
+  await telemetryRoutes(app, telemetry);
   const staff = administrators(db, admins);
   const filter = phraseFilter(db, moderator);
   const tickets = actingTickets();
@@ -182,7 +186,8 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   });
 
   if (webRoot && existsSync(webRoot)) {
-    await app.register(staticFiles, { root: webRoot });
+    // The maps of the code are for Sentry, not for visitors.
+    await app.register(staticFiles, { root: webRoot, allowedPath: (path) => !path.endsWith('.map') });
     app.setNotFoundHandler((request, reply) => {
       // Programs look for things under «/.well-known/»: a page there would confuse them.
       if (request.method === 'GET' && !/^\/(api|\.well-known)\//.test(request.url)) return reply.sendFile('index.html');
