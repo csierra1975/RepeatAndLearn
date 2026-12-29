@@ -8,6 +8,7 @@ import * as z from 'zod';
 import { exampleExercises } from './activities.js';
 import { TICKET_HEADER, type ActingTickets } from './auth.js';
 import { AppError } from './errors.js';
+import { reportFailure } from './log.js';
 import { LANGUAGES, LEVELS, MAX_NAME_LENGTH, MAX_PHRASE_LENGTH, MAX_TRANSLATION_LENGTH, cleanText, phraseKey } from './format.js';
 import { limiter } from './limits.js';
 
@@ -89,8 +90,8 @@ export function mcpHandler(app: FastifyInstance, { appUrl, tickets }: { appUrl: 
             return { content: [...(byOthers ? [{ type: 'text' as const, text: BY_OTHERS }] : []), { type: 'text', text: JSON.stringify(data) }] };
           } catch (error) {
             const known = error instanceof AppError;
-            if (!known) app.log.error(error);
-            return { isError: true, content: [{ type: 'text', text: known ? error.message : 'Algo ha fallado. Inténtalo otra vez en un momento.' }] };
+            // What came from the app's own routes already has its code.
+            return { isError: true, content: [{ type: 'text', text: known ? error.message : reportFailure(error, { tool: name }, app.log).message }] };
           }
         },
       );

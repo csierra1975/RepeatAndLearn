@@ -9,6 +9,7 @@ import type { Moderator } from './moderation.js';
 import { checkWords, refuse, restrictedWord } from './restricted.js';
 import { record } from './moderation-records.js';
 import { readSetting, saveSetting } from './settings.js';
+import { logFailure } from './log.js';
 
 const SETTING = 'phrase-filter';
 const BATCH = 32;
@@ -45,7 +46,7 @@ export function phraseFilter(db: Db, moderator: Moderator | null) {
       try {
         flagged = await moderator!.flagged(written);
       } catch (error) {
-        console.error('Texts saved without being judged:', error);
+        logFailure('Texts saved without being judged:', error);
       }
       if (flagged.some(Boolean)) throw refused();
     },
@@ -63,7 +64,7 @@ export function phraseFilter(db: Db, moderator: Moderator | null) {
         }
       } catch (error) {
         // The service is down or over its limit: nobody is stopped from writing because of it.
-        console.error('Phrases saved without being judged:', error);
+        logFailure('Phrases saved without being judged:', error);
       }
       refuse(phrases.length, [...bad].sort((a, b) => a - b).map((index) => ({ number: index + 1 })));
     },

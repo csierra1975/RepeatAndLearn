@@ -1,5 +1,5 @@
 // Turns speech into text with the Whisper service. Behind an interface so the provider can be replaced.
-import { AppError } from './errors.js';
+import { ServiceError } from './errors.js';
 
 export interface Recognizer {
   transcribe(lang: string, wav: Buffer): Promise<string>;
@@ -17,8 +17,7 @@ export function whisperRecognizer(url: string): Recognizer {
         if (!response.ok) throw new Error(`Whisper respondió ${response.status}`);
         return ((await response.json()) as { text: string }).text;
       } catch (error) {
-        console.error('[whisper]', error);
-        throw new AppError(503, 'Hay un problema y ahora no se puede corregir tu voz. Puedes seguir con «Solo escuchar».');
+        throw new ServiceError('whisper', error, 'Puedes seguir con «Solo escuchar».');
       }
     },
   };

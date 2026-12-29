@@ -1,5 +1,5 @@
 // Machine translation. Behind an interface so the provider can be replaced (DeepL is the planned upgrade).
-import { AppError } from './errors.js';
+import { ServiceError } from './errors.js';
 
 export interface Translator {
   supports(from: string, to: string): boolean;
@@ -46,8 +46,7 @@ export function opusTranslator(modelsDir: string): Translator {
       const [result] = await (await ready)(text, { max_new_tokens: 400 });
       return result!.translation_text.trim();
     } catch (error) {
-      console.error(`[traductor] ${pair}`, error);
-      throw new AppError(503, 'Hay un problema y ahora no se puede traducir. Inténtalo más tarde.');
+      throw new ServiceError('traductor', new Error(`Translating ${pair} failed`, { cause: error }));
     }
   }
 

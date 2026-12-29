@@ -9,6 +9,7 @@ import { cleanNote } from './text.js';
 import { cleanText, LANGUAGE_PATTERN } from './format.js';
 import { limiter } from './limits.js';
 import type { Translator } from './translator.js';
+import { logFailure } from './log.js';
 
 const MAX_WORD = 60;
 const MAX_MEANING = 300;
@@ -88,7 +89,8 @@ export function wordSearchRoutes(app: FastifyInstance, db: Db, { dictionary, tra
     const late = new Promise<string>((resolve) => (timer = setTimeout(resolve, TRANSLATE_MS, text)));
     try {
       return await Promise.race([translated, late]);
-    } catch {
+    } catch (error) {
+      logFailure('La explicación de una palabra se ha quedado sin traducir', error);
       return text;
     } finally {
       clearTimeout(timer);
@@ -101,7 +103,8 @@ export function wordSearchRoutes(app: FastifyInstance, db: Db, { dictionary, tra
     try {
       const translation = await translator.translate(from, to, asked);
       return translation.toLowerCase() === asked.toLowerCase() ? null : translation;
-    } catch {
+    } catch (error) {
+      logFailure('Una palabra se ha quedado sin traducir', error);
       return null;
     }
   }

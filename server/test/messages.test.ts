@@ -5,7 +5,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, before, describe, it, mock } from 'node:test';
-import { AppError } from '../src/errors.js';
+import { ServiceError, failureMessage } from '../src/errors.js';
 import { whisperRecognizer } from '../src/recognizer.js';
 import { piperSpeech } from '../src/speech.js';
 
@@ -24,19 +24,22 @@ describe('messages when a service fails', () => {
     broken.close();
   });
 
-  const friendly = (about: RegExp) => (error: unknown) => {
-    assert.ok(error instanceof AppError);
-    assert.match(error.message, about);
+  // The message names nothing; the service and the cause are kept apart, for the log.
+  const friendly = (service: string) => (error: unknown) => {
+    assert.ok(error instanceof ServiceError);
+    assert.equal(error.service, service);
+    assert.ok(error.cause instanceof Error);
     assert.doesNotMatch(error.message, TECHNICAL);
+    assert.doesNotMatch(failureMessage('ABCDEF', error.hint), TECHNICAL);
     return true;
   };
 
   for (const [name, address] of [['answers with an error', () => url], ['does not answer', () => 'http://127.0.0.1:1']] as const) {
     it(`are friendly when it ${name}`, async () => {
       const speech = piperSpeech(address(), join(tmpdir(), 'no-such-audio'));
-      await assert.rejects(speech.phonemes('en', ['Hello']), friendly(/mostrar la fonética/));
-      await assert.rejects(speech.say('en', 'Hello'), friendly(/escuchar el audio/));
-      await assert.rejects(whisperRecognizer(address()).transcribe('en', Buffer.from('x')), friendly(/corregir tu voz/));
+      await assert.rejects(speech.phonemes('en', ['Hello']), friendly('piper'));
+      await assert.rejects(speech.say('en', 'Hello'), friendly('piper'));
+      await assert.rejects(whisperRecognizer(address()).transcribe('en', Buffer.from('x')), friendly('whisper'));
     });
   }
 });
