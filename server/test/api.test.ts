@@ -2596,7 +2596,8 @@ describe('groups', () => {
     await db.query('UPDATE groups SET changed_at = clock_timestamp() WHERE id = $1', [made.body.id]);
     assert.equal((await call('POST', `${at}/seen`, ana, until)).status, 204);
     assert.equal((await news(ana)).groups.length, 1);
-    const { bookId: extra } = (await call('POST', '/api/books', ana, newBook(['Otra cosa.']))).body;
+    // In the group's language: a Spanish list can only be shared once translated, which happens behind.
+    const { bookId: extra } = (await call('POST', '/api/books', ana, { ...newBook(['Something else.']), baseLanguage: 'en' })).body;
     assert.equal((await call('POST', `${at}/items`, ana, { bookId: extra })).status, 204);
     assert.equal((await news(ana)).groups.length, 1);
     const latest = (await call('GET', at, ana)).body.changedAt;
