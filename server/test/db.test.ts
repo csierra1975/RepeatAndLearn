@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import pg from 'pg';
-import { connect, createDb, DatabaseOutdated, MIGRATIONS } from '../src/db.js';
+import { connect, createDb, DatabaseOutdated, MIGRATIONS, transaction } from '../src/db.js';
 import { dataSql } from '../src/write-data.js';
 
 test('makes the database from scratch, and the app opens only one with its schema', async () => {
@@ -125,6 +125,37 @@ test('deleting a book takes everything that points at it', async () => {
     );
   } finally {
     await server.query('DROP DATABASE IF EXISTS repeat_links_test');
+    await server.end();
+  }
+});
+
+test('goes on working when the database cuts its connections', async () => {
+  const url = new URL(process.env['TEST_DATABASE_URL'] ?? 'postgres://repeat:repeat@localhost:5440/repeat_test');
+  url.pathname = '/repeat_cut_test';
+  await (await createDb(url.href)).end();
+  const server = new pg.Client({ connectionString: new URL('/postgres', url).href });
+  await server.connect();
+  const db = await connect(url.href);
+  // As when PostgreSQL restarts. An error nobody listens to would fail the test, as it ended the server.
+  const cutAll = async () => {
+    await server.query(`SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = 'repeat_cut_test'`);
+    await new Promise((resolve) => setTimeout(resolve, 200));
+  };
+  const answers = async () => assert.equal((await db.query('SELECT 1 AS one')).rows[0].one, 1);
+  try {
+    await answers();
+    await cutAll(); // With the connection idle.
+    await answers();
+
+    const first = new Error('the first one');
+    await assert.rejects(transaction(db, async () => {
+      await cutAll(); // Between two queries of a transaction.
+      throw first;
+    }), first);
+    await answers();
+  } finally {
+    await db.end();
+    await server.query('DROP DATABASE IF EXISTS repeat_cut_test WITH (FORCE)');
     await server.end();
   }
 });
