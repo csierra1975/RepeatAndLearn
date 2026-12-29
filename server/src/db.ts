@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import pg from 'pg';
+import { logFailure } from './log.js';
 
 const folder = new URL('../database/', import.meta.url);
 const SCHEMA = readFileSync(new URL('esquema.sql', folder), 'utf8');
@@ -32,7 +33,7 @@ export async function createDb(connectionString: string): Promise<Db> {
 export class DatabaseOutdated extends Error {}
 
 /** A connection that is cut with nobody waiting for an answer ends the whole server unless somebody listens. */
-const cut = (error: Error) => console.error('[base de datos] conexión cortada:', error.message);
+const cut = (error: Error) => logFailure('[base de datos] conexión cortada', error);
 
 /** Opens the database as it is, and refuses if it has not been made or lacks migrations. */
 export async function connect(connectionString: string): Promise<Db> {

@@ -2,6 +2,7 @@
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import { MAX_TRANSLATION_LENGTH, cleanText } from './format.js';
+import { reportFailure } from './log.js';
 import type { Translator } from './translator.js';
 
 export interface TranslationStatus {
@@ -56,8 +57,8 @@ export function translationQueue(db: Db, translator: Translator) {
       try {
         if (await step(job)) jobs.set(id, job);
       } catch (error) {
-        errors.set(id, error instanceof AppError ? error.message : 'Hay un problema y ahora no se puede traducir. Inténtalo más tarde.');
-        if (!(error instanceof AppError)) console.error(error);
+        const theirs = error instanceof AppError && error.statusCode < 500;
+        errors.set(id, theirs ? error.message : reportFailure(error, { bookId: job.bookId, from: job.from, to: job.lang }).message);
       }
       current = '';
     }

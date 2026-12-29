@@ -175,6 +175,12 @@ npm run bd:crear     # empieza de cero: borra la base de datos ENTERA, también 
 
 Al crearla de nuevo las cuentas se pierden: quien administre tiene que estar en `ADMIN_EMAILS` (en `.env`) y registrarse otra vez con ese correo.
 
+## Fallos y estado
+
+Cuando algo falla por nuestra parte, la persona lee un mensaje genérico con un código de seis letras y números. La causa se guarda en el registro del servidor con el mismo código: `docker compose -f docker-compose.prod.yml logs app | grep CODIGO`.
+
+`GET /api/health` responde `{"status":"ok"}` (200) si la aplicación llega a la base de datos y `{"status":"error"}` (503) si no. No pide sesión, y no comprueba la voz ni el traductor.
+
 ## Copias de seguridad
 
 ```sh

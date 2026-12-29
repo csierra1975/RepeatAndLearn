@@ -3,6 +3,7 @@ import { fork } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { unzipSync } from 'fflate';
 import { AppError } from './errors.js';
+import { logFailure } from './log.js';
 
 /** A full book, 5000 phrases of 500 characters in four languages, is about 11 MB of XML. */
 const MAX_UNPACKED_BYTES = 30 * 1024 * 1024;
@@ -47,7 +48,7 @@ function readApart(bytes: Buffer): Promise<string[][]> {
       else reject(answer.error === 'too big' ? tooBig() : unreadable());
     });
     reader.once('error', (error) => {
-      console.error('[excel]', error);
+      logFailure('[excel] no se ha podido leer un fichero', error);
       reject(unreadable());
     });
     // Node ends the process when it runs out of memory. After an answer this does nothing.

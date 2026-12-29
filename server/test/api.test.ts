@@ -251,7 +251,7 @@ describe('confirming the email', () => {
 describe('sessions and limits', () => {
   it('asks for a session in every route, however its address is written', async () => {
     const PUBLIC = ['/api/languages', '/api/phrase-filter', '/api/auth/register', '/api/auth/register/confirm', '/api/auth/login',
-      '/api/auth/logout', '/api/auth/login/code', '/api/auth/password-reset', '/api/auth/password-reset/confirm'];
+      '/api/auth/logout', '/api/auth/login/code', '/api/auth/password-reset', '/api/auth/password-reset/confirm', '/api/health'];
     const root = new URL('../src/', import.meta.url);
     const routes: [Method, string][] = [];
     for (const file of await readdir(root)) {
@@ -2965,5 +2965,28 @@ describe('what must not be overwritten or outlive its time', () => {
     await db.query("UPDATE login_codes SET expires_at = now() - interval '1 minute'");
     assert.equal((await call('POST', '/api/auth/login/code', undefined, { token: body.codeToken, code })).status, 401);
     await db.query('DELETE FROM users WHERE email = $1', [email]);
+  });
+});
+
+describe('when something of ours fails', () => {
+  it('says so with a code, never the cause, which goes to the log with the same code', async (t) => {
+    const logged = t.mock.method(console, 'error', () => {});
+    // Fails inside a request with an error nobody foresaw.
+    t.mock.method(db, 'query', async () => Promise.reject(new Error('relation "secreta" does not exist')));
+    const { status, body } = await call('POST', '/api/auth/login', undefined, { email: 'nadie@example.com', password });
+    assert.equal(status, 500);
+    assert.match(body.message, /^No hemos podido completar lo que has pedido\. Inténtalo otra vez en un momento\. \(Código: [A-Z2-9]{6}\)$/);
+    assert.equal(body.message.includes(body.code), true);
+    assert.doesNotMatch(JSON.stringify(body), /secreta|relation/);
+    assert.ok(logged.mock.calls.length <= 1);
+  });
+
+  it('tells whether the app is well, without asking for a session', async (t) => {
+    assert.deepEqual((await call('GET', '/api/health')).body, { status: 'ok' });
+    t.mock.method(console, 'error', () => {});
+    t.mock.method(db, 'query', async () => Promise.reject(new Error('connection refused')));
+    const down = await call('GET', '/api/health');
+    assert.equal(down.status, 503);
+    assert.deepEqual(down.body, { status: 'error' });
   });
 });

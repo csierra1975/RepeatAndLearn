@@ -35,6 +35,7 @@ import { loadWritten } from './written.js';
 import type { Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
+import { logFailure, reportFailure, useLog } from './log.js';
 import type { Mailer } from './mail.js';
 import type { Speech } from './speech.js';
 import { transcriptionRoutes } from './transcription.js';
@@ -52,6 +53,9 @@ const CONTENT_POLICY = [
   "form-action 'self'",
   "frame-ancestors 'none'",
 ].join('; ');
+
+/** How long the database has to answer before the app is said not to be well. */
+const HEALTH_MS = 3000;
 
 declare module 'fastify' {
   interface FastifyContextConfig {
@@ -89,19 +93,21 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
     req: (request: { method: string; url: string; ip: string }) => ({ method: request.method, url: request.url.split('?')[0], remoteAddress: request.ip }),
   };
   const app = Fastify({ logger: logger && { serializers: requestLog }, trustProxy, ajv: { customOptions: { removeAdditional: false, coerceTypes: true } } });
+  // What fails away from a request is written to the same log.
+  useLog(logger ? app.log : null);
   // Only JSON is accepted, so a form on another site cannot post to the API.
   app.removeContentTypeParser('text/plain');
 
   app.setErrorHandler((error: Error & { statusCode?: number; validation?: unknown }, request, reply) => {
-    if (error instanceof AppError) return reply.code(error.statusCode).send({ message: error.message });
+    // The one place that decides what is read when the failure is ours: never the cause, only a code to find it by.
+    const fail = (status: number) =>
+      reply.code(status).send(reportFailure(error, { route: `${request.method} ${request.routeOptions.url ?? request.url.split('?')[0]}` }, request.log));
+    if (error instanceof AppError) return error.statusCode >= 500 ? fail(error.statusCode) : reply.code(error.statusCode).send({ message: error.message });
     // PostgreSQL does not keep the null character, in text or in JSON.
     const code = (error as { code?: string }).code;
     if (code === '22021' || code === '22P05') return reply.code(400).send({ message: 'El texto lleva un carácter que no se puede guardar.' });
     const status = error.statusCode ?? 500;
-    if (status >= 500) {
-      request.log.error(error);
-      return reply.code(500).send({ message: 'Algo ha fallado. Inténtalo otra vez en un momento.' });
-    }
+    if (status >= 500) return fail(500);
     request.log.info(error);
     const message = status === 413 ? 'El fichero es demasiado grande.' : 'No se ha podido hacer. Revisa lo que has puesto e inténtalo otra vez.';
     return reply.code(status).send({ message });
@@ -119,6 +125,21 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   });
 
   await app.register(cookie);
+
+  // For whoever watches the server: whether the app can do its work, which without the database it cannot.
+  app.get('/api/health', { config: { public: true }, logLevel: 'warn' }, async (_request, reply) => {
+    let timer: NodeJS.Timeout | undefined;
+    const late = new Promise<never>((_resolve, reject) => (timer = setTimeout(reject, HEALTH_MS, new Error('The database does not answer'))));
+    try {
+      await Promise.race([db.query('SELECT 1'), late]);
+      return { status: 'ok' };
+    } catch (error) {
+      logFailure('La aplicación no está bien: la base de datos no responde', error);
+      return reply.code(503).send({ status: 'error' });
+    } finally {
+      clearTimeout(timer);
+    }
+  });
   const staff = administrators(db, admins);
   const filter = phraseFilter(db, moderator);
   const tickets = actingTickets();

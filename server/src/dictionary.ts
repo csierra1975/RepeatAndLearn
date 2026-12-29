@@ -5,6 +5,7 @@ import type { DatabaseSync } from 'node:sqlite';
 import { frenchBaseForms, isPlainlyForm } from './french.js';
 import { dutchBaseForms } from './dutch.js';
 import { germanBaseForms } from './german.js';
+import { logFailure } from './log.js';
 
 export interface Meaning {
   /** «verbo», «nombre»…, or empty when unknown. */
@@ -257,7 +258,7 @@ export function wikdictDictionary(dir: string, source = 'https://download.wikdic
     try {
       return await ready;
     } catch (error) {
-      console.error(`[diccionario] ${pair}`, error);
+      logFailure(`[diccionario] ${pair}`, error);
       return null;
     }
   }

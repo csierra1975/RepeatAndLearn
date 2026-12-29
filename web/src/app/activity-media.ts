@@ -57,7 +57,7 @@ export class ActivityMedia {
       const stop = done(() => reject(signal.reason));
       signal.addEventListener('abort', stop, { once: true });
       audio.onended = done(resolve);
-      audio.onerror = done(() => reject(new ShownError('Hay un problema y ahora no se puede escuchar el audio. Inténtalo más tarde.')));
+      audio.onerror = done(() => reject(new ShownError('No hemos podido completar lo que has pedido. Inténtalo otra vez en un momento.')));
       audio.src = url;
       audio.playbackRate = rate;
       audio.play().catch((error) => {

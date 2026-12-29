@@ -7,6 +7,7 @@ import type { Recognizer } from './recognizer.js';
 import { compare, gradeOf, type Grade } from './scoring.js';
 import { bookStats } from './stats.js';
 import type { Translator } from './translator.js';
+import { logFailure } from './log.js';
 
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const MAX_AUDIO_BYTES = 2 * 1024 * 1024;
@@ -328,8 +329,9 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
             score = 100;
             words = words.map(({ word }) => ({ word, ok: true }));
           }
-        } catch {
+        } catch (error) {
           // Without the translator the word score stands.
+          logFailure('La voz se ha corregido sin traducir', error);
         }
       }
       const paused = request.query.paused ?? false;
