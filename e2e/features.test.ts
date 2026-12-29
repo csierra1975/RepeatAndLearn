@@ -12,7 +12,7 @@ let ben: Page;
 const password = 'una-clave-bien-larga';
 
 /** A call of the API with the session of a page, for what another test already does through the screens. */
-async function api(page: Page, method: 'post' | 'patch', path: string, data?: object) {
+async function api(page: Page, method: 'post' | 'patch' | 'delete', path: string, data?: object) {
   const response = await page.request[method](`${url}${path}`, { data });
   assert.ok(response.ok(), `${method} ${path}: ${response.status()} ${await response.text()}`);
   return response.status() === 204 ? null : response.json();
@@ -120,6 +120,36 @@ describe('a group', { concurrency: 1 }, () => {
     await see(ben, 'Ana Lectora te invita a «Viaje de junio»');
     await press(ben, 'Unirme');
     await ben.locator('.group-cards', { hasText: 'Viaje de junio' }).waitFor();
+  });
+
+  it('can be a ranking, where everybody sees everybody, or a class, seen by whoever teaches', async () => {
+    for (const [kind, name] of [['Ranking', 'Liga'], ['Teaching', 'Clase']] as const) {
+      await ana.goto(`${url}/grupos`);
+      await press(ana, 'Crear grupo');
+      await press(ana, `Elegir ${kind}`);
+      await ana.fill('dialog[open] [name=name]', name);
+      await ana.locator('dialog[open] button.primary').click();
+      await ana.waitForURL('**/grupos/*');
+      const path = new URL(ana.url()).pathname;
+      await ana.fill('[name=email]', 'ben@example.com');
+      await press(ana, 'Invitar');
+      await see(ana, 'sin contestar');
+      await ben.goto(`${url}/grupos`);
+      await press(ben, 'Unirme');
+      await ben.locator('.group-cards', { hasText: name }).waitFor();
+      await ana.goto(`${url}${path}`);
+      await ben.goto(`${url}${path}`);
+      if (kind === 'Ranking') {
+        for (const page of [ana, ben]) await page.locator('.standings li', { hasText: 'Ben Viajero' }).waitFor();
+        await press(ben, 'Desde el principio');
+        await ben.locator('.standings li', { hasText: 'Ana Lectora' }).waitFor();
+      } else {
+        await ana.locator('.pupils', { hasText: 'Ben Viajero' }).waitFor();
+        await see(ben, 'Esto es lo que ve quien creó el grupo');
+      }
+      // Gone again, so the tests that follow find Ben in one group only.
+      await api(ana, 'delete', `/api${path.replace('grupos', 'groups')}`);
+    }
   });
 
   it('shares a list that the others can open', async () => {

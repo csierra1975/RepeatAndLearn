@@ -4,13 +4,14 @@ import { Level, Session, errorMessage } from '../api';
 import { levelName } from '../book-name';
 import { about, bookTime } from '../estimate';
 import { Group, Groups, SharedItem, Shareable, kindOf, peopleCount, pictureOf } from '../groups';
+import { GroupProgressView } from '../group-progress';
 import { Icon, ICONS } from '../icon';
 import { LibraryAsk } from '../library-ask';
 import { TodayPlan } from '../today-plan';
 
 /** What is shared in a group and who is in it. */
 @Component({
-  imports: [Icon, LibraryAsk, RouterLink, TodayPlan],
+  imports: [GroupProgressView, Icon, LibraryAsk, RouterLink, TodayPlan],
   template: `
     <div class="page">
       <a class="button go-back" routerLink="/grupos">Volver a grupos</a>
@@ -58,6 +59,8 @@ import { TodayPlan } from '../today-plan';
               }
             </ul>
           </section>
+
+          @if (current.kind !== 'normal') { <app-group-progress [group]="current" /> }
 
           <section class="stack" aria-labelledby="people-title">
             <h2 id="people-title">Personas</h2>

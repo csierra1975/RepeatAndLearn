@@ -17,6 +17,8 @@ import { checkedText } from './text.js';
 export const MAX_OWN_GROUPS = 20;
 export const MAX_PEOPLE = 100;
 export const MAX_ITEMS = 200;
+/** The kinds, and what whoever joins is told the others will see. It never changes once the group is made. */
+const KINDS = new Map([['normal', ''], ['teaching', 'Quien enseña verá tu progreso en lo compartido. '], ['ranking', 'El grupo verá tu puesto, tus puntos y tu tiempo en lo compartido. ']]);
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -148,7 +150,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     },
     async (request, reply) => {
       const { language, kind = 'normal' } = request.body;
-      if (kind !== 'normal') throw new AppError(400, 'Ese tipo de grupo todavía no se puede crear.');
+      if (!KINDS.has(kind)) throw new AppError(400, 'No conocemos ese tipo de grupo.');
       if (!LANGUAGES.some(({ code }) => code === language)) throw new AppError(400, 'No conocemos ese idioma.');
       const name = checkedText(cleanText(request.body.name), { letter: true });
       if (!name) throw new AppError(400, 'Ponle un nombre al grupo.');
@@ -246,7 +248,7 @@ export function groupRoutes(app: FastifyInstance, db: Db, { mailer, appUrl, filt
     if (rows[0]) {
       mailer
         .send(email, 'Te han invitado a un grupo de RepeatAndLearn',
-          `${rows[0].from} te invita al grupo «${made.name}». Solo entras si aceptas, en ${appUrl}/grupos\n\nSi no lo esperabas, no hace falta que hagas nada.`)
+          `${rows[0].from} te invita al grupo «${made.name}». Solo entras si aceptas. ${KINDS.get(made.kind)}Contesta en ${appUrl}/grupos\n\nSi no lo esperabas, no hace falta que hagas nada.`)
         .catch((error) => request.log.error(error, 'No se ha podido enviar el correo'));
     }
     return reply.code(204).send();

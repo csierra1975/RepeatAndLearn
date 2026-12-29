@@ -1,7 +1,7 @@
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
-import { GROUP_KINDS, GroupSummary, Groups, Invitation, kindOf, peopleCount, pictureOf } from '../groups';
+import { GROUP_KINDS, GroupKind, GroupSummary, Groups, Invitation, kindOf, peopleCount, pictureOf } from '../groups';
 import { Icon, ICONS } from '../icon';
 import { NickNeeded } from '../nick-needed';
 
@@ -95,7 +95,7 @@ import { NickNeeded } from '../nick-needed';
 
       <dialog #newDialog class="sheet new-group" closedby="any" aria-labelledby="new-title">
         <div class="row between sheet-top">
-          <h2 id="new-title">{{ step() === 'kind' ? '¿Qué grupo quieres crear?' : 'Grupo normal' }}</h2>
+          <h2 id="new-title">{{ step() === 'kind' ? '¿Qué grupo quieres crear?' : 'Grupo ' + kind(chosen()).name.toLowerCase() }}</h2>
           <button type="button" class="round" aria-label="Cerrar" (click)="newDialog.close()"><app-icon [path]="icons.cross" /></button>
         </div>
         @if (step() === 'kind') {
@@ -111,13 +111,14 @@ import { NickNeeded } from '../nick-needed';
                 <ul>
                   @for (line of plan.does; track line) { <li><app-icon [path]="icons.grade" /><span>{{ line }}</span></li> }
                 </ul>
-                @if (plan.ready) { <button type="button" class="primary" (click)="step.set('details')">Elegir {{ plan.name }}</button> }
-                @else { <button type="button" disabled [attr.aria-label]="plan.name + ': próximamente'">Próximamente</button> }
+                <button type="button" class="primary" (click)="choose(plan.id)">Elegir {{ plan.name }}</button>
               </section>
             }
           </div>
         } @else {
           <form class="stack" (submit)="create($event)">
+            @if (chosen() === 'teaching') { <p class="hint">Verás por dónde va cada persona en lo que se comparta. Cada una solo ve lo suyo.</p> }
+            @if (chosen() === 'ranking') { <p class="hint">Todo el grupo, también tú, sale en la clasificación con su nick, sus puntos y su tiempo.</p> }
             <label class="field">
               <span>Nombre del grupo</span>
               <input name="name" maxlength="80" required data-ask="Ponle un nombre al grupo." />
@@ -156,6 +157,7 @@ export class GroupsPage {
   protected readonly groups = signal<GroupSummary[] | null>(null);
   protected readonly invites = signal<Invitation[]>([]);
   protected readonly step = signal<'kind' | 'details'>('kind');
+  protected readonly chosen = signal<GroupKind>('normal');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly nick = computed(() => !!this.session.profile()?.publicName);
@@ -187,6 +189,11 @@ export class GroupsPage {
     this.newDialog().nativeElement.showModal();
   }
 
+  protected choose(kind: GroupKind) {
+    this.chosen.set(kind);
+    this.step.set('details');
+  }
+
   protected async answer({ id }: Invitation, accept: boolean) {
     await this.run(async () => {
       await (accept ? this.api.accept(id) : this.api.decline(id));
@@ -198,7 +205,7 @@ export class GroupsPage {
     event.preventDefault();
     const data = new FormData(event.target as HTMLFormElement);
     await this.run(async () => {
-      const { id } = await this.api.create({ name: String(data.get('name')), language: String(data.get('language')) });
+      const { id } = await this.api.create({ name: String(data.get('name')), language: String(data.get('language')), kind: this.chosen() });
       await this.router.navigate(['/grupos', id]);
     });
   }
