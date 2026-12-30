@@ -45,6 +45,22 @@ describe('a list that is filled from files', { concurrency: 1 }, () => {
     await ana.locator('section[aria-labelledby=import-title] [role=alert]', { hasText: /\S/ }).waitFor();
   });
 
+  it('takes a phrase written by hand, translated by the translator', async () => {
+    const other = (await api(app, ana, 'post', '/api/books', { title: 'Una aparte', level: 'principiante', baseLanguage: 'es', phrasesPerPage: 25, phrases: ['Hola'] })).bookId;
+    await ana.goto(`${url}/libros/${other}/editar`);
+    await ana.fill('app-phrase-adder [name=source]', 'Buenas noches');
+    await ana.locator('app-phrase-adder button.add-language').first().click();
+    const language = ana.locator('app-phrase-adder select');
+    if ((await language.inputValue()) !== 'en') await language.selectOption('en');
+    await press(ana, 'Traducir');
+    await ana.waitForFunction(() => document.querySelector<HTMLTextAreaElement>('app-phrase-adder textarea[lang]')?.value === 'en Buenas noches');
+    await press(ana, 'Validar');
+    await press(ana, 'Guardar la frase');
+    await ana.locator('.entries strong', { hasText: 'Buenas noches' }).waitFor();
+    await api(app, ana, 'delete', `/api/books/${other}`);
+    await ana.goto(`${url}/libros/${bookId}/editar`);
+  });
+
   it('takes the phrases of a CSV with their translations, and then those of a text', async () => {
     await ana.locator('input[type=file]').setInputFiles(file('viaje.csv', 'es;en\nUna habitación;A room\nDos noches;Two nights\n'));
     await see(ana, /Frases del fichero: 2\. Con traducción: 2\./);

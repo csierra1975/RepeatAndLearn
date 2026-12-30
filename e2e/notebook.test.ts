@@ -131,6 +131,8 @@ describe('favourites', { concurrency: 1 }, () => {
     await ana.goto(`${url}/cuaderno`);
     await ana.getByRole('link', { name: 'Practicar mis favoritas' }).click();
     await ana.getByRole('heading', { name: 'Mis favoritas' }).waitFor();
+    // The heading is there before the phrases.
+    await ana.locator('.phrases > li').nth(1).waitFor();
     assert.equal(await ana.locator('.phrases > li').count(), 2);
     await ana.goto(`${url}/cuaderno`);
     await saved('DELETE', /\/api\/favorites\/phrases\/\d+$/, () => press(ana, 'Quitar de favoritas: La llave no funciona.'));
@@ -139,6 +141,7 @@ describe('favourites', { concurrency: 1 }, () => {
   });
 
   it('writes, changes and deletes the note of a favourite phrase', async () => {
+    await ana.goto(`${url}/cuaderno`);
     await press(ana, 'Escribir una nota: Tengo una reserva.');
     await ana.locator('dialog[open] [name=value]').fill('Preguntar por el desayuno');
     await confirm(ana, 'Guardar');

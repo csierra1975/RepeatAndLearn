@@ -114,6 +114,19 @@ describe('an aprendizaje', { concurrency: 1 }, () => {
     await see(ana, 'En el hotel');
   });
 
+  it('deletes its study guide', async () => {
+    const day = new Date().toISOString().slice(0, 10);
+    await api(app, ana, 'put', `/api/courses/${course}/plan`, { starts: day, ends: day, tasks: [{ day, minute: 600, kind: 'book', item: book, from: 0, to: 100 }] });
+    await ana.setViewportSize({ width: 1600, height: 950 });
+    await ana.goto(`${url}/aprendizajes/${course}/guia`);
+    await ana.locator('.block').waitFor();
+    await press(ana, 'Borrar la guía');
+    await confirm(ana, 'Borrar la guía');
+    await ana.locator('.block').waitFor({ state: 'detached' });
+    assert.equal((await app.db.query('SELECT 1 FROM study_plans WHERE course_id = $1', [course])).rowCount, 0);
+    await ana.setViewportSize({ width: 1280, height: 900 });
+  });
+
   it('lets everything be taken out, asking first', async () => {
     await ana.goto(`${url}/aprendizajes/${course}`);
     for (const region of ['Frases', 'Actividades', 'Fichas', 'Palabras y expresiones']) {
@@ -237,10 +250,7 @@ describe('the other ways of practising a list', { concurrency: 1 }, () => {
     const course = (await api(app, ana, 'post', '/api/courses', { title: 'Inglés', language: 'en', bookIds: [book, situation] })).id;
     await ana.goto(`${url}/libros/${book}/oido?aprendizaje=${course}`);
     await ana.fill('[name=answer]', 'nothing');
-    await press(ana, 'Comprobar');
-    await saved('POST', /\/api\/ear$/, async () => {
-      await ana.locator('.verdict button, button', { hasText: /^(Sí|Casi|No)$/ }).first().click().catch(() => press(ana, 'Siguiente frase'));
-    }).catch(() => {});
+    await saved('POST', /\/api\/ear$/, () => press(ana, 'Comprobar'));
     for (const path of [`/libros/${book}/oido/estadisticas`, `/libros/${situation}/variaciones/estadisticas`, `/libros/${situation}/conversacion/estadisticas`, '/progreso']) {
       await ana.goto(`${url}${path}?aprendizaje=${course}`);
       await ana.locator('h1').first().waitFor();
@@ -260,5 +270,16 @@ describe('the other ways of practising a list', { concurrency: 1 }, () => {
     await press(ana, 'Antes');
     await press(ana, 'Después');
     assert.deepEqual(app.errors, []);
+  });
+});
+
+describe('a situation of the library', () => {
+  it('is taken out of one’s own', async () => {
+    await ana.goto(`${url}/libros?ver=situaciones`);
+    const out = ana.locator('button.take-out').first();
+    const name = (await out.getAttribute('aria-label'))!;
+    await out.click();
+    await saved('DELETE', /\/api\/library\/situations\//, () => confirm(ana, 'Quitar'));
+    await ana.getByRole('button', { name, exact: true }).waitFor({ state: 'detached' });
   });
 });
