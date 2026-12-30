@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { after, afterEach, before, describe, it } from 'node:test';
 import type { Page } from 'playwright';
 import { start } from './app.js';
-import { allowMore, api, confirm, enter, gone, newList, press, see, shoot } from './steps.js';
+import { allowMore, api, confirm, enter, gone, newList, press, see, shoot, today } from './steps.js';
 
 let app: Awaited<ReturnType<typeof start>>;
 let url = '';
@@ -90,7 +90,7 @@ describe('a group that changes', { concurrency: 1 }, () => {
   it('deletes its study guide, and nobody has anything to do', async () => {
     const book = await newList(app, ana, 'En el aeropuerto', ['¿Dónde está la puerta?']);
     await api(app, ana, 'post', `/api/groups/${group}/items`, { bookId: book });
-    const day = new Date().toISOString().slice(0, 10);
+    const day = today();
     await api(app, ana, 'put', `/api/groups/${group}/plan`, { starts: day, ends: day, tasks: [{ day, minute: 600, kind: 'book', item: book, from: 0, to: 100 }] });
     await ben.goto(`${url}/grupos/${group}`);
     await ben.getByRole('region', { name: 'Hoy te toca' }).waitFor();

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import type { Page } from 'playwright';
 import { situationsSql } from '../server/src/situations.js';
 import { start } from './app.js';
-import { allowMore, api, confirm, enter, gone, newList, press, see, shoot } from './steps.js';
+import { allowMore, api, confirm, enter, gone, newList, press, see, shoot, today } from './steps.js';
 
 let app: Awaited<ReturnType<typeof start>>;
 let url = '';
@@ -115,7 +115,7 @@ describe('an aprendizaje', { concurrency: 1 }, () => {
   });
 
   it('deletes its study guide', async () => {
-    const day = new Date().toISOString().slice(0, 10);
+    const day = today();
     await api(app, ana, 'put', `/api/courses/${course}/plan`, { starts: day, ends: day, tasks: [{ day, minute: 600, kind: 'book', item: book, from: 0, to: 100 }] });
     await ana.setViewportSize({ width: 1600, height: 950 });
     await ana.goto(`${url}/aprendizajes/${course}/guia`);

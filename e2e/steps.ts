@@ -30,6 +30,9 @@ export const allowMore = (app: App) =>
 export const newList = async (app: App, page: Page, title: string, phrases: string[]) =>
   (await api(app, page, 'post', '/api/books', { title, level: 'principiante', baseLanguage: 'es', phrasesPerPage: 25, phrases })).bookId as string;
 
+/** The day it is for the person, which after midnight is not yet the one of UTC. */
+export const today = () => new Date().toLocaleDateString('sv-SE');
+
 export const see = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor();
 export const gone = (page: Page, text: string | RegExp) => page.getByText(text).first().waitFor({ state: 'detached' });
 export const press = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' }).click();
