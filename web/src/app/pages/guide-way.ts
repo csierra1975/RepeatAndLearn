@@ -261,7 +261,7 @@ import { ICONS, Icon } from '../icon';
               <li><strong>Se te ve por tu nick,</strong> nunca por tu correo. Se pone en «Mi cuenta».</li>
               <li><strong>Lo compartido no se publica:</strong> solo lo ve el grupo, y puedes quitarlo cuando quieras.</li>
               <li><strong>Puede tener una guía de estudio:</strong> la diseña quien creó el grupo, en el ordenador, y cada persona ve en «Hoy te toca» lo suyo.</li>
-              <li><strong>Tu progreso es solo tuyo:</strong> las demás personas no lo ven.</li>
+              <li><strong>Quién ve tu progreso depende del tipo de grupo,</strong> y se te avisa antes de unirte. En uno «Normal», nadie. En uno «Teaching», quien lo creó: cuánto llevas, tus notas medias, tu tiempo y el último día. En uno «Ranking», todo el grupo ve tu puesto, tus puntos y tu tiempo. Siempre es solo de lo compartido en él.</li>
             </ul>
           </section>
         }

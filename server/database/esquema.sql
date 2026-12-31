@@ -161,6 +161,7 @@ CREATE TABLE phrase_results (
   peeked boolean NOT NULL,
   PRIMARY KEY (run_id, phrase_id)
 );
+CREATE INDEX phrase_results_phrase ON phrase_results (phrase_id);
 
 CREATE TABLE phrase_reviews (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
@@ -172,6 +173,7 @@ CREATE TABLE phrase_reviews (
   graded date NOT NULL,
   PRIMARY KEY (user_id, phrase_id, speak, learn)
 );
+CREATE INDEX phrase_reviews_phrase ON phrase_reviews (phrase_id);
 
 CREATE TABLE imports (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -244,6 +246,7 @@ CREATE TABLE ear_results (
   variant int
 );
 CREATE INDEX ear_results_book ON ear_results (user_id, book_id);
+CREATE INDEX ear_results_phrase ON ear_results (phrase_id);
 
 -- «Conversación»: the mark of one line of a written dialogue.
 CREATE TABLE conversation_results (
@@ -271,6 +274,7 @@ CREATE TABLE favorites (
   UNIQUE (learning_id, phrase_id),
   UNIQUE (learning_id, item)
 );
+CREATE INDEX favorites_phrase ON favorites (phrase_id);
 
 CREATE TABLE phrase_notes (
   user_id uuid NOT NULL REFERENCES users ON DELETE CASCADE,
@@ -280,6 +284,7 @@ CREATE TABLE phrase_notes (
   updated_at timestamptz NOT NULL DEFAULT now(),
   PRIMARY KEY (learning_id, phrase_id)
 );
+CREATE INDEX phrase_notes_phrase ON phrase_notes (phrase_id);
 
 -- The person's notes on topics and expressions of the grammar guide.
 CREATE TABLE grammar_notes (
@@ -321,6 +326,7 @@ CREATE TABLE words (
   favorite boolean NOT NULL DEFAULT false
 );
 CREATE UNIQUE INDEX words_once ON words (learning_id, lang, lower(word));
+CREATE INDEX words_phrase ON words (phrase_id);
 
 -- The words of the fichas the person has found in the drawing, by language.
 CREATE TABLE card_words (

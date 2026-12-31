@@ -41,6 +41,8 @@
   @if (data(); as page) {
     <div class="practice">
     <section class="trainer" aria-label="Entrenador">
+      <!-- Always here: some screen readers only say what changes in a region that already was. -->
+      <p class="unseen" role="status">{{ said() }}</p>
       @let state = playback();
       @let phrase = current();
       <ol class="steps">
@@ -116,8 +118,19 @@
           </div>
         </div>
       }
+      @if (ended()) {
+        <div class="ended stack" role="group" aria-label="Has terminado">
+          <p><strong>{{ endedText() }}</strong></p>
+          <div class="row">
+            @if (nextPage(); as next) {
+              <button type="button" class="play" (click)="goOn(next)">Página siguiente</button>
+            }
+            <button type="button" [class.play]="!nextPage()" (click)="togglePage()">Otra vez</button>
+          </div>
+        </div>
+      }
       <div class="row">
-        <button type="button" class="play" [disabled]="!phrase" (click)="togglePage()" tip="Reproduce las frases una detrás de otra. Púlsalo otra vez para pausar">
+        <button type="button" [class.play]="!ended()" data-play [disabled]="!phrase" (click)="togglePage()" tip="Reproduce las frases una detrás de otra. Púlsalo otra vez para pausar">
           {{ state.playing && !state.single ? 'Pausa' : only() ? 'Reproducir ' + (playable().size === 1 ? 'esta frase' : 'estas ' + playable().size + ' frases') : random() ? 'Reproducir la sesión' : 'Reproducir la página' }}
         </button>
         <button type="button" [disabled]="!phrase" (click)="repeat()" tip="Empieza de nuevo la frase actual">Repetir frase</button>

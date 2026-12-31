@@ -5,7 +5,9 @@ import { Session } from './api';
 import { DevBar } from './dev-notices';
 import { Footer } from './footer';
 import { GroupNewsNotice } from './group-news';
+import { ICONS, Icon } from './icon';
 import { AppNav } from './nav';
+import { NavigationTrouble } from './navigation-trouble';
 import { StudyTime } from './study-time';
 import { WordSearchWindow } from './word-search';
 
@@ -31,7 +33,7 @@ function focusTitle() {
 }
 
 @Component({
-  imports: [AppNav, DevBar, Footer, GroupNewsNotice, RouterOutlet, WordSearchWindow],
+  imports: [AppNav, DevBar, Footer, GroupNewsNotice, Icon, RouterOutlet, WordSearchWindow],
   selector: 'app-root',
   template: `
     <a class="skip" href="#contenido" (click)="skip($event)">Saltar al contenido</a>
@@ -41,6 +43,15 @@ function focusTitle() {
       <app-word-search />
     }
     @if (session.profile()) { <app-group-news [quiet]="!nav() || !footer()" /> }
+    <!-- Always there, so what appears in it is read out. -->
+    <div role="alert">
+      @if (trouble.message(); as message) {
+        <div class="group-news trouble">
+          <span class="grow">{{ message }}</span>
+          <button type="button" class="round" aria-label="Cerrar el aviso" (click)="trouble.message.set('')"><app-icon [path]="cross" /></button>
+        </div>
+      }
+    </div>
     <main id="contenido" tabindex="-1"><router-outlet /></main>
     @if (footer()) { <app-footer /> }
   `,
@@ -48,6 +59,8 @@ function focusTitle() {
 export class App {
   private readonly router = inject(Router);
   protected readonly session = inject(Session);
+  protected readonly trouble = inject(NavigationTrouble);
+  protected readonly cross = ICONS.cross;
   /** Not while practising, where it would only distract, nor before there is a page above it. */
   protected readonly footer = signal(false);
   /** Not where there is only one thing to decide. */
@@ -59,6 +72,7 @@ export class App {
     study.start();
     this.router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
+      this.trouble.message.set('');
       let route = this.router.routerState.snapshot.root;
       while (route.firstChild) route = route.firstChild;
       this.footer.set(route.data['footer'] !== false);

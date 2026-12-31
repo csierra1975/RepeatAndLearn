@@ -1,8 +1,9 @@
 // Administration: who can publish, who else administers and which books stay in the market.
-import type { FastifyInstance } from 'fastify';
+import type { FastifyBaseLogger, FastifyInstance } from 'fastify';
 import type { Db, Tx } from './db.js';
 import { AppError } from './errors.js';
 import { cleanText } from './format.js';
+import type { Mailer } from './mail.js';
 import { record } from './moderation-records.js';
 import { HIGHEST, KINDS, KIND_NAMES, generalQuotas, settingName, type Kind, type Quotas } from './quota.js';
 import { assistantsAllowed, countUsers, maxBooks, newAccountDays, PACE_NAMES, type Paces, readPaces, savePaces, saveSetting, userLimit } from './settings.js';
@@ -50,10 +51,31 @@ export function administrators(db: Db, configured: string[]) {
     isAdmin,
     needAdmin: (userId: string) => need(isAdmin(userId)),
     needSuperadmin: (userId: string) => need(roles(userId).then((found) => found.superadmin)),
-    /** Where the reports are sent. */
-    async emails(): Promise<string[]> {
-      const { rows } = await db.query('SELECT email FROM users WHERE admin OR superadmin');
-      return [...new Set([...configured, ...rows.map((row) => row.email as string)])];
+    /**
+     * Emails who administers about a report. What says who reports it never goes to who wrote what is reported:
+     * when that is somebody who administers, the others get it, and with nobody else it goes without that.
+     */
+    async tellReport(
+      mailer: Mailer,
+      log: FastifyBaseLogger,
+      { reporterId, writerId, reason, appUrl }: { reporterId: string; writerId: string; reason: string; appUrl: string },
+      what: string[],
+    ) {
+      const { rows } = await db.query(
+        'SELECT id, public_name AS name, email, admin OR superadmin AS admin FROM users WHERE admin OR superadmin OR id = ANY($1::uuid[])',
+        [[reporterId, writerId]],
+      );
+      const find = (id: string) => rows.find((row) => row.id === id);
+      const all = [...new Set([...configured, ...rows.filter((row) => row.admin).map((row) => row.email as string)])];
+      const others = all.filter((email) => email !== find(writerId)?.email);
+      const text = [
+        ...what,
+        `Motivo: ${reason}` + (others.length ? `\nLo denuncia: ${find(reporterId)?.name ?? 'una cuenta sin nick'}` : ''),
+        `Para retirarlo o bloquear a quien lo publicó, entra en la administración: ${appUrl}/admin?ver=denuncias`,
+      ].join('\n\n');
+      for (const email of others.length ? others : all) {
+        await mailer.send(email, 'Denuncia en el market de RepeatAndLearn', `${text}\n`).catch((error) => log.error(error));
+      }
     },
   };
 }

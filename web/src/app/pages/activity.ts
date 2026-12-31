@@ -34,10 +34,11 @@ import { LibraryAsk } from '../library-ask';
           <section class="stack">
             @if (one.description) { <p class="lines">{{ one.description }}</p> }
             @if (able().length) {
-              @if (aprendizaje() && done() && !left()) {
+              @if (keeps() && done() && !left()) {
                 <button type="button" class="primary tall" [disabled]="busy()" (click)="again()">Hacerla otra vez</button>
               } @else {
-                <a class="button primary tall" [routerLink]="['/actividades', one.id, 'hacer']" [queryParams]="{ aprendizaje: aprendizaje() }">{{ aprendizaje() && done() ? 'Seguir por el ejercicio ' + left() : 'Empezar' }}</a>
+                <a class="button primary tall" [routerLink]="['/actividades', one.id, 'hacer']" [queryParams]="{ aprendizaje: aprendizaje() }">{{ keeps() && done() ? 'Seguir por el ejercicio ' + left() : 'Empezar' }}</a>
+                @if (keeps() && done()) { <button type="button" class="start" [disabled]="busy()" (click)="again()">Empezar de nuevo</button> }
               }
             }
             @if (able().length < one.exercises.length) {
@@ -49,7 +50,7 @@ import { LibraryAsk } from '../library-ask';
                   <b class="num">{{ $index + 1 }}</b><span class="n"><app-icon [path]="kind(exercise.type).icon" /></span>
                   <div><strong>{{ exercise.title }}</strong><small>{{ kind(exercise.type).name }}@if (exercise.seconds) { · {{ about(exercise.seconds) }} }</small></div>
                   @if (exercise.problem) { <span class="score casi">Por arreglar</span> }
-                  @else if (aprendizaje() && exercise.mark; as mark) {
+                  @else if (keeps() && exercise.mark; as mark) {
                     <span class="score" [class]="mark.good === mark.total ? 'bien' : mark.good ? 'casi' : 'repetir'">{{ mark.good }} de {{ mark.total }}</span>
                   }
                 </li>
@@ -103,8 +104,10 @@ export class ActivityPage implements OnInit {
   private readonly router = inject(Router);
   private readonly ask = viewChild.required(LibraryAsk);
   readonly id = input.required<string>();
-  /** The aprendizaje it was opened from. From the library nothing of what has been done is shown. */
+  /** The aprendizaje it was opened from. */
   readonly aprendizaje = input<string>();
+  /** What has been done is shown, and gone on with, in an aprendizaje or a group. From the library it is not. */
+  protected readonly keeps = computed(() => !!this.aprendizaje() || !!this.activity()?.sharedBy);
   protected readonly icons = ICONS;
   protected readonly kind = typeOf;
   protected readonly activity = signal<Activity | null>(null);

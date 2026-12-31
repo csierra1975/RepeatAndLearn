@@ -708,6 +708,10 @@ export function bookRoutes(app: FastifyInstance, db: Db, speech: Speech, transla
       if (lang !== book.baseLanguage && !translations.supports(book.baseLanguage, lang)) {
         throw new AppError(400, 'Todavía no podemos traducir a ese idioma.');
       }
+      // What is translated stays in the list: only its owner decides which languages it has.
+      if (book.shared && lang !== book.baseLanguage && !book.targets.includes(lang)) {
+        throw new AppError(403, 'Esta lista no está en ese idioma. Puede añadirlo quien la ha compartido.');
+      }
       if (!book.standard && !book.shared && lang !== book.baseLanguage) {
         await db.query('UPDATE books SET targets = targets || $2::text WHERE id = $1 AND NOT $2 = ANY(targets)', [book.id, lang]);
       }

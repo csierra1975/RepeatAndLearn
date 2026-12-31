@@ -15,7 +15,7 @@ import { guides, type Target } from './grammar.js';
 import { limiter } from './limits.js';
 import type { PhraseFilter } from './phrase-filter.js';
 import { needQuota, oneAtATime } from './quota.js';
-import type { Recognizer } from './recognizer.js';
+import type { Hear } from './recognizer.js';
 import { compare } from './scoring.js';
 import type { Speech } from './speech.js';
 
@@ -73,7 +73,7 @@ export function textsOf(value: unknown): string[] {
   return isObject(value) ? Object.entries(value).flatMap(([key, inside]) => [key, ...textsOf(inside)]) : [];
 }
 
-export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognizer, filter }: { speech: Speech; recognizer: Recognizer; filter: PhraseFilter }) {
+export function activityRoutes(app: FastifyInstance, db: Db, { speech, hear, filter }: { speech: Speech; hear: Hear; filter: PhraseFilter }) {
   const SELECT = 'SELECT id, title, subtitle, description, level, language, color, exercises, ready, copied FROM activities';
 
   const imports = limiter(30, 60, 'Has importado muchos ficheros seguidos. Espera un rato y vuelve a intentarlo.');
@@ -405,7 +405,7 @@ export function activityRoutes(app: FastifyInstance, db: Db, { speech, recognize
       const { activity, exercise } = await ready(request.userId, request.params);
       const { item, clip } = request.query;
       const wanted = clip === undefined ? undefined : clips(exercise)[clip];
-      const heard = (await recognizer.transcribe(activity.language, request.body)).trim().slice(0, 1000);
+      const heard = (await hear(request.userId, activity.language, request.body)).trim().slice(0, 1000);
       return {
         heard,
         answer: item === undefined ? null : heardAs(exercise, item, heard, activity.language),

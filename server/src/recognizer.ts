@@ -1,8 +1,30 @@
 // Turns speech into text with the Whisper service. Behind an interface so the provider can be replaced.
-import { ServiceError } from './errors.js';
+import { AppError, ServiceError } from './errors.js';
 
 export interface Recognizer {
   transcribe(lang: string, wav: Buffer): Promise<string>;
+}
+
+/** Recordings one person can have waiting at the same time. */
+const MAX_WAITING = 3;
+
+export type Hear = (userId: string, lang: string, wav: Buffer) => Promise<string>;
+
+/** The recogniser does one recording at a time: each person only gets a few places in its queue, so nobody takes it over. */
+export function sharedRecognizer(recognizer: Recognizer): Hear {
+  const waiting = new Map<string, number>();
+  return async (userId, lang, wav) => {
+    const before = waiting.get(userId) ?? 0;
+    if (before >= MAX_WAITING) throw new AppError(429, 'Todavía estamos corrigiendo tus frases anteriores. Espera un momento.');
+    waiting.set(userId, before + 1);
+    try {
+      return await recognizer.transcribe(lang, wav);
+    } finally {
+      const left = waiting.get(userId)! - 1;
+      if (left) waiting.set(userId, left);
+      else waiting.delete(userId);
+    }
+  };
 }
 
 export function whisperRecognizer(url: string): Recognizer {
