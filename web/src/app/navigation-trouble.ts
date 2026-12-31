@@ -1,6 +1,6 @@
 import { Injectable, signal } from '@angular/core';
 
-/** How long after loading the application again it is not done once more, so it never goes round and round. */
+/** How long after loading a page again it is not done once more, so it never goes round and round. */
 const ONCE = 30_000;
 const KEY = 'reloaded-at';
 
@@ -13,7 +13,7 @@ export class NavigationTrouble {
   readonly message = signal('');
 
   async failed(url: string) {
-    if ((await this.reachable()) && this.firstTime()) return location.assign(url);
+    if ((await this.reachable()) && this.firstTime(url)) return location.assign(url);
     this.message.set('No hemos podido abrir esa pantalla. Comprueba tu conexión y vuelve a intentarlo.');
   }
 
@@ -25,10 +25,11 @@ export class NavigationTrouble {
     }
   }
 
-  private firstTime() {
+  private firstTime(url: string) {
     try {
-      if (Date.now() - Number(sessionStorage.getItem(KEY)) < ONCE) return false;
-      sessionStorage.setItem(KEY, String(Date.now()));
+      const [last, at] = JSON.parse(sessionStorage.getItem(KEY) ?? '[]') as [string?, number?];
+      if (last === url && Date.now() - (at ?? 0) < ONCE) return false;
+      sessionStorage.setItem(KEY, JSON.stringify([url, Date.now()]));
       return true;
     } catch {
       // Without somewhere to remember it, it could go on for ever.
