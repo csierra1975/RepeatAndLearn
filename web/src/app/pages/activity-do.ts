@@ -1,3 +1,4 @@
+import { track } from '../telemetry';
 import { Component, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Activities, Activity, ActivityExercise, ExerciseMark, typeOf } from '../activities';
@@ -182,6 +183,7 @@ export class ActivityDoPage implements OnInit {
       this.mark.set(mark);
       const { good, total } = mark;
       this.activity.update((all) => all && { ...all, exercises: all.exercises.map((one) => (one.id === exercise.id ? { ...one, mark: { good, total } } : one)) });
+      if (!this.left()) track('actividad_terminada', { nivel: this.activity()?.level });
       focusNext('[data-next]');
     } catch (error) {
       this.error.set(errorMessage(error));

@@ -4,6 +4,7 @@ import { mkdir, readdir, readFile, rename, rm, stat, utimes, writeFile } from 'n
 import { join } from 'node:path';
 import { AppError, ServiceError } from './errors.js';
 import { logFailure } from './log.js';
+import { measure } from './monitor.js';
 
 export interface Speech {
   /** WAV audio of `text` spoken in `lang`. */
@@ -78,16 +79,20 @@ export function piperSpeech(url: string, audioDir: string, maxBytes = 2 * 1024 *
       const file = join(audioDir, `${createHash('sha256').update(`${VOICE_SET}\n${lang}\n${text}`).digest('hex')}.wav`);
       let audio = inProgress.get(file);
       if (!audio) {
-        audio = readFile(file)
-          .then(
+        audio = measure('voz', { lang, characters: text.length }, (note) =>
+          readFile(file).then(
             (saved) => {
+              note({ saved: true });
               const now = new Date();
               utimes(file, now, now).catch(() => {}); // Heard today: among the last to be deleted.
               return saved;
             },
-            () => synthesize(lang, text, file),
-          )
-          .finally(() => inProgress.delete(file));
+            () => {
+              note({ saved: false });
+              return synthesize(lang, text, file);
+            },
+          ),
+        ).finally(() => inProgress.delete(file));
         inProgress.set(file, audio);
       }
       return audio;

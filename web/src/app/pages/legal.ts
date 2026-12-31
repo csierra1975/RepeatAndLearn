@@ -3,6 +3,7 @@ import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Document } from '../document';
 import { CONTACT_EMAIL, OWNER } from '../owner';
+import { loadTelemetry } from '../telemetry';
 
 const UPDATED = '29 de diciembre de 2026';
 
@@ -66,6 +67,12 @@ export class LegalNoticePage {
 
       <h2>Quién más interviene</h2>
       <p>La traducción, las voces, el diccionario y la corrección funcionan en nuestro propio servidor: tus frases y tu voz no se envían a otras empresas para eso. Solo intervienen el proveedor donde está alojada la aplicación y el que entrega los correos, que tratan los datos por encargo nuestro.</p>
+      @if (errors()) {
+        <p>Para encontrar y arreglar fallos, cuando algo falla enviamos a Sentry, que lo guarda en la Unión Europea durante 30 días, qué ha fallado, en qué parte del programa y de qué pantalla, y cuánto tardan las operaciones. No enviamos tu nombre, tu correo, tu dirección IP ni lo que escribes o dices. Lo hacemos por nuestro interés legítimo en que la aplicación funcione.</p>
+      }
+      @if (usage()) {
+        <p>Para saber qué se usa, enviamos a PostHog, que lo guarda en la Unión Europea, qué pantallas y funciones se usan, con datos como el idioma, el nivel o el modo de práctica. No enviamos tu nombre, tu correo, tu dirección IP ni lo que escribes, y no usamos cookies: las visitas de un mismo día se distinguen con un número que cambia cada día y no dice quién eres. Lo hacemos por nuestro interés legítimo en mejorar la aplicación, y puedes apagarlo en <a routerLink="/cuenta">Mi cuenta</a>.</p>
+      }
       @if (filter(); as provider) {
         <p>Para comprobar que las frases que añades o corriges, y lo que publicas en el market, son apropiados, los enviamos a {{ provider }}, sin tu nombre ni tu correo. Lo hacemos por nuestro interés legítimo en que no haya contenidos ofensivos. No escribas datos personales en las frases.</p>
       }
@@ -91,7 +98,14 @@ export class PrivacyPage {
   /** Who receives the phrases, only while the second filter is on. */
   protected readonly filter = signal<string | null>(null);
 
+  protected readonly errors = signal(false);
+  protected readonly usage = signal(false);
+
   constructor() {
+    void loadTelemetry().then(({ errors, usage }) => {
+      this.errors.set(!!errors);
+      this.usage.set(usage);
+    });
     fetch('/api/phrase-filter')
       .then((response) => response.json())
       .then(({ provider }) => this.filter.set(provider), () => {});
@@ -106,7 +120,7 @@ export class PrivacyPage {
   imports: [Document, RouterLink],
   template: `
     <app-document heading="Cookies" [updated]="updated">
-      <p>Una cookie es un dato que una web guarda en tu navegador. RepeatAndLearn usa <strong>una sola cookie</strong>, la que mantiene tu sesión, y recuerda en tu navegador algunas cosas que eliges. No hay cookies de publicidad, de analítica ni de otras empresas, y por eso no te pedimos que las aceptes al entrar.</p>
+      <p>Una cookie es un dato que una web guarda en tu navegador. RepeatAndLearn usa <strong>una sola cookie</strong>, la que mantiene tu sesión, y recuerda en tu navegador algunas cosas que eliges. No hay cookies de publicidad, de analítica ni de otras empresas (ni siquiera cuando contamos el uso de la web), y por eso no te pedimos que las aceptes al entrar.</p>
       <div class="table-box" tabindex="0" role="region" aria-label="Lo que se guarda en tu navegador">
         <table>
           <thead><tr><th>Nombre</th><th>Para qué</th><th>Cuánto dura</th></tr></thead>
@@ -114,6 +128,7 @@ export class PrivacyPage {
             <tr><td>session (cookie)</td><td>Saber que has entrado en tu cuenta</td><td>Hasta que cierras el navegador, o 30 días desde la última vez si marcas «Mantener la sesión abierta»</td></tr>
             <tr><td>look</td><td>Recordar el tema y los colores de tu cuenta</td><td>Hasta que lo borras</td></tr>
             <tr><td>self-grade, cards</td><td>Recordar si te pones nota al practicar y qué lado de las tarjetas ves primero</td><td>Hasta que lo borras</td></tr>
+            <tr><td>usage-off</td><td>Recordar que no quieres que se cuente tu uso, si lo apagas en «Mi cuenta»</td><td>Hasta que lo borras</td></tr>
             <tr><td>grammar-lang</td><td>Recordar en qué idioma lees la gramática</td><td>Hasta que lo borras</td></tr>
             <tr><td>dictionary-recent</td><td>Las últimas palabras que has buscado en el diccionario</td><td>Hasta que lo borras</td></tr>
             <tr><td>help-…</td><td>Recordar qué explicaciones has cerrado</td><td>Hasta que lo borras</td></tr>

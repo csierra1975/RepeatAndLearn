@@ -1,3 +1,5 @@
+import { reportError, track } from './telemetry';
+import { codeIn } from './usage-rules';
 import { HttpClient, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
@@ -288,9 +290,15 @@ export function errorMessage(error: unknown, otherwise = 'Algo ha fallado. Inté
   if (error instanceof HttpErrorResponse) {
     // Without an answer, the message inside is the browser's own, in English.
     if (error.status === 0) return 'No hemos podido conectar. Revisa tu conexión a internet e inténtalo otra vez.';
-    if (error.error?.message) return error.error.message;
+    if (error.error?.message) {
+      const code = codeIn(error.error.message);
+      // Already noted by the server, with its cause. Here only on which page it was seen.
+      if (code) track('error_mostrado', { codigo: code });
+      return error.error.message;
+    }
   }
   console.error(error);
+  if (!(error instanceof HttpErrorResponse)) reportError(error);
   return otherwise;
 }
 

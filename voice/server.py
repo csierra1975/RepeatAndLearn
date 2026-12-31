@@ -6,6 +6,7 @@ piper    POST /synthesize           body: {"lang": "es", "text": "Hola"} -> WAV
 Both     GET  /health
 
 Models are downloaded into MODELS_DIR the first time. Recordings are only held in memory.
+With SENTRY_DSN, failures and timings are sent to Sentry: see monitor.py.
 """
 
 import io
@@ -15,9 +16,12 @@ import select
 import socket
 import sys
 import threading
+import traceback
 import wave
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
+
+import monitor
 
 MODE = sys.argv[1]
 MODELS = os.environ.get("MODELS_DIR", "/models")
@@ -125,47 +129,62 @@ class Handler(BaseHTTPRequestHandler):
         if not 0 < length <= MAX_BYTES:
             return self.reply(413, {"error": "size"})
         body = self.rfile.read(length)
+        # The language travels in the address for Whisper and in the body for Piper: neither goes in the name.
+        name = url.path if url.path in ("/transcribe", "/synthesize", "/phonemize") else "other"
         try:
-            if MODE == "whisper" and url.path == "/transcribe":
-                lang = parse_qs(url.query)["lang"][0]
-                with lock:
-                    if self.gone():
-                        return
-                    # The voice filter stops the model inventing text out of silence or noise.
-                    segments, _ = model.transcribe(
-                        io.BytesIO(body), language=lang, vad_filter=True, condition_on_previous_text=False
-                    )
-                    text = " ".join(segment.text.strip() for segment in segments).strip()
-                return self.reply(200, {"text": text})
-            if MODE == "piper" and url.path == "/phonemize":
-                request = json.loads(body)
-                voice = model.get(request["lang"])
-                if voice is None:
-                    return self.reply(404, {"error": "no voice"})
-                # The same pronunciation the voice reads with. It gives back a list of sounds per sentence.
-                with lock:
-                    ipa = [" ".join("".join(part) for part in voice.phonemize(text)) for text in request["texts"]]
-                return self.reply(200, {"ipa": ipa})
-            if MODE == "piper" and url.path == "/synthesize":
-                request = json.loads(body)
-                if request["lang"] not in model:
-                    return self.reply(404, {"error": "no voice"})
-                with lock:
-                    samples, rate = say(request["lang"], request["text"])
-                audio = io.BytesIO()
-                with wave.open(audio, "wb") as wav:
-                    wav.setnchannels(1)
-                    wav.setsampwidth(2)
-                    wav.setframerate(rate)
-                    wav.writeframes(samples.tobytes())
-                return self.reply(200, audio.getvalue(), "audio/wav")
-            self.reply(404, {"error": "not found"})
+            with monitor.request(self.headers, f"POST {name}") as note:
+                note(bytes=length)
+                return self.work(url, body, note)
         except Exception as error:  # always answer
-            print(f"{type(error).__name__}: {error}", file=sys.stderr, flush=True)
+            traceback.print_exc()
             self.reply(500, {"error": "failed"})
 
+    def work(self, url, body, note):
+        if MODE == "whisper" and url.path == "/transcribe":
+            lang = parse_qs(url.query)["lang"][0]
+            note(lang=lang[:5])
+            with monitor.queued(lock, note):
+                if self.gone():
+                    return
+                # The voice filter stops the model inventing text out of silence or noise.
+                segments, _ = model.transcribe(
+                    io.BytesIO(body), language=lang, vad_filter=True, condition_on_previous_text=False
+                )
+                text = " ".join(segment.text.strip() for segment in segments).strip()
+            return self.reply(200, {"text": text})
+        if MODE == "piper" and url.path == "/phonemize":
+            request = json.loads(body)
+            voice = model.get(request["lang"])
+            if voice is None:
+                return self.reply(404, {"error": "no voice"})
+            note(lang=request["lang"], texts=len(request["texts"]))
+            # The same pronunciation the voice reads with. It gives back a list of sounds per sentence.
+            with monitor.queued(lock, note):
+                ipa = [" ".join("".join(part) for part in voice.phonemize(text)) for text in request["texts"]]
+            return self.reply(200, {"ipa": ipa})
+        if MODE == "piper" and url.path == "/synthesize":
+            request = json.loads(body)
+            if request["lang"] not in model:
+                return self.reply(404, {"error": "no voice"})
+            note(lang=request["lang"], characters=len(request["text"]))
+            with monitor.queued(lock, note):
+                samples, rate = say(request["lang"], request["text"])
+            audio = io.BytesIO()
+            with wave.open(audio, "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(rate)
+                wav.writeframes(samples.tobytes())
+            return self.reply(200, audio.getvalue(), "audio/wav")
+        self.reply(404, {"error": "not found"})
 
-model = {"whisper": load_whisper, "piper": load_piper}[MODE]()
+
+monitor.start(MODE)
+try:
+    model = {"whisper": load_whisper, "piper": load_piper}[MODE]()
+except Exception as error:
+    monitor.failure(error)
+    raise
 print(f"{MODE} listo en el puerto {PORT}", flush=True)
 
 

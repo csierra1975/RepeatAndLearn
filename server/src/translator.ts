@@ -1,5 +1,6 @@
 // Machine translation. Behind an interface so the provider can be replaced (DeepL is the planned upgrade).
 import { ServiceError } from './errors.js';
+import { measure } from './monitor.js';
 
 export interface Translator {
   supports(from: string, to: string): boolean;
@@ -54,7 +55,9 @@ export function opusTranslator(modelsDir: string): Translator {
     supports: (from, to) => opusRoute(from, to) !== null,
     async translate(from, to, text) {
       let result = text;
-      for (const pair of opusRoute(from, to) ?? [`${from}-${to}`]) result = await run(pair, result);
+      for (const pair of opusRoute(from, to) ?? [`${from}-${to}`]) {
+        result = await measure('traducción', { pair, loaded: pipelines.has(pair), characters: result.length }, () => run(pair, result));
+      }
       return result;
     },
   };

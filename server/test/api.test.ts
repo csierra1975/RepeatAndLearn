@@ -251,7 +251,9 @@ describe('confirming the email', () => {
 describe('sessions and limits', () => {
   it('asks for a session in every route, however its address is written', async () => {
     const PUBLIC = ['/api/languages', '/api/phrase-filter', '/api/auth/register', '/api/auth/register/confirm', '/api/auth/login',
-      '/api/auth/logout', '/api/auth/login/code', '/api/auth/password-reset', '/api/auth/password-reset/confirm', '/api/health'];
+      '/api/auth/logout', '/api/auth/login/code', '/api/auth/password-reset', '/api/auth/password-reset/confirm', '/api/health',
+      // Errors and use of the web, also from who has not signed in.
+      '/api/telemetry', '/api/t/uso', '/api/t/errores'];
     const root = new URL('../src/', import.meta.url);
     const routes: [Method, string][] = [];
     for (const file of await readdir(root)) {

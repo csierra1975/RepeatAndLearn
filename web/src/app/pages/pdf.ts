@@ -1,3 +1,4 @@
+import { track } from '../telemetry';
 import { Location } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { Component, DestroyRef, ElementRef, afterNextRender, inject, input, signal, viewChild } from '@angular/core';
@@ -102,6 +103,7 @@ export class PdfPage {
   }
 
   protected print() {
+    track('pdf_exportado', { tipo: this.tipo(), estilo: this.session.profile()!.pdfStyle });
     print();
   }
 

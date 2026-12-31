@@ -15,6 +15,7 @@
     "dev:web": "npm run start -w web",
     "test": "npm test -w server && npm test -w web",
     "cards": "node scripts/cards/build.mjs",
+    "sentry:mapas": "node --env-file-if-exists=.env scripts/sentry-maps.mjs",
     "services": "docker compose up -d --build --wait",
     "backup": "sh scripts/backup.sh",
     "restore": "sh scripts/restore.sh",

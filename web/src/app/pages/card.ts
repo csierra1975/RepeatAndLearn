@@ -1,3 +1,4 @@
+import { track } from '../telemetry';
 import { Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
@@ -264,7 +265,9 @@ export class CardPage {
     this.cards.seen(id, this.pair().to, word.key).then(
       (studied) => {
         const card = this.card();
-        if (card?.id === id) this.card.set({ ...card, ...studied });
+        if (card?.id !== id) return;
+        if (studied.passes > card.passes) track('ficha_completada', { familia: card.id });
+        this.card.set({ ...card, ...studied });
       },
       (error) => this.error.set(errorMessage(error)),
     );

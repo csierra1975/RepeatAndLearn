@@ -6,6 +6,10 @@ x-voice: &voice
   build: ./voice
   image: repeatandlearn-voice
   restart: unless-stopped
+  environment:
+    SENTRY_DSN: ${SENTRY_DSN_VOICE:-}
+    SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-}
+    SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-}
 
 services:
   caddy:
@@ -22,7 +26,13 @@ services:
       - caddy:/data
 
   app:
-    build: .
+    build:
+      context: .
+      # Only to upload to Sentry the maps of the code of the web while building; they are not in the image.
+      args:
+        SENTRY_AUTH_TOKEN: ${SENTRY_AUTH_TOKEN:-}
+        SENTRY_ORG: ${SENTRY_ORG:-}
+        SENTRY_PROJECT_WEB: ${SENTRY_PROJECT_WEB:-}
     image: repeatandlearn-app
     restart: unless-stopped
     depends_on:
@@ -44,6 +54,12 @@ services:
       MODERATION_URL: ${MODERATION_URL:-}
       MODERATION_MODEL: ${MODERATION_MODEL:-}
       MODERATION_NAME: ${MODERATION_NAME:-}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_DSN_WEB: ${SENTRY_DSN_WEB:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-}
+      SENTRY_TRACES_SAMPLE_RATE: ${SENTRY_TRACES_SAMPLE_RATE:-}
+      POSTHOG_KEY: ${POSTHOG_KEY:-}
+      POSTHOG_HOST: ${POSTHOG_HOST:-}
     volumes:
       - data:/data
     # «docker compose ps» says whether the app is well.

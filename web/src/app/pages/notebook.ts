@@ -1,3 +1,4 @@
+import { track } from '../telemetry';
 import { Component, ElementRef, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
@@ -205,6 +206,7 @@ export class NotebookPage {
     if (await this.attempt(() => this.notebook.answer(word.id, knew))) {
       this.card.update((card) => card + 1);
       this.revealed.set(false);
+      if (this.card() === this.cards()!.length) track('repaso_terminado', { frases: this.cards()!.length });
       focusNext('.flash [data-next]');
       await this.attempt(async () => this.words.set(await this.notebook.words()));
     }
