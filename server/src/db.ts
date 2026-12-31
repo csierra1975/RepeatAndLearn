@@ -50,7 +50,7 @@ export async function connect(connectionString: string): Promise<Db> {
     await db.end();
     // 3D000: the database does not exist; 42P01: nor does the table, so it is from before the migrations.
     if (!['3D000', '42P01'].includes((error as { code?: string }).code ?? '')) throw error;
-    throw new DatabaseOutdated('La base de datos no existe o es de antes de las migraciones. Créala de nuevo (borra lo que tenga): npm run bd:crear');
+    throw new DatabaseOutdated('La base de datos no existe o es de antes de las migraciones. Si tienes una copia de seguridad, restáurala: npm run restore -- backups/FICHERO. Si no, puedes empezar de cero, que borra todo lo que tenga: npm run bd:crear');
   }
 }
 

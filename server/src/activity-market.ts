@@ -143,7 +143,7 @@ export function activityMarketRoutes(app: FastifyInstance, db: Db, { admins, mai
       const { id } = request.params;
       const { rows } = UUID.test(id)
         ? await db.query(
-            `SELECT m.content->>'title' AS title, p.public_name AS author, p.email FROM market_activities m JOIN users p ON p.id = m.author_id
+            `SELECT m.content->>'title' AS title, p.public_name AS author, p.email, p.id AS writer FROM market_activities m JOIN users p ON p.id = m.author_id
              WHERE m.id = $1 AND ${VISIBLE}`,
             [id],
           )
@@ -159,19 +159,10 @@ export function activityMarketRoutes(app: FastifyInstance, db: Db, { admins, mai
       );
       // One email for each new report, not for writing it again. The person does not wait for it.
       if (saved[0].fresh) {
-        const tell = async () => {
-          const { rows: [who] } = await db.query('SELECT public_name AS name, email FROM users WHERE id = $1', [request.userId]);
-          const text = [
-            'Han denunciado una actividad del market.',
-            `Actividad «${rows[0].title}», de ${rows[0].author} (${rows[0].email})`,
-            `Motivo: ${reason}\nLo denuncia: ${who.name ? `${who.name} (${who.email})` : who.email}`,
-            `Para retirarla o bloquear a quien la publicó, entra en la administración: ${appUrl}/admin?ver=denuncias`,
-          ].join('\n\n');
-          for (const email of await admins.emails()) {
-            await mailer.send(email, 'Denuncia en el market de RepeatAndLearn', `${text}\n`).catch((error) => app.log.error(error));
-          }
-        };
-        tell().catch((error) => request.log.error(error));
+        admins.tellReport(mailer, app.log, { reporterId: request.userId, writerId: rows[0].writer, reason, appUrl }, [
+          'Han denunciado una actividad del market.',
+          `Actividad «${rows[0].title}», de ${rows[0].author} (${rows[0].email})`,
+        ]).catch((error) => request.log.error(error));
       }
       return reply.code(204).send();
     },

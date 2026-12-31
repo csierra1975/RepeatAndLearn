@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import type { FastifyInstance } from 'fastify';
 import { transaction, type Db } from './db.js';
 import { AppError } from './errors.js';
-import type { Recognizer } from './recognizer.js';
+import type { Hear } from './recognizer.js';
 import { compare, gradeOf, type Grade } from './scoring.js';
 import { bookStats } from './stats.js';
 import type { Translator } from './translator.js';
@@ -140,10 +140,8 @@ export async function statsOf(
   });
 }
 
-export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recognizer, translator: Translator) {
+export function practiceRoutes(app: FastifyInstance, db: Db, hear: Hear, translator: Translator) {
   app.addContentTypeParser('audio/wav', { parseAs: 'buffer' }, (_request, body, done) => done(null, body));
-  /** Recordings of each person waiting for the recogniser, so nobody takes it over. */
-  const pending = new Map<string, number>();
 
   async function ownRun(userId: string, runId: string): Promise<Run> {
     if (UUID.test(runId)) {
@@ -306,16 +304,7 @@ export function practiceRoutes(app: FastifyInstance, db: Db, recognizer: Recogni
       let heard = '';
       if (!request.query.silent) {
         if (!Buffer.isBuffer(request.body) || !request.body.length) throw new AppError(400, 'No nos ha llegado tu voz. Inténtalo otra vez.');
-        const queued = pending.get(request.userId) ?? 0;
-        if (queued >= 3) throw new AppError(429, 'Todavía estamos corrigiendo tus frases anteriores. Espera un momento.');
-        pending.set(request.userId, queued + 1);
-        try {
-          heard = (await recognizer.transcribe(run.learn, request.body)).slice(0, 1000);
-        } finally {
-          const left = pending.get(request.userId)! - 1;
-          if (left) pending.set(request.userId, left);
-          else pending.delete(request.userId);
-        }
+        heard = (await hear(request.userId, run.learn, request.body)).slice(0, 1000);
       }
 
       let { score, words } = compare(phrase.target, heard, run.learn);

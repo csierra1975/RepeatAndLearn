@@ -631,27 +631,24 @@ export function marketRoutes(app: FastifyInstance, db: Db, translations: Transla
     },
   );
 
-  /** The email of a report: what was reported, who wrote it, who reports it and why. */
+  /** The email of a report: what was reported, who wrote it, who reports it and why. Who wrote it is not told who reports it. */
   async function tellAdmins(reporterId: string, book: { id: string; title: string; description: string; author_id: string }, reviewId: string | null, reason: string) {
     const person = async (id: string) => {
       const { rows } = await db.query('SELECT public_name AS name, email FROM users WHERE id = $1', [id]);
       return rows[0]?.name ? `${rows[0].name} (${rows[0].email})` : (rows[0]?.email as string);
     };
+    let writer = book.author_id;
     let reported = `Libro «${book.title}», de ${await person(book.author_id)}\nDescripción: ${book.description}`;
     if (reviewId) {
       const { rows } = await db.query('SELECT user_id, stars, comment FROM market_reviews WHERE id = $1', [reviewId]);
+      writer = rows[0].user_id;
       reported = `Reseña de ${await person(rows[0].user_id)} en el libro «${book.title}»\n` +
         `Estrellas: ${rows[0].stars}\nReseña: ${rows[0].comment || '(sin texto)'}`;
     }
-    const text = [
+    await admins.tellReport(mailer, app.log, { reporterId, writerId: writer, reason, appUrl }, [
       `Han denunciado ${reviewId ? 'una reseña' : 'un libro'} del market.`,
       reported,
-      `Motivo: ${reason}\nLo denuncia: ${await person(reporterId)}`,
-      `Para retirarlo o bloquear a quien lo publicó, entra en la administración: ${appUrl}/admin?ver=denuncias`,
-    ].join('\n\n');
-    for (const email of await admins.emails()) {
-      await mailer.send(email, 'Denuncia en el market de RepeatAndLearn', `${text}\n`).catch((error) => app.log.error(error));
-    }
+    ]);
   }
 
   // What is reported and what has been taken down, a book or a review in each line.

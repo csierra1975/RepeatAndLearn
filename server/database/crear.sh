@@ -4,6 +4,18 @@
 # To run it by hand: npm run bd:crear
 set -eu
 cd /database
+# With accounts in it, whoever runs it has to say so. PostgreSQL's container never gets here with any.
+if [ "$(psql -At -U "$POSTGRES_USER" -d postgres -c "SELECT 1 FROM pg_database WHERE datname = '$POSTGRES_DB'")" = 1 ] &&
+  [ "$(psql -At -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c "SELECT to_regclass('public.users') IS NOT NULL")" = t ]; then
+  accounts="$(psql -At -U "$POSTGRES_USER" -d "$POSTGRES_DB" -c 'SELECT count(*) FROM users')"
+  if [ "$accounts" != 0 ]; then
+    echo "Se va a borrar la base de datos «$POSTGRES_DB» ENTERA, también las cuentas (hay $accounts). No se puede deshacer."
+    printf 'Escribe BORRAR para seguir: '
+    answer=
+    read -r answer || true
+    [ "$answer" = BORRAR ] || { echo; echo "No se ha cambiado nada."; exit 1; }
+  fi
+fi
 psql -q -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d postgres \
   -c "SET client_min_messages = warning" \
   -c "DROP DATABASE IF EXISTS \"$POSTGRES_DB\" WITH (FORCE)" \

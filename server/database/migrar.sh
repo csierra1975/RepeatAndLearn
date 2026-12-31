@@ -5,7 +5,7 @@ set -eu
 cd /database
 query() { psql -q -At -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"; }
 if [ "$(query -c "SELECT to_regclass('migrations') IS NOT NULL")" != t ]; then
-  echo "Esta base de datos es de antes de las migraciones. Créala de nuevo (borra lo que tenga): npm run bd:crear" >&2
+  echo "Esta base de datos es de antes de las migraciones. Si tienes una copia de seguridad, restáurala: npm run restore -- backups/FICHERO. Si no, puedes empezar de cero, que borra todo lo que tenga: npm run bd:crear" >&2
   exit 1
 fi
 count=0

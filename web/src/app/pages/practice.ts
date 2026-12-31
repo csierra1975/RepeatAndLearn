@@ -20,6 +20,7 @@ import { browserClock, webAudioSound } from '../audio';
 import { Player, PlayerState, Timing, Track } from '../player';
 import { bookName, levelName } from '../book-name';
 import { rememberPractice } from '../last-practice';
+import { focusNext } from '../focus';
 import { Notebook } from '../notebook';
 import { Grammar, Match, Target } from '../grammar-api';
 import { Tip } from '../tip';
@@ -163,6 +164,8 @@ export class PracticePage implements OnInit {
         this.session.profile()!.correction ? this.listenTurn(track.id, seconds, answer, signal) : null,
       rate: (track, signal) => (this.selfGrade() && !this.session.profile()!.correction ? this.askVerdict(track.id, signal) : null),
       finished: () => {
+        this.ended.set(true);
+        this.said.set(`${this.endedText()}.`);
         void this.finishRun();
         this.finishListening();
       },
@@ -220,6 +223,23 @@ export class PracticePage implements OnInit {
   private readonly mic = microphone();
   protected readonly results = signal<ReadonlyMap<string, VoiceResult | 'pending' | 'failed'>>(new Map());
   protected readonly summary = signal<RunSummary | null>(null);
+  /** Every phrase on screen has just been gone through, one after another. */
+  protected readonly ended = signal(false);
+  protected readonly endedText = computed(() => {
+    const data = this.data();
+    if (this.only()) return 'Has terminado estas frases';
+    if (this.mixed() || this.order() === 'review') return 'Has terminado el repaso';
+    if (this.order() === 'random') return 'Has terminado la sesión';
+    if (!data || data.pages < 2) return 'Has terminado todas las frases';
+    return `Has terminado la página ${data.page} de ${data.pages}`;
+  });
+  /** The page to go on to, if there is one. */
+  protected readonly nextPage = computed(() => {
+    const data = this.data();
+    return data && !this.mixed() && this.order() === 'ordered' && !this.only() && data.page < data.pages ? data.page + 1 : null;
+  });
+  /** What a screen reader is told and is only seen elsewhere: the mark of each phrase and the end. */
+  protected readonly said = signal('');
   /** When repeating the phrases that are left, only these sound. */
   protected readonly only = signal<ReadonlySet<string> | null>(null);
   /** The voice session of what is on screen: one per page, order and language pair. */
@@ -316,8 +336,8 @@ export class PracticePage implements OnInit {
     try {
       for (const lang of langs) {
         const book = this.book()!;
-        // In a book of one's own, only the languages meant for all of it are completed by themselves.
-        if (lang === book.baseLanguage || (!book.standard && !book.shared && !book.targets.includes(lang))) continue;
+        // In a book somebody has made, only the languages meant for all of it are completed by themselves.
+        if (lang === book.baseLanguage || (!book.standard && !book.targets.includes(lang))) continue;
         let status = await this.books.translation(id, lang);
         if (status.status === 'done') continue;
         status = await this.books.translate(id, lang);
@@ -358,6 +378,7 @@ export class PracticePage implements OnInit {
   private onPlayback(state: PlayerState) {
     const before = this.playback();
     this.playback.set(state);
+    if (state.playing) this.ended.set(false);
     if (state.step === 'listen' && state.seq !== before.seq) this.hideHeard(state);
     if (state.playing !== before.playing) {
       void this.keepAwake(state.playing);
@@ -411,6 +432,8 @@ export class PracticePage implements OnInit {
   }
 
   private newSession() {
+    this.ended.set(false);
+    this.said.set('');
     this.run = null;
     this.pauses = 0;
     this.results.set(new Map());
@@ -427,6 +450,13 @@ export class PracticePage implements OnInit {
   protected result(id: string): VoiceResult | null {
     const result = this.results().get(id);
     return typeof result === 'object' ? result : null;
+  }
+
+  /** A mark in words, with which phrase it is of: it can arrive when the next one is already sounding. */
+  private markText(id: string, { score, grade, words }: VoiceResult) {
+    const number = (this.data()?.phrases.findIndex((phrase) => phrase.id === id) ?? -1) + 1;
+    const missing = words.filter(({ ok }) => !ok).map(({ word }) => word.replace(/[.,;:!?¡¿…]+$/u, ''));
+    return `Frase ${number}: ${score} puntos, ${grade}.` + (missing.length ? ` Te ha faltado: ${missing.join(', ')}.` : '');
   }
 
   /** Why a mark is lower than what was said: «100 por lo que has dicho, −10 por…». Empty when nothing was taken off. */
@@ -469,7 +499,11 @@ export class PracticePage implements OnInit {
       run.id
         .then((id) => this.books.sendVoice(id, phraseId, recording.audio, penalties))
         .then(
-          (result) => this.run === run && this.setResult(phraseId, result),
+          (result) => {
+            if (this.run !== run) return;
+            this.setResult(phraseId, result);
+            this.said.set(this.markText(phraseId, result));
+          },
           (error) => {
             if (this.run !== run) return;
             this.setResult(phraseId, 'failed');
@@ -696,6 +730,12 @@ export class PracticePage implements OnInit {
         course: this.session.course()?.id,
       });
     }
+  }
+
+  /** On to the next page from the end of this one, ready to play. */
+  protected goOn(page: number) {
+    this.goTo(page);
+    focusNext('[data-play]');
   }
 
   protected goTo(page: number) {

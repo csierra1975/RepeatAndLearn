@@ -5,6 +5,7 @@ import { CardPicture } from '../card-picture';
 import { CardWord } from '../card-words';
 import { CardContent, Cards } from '../cards-api';
 import { about, fichaTime } from '../estimate';
+import { focusNext } from '../focus';
 import { ICONS, Icon } from '../icon';
 import { Notebook, wordKey } from '../notebook';
 import { speaker } from '../speaker';
@@ -12,6 +13,9 @@ import { Transcriptions } from '../transcriptions';
 
 /** How many words are asked for in each test. */
 const ROUND = 10;
+
+/** Where to go on from with the keyboard in a test. */
+const FIRST_POINT = '.card-test .picture button';
 
 function shuffled<T>(list: T[]): T[] {
   const result = [...list];
@@ -89,12 +93,12 @@ interface Test {
                 }
               </div>
               @if (test.answer) {
-                <button type="button" class="primary" (click)="next()">{{ test.index + 1 === test.words.length ? 'Ver el resultado' : 'Siguiente' }}</button>
+                <button type="button" class="primary" data-next (click)="next()">{{ test.index + 1 === test.words.length ? 'Ver el resultado' : 'Siguiente' }}</button>
               }
             </div>
           } @else {
             <section class="summary stack">
-              <h2>{{ test.failed.length ? 'Has encontrado ' + right(test) + ' de ' + test.words.length : '¡Las has encontrado todas!' }}</h2>
+              <h2 tabindex="-1" data-result>{{ test.failed.length ? 'Has encontrado ' + right(test) + ' de ' + test.words.length : '¡Las has encontrado todas!' }}</h2>
               @if (test.failed.length) {
                 <p>Repasa estas:</p>
                 <ul class="card-words">
@@ -289,6 +293,7 @@ export class CardPage {
     const test = { words: shuffled(words).slice(0, ROUND), index: 0, answer: null, failed: [] };
     this.test.set(test);
     this.say(test.words[0]!);
+    focusNext(FIRST_POINT);
   }
 
   protected right = ({ index, answer, failed }: Test) => index + (answer ? 1 : 0) - failed.length;
@@ -299,6 +304,7 @@ export class CardPage {
     const wanted = test.words[test.index]!;
     this.test.set({ ...test, answer, failed: answer === wanted ? test.failed : [...test.failed, wanted] });
     this.say(wanted);
+    focusNext('.card-test [data-next]');
     if (answer === wanted) this.press(wanted);
     if (answer !== wanted || wanted.learned) return;
     this.cards.learned(this.id(), this.pair().to, [wanted.key]).then(
@@ -312,5 +318,6 @@ export class CardPage {
     this.test.set({ ...test, index: test.index + 1, answer: null });
     const word = test.words[test.index + 1];
     if (word) this.say(word);
+    focusNext(word ? FIRST_POINT : '[data-result]');
   }
 }

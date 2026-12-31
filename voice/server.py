@@ -11,6 +11,8 @@ Models are downloaded into MODELS_DIR the first time. Recordings are only held i
 import io
 import json
 import os
+import select
+import socket
 import sys
 import threading
 import wave
@@ -105,6 +107,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def gone(self):
+        """Whether who asked has stopped waiting: the app gives up after a while."""
+        if not select.select([self.connection], [], [], 0)[0]:
+            return False
+        try:
+            return not self.connection.recv(1, socket.MSG_PEEK)
+        except OSError:
+            return True
+
     def do_GET(self):
         self.reply(200 if self.path == "/health" else 404, {})
 
@@ -118,6 +129,8 @@ class Handler(BaseHTTPRequestHandler):
             if MODE == "whisper" and url.path == "/transcribe":
                 lang = parse_qs(url.query)["lang"][0]
                 with lock:
+                    if self.gone():
+                        return
                     # The voice filter stops the model inventing text out of silence or noise.
                     segments, _ = model.transcribe(
                         io.BytesIO(body), language=lang, vad_filter=True, condition_on_previous_text=False
@@ -154,4 +167,10 @@ class Handler(BaseHTTPRequestHandler):
 
 model = {"whisper": load_whisper, "piper": load_piper}[MODE]()
 print(f"{MODE} listo en el puerto {PORT}", flush=True)
-ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # people connecting at once; with the usual 5 some are refused
+
+
+Server(("0.0.0.0", PORT), Handler).serve_forever()

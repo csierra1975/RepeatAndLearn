@@ -1523,7 +1523,7 @@ describe('the market', () => {
     await mailsArrive(() => mails.filter((mail) => mail.to === 'market-admin@example.com').length >= 2);
     const sent = mails.filter((mail) => mail.to === 'market-admin@example.com');
     assert.equal(sent.length, 2);
-    assert.match(sent[0]!.text, /Libro «En la peluquería», de Ana \(market-ana@example\.com\)[\s\S]*Motivo: Ofende[\s\S]*Lo denuncia: market-cora@example\.com[\s\S]*https:\/\/app\.example\/admin\?ver=denuncias/);
+    assert.match(sent[0]!.text, /Libro «En la peluquería», de Ana \(market-ana@example\.com\)[\s\S]*Motivo: Ofende[\s\S]*Lo denuncia: una cuenta sin nick[\s\S]*https:\/\/app\.example\/admin\?ver=denuncias/);
     assert.match(sent[1]!.text, /Reseña de Ben \(market-ben@example\.com\)[\s\S]*Muy útil[\s\S]*Motivo: Falso/);
     assert.equal((await call('GET', '/api/market-reports', cora)).status, 404);
     assert.equal((await call('POST', '/api/market-reports', cora, { marketId, remove: true })).status, 404);
@@ -1785,6 +1785,15 @@ describe('configuration and moderation', () => {
     await publish(cookie, bookId, 'Juicios', { publicName: 'Xoel' });
     const marketId = await marketIdOf(cookie, bookId);
     const settle = (as: string, remove: boolean) => call('POST', '/api/market-reports', as, { marketId, remove });
+    // Nor learns who has reported them: the others who administer get the email.
+    const reporter = await register('denuncia-a-juez@example.com');
+    await call('PATCH', '/api/me', reporter, { publicName: 'Quien denuncia' });
+    mails.length = 0;
+    assert.equal((await call('POST', `/api/market/${marketId}/report`, reporter, { reason: 'No va' })).status, 204);
+    await mailsArrive(() => mails.length >= 1);
+    assert.deepEqual(mails.map((mail) => mail.to), ['market-admin@example.com']);
+    assert.match(mails[0]!.text, /Lo denuncia: Quien denuncia\n/);
+    assert.doesNotMatch(mails[0]!.text, /denuncia-a-juez@example\.com/);
     assert.equal((await settle(boss, true)).status, 204);
     assert.equal((await settle(cookie, false)).status, 403);
     assert.equal((await call('GET', '/api/market-reports', cookie)).body.find((r: { marketId: string }) => r.marketId === marketId).own, true);
@@ -2524,6 +2533,10 @@ describe('groups', () => {
     assert.equal((await call('POST', `${at}/items`, ana, { bookId })).status, 204);
     assert.equal((await call('POST', `${at}/items`, ana, { bookId })).status, 409);
 
+    // Only its owner decides which languages it has.
+    assert.equal((await call('POST', `/api/books/${bookId}/languages`, bea, { lang: 'fr' })).status, 403);
+    assert.deepEqual(Object.keys((await call('GET', `/api/books/${bookId}`, ana)).body.languages).includes('fr'), false);
+
     // Bea can practise it, with marks and favourites of her own, and not change, export or share it on.
     const seen = (await call('GET', `/api/books/${bookId}`, bea)).body;
     assert.deepEqual([seen.shared, seen.copied, seen.author, seen.published], [true, true, 'Ana grupo', false]);
@@ -2858,7 +2871,7 @@ describe('rules of practising aloud', () => {
   });
 
   it('corrects no more than three recordings of a person at once', async () => {
-    const { start, say } = await practiceSetup('cola@example.com');
+    const { cookie, start, say } = await practiceSetup('cola@example.com');
     const run = await start();
     let release = () => {};
     recognizing.go = new Promise<void>((resolve) => (release = resolve));
@@ -2871,6 +2884,22 @@ describe('rules of practising aloud', () => {
     recognizing.go = null;
     assert.equal(refused?.status, 429);
     assert.deepEqual((await Promise.all(first)).map((r) => r.status), [200, 200, 200]);
+
+    // The recordings of an activity wait in the same queue.
+    const exercises = [{ type: 'elegir', title: 'Uno', items: [{ text: 'I ___ here.', options: ['am', 'is'], answer: 'am' }] }];
+    const activity = (await call('POST', '/api/activities', cookie, { content: JSON.stringify({ formatVersion: 1, kind: 'actividad', title: 'Voz', level: 'A1', language: 'en', exercises }) })).body.id;
+    const exercise = (await call('GET', `/api/activities/${activity}`, cookie)).body.exercises[0].id;
+    const speak = () => app.inject({ method: 'POST', url: `/api/activities/${activity}/exercises/${exercise}/voice?item=0`, headers: { cookie, 'content-type': 'audio/wav' }, payload: Buffer.from('am') });
+    recognizing.go = new Promise<void>((resolve) => (release = resolve));
+    recognizing.waiting = 0;
+    const spoken = [1, 2, 3].map(speak);
+    for (let i = 0; i < 1000 && recognizing.waiting < 3; i++) await new Promise((resolve) => setTimeout(resolve, 10));
+    const more = speak();
+    const answer = await Promise.race([more, new Promise<null>((resolve) => setTimeout(() => resolve(null), 2000))]);
+    release();
+    recognizing.go = null;
+    assert.equal(answer?.statusCode, 429);
+    assert.deepEqual((await Promise.all(spoken)).map((r) => r.statusCode), [200, 200, 200]);
   });
 
   it('masters a page only without pauses, and counts it in the aprendizaje', async () => {

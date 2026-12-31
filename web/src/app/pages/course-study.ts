@@ -1,6 +1,7 @@
 import { Component, OnInit, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Courses, Session, StudyCard, errorMessage } from '../api';
+import { focusNext } from '../focus';
 import { KIND_NAMES } from '../levels';
 import { speaker } from '../speaker';
 
@@ -22,16 +23,16 @@ import { speaker } from '../speaker';
               <p><span [lang]="now.lang">{{ now.example }}</span><br />{{ now.es }}</p>
               <button type="button" (click)="listen(now)">▶ Escuchar</button>
               <div class="row center">
-                <button type="button" [disabled]="busy()" (click)="answer(false)">No la sabía</button>
+                <button type="button" data-next [disabled]="busy()" (click)="answer(false)">No la sabía</button>
                 <button type="button" class="yes" [disabled]="busy()" (click)="answer(true)">La sabía</button>
               </div>
             } @else {
-              <button type="button" class="yes" (click)="shown.set(true)">Ver la respuesta</button>
+              <button type="button" class="yes" data-next (click)="show()">Ver la respuesta</button>
             }
           </section>
         } @else {
           <p>{{ all.length ? 'Has terminado las de hoy. Las que no sabías vuelven mañana.' : 'Hoy no te toca ninguna tarjeta.' }}</p>
-          <a class="button primary start" [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
+          <a class="button primary start" data-next [routerLink]="['/aprendizajes', id()]">Volver al aprendizaje</a>
         }
       } @else if (!error()) {
         <p role="status">Cargando…</p>
@@ -63,6 +64,11 @@ export class CourseStudyPage implements OnInit {
     }
   }
 
+  protected show() {
+    this.shown.set(true);
+    focusNext('[data-next]');
+  }
+
   protected listen(card: StudyCard) {
     const url = `/api/grammar/expressions/${encodeURIComponent(card.key)}/audio`;
     void this.voice.sayAll([`${url}/0`, `${url}/2`], 0.5);
@@ -75,6 +81,7 @@ export class CourseStudyPage implements OnInit {
       await this.courses.answer(this.id(), this.card()!.key, knew);
       this.shown.set(false);
       this.at.update((at) => at + 1);
+      focusNext('[data-next]');
     } catch (error) {
       this.error.set(errorMessage(error));
     } finally {

@@ -32,7 +32,7 @@ import { cardRoutes } from './cards.js';
 import { conversationRoutes, type Dialogue } from './conversations.js';
 import type { BookVariations } from './variations.js';
 import { loadWritten } from './written.js';
-import type { Recognizer } from './recognizer.js';
+import { sharedRecognizer, type Recognizer } from './recognizer.js';
 import type { Db } from './db.js';
 import { AppError } from './errors.js';
 import { logFailure, reportFailure, useLog } from './log.js';
@@ -148,7 +148,8 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   const translations = translationQueue(db, translator);
   phraseFilterRoutes(app, db, filter, staff);
   bookRoutes(app, db, speech, translations, translator, filter);
-  practiceRoutes(app, db, recognizer, translator);
+  const hear = sharedRecognizer(recognizer);
+  practiceRoutes(app, db, hear, translator);
   // Written by hand beside the books of situations.
   const written = <T>(name: string) => (situationsDir ? loadWritten<T>(join(situationsDir, '..', name)) : Promise.resolve(new Map<string, T>()));
   progressRoutes(app, db, speech, await written<BookVariations>('variations'));
@@ -173,7 +174,7 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   studyRoutes(app, db);
   studyPlanRoutes(app, db);
   studyTimeRoutes(app, db);
-  activityRoutes(app, db, { speech, recognizer, filter });
+  activityRoutes(app, db, { speech, hear, filter });
   marketRoutes(app, db, translations, { admins: staff, mailer, appUrl, filter });
   activityMarketRoutes(app, db, { admins: staff, mailer, appUrl, filter });
   await assistantRoutes(app, db, { appUrl, tickets });
@@ -184,8 +185,10 @@ export async function buildApp({ db, speech, translator, recognizer, mailer, dic
   if (webRoot && existsSync(webRoot)) {
     await app.register(staticFiles, { root: webRoot });
     app.setNotFoundHandler((request, reply) => {
+      // A file that is not there, such as a part of the web from before an update, is not a page either.
+      const file = /\.(js|css|map|json|webmanifest|txt|svg|png|jpe?g|webp|ico|woff2?)$/i.test(request.url.split('?')[0]!);
       // Programs look for things under «/.well-known/»: a page there would confuse them.
-      if (request.method === 'GET' && !/^\/(api|\.well-known)\//.test(request.url)) return reply.sendFile('index.html');
+      if (request.method === 'GET' && !file && !/^\/(api|\.well-known)\//.test(request.url)) return reply.sendFile('index.html');
       return reply.code(404).send({ message: 'No encontramos lo que buscas.' });
     });
   }

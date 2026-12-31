@@ -170,7 +170,7 @@ Los dos están siempre al día. Además, cada cambio posterior, de estructura o 
 ```sh
 npm run services     # si el contenedor no está al día
 npm run bd:migrar    # ejecuta las migraciones que falten y conserva los datos
-npm run bd:crear     # empieza de cero: borra la base de datos ENTERA, también las cuentas, sin preguntar
+npm run bd:crear     # empieza de cero: borra la base de datos ENTERA, también las cuentas; si hay alguna, pide confirmarlo
 ```
 
 Al crearla de nuevo las cuentas se pierden: quien administre tiene que estar en `ADMIN_EMAILS` (en `.env`) y registrarse otra vez con ese correo.
@@ -188,7 +188,7 @@ npm run backup                                  # guarda la base de datos en bac
 npm run restore -- backups/repeat-FECHA.dump.gpg    # la sustituye por una copia, con la aplicación parada
 ```
 
-La copia incluye cuentas, libros y progreso. Se cifra con `BACKUP_PASSPHRASE` (en `.env`), que hay que guardar también en otro sitio. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
+La copia incluye cuentas, libros y progreso. Puede ser de una versión anterior: al restaurarla se ejecutan las migraciones que le falten, y si algo falla la base de datos actual se queda como estaba. Se cifra con `BACKUP_PASSPHRASE` (en `.env`), que hay que guardar también en otro sitio. Los audios y los modelos se vuelven a generar solos. Guarda las copias fuera de este equipo.
 
 ## Pruebas
 
