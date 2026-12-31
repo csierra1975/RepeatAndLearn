@@ -123,13 +123,13 @@ describe('going on', { concurrency: 1 }, () => {
     await page.locator('app-nav').getByRole('link', { name: 'Repaso' }).first().click();
     await see(page, 'No hemos podido abrir esa pantalla. Comprueba tu conexión');
     await page.context().setOffline(false);
-    // The connection comes back badly: one more file is lost, just after having loaded the application again.
-    let lost = 0;
-    await page.route(/\/chunk-.*\.js/, (route) => (lost++ ? route.continue() : route.abort()));
+    // Many browsers remember that a file failed until the page is loaded again, even if it was loaded just before.
+    let remembered = true;
+    await page.route(/\/chunk-.*\.js/, (route) => (remembered ? route.abort() : route.continue()));
+    page.on('framenavigated', () => (remembered = false));
     await page.locator('app-nav').getByRole('link', { name: 'Repaso' }).first().click();
     await page.waitForURL('**/repaso');
-    await page.getByRole('heading', { level: 1 }).first().waitFor();
-    assert.ok(lost > 1, 'the file was lost and asked for again');
+    await page.getByRole('heading', { level: 1, name: 'Repaso de hoy' }).waitFor();
     await page.unroute(/\/chunk-.*\.js/);
     assert.equal(await page.getByText('No hemos podido abrir esa pantalla').count(), 0);
   });

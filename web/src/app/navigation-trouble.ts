@@ -7,6 +7,7 @@ const KEY = 'reloaded-at';
 /**
  * Each screen is fetched the first time it is opened. That fails without a connection, and also when there is a
  * new version, whose files have other names: then the whole application is loaded again in the page asked for.
+ * Many browsers also remember that a file failed, so once the connection is back only loading again opens it.
  */
 @Injectable({ providedIn: 'root' })
 export class NavigationTrouble {
