@@ -396,7 +396,10 @@ describe('the study guide', () => {
   it('turns the email reminder on and off in the account', async () => {
     await ana.goto(`${url}/cuenta`);
     const box = ana.getByRole('checkbox', { name: /Avisarme por correo/ });
+    // Reloading before it is saved would show it as it was.
+    const saved = ana.waitForResponse((response) => response.url().endsWith('/api/me') && response.request().method() === 'PATCH');
     await box.check();
+    assert.equal((await saved).status(), 200);
     await ana.reload();
     await ana.waitForFunction(() => document.querySelector<HTMLInputElement>('input[aria-describedby=reminder-help]')?.checked === true);
     await ana.screenshot({ path: 'e2e/results/aviso.png' });

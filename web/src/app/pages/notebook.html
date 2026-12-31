@@ -147,15 +147,15 @@
                 }
                 @if (revealed()) {
                   <div class="row center">
-                    <button type="button" (click)="answer(false)">No me la sabía</button>
+                    <button type="button" data-next (click)="answer(false)">No me la sabía</button>
                     <button type="button" class="yes" (click)="answer(true)">Me la sabía</button>
                   </div>
                 } @else {
-                  <button type="button" class="yes" (click)="revealed.set(true)">{{ reversed() ? 'Ver la palabra' : 'Ver el significado' }}</button>
+                  <button type="button" class="yes" data-next (click)="reveal()">{{ reversed() ? 'Ver la palabra' : 'Ver el significado' }}</button>
                 }
               } @else {
                 <p class="big">Ya has repasado las de hoy</p>
-                <button type="button" (click)="cards.set(null)">Cerrar</button>
+                <button type="button" data-next (click)="closeCards()">Cerrar</button>
               }
             </section>
           }

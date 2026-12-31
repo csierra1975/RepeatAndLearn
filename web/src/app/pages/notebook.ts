@@ -3,6 +3,7 @@ import { Component, ElementRef, computed, effect, inject, input, signal, untrack
 import { Router, RouterLink } from '@angular/router';
 import { Session, errorMessage } from '../api';
 import { GrammarNote, Notebook, Notes, SavedItem, SavedPhrase, Word, sayUrl } from '../notebook';
+import { focusNext } from '../focus';
 import { bookName } from '../book-name';
 import { WordCard } from '../word-card';
 import { WordSearch } from '../word-search';
@@ -177,6 +178,17 @@ export class NotebookPage {
     this.cards.set(this.due());
     this.card.set(0);
     this.revealed.set(false);
+    focusNext('.flash [data-next]');
+  }
+
+  protected reveal() {
+    this.revealed.set(true);
+    focusNext('.flash [data-next]');
+  }
+
+  protected closeCards() {
+    this.cards.set(null);
+    focusNext('main h1');
   }
 
   /** The phrase the word came from, with the word left out. */
@@ -195,6 +207,7 @@ export class NotebookPage {
       this.card.update((card) => card + 1);
       this.revealed.set(false);
       if (this.card() === this.cards()!.length) track('repaso_terminado', { frases: this.cards()!.length });
+      focusNext('.flash [data-next]');
       await this.attempt(async () => this.words.set(await this.notebook.words()));
     }
     this.answering = false;

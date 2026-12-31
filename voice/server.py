@@ -12,6 +12,8 @@ With SENTRY_DSN, failures and timings are sent to Sentry: see monitor.py.
 import io
 import json
 import os
+import select
+import socket
 import sys
 import threading
 import traceback
@@ -109,6 +111,15 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def gone(self):
+        """Whether who asked has stopped waiting: the app gives up after a while."""
+        if not select.select([self.connection], [], [], 0)[0]:
+            return False
+        try:
+            return not self.connection.recv(1, socket.MSG_PEEK)
+        except OSError:
+            return True
+
     def do_GET(self):
         self.reply(200 if self.path == "/health" else 404, {})
 
@@ -133,6 +144,8 @@ class Handler(BaseHTTPRequestHandler):
             lang = parse_qs(url.query)["lang"][0]
             note(lang=lang[:5])
             with monitor.queued(lock, note):
+                if self.gone():
+                    return
                 # The voice filter stops the model inventing text out of silence or noise.
                 segments, _ = model.transcribe(
                     io.BytesIO(body), language=lang, vad_filter=True, condition_on_previous_text=False
@@ -173,4 +186,10 @@ except Exception as error:
     monitor.failure(error)
     raise
 print(f"{MODE} listo en el puerto {PORT}", flush=True)
-ThreadingHTTPServer(("0.0.0.0", PORT), Handler).serve_forever()
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # people connecting at once; with the usual 5 some are refused
+
+
+Server(("0.0.0.0", PORT), Handler).serve_forever()

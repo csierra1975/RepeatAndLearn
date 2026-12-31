@@ -86,7 +86,7 @@ export class ActivityDoPage implements OnInit {
   protected readonly icons = ICONS;
   protected readonly kind = typeOf;
   readonly id = input.required<string>();
-  /** The aprendizaje it is done in. Without one, it starts from the first exercise every time. */
+  /** The aprendizaje it is done in. Without one, or a group, it starts from the first exercise every time. */
   readonly aprendizaje = input<string>();
   protected readonly view = viewChild(ExerciseView);
   protected readonly activity = signal<Activity | null>(null);
@@ -123,7 +123,7 @@ export class ActivityDoPage implements OnInit {
       try {
         this.activity.set(await this.activities.get(this.id()));
         // Goes on where it was left. With everything done, it shows how it went.
-        if (!this.aprendizaje()) return this.start(this.able());
+        if (!this.aprendizaje() && !this.activity()!.sharedBy) return this.start(this.able());
         if (!this.left()) return;
         this.start(this.able());
         this.whole = true;
